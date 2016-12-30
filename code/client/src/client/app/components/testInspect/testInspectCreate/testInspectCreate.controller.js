@@ -613,10 +613,9 @@ class TestInspectCreateController extends TestInspectController {
                 this.doCreateNC();
             } else if (!validRtn.data.validated) {      
                 this.warningMessage = validRtn.data.message;
-               // angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
                 angular.element('#warningMess').modal('show');
             } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message;
+                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
                 this.modalYesEvent = this.doTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
             } else {
@@ -741,7 +740,6 @@ class TestInspectCreateController extends TestInspectController {
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-       //     this.saveTestInspect();
         }
         if (eventType === "unloadHandler") {
             if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
@@ -752,7 +750,6 @@ class TestInspectCreateController extends TestInspectController {
             }
             else {
                 super.cleanup();
-             //   this.saveTestInspect(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 doLogout = false;
             }
         }
