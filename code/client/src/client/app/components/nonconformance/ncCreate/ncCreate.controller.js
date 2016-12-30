@@ -58,6 +58,7 @@ class NcCreateController extends NonConformanceController {
             this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect';
             this.fromWOStatus = this.fromState === 'app.wostatus'; 
             this.fromNCListPassthrouhNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassignapp.nonconformance.nclist';
+            this.fromTestInspectCreate = this.fromState === 'app.testinspect.testinspectcreate';
             this.ipStateData = this.$stateParams.ipStateData;  
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
@@ -1132,6 +1133,10 @@ class NcCreateController extends NonConformanceController {
         let rows = $('#NcTypeSelectGridContainer').dxDataGrid('instance').getSelectedRowsData();
         let currentRow = rows[0];
         this.ncData.ncType = currentRow.ncTypeCode;
+        if (this.fromTestInspectCreate){
+            // Use this ro remove a partial modal window blocking the ability to edit the ncCreate page.
+            $('.modal-backdrop').remove();
+        }
         if (this.createFromLinked) {
             this.createNCDataFromLinked(this.ncData);
         } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
