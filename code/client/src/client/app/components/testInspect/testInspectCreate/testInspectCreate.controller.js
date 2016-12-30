@@ -132,7 +132,9 @@ class TestInspectCreateController extends TestInspectController {
         this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
         this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F';
         this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F';
-        this.setVisibleComponent();
+        this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" &&
+            data.snSetup.reqCnfmDfctInfo === "F";
+        //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
@@ -730,7 +732,7 @@ class TestInspectCreateController extends TestInspectController {
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
-        this.setVisibleComponent(tempCode);
+        if (tempCode) { this.setVisibleComponent(tempCode); }
         this.setStandardButton(tempCode);
     }
 
@@ -866,9 +868,13 @@ class TestInspectCreateController extends TestInspectController {
         this.setSNSelectControls();
     }
     setRetestReinspect(serials) {
-        this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.partNumber).then(result => {
+        if (this.dataObject.snSetup) {
+            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.partNumber).then(result => {
                 this.isRetest = result;
             });
+        } else {
+            this.isRetest = false;
+        }
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
         this.inspQty = selectedSerialNumbers.length;
