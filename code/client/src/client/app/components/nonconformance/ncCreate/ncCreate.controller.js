@@ -1143,7 +1143,6 @@ class NcCreateController extends NonConformanceController {
     
     ncTypeSelectCancelClick() {
         $log.info("createNcTypeSelectCancelClick");
-        angular.element('#NcTypeSelect').modal('hide');
         setTimeout(()=>{
             this.navBack();        
         }, 250);

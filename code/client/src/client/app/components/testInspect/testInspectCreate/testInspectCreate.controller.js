@@ -528,7 +528,7 @@ class TestInspectCreateController extends TestInspectController {
                 angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
                 angular.element('#warningMess').modal('show');
             } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message;
+                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
                 this.modalYesEvent = this.doCreateNC;
                 angular.element('#warningMessYesNo').modal('show');
             } else {
@@ -624,7 +624,6 @@ class TestInspectCreateController extends TestInspectController {
             }
         });        
     }
-    
     clickGetSupplierFromReceiver() {
         this.setSupplierFromReceiver();
     }
@@ -717,7 +716,6 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("defectToggle::e", e);
     }
     modalContinue() {
-        angular.element('#warningMessYesNo').modal('hide');
         this.modalYesEvent();
         this.modalYesEvent = null;
     }
