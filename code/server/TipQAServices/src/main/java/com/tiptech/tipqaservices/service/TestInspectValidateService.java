@@ -75,7 +75,7 @@ public class TestInspectValidateService{
     ValidationService validationService;
 
     public TestInspectValidationResponseDTO validateTestInspect(TestInspectValidationRequestDTO requestDTO) throws SQLException{
-        if(isNull(requestDTO)){
+        if(isNull(requestDTO) || isNull(requestDTO.getToolNums())){
             throw new IllegalArgumentException(objToString(requestDTO, TestInspectValidationRequestDTO.class));
         }
         TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
