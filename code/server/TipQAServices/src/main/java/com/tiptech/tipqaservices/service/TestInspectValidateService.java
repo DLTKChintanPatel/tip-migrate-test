@@ -98,11 +98,46 @@ public class TestInspectValidateService{
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
             message.append("This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order");
         }
-
-        GItemMasterHold gItemMasterHold = itemMasterHoldDAO.getItemMasterOnHold(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-        if(gItemMasterHold != null){
-            isSuccessful = false;
-            message.append("Cannot perform a Test / Inspection using a Part Number that is on Hold");
+        
+        if(!isNull(requestDTO.getOperationCustomPopupDTO())){
+            if(!isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields()) && !isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus())){
+                int size = requestDTO.getOperationCustomPopupDTO().getDecimalFields().size();
+                if(size == requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().size()){
+                    for(int i = 0; i < size && isSuccessful; i++){
+                        if(isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i)) && "R".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().get(i))){
+                            isSuccessful = false;
+                            message.append("Missing required fields");
+                        }
+                    }
+                }
+                else{
+                    isSuccessful = false;
+                    message.append("Number of decimal fields and enable statuses do not match.");
+                }
+            }
+            if(isSuccessful && !isNull(requestDTO.getOperationCustomPopupDTO().getStringFields()) && !isNull(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus())){
+                int size = requestDTO.getOperationCustomPopupDTO().getStringFields().size();
+                if(size == requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().size()){
+                    for(int i = 0; i < size && isSuccessful; i++){
+                        if(isNull(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i)) && "R".equals(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().get(i))){
+                            isSuccessful = false;
+                            message.append("Missing required fields");
+                        }
+                    }
+                }
+                else{
+                    isSuccessful = false;
+                    message.append("Number of decimal fields and enable statuses do not match.");
+                }
+            }
+        }
+        
+        if(isSuccessful){
+            GItemMasterHold gItemMasterHold = itemMasterHoldDAO.getItemMasterOnHold(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            if(gItemMasterHold != null){
+                isSuccessful = false;
+                message.append("Cannot perform a Test / Inspection using a Part Number that is on Hold");
+            }
         }
 
 // Now for each requestDTO.serialNum we need to see if it's scrapped

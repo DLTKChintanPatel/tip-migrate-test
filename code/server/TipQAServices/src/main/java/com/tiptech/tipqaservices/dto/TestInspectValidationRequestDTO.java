@@ -19,6 +19,7 @@ public class TestInspectValidationRequestDTO {
     private Boolean isPass;
     private String inspectionPartRev;
     private List<String> toolNums;
+    private OperationCustomPopupDTO operationCustomPopupDTO;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -122,6 +123,14 @@ public class TestInspectValidationRequestDTO {
 
     public void setToolNums(List<String> toolNum) {
         this.toolNums = toolNum;
+    }
+
+    public OperationCustomPopupDTO getOperationCustomPopupDTO(){
+        return operationCustomPopupDTO;
+    }
+
+    public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO){
+        this.operationCustomPopupDTO = operationCustomPopupDTO;
     }
 
 }
