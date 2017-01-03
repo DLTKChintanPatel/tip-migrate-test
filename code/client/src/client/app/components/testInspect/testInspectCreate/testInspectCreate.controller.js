@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import moment from 'moment';
 import TestInspectController from '../testinspect.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
