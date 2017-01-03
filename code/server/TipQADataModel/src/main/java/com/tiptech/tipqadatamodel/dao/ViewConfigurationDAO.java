@@ -182,38 +182,37 @@ public class ViewConfigurationDAO extends BaseDAO{
         Long maxUlsn = getMaxUlsn();
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        if (includeNC){
-            if (serialNumber != null || (serialNumber == null && workOrder == null)){
-                sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
-                //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
-                if ("P".equals(snOrSnPn)){
-                    sql.append("WHERE (NSM.SN = :serialNumber) \n");
-                    sql.append("AND (N.NCSN = NSM.NCSN) \n");
-                    sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
-                    sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                    sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                    sql.append("AND (N.NC_PN = :partNumber) \n");
-                } else {
-                    sql.append("WHERE (NSM.SN = :serialNumber) \n");
-                    sql.append("AND (N.NCSN = NSM.NCSN) \n");
-                    sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
-                    sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                    sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                }
-            } else if (serialNumber == null && workOrder != null){
-                sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
-                //sql.append("SELECT N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.WORK_ORDER, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM N, G_WORK_ORDERS GWO \n");
-                sql.append("WHERE (GWO.WORK_ORDER = :workOrder) \n");
-                sql.append("AND (GWO.ORDER_QTY = 1) \n");
-                sql.append("AND (N.WORK_ORDER = GWO.WORK_ORDER) \n");
-                sql.append("AND (N.BUSINESS_UNIT = GWO.BUSINESS_UNIT) \n");
+        if (serialNumber != null || (serialNumber == null && workOrder == null)){
+            sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
+            //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
+            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
+            if ("P".equals(snOrSnPn)){
+                sql.append("WHERE (NSM.SN = :serialNumber) \n");
+                sql.append("AND (N.NCSN = NSM.NCSN) \n");
+                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
                 sql.append("AND (N.NC_STATUS <> 'VD') \n");
                 sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
                 sql.append("AND (N.NC_PN = :partNumber) \n");
-            } 
-        } else if (showAllNC) {
+            } else {
+                sql.append("WHERE (NSM.SN = :serialNumber) \n");
+                sql.append("AND (N.NCSN = NSM.NCSN) \n");
+                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
+                sql.append("AND (N.NC_STATUS <> 'VD') \n");
+                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+            }
+        } else if (serialNumber == null && workOrder != null){
+            sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
+            //sql.append("SELECT N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.WORK_ORDER, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
+            sql.append("FROM NONCONFORM N, G_WORK_ORDERS GWO \n");
+            sql.append("WHERE (GWO.WORK_ORDER = :workOrder) \n");
+            sql.append("AND (GWO.ORDER_QTY = 1) \n");
+            sql.append("AND (N.WORK_ORDER = GWO.WORK_ORDER) \n");
+            sql.append("AND (N.BUSINESS_UNIT = GWO.BUSINESS_UNIT) \n");
+            sql.append("AND (N.NC_STATUS <> 'VD') \n");
+            sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append("AND (N.NC_PN = :partNumber) \n");
+        } 
+        if (showAllNC) {
             if (serialNumber == null && workOrder != null){
                 sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
                 //sql.append("SELECT NCSN, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, NC_TYPE, NC_TYPE_REV, WORK_ORDER, NC_DATE_CLS, NC_PN, NCNUMBER, NC_STATUS, NC_WHO_RESP, BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
