@@ -828,6 +828,9 @@ class TcDetailController extends TraceableConfigurationController {
                 e.oldData.isModified = true;
             }             
          }
+         if (this.lowerConfigurationList.find(f => f.llPartNumber === e.oldData.llPartNumber)) {
+            this.lowerConfigurationList.find(f => f.llPartNumber === e.oldData.llPartNumber).isModified = e.oldData.isModified;
+         }
     }
     
     RenderGrid(){                           
@@ -934,7 +937,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
-            //these are called in parrallel
+            //these are called in parallel
             this.tcDetailService.getTcSetup(this.$stateParams.data)
                 .then(data => {
                     this.substWorkOrder = data.substWorkOrder;
