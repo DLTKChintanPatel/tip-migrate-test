@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.beanutils.ConvertUtils;
+import org.apache.commons.beanutils.converters.BigDecimalConverter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -147,6 +149,7 @@ public class ToolDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             GtMasterHist gtMasterHist = new GtMasterHist();
+            ConvertUtils.register(new BigDecimalConverter(null), java.math.BigDecimal.class);
             BeanUtils.copyProperties(gtMasterHist, gtMaster);
             session.saveOrUpdate(gtMaster);
             session.save(gtMasterHist);
