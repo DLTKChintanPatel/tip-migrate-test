@@ -87,8 +87,13 @@ public class DefectCodesDAO {
         if("T".equals(snSetup.getUseOperationToDefectRel())){
             query.setParameter("operationCode", operationCode);
         } 
-        List<GDefectCodes> obj = (List<GDefectCodes>) query.list();
-        return obj;
+        List<Object[]> queryResponse = query.list();
+        List<GDefectCodes> response = new ArrayList();
+        for (Object[] row : queryResponse){
+            response.add(new GDefectCodes(row));
+        }
+        
+        return response;
     }
 
 
