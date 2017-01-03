@@ -57,7 +57,7 @@ class NcCreateController extends NonConformanceController {
             this.fromNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassign';
             this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect';
             this.fromWOStatus = this.fromState === 'app.wostatus'; 
-            this.fromNCListPassthrouhNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassignapp.nonconformance.nclist';
+            this.fromNCListPassthrouhNCSerial = this.fromState === 'app.nonconformance.nclist';
             this.fromTestInspectCreate = this.fromState === 'app.testinspect.testinspectcreate';
             this.ipStateData = this.$stateParams.ipStateData;  
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
