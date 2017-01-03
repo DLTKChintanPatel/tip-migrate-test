@@ -83,8 +83,8 @@ public class DefectCodesDAO {
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", snSetup.getBusinessUnit());
         if("T".equals(snSetup.getUseOperationToDefectRel())){
-            query.setParameter("businessUnit", snSetup.getBusinessUnit());
             query.setParameter("operationCode", operationCode);
         } 
         List<GDefectCodes> obj = (List<GDefectCodes>) query.list();
