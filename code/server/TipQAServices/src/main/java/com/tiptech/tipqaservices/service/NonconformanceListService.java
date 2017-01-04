@@ -67,10 +67,12 @@ public class NonconformanceListService {
         Long ipsn = request.getIpsn();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
+        String orderNum = request.getOrderNum();
+        String serialNumber = request.getSerialNumber();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnit, masterBusinessUnit));
+        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(businessUnit, masterBusinessUnit, orderNum, serialNumber));
         return response;
     }
 }

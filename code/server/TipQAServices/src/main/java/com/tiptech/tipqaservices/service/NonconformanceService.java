@@ -875,7 +875,7 @@ public class NonconformanceService {
         NcType anNcType = setupNcType(responseDTO);
        
         NcApprovalResultListDTO ncApprovalResultListDTO = nonconformanceDAO.getNcApprovals(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit(), anNcType.getTypeCode(), "T".equals(anNcType.getEnableApprovalRelation()));
-        if (!ncApprovalResultListDTO.getNcApprovalResultList().isEmpty() & "T".equals(anNcType.getBypassStatusWa())){
+        if (ncApprovalResultListDTO.getNcApprovalResultList().isEmpty() & "T".equals(anNcType.getBypassStatusWa())){
             response = false;
         } else {
             responseDTO.setMessage("Processing to status WA is not supported.  Processing has been canceled.");
@@ -1601,11 +1601,14 @@ public class NonconformanceService {
             saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
             BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
             fetched.setNcQtyNc(ncQty);
-            nonconformanceDAO.updateNonconformance(fetched);
         }
         
         //mwi 6/6/2016 #31965 - update the IP Transact and IP Result data - for serialized records
         ncResponse.setNcsn(fetched.getNcsn());
+        fetched.setOperationCode(params.getOperationCode());
+        fetched.setStepOrder(Long.parseLong(params.getStepOrder()));
+        fetched.setStepOrderSub(Long.parseLong(params.getStepOrderSub()));
+        nonconformanceDAO.updateNonconformance(fetched);
         updateIpForNewNc(ncResponse, params);
                 
         return true;               

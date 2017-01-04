@@ -157,8 +157,16 @@ public class AssetManagementService {
     public AssetSaveResponseDTO updateAssetLocations(AssetSaveRequestListDTO req) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
         for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
-            asset.setGtStatusCode("IE");
-            checkInAsset(asset);
+            boolean isNewTool = false;
+            if(asset.getGtStatusCode() != null){
+                if(asset.getGtStatusCode().equals("NEW")){
+                    isNewTool = true;
+                }
+            }
+            if(!isNewTool){ 
+                asset.setGtStatusCode("IE");
+                checkInAsset(asset);
+            }
             
             asset.setGtStatusCode("OE");
             checkOutAsset(asset);
