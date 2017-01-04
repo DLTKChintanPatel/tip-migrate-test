@@ -769,7 +769,6 @@ class TcDetailController extends TraceableConfigurationController {
     }
     
     rowUpdating(e){
-        debugger;
          $log.info('rowUpdating:e', e);
          this.stopNav = true;
          if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== ""){
