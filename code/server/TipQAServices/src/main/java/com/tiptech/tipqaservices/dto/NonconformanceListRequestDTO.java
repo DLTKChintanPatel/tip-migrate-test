@@ -16,6 +16,7 @@ public class NonconformanceListRequestDTO extends BaseDTO {
     private String partNum;
     private Long ipsn;
     private List<String> serialsList;
+    private String serialNumber;
 
     public String getAtRework() {
         return atRework;        
@@ -116,6 +117,14 @@ public class NonconformanceListRequestDTO extends BaseDTO {
             result = true;
         }
         return result;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
     }
     
     

@@ -346,8 +346,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         if (sql.toString().contains("upperLotCode")){
             query.setParameter("upperLotCode", upperLotCode);
         }
-        Object tmpQueryResult = query.uniqueResult();
-        String ulsn = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
+        List<Object> tmpQueryResult = query.list();
+        Object queryResult = tmpQueryResult.size() > 0 ? tmpQueryResult.get(0): null;
+        String ulsn = (queryResult != null) ? ((BigDecimal)queryResult).toString() : "0";
         return ulsn;
     }
     
@@ -400,8 +401,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         if (sql.toString().contains("upperLotCode")){
             query.setParameter("upperLotCode", upperLotCode);
         }
-        Object tmpQueryResult = query.uniqueResult();
-        String ulRev = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
+        List<Object> tmpQueryResult = query.list();
+        Object queryResult = tmpQueryResult.size() > 0 ? tmpQueryResult.get(0): null;
+        String ulRev = (queryResult != null) ? ((BigDecimal)queryResult).toString() : "0";
         return ulRev;
     }
 
