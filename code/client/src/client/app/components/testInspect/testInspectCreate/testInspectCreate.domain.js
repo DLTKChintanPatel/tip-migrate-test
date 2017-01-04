@@ -8,7 +8,8 @@ class TestInspectCreateDomain {
         TIC.set(this, {});
     }
     clearData() {
-        this.setTiCreateObj(null);
+        TIC.set(this, {});
+        //this.setTiCreateObj(null);
     }
     addData(tiData) {
         TIC.set(this, angular.merge(TIC.get(this), tiData));
@@ -72,4 +73,4 @@ defectCode
     }
 }
 
-export default TestInspectCreateDomain
+export default TestInspectCreateDomain;

@@ -723,6 +723,7 @@ class TestInspectCreateController extends TestInspectController {
         this.modalYesEvent = null;
     }
     navBack() {
+        this.domain.clearData();
         this.$state.go('app.testinspect.testinspectlist');
     }
 
@@ -802,6 +803,7 @@ class TestInspectCreateController extends TestInspectController {
                 }
             }
         });
+        this.domain.clearData();
     }
     clearComponents(){
         this.componentDetails.partNumber = null;
