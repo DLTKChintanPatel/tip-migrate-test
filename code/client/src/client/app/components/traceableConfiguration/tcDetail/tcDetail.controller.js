@@ -771,25 +771,25 @@ class TcDetailController extends TraceableConfigurationController {
     rowUpdating(e){
          $log.info('rowUpdating:e', e);
          this.stopNav = true;
-         //if (e.newData.llSerialNumber){
-             e.newData.llSerialNumber = E.newData.llSerialNumber ? angular.uppercase(e.newData.llSerialNumber : '');
+         if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== ""){
+             e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
-         //}
-         //if (e.newData.heatCode){
-             e.newData.heatCode = e.newData.heatCode ? angular.uppercase(e.newData.heatCode) : '';
+         }
+         if (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== ""){
+             e.newData.heatCode = angular.uppercase(e.newData.heatCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
-         //}
-         //if (e.newData.lotCode){
-             e.newData.lotCode = e.newData.lotCode ? angular.uppercase(e.newData.lotCode) : '';
+         }
+         if (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== ""){
+             e.newData.lotCode = angular.uppercase(e.newData.lotCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
-         //}
-         if (e.newData.llPartNumber){
+         }
+         if (e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== ""){
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
              if(!e.oldData.isInserted){
@@ -811,25 +811,15 @@ class TcDetailController extends TraceableConfigurationController {
                         $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);
                         let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.oldData.id);
                         $("#gridContainer").dxDataGrid('instance').editCell(row, 'llPartNumber');
-                        //$("#gridContainer").dxDataGrid('instance').cellValue(row, 'llPartNumber', '');
-                        
-                        // this sort of works     
-                        //     let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey( $("#gridContainer").dxDataGrid('instance').getSelectedRowKeys());
-                        //     let cell = $("#gridContainer").dxDataGrid('instance').getCellElement(row, 4);           
-                        //     $("#gridContainer").dxDataGrid('instance').focus(cell);
-                    
                     } 
                     
                 });
          }
-         if (e.newData.llRefDesignator){
+         if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== ""){
              e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }             
-         }
-         if (this.lowerConfigurationList.find(f => f.llPartNumber === e.oldData.llPartNumber)) {
-            this.lowerConfigurationList.find(f => f.llPartNumber === e.oldData.llPartNumber).isModified = e.oldData.isModified;
          }
     }
     
@@ -937,7 +927,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
-            //these are called in parallel
+            //these are called in parrallel
             this.tcDetailService.getTcSetup(this.$stateParams.data)
                 .then(data => {
                     this.substWorkOrder = data.substWorkOrder;
