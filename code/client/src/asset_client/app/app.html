@@ -206,7 +206,7 @@
                                  <div class="changePWDModal">
                                     <label for="txtConfirmPassword" ng-attr-title="{{vm.vari[0].CONFIRM_PASSWORD }}"><div class="fixed-length" style="width: 120px;">Confirm new password</div></label>
                                     <input ng-model ="vm.confirmpassword" ng-required="true" type="password" class="form-control" id="txtConfirmPassword" maxlength="24" style="width:200px">
-                                    <span ng-show="vm.newpassword != vm.confirmpassword"  ng-attr-title="{{vm.vari[0].REQUIRED_MUST_MATCH_NEW_PASSWORD }}" class="help-block">Required, must match new password</span>
+                                    <span ng-show="vm.newpassword != vm.confirmpassword"  ng-attr-title="{{vm.vari[0].REQUIRED_MUST_MATCH_NEW_PASSWORD }}" class="help-block">{{vm.vari[0].NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD }}</span>
                                 </div>
                                 <span ng-show="vm.frcPasswordChange == true" style="display:block;color:red">Please change your password in order to continue.</span>
                                 <span style="display:block;color:red">{{vm.error}}</span>

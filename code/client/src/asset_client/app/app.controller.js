@@ -357,8 +357,8 @@ class AppController extends ComponentController {
              
              this.dataService.changePassword(userInfo).then(result =>{
                  let message = result.data.message;
-                 console.log(this.message);
-                 if(this.message == "success"){
+                 console.log(message);
+                 if(message == "SUCCESS"){
                      this.frcPasswordChange = false;
                      angular.element('#changePassword').modal('hide');
                      angular.element('#successUpdate').modal('show');
@@ -368,33 +368,10 @@ class AppController extends ComponentController {
                      this.confirmpassword="";
                  }
                  else{
-                     if(message == "1"){
-                         //get the error message from the lang file
-                         //does not match
-                         this.error = "Invalid LoginId and Password";//"Password is empty";
+                     let messageMap = this.vari[0];
+                     if(message){
+                         this.error =  messageMap[message];
                      }
-                     else if (message == "2"){
-                         this.error = "Invalid LoginId and Password";//"Passwords does not match";
-                     }
-                     else if (message == "3"){
-                         this.error = "Invalid LoginId and Password";//"Password is same as current one";
-                     }
-                    else if (message == "4"){
-                         this.error = "Invalid LoginId and Password";//"Less than required length";
-                     }
-                    else if (message == "5"){
-                         this.error = "Invalid LoginId and Password";//"Same as Alias";
-                     }
-                    else if (message == "6"){
-                         this.error = "Invalid LoginId and Password";//"One of the old passwords";
-                     }
-                    else if(message == "7"){
-                          this.error = "Invalid LoginId and Password";//"Constrains does not satisfy";
-                    }
-                    else{
-                        this.error = message;
-                    }
-
                  }
              });
          }
