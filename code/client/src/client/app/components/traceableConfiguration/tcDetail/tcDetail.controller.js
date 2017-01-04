@@ -777,7 +777,7 @@ class TcDetailController extends TraceableConfigurationController {
                 e.oldData.isModified = true;
             }
          }
-         if (e.newData.heatCode) || e.newData.heatCode === "" && e.oldData.heatCode !== ""){
+         if (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== ""){
              e.newData.heatCode = angular.uppercase(e.newData.heatCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
