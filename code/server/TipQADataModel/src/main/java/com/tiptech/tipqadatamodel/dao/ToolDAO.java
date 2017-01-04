@@ -149,7 +149,7 @@ public class ToolDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             GtMasterHist gtMasterHist = new GtMasterHist();
-            ConvertUtils.register(new BigDecimalConverter(null), java.math.BigDecimal.class);
+//            ConvertUtils.register(new BigDecimalConverter(null), java.math.BigDecimal.class);
             BeanUtils.copyProperties(gtMasterHist, gtMaster);
             session.saveOrUpdate(gtMaster);
             session.save(gtMasterHist);
