@@ -247,11 +247,10 @@ class IpnccriteriaselectController extends NonConformanceController {
                     serials = lodash.uniq(serials);
                 }                                      
                 row.serials = serials;
-//debugger;
                 uniqueCriteriaList.push(row);                     
             }             
         });
-//debugger;
+
         $log.info('GenerateNC, unique Criteria selected: ', uniqueCriteriaList);
         if (this.ipRecordData.ipTypeObj.critInstToNc === 'T') {
             //Get instructions for each unique criteria.
@@ -293,7 +292,6 @@ class IpnccriteriaselectController extends NonConformanceController {
     createNC(uniqueCriteriaList, instructionsList){
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
-// debugger;
         if (this.isSerialized && this.entryStateParams.allCriteriaUsed && this.entryStateParams.allCriteriaProcessed) {
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
