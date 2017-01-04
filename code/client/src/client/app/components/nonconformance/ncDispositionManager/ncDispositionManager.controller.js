@@ -799,8 +799,8 @@ class NcDispositionManagerController extends NonConformanceController {
         this.ncDispositionManagerService.process(this.ncData)
             .then(response => {
                 if (response.message) {
-                    let message = response.message;
-                    angular.element('#userMessage').modal('show');
+                    this.errorMessage = response.message;
+                    angular.element('#errorMess').modal('show');
                 } else {
                     this.unlockNC();
                     this.navBack();
