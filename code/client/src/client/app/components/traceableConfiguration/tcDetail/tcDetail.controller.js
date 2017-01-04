@@ -771,24 +771,24 @@ class TcDetailController extends TraceableConfigurationController {
     rowUpdating(e){
          $log.info('rowUpdating:e', e);
          this.stopNav = true;
-         if (e.newData.llSerialNumber){
-             e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+         //if (e.newData.llSerialNumber){
+             e.newData.llSerialNumber = E.newData.llSerialNumber ? angular.uppercase(e.newData.llSerialNumber : '');
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
-         }
-         if (e.newData.heatCode){
-             e.newData.heatCode = angular.uppercase(e.newData.heatCode);
+         //}
+         //if (e.newData.heatCode){
+             e.newData.heatCode = e.newData.heatCode ? angular.uppercase(e.newData.heatCode) : '';
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
-         }
-         if (e.newData.lotCode){
-             e.newData.lotCode = angular.uppercase(e.newData.lotCode);
+         //}
+         //if (e.newData.lotCode){
+             e.newData.lotCode = e.newData.lotCode ? angular.uppercase(e.newData.lotCode) : '';
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
-         }
+         //}
          if (e.newData.llPartNumber){
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
