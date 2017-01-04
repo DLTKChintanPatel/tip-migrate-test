@@ -114,5 +114,22 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         long componentId = zNextIdComponentId.getNextId();
         return componentId;
     }
+
+    public String checkWOasLotCode(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
+        sql.append("order by BUSINESS_UNIT_REV desc) \n");
+        sql.append("where rownum = 1 \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+        
+        List<String> workOrderAsLotCode = query.list();
+        String flagValue = (workOrderAsLotCode.size() > 0) ? workOrderAsLotCode.get(0): null;
+        return flagValue;
+        
+    }
     
 }

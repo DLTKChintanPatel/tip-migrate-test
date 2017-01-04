@@ -13,12 +13,16 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
 public class WOStatusDAO extends BaseDAO{
+    
+    @Autowired
+    private TraceableConfigurationListDAO traceableConfigurationListDAO;
     
     final static Logger logger = LogManager.getLogger(WOStatusDAO.class);
     
@@ -186,6 +190,13 @@ public class WOStatusDAO extends BaseDAO{
         Boolean isSerailized = (serials == null) ? false: true;
         if (businessUnit == null || orderNum == null){
             return response;//Malformed input.
+        }
+        
+        if(serials == null){
+            String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(businessUnit);
+            if(workOrderAsLotCode.equals("F")){
+                return response;
+            }
         }
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);

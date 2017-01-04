@@ -81,6 +81,8 @@ public class TraceableConfigurationListService {
         String orderNum = request.getOrderNum();
         List<String> serialsList = request.getSerials();
         Boolean isSerialized = request.getIsSerialized();
+        
+        
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) {
             businessUnit = null;
@@ -90,6 +92,13 @@ public class TraceableConfigurationListService {
         }
         if ("".equals(orderNum)) {
             orderNum = null;
+        }
+        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+        if(serialsList.size() == 0 || serialsList == null){
+            String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(businessUnit);
+            if(workOrderAsLotCode.equals("F")){
+                throw new IllegalStateException("Unsupported : Workorder as Lotcode parameter is turned OFF. Instead it should be ON");
+            }
         }
         //Convert serialsList to string format expected by DAO:
         String serials = null;
@@ -104,7 +113,7 @@ public class TraceableConfigurationListService {
             }
             serials = serialsBuf.toString();
         }        
-        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+        
         response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials,isSerialized));
         return response;
     }
