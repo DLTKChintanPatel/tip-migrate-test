@@ -1601,11 +1601,14 @@ public class NonconformanceService {
             saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
             BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
             fetched.setNcQtyNc(ncQty);
-            nonconformanceDAO.updateNonconformance(fetched);
         }
         
         //mwi 6/6/2016 #31965 - update the IP Transact and IP Result data - for serialized records
         ncResponse.setNcsn(fetched.getNcsn());
+        fetched.setOperationCode(params.getOperationCode());
+        fetched.setStepOrder(Long.parseLong(params.getStepOrder()));
+        fetched.setStepOrderSub(Long.parseLong(params.getStepOrderSub()));
+        nonconformanceDAO.updateNonconformance(fetched);
         updateIpForNewNc(ncResponse, params);
                 
         return true;               
