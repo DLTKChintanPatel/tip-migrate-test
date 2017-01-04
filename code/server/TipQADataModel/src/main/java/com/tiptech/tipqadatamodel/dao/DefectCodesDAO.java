@@ -75,7 +75,7 @@ public class DefectCodesDAO {
         sql.append("WHERE BUSINESS_UNIT = :businessUnit and APPLIES_TO_SN = 'T'\n");
         if("T".equals(snSetup.getUseOperationToDefectRel())){
                 sql.append(" AND DEFECT_CODE IN (  \n");
-                sql.append("     SELECT DEFECT_CODE   \n");
+                sql.append("     SELECT DEFECTCODE   \n");
                 sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
                 sql.append("     WHERE OPERATION_CODE = :operationCode\n");
                 sql.append("       AND BUSINESS_UNIT = :businessUnit)  \n");            
