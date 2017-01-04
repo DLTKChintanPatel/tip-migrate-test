@@ -151,12 +151,32 @@ public class TestInspectValidateService{
             }
         }
 
+        List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
+        if (isSuccessful) {
+            if ("F".equals(snSetup.getDisableCompDetails())) {
+            TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
+                if (!validateDTO.getIsSuccessful()) {
+                    message.append(validateDTO.getMessage());
+                    isSuccessful = false;
+                }
+            }
+        }
+
+        if (isSuccessful) {
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            if (("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
+                message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). ");
+                if ("P".equals(snSetup.getToolNumbersEntered())) {
+                  isSuccessful = false;
+                }
+            }
+        }
+        
         // Perform some checks only if it's a failure/defect
         if(isSuccessful && !requestDTO.isIsPass()){
             if(isNull(requestDTO.getComponents())){
                 throw new IllegalArgumentException(objToString(requestDTO, TestInspectValidationRequestDTO.class));
             }
-            List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
             TestInspectValidationDTO resultComp = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
 
             if (!resultComp.getIsSuccessful()) {
@@ -198,26 +218,6 @@ public class TestInspectValidateService{
             }
 
             if (isSuccessful) {
-                if ("F".equals(snSetup.getDisableCompDetails())) {
-                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
-                    if (!validateDTO.getIsSuccessful()) {
-                        message.append(validateDTO.getMessage());
-                        isSuccessful = false;
-                    }
-                }
-            }
-
-            if (isSuccessful) {
-                GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-                if (("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
-                    message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). ");
-                    if ("P".equals(snSetup.getToolNumbersEntered())) {
-                      isSuccessful = false;
-                    }
-                }
-            }
-
-            if (isSuccessful) {
                 response.setValidated(true);
                 if(message.length() > 0){
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -225,14 +225,14 @@ public class TestInspectValidateService{
                     response.setAskToContinue(true);
                 }
             }
-            else{
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage(message.toString());
-            }
         }
         if(isSuccessful){
             response.setValidated(true);
+        } else {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(message.toString());
         }
+        
         return response;
     }
 
