@@ -10,8 +10,10 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.tcdata = this.traceConfig.getTcData();   
         
         this.serialNumber = this.tcdata.ulSerialNumber;
+        this.noSerial = this.serialNumber? false:true;
         this.operation = this.tcdata.ulOperation;
         this.partNumber = this.tcdata.ulPartNumber
+        this.lotCode = this.tcdata.ulLotCode;
         this.isIncludeNonconformances = false;
         this.gridData = null;
         this.gridConfiguration = this.getGridConfiguration();
