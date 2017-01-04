@@ -875,7 +875,7 @@ public class NonconformanceService {
         NcType anNcType = setupNcType(responseDTO);
        
         NcApprovalResultListDTO ncApprovalResultListDTO = nonconformanceDAO.getNcApprovals(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit(), anNcType.getTypeCode(), "T".equals(anNcType.getEnableApprovalRelation()));
-        if (!ncApprovalResultListDTO.getNcApprovalResultList().isEmpty() & "T".equals(anNcType.getBypassStatusWa())){
+        if (ncApprovalResultListDTO.getNcApprovalResultList().isEmpty() & "T".equals(anNcType.getBypassStatusWa())){
             response = false;
         } else {
             responseDTO.setMessage("Processing to status WA is not supported.  Processing has been canceled.");
