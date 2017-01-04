@@ -32,7 +32,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
-import java.util.Set;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -72,6 +71,7 @@ public class DeviceApprovalService {
     private Boolean exceptionsFound = false;
     private Boolean removeFailChainChildRecs = false;
     private Boolean useAltOpDeviceApproval = false;
+    private Boolean showAllNcViewConfig = false;
 
     private static boolean nullOrEmpty(String s) {
         return s == null || s.isEmpty();
@@ -113,7 +113,7 @@ public class DeviceApprovalService {
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
         DeviceApprovalRequestDTO snUpperRequest = new DeviceApprovalRequestDTO();
         BeanUtils.copyProperties(snUpperRequest, aRequest);
-        SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false);
+        SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false, snSetup);
         String approvalStatus = ((aRequest.getApproved()) ? "T" : "F");
         String checkStatus = ((aRequest.getApproved()) ? "F" : "T");
         if (oldSnUpperLevel != null){
@@ -165,7 +165,7 @@ public class DeviceApprovalService {
         logger.log(Level.DEBUG, aRequest);
 
         String businessUnit = aRequest.getBusinessUnit();
-        SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false);
+        SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false, snSetup);
         exceptionsFound = false;
         indentLevel = 1;
 
@@ -238,6 +238,7 @@ public class DeviceApprovalService {
             useAltOpDeviceApproval = Objects.equals(snSetup.getUseAltOpDeviceApproval(), "T");
             useDeviceHistoryOnly = Objects.equals(Boolean.TRUE, aRequest.getUseDeviceHistoryRecordsOnly());
             showFullReport = Objects.equals(Boolean.FALSE, aRequest.getCheckException());
+            showAllNcViewConfig = Objects.equals(snSetup.getShowAllNcViewConfig(), "T");
 
             logger.log(Level.DEBUG, "Load Device History");
             List<String> resultHist = loadDeviceHistory(snUpperLevel, null, aRequest);
@@ -387,7 +388,7 @@ public class DeviceApprovalService {
             newRequest.setLotCode(newSnLowerLevel.getLotCode());
             newRequest.setTraceCode(newSnLowerLevel.getTraceCode());
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
-            lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true);
+            lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
             if (lowerUpperLevel == null) {
                 lowerUpperLevel = convertLowerToUpper(newSnLowerLevel);
@@ -499,7 +500,7 @@ public class DeviceApprovalService {
         String result;
 
         // Similar to where we call:  TSnReports.FillNcSerialData
-        List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, snUniquePartSerial);
+        List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, snUniquePartSerial, showAllNcViewConfig);
         for (DeviceApprovalNonconformDTO nonconform : nonconformList){
             sbMsg.setLength(0);
             serialAllocAtWcl = false;

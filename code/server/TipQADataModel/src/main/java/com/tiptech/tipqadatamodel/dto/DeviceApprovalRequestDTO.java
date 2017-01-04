@@ -20,6 +20,13 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
     private Boolean useDeviceHistoryRecordsOnly;
     private Boolean isSerialised;
 
+    public DeviceApprovalRequestDTO() {
+        this.checkException = false;
+        this.useDeviceHistoryRecordsOnly = false;
+        this.isSerialised = false;
+        this.masterBusinessUnit = "";
+    }
+    
     public String getLoginId() {
         return loginId;
     }

@@ -26,9 +26,30 @@ public class DeviceApprovalNonconformDTO {
      private String workOrder;
      private Long stepOrder;
      private Long stepOrderSub;
-     private String ncOpenNotUnique;             
+     private String ncOpenNotUnique;
      private String autoAllocateSnAtWcl;
-     
+
+    public DeviceApprovalNonconformDTO(Object[] queryResult){
+        this.ncsn = ((BigDecimal) queryResult[0]).longValue();
+        this.operationCode = (String) queryResult[1];
+        if (queryResult[2] != null) {
+            this.stepOrder = ((BigDecimal) queryResult[2]).longValue();
+        }
+        if (queryResult[3] != null) {
+            this.stepOrderSub = ((BigDecimal) queryResult[3]).longValue();
+        }
+        this.ncType = ((String) queryResult[4]);
+        this.ncTypeRev = ((BigDecimal) queryResult[5]).longValue();
+        this.workOrder = ((String) queryResult[6]);
+        this.ncDateCls = ((Date) queryResult[7]);
+        this.ncPn = ((String) queryResult[8]);
+        this.ncnumber = ((String) queryResult[9]);
+        this.ncStatus = ((String) queryResult[10]);
+        this.ncWhoResp = ((String) queryResult[11]);
+        this.businessUnit = ((String) queryResult[12]);
+        this.autoAllocateSnAtWcl = ((String) queryResult[13]);
+        this.ncOpenNotUnique = "F";
+    }
 
     public long getNcsn() {
         return ncsn;
@@ -41,7 +62,7 @@ public class DeviceApprovalNonconformDTO {
     public void setNcsn(BigDecimal ncsn){
         this.ncsn = ncsn.longValue();
     }
-        
+
     public String getNcPn() {
         return ncPn;
     }
@@ -85,7 +106,7 @@ public class DeviceApprovalNonconformDTO {
     public void setNcTypeRev(BigDecimal ncTypeRev){
         this.ncTypeRev = ncTypeRev.longValue();
     }
-        
+
     public String getNcWhoResp() {
         return ncWhoResp;
     }
@@ -137,7 +158,7 @@ public class DeviceApprovalNonconformDTO {
     public void setStepOrder(BigDecimal stepOrder){
         this.stepOrder = stepOrder.longValue();
     }
-        
+
     public Long getStepOrderSub() {
         return stepOrderSub;
     }
@@ -145,7 +166,7 @@ public class DeviceApprovalNonconformDTO {
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
-    
+
     public void setStepOrderSub(BigDecimal stepOrderSub){
         this.stepOrderSub = stepOrderSub.longValue();
     }
@@ -157,7 +178,7 @@ public class DeviceApprovalNonconformDTO {
     public void setNcOpenNotUnique(String ncOpenNotUnique) {
         this.ncOpenNotUnique = ncOpenNotUnique;
     }
-        
+
     public void setNcOpenNotUnique(char ncOpenNotUnique) {
         this.ncOpenNotUnique = String.valueOf(ncOpenNotUnique);
     }
