@@ -421,9 +421,9 @@ class IpDetailService {
     }
 
     //mwi 6/6/2016 #31965 - get the nc list information for any open NCs associated to the inspection
-    getOpenNcData(ipsn, businessUnit){
+    getOpenNcData(orderNum, serialNumber, businessUnit){
         var deferred = this.$q.defer();
-        this.dataService.getOpenNcData(ipsn, businessUnit).then(response => {
+        this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
             deferred.resolve(response.data);
         });
         return deferred.promise;

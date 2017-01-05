@@ -76,7 +76,7 @@ class DataService {
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
-        //if (api === '/testInspect/saveTestInspect')
+        //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
@@ -599,9 +599,10 @@ class DataService {
     }
 
     //mwi 6/6/2016 #31965 - returns a list of open Nonconformances linked to the inspection
-    getOpenNcData(ipsn, businessUnit) {
+    getOpenNcData(orderNum, serialNumber, businessUnit) {
         const request = new NonconformanceListRequestDto();
-        request.ipsn = ipsn;
+        request.orderNum = orderNum;
+        request.serialNumber = serialNumber;
         request.businessUnit = businessUnit;
         request.masterBusinessUnit = this.getUser().getUserData()['masterBusinessUnit'];
 
@@ -618,13 +619,16 @@ class DataService {
     }
 
     //mwi 6/6/2016 #31965    
-    appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements) {
+    appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub) {
         const params = {
             ncnumber: ncNumber,
             businessUnit: businessUnit,
             modLinkSn: ipsn,
             defects: defects,
-            traceableElements: traceableElements
+            traceableElements: traceableElements,
+            operationCode: operationCode, 
+            stepOrder: stepOrder, 
+            stepOrderSub: stepOrderSub
         };
         return this.doPut('appendToNonconformance', params, true);
     }

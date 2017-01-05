@@ -481,10 +481,11 @@ class IpinspectiondetailController extends IpInspectionController{
         this.getAvailableNcCriteria(); //mwi 6/6/2016 #31965 - added a new method so the functionality could be called from multiple places
         $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
         if(this.failedCriteria.length > 0){
-            //mwi 6/6/2016 #31965 - if we have failed criteria and a nonconformance exists, check to see if it is open.
-            //If so, prompt the user to update the existing NC.  If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
-            if(this.ncExists){
-                this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
+            //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
+            //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
+            // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
+            if(this.isSerialized && this.serialList.length === 1){
+                this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
                     if(result.nonconformanceList.length > 0){
                         this.openNcData = result.nonconformanceList;
                         this.promptForNcCreation("complete");
@@ -524,6 +525,9 @@ class IpinspectiondetailController extends IpInspectionController{
             saveInspectionRowRequestDTO: null,
             failedCriteria: this.failedCriteria,
             ipRecordData: {
+                operationCode: this.data.operation,
+                stepOrder: this.data.stepOrder,
+                stepOrderSub: this.data.subStepOrder,
                 serialList: this.data.serialList,
                 isSerialized: this.isSerialized,
                 lotQty: this.data.lotQty,
@@ -2540,14 +2544,14 @@ class IpinspectiondetailController extends IpInspectionController{
             })      
         }, 250);
     }
-    //mwi 6/6/2016 #31965 - if the user is saving the inspection and chooses to create a nonconformance, if an NC is associated to the 
-    //inspection get the information for any open NCs and prompt the user to select on to add the failed criteria to.
-    //If there are no associated NCs then just open the ipnccriteriaselect screen so the user can create a new nonconformance.     
+    //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
+    //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
+    // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.   
     clickCreateNcQuestionOk() {
         $log.info("clickCreateNcQuestionOk");
         angular.element('#CreateNcQuestion').modal('hide');
-        if(this.ncExists){
-          this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
+        if(this.isSerialized && this.serialList.length === 1){
+          this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
               if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                    this.openNcData = result.nonconformanceList;
                    this.promptForNcCreation("save");    
