@@ -153,7 +153,7 @@ public class TestInspectValidateService{
 
         List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
         if (isSuccessful) {
-            if ("F".equals(snSetup.getDisableCompDetails())) {
+            if ("F".equals(snSetup.getDisableCompDetails()) && !requestDTO.isIsPass()) {
             TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
                 if (!validateDTO.getIsSuccessful()) {
                     message.append(validateDTO.getMessage());
