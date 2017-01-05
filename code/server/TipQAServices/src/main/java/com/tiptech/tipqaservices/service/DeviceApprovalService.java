@@ -487,7 +487,7 @@ public class DeviceApprovalService {
         return resultList;
     }
 
-    private List<String> checkNonconforms(SnUpperLevel snUpperLevel) throws SQLException {
+    public List<String> checkNonconforms(SnUpperLevel snUpperLevel) throws SQLException {
         if (isNull(snUpperLevel)){
             throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
         }

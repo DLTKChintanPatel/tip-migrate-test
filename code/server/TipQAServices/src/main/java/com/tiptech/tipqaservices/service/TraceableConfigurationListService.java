@@ -1,7 +1,6 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -15,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -26,17 +26,16 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 
 import java.util.List;
-import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 
@@ -61,7 +60,7 @@ public class TraceableConfigurationListService {
     private SecurityDAO securityDAO;
 
     @Autowired
-    private DeviceApprovalDAO deviceApprovalDAO;
+    private DeviceApprovalService deviceApprovalService;
 
     @Autowired
     private MemosDAO memosDAO;
@@ -421,4 +420,27 @@ public class TraceableConfigurationListService {
         }
         return response;
     }
+    
+    public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
+        SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);        
+        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel);
+        return resultList;
+    }
+    
+    public SnUpperLevel convertLowerConfigToSnUpper(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) {
+        if (isNull(lowerRec)) {
+            throw new IllegalArgumentException(objToString(lowerRec, TraceableConfigurationListRequestDTO.class));
+        }
+
+        SnUpperLevel snUpperLevel = new SnUpperLevel();
+        snUpperLevel.setBusinessUnit(requestDTO.getBusinessUnit());
+        snUpperLevel.setUlPartNumber(lowerRec.getLlPartNumber());
+        snUpperLevel.setUlSerialNumber(lowerRec.getLlSerialNumber());
+        snUpperLevel.setUlsn(lowerRec.getLlUlsn());
+        snUpperLevel.setUlLotCode(lowerRec.getLotCode());        
+        snUpperLevel.setUlHeatCode(lowerRec.getHeatCode());        
+        snUpperLevel.setDeviceApproved(null);
+
+        return snUpperLevel;
+    }   
 }
