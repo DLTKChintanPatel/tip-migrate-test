@@ -803,6 +803,7 @@ class TestInspectCreateController extends TestInspectController {
                 }
             }
         });
+        // clear the data in the domain for the next new test/inspection
         this.domain.clearData();
     }
     clearComponents(){
