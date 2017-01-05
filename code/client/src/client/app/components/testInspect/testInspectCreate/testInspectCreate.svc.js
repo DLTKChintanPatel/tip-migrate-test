@@ -56,10 +56,10 @@ class testInspectCreateService {
 
                 // Adding a value field to hold the input values for the custom popup screen.
                 if (result.data.operationCustomPopup && result.data.operationCustomPopup.numericFields) {
-                    result.data.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; })
+                    result.data.operationCustomPopup.numericFields.forEach(function (item) { item.value = ''; })
                 }
                 if (result.data.operationCustomPopup && result.data.operationCustomPopup.textFields) {
-                    result.data.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
+                    result.data.operationCustomPopup.textFields.forEach(function (item) { item.value = ''; })
                 }
 
                 domain.addData(result.data);

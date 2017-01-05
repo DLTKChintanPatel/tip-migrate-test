@@ -609,7 +609,6 @@ class TestInspectCreateController extends TestInspectController {
             ncsn: this.dataObject.ncsn,
             workCenter: "",
             specialInstructions: this.dataObject.specialInstructions,
-            operationCustomPopupDTO: customPopupData,
             snDefectPopupDTO: this.dataObject.tIPopup,
             isFailChain: this.dataObject.isFailChain,
             needsFailChain: this.needsFailChain,
