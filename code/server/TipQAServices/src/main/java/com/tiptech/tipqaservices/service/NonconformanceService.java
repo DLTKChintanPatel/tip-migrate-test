@@ -907,8 +907,8 @@ public class NonconformanceService {
                 String businessUnit = aNonconformance.getBusinessUnit();
                 String whoModified = aNonconformance.getWhoModified();
                 long ncLetterOrd = nonconformanceDispositionManagerDAO.getNcLetterOrd(ncsn, ncLetter, lineNumber, businessUnit);
-                    
-                nonconformanceDispositionManagerDAO.insertNcLineCls(ncsn, ncLetter, lineNumber, businessUnit, whoModified, ncLetterOrd);       
+
+                nonconformanceDispositionManagerDAO.insertNcLineCls(ncsn, ncLetter, lineNumber, businessUnit, whoModified, ncLetterOrd);
             }
         }
         

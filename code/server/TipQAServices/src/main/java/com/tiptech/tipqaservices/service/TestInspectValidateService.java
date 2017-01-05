@@ -140,8 +140,8 @@ public class TestInspectValidateService{
             }
         }
 
-// Now for each requestDTO.serialNum we need to see if it's scrapped
-        if(isSuccessful){
+        // Now for each requestDTO.serialNum we need to see if it's scrapped
+        if(isSuccessful && (requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty())){
             for(String aSerialNum : requestDTO.getSelectedSerials()){
                 Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
                 if(isScrap){
@@ -153,8 +153,8 @@ public class TestInspectValidateService{
 
         List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
         if (isSuccessful) {
-            if ("F".equals(snSetup.getDisableCompDetails()) && !requestDTO.isIsPass()) {
-            TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
+            if ("F".equals(snSetup.getDisableCompDetails())) {
+                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass());
                 if (!validateDTO.getIsSuccessful()) {
                     message.append(validateDTO.getMessage());
                     isSuccessful = false;
@@ -172,24 +172,17 @@ public class TestInspectValidateService{
             }
         }
         
+        if (isSuccessful) {
+            if ("T".equals(snSetup.getShowInspectionPartRev()) && isNullorEmpty(requestDTO.getInspectionPartRev())) {
+                isSuccessful = false;
+                message.append("Please enter a valid Inspection Part Revision before continuing");
+            }
+        } 
+        
         // Perform some checks only if it's a failure/defect
         if(isSuccessful && !requestDTO.isIsPass()){
-            if(isNull(requestDTO.getComponents())){
-                throw new IllegalArgumentException(objToString(requestDTO, TestInspectValidationRequestDTO.class));
-            }
-            TestInspectValidationDTO resultComp = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList);
-
-            if (!resultComp.getIsSuccessful()) {
-                message.append(resultComp.getMessage());
-                isSuccessful = false;
-            }
-            
-            if (!resultComp.getIsSuccessful()) {
-                message.append(resultComp.getMessage());
-                isSuccessful = false;
-            }
-
-            if(isSuccessful){
+            //Check for failure NCs only if we have serial numbers. 
+            if(isSuccessful && (requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty())){
                 TestInspectValidationDTO resultNC = checkFailureNc(requestDTO.getPartNumber(), requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getSelectedSerials(), requestDTO.getComponents(), defectCodeList);
                 // if any of the NC checks failed, don't perform any further validations as we cannot continue
                 if(!resultNC.getIsSuccessful()){
@@ -200,34 +193,14 @@ public class TestInspectValidateService{
                 }
                 message.append(resultNC.getMessage());
             }
-
-            if (isSuccessful) {
-                if ("T".equals(snSetup.getShowInspectionPartRev()) && isNullorEmpty(requestDTO.getInspectionPartRev())) {
-                    isSuccessful = false;
-                    message.append("Please enter a valid Inspection Part Revision before continuing");
-                }
-            }
-
-            if (isSuccessful) { 
-                ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());  
-                ResultAndMessage resultPair = validationService.validatePart(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), validation);
-                if (!resultPair.isSuccessful) {
-                      message.append(resultPair.message);
-                      isSuccessful = false;
-                }
-            }
-
-            if (isSuccessful) {
-                response.setValidated(true);
-                if(message.length() > 0){
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    response.setMessage(message.toString());
-                    response.setAskToContinue(true);
-                }
-            }
         }
         if(isSuccessful){
             response.setValidated(true);
+            if(message.length() > 0){
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage(message.toString());
+                response.setAskToContinue(true);
+            }
         } else {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(message.toString());
@@ -520,7 +493,7 @@ public class TestInspectValidateService{
         return result;
     }
    
-    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList) {
+    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList, boolean isFailure) {
         if (isNull(components)){
             throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
         }
@@ -537,7 +510,7 @@ public class TestInspectValidateService{
         }  
 
         for (TestInspectComponentsDTO component : components) {
-            if (("0".equals(component.getDefectCode())) || ("".equals(component.getDefectCode()))) {
+            if (isFailure && (("0".equals(component.getDefectCode())) || ("".equals(component.getDefectCode())))) {
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage("Defect Code 0 (Zero) cannot be used with a Fail");
                 return responseDTO;

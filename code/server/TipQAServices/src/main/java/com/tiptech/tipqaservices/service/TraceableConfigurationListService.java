@@ -93,7 +93,7 @@ public class TraceableConfigurationListService {
             orderNum = null;
         }
         TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
-        if(serialsList.size() == 0 || serialsList == null){
+        if(serialsList == null || serialsList.isEmpty()){
             String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(businessUnit);
             if(workOrderAsLotCode.equals("F")){
                 throw new IllegalStateException("Unsupported : Workorder as Lotcode parameter is turned OFF. Instead it should be ON");
