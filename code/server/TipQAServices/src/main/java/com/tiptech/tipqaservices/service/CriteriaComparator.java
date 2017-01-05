@@ -20,18 +20,17 @@ public class CriteriaComparator implements Comparator<InspectionCriteriaDTO>, Se
         if (isNull(c2) || isNull(c2.getCritGroupOrder()) || isNull(c2.getCritCodeOrder()) || isNull(c2.getCritCode()) || isNull(c2.getCritSN())){
             throw new IllegalArgumentException(DebugUtility.objToString(c2, InspectionCriteriaDTO.class));
         }
-        int value1 = c1.getCritGroupOrder().compareTo(c2.getCritGroupOrder());
-        if (value1 == 0) {
-            int value2 = c1.getCritCodeOrder().compareTo(c2.getCritCodeOrder());
-            if (value2 == 0) {
-                int value3 = c1.getCritCode().compareTo(c2.getCritCode());
-                if (value3 == 0) {
-                    return c1.getCritSN().compareTo(c2.getCritSN());
-                } else
-                    return value3;                
-            } else
-                return value2;
+        int result = c1.getCritGroupOrder().compareTo(c2.getCritGroupOrder());
+        if (result == 0) {
+            result = c1.getCritCodeOrder().compareTo(c2.getCritCodeOrder());
+            if (result == 0) {
+                result = c1.getCritCode().compareTo(c2.getCritCode());
+                if (result == 0) {
+                    result = c1.getCritSN().compareTo(c2.getCritSN());
+                }
+            }
         }
-        return value1;
+        return result;
     }
+   
 }

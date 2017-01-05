@@ -140,7 +140,7 @@ public class InspectionService {
     private ContractDAO contractDAO;    
 
     final static Logger logger = LogManager.getLogger(InspectionService.class);
-
+    long displayNum = 1;
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         if (isNull(inspectionListingRequestDTO.getSecurityGroups()) || isNull(inspectionListingRequestDTO.getConsolidatedSecurityGroup())){
             throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
@@ -151,7 +151,7 @@ public class InspectionService {
         inspectionResponseDTO.setMessage("");
         
         IpType ipTypeDBObj = null;
-
+        
         IpPwadmin ipPwadmin = securityDAO.getIpPwadmin(inspectionListingRequestDTO.getSecurityGroups(), inspectionListingRequestDTO.getBusinessUnit());
         inspectionResponseDTO.setIpPwadmin(ipPwadmin);
         if (ipPwadmin == null) {
@@ -445,7 +445,8 @@ public class InspectionService {
          4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
          */
         long numRows = 1;
-        long displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == 0) ? 1 : inputInspectionCriteriaDTO.getRowOrder());
+//        displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == 0) ? 1 : inputInspectionCriteriaDTO.getRowOrder());
+        displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == null) ? inputInspectionCriteriaDTO.getRowOrder() : displayNum);
         long sampleSize = ((inputInspectionCriteriaDTO.getSampleSize() == 0) ? 1 : inputInspectionCriteriaDTO.getSampleSize());
         
         boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0));
@@ -793,7 +794,6 @@ public class InspectionService {
                 inspectionCriteriaDTO.setRowOrder(rowOrder++);
                 long sampleSize = inspectionCriteriaDTO.getSampleSize() == 0 ? 1 : inspectionCriteriaDTO.getSampleSize();
                 List<String> serials = new ArrayList();
-                Collections.sort(serials);
                 if ("T".equalsIgnoreCase(ipType.getRequireSerialMeasurements())
                         && (inspectionResponseDTO.getSerialList().size() == 1
                         || ((inspectionResponseDTO.getSerialList().size() > 1) && (lotQty.compareTo(Long.valueOf(sampleSize)) == 0)))) {
@@ -801,6 +801,7 @@ public class InspectionService {
                         serials.add(sn.getSerialNum());
                     }
                 }
+                Collections.sort(serials);
                 List<InspectionSaveCritDTO> inspSaveCritDTO = generateRequiredMeasurementRows(inspectionCriteriaDTO, serials, inspectionResponseDTO.getIpsn());
                 if(inspSaveCritDTO != null && inspSaveCritDTO.size() > 0){
                     criteriaAndMeasurementCombinedList.addAll(inspSaveCritDTO);
