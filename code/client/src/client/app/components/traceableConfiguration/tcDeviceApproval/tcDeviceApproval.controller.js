@@ -9,9 +9,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
         this.tcdata = this.traceConfig.getTcData();     
         this.tcDetailService = tcDetailService;   
         this.exceptionTxt = '';
-        this.ulLotCode = dataService.getUser().getUserData().ulLotCode;
-        this.tcdata.ulLotCode = this.ulLotCode;
-        this.tcdata.isSerialized = dataService.getUser().getUserData().isSerialised; 
+        this.tcdata.isSerialized = this.tcdata.ulSerialNumber? true:false; 
         this.useDeviceHistoryRecordsOnly = this.tcdata.useDevHistRecsOnly === 'T'; //JPC 5/3/16 ID#32538
         this.deviceApproved = this.tcdata.deviceApproved === 'T';
         this.approveDeviceHistoryButtonDisabled = !this.deviceApproved; //If approved then enable it so it can be disapproved. 
@@ -45,12 +43,13 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             serialNumber: this.tcdata.ulSerialNumber,
             dateCode: null,
             heatCode: null, 
-            lotCode: this.tcdata.isSerialized? null : this.ulLotCode, 
+            lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode, 
             traceCode: null,
             checkException: true,
             useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly,
             isSerialised : this.tcdata.isSerialized            
         };
+        console.log(param);
         this.tcDetailService.getCheckDeviceApproval(param).then(response =>{
             // private Boolean deviceHistoryExists;
             // private Boolean deviceApproved;
@@ -74,7 +73,7 @@ class TcDeviceApprovalController extends TraceableConfigurationController {
             serialNumber: this.tcdata.ulSerialNumber,
             dateCode: null,
             heatCode: null, 
-            lotCode: this.tcdata.isSerialized? null : this.ulLotCode, 
+            lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode, 
             traceCode: null,
             approved: !this.deviceApproved            
         };       
