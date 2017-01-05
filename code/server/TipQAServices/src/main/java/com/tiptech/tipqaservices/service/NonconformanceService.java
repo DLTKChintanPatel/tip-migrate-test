@@ -355,7 +355,7 @@ public class NonconformanceService {
         }
                 
         ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
-        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
+        ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), ""));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
@@ -1373,15 +1373,12 @@ public class NonconformanceService {
         
     }
     //mwi 6/6/2016 #31965 - added currentLineLetter and currentLines
-    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, String currentLineLetter, List<NcLineDTO> currentLines) {
+    private List<NcLineDTO> getNcLines(List<DefectDTO> defects, String aBusinessUnit, String currentLineLetter) {
         if (isNull(defects)){
             throw new IllegalArgumentException(DebugUtility.objToString(defects, List.class));
         }
         List<NcLineDTO> nclines = new ArrayList();
-        //mwi 6/6/2016 #31965 - if we have existing NC lines, use them as the nclines array
-        if(!isNull(currentLines)){
-            nclines = currentLines;
-        }
+
         String ncLetter = "";
         //mwi 6/6/2016 #31965 - if we have existing NC lines, set the ncLetter equal to the existing NC line letter
         if(!isNullorEmpty(currentLineLetter)){
@@ -1592,13 +1589,16 @@ public class NonconformanceService {
         Nonconform fetched = nonconformanceDAO.getNonconformance(ncNumber, businessUnit);
         List<NcLineDTO> nclines = getNclineDTOs(fetched.getNcsn(), fetched.getBusinessUnit());
         String currentLineLetter = nonconformanceDAO.getCurrentLineLetter(fetched.getNcsn(), fetched.getBusinessUnit());
-        ncResponse.setNcline(getNcLines(params.getDefects(), businessUnit, currentLineLetter, nclines));
+        List<NcLineDTO> newNcLines = getNcLines(params.getDefects(), businessUnit, currentLineLetter);
+        nclines.addAll(newNcLines);
+        ncResponse.setNcline(nclines);
         //mwi 6/6/2016 #31965 - create and save the NC Line data
         saveNcLines(ncResponse.getNcline(), fetched.getNcsn(), userInfo.getLoginId(), businessUnit);
         
         if("T".equals(fetched.getNcSerials())){
-            //mwi 6/6/2016 #31965 - save new serial numbers and update the NC Qty for serialized records 
-            saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
+            //#34018 Create new serialMaster and persist the serialCreate records to the database. 
+            appendTraceableElements(newNcLines, params.getTraceableElements(), fetched.getNcsn());
+            //update the NC Qty for serialized records 
             BigDecimal ncQty = new BigDecimal(nonconformanceDAO.getNcSerialMasterCount(fetched.getNcsn(), businessUnit));
             fetched.setNcQtyNc(ncQty);
         }
@@ -1608,13 +1608,17 @@ public class NonconformanceService {
         fetched.setOperationCode(params.getOperationCode());
         fetched.setStepOrder(Long.parseLong(params.getStepOrder()));
         fetched.setStepOrderSub(Long.parseLong(params.getStepOrderSub()));
+        fetched.setHoldOperationCode(params.getOperationCode());
+        fetched.setHoldStepOrder(Long.parseLong(params.getStepOrder()));
+        fetched.setHoldStepOrderSub(Long.parseLong(params.getStepOrderSub()));
         nonconformanceDAO.updateNonconformance(fetched);
         updateIpForNewNc(ncResponse, params);
                 
         return true;               
     }
-    //mwi 6/6/2016 #31965 - created method
-    private void saveTraceableElements(List<TraceableElementDTO> elements, long ncsn) throws Exception {       
+     
+    //mwi 6/6/2016 #31965 - created method, added serialCreate generation for 34018
+    private void appendTraceableElements(List<NcLineDTO> nclines, List<TraceableElementDTO> elements, long ncsn) throws Exception {       
         if (isNull(elements)){
             throw new IllegalArgumentException(DebugUtility.objToString(elements, List.class));
         }
@@ -1632,10 +1636,34 @@ public class NonconformanceService {
                 serialRecord.setQuantity(element.getQuantity());
             
                 nonconformanceDAO.saveNcSerialMaster(serialRecord);
-            }
-            
+            }            
+            element.setTransactSn(serialRecord.getNcTransactSn());
         }
+        
+        Map<String, TraceableElementDTO> serialMasters = new HashMap();
+       
+        elements.forEach((element) -> {
+            serialMasters.put(element.getSerialNumber(), element);
+        });
+        
+        for (NcLineDTO ncline: nclines) {
+            for (String sn: ncline.getSerials()) {                 
+                TraceableElementDTO element = serialMasters.get(sn);
+                NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncline.getNcLetter(), element.getTransactSn(), element.getBusinessUnit());
+                
+                if (isNull(record)) {
+                    record = new NcSerialCreate();
+                    record.setBusinessUnit(element.getBusinessUnit());
+                    record.setNcsn(ncsn);
+                    record.setNcTransactSn(element.getTransactSn());
+                    record.setQuantity(element.getQuantity());
+                    record.setNcLetter(ncline.getNcLetter());
+                    nonconformanceDAO.saveNcSerialCreate(record);
+                }
+            }
+        }        
     }
+    
     //jpc 6/6/2016 #31965 - new method
     public void setNCEscalationInfo(NcType ncType, Nonconform nonconform) throws SQLException {
         if (isNull(nonconform)){
