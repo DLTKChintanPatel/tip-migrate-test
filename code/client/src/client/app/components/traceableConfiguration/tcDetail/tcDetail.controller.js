@@ -547,6 +547,13 @@ class TcDetailController extends TraceableConfigurationController {
                         });                        
                     }
                 }
+
+                if (cont && (result.message) && (result.messageType == "ERROR")) {
+                    cont = false;
+                    this.warningMessage = "Cannot Complete this Configuration: " + result.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                
                 deferred.resolve(cont);
             });
         } else {

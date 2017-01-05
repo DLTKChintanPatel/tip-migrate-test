@@ -36,24 +36,28 @@ class TcListController extends TraceableConfigurationController {
                 $log.info('TcListController::hasMoreThanOne() ', hasMoreThanOne);
                 let dataToAddToDomain = {};
                 dataToAddToDomain = this.results.tclist;
+                if(this.results.message){
+                    $log.info('Looks like an exception occured during TcList request', this.results.message);
+                    this.$state.go('error', { data: this.results.message });
+                }else{
+                    //add the ipdata
+                    this.traceConfig.addTcData(this.results);
+                    $log.info('tc traceConfig in list', this.traceConfig.getTcData());
 
-                //add the ipdata
-                this.traceConfig.addTcData(this.results);
-                $log.info('tc traceConfig in list', this.traceConfig.getTcData());
-
-                if (this.results.tclist) {
-                    if (hasMoreThanOne) {
-                        //selecting row!
-                        //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
-                        $log.info('selecting row ', this.results.tclist[0]);
-                        $("#gridContainer").dxDataGrid('instance').selectRows(this.results.tclist[0]);
-                    }
-                    else {
-                        if (this.results.tclist.length > 0) {
-                            $log.info('only one row, navigate to detail screen.');
-                            this.navToTcDetail(this.results.tclist[0]);
-                        } else {
-                            $log.info('No records returned from the server, staying on list view');
+                    if (this.results.tclist) {
+                        if (hasMoreThanOne) {
+                            //selecting row!
+                            //TODO: why doesn't this work? Is it because the view hasn't actually rendered yet because this is the initial dataSource load???
+                            $log.info('selecting row ', this.results.tclist[0]);
+                            $("#gridContainer").dxDataGrid('instance').selectRows(this.results.tclist[0]);
+                        }
+                        else {
+                            if (this.results.tclist.length > 0) {
+                                $log.info('only one row, navigate to detail screen.');
+                                this.navToTcDetail(this.results.tclist[0]);
+                            } else {
+                                $log.info('No records returned from the server, staying on list view');
+                            }
                         }
                     }
                 }
@@ -159,7 +163,7 @@ class TcListController extends TraceableConfigurationController {
             this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
         } else {
             if (this.fromState) {
-                $log.info('navBackTo – ' + this.fromState);
+                $log.info('navBackTo ï¿½ ' + this.fromState);
                 this.$state.go(this.fromState);
             }
         }
