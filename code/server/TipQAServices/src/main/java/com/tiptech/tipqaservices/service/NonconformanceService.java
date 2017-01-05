@@ -1774,5 +1774,18 @@ public class NonconformanceService {
              
         return response;
     }
+    
+    /**
+     * This method prepares the NCLine model from disposition to move to close state.  
+     * The logic is to :
+     *      Load records from NCLINE_D and NCLINE_CLS tables ordering by NC_LETTER_ORD, LINE_NUMBER.
+     *      NCLINE_D serials (table: NC_SERIAL_DISP) are not filtered on line and letter as we 
+     *      move from NCLINE_D record to record.
+     *      NCLINE_CLS serials (table: NC_SERIAL_CLS) are filtered by line and letter for each 
+     *      NCLINE_CLS record traversed.
+     */
+    public void prepareNCLineDispositionDetailsToMoveToClose() {
+        
+    }
 }
                 
