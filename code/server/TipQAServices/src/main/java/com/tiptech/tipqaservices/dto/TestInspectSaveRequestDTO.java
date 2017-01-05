@@ -11,7 +11,6 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private Long ncsn;
     private String workCenter;
     private List<SpecInstructionsDTO> specialInstructions;
-    private OperationCustomPopupDTO operationCustomPopupDTO;
     private SnDefectPopupDTO snDefectPopupDTO;
     private BigDecimal inspectionQty;
     private long attachmentGrp;
@@ -53,14 +52,6 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
 
     public void setSpecialInstructions(List<SpecInstructionsDTO> specialInstructions) {
         this.specialInstructions = specialInstructions;
-    }
-
-    public OperationCustomPopupDTO getOperationCustomPopupDTO() {
-        return operationCustomPopupDTO;
-    }
-
-    public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO) {
-        this.operationCustomPopupDTO = operationCustomPopupDTO;
     }
 
     public SnDefectPopupDTO getSnDefectPopupDTO() {
