@@ -1,6 +1,7 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class NcApprovalResultDTO {
@@ -19,17 +20,17 @@ public class NcApprovalResultDTO {
     private String forceLoginidUse;
 
     public NcApprovalResultDTO(Object[] queryResult){
-        this.ncApprovalsPk = (Long)queryResult[0];
-        this.ncType = (String)queryResult[1];
-        this.approvalGroup = (String)queryResult[2];
-        this.disposition = (String)queryResult[3];
-        this.asmntOrder = (Long)queryResult[4];
-        this.applyToWa = (String)queryResult[5];
-        this.applyToPopup = (String)queryResult[6];
-        this.businessUnit = (String)queryResult[7];
-        this.locateCode = (String)queryResult[8];
-        this.dateModified = (Date)queryResult[9];
-        this.whoModified = (String)queryResult[10];
+        this.ncApprovalsPk = (queryResult[10] != null) ? ((BigDecimal)queryResult[10]).longValue() : 0;
+        this.ncType = (String)queryResult[0];
+        this.approvalGroup = (String)queryResult[1];
+        this.disposition = (String)queryResult[2];
+        this.asmntOrder = (queryResult[3] != null) ? ((BigDecimal)queryResult[3]).longValue() : 0;
+        this.applyToWa = (String)queryResult[4];
+        this.applyToPopup = (String)queryResult[5];
+        this.businessUnit = (String)queryResult[6];
+        this.locateCode = (String)queryResult[7];
+        this.dateModified = (Date)queryResult[8];
+        this.whoModified = (String)queryResult[9];
         this.forceLoginidUse = (String)queryResult[11];
     }
     
