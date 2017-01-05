@@ -622,7 +622,7 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                if (e.row.data.llComponentBomConfigId) {
                     e.cancel = true;                    
                 }
                 $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
@@ -634,7 +634,7 @@ class TcDetailController extends TraceableConfigurationController {
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
                 if(!this.noSerial){
-                    if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    if (e.row.data.llComponentBomConfigId) {
                         e.cancel = true;                    
                     }
                 }
@@ -648,7 +648,7 @@ class TcDetailController extends TraceableConfigurationController {
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
                 if(!this.noSerial){
-                    if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                    if (e.row.data.llComponentBomConfigId) {
                         e.cancel = true;                    
                     }
                 }
