@@ -1,27 +1,34 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
 import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
+import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +59,15 @@ public class TestInspectSaveService {
 
     @Autowired
     MemoService memoService;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;    
+
+    @Autowired
+    private ToolDAO toolDAO;
+
+    @Autowired
+    DateUtils dateUtils;    
     
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
@@ -174,10 +190,45 @@ public class TestInspectSaveService {
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
         }
         
+        Date dateUsed = dateUtils.getCurrentDBDate();
+        String userDept = "";
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(requestDTO.getLoginId(), requestDTO.getLoginId());
+        if(!isNull(acIdsBum)) {
+            userDept = acIdsBum.getDeptNum();
+        }              
+        
+        
         for (SnTransSnDTO snTransSnDTO : procResponse.getSnTransSnDTOList() ) {
             if (!isNull(requestDTO.getToolNums()) && (requestDTO.getToolNums().size() > 0)) {
+                SnTransHistTools snTransHistTools = new SnTransHistTools();
+                snTransHistTools.setSnsn(snTransSnDTO.getSnTransHistSn());
+                snTransHistTools.setBusinessUnit(requestDTO.getBusinessUnit());                
+
+                RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
+                req.setModuleSn(snTransSnDTO.getSnTransHistSn());
+                req.setWhoModified(requestDTO.getLoginId());
+                req.setLoginid(requestDTO.getLoginId());                
+                req.setBusinessUnit(requestDTO.getBusinessUnit());
+                req.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
+                req.setWorkOrder(requestDTO.getWorkOrder());
+                req.setPartNumber(requestDTO.getPartNumber());
+                req.setOperation(requestDTO.getOperationCode());
+//                req.setFactoryCode(requestDTO.getFactoryCode());
+//                req.setLocationCode(requestDTO.getLocation());
+                req.setWorkCenter(requestDTO.getWorkCenter());
+//                req.setProgramCode(ipInspection.getProgramCode());
+//                req.setProject(ipInspection.getProject());
+                req.setStepOrder(requestDTO.getStepOrder());
+                req.setStepOrderSub(requestDTO.getStepOrderSub());
+                req.setDeptNumber(userDept);
+                req.setDateUsed(dateUsed);
+                
                 for (String toolNum : requestDTO.getToolNums()) {
-                    toolUsageService.updateToolUsageSN(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), toolNum);
+                    snTransHistTools.setToolNum(toolNum);
+                    toolDAO.saveToolUsage(snTransHistTools);
+                    
+                    req.setToolNum(toolNum);
+                    toolUsageService.updateToolUsageSN(req);
                 }
             }
             

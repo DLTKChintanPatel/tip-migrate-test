@@ -70,12 +70,13 @@ public class ToolUsageService {
         return null;
     }
 
-    public void updateToolUsageSN(Long snsn, String businessUnit, String toolNumber) throws Exception {
-        SnTransHistTools snTransHistTools = new SnTransHistTools();
-        snTransHistTools.setSnsn(snsn);
-        snTransHistTools.setBusinessUnit(businessUnit);
-        snTransHistTools.setToolNum(toolNumber);
-        toolDAO.saveToolUsage(snTransHistTools);
+    public void updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
+        
+        req.setModule("SN");
+        update(ToolUpdateType.Inspection, req);            
     }
     
     //mob 11/6/2016 #32049

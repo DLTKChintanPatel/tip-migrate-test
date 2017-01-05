@@ -104,16 +104,6 @@ public class DeviceApprovalDAO {
         return snLowerLevel;
     }
 
-//SELECT ncsn, operation_code, step_order, step_order_sub, nc_type, nc_type_rev, work_order, nc_date_cls, nc_pn, ncnumber, nc_status,
-//nc_who_resp, business_unit from nonconform n
-//where (ncsn in (select ncsn from nc_serial_master nsm
-//   where (nsm.sn = 'SN-0664-0102') and (nsm.business_unit = n.business_unit)))
-//and (business_unit = 'DEM')
-//and (nc_status <> 'VD');
-//
-// If
-//  and (nc_pn = 'TQA-SN');
-
     public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
@@ -153,7 +143,7 @@ public class DeviceApprovalDAO {
 
             resultList.stream().map((nonconform) -> {
                 DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
-                responseDTO.setNcOpenNotUnique("T");
+                responseDTO.setNcOpenNotUnique("F");
                 return responseDTO;
             }).forEach((responseDTO) -> {
                 responseList.add(responseDTO);
@@ -178,7 +168,7 @@ public class DeviceApprovalDAO {
             
             resultList.stream().map((nonconform) -> {
                 DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
-                responseDTO.setNcOpenNotUnique("T");
+                responseDTO.setNcOpenNotUnique("F");
                 return responseDTO;
             }).forEach((responseDTO) -> {
                 responseList.add(responseDTO);
@@ -187,17 +177,7 @@ public class DeviceApprovalDAO {
 
         if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
             if (!nullOrEmpty(snUpperLevel.getUlReceiverNumber())) {
-                sql.setLength(0);
-                sql.append(baseSql);
-                sql.append("and nc_pn = :NC_PN ");
-                sql.append("and nc_rec_num = :NC_REC_NUM ");
-                query = session.createSQLQuery(sql.toString());
-                query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-                query.setParameter("NC_STATUS", "VD");
-                query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
-                query.setParameter("NC_REC_NUM", snUpperLevel.getUlReceiverNumber());
-                resultList = query.list();
-
+                resultList = getNcByReceiver(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
                     responseDTO.setNcOpenNotUnique("T");
@@ -208,20 +188,7 @@ public class DeviceApprovalDAO {
             }
 
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
-                sql.setLength(0);
-                sql.append(baseSql);
-                sql.append("and nc_pn = :NC_PN ");                
-                sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
-                sql.append("  where (nsm.lot_code = :LOT_CODE) ");
-                sql.append("    and (nsm.business_unit = n.business_unit))) ");
-
-                query = session.createSQLQuery(sql.toString());
-                query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-                query.setParameter("NC_STATUS", "VD");
-                query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
-                query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
-                resultList = query.list();
-
+                resultList = getNcByLotCode(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
                     responseDTO.setNcOpenNotUnique("T");
@@ -232,20 +199,7 @@ public class DeviceApprovalDAO {
             }
 
             if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
-                sql.setLength(0);
-                sql.append(baseSql);
-                sql.append("and nc_pn = :NC_PN ");                
-                sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
-                sql.append("  where (nsm.date_code = :DATE_CODE) ");
-                sql.append("    and (nsm.business_unit = n.business_unit))) ");
-
-                query = session.createSQLQuery(sql.toString());
-                query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-                query.setParameter("NC_STATUS", "VD");
-                query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
-                query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
-                resultList = query.list();
-
+                resultList = getNcByDateCode(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
                     responseDTO.setNcOpenNotUnique("T");
@@ -255,21 +209,19 @@ public class DeviceApprovalDAO {
                 });
             }
             
-            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
-                sql.setLength(0);
-                sql.append(baseSql);
-                sql.append("and nc_pn = :NC_PN ");                
-                sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
-                sql.append("  where (nsm.date_code = :DATE_CODE) ");
-                sql.append("    and (nsm.business_unit = n.business_unit))) ");
-
-                query = session.createSQLQuery(sql.toString());
-                query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-                query.setParameter("NC_STATUS", "VD");
-                query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
-                query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
-                resultList = query.list();
-
+            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+                resultList = getNcByHeatCode(snUpperLevel, baseSql);
+                resultList.stream().map((nonconform) -> {
+                    DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
+                    responseDTO.setNcOpenNotUnique("T");
+                    return responseDTO;
+                }).forEach((responseDTO) -> {
+                    responseList.add(responseDTO);
+                });
+            }
+            
+            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+                resultList = getNcByTraceCode(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
                     responseDTO.setNcOpenNotUnique("T");
@@ -280,13 +232,98 @@ public class DeviceApprovalDAO {
             }            
         }
 
-        if (resultList == null) {
-            return responseList;
-        }
-
         return responseList;
     }
 
+    public List<Object[]> getNcByReceiver(SnUpperLevel snUpperLevel, String baseSql) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1000);
+
+        sql.setLength(0);
+        sql.append(baseSql);
+        sql.append("and nc_pn = :NC_PN ");
+        sql.append("and nc_rec_num = :NC_REC_NUM ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        query.setParameter("NC_STATUS", "VD");
+        query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
+        query.setParameter("NC_REC_NUM", snUpperLevel.getUlReceiverNumber());
+        return query.list();        
+    }
+    
+    public List<Object[]> getNcByLotCode(SnUpperLevel snUpperLevel, String baseSql) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1000);
+        
+        sql.setLength(0);
+        sql.append(baseSql);
+        sql.append("and nc_pn = :NC_PN ");                
+        sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
+        sql.append("  where (nsm.lot_code = :LOT_CODE) ");
+        sql.append("    and (nsm.business_unit = n.business_unit))) ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        query.setParameter("NC_STATUS", "VD");
+        query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
+        query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
+        return query.list();        
+    }  
+
+    public List<Object[]> getNcByDateCode(SnUpperLevel snUpperLevel, String baseSql) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1000);        
+        sql.setLength(0);
+        sql.append(baseSql);
+        sql.append("and nc_pn = :NC_PN ");                
+        sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
+        sql.append("  where (nsm.date_code = :DATE_CODE) ");
+        sql.append("    and (nsm.business_unit = n.business_unit))) ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        query.setParameter("NC_STATUS", "VD");
+        query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
+        query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
+        return query.list();        
+    }
+
+    public List<Object[]> getNcByHeatCode(SnUpperLevel snUpperLevel, String baseSql) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1000);
+        sql.setLength(0);
+        sql.append(baseSql);
+        sql.append("and nc_pn = :NC_PN ");                
+        sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
+        sql.append("  where (nsm.heat_code = :HEAT_CODE) ");
+        sql.append("    and (nsm.business_unit = n.business_unit))) ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        query.setParameter("NC_STATUS", "VD");
+        query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
+        query.setParameter("HEAT_CODE", snUpperLevel.getUlHeatCode());
+        return query.list();        
+    }
+
+    public List<Object[]> getNcByTraceCode(SnUpperLevel snUpperLevel, String baseSql) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1000);
+        sql.setLength(0);
+        sql.append(baseSql);
+        sql.append("and nc_pn = :NC_PN ");                
+        sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
+        sql.append("  where (nsm.trace_code = :TRACE_CODE) ");
+        sql.append("    and (nsm.business_unit = n.business_unit))) ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
+        query.setParameter("NC_STATUS", "VD");
+        query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
+        query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
+        return query.list();        
+    }
+    
     public Boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
