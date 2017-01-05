@@ -118,12 +118,11 @@ class TestInspectCreateController extends TestInspectController {
         if (data.selectedSerials && data.selectedSerials.length > 0) {
             this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
+            this.initSerialNumbersPopup(data);
         } else {
             this.inspQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
-
-        this.initSerialNumbersPopup(data);
 
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
@@ -534,6 +533,9 @@ class TestInspectCreateController extends TestInspectController {
                 this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
                 this.modalYesEvent = this.doCreateNC;
                 angular.element('#warningMessYesNo').modal('show');
+            } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');                
             } else {
                 this.doCreateNC();
             }
@@ -545,6 +547,28 @@ class TestInspectCreateController extends TestInspectController {
     }
     // End NC Create Functions
     //******************************************************************************************
+    getOperationCustomPopupUserData(){
+        let decimalFields = [];
+        let stringFields = [];
+        let decimalFieldsEnableStatus = [];
+        let stringFieldsEnableStatus = [];
+        if (this.dataObject.operationCustomPopup) {
+            if (this.dataObject.operationCustomPopup.numericFields) {
+                decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {return item.value;});
+                decimalFieldsEnableStatus = this.dataObject.operationCustomPopup.numericFields.map(item => {return item.enableStatus;});
+            }
+            if (this.dataObject.operationCustomPopup.textFields) {
+                stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {return item.value;});
+                stringFieldsEnableStatus = this.dataObject.operationCustomPopup.textFields.map(item => {return item.enableStatus;});
+            }
+        }
+        return {
+            decimalFields: decimalFields,
+            decimalFieldsEnableStatus: decimalFieldsEnableStatus,
+            stringFields: stringFields,
+            stringFieldsEnableStatus: stringFieldsEnableStatus
+        };
+    }
     setBaseParams(){
         let componentArr = this.dataObject.component;
         if (!this.isMultiple){
@@ -556,6 +580,9 @@ class TestInspectCreateController extends TestInspectController {
         this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); })
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
+        
+        let customPopupData = this.getOperationCustomPopupUserData();
+
         return {
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit,
@@ -569,23 +596,11 @@ class TestInspectCreateController extends TestInspectController {
             partNumber: this.partNumber,
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
-            toolNums: temp
+            toolNums: temp,
+            operationCustomPopupDTO: customPopupData
         };
     }
-    doTestInspectComplete(){
-        let decimalFields = [];
-        let stringFields = [];
-        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
-            decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {item.value;});
-        }
-        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
-            stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {item.value;});
-        }
-        let customPopupData = {
-                decimalFields: decimalFields,
-                stringFields: stringFields
-            };
-        
+    doTestInspectComplete(){       
         this.needsFailChain = (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain())
         
         let params = this.setBaseParams();
@@ -600,7 +615,6 @@ class TestInspectCreateController extends TestInspectController {
             needsFailChain: this.needsFailChain,
             failureSn: this.dataObject.failureSn,
             failureGrouping: this.dataObject.failureGrouping,
-
             attachmentGrp: this.dataObject.resultAttachmentGrp,
             isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
             resultsMemo: this.dataObject.resultRemarks,
@@ -622,6 +636,9 @@ class TestInspectCreateController extends TestInspectController {
                 this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
                 this.modalYesEvent = this.doTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
+            } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');
             } else {
                 this.doTestInspectComplete();
             }
