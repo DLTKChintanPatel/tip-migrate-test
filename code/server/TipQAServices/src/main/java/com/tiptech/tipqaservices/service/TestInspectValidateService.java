@@ -103,8 +103,8 @@ public class TestInspectValidateService{
             if(!isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields()) && !isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus())){
                 int size = requestDTO.getOperationCustomPopupDTO().getDecimalFields().size();
                 if(size == requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().size()){
-                    for(int i = 0; i < size && isSuccessful; i++){
-                        if(isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i)) && "R".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().get(i))){
+                    for(int i = 0; i < size && isSuccessful; i++){                        
+                        if((isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i)) || "".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().get(i))){
                             isSuccessful = false;
                             message.append("Missing required fields");
                         }
@@ -119,7 +119,7 @@ public class TestInspectValidateService{
                 int size = requestDTO.getOperationCustomPopupDTO().getStringFields().size();
                 if(size == requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().size()){
                     for(int i = 0; i < size && isSuccessful; i++){
-                        if(isNull(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i)) && "R".equals(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().get(i))){
+                        if((isNull(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i)) || "".equals(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().get(i))){
                             isSuccessful = false;
                             message.append("Missing required fields");
                         }
