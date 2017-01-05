@@ -34,7 +34,7 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
         cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if (serials != null) {
+        if (serials != null && !serials.isEmpty()) {
             cr.add(Restrictions.in("serialnum", serials));
         }
         cr.add(Restrictions.eq("RStatus", "A"));

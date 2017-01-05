@@ -124,8 +124,19 @@ public class SnProcService {
 //        }
                 
         try{
-            Boolean doOutbound = insertOutbound;
             long currHostTransPk = 0;
+            if(insertOutbound){
+                //Create G_HOST_TRANS record for this test/inspection.
+                currHostTransPk = insertOutBoundSnHeader(aRequest);  
+            }
+            //If the serial number array is null or empty, then fill it with one record where the serial number is empty string.
+            if (aRequest.getSerialnum() == null) {
+                List<String> serialList = new ArrayList();
+                serialList.add("");
+                aRequest.setSerialnum(serialList);
+            } else if (aRequest.getSerialnum().isEmpty()) {
+                aRequest.getSerialnum().add("");
+            }
             for(String serialnum : aRequest.getSerialnum()){
                 try {
                     snTransSnDTO = processSerialNumber(aRequest, serialnum);
@@ -151,12 +162,7 @@ public class SnProcService {
                         responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
                     }
                 }
-                // if it's the first serialnum in the list, and insertOutbound == true call insertOutBoundSnHeader
-                if(doOutbound == true){
-                    currHostTransPk = insertOutBoundSnHeader(aRequest);
-                    doOutbound = false;
-                }
-                if(insertOutbound == true){
+                if(insertOutbound && !"".equals(serialnum)){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
