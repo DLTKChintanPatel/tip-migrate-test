@@ -252,6 +252,9 @@ public class InspectionService {
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
+        
+        displayNum = 1;
+        
         if (isNull(inspectionResponseDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
         }
@@ -445,8 +448,6 @@ public class InspectionService {
          4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
          */
         long numRows = 1;
-//        displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == 0) ? 1 : inputInspectionCriteriaDTO.getRowOrder());
-        displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == null) ? inputInspectionCriteriaDTO.getRowOrder() : displayNum);
         long sampleSize = ((inputInspectionCriteriaDTO.getSampleSize() == 0) ? 1 : inputInspectionCriteriaDTO.getSampleSize());
         
         boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0));
