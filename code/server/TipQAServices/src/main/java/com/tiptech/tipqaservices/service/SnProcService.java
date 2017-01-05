@@ -568,6 +568,14 @@ public class SnProcService {
             snTransHist.setFailureSn(aRequest.getFailureSn());
             snTransHist.setFailureGrouping(aRequest.getFailureGrouping());
             snTransHist.setFailureParent(aRequest.getFailureParent());
+            
+            snTransHist.setComponent(aRequest.getComponentPart());
+            snTransHist.setDateCode(aRequest.getDateCode());
+            snTransHist.setHeatCode(aRequest.getHeatCode());
+            snTransHist.setLotCode(aRequest.getLotCode());
+            snTransHist.setTraceCode(aRequest.getTraceCode());
+            snTransHist.setOperresp(aRequest.getOperator());            
+            
             long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
             snTransHist.setTransHistMtsn(mtsn);
             long histSnsn = snProcDAO.saveSnTransHist(snTransHist);

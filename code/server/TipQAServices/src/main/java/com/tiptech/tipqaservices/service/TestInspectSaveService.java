@@ -89,7 +89,18 @@ public class TestInspectSaveService {
         setFailChainValues(requestDTO, responseDTO, snProcDTO); 
         SnProcResponseDTO procResponse;
 
-        if (requestDTO.isIsPass() == true) {
+        for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
+            if (requestDTO.isIsPass() == false) {
+                snProcDTO.setDefectCode(component.getDefectCode());
+                snProcDTO.setDefectQty(component.getDefectQty());
+            }
+            snProcDTO.setComponentPart(component.getPartNumber());
+            snProcDTO.setHeatCode(component.getHeatCode());
+            snProcDTO.setDateCode(component.getDateCode());
+            snProcDTO.setLotCode(component.getLotCode());
+            snProcDTO.setTraceCode(component.getTraceCode());
+            snProcDTO.setOperator(component.getOperatorResponsible());           
+            
             procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
             if (procResponse.isIsSuccess()) {
                 saveProcDetails(requestDTO, procResponse);
@@ -98,23 +109,35 @@ public class TestInspectSaveService {
                 responseDTO.setMessageType(procResponse.getMessageType());
                 return responseDTO;
             }
-        } else {
-            for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
-                snProcDTO.setDefectCode(component.getDefectCode());
-                snProcDTO.setDefectQty(component.getDefectQty());
-                snProcDTO.setComponentPart(component.getPartNumber());
-
-                procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
-                if (procResponse.isIsSuccess()) {
-                    saveProcDetails(requestDTO, procResponse);
-                } else {
-                    responseDTO.setMessage(procResponse.getMessage());
-                    responseDTO.setMessageType(procResponse.getMessageType());
-                    return responseDTO;
-                }
-                doOutbound = false;
-            }
+            doOutbound = false;
         }
+        
+//        if (requestDTO.isIsPass() == true) {
+//            procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
+//            if (procResponse.isIsSuccess()) {
+//                saveProcDetails(requestDTO, procResponse);
+//            } else {
+//                responseDTO.setMessage(procResponse.getMessage());
+//                responseDTO.setMessageType(procResponse.getMessageType());
+//                return responseDTO;
+//            }
+//        } else {
+//            for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
+//                snProcDTO.setDefectCode(component.getDefectCode());
+//                snProcDTO.setDefectQty(component.getDefectQty());
+//                snProcDTO.setComponentPart(component.getPartNumber());
+//
+//                procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
+//                if (procResponse.isIsSuccess()) {
+//                    saveProcDetails(requestDTO, procResponse);
+//                } else {
+//                    responseDTO.setMessage(procResponse.getMessage());
+//                    responseDTO.setMessageType(procResponse.getMessageType());
+//                    return responseDTO;
+//                }
+//                doOutbound = false;
+//            }
+//        }
         updateWoRoutingStep(requestDTO);
         return responseDTO;
     }
