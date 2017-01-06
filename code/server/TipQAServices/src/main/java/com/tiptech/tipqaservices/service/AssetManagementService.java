@@ -487,7 +487,7 @@ public class AssetManagementService {
             }
             gtToolUse.setToolUseInMtsn(mtsn);
         }
-
+        gtToolUse.setGtStatusCode(asset.getGtStatusCode()); 
         //shouldn't be null ever, but if so let's fail early.
         gtToolUse.setGtype(toolType);
         gtToolUse.setBusinessUnit(asset.getBusinessUnit());
