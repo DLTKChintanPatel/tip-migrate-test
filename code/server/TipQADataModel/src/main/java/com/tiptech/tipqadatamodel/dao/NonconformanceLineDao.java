@@ -24,11 +24,15 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
  * Data access Object for the Nonconformance line tables.
  */
+@Repository
+@Transactional
 public class NonconformanceLineDao extends BaseDAO {
 
     @Autowired
