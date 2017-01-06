@@ -72,7 +72,7 @@ public class TestInspectSaveService {
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
         TestInspectSaveResponseDTO responseDTO = new TestInspectSaveResponseDTO();
-        Boolean doOutbound = true;
+        Boolean doOutbound = !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record. 
 
         if(isNull(requestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
@@ -95,6 +95,9 @@ public class TestInspectSaveService {
                 snProcDTO.setDefectQty(component.getDefectQty());
             }
             snProcDTO.setComponentPart(component.getPartNumber());
+            snProcDTO.setDesignate(component.getRefDesignator());
+            snProcDTO.setCompVend(component.getSupplier());
+            snProcDTO.setSiteCode(component.getSiteCode());
             snProcDTO.setHeatCode(component.getHeatCode());
             snProcDTO.setDateCode(component.getDateCode());
             snProcDTO.setLotCode(component.getLotCode());
@@ -176,6 +179,9 @@ public class TestInspectSaveService {
         snProcDTO.setPartNumber(requestDTO.getPartNumber());
         snProcDTO.setPartRevision(requestDTO.getInspectionPartRev());
         snProcDTO.setOperator(requestDTO.getLoginId());
+        snProcDTO.setLoginId(requestDTO.getLoginId());
+        snProcDTO.setSnPopupType(requestDTO.getSnPopupType());
+        snProcDTO.setCustomPopupRevision(requestDTO.getCustomPopupRevision());       
         if (requestDTO.getSelectedSerials() == null) {
             snProcDTO.setDateCodeQuantity(Long.valueOf(1));
         } else {
@@ -379,6 +385,7 @@ public class TestInspectSaveService {
         snDefectPopup.setTestSet(popupDTO.getTestSet());
         snDefectPopup.setVib(popupDTO.getVib());
         snDefectPopup.setVoltage(popupDTO.getVoltage());
+        
     }
         
     public void saveSnTransSpecInstRel(long snsn, long snrev, String businessUnit, List<SpecInstructionsDTO> specialInstructions){

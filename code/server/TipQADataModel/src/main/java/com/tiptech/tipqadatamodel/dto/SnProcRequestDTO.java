@@ -25,6 +25,9 @@ public class SnProcRequestDTO extends BaseDTO {
     private String heatCode;
     private String dateCode;
     private String traceCode;
+    private String designate;
+    private String compVend;
+    private String siteCode;    
     private Long OpCodeRevision;
     private Long ncsn;
     private String ncnumber;
@@ -51,6 +54,9 @@ public class SnProcRequestDTO extends BaseDTO {
     private Long failureSn; 
     private Long failureGrouping; 
     private Long failureParent;
+    private String loginId;
+    private String snPopupType;
+    private Long customPopupRevision;
     
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList(); 
@@ -376,4 +382,52 @@ public class SnProcRequestDTO extends BaseDTO {
     public void setFailureParent(Long failureParent) {
         this.failureParent = failureParent;
     }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getDesignate() {
+        return designate;
+    }
+
+    public void setDesignate(String designate) {
+        this.designate = designate;
+    }
+
+    public String getCompVend() {
+        return compVend;
+    }
+
+    public void setCompVend(String compVend) {
+        this.compVend = compVend;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSnPopupType() {
+        return snPopupType;
+    }
+
+    public void setSnPopupType(String snPopupType) {
+        this.snPopupType = snPopupType;
+    }
+
+    public Long getCustomPopupRevision() {
+        return customPopupRevision;
+    }
+
+    public void setCustomPopupRevision(Long customPopupRevision) {
+        this.customPopupRevision = customPopupRevision;
+    }    
 }

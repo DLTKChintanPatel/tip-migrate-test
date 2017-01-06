@@ -21,6 +21,8 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private Long failureSn;
     private Long failureGrouping;
     private Long failureParent;
+    private String snPopupType;
+    private Long customPopupRevision;
     
     public String getLoginId() {
         return loginId;
@@ -133,5 +135,20 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     public void setFailureParent(Long failureParent) {
         this.failureParent = failureParent;
     }
-    
+
+    public String getSnPopupType() {
+        return snPopupType;
+    }
+
+    public void setSnPopupType(String snPopupType) {
+        this.snPopupType = snPopupType;
+    }
+
+    public Long getCustomPopupRevision() {
+        return customPopupRevision;
+    }
+
+    public void setCustomPopupRevision(Long customPopupRevision) {
+        this.customPopupRevision = customPopupRevision;
+    } 
 }

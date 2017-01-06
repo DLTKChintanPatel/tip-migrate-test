@@ -112,7 +112,7 @@ public class SnProcService {
     private Boolean activateOutSnAssignments;
     private Long currentSnsn;
 
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, Boolean insertOutbound) throws SQLException {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, Boolean insertOutbound) throws SQLException, Exception {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
@@ -147,6 +147,8 @@ public class SnProcService {
                     responseDTO.setMessage(ex.toString());
                     responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
                     java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+                    Exception exception = new Exception(ex);
+                    throw exception;                    
                 }
                 if(!snTransSnDTO.getIsSuccess()){
                     responseDTO.setIsSuccess(snTransSnDTO.getIsSuccess());
@@ -170,6 +172,8 @@ public class SnProcService {
             ex.printStackTrace();
             responseDTO.setMessage(ex.toString());
             java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            Exception exception = new Exception(ex);
+            throw exception;
         }
         return responseDTO;
     }
@@ -249,6 +253,7 @@ public class SnProcService {
         }
         String woHostOrg = "";
         if (activateOutboundTestInsp && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
+            java.sql.Date currentDBDate = dateUtils.getCurrentSQLDate(); 
             GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
             if (gWorkOrder != null) {
                 woHostOrg = gWorkOrder.getHostOrganization();
@@ -268,11 +273,9 @@ public class SnProcService {
             gHostTrans.setOpControlOsp("F");
             gHostTrans.setTranstat("R");
 //              gHostTrans.setInspId(ipsn);
-            gHostTrans.setDateModified(dateUtils.getCurrentSQLDate());
-//              if ("C".equals(aRequest.getInspStatus())) {
-//                  gHostTrans.setDateCompleted(dateCompleted);
-//              }
-            gHostTrans.setInspBy(aRequest.getOperator());
+            gHostTrans.setDateModified(currentDBDate);
+            gHostTrans.setDateCompleted(currentDBDate);
+            gHostTrans.setInspBy(aRequest.getLoginId());
 
             gHostTrans.setOrigLotQty(new BigDecimal(aRequest.getDateCodeQuantity()));
             gHostTrans.setQtyScrap(new BigDecimal(0L));
@@ -315,6 +318,9 @@ public class SnProcService {
         if (snTransCurr == null) {
             snTransCurr = new SnTransCurr();
             PropertyHelper.copyProperties(aRequest, snTransCurr);
+            snTransCurr.setSerialnum(serialNum);
+            snTransCurr.setOperator(aRequest.getLoginId());
+            snTransCurr.setLineQty(0L);
         }
 
         OperationStepDTO nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());
@@ -568,13 +574,18 @@ public class SnProcService {
             snTransHist.setFailureSn(aRequest.getFailureSn());
             snTransHist.setFailureGrouping(aRequest.getFailureGrouping());
             snTransHist.setFailureParent(aRequest.getFailureParent());
-            
+            snTransHist.setInspectPartRevision(aRequest.getPartRevision());
+            snTransHist.setSnPopupType(aRequest.getSnPopupType());
+            snTransHist.setCustomPopRevision(aRequest.getCustomPopupRevision());
             snTransHist.setComponent(aRequest.getComponentPart());
             snTransHist.setDateCode(aRequest.getDateCode());
             snTransHist.setHeatCode(aRequest.getHeatCode());
             snTransHist.setLotCode(aRequest.getLotCode());
             snTransHist.setTraceCode(aRequest.getTraceCode());
-            snTransHist.setOperresp(aRequest.getOperator());            
+            snTransHist.setOperresp(aRequest.getOperator());  
+            snTransHist.setDesignate(aRequest.getDesignate());
+            snTransHist.setCompvend(aRequest.getCompVend());
+            snTransHist.setSiteCode(aRequest.getSiteCode());
             
             long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
             snTransHist.setTransHistMtsn(mtsn);
