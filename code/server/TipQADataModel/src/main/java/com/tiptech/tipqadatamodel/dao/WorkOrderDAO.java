@@ -44,7 +44,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrderOperationSteps getGWorkOrderOperationStep(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit) {
-        GWorkOrderOperationSteps response;
+        GWorkOrderOperationSteps response = null;
         Session session = sessionFactory.getCurrentSession();
         //Build the query string:
         StringBuilder sql = new StringBuilder(512);
@@ -70,7 +70,9 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
         
         Object[] queryResponse = (Object[])query.uniqueResult();
-        response = new GWorkOrderOperationSteps(queryResponse);
+        if(queryResponse != null){
+            response = new GWorkOrderOperationSteps(queryResponse);
+        }
         
         return response;
     }
