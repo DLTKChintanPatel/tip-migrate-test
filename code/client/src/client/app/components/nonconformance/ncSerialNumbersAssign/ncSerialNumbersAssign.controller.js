@@ -22,7 +22,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
 
         if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
             this.onclickAllSerialNumbers();
-            this.clickSubmit(this.$state.current.name + this.$state.previousState.name);    
+            this.clickSubmit(''); //app.nonconformance.nclist');    
         }            
     } // end of constructor
     numberOfPages() {
