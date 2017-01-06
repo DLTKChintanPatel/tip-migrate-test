@@ -416,7 +416,7 @@ public class TestInspectSaveService {
             snProcDTO.setFailureSn(failureSn);
             responseDTO.setFailureGrouping(requestDTO.getFailureGrouping());
             snProcDTO.setFailureGrouping(requestDTO.getFailureGrouping());
-            snProcDTO.setFailureParent(requestDTO.getFailureSn());
+            snProcDTO.setFailureParent(requestDTO.getFailureParent());
         }
     }
 }
