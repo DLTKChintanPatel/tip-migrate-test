@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -67,7 +68,10 @@ public class TestInspectSaveService {
     private ToolDAO toolDAO;
 
     @Autowired
-    DateUtils dateUtils;    
+    DateUtils dateUtils;
+    
+    @Autowired
+    TestInspectDAO testInspectDAO;
     
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
@@ -368,6 +372,7 @@ public class TestInspectSaveService {
             customPopup.setField19(popupDTO.getStringFields().get(8));
             customPopup.setField20(popupDTO.getStringFields().get(9));
         }
+        testInspectDAO.saveSnCustomPopup(customPopup); 
     }
     
     public void saveSnDefectPopup(long snsn, String businessUnit, SnDefectPopupDTO popupDTO){
@@ -385,18 +390,20 @@ public class TestInspectSaveService {
         snDefectPopup.setTestSet(popupDTO.getTestSet());
         snDefectPopup.setVib(popupDTO.getVib());
         snDefectPopup.setVoltage(popupDTO.getVoltage());
-        
+        testInspectDAO.saveSnDefectPopup(snDefectPopup);
     }
         
     public void saveSnTransSpecInstRel(long snsn, long snrev, String businessUnit, List<SpecInstructionsDTO> specialInstructions){
-        SnTransSpecInstRel snTransSpecInstRel = new SnTransSpecInstRel();
+        SnTransSpecInstRel snTransSpecInstRel = null;
         for (SpecInstructionsDTO dto : specialInstructions){
+             snTransSpecInstRel = new SnTransSpecInstRel();
              snTransSpecInstRel.setSnsn(snsn);
              snTransSpecInstRel.setSnrev(snrev);
              snTransSpecInstRel.setBusinessUnit(businessUnit);
              snTransSpecInstRel.setSpecInstSn(dto.getSpecInstSn());
              snTransSpecInstRel.setSpecInstRev(dto.getSpecInstRev());
-        }    
+             testInspectDAO.saveSnTransSpecInstRel(snTransSpecInstRel); 
+        }
     }
     
     private void setFailChainValues(TestInspectSaveRequestDTO requestDTO, TestInspectSaveResponseDTO responseDTO, SnProcRequestDTO snProcDTO) {

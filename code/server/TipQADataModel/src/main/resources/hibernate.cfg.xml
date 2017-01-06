@@ -123,5 +123,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCritAttach.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcApprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GApprGroups.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomPopup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SnDefectPopup.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

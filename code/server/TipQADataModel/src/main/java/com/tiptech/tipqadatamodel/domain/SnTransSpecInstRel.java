@@ -1,6 +1,6 @@
 package com.tiptech.tipqadatamodel.domain;
 
-public class SnTransSpecInstRel{
+public class SnTransSpecInstRel implements java.io.Serializable{
     private long snTransSpecInstRelPk;
     private long snsn;
     private long snrev;

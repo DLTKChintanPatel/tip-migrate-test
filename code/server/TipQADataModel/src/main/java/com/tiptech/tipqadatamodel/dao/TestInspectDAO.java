@@ -1,6 +1,10 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
+import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.ComponentPartFromBOMDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
@@ -10,13 +14,14 @@ import static java.util.Objects.isNull;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Transactional
-public class TestInspectDAO {
+public class TestInspectDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -122,5 +127,65 @@ public class TestInspectDAO {
         query.setParameter("partNumber", partNumber);
         query.setParameter("businessUnit", businessUnit);
         return new SupplierSiteDTO((Object[]) query.uniqueResult());
+    }
+    
+    public void saveSnCustomPopup(SnCustomPopup customPopup){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(customPopup);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveSnDefectPopup(SnDefectPopup snDefectPopup){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(snDefectPopup);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveSnTransSpecInstRel(SnTransSpecInstRel snTransSpecInstRel){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(snTransSpecInstRel);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }
