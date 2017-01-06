@@ -18,7 +18,7 @@ public class NcSerialDataDTO {
     /**
      * NcSerialCls data
      */
-    private long ncSerialClsPk;
+    private long ncSerialPk;
     private long ncsn;
     private String ncLetter;
     private long lineNumber;
@@ -47,12 +47,12 @@ public class NcSerialDataDTO {
     }
 
     /* Getters and Setters */
-    public long getNcSerialClsPk() {
-        return ncSerialClsPk;
+    public long getNcSerialPk() {
+        return ncSerialPk;
     }
 
-    public void setNcSerialClsPk(long ncSerialClsPk) {
-        this.ncSerialClsPk = ncSerialClsPk;
+    public void setNcSerialClsPk(long ncSerialPk) {
+        this.ncSerialPk = ncSerialPk;
     }
 
     public long getNcsn() {
@@ -63,6 +63,10 @@ public class NcSerialDataDTO {
         this.ncsn = ncsn;
     }
 
+    public void setNcsn(BigDecimal ncsn) {
+        this.ncsn = ncsn.longValueExact();
+    }
+    
     public String getNcLetter() {
         return ncLetter;
     }
@@ -77,6 +81,10 @@ public class NcSerialDataDTO {
 
     public void setLineNumber(long lineNumber) {
         this.lineNumber = lineNumber;
+    }
+
+    public void setLineNumber(BigDecimal lineNumber) {
+        this.lineNumber = lineNumber.longValueExact();
     }
 
     public String getBusinessUnit() {
@@ -95,6 +103,10 @@ public class NcSerialDataDTO {
         this.ncTransactSn = ncTransactSn;
     }
 
+    public void setNcTransactSn(BigDecimal ncTransactSn) {
+        this.ncTransactSn = ncTransactSn.longValue();
+    }
+
     public BigDecimal getQuantity() {
         return quantity;
     }
@@ -109,6 +121,10 @@ public class NcSerialDataDTO {
 
     public void setNcSerialMasterPk(long ncSerialMasterPk) {
         this.ncSerialMasterPk = ncSerialMasterPk;
+    }
+
+    public void setNcSerialMasterPk(BigDecimal ncSerialMasterPk) {
+        this.ncSerialMasterPk = ncSerialMasterPk.longValueExact();
     }
 
     public String getSn() {
@@ -159,6 +175,10 @@ public class NcSerialDataDTO {
         this.modLinkTransactSn = modLinkTransactSn;
     }
 
+    public void setModLinkTransactSn(BigDecimal modLinkTransactSn) {
+        if (modLinkTransactSn != null) this.modLinkTransactSn = modLinkTransactSn.longValueExact();
+    }
+    
     public String getModLinkFrom() {
         return modLinkFrom;
     }

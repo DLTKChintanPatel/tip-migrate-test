@@ -16,8 +16,8 @@ import java.util.Date;
  */
 public class NcLineDataDTO {
 
-    /* NCLINE D data*/
-    private long nclineDPk;
+    /* NCLINE x data*/
+    private long nclinePk;
     private long ncsn;
     private String ncLetter;
     private long lineNumber;
@@ -61,14 +61,18 @@ public class NcLineDataDTO {
     }
     /* Getters and Setters */
 
-    public long getNclineDPk() {
-        return nclineDPk;
+    public long getNclinePk() {
+        return nclinePk;
     }
 
-    public void setNclineDPk(long nclineDPk) {
-        this.nclineDPk = nclineDPk;
+    public void setNclinePk(long nclinePk) {
+        this.nclinePk = nclinePk;
     }
 
+    public void setNclinePk(BigDecimal nclinePk) {
+        this.nclinePk = nclinePk.longValue();
+    }
+    
     public long getNcsn() {
         return ncsn;
     }
@@ -77,6 +81,10 @@ public class NcLineDataDTO {
         this.ncsn = ncsn;
     }
 
+    public void setNcsn(BigDecimal ncsn) {
+        this.ncsn = ncsn.longValue();
+    }
+    
     public String getNcLetter() {
         return ncLetter;
     }
@@ -93,6 +101,10 @@ public class NcLineDataDTO {
         this.lineNumber = lineNumber;
     }
 
+    public void setLineNumber(BigDecimal lineNumber) {
+        this.lineNumber = lineNumber.longValue();
+    }   
+    
     public String getCauseCode() {
         return causeCode;
     }
@@ -133,6 +145,10 @@ public class NcLineDataDTO {
         this.dispMtsn = dispMtsn;
     }
 
+    public void setDispMtsn(BigDecimal dispMtsn) {
+        if (dispMtsn != null) this.dispMtsn = dispMtsn.longValue();
+    }
+    
     public String getDresp() {
         return dresp;
     }
@@ -173,6 +189,10 @@ public class NcLineDataDTO {
         this.childDocNcsn = childDocNcsn;
     }
 
+    public void setChildDocNcsn(BigDecimal childDocNcsn) {
+        if (childDocNcsn != null) this.childDocNcsn = childDocNcsn.longValue();
+    }
+    
     public Long getNcLetterOrd() {
         return ncLetterOrd;
     }
@@ -181,6 +201,10 @@ public class NcLineDataDTO {
         this.ncLetterOrd = ncLetterOrd;
     }
 
+    public void setNcLetterOrd(BigDecimal ncLetterOrd) {
+        this.ncLetterOrd = ncLetterOrd.longValue();
+    }
+    
     public String getPopupComplete() {
         return popupComplete;
     }
@@ -195,6 +219,10 @@ public class NcLineDataDTO {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public void setAttachmentGrp(BigDecimal attachmentGrp) {
+        this.attachmentGrp = attachmentGrp.longValue();
     }
 
     public String getBusinessUnit() {
@@ -221,6 +249,10 @@ public class NcLineDataDTO {
         this.revision = revision;
     }
 
+    public void setRevision(BigDecimal revision) {
+        this.revision = revision.longValue();
+    }
+    
     public String getIsTextRevised() {
         return isTextRevised;
     }
@@ -285,6 +317,10 @@ public class NcLineDataDTO {
         this.investigationMtsn = investigationMtsn;
     }
 
+    public void setInvestigationMtsn(BigDecimal investigationMtsn) {
+        if (investigationMtsn != null) this.investigationMtsn = investigationMtsn.longValue();
+    }
+    
     public long getAttachmentGrpInvestigation() {
         return attachmentGrpInvestigation;
     }
@@ -293,6 +329,10 @@ public class NcLineDataDTO {
         this.attachmentGrpInvestigation = attachmentGrpInvestigation;
     }
 
+    public void setAttachmentGrpInvestigation(BigDecimal attachmentGrpInvestigation) {
+        this.attachmentGrpInvestigation = attachmentGrpInvestigation.longValue();
+    }
+    
     public String getIsInvestTextRevised() {
         return isInvestTextRevised;
     }
@@ -348,5 +388,4 @@ public class NcLineDataDTO {
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
     }
-
 }

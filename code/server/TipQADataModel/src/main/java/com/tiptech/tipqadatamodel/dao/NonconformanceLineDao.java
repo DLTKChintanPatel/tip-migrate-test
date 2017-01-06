@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -17,6 +18,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -50,15 +52,26 @@ public class NonconformanceLineDao extends BaseDAO {
                     "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
         }
 
-        StringBuilder queryBuff = new StringBuilder(200);
-        queryBuff.append(" SELECT NCLINE_D.*,");
+        StringBuilder queryBuff = new StringBuilder(500);
+        queryBuff.append(" SELECT ND.NCSN, ND.NC_LETTER, ND.LINE_NUMBER,");
+        queryBuff.append(" ND.CAUSE_CODE, ND.DISPOSITION, ND.LOGINID,");
+        queryBuff.append(" ND.LINE_QTY, ND.DISP_MTSN, ND.DRESP, ND.NDATE,");
+        queryBuff.append(" ND.DISP_PN, ND.DISP_PN_SN, ND.CHILD_DOC_NCSN, ND.NC_LETTER_ORD,");
+        queryBuff.append(" ND.POPUP_COMPLETE, ND.ATTACHMENT_GRP, ND.BUSINESS_UNIT,");
+        queryBuff.append(" COST_OF_QUALITY, ND.REVISION, ND.IS_TEXT_REVISED,");
+        queryBuff.append(" ND.ROUTE_CODE, ND.IS_POPUP_REVISED, ND.IS_ATTACHMENT_REVISED,");
+        queryBuff.append(" ND.DETAIL_TASK_PLAN_REQ, ND.IS_LETTER_DELETED, ND.REFERENCE_DESIGNATOR,");
+        queryBuff.append(" ND.INVESTIGATION_MTSN, ND.ATTACHMENT_GRP_INVESTIGATION,");
+        queryBuff.append(" ND.IS_INVEST_TEXT_REVISED, ND.IS_INVEST_ATTACHMENT_REVISED,");
+        queryBuff.append(" ND.SPLIT_TO_NCNUMBER, ND.NCLINE_D_PK, ND.SUBTIER_SUPPLIER,");
         queryBuff.append(" NONCONFORM.NCNUMBER, NONCONFORM.NC_WHO_RESP, NONCONFORM.NC_STATUS");
-        queryBuff.append(" WHERE (");
-        queryBuff.append(" (NCLINE_D.NCSN = :NCSN)");
-        queryBuff.append(" AND (NCLINE_D.BUSINESS_UNIT = :BUSINESS_UNIT)");
-        queryBuff.append(" AND (NCLINE_D.CHILD_DOC_NCSN = NONCONFORM.NCSN)");
-        queryBuff.append(" AND (NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)");
-        queryBuff.append(" ) ORDER BY NC_LETTER_ORD, LINE_NUMBER");
+        queryBuff.append(" FROM NCLINE_D ND, NONCONFORM");
+        queryBuff.append(" WHERE ");
+        queryBuff.append(" (ND.NCSN = :NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = :BUSINESS_UNIT)");
+        queryBuff.append(" AND (ND.NCSN = NONCONFORM.NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)");
+        queryBuff.append(" ORDER BY NC_LETTER_ORD, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
@@ -72,25 +85,25 @@ public class NonconformanceLineDao extends BaseDAO {
         for (Object[] queryRow : queryResponseList) {
             ncLineData = new NcLineDataDTO();
 
-            ncLineData.setNcsn(((BigDecimal) queryRow[0]).longValueExact());
+            ncLineData.setNcsn((BigDecimal) queryRow[0]);
             ncLineData.setNcLetter((String) queryRow[1]);
-            ncLineData.setLineNumber(((BigDecimal) queryRow[2]).longValueExact());
+            ncLineData.setLineNumber((BigDecimal) queryRow[2]);
             ncLineData.setCauseCode((String) queryRow[3]);
             ncLineData.setDisposition((String) queryRow[4]);
             ncLineData.setLoginid((String) queryRow[5]);
             ncLineData.setLineQty((BigDecimal) queryRow[6]);
-            ncLineData.setDispMtsn(((BigDecimal) queryRow[7]).longValueExact()); //
+            ncLineData.setDispMtsn((BigDecimal) queryRow[7]);
             ncLineData.setDresp((String) queryRow[8]);
             ncLineData.setNdate((Date) queryRow[9]);
             ncLineData.setDispPn((String) queryRow[10]);
             ncLineData.setDispPnSn((String) queryRow[11]);
-            ncLineData.setChildDocNcsn(((BigDecimal) queryRow[12]).longValueExact());
-            ncLineData.setNcLetterOrd(((BigDecimal) queryRow[13]).longValueExact());
+            ncLineData.setChildDocNcsn((BigDecimal) queryRow[12]);
+            ncLineData.setNcLetterOrd((BigDecimal) queryRow[13]);
             ncLineData.setPopupComplete((String) queryRow[14]);
-            ncLineData.setAttachmentGrp(((BigDecimal) queryRow[15]).longValueExact());
+            ncLineData.setAttachmentGrp((BigDecimal) queryRow[15]);
             ncLineData.setBusinessUnit((String) queryRow[16]);
             ncLineData.setCostOfQuality((BigDecimal) queryRow[17]);
-            ncLineData.setRevision(((BigDecimal) queryRow[18]).longValueExact());
+            ncLineData.setRevision((BigDecimal) queryRow[18]);
             ncLineData.setIsTextRevised((String) queryRow[19]);
             ncLineData.setRouteCode((String) queryRow[20]);
             ncLineData.setIsPopupRevised((String) queryRow[21]);
@@ -98,12 +111,12 @@ public class NonconformanceLineDao extends BaseDAO {
             ncLineData.setDetailTaskPlanReq((String) queryRow[23]);
             ncLineData.setIsLetterDeleted((String) queryRow[24]);
             ncLineData.setReferenceDesignator((String) queryRow[25]);
-            ncLineData.setInvestigationMtsn(((BigDecimal) queryRow[26]).longValueExact());
-            ncLineData.setAttachmentGrpInvestigation(((BigDecimal) queryRow[27]).longValueExact());
+            ncLineData.setInvestigationMtsn((BigDecimal) queryRow[26]);
+            ncLineData.setAttachmentGrpInvestigation((BigDecimal) queryRow[27]);
             ncLineData.setIsInvestTextRevised((String) queryRow[28]);
             ncLineData.setIsInvestAttachmentRevised((String) queryRow[29]);
             ncLineData.setSplitToNcnumber((String) queryRow[30]);
-            ncLineData.setNclineDPk(((BigDecimal) queryRow[31]).longValueExact());
+            ncLineData.setNclinePk((BigDecimal) queryRow[31]);
             ncLineData.setSubTierSupplier((String) queryRow[32]);
 
             ncLineData.setNcnumber((String) queryRow[33]);
@@ -131,8 +144,10 @@ public class NonconformanceLineDao extends BaseDAO {
         }
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCls.class);
-        cr.add(Restrictions.eq("NCSN", ncsn));
-        cr.add(Restrictions.eq("BUSINESS_UNIT", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder( Order.asc("ncLetterOrd"));
+        cr.addOrder( Order.asc("lineNumber"));
 
         return cr.list();
     }
@@ -161,13 +176,14 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" NC_SERIAL_MASTER.LOT_CODE, NC_SERIAL_MASTER.TRACE_CODE,");
         queryBuff.append(" NC_SERIAL_MASTER.STORED_UID, NC_SERIAL_MASTER.CONCATENATED_UID,");
         queryBuff.append(" NC_SERIAL_MASTER.RAW_UID");
-        queryBuff.append(" WHERE (");
+        queryBuff.append(" FROM NC_SERIAL_CLS, NC_SERIAL_MASTER");
+        queryBuff.append(" WHERE ");
         queryBuff.append(" (NC_SERIAL_CLS.NCSN = :NCSN)");
         queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = :BUSINESS_UNIT)");
         queryBuff.append(" AND (NC_SERIAL_CLS.NCSN = NC_SERIAL_MASTER.NCSN)");
         queryBuff.append(" AND (NC_SERIAL_CLS.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN)");
         queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT)");
-        queryBuff.append(" ) ORDER BY NC_SERIAL_CLS.NC_TRANSACT_SN");
+        queryBuff.append(" ORDER BY NC_SERIAL_CLS.NC_TRANSACT_SN, NC_LETTER, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
@@ -180,11 +196,11 @@ public class NonconformanceLineDao extends BaseDAO {
 
         for (Object[] queryRow : queryResponseList) {
             ncSerialData = new NcSerialDataDTO();
-            ncSerialData.setNcTransactSn(((BigDecimal) queryRow[0]).longValueExact());
-            ncSerialData.setNcsn(((BigDecimal) queryRow[1]).longValueExact());
+            ncSerialData.setNcTransactSn((BigDecimal) queryRow[0]);
+            ncSerialData.setNcsn((BigDecimal) queryRow[1]);
             ncSerialData.setBusinessUnit((String) queryRow[2]);
             ncSerialData.setNcLetter((String) queryRow[3]);
-            ncSerialData.setLineNumber(((BigDecimal) queryRow[4]).longValueExact());
+            ncSerialData.setLineNumber((BigDecimal) queryRow[4]);
             ncSerialData.setQuantity(((BigDecimal) queryRow[5]));
             ncSerialData.setSn((String) queryRow[6]);
             ncSerialData.setDateCode((String) queryRow[7]);
@@ -223,13 +239,14 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" NC_SERIAL_MASTER.LOT_CODE, NC_SERIAL_MASTER.TRACE_CODE,");
         queryBuff.append(" NC_SERIAL_MASTER.STORED_UID, NC_SERIAL_MASTER.CONCATENATED_UID,");
         queryBuff.append(" NC_SERIAL_MASTER.RAW_UID");
-        queryBuff.append(" WHERE (");
+        queryBuff.append(" FROM NC_SERIAL_DISP, NC_SERIAL_MASTER");
+        queryBuff.append(" WHERE ");
         queryBuff.append(" (NC_SERIAL_DISP.NCSN = :NCSN) ");
         queryBuff.append(" AND (NC_SERIAL_DISP.BUSINESS_UNIT = :BUSINESS_UNIT)");
         queryBuff.append(" AND (NC_SERIAL_DISP.NCSN = NC_SERIAL_MASTER.NCSN)");
         queryBuff.append(" AND (NC_SERIAL_DISP.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN)");
         queryBuff.append(" AND (NC_SERIAL_DISP.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT)");
-        queryBuff.append(" ) ORDER BY NC_SERIAL_DISP.NC_TRANSACT_SN");
+        queryBuff.append(" ORDER BY NC_SERIAL_DISP.NC_TRANSACT_SN, NC_LETTER, LINE_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
@@ -242,11 +259,11 @@ public class NonconformanceLineDao extends BaseDAO {
 
         for (Object[] queryRow : queryResponseList) {
             ncSerialData = new NcSerialDataDTO();
-            ncSerialData.setNcTransactSn(((BigDecimal) queryRow[0]).longValueExact());
-            ncSerialData.setNcsn(((BigDecimal) queryRow[1]).longValueExact());
+            ncSerialData.setNcTransactSn((BigDecimal) queryRow[0]);
+            ncSerialData.setNcsn((BigDecimal) queryRow[1]);
             ncSerialData.setBusinessUnit((String) queryRow[2]);
             ncSerialData.setNcLetter((String) queryRow[3]);
-            ncSerialData.setLineNumber(((BigDecimal) queryRow[4]).longValueExact());
+            ncSerialData.setLineNumber((BigDecimal) queryRow[4]);
             ncSerialData.setQuantity(((BigDecimal) queryRow[5]));
             ncSerialData.setSn((String) queryRow[6]);
             ncSerialData.setDateCode((String) queryRow[7]);
@@ -330,4 +347,23 @@ public class NonconformanceLineDao extends BaseDAO {
             throw e;
         }
     }
+
+    public void saveNcSerialCls(NcSerialCls ncSerialCls) throws Exception {
+        Transaction tx = null;
+
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(ncSerialCls);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }    
 }
