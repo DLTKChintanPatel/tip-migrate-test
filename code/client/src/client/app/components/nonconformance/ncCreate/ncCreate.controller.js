@@ -57,11 +57,11 @@ class NcCreateController extends NonConformanceController {
             this.fromNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassign';
             this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect';
             this.fromWOStatus = this.fromState === 'app.wostatus'; 
-            this.fromNCListPassthrouhNCSerial = this.fromState === 'app.nonconformance.nclist';
             this.fromTestInspectCreate = this.fromState === 'app.testinspect.testinspectcreate';
             this.ipStateData = this.$stateParams.ipStateData;  
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
+            if (this.fromNCSerial || this.fromNcQtySelect) this.fromState = null;  //We are creating an NC standalone (not from IP or TI) so go back to the NC List
             this.createFromLinked = (((this.ncParam) && this.ncParam.modLinkFrom) || this.fromIP) 
                 && (!this.fromNCList && !this.fromWOStatus && !(this.processMode == 'update'))
             if (this.createFromLinked) {
@@ -222,7 +222,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncPartCriticality = this.ncParam.partCriticalityCode;
                     this.ncData.ncDrawRev = this.ncParam.drawingRev;
                     //this.createNCDataFromLinked(this.ncData);
-                } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
+                } else if (this.fromNCSerial || this.fromNcQtySelect) {
                    this.ncData.serialCreate = [];
                     this.ncData.ncline = [
                         {
@@ -416,8 +416,6 @@ class NcCreateController extends NonConformanceController {
     navBack() {  //JPC 3/10/16 ID#31994 
         if (this.fromIP) {
             this.navigateBackToIP(this.ipStateData);
-        } else if (this.fromNCListPassthrouhNCSerial) {
-            this.navigateToList();
         } else if (this.fromState) {
             this.navigateBackTo(this.fromState, {ncsn: this.ncData.ncsn});
         } else {
@@ -425,7 +423,7 @@ class NcCreateController extends NonConformanceController {
         }        
     }
     clickProcess() {
-        $log.info('clickProcess');
+        $log.info('clickProcess',this.ncData,this.ncLineItem);
         this.writeToExistingLineItem(this.ncLineItem);
         if (this.validate(this.ncData)) {
             this.saveExistingNCData(this.ncData)
@@ -1139,10 +1137,8 @@ class NcCreateController extends NonConformanceController {
         }
         if (this.createFromLinked) {
             this.createNCDataFromLinked(this.ncData);
-        } else if (this.fromNCSerial || this.fromNcQtySelect || this.fromNCListPassthrouhNCSerial) {
+        } else if (this.fromNCSerial || this.fromNcQtySelect) {
             this.createNCData(this.ncData);     
-        } else if (currentRow.ncTypeCode === 'DC') {
-            this.createNCData(this.ncData);
         }
     }
     
