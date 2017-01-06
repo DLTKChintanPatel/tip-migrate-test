@@ -39,7 +39,23 @@ FOR /F %%a in ('git rev-parse head') do set githash=%%a
 copy /Y .\product\app.min.js .\product\temp.js
 echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.min.js
 type .\product\temp.js >> .\product\app.min.js
+
+SET HOUR=%time:~0,2%
+SET dtStamp9=%date:~-4%%date:~4,2%%date:~7,2%_0%time:~1,1%%time:~3,2% 
+SET dtStamp24=%date:~-4%%date:~4,2%%date:~7,2%_%time:~0,2%%time:~3,2%
+
+if "%HOUR:~0,1%" == " " (SET dtStamp=%dtStamp9%) else (SET dtStamp=%dtStamp24%)
+ECHO %dtStamp%
+REM Rename app.min.js
+ren .\product\app.min.js app.%dtStamp%.js
 del .\product\temp.js
+
+REM Copy index.spa.html from source to iframe/product folder
+copy /Y ..\source\TipQABase\TipQAWeb\src\main\webapp\views\index.spa.html .\product\index.orig.html
+
+REM Rename app.min.js in index.spa.html
+powershell -command "& {(Get-Content .\product\index.orig.html) -replace '"app.*.js"', '"app.%dtStamp%.js"' | Set-Content .\product\index.spa.html}"
+del .\product\index.orig.html
 
 REM Copy artifacts to java project and build. 
 copy /Y product\app.min.js "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
