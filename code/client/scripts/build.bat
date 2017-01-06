@@ -58,7 +58,7 @@ powershell -command "& {(Get-Content .\product\index.orig.html) -replace '"app.*
 del .\product\index.orig.html
 
 REM Copy artifacts to java project and build. 
-copy /Y product\app.min.js "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\app.%dtStamp%.js "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
 copy /Y product\styles\app.css "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
 copy /Y product\login.html "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
 copy /Y product\home.html "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
