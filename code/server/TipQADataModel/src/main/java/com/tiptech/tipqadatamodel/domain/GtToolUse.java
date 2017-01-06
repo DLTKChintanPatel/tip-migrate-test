@@ -38,6 +38,7 @@ public class GtToolUse  implements java.io.Serializable {
      private String workCenter;
      private String programCode;
      private String contract;
+     private String gtStatusCode;
 
     public GtToolUse() {
     }
@@ -49,7 +50,7 @@ public class GtToolUse  implements java.io.Serializable {
         this.toolUseGroup = toolUseGroup;
         this.businessUnit = businessUnit;
     }
-    public GtToolUse(long gtToolUsePk, String toolNum, String gtype, String toolNumStatus, String outEmployee, String inEmployee, Date outDate, Date inDate, Date dueDate, Long toolUseInMtsn, Long toolUseOutMtsn, String workOrder, Long outQty, String outLocation, String inLocation, String outStockRoom, String inStockRoom, String project, String deptNum, long toolUseSn, String issuedToLocation, long toolUseGroup, String businessUnit, String parentToolNum, String factoryCode, String workCenter, String programCode, String contract) {
+    public GtToolUse(long gtToolUsePk, String toolNum, String gtype, String toolNumStatus, String outEmployee, String inEmployee, Date outDate, Date inDate, Date dueDate, Long toolUseInMtsn, Long toolUseOutMtsn, String workOrder, Long outQty, String outLocation, String inLocation, String outStockRoom, String inStockRoom, String project, String deptNum, long toolUseSn, String issuedToLocation, long toolUseGroup, String businessUnit, String parentToolNum, String factoryCode, String workCenter, String programCode, String contract, String gtStatusCode) {
        this.gtToolUsePk = gtToolUsePk;
        this.toolNum = toolNum;
        this.gtype = gtype;
@@ -78,6 +79,7 @@ public class GtToolUse  implements java.io.Serializable {
        this.workCenter = workCenter;
        this.programCode = programCode;
        this.contract = contract;
+       this.gtStatusCode = gtStatusCode;
     }
    
     public long getGtToolUsePk() {
@@ -276,9 +278,15 @@ public class GtToolUse  implements java.io.Serializable {
     public void setContract(String contract) {
         this.contract = contract;
     }
+    
+    public String getGtStatusCode() {
+        return gtStatusCode;
+    }
 
-
-
+    public void setGtStatusCode(String gtStatusCode) {
+        this.gtStatusCode = gtStatusCode;
+    }
+  
 
 }
 

@@ -43,7 +43,8 @@ public class NclineD  implements java.io.Serializable {
      private String isInvestTextRevised;
      private String isInvestAttachmentRevised;
      private String splitToNcnumber;
-
+     private String subTierSupplier;
+     
     public NclineD() {
     }
 
@@ -325,10 +326,14 @@ public class NclineD  implements java.io.Serializable {
     public void setSplitToNcnumber(String splitToNcnumber) {
         this.splitToNcnumber = splitToNcnumber;
     }
+    
+    public String getSubTierSupplier() {
+        return subTierSupplier;
+    }
 
-
-
-
+    public void setSubTierSupplier(String subTierSupplier) {
+        this.subTierSupplier = subTierSupplier;
+    }
 }
 
 
