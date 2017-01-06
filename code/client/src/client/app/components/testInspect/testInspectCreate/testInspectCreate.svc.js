@@ -18,6 +18,8 @@ class testInspectCreateService {
             this.dataService.getTestInspectCreateSetup().then(result => {
                 result.data.selectedSerials = this.dataService.getUser().getUserData().serials;  //initial all serial numbers as selected
                 result.data.isSerialized = this.dataService.getUser().getIsSerialized();
+                result.data.orderNum = this.dataService.getUser().getUserData().orderNum;
+                result.data.partNumber = result.data.gWorkOrders.partNumber;                
                 result.data.isPass = true;
                 result.data.isSingleOrMultipleDefect = 'single';
                 result.data.resultAttachmentGrp = 0;
@@ -26,9 +28,10 @@ class testInspectCreateService {
                 result.data.componentDetails = null;
                 result.data.failureSn = 0; 
                 result.data.failureGrouping = 0;
+                result.data.failureParent = 0;
                 result.data.isFailChain = false;
                 result.data.isMultipleDefectFC = false;
-                result.data.multipleDefectFailureParentSN = null;
+                result.data.multipleDefectFailureParentSN = 0;
                 result.data.multipleDefectFCList = null;
                 result.data.defectFCChildNum = 0;
                 result.data.inspPartRevision = null;

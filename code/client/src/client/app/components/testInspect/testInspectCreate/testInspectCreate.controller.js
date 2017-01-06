@@ -71,7 +71,6 @@ class TestInspectCreateController extends TestInspectController {
         this.parentSerialNumber = null;
         this.isRetest = false;
         this.inpsectImage = TRANSPARENT_IMAGE;
-        this.recordIsViewOnly = false;
         this.uniqueId = 0;
         this.siteCodesList = ["", " ", "  "];
         this.lastSupplier = null;
@@ -108,7 +107,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     thenSetupData(data) {
         this.dataObject = data;
-        this.isMultiple = data.isSingleOrMultipleDefect !== 'single'
+        this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
         if (data.componentDetails === null) {
             data.componentDetails = this.componentDetails;
@@ -127,19 +126,17 @@ class TestInspectCreateController extends TestInspectController {
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
-        this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
+        this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T" && !data.isFailChain;
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
         this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
-        this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F';
-        this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F';
+        this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
+        this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
         this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" &&
             data.snSetup.reqCnfmDfctInfo === "F";
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
-        this.partNumber = data.gWorkOrders.partNumber;
-        this.orderNum = this.dataService.getUser().getUserData().orderNum;
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
@@ -175,10 +172,10 @@ class TestInspectCreateController extends TestInspectController {
         this.setSNSelectControls();
 
         this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
-        if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
-            this.onclickAllSerialNumbers();
-            this.clickSubmitSN();
-        };
+        // if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
+        //     this.onclickAllSerialNumbers();
+        //     this.clickSubmitSN();
+        // };
     }
 
     getGridConfiguration() {
@@ -401,18 +398,16 @@ class TestInspectCreateController extends TestInspectController {
         this.disableStandardRemarkButton = this.dataObject.snSetup.allowCommentWithZeroDefect  === "F" && compDefect;
     }
     setupRedborders(selectedDefect) {
-        let canEdit = !this.recordIsViewOnly;
-        this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T" && canEdit;
-        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V" && canEdit;
-        this.validations.defCode.required = this.dataObject.snSetup.defectValidate === "V" && canEdit;
-        //TODO FInish this line.
-        // this.validations.reqTool.required = this.dataObject.snSetup.something === "V" && canEdit;
+        this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T";
+        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V";
+        this.validations.defCode.required = this.dataObject.snSetup.defectValidate === "V";
+        this.validations.reqTool.required = this.dataObject.snSetup.gageValidate === "V";
 
         if (selectedDefect) {
-            this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T")) && canEdit;
-            this.validations.comRefDes.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T" && canEdit;
+            this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T"));
+            this.validations.comRefDes.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T";
         } else {
-            this.validations.comPartNumber.required = false;
+            this.validations.comPartNumber.required = this.dataObject.snSetup.componentValidate === "V";
             this.validations.comRefDes.required = false;
         }
     }
@@ -586,22 +581,25 @@ class TestInspectCreateController extends TestInspectController {
         return {
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit,
-            workOrder: this.orderNum,
+            workOrder: this.dataObject.orderNum,
             operationCode: this.userData.operation,
             stepOrder: this.userData.stepOrder,
             stepOrderSub: this.userData.subStepOrder,
             selectedSerials: this.dataObject.selectedSerials,
             components: componentArr,
             retestInsp: this.isRetest,
-            partNumber: this.partNumber,
+            partNumber: this.dataObject.partNumber,
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
             toolNums: temp,
             operationCustomPopupDTO: customPopupData
         };
     }
+    isNeedsFailChain() {
+        return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain());
+    }
     doTestInspectComplete(){       
-        this.needsFailChain = (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain())
+        this.needsFailChain = this.isNeedsFailChain();
         
         let params = this.setBaseParams();
         let extendParms = {
@@ -614,34 +612,43 @@ class TestInspectCreateController extends TestInspectController {
             needsFailChain: this.needsFailChain,
             failureSn: this.dataObject.failureSn,
             failureGrouping: this.dataObject.failureGrouping,
+            failureParent: this.dataObject.failureParent,
             attachmentGrp: this.dataObject.resultAttachmentGrp,
             isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
             resultsMemo: this.dataObject.resultRemarks,
             inspectionQty: this.inspQty
-        }
+        };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
     }
     okButtonClick() {
         $log.info("okButtonClick");
-        let params = this.setBaseParams();
-        this.service.validateTestInspect(params).then(validRtn => {
-            if (validRtn.data.createNc || this.getDefectsForceNC()){
-                this.doCreateNC();
-            } else if (!validRtn.data.validated) {      
-                this.warningMessage = validRtn.data.message;
-                angular.element('#warningMess').modal('show');
-            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
-                this.modalYesEvent = this.doTestInspectComplete;
-                angular.element('#warningMessYesNo').modal('show');
-            } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
-                this.warningMessage = validRtn.data.message;
-                angular.element('#warningMess').modal('show');
-            } else {
-                this.doTestInspectComplete();
-            }
-        });        
+        if (this.isMultiple) {
+            this.grid().saveEditData();
+        }
+        if (this.isMissingCompSNPNForFailChain()){
+            this.warningMessage = 'The selected defect code requires a Fail Chain.  Component serial or part numbers are missing and are required to continue.';
+            angular.element('#warningMess').modal('show');
+        } else {
+            let params = this.setBaseParams();
+            this.service.validateTestInspect(params).then(validRtn => {
+                if (validRtn.data.createNc || this.getDefectsForceNC()){
+                    this.doCreateNC();
+                } else if (!validRtn.data.validated) {      
+                    this.warningMessage = validRtn.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else if (validRtn.data.validated && validRtn.data.askToContinue) {
+                    this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                    this.modalYesEvent = this.doTestInspectComplete;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
+                    this.warningMessage = validRtn.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.doTestInspectComplete();
+                }
+            });
+        }
     }
     clickGetSupplierFromReceiver() {
         this.setSupplierFromReceiver();
@@ -739,7 +746,7 @@ class TestInspectCreateController extends TestInspectController {
         this.modalYesEvent = null;
     }
     navBack() {
-        this.domain.clearData();
+        this.domain.clearData();  //Going back to the test inspect list, clear any saved domain data. 
         this.$state.go('app.testinspect.testinspectlist');
     }
 
@@ -774,22 +781,39 @@ class TestInspectCreateController extends TestInspectController {
         }
         return doLogout;
     }
+    isMissingCompSNPNForFailChain(){
+        let missing = false;
+        if (this.isNeedsFailChain()) {
+            let componentArr = this.dataObject.component;
+            if (!this.isMultiple){
+                componentArr = [this.componentDetails];
+            }
+            missing = componentArr.some(row => !row.partNumber || !row.serialNumber);
+        }
+        return missing;
+    }
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( response => {
-            if (this.needsFailChain){
-                if (this.isMultiple && !this.isMultipleDefectFC){
-                    this.isMultipleDefectFC = true;
-                    this.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => {item.failChainRequired;}));
+            if (this.needsFailChain){  //TI record needs to generate a Fail Chain (FC)
+                if (this.isMultiple && !this.dataObject.isMultipleDefectFC){  //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
+                    this.dataObject.isMultipleDefectFC = true;
+                    this.dataObject.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => item.failChainRequired));
                     this.dataObject.multipleDefectFailureParentSN = response.data.failureSn;
-                    this.parentSerialNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber;
-                    this.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber;
-                    this.dataObject.defectFCChildNum++;
+                    this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+                    this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0];  //Only 1 serial number in a Fail Chain.
+                    this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
+                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0];  //Only 1 serial number in a Fail Chain. 
+                    this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                    this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
                     this.dataObject.selectedSerials.length = 0;
-                    this.dataObject.selectedSerials.push(this.parentSerialNumber);
-
-                } else {
-                    this.parentSerialNumber = this.componentDetails.serialNumber;
-                    this.partNumber = this.componentDetails.partNumber;
+                    this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                    this.dataObject.defectFCChildNum++;
+                } else {  //TI record is a single defect, thus only one FC child per parent. 
+                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0];  //Only 1 serial number in a Fail Chain. 
+                    this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                    this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
+                    this.dataObject.selectedSerials.length = 0;
+                    this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
                 }
                 this.dataObject.failureSn = response.data.failureSn;
                 this.dataObject.failureGrouping = response.data.failureGrouping;
@@ -797,29 +821,53 @@ class TestInspectCreateController extends TestInspectController {
                 this.dataObject.isFailChain = true;
                 this.dataObject.resultAttachmentGrp = 0;
                 this.dataObject.resultRemarks = '';
-                this.orderNum = '';
+                this.dataObject.orderNum = null;
                 this.dataObject.inspPartRevision = '';
+                this.dataObject.isPass = true;                
+                this.isMultiple = false;
+                this.dataObject.isSingleOrMultipleDefect = "single";
+                this.showSingleMultiple = false;
+                this.resultToggle("Pass");                
                 this.clearComponents();
                 this.clearPopups();
                 this.dataObject.toolUsageData = [];
                 this.hidePartRevision = true;
                 this.hideWorkOrderPartRev = true;
-            } else {
-                if (this.dataObject.isMultipleDefectFC &&  this.dataObject.defectFCChildNum <= this.dataObject.multipleFCList.length){
-                    this.parentSerialNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber;
-                    this.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber;
-                    this.dataObject.defectFCChildNum++;
+                this.initSerialNumbersPopup(this.dataObject);
+                //clear serial list used to select on the modal screen. 
+            } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
+                if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum <= this.dataObject.multipleFCList.length){
+                    this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
+                    this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
+                    this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
                     this.dataObject.selectedSerials.length = 0;
-                    this.dataObject.selectedSerials.push(this.parentSerialNumber);
+                    this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                    this.dataObject.defectFCChildNum++;
                     this.dataObject.failureSn = response.data.failureSn;
                     this.dataObject.failureGrouping = response.data.failureGrouping;
-                } else {
-                    this.dataObject = null;
+                    this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+
+                    this.dataObject.isFailChain = true;
+                    this.dataObject.resultAttachmentGrp = 0;
+                    this.dataObject.resultRemarks = '';
+                    this.dataObject.orderNum = null;
+                    this.dataObject.inspPartRevision = '';
+                    this.dataObject.isPass = true;
+                    this.isMultiple = false;
+                    this.dataObject.isSingleOrMultipleDefect = "single";
+                    this.showSingleMultiple = false;
+                    this.resultToggle("Pass");
+                    this.clearComponents();
+                    this.clearPopups();
+                    this.dataObject.toolUsageData = [];
+                    this.hidePartRevision = true;
+                    this.hideWorkOrderPartRev = true;                    
+                    this.initSerialNumbersPopup(this.dataObject);
+                } else {  //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view. 
                     this.navBack();
                 }
             }
         });
-        this.domain.clearData();
     }
     clearComponents(){
         this.componentDetails.partNumber = null;
@@ -832,6 +880,10 @@ class TestInspectCreateController extends TestInspectController {
         this.componentDetails.supplier = null;
         this.componentDetails.siteCode = null;
         this.componentDetails.operatorResponsible = null;
+
+        this.dataObject.selectedDefectCode = JSON.stringify({ defectCode: '0', defLongDesc: 'No Defect' });
+        this.dataObject.defectCodeDesc = 'No Defect';
+        this.dataObject.defectQty = null;
 
         this.dataObject.component = [];
     }
@@ -935,7 +987,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     setRetestReinspect(serials) {
         if (this.dataObject.snSetup) {
-            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.partNumber).then(result => {
+            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.partNumber).then(result => {
                 this.isRetest = result;
             });
         } else {
@@ -993,8 +1045,8 @@ class TestInspectCreateController extends TestInspectController {
             && (!this.componentDetails.refDesignator)
             && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                partNumber: this.partNumber.toUpperCase(),
-                component: this.componentDetails.partNumber.toUpperCase(),
+                partNumber: this.dataObject.partNumber,
+                component: this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "",
                 businessUnit: this.dataService.getUser().getUserData().businessUnit
             };
             this.fromGridRefDes = 'false';
@@ -1024,7 +1076,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     componentPartRevModalSubmit() {
         $log.info("componentPartRevModalSubmit");
-        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.partNumber, this.componentDetails.refDesignator).then( data => {
+        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.dataObject.partNumber, this.componentDetails.refDesignator).then( data => {
             this.componentDetails.partNumber = data;
         });
         angular.element('#tiBomPartRevision').modal('hide');         
@@ -1045,8 +1097,8 @@ class TestInspectCreateController extends TestInspectController {
             (!this.componentDetails.partNumber) &&
             (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
             let qryParams = {
-                serialnum: this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0].SerialNumber,
-                partNumber: this.partNumber.toUpperCase(),
+                serialnum: this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                partNumber: this.dataObject.partNumber,
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
                 refDesignator: this.componentDetails.refDesignator.toUpperCase()
@@ -1073,8 +1125,8 @@ class TestInspectCreateController extends TestInspectController {
     }
     setGridRefDesFromBOM(e) {
         let qryParams = {
-            partNumber: this.partNumber,
-            component: e.row.data.partNumber.toUpperCase(),
+            partNumber: this.dataObject.partNumber,
+            component: e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
             businessUnit: this.dataService.getUser().getUserData().businessUnit
         }
         this.fromGridRefDes = 'true';
@@ -1094,11 +1146,11 @@ class TestInspectCreateController extends TestInspectController {
     setGridPartFromBOM(e) {
         if (e.row.data.refDesignator) {
             let qryParams = {
-                serialnum: this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0].SerialNumber,
-                partNumber: this.partNumber,
+                serialnum: this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                partNumber: this.dataObject.partNumber,
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
-                refDesignator: e.row.data.refDesignator.toUpperCase()
+                refDesignator: e.row.data.refDesignator ? e.row.data.refDesignator.toUpperCase() : ""
             }
             this.service.getComponentPartFromBOM(qryParams).then(data => {
                 if (data) {
