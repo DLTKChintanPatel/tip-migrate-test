@@ -779,6 +779,7 @@ public class NonconformanceService {
                         done = true;
                     break;
                 case WCL:
+                    //prepareNCLineDispositionDetailsToMoveToClose(...);
                     if ("T".equals(anNcType.getActivateCls()))
                         done = processToWaitingClose(nonconformance, responseDTO);
                     break;
@@ -905,20 +906,20 @@ public class NonconformanceService {
         
         NcType ncType = setupNcType(responseDTO);
         
-        if ("T".equals(ncType.getActivateDispositionManager())) {
-            List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.getDispositionManager(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-        
-            for (NcDispManager dispManager: dispositionManager) {
-                long ncsn = dispManager.getNcsn();
-                String ncLetter = dispManager.getNcLetter();
-                long lineNumber = dispManager.getLineNumber();
-                String businessUnit = aNonconformance.getBusinessUnit();
-                String whoModified = aNonconformance.getWhoModified();
-                long ncLetterOrd = nonconformanceDispositionManagerDAO.getNcLetterOrd(ncsn, ncLetter, lineNumber, businessUnit);
-
-                nonconformanceDispositionManagerDAO.insertNcLineCls(ncsn, ncLetter, lineNumber, businessUnit, whoModified, ncLetterOrd);
-            }
-        }
+//        if ("T".equals(ncType.getActivateDispositionManager())) {
+//            List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.getDispositionManager(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+//        
+//            for (NcDispManager dispManager: dispositionManager) {
+//                long ncsn = dispManager.getNcsn();
+//                String ncLetter = dispManager.getNcLetter();
+//                long lineNumber = dispManager.getLineNumber();
+//                String businessUnit = aNonconformance.getBusinessUnit();
+//                String whoModified = aNonconformance.getWhoModified();
+//                long ncLetterOrd = nonconformanceDispositionManagerDAO.getNcLetterOrd(ncsn, ncLetter, lineNumber, businessUnit);
+//
+//                nonconformanceDispositionManagerDAO.insertNcLineCls(ncsn, ncLetter, lineNumber, businessUnit, whoModified, ncLetterOrd);
+//            }
+//        }
         
         return true;
     }
@@ -1808,6 +1809,7 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLineDispositionsList = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         List<NclineCls> ncLineClosureList = nonconformanceLineDAO.getOrderedNCLineClosures(ncsn, businessUnit);
         List<NcSerialDataDTO> sortedNCSerialClosures = nonconformanceLineDAO.getOrderedNCSerialClosures(ncsn, businessUnit);
+        //todo: add getOrderedNCSerialDispositions();
         NcLineDataDTO ncLineDisposition = null;
         NclineCls ncLineCls = null, newNcLineCls = null;
         BigDecimal sumOfLineQuantitiesHandled = BigDecimal.ZERO;
@@ -1850,9 +1852,10 @@ public class NonconformanceService {
 
                     if ((numberOfNcLineDispositions == 1) || !isActivateCls) {
                         if (isAutoAllocateSnAtWcl && isNCTraceable) {
-                            if (sortedNCSerialClosures != null) {
-                                for (NcSerialDataDTO ncSerialClosure : sortedNCSerialClosures) {
+                            if (sortedNCSerialClosures != null) {  //todo: this should be the serialdisp
+                                for (NcSerialDataDTO ncSerialClosure : sortedNCSerialClosures) {  //todo: loop through serialdisp records, not serialcls records.
                                     if (!ncTransactSnList.contains(ncSerialClosure.getNcTransactSn())) {
+                                        //Need to copy from nclineSerialDisp to nclineserialCLS
                                         ncTransactSnList.add(ncSerialClosure.getNcTransactSn());
                                         newNcLineCls.setPhysicalQty(newNcLineCls.getPhysicalQty().add(ncSerialClosure.getQuantity()));
                                     }
