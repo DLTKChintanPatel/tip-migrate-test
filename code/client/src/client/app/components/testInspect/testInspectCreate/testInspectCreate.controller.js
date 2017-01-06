@@ -571,6 +571,17 @@ class TestInspectCreateController extends TestInspectController {
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [this.componentDetails];
         }
+        componentArr.forEach(row => {
+            row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber; 
+            row.serialNumber = row.serialNumber ? row.serialNumber.toUpperCase() : row.serialNumber; 
+            row.refDesignator = row.refDesignator ? row.refDesignator.toUpperCase() : row.refDesignator; 
+            row.dateCode = row.dateCode ? row.dateCode.toUpperCase() : row.dateCode; 
+            row.heatCode = row.heatCode ? row.heatCode.toUpperCase() : row.heatCode; 
+            row.lotCode = row.lotCode ? row.lotCode.toUpperCase() : row.lotCode; 
+            row.traceCode = row.traceCode ? row.traceCode.toUpperCase() : row.traceCode; 
+            row.supplier = row.supplier ? row.supplier.toUpperCase() : row.supplier; 
+            row.siteCode = row.siteCode ? row.siteCode.toUpperCase() : row.siteCode; 
+        })
         let temp = [];
         this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); })
 
@@ -598,6 +609,20 @@ class TestInspectCreateController extends TestInspectController {
     isNeedsFailChain() {
         return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain());
     }
+    warnAboutMultipleSerialsForFailChain(){
+        return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 1 && this.getDefectsForceFailChain());
+    }
+    isMissingCompSNPNForFailChain(){
+        let missing = false;
+        if (this.isNeedsFailChain()) {
+            let componentArr = this.dataObject.component;
+            if (!this.isMultiple){
+                componentArr = [this.componentDetails];
+            }
+            missing = componentArr.some(row => !row.partNumber || !row.serialNumber);
+        }
+        return missing;
+    }        
     doTestInspectComplete(){       
         this.needsFailChain = this.isNeedsFailChain();
         
@@ -616,7 +641,9 @@ class TestInspectCreateController extends TestInspectController {
             attachmentGrp: this.dataObject.resultAttachmentGrp,
             isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
             resultsMemo: this.dataObject.resultRemarks,
-            inspectionQty: this.inspQty
+            inspectionQty: this.inspQty,
+            snPopupType: this.dataObject.operation.snPopupType,
+            customPopupRevision: this.dataObject.operationCustomPopup.revision ? this.dataObject.operationCustomPopup.revision : 0
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
@@ -627,28 +654,34 @@ class TestInspectCreateController extends TestInspectController {
             this.grid().saveEditData();
         }
         if (this.isMissingCompSNPNForFailChain()){
-            this.warningMessage = 'The selected defect code requires a Fail Chain.  Component serial or part numbers are missing and are required to continue.';
+            this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
+            angular.element('#warningMess').modal('show');
+        } else if (this.warnAboutMultipleSerialsForFailChain()) {
+            this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
             angular.element('#warningMess').modal('show');
         } else {
-            let params = this.setBaseParams();
-            this.service.validateTestInspect(params).then(validRtn => {
-                if (validRtn.data.createNc || this.getDefectsForceNC()){
-                    this.doCreateNC();
-                } else if (!validRtn.data.validated) {      
-                    this.warningMessage = validRtn.data.message;
-                    angular.element('#warningMess').modal('show');
-                } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                    this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
-                    this.modalYesEvent = this.doTestInspectComplete;
-                    angular.element('#warningMessYesNo').modal('show');
-                } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
-                    this.warningMessage = validRtn.data.message;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.doTestInspectComplete();
-                }
-            });
+            this.preDoTestInspectComplete();
         }
+    }
+    preDoTestInspectComplete(){
+        let params = this.setBaseParams();
+        this.service.validateTestInspect(params).then(validRtn => {
+            if (validRtn.data.createNc || this.getDefectsForceNC()){
+                this.doCreateNC();
+            } else if (!validRtn.data.validated) {      
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                this.modalYesEvent = this.doTestInspectComplete;
+                angular.element('#warningMessYesNo').modal('show');
+            } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.doTestInspectComplete();
+            }
+        });
     }
     clickGetSupplierFromReceiver() {
         this.setSupplierFromReceiver();
@@ -781,17 +814,6 @@ class TestInspectCreateController extends TestInspectController {
         }
         return doLogout;
     }
-    isMissingCompSNPNForFailChain(){
-        let missing = false;
-        if (this.isNeedsFailChain()) {
-            let componentArr = this.dataObject.component;
-            if (!this.isMultiple){
-                componentArr = [this.componentDetails];
-            }
-            missing = componentArr.some(row => !row.partNumber || !row.serialNumber);
-        }
-        return missing;
-    }
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( response => {
             if (this.needsFailChain){  //TI record needs to generate a Fail Chain (FC)
@@ -814,6 +836,7 @@ class TestInspectCreateController extends TestInspectController {
                     this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
                     this.dataObject.selectedSerials.length = 0;
                     this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
+                    this.dataObject.failureParent = response.data.failureSn;
                 }
                 this.dataObject.failureSn = response.data.failureSn;
                 this.dataObject.failureGrouping = response.data.failureGrouping;
