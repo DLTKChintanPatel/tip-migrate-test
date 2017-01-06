@@ -57,6 +57,9 @@ REM Rename app.min.js in index.spa.html
 powershell -command "& {(Get-Content .\product\index.orig.html) -replace '"app.*.js"', '"app.%dtStamp%.js"' | Set-Content .\product\index.spa.html}"
 del .\product\index.orig.html
 
+REM Delete existing app.*.js from java project
+del ".\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\app.*.js"
+
 REM Copy artifacts to java project and build. 
 copy /Y product\app.%dtStamp%.js "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\"
 copy /Y product\styles\app.css "..\source - SFS\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
