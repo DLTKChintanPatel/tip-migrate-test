@@ -52,7 +52,7 @@ import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqadatamodel.util.Utils;
+import com.tiptech.tipqaservices.util.NCUtils;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -1791,6 +1791,15 @@ public class NonconformanceService {
      *      move from NCLINE_D record to record.
      *      NCLINE_CLS serials (table: NC_SERIAL_CLS) are filtered by line and letter for each 
      *      NCLINE_CLS record traversed.
+     * 
+     * @param ncsn
+     * @param businessUnit
+     * @param currentNcQuantity
+     * @param activateClsNcTypeFlag
+     * @param autoAllocateSnAtWclNcTypeFlag
+     * @param ncSerialsNonconformFlag
+     * @param ncLotControlledNonformFlag
+     * @throws java.lang.Exception
      */
     public void prepareNCLineDispositionDetailsToMoveToClose(
             long ncsn,
@@ -1801,16 +1810,21 @@ public class NonconformanceService {
             String ncSerialsNonconformFlag,
             String ncLotControlledNonformFlag) throws Exception {
 
-        boolean isAutoAllocateSnAtWcl = (autoAllocateSnAtWclNcTypeFlag != null && autoAllocateSnAtWclNcTypeFlag.equals("T"));
-        boolean isActivateCls = (autoAllocateSnAtWclNcTypeFlag != null && autoAllocateSnAtWclNcTypeFlag.equals("T"));
-        boolean isNCTraceable = ((ncSerialsNonconformFlag != null && ncSerialsNonconformFlag.equals("T"))
-                || (ncLotControlledNonformFlag != null && ncLotControlledNonformFlag.equals("T")));
-        List<NcLineDataDTO> ncLineDispositionsList = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
-        List<NclineCls> ncLineClosureList = nonconformanceLineDAO.getOrderedNCLineClosures(ncsn, businessUnit);
-        List<NcSerialDataDTO> sortedNCSerialClosures = nonconformanceLineDAO.getOrderedNCSerialClosures(ncsn, businessUnit);
+        boolean isAutoAllocateSnAtWcl = (("T").equals(autoAllocateSnAtWclNcTypeFlag));
+        boolean isActivateCls = (("T").equals(autoAllocateSnAtWclNcTypeFlag));
+        boolean isNCTraceable = ((("T").equals(ncSerialsNonconformFlag))
+                || (("T").equals(ncLotControlledNonformFlag)));
+        
+        List<NcLineDataDTO> ncLineDispositionsList = 
+                nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
+        List<NclineCls> ncLineClosureList = 
+                nonconformanceLineDAO.getOrderedNCLineClosures(ncsn, businessUnit);
+        List<NcSerialDataDTO> sortedNCSerialClosures = 
+                nonconformanceLineDAO.getOrderedNCSerialClosures(ncsn, businessUnit);
         NcLineDataDTO ncLineDisposition = null;
         NclineCls ncLineCls = null, newNcLineCls = null;
         BigDecimal sumOfLineQuantitiesHandled = BigDecimal.ZERO;
+        
         if (ncLineDispositionsList != null) {
             int numberOfNcLineDispositions = ncLineDispositionsList.size();
             for (int ncLineDIndex = 0, ncLineClsIndex = 0; ncLineDIndex < numberOfNcLineDispositions;) {
@@ -1824,7 +1838,7 @@ public class NonconformanceService {
                 if (ncLineClosureList != null && ncLineClosureList.size() > ncLineClsIndex) {
                     ncLineCls = ncLineClosureList.get(ncLineClsIndex);
                     ncLineClsLetter = ncLineCls.getNcLetter() + ncLineCls.getLineNumber();
-                    letterCompareResult = Utils.compareRevLetter(ncLineClsLetter, ncLineDLetter);
+                    letterCompareResult = NCUtils.compareRevLetter(ncLineClsLetter, ncLineDLetter);
                 }
                 if (letterCompareResult < 0) {
 
@@ -1836,7 +1850,7 @@ public class NonconformanceService {
                     newNcLineCls.setNcLetter(ncLineDisposition.getNcLetter());
                     newNcLineCls.setLineNumber(ncLineDisposition.getLineNumber());
                     newNcLineCls.setPhysicalQty(BigDecimal.ZERO);
-                    newNcLineCls.setNcLetterOrd((long) Utils.convertNcLetterToInt(newNcLineCls.getNcLetter()));
+                    newNcLineCls.setNcLetterOrd((long) NCUtils.convertNcLetterToInt(newNcLineCls.getNcLetter()));
                     newNcLineCls.setNdate(dateUtils.getCurrentDBDate());
                     newNcLineCls.setIsTextRevised("F");
                     newNcLineCls.setIsPopupRevised("F");
@@ -1889,7 +1903,6 @@ public class NonconformanceService {
                     }
                     ncLineDIndex++;
                     ncLineClsIndex++;
-
                 }
 
                 //Delete NCLINE_CLS records that have a 
@@ -1898,7 +1911,7 @@ public class NonconformanceService {
                     for (int i = 0; i < ncLineClosureList.size();) {
                         ncLineCls = ncLineClosureList.get(i);
                         ncLineClsLetter = ncLineCls.getNcLetter() + ncLineCls.getLineNumber();
-                        letterCompareResult = Utils.compareRevLetter(ncLineClsLetter, ncLineDLetter);
+                        letterCompareResult = NCUtils.compareRevLetter(ncLineClsLetter, ncLineDLetter);
                         if (letterCompareResult < 0) {
                             ncLineClosureList.remove(i);
                             nonconformanceLineDAO.deleteNcLineCls(ncLineCls);
@@ -1907,9 +1920,7 @@ public class NonconformanceService {
                         }
                     }
                 }
-
             }
-
         }
     }
 }

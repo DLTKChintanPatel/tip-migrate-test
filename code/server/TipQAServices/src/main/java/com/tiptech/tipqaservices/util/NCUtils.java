@@ -1,10 +1,12 @@
-package com.tiptech.tipqadatamodel.util;
+package com.tiptech.tipqaservices.util;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 /**
  *
- * Class to hold generic utility methods
+ * Class to hold NC related utility methods
  */
-public final class Utils {
+public final class NCUtils {
     /**
      * This is used in the NCLINE* tables to help sort the detail lines into a
      * proper sequence. The tables did not sequence properly when the NCLETTER

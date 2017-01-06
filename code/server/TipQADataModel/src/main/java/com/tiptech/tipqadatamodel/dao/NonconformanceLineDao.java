@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -42,6 +37,7 @@ public class NonconformanceLineDao extends BaseDAO {
      *
      * @param ncsn
      * @param businessUnit
+     * @return 
      */
     public List<NcLineDataDTO> getOrderedNCLineDispositions(long ncsn, String businessUnit) {
 
@@ -66,8 +62,8 @@ public class NonconformanceLineDao extends BaseDAO {
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
         List<Object[]> queryResponseList = sqlQuery.list();
-        List<NcLineDataDTO> ncLineDispList = new ArrayList<NcLineDataDTO>();
-        NcLineDataDTO ncLineData = null;
+        List<NcLineDataDTO> ncLineDispList = new ArrayList<>();
+        NcLineDataDTO ncLineData;
 
         for (Object[] queryRow : queryResponseList) {
             ncLineData = new NcLineDataDTO();
@@ -121,6 +117,7 @@ public class NonconformanceLineDao extends BaseDAO {
      *
      * @param ncsn
      * @param businessUnit
+     * @return 
      */
     public List<NclineCls> getOrderedNCLineClosures(long ncsn, String businessUnit) {
 
@@ -142,6 +139,7 @@ public class NonconformanceLineDao extends BaseDAO {
      *
      * @param ncsn
      * @param businessUnit
+     * @return 
      */
     public List<NcSerialDataDTO> getOrderedNCSerialClosures(long ncsn, String businessUnit) {
 
@@ -173,8 +171,8 @@ public class NonconformanceLineDao extends BaseDAO {
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
         List<Object[]> queryResponseList = sqlQuery.list();
-        NcSerialDataDTO ncSerialData = null;
-        List<NcSerialDataDTO> ncSerialClsList = new ArrayList<NcSerialDataDTO>();
+        NcSerialDataDTO ncSerialData;
+        List<NcSerialDataDTO> ncSerialClsList = new ArrayList<>();
 
         for (Object[] queryRow : queryResponseList) {
             ncSerialData = new NcSerialDataDTO();
@@ -203,6 +201,7 @@ public class NonconformanceLineDao extends BaseDAO {
      *
      * @param ncsn
      * @param businessUnit
+     * @return 
      */
     public List<NcSerialDataDTO> getOrderedNCSerialDispositions(long ncsn, String businessUnit) {
 
@@ -234,8 +233,8 @@ public class NonconformanceLineDao extends BaseDAO {
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
 
         List<Object[]> queryResponseList = sqlQuery.list();
-        NcSerialDataDTO ncSerialData = null;
-        List<NcSerialDataDTO> ncSerialDispList = new ArrayList<NcSerialDataDTO>();
+        NcSerialDataDTO ncSerialData;
+        List<NcSerialDataDTO> ncSerialDispList = new ArrayList<>();
 
         for (Object[] queryRow : queryResponseList) {
             ncSerialData = new NcSerialDataDTO();
@@ -253,6 +252,7 @@ public class NonconformanceLineDao extends BaseDAO {
             ncSerialData.setStoredUid((String) queryRow[11]);
             ncSerialData.setConcatenatedUid((String) queryRow[12]);
             ncSerialData.setRawUid((String) queryRow[13]);
+            
             ncSerialDispList.add(ncSerialData);
         }
         return ncSerialDispList;
@@ -290,7 +290,6 @@ public class NonconformanceLineDao extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.save(ncLineClsHist);
-
             tx.commit();
             session.close();
         } catch (Exception e) {
