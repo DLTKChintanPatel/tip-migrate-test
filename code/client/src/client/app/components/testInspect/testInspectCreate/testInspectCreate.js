@@ -21,7 +21,7 @@ let testInspectCreateModule = angular.module('testinspectcreate', [
         $stateProvider
             .state('app.testinspect.testinspectcreate', {
                 url: '/testinspectcreate',
-                params: { data: null },
+                params: { ncsn: null },
                 template: '<testinspectcreate></testinspectcreate>'
                 })
     })

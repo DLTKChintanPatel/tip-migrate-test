@@ -12,7 +12,7 @@ class TestInspectCreateController extends TestInspectController {
         this.$compile = $compile;
         this.$state = $state;
         this.domain = testInspectDomain;
-        this.entryStateParams = $stateParams.data;
+        this.entryStateParams = $stateParams;
 
         this.dataService = dataService;
         this.service = testCreateService;
@@ -145,7 +145,7 @@ class TestInspectCreateController extends TestInspectController {
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
         this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
-        if (this.dataObject.ncsn) {
+        if (angular.isDefined(this.dataObject.ncsn)) {
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
                                        Please create a Nonconformance for this Test/Inspection.`
@@ -413,6 +413,7 @@ class TestInspectCreateController extends TestInspectController {
     }
 
     launchTcDetail() {
+        if (this.isMultiple) this.grid().saveEditData();
         let params = {
             fromState: 'app.testinspect.testinspectcreate',
             serials: this.dataObject.selectedSerials
@@ -472,9 +473,13 @@ class TestInspectCreateController extends TestInspectController {
         }
 
         let defects = [];
+        let serials = [];
+        if (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length == 1)
+            serials.push(this.dataObject.selectedSerials[0]);  //Auto allocate a single serials number to each defect.
         if (this.isMultiple){
             this.dataObject.component.forEach(row =>{
                 let param = {
+                    serials: serials,
                     defectCode: row.defectCode,
                     defectQty: row.defectQty,
                     snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
@@ -488,14 +493,15 @@ class TestInspectCreateController extends TestInspectController {
             });
         } else {
             let param = {
-            defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
-            defectQty: this.dataObject.defectQty,
-            snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
-            resultRemarks: this.dataObject.resultRemarks,
-            loginId: this.dataService.getUser().getLoginId(),
-            partNumber: this.componentDetails.partNumber,
-            serialNumber: this.componentDetails.serialNumber,
-            refDesignator: this.componentDetails.refDesignator
+                serials: serials,
+                defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+                defectQty: this.dataObject.defectQty,
+                snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
+                resultRemarks: this.dataObject.resultRemarks,
+                loginId: this.dataService.getUser().getLoginId(),
+                partNumber: this.componentDetails.partNumber,
+                serialNumber: this.componentDetails.serialNumber,
+                refDesignator: this.componentDetails.refDesignator
             }
             defects.push(this.service.createNCDefectRecord(param));
         }
@@ -516,7 +522,7 @@ class TestInspectCreateController extends TestInspectController {
             this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
         }
     }
-    createNC(){
+    createNC(){      
         let params = this.setBaseParams();
 
         this.service.validateTestInspect(params).then(validRtn => {
@@ -538,6 +544,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     createNCButtonClick() {
         $log.info("createNCButtonClick");
+        if (this.isMultiple) this.grid().saveEditData();
         this.createNC();
     }
     // End NC Create Functions
@@ -816,6 +823,7 @@ class TestInspectCreateController extends TestInspectController {
     }
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( response => {
+            this.dataObject.ncsn = null;  //Clear out any saved nonconformance.
             if (this.needsFailChain){  //TI record needs to generate a Fail Chain (FC)
                 if (this.isMultiple && !this.dataObject.isMultipleDefectFC){  //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
                     this.dataObject.isMultipleDefectFC = true;
@@ -859,7 +867,7 @@ class TestInspectCreateController extends TestInspectController {
                 this.initSerialNumbersPopup(this.dataObject);
                 //clear serial list used to select on the modal screen. 
             } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
-                if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum <= this.dataObject.multipleFCList.length){
+                if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length){
                     this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
                     this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
                     this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
