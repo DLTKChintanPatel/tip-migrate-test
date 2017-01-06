@@ -58,7 +58,7 @@ powershell -command "& {(Get-Content .\product\index.orig.html) -replace '"app.*
 del .\product\index.orig.html
 
 REM Delete existing app.*.js from java project
-del ".\source\TipQABase\TipQAWeb\src\main\webapp\views\app.*.js"
+del "..\source\TipQABase\TipQAWeb\src\main\webapp\views\app.*.js"
 
 REM Copy artifacts to java project and build. 
 copy /Y product\app.%dtStamp%.js "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
