@@ -403,7 +403,7 @@ class testInspectCreateService {
             loginId: params.loginId,
             modLinkFrom: "SN",
             modLinkSn: 0,
-            serials: [],
+            serials: params.serials,
             componentPart: params.partNumber,
             componentSerial: params.serialNumber,
             refDesignator: params.refDesignator,

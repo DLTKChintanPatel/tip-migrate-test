@@ -431,7 +431,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncCreateService.process(this.ncData)
                         .then(data => {
                             if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, 'app.nonconformance.ncstatus.wd');    
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, this.fromState);    
                             } else {
                                 this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
                             }

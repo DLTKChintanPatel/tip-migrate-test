@@ -1054,8 +1054,6 @@ class NcDispositionManagerController extends NonConformanceController {
     navBack() {
         if (this.fromIP) {
             this.navigateBackToIP(this.ipStateData);
-        } else if (this.fromState === 'app.nonconformance.ncstatus.wd') {
-            this.navigateToList();
         } else if (this.fromState) {
             this.navigateBackTo(this.fromState, { ncsn: this.ncsn });
         } else {
