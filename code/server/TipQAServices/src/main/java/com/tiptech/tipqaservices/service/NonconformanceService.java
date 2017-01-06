@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -30,10 +31,13 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -48,6 +52,7 @@ import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.Utils;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -160,6 +165,9 @@ public class NonconformanceService {
     
     @Autowired
     private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
+    
+    @Autowired
+    private NonconformanceLineDao nonconformanceLineDAO;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -1784,8 +1792,125 @@ public class NonconformanceService {
      *      NCLINE_CLS serials (table: NC_SERIAL_CLS) are filtered by line and letter for each 
      *      NCLINE_CLS record traversed.
      */
-    public void prepareNCLineDispositionDetailsToMoveToClose() {
-        
+    public void prepareNCLineDispositionDetailsToMoveToClose(
+            long ncsn,
+            String businessUnit,
+            BigDecimal currentNcQuantity,
+            String activateClsNcTypeFlag,
+            String autoAllocateSnAtWclNcTypeFlag,
+            String ncSerialsNonconformFlag,
+            String ncLotControlledNonformFlag) throws Exception {
+
+        boolean isAutoAllocateSnAtWcl = (autoAllocateSnAtWclNcTypeFlag != null && autoAllocateSnAtWclNcTypeFlag.equals("T"));
+        boolean isActivateCls = (autoAllocateSnAtWclNcTypeFlag != null && autoAllocateSnAtWclNcTypeFlag.equals("T"));
+        boolean isNCTraceable = ((ncSerialsNonconformFlag != null && ncSerialsNonconformFlag.equals("T"))
+                || (ncLotControlledNonformFlag != null && ncLotControlledNonformFlag.equals("T")));
+        List<NcLineDataDTO> ncLineDispositionsList = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
+        List<NclineCls> ncLineClosureList = nonconformanceLineDAO.getOrderedNCLineClosures(ncsn, businessUnit);
+        List<NcSerialDataDTO> sortedNCSerialClosures = nonconformanceLineDAO.getOrderedNCSerialClosures(ncsn, businessUnit);
+        NcLineDataDTO ncLineDisposition = null;
+        NclineCls ncLineCls = null, newNcLineCls = null;
+        BigDecimal sumOfLineQuantitiesHandled = BigDecimal.ZERO;
+        if (ncLineDispositionsList != null) {
+            int numberOfNcLineDispositions = ncLineDispositionsList.size();
+            for (int ncLineDIndex = 0, ncLineClsIndex = 0; ncLineDIndex < numberOfNcLineDispositions;) {
+                ncLineDisposition = ncLineDispositionsList.get(ncLineDIndex);
+                String ncLineDLetter = ncLineDisposition.getNcLetter() + ncLineDisposition.getLineNumber();
+                String ncSerialClosureLetter = null;
+                String ncLineClsLetter = null;
+                List<Long> ncTransactSnList = new ArrayList<Long>();;
+                int letterCompareResult = -1;
+                ncLineCls = null;
+                if (ncLineClosureList != null && ncLineClosureList.size() > ncLineClsIndex) {
+                    ncLineCls = ncLineClosureList.get(ncLineClsIndex);
+                    ncLineClsLetter = ncLineCls.getNcLetter() + ncLineCls.getLineNumber();
+                    letterCompareResult = Utils.compareRevLetter(ncLineClsLetter, ncLineDLetter);
+                }
+                if (letterCompareResult < 0) {
+
+                    /**
+                     * Create new NCLine CLS records
+                     */
+                    newNcLineCls = new NclineCls();
+                    newNcLineCls.setNcsn(ncsn);
+                    newNcLineCls.setNcLetter(ncLineDisposition.getNcLetter());
+                    newNcLineCls.setLineNumber(ncLineDisposition.getLineNumber());
+                    newNcLineCls.setPhysicalQty(BigDecimal.ZERO);
+                    newNcLineCls.setNcLetterOrd((long) Utils.convertNcLetterToInt(newNcLineCls.getNcLetter()));
+                    newNcLineCls.setNdate(dateUtils.getCurrentDBDate());
+                    newNcLineCls.setIsTextRevised("F");
+                    newNcLineCls.setIsPopupRevised("F");
+                    newNcLineCls.setBusinessUnit(businessUnit);
+                    newNcLineCls.setPopupLnComplete("F");
+                    newNcLineCls.setPopupComplete("F");
+                    newNcLineCls.setAttachmentGrp(0);
+                    newNcLineCls.setCloseMtsn(Long.valueOf(0));
+                    newNcLineCls.setIsAttachmentRevised("F");
+                    newNcLineCls.setIsLetterDeleted("F");
+
+                    if ((numberOfNcLineDispositions == 1) || !isActivateCls) {
+                        if (isAutoAllocateSnAtWcl && isNCTraceable) {
+                            if (sortedNCSerialClosures != null) {
+                                for (NcSerialDataDTO ncSerialClosure : sortedNCSerialClosures) {
+                                    if (!ncTransactSnList.contains(ncSerialClosure.getNcTransactSn())) {
+                                        ncTransactSnList.add(ncSerialClosure.getNcTransactSn());
+                                        newNcLineCls.setPhysicalQty(newNcLineCls.getPhysicalQty().add(ncSerialClosure.getQuantity()));
+                                    }
+                                }
+                            }
+                        } else {
+                            //Else Set the NCLINE_CLS physical quantity to 
+                            //the current NC quantity minus the sum of all lines so far.
+                            sumOfLineQuantitiesHandled = sumOfLineQuantitiesHandled.add(ncLineDisposition.getLineQty());
+                            if ((sumOfLineQuantitiesHandled.compareTo(currentNcQuantity)) > 0) {
+                                newNcLineCls.setPhysicalQty(currentNcQuantity.subtract(sumOfLineQuantitiesHandled));
+                                sumOfLineQuantitiesHandled = currentNcQuantity;
+                            } else {
+                                newNcLineCls.setPhysicalQty(ncLineDisposition.getLineQty());
+                            }
+                        }
+                    }
+                    nonconformanceLineDAO.saveNcLineCls(newNcLineCls);
+                    ncLineDIndex++;
+                    ncLineClsIndex++;
+                } else if (letterCompareResult > 0) {
+                    ncLineClosureList.remove(ncLineClsIndex);
+                    nonconformanceLineDAO.deleteNcLineCls(ncLineCls);
+                } else if (letterCompareResult == 0) {
+                    if (isAutoAllocateSnAtWcl && isNCTraceable) {
+                        if (sortedNCSerialClosures != null) {
+                            for (NcSerialDataDTO ncSerialClosure : sortedNCSerialClosures) {
+                                ncSerialClosureLetter = (ncSerialClosure.getNcLetter() + ncSerialClosure.getLineNumber()).trim();
+                                if (ncSerialClosureLetter.equals(ncLineClsLetter)) {
+                                    ncTransactSnList.add(ncSerialClosure.getNcTransactSn());
+                                }
+                            }
+                        }
+                    }
+                    ncLineDIndex++;
+                    ncLineClsIndex++;
+
+                }
+
+                //Delete NCLINE_CLS records that have a 
+                //lower NC_LETTER value than the last NCLINE_D record.
+                if (ncLineClosureList != null && ncLineDisposition != null) {
+                    for (int i = 0; i < ncLineClosureList.size();) {
+                        ncLineCls = ncLineClosureList.get(i);
+                        ncLineClsLetter = ncLineCls.getNcLetter() + ncLineCls.getLineNumber();
+                        letterCompareResult = Utils.compareRevLetter(ncLineClsLetter, ncLineDLetter);
+                        if (letterCompareResult < 0) {
+                            ncLineClosureList.remove(i);
+                            nonconformanceLineDAO.deleteNcLineCls(ncLineCls);
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+
+            }
+
+        }
     }
 }
                 
