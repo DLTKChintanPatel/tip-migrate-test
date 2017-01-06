@@ -124,8 +124,19 @@ public class SnProcService {
 //        }
                 
         try{
-            Boolean doOutbound = insertOutbound;
             long currHostTransPk = 0;
+            if(insertOutbound){
+                //Create G_HOST_TRANS record for this test/inspection.
+                currHostTransPk = insertOutBoundSnHeader(aRequest);  
+            }
+            //If the serial number array is null or empty, then fill it with one record where the serial number is empty string.
+            if (aRequest.getSerialnum() == null) {
+                List<String> serialList = new ArrayList();
+                serialList.add("");
+                aRequest.setSerialnum(serialList);
+            } else if (aRequest.getSerialnum().isEmpty()) {
+                aRequest.getSerialnum().add("");
+            }
             for(String serialnum : aRequest.getSerialnum()){
                 try {
                     snTransSnDTO = processSerialNumber(aRequest, serialnum);
@@ -151,12 +162,7 @@ public class SnProcService {
                         responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
                     }
                 }
-                // if it's the first serialnum in the list, and insertOutbound == true call insertOutBoundSnHeader
-                if(doOutbound == true){
-                    currHostTransPk = insertOutBoundSnHeader(aRequest);
-                    doOutbound = false;
-                }
-                if(insertOutbound == true){
+                if(insertOutbound && !"".equals(serialnum)){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
@@ -562,6 +568,14 @@ public class SnProcService {
             snTransHist.setFailureSn(aRequest.getFailureSn());
             snTransHist.setFailureGrouping(aRequest.getFailureGrouping());
             snTransHist.setFailureParent(aRequest.getFailureParent());
+            
+            snTransHist.setComponent(aRequest.getComponentPart());
+            snTransHist.setDateCode(aRequest.getDateCode());
+            snTransHist.setHeatCode(aRequest.getHeatCode());
+            snTransHist.setLotCode(aRequest.getLotCode());
+            snTransHist.setTraceCode(aRequest.getTraceCode());
+            snTransHist.setOperresp(aRequest.getOperator());            
+            
             long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
             snTransHist.setTransHistMtsn(mtsn);
             long histSnsn = snProcDAO.saveSnTransHist(snTransHist);
