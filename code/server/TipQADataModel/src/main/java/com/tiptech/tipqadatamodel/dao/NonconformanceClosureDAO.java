@@ -82,6 +82,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        System.out.println("SQL QUERY  "+sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
