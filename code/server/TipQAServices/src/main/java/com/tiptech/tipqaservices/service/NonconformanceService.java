@@ -792,7 +792,8 @@ public class NonconformanceService {
                         nonconformance.getWhoModified(), nonconformance.getBusinessUnit(), 
                         nonconformance.getNcQtyNc(), anNcType.getActivateCls(), 
                         anNcType.getAutoAllocateSnAtWcl(), nonconformance.getNcSerials(), 
-                        nonconformance.getNcLotControlled());
+                        nonconformance.getNcLotControlled(),
+                        anNcType.getActivateDispositionManager());
                     if ("T".equals(anNcType.getActivateCls()))
                         done = processToWaitingClose(nonconformance, responseDTO);
                     break;
@@ -1823,12 +1824,14 @@ public class NonconformanceService {
             String activateClsNcTypeFlag,
             String autoAllocateSnAtWclNcTypeFlag,
             String ncSerialsNonconformFlag,
-            String ncLotControlledNonformFlag) throws Exception {
+            String ncLotControlledNonformFlag,
+            String activateDispositionManagerNcTypeFlag) throws Exception {
 
         boolean isAutoAllocateSnAtWcl = (("T").equals(autoAllocateSnAtWclNcTypeFlag));
         boolean isActivateCls = (("T").equals(activateClsNcTypeFlag));
         boolean isNCTraceable = ((("T").equals(ncSerialsNonconformFlag))
                 || (("T").equals(ncLotControlledNonformFlag)));
+        boolean isActivateDispositionManager = (("T").equals(activateDispositionManagerNcTypeFlag));
 
         List<NcLineDataDTO> ncLineDispositionsList =
                 nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
@@ -1881,7 +1884,7 @@ public class NonconformanceService {
                     newNcLineCls.setIsLetterDeleted("F");
                     newNcLineCls.setLoginid(loginId);
 
-                    if ((numberOfNcLineDispositions == 1) || !isActivateCls) {
+                    if ((numberOfNcLineDispositions == 1) || !isActivateCls || isActivateDispositionManager) {
                         if (isAutoAllocateSnAtWcl && isNCTraceable) {
                             if (sortedNCSerialDisposition != null) {
                                 for (NcSerialDataDTO ncSerialDisp : sortedNCSerialDisposition) {
