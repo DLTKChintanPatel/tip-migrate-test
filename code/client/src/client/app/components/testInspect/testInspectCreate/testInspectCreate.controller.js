@@ -136,7 +136,7 @@ class TestInspectCreateController extends TestInspectController {
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
-        this.disableRetestCheckbox = data.snSetup.setRetstReinspct === "F" && data.snSetup.alwRetstReinspct === "T";
+        this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
@@ -269,7 +269,7 @@ class TestInspectCreateController extends TestInspectController {
         }
         // if user enters a part number and leaves the refDesignator field blank,
         // a modal dialog will prompt the user to select one from a list.
-        if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
+        if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
                 let key = this.grid().getSelectedRowKeys()[0];
                 key.partNumber = evt.value;
@@ -280,7 +280,7 @@ class TestInspectCreateController extends TestInspectController {
         }
         // if user enters a refDesignator and leaves the part number field blank,
         // a modal dialog will prompt the user to select one from a list.
-        if (e.parentType == 'dataRow' && e.dataField == 'refDesignator') {
+        if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
                 let key = this.grid().getSelectedRowKeys()[0];
                 key.refDesignator = evt.value;
@@ -861,6 +861,7 @@ class TestInspectCreateController extends TestInspectController {
                 this.resultToggle("Pass");                
                 this.clearComponents();
                 this.clearPopups();
+                this.setRetestReinspect(this.dataObject.selectedSerials);
                 this.dataObject.toolUsageData = [];
                 this.hidePartRevision = true;
                 this.hideWorkOrderPartRev = true;
@@ -890,6 +891,7 @@ class TestInspectCreateController extends TestInspectController {
                     this.resultToggle("Pass");
                     this.clearComponents();
                     this.clearPopups();
+                    this.setRetestReinspect(this.dataObject.selectedSerials);
                     this.dataObject.toolUsageData = [];
                     this.hidePartRevision = true;
                     this.hideWorkOrderPartRev = true;                    
@@ -1202,7 +1204,7 @@ class TestInspectCreateController extends TestInspectController {
         }
     }
     rowUpdating(e) {
-        if ( this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
+        if (this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
                 this.setGridPartFromBOM(e);
             }
