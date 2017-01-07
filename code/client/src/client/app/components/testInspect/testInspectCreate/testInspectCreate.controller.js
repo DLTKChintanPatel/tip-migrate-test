@@ -632,7 +632,10 @@ class TestInspectCreateController extends TestInspectController {
     }        
     doTestInspectComplete(){       
         this.needsFailChain = this.isNeedsFailChain();
-        
+        let customPopupRevision = 0;
+        if (this.dataObject.operationCustomPopup) {
+            customPopupRevision = this.dataObject.operationCustomPopup.revision ? this.dataObject.operationCustomPopup.revision : 0;
+        }
         let params = this.setBaseParams();
         let extendParms = {
             loginId: this.dataService.getUser().getLoginId(),
@@ -650,7 +653,7 @@ class TestInspectCreateController extends TestInspectController {
             resultsMemo: this.dataObject.resultRemarks,
             inspectionQty: this.inspQty,
             snPopupType: this.dataObject.operation.snPopupType,
-            customPopupRevision: this.dataObject.operationCustomPopup.revision ? this.dataObject.operationCustomPopup.revision : 0
+            customPopupRevision: customPopupRevision
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
