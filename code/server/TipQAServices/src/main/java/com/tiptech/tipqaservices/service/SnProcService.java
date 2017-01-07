@@ -400,6 +400,10 @@ public class SnProcService {
         Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), aRequest.getPartNumber(),
         serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub());
         snTransCurr.setReworkStep(rework ? "T" : "F");
+        if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
+            snTransCurr.setOpControlInspection(aRequest.getOpControlInspection());
+        }
+        
         try {
             responseDTO = snProcDAO.saveSnTransCurr(snTransCurr);
         } catch (Throwable e) {
@@ -586,6 +590,9 @@ public class SnProcService {
             snTransHist.setDesignate(aRequest.getDesignate());
             snTransHist.setCompvend(aRequest.getCompVend());
             snTransHist.setSiteCode(aRequest.getSiteCode());
+            if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
+                snTransHist.setOpControlInspection(aRequest.getOpControlInspection());
+            }
             
             long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
             snTransHist.setTransHistMtsn(mtsn);

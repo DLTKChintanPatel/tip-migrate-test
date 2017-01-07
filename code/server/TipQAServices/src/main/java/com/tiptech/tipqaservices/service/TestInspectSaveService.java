@@ -203,6 +203,8 @@ public class TestInspectSaveService {
         } else {
             snProcDTO.setAccepted(false);
         }
+        snProcDTO.setOpControlInspection("T");  //Test / Inspection always set this op controll inspection to T
+        
         return snProcDTO;
 
           // Not used fields

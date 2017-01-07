@@ -570,7 +570,15 @@ public class NonconformanceService {
                     aRequest.setMessage(resp);
                     return aRequest;
                 }
-
+                
+                if("T".equals(ncType.getUseSerialFromSn()) && "T".equals(ncType.getForceSerialUse()) && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() <= 0)){
+                    if("T".equals(part.getTraceBySerialNumber())){
+                        logger.error("The selected NC type forces use of serial numbers and the work order requires serial numbers but no serial numbers are assoicated to the work order.");
+                        aRequest.setMessage("The selected NC type forces use of serial numbers and the work order requires serial numbers but no serial numbers are assoicated to the work order.");
+                        aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
+                        return aRequest;
+                    }  
+                }
             }
         }
 
