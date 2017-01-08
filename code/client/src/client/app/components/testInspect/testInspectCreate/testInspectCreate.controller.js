@@ -106,6 +106,7 @@ class TestInspectCreateController extends TestInspectController {
         this.getTIRecordToolsGridSettings();
         this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
         this.tiBOMPartRevGridConfiguration = this.service.gettiBOMPartRevGridConfiguration(this);
+        $('.modal-backdrop').remove();
     }
     thenSetupData(data) {
         this.dataObject = data;
