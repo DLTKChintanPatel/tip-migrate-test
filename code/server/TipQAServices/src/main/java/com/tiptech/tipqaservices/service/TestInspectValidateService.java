@@ -96,7 +96,8 @@ public class TestInspectValidateService{
         //  Check.. GET_OPERATION_CONTROL(_FROM_HIST)
         if(requestDTO.getRetestInsp() && "T".equals(snSetup.getWarnIfRetestInsp())){
             // Add warning that this is a retest - mcRetestWarning - yes/no continue?
-            message.append("This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order");
+            message.append("This Serial Number / Part Number combination has already been completed for this Operation / Step Order / Sub Step Order.\n");
+            response.setAskToContinue(true);   
         }
         
         if(!isNull(requestDTO.getOperationCustomPopupDTO())){
@@ -106,13 +107,13 @@ public class TestInspectValidateService{
                     for(int i = 0; i < size && isSuccessful; i++){                        
                         if((isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i)) || "".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().get(i))){
                             isSuccessful = false;
-                            message.append("Missing required fields");
+                            message.append("Missing required Custom Popup Numeric fields.\n");
                         }
                     }
                 }
                 else{
                     isSuccessful = false;
-                    message.append("Number of decimal fields and enable statuses do not match.");
+                    message.append("Number of decimal fields and enable statuses do not match.\n");
                 }
             }
             if(isSuccessful && !isNull(requestDTO.getOperationCustomPopupDTO().getStringFields()) && !isNull(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus())){
@@ -121,13 +122,13 @@ public class TestInspectValidateService{
                     for(int i = 0; i < size && isSuccessful; i++){
                         if((isNull(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i)) || "".equals(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().get(i))){
                             isSuccessful = false;
-                            message.append("Missing required fields");
+                            message.append("Missing required Custom Popup String fields.\n");
                         }
                     }
                 }
                 else{
                     isSuccessful = false;
-                    message.append("Number of decimal fields and enable statuses do not match.");
+                    message.append("Number of decimal fields and enable statuses do not match.\n");
                 }
             }
         }
@@ -136,7 +137,7 @@ public class TestInspectValidateService{
             GItemMasterHold gItemMasterHold = itemMasterHoldDAO.getItemMasterOnHold(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             if(gItemMasterHold != null){
                 isSuccessful = false;
-                message.append("Cannot perform a Test / Inspection using a Part Number that is on Hold");
+                message.append("Cannot perform a Test / Inspection using a Part Number that is on Hold.\n");
             }
         }
 
@@ -146,7 +147,7 @@ public class TestInspectValidateService{
                 Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
                 if(isScrap){
                     isSuccessful = false;
-                    message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.");
+                    message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.\n");
                 }
             }
         }
@@ -165,7 +166,7 @@ public class TestInspectValidateService{
         if (isSuccessful) {
             GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
             if (("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
-                message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). ");
+                message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). \n");
                 if ("P".equals(snSetup.getToolNumbersEntered())) {
                     isSuccessful = false;
                 } else {
@@ -177,7 +178,7 @@ public class TestInspectValidateService{
         if (isSuccessful) {
             if ("T".equals(snSetup.getShowInspectionPartRev()) && isNullorEmpty(requestDTO.getInspectionPartRev())) {
                 isSuccessful = false;
-                message.append("Please enter a valid Inspection Part Revision before continuing");
+                message.append("Please enter a valid Inspection Part Revision before continuing. \n");
             }
         } 
         
@@ -193,6 +194,7 @@ public class TestInspectValidateService{
                 else{
                     response.setCreateNc(resultNC.isCreateNc());
                 }
+                if (message.length() > 0) message.append("\n");
                 message.append(resultNC.getMessage());
             }
         }
@@ -238,8 +240,10 @@ public class TestInspectValidateService{
             if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
             }
-            responseDTO.setMessage(resultDTO.getMessage());
-            responseDTO.setCreateNc(resultDTO.isCreateNc());
+            if (!responseDTO.isCreateNc()) {
+                responseDTO.setCreateNc(resultDTO.isCreateNc());
+            }
+            responseDTO.setMessage(responseDTO.getMessage() + resultDTO.getMessage());
         }
 
         if(responseDTO.getIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveDelidding())){
@@ -247,8 +251,10 @@ public class TestInspectValidateService{
             if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
             }
-            responseDTO.setMessage(resultDTO.getMessage());
-            responseDTO.setCreateNc(resultDTO.isCreateNc());
+            if (!responseDTO.isCreateNc()) {
+                responseDTO.setCreateNc(resultDTO.isCreateNc());
+            }
+            responseDTO.setMessage(responseDTO.getMessage() + resultDTO.getMessage());
         }
 
         if(responseDTO.getIsSuccessful() && "T".equals(gBusinessUnit.getActivateExcessiveRework())){
@@ -256,8 +262,10 @@ public class TestInspectValidateService{
             if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
             }
-            responseDTO.setMessage(resultDTO.getMessage());
-            responseDTO.setCreateNc(resultDTO.isCreateNc());
+            if (!responseDTO.isCreateNc()) {
+                responseDTO.setCreateNc(resultDTO.isCreateNc());
+            }
+            responseDTO.setMessage(responseDTO.getMessage() + resultDTO.getMessage());
         }
 
         return responseDTO;
@@ -332,7 +340,7 @@ public class TestInspectValidateService{
         strBuilder.append("and Part Number ").append(partNumber).append(" using multiple Serial Numbers and/or multiple Defect Lines. \n");
         strBuilder.append("The Maximum Excessive Delidding defect count has been reached for one or more \n");
         strBuilder.append("Part Number, Serial Number, Reference Designator combinations, and due to multiple Serial Numbers \n");
-        strBuilder.append("meeting the need for Excessive Delidding Nonconformances, you must perform a separate Test / Inspection \n");
+        strBuilder.append("meeting the need for Excessive Delidding Nonconformances, you must perform a separate Test / Inspection\n");
         strBuilder.append("for each of the following Serial Number/Reference Designator combinations that have reached the threshold: \n");
 
         // We only want to process this once per unique refDesignator
