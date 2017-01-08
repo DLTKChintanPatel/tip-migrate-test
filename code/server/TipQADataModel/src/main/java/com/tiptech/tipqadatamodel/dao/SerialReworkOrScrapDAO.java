@@ -111,7 +111,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         if(result == null || result.isEmpty()){
             return false;
         } else {
-            if("T".equals(result.get(0)[0])) {
+            if("T".equals(result.get(0)[0])) {  //If the NC has a Device history dispoistion for this serial number, then the serial number is not scrapped if there is a closed reciever that has accepted the serial number.
                 sqlQuery = new StringBuilder(200);
                 sqlQuery.append("select ri.risn, ri.receiver_num, ri.r_status,\n");
                 sqlQuery.append("ri.date_completed, rs.part_number, rs.beginning_sn,\n");
@@ -122,8 +122,11 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
                 sqlQuery.append("and (rs.beginning_sn = :serialnum)\n");
                 sqlQuery.append("and (rs.part_number = :partNumber)\n");
                 sqlQuery.append("and (rs.business_unit = :businessUnit)\n");
-                sqlQuery.append("and (ri.date_completed > \n");
-                sqlQuery.append(result.get(0)[1]).append(")\n");
+                sqlQuery.append("and (ri.date_completed > :ncDateCls) \n");
+                query.setParameter("serialnum", serialnum);
+                query.setParameter("businessUnit", businessUnit);
+                query.setParameter("partNumber", partNumber);
+                query.setParameter("ncDateCls", result.get(0)[1]);
                 session = sessionFactory.getCurrentSession();
                 query = session.createSQLQuery(sqlQuery.toString());
                 List<Object[]> resultListRI = query.list();
