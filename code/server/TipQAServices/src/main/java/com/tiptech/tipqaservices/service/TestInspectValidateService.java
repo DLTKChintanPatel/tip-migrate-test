@@ -295,7 +295,7 @@ public class TestInspectValidateService{
 
         for(String aRefDesignator : refDesignators){
             for(String aSerialNum : serialNums){
-                defectCnt = testInspectValidationDAO.getKClassDefectCount(partNumber, aSerialNum, aRefDesignator, businessUnit);
+                defectCnt = 1L + testInspectValidationDAO.getKClassDefectCount(partNumber, aSerialNum, aRefDesignator, businessUnit);
                 if(defectCnt >= thresholdLimit){
                     counter++;
                     strBuilder.append("Serial Number: ").append(aSerialNum).append(" / Reference Designator: ").append(aRefDesignator).append(" \n");
@@ -348,9 +348,8 @@ public class TestInspectValidateService{
             if(!refDesignators.contains(component.getRefDesignator())){
                 refDesignators.add(component.getRefDesignator());
 
-                defectCnt = countDefectIfExecssiveDelidding(component.getDefectCode(), defectCodeList);
-
                 for(String aSerialNum : serialNums){
+                    defectCnt = countDefectIfExecssiveDelidding(component.getDefectCode(), defectCodeList);                    
                     defectCnt = defectCnt + testInspectValidationDAO.getDeliddingDefectCount(partNumber, aSerialNum, component.getRefDesignator(), businessUnit, masterBusinessUnit);
                     if(defectCnt >= thresholdLimit){
                         counter++;
@@ -404,10 +403,9 @@ public class TestInspectValidateService{
         for(TestInspectComponentsDTO component : components){
             if(!refDesignators.contains(component.getRefDesignator())){
                 refDesignators.add(component.getRefDesignator());
-
-                defectCnt = countDefectIfExecssiveRework(component.getDefectCode(), defectCodeList);
                 
                 for(String aSerialNum : serialNums){
+                    defectCnt = countDefectIfExecssiveRework(component.getDefectCode(), defectCodeList);
                     defectCnt = defectCnt + testInspectValidationDAO.getReworkDefectCount(partNumber, aSerialNum, component.getRefDesignator(), businessUnit, masterBusinessUnit);
                     if(defectCnt >= thresholdLimit){
                         counter++;
