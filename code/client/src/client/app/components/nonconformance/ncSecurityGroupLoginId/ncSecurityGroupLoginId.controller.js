@@ -82,6 +82,11 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             paging: {
                 pageSize: 10
             },
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(-1);
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+            },
             // pager: {
             //     showPageSizeSelector: true,
             //     showNavigationButtons: true,
@@ -94,7 +99,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        if(this.ncData != null){
+        if(this.ncData != null && this.selectedUserId != ""){
             //this.ncData.loginId = this.selectedUserId; //lgh - 4/10/2016 - 32320: shouldn't assign to loginId. Used on the server to set whoModified.
             if(this.ncData.ncWhoResp != this.selectedUserId){
                 this.ncData.lastEscLoginid = "";

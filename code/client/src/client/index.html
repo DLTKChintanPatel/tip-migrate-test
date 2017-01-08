@@ -27,35 +27,13 @@
 </style>
 <script>
     var ipInspectionPostMessage = {
-        loginID: "sat",
+        loginID: "pre",
         businessUnit: "ORA",
-        orderNum: "SAT-TESTINSP-001",
-//        operation: "BURN-IN",
-//        stepOrder: "25",
-        operation: "SDAS",
-        stepOrder: "10",
+        orderNum: "PRE1.7.17.2",
+        operation: "T/I NO POP",
+        stepOrder: "50",
         subStepOrder: "1",
-        serials: ["EDL-00002", "EDL-00003", "EDL-00004", "EDL-00005", "EDL-00006", "EDL-00007", "EDL-00008", "EDL-00009", "EDL-00010", "EDL-0011"],
-        ipType: "DEFAULT",
-        lotQty: "9",
-        location: "TEST",
-        factory: "MAIN",
-        workCenter: "27760",
-        drawingRev: null,
-        releaseNum: null,
-        warehouse: null,
-        programCode: "PROGRAM",
-        processCodes: null
-    };
-
- /* ipInspectionPostMessage = {
-        loginID: "jmw",
-        businessUnit: "ORA",
-        orderNum: "JMW12.12.16.3",
-        operation: "ASSY",
-        stepOrder: "10",
-        subStepOrder: "1",
-        serials: ["JH1001", "JH1002", "JH1003", "JH1004", "JH1005"],
+        serials: ["J1542", "J1543", "J1544", "J1545", "J1546"],
         ipType: "DEFAULT",
         lotQty: "5",
         location: "TEST",
@@ -66,17 +44,16 @@
         warehouse: null,
         programCode: "PROGRAM",
         processCodes: null
-    };	 
-*/
+    };		
+
     var nonconformancePostMessage = {
         atRework: "N",
         businessUnit: "ORA",	
-        operation: "SDAS",
-        orderNum: "SAT-TESTINSP-001",
-        stepOrder: "10",
+        operation: "T/I NO POP",
+        orderNum: "PRE1.7.17.2",
+        stepOrder: "50",
         subStepOrder: "1",
-        serials: ["EDL-00002", "EDL-00003", "EDL-00004", "EDL-00005", "EDL-00006", "EDL-00007", "EDL-00008", "EDL-00009", "EDL-0010", "EDL-0011"],
-        lotQty: "9",
+        serials:["J1542", "J1543", "J1544", "J1545", "J1546"],
         buyer: null,
         commodity: null,
         contract: null,
@@ -86,9 +63,9 @@
         factory: "FC 001",
         inspectionQty: null,
         location: "SWISS HQ",
-        loginID: "sat",
+        loginID: "pre",
         ncQty: null,
-        ncType: 'J1',
+        ncType: 'PD',
         partCost: null,
         partNum: null,
         partRev: null,
@@ -103,22 +80,21 @@
 
     var tcPostMessage = {
         "businessUnit": "ORA",
-        "orderNum": "11.29.16",
-        serials: ["MK0095"],
-        loginID: "sat"
+        "orderNum": "PRE1.7.17.2",
+        serials: ["J1542", "J1543", "J1544", "J1545", "J1546"],
+        loginID: "pre"
     };
-
 	
 	var woPostMessage = {
-        loginID: "jmw",
-		businessUnit: "ORA",
-      	orderNum: "JMW12.12.16.3",
-        serials: ["JH1001", "JH1002", "JH1003", "JH1004", "JH1005"],
-        operation: "ASSY",
-        stepOrder: "10",
+        loginID: "pre",
+        businessUnit: "ORA",
+      	orderNum: "PRE1.7.17.2",
+        serials:  ["J1542", "J1543", "J1544", "J1545", "J1546"],
+        operation: "T/I NO POP",
+        stepOrder: "50",
         subStepOrder: "1",
         ipType: "DEFAULT",
-    }
+	};
 	
 	
     //listener for postmessage
@@ -178,7 +154,7 @@
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
+                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">Inspection</a>
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>
