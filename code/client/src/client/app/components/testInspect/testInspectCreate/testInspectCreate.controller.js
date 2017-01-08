@@ -106,6 +106,7 @@ class TestInspectCreateController extends TestInspectController {
         this.getTIRecordToolsGridSettings();
         this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
         this.tiBOMPartRevGridConfiguration = this.service.gettiBOMPartRevGridConfiguration(this);
+        $('.modal-backdrop').remove();
     }
     thenSetupData(data) {
         this.dataObject = data;
@@ -688,7 +689,7 @@ class TestInspectCreateController extends TestInspectController {
         this.service.validateTestInspect(params).then(validRtn => {
             this.validRtn = validRtn;
             if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');  
             } else if (!validRtn.data.validated) {      
