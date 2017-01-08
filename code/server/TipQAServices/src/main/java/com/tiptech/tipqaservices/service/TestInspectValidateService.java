@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
@@ -105,7 +106,7 @@ public class TestInspectValidateService{
                 int size = requestDTO.getOperationCustomPopupDTO().getDecimalFields().size();
                 if(size == requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().size()){
                     for(int i = 0; i < size && isSuccessful; i++){                        
-                        if((isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i)) || "".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().get(i))){
+                        if((isNull(requestDTO.getOperationCustomPopupDTO().getDecimalFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getDecimalFieldsEnableStatus().get(i))){
                             isSuccessful = false;
                             message.append("Missing required Custom Popup Numeric fields.\n");
                         }
@@ -120,7 +121,7 @@ public class TestInspectValidateService{
                 int size = requestDTO.getOperationCustomPopupDTO().getStringFields().size();
                 if(size == requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().size()){
                     for(int i = 0; i < size && isSuccessful; i++){
-                        if((isNull(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i)) || "".equals(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().get(i))){
+                        if((isNullorEmpty(requestDTO.getOperationCustomPopupDTO().getStringFields().get(i))) && "R".equals(requestDTO.getOperationCustomPopupDTO().getStringFieldsEnableStatus().get(i))){
                             isSuccessful = false;
                             message.append("Missing required Custom Popup String fields.\n");
                         }
@@ -508,7 +509,7 @@ public class TestInspectValidateService{
         }  
 
         for (TestInspectComponentsDTO component : components) {
-            if (isFailure && (("0".equals(component.getDefectCode())) || ("".equals(component.getDefectCode())))) {
+            if (isFailure && (("0".equals(component.getDefectCode())) || (isNullorEmpty(component.getDefectCode())))) {
                 responseDTO.setIsSuccessful(false);
                 responseDTO.setMessage("Defect Code 0 (Zero) cannot be used with a Fail");
                 return responseDTO;
@@ -517,7 +518,7 @@ public class TestInspectValidateService{
             defectCode = getDefectCodeFromList(defectCodeList, component.getDefectCode());
 
             if (forceComponentDataEntry(defectCode)) {
-                if (("".equals(component.getPartNumber())) || ("".equals(component.getRefDesignator()))) {
+                if (isNullorEmpty(component.getPartNumber()) || isNullorEmpty(component.getRefDesignator())) {
                     responseDTO.setIsSuccessful(false);
                     responseDTO.setMessage("If you have used a Component Type Defect Code and its " +
                         "Force Entry of Component Parts Parameter is true, then you must enter both a " +
@@ -531,17 +532,33 @@ public class TestInspectValidateService{
                     responseDTO.setMessage(resultPair.message);
                     responseDTO.setIsSuccessful(false);
                 }
-                if (!"".equals(component.getSupplier())) {
-                    validation = ValidationType.fromString(snSetup.getSupplierValidate()); 
-                    resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
-                    if (!resultPair.isSuccessful) {
-                        responseDTO.setMessage(resultPair.message);
-                        responseDTO.setIsSuccessful(false);
-                    }
+                //if (!"".equals(component.getSupplier())) {
+                validation = ValidationType.fromString(snSetup.getSupplierValidate()); 
+                resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                if (!resultPair.isSuccessful) {
+                    responseDTO.setMessage(resultPair.message);
+                    responseDTO.setIsSuccessful(false);
                 }
+                //}
                 if (!resultPair.isSuccessful) {
                     return responseDTO;
                 }
+            } else {
+                ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate()); 
+                ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
+                if (!resultPair.isSuccessful) {
+                    responseDTO.setMessage(resultPair.message);
+                    responseDTO.setIsSuccessful(false);
+                } 
+                validation = ValidationType.fromString(snSetup.getSupplierValidate()); 
+                resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                if (!resultPair.isSuccessful) {
+                    responseDTO.setMessage(resultPair.message);
+                    responseDTO.setIsSuccessful(false);
+                }                
+                if (!resultPair.isSuccessful) {
+                    return responseDTO;
+                }                
             }
         }
         return responseDTO;
