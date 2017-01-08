@@ -86,6 +86,8 @@ class TestInspectCreateController extends TestInspectController {
         this.fromGridRefDes = 'false';
         this.fromGridPartRev = 'false';
         this.needsFailChain = false;
+        this.warningMessOkEvent = this.defaultWarningOkEvent;
+
     }
     initMiscObjects(){
         let miscObjects = this.service.getMiscObjects()
@@ -141,7 +143,11 @@ class TestInspectCreateController extends TestInspectController {
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
         this.gridConfiguration = this.getGridConfiguration();
-        this.setupRedborders();
+        if (this.dataObject.selectedDefectCode) {
+            this.selectDefectCode();
+        } else {
+            this.setupRedborders();
+        }
         this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
         this.setupAttachBars(this.instructionAttachSettings);
         this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
@@ -517,9 +523,13 @@ class TestInspectCreateController extends TestInspectController {
                 defects: defects
         }
         if (this.isSerialized){
-            this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            setTimeout(()=>{
+                this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            }, 250);
         } else {
+            setTimeout(()=>{
             this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
+            }, 250);
         }
     }
     createNC(){      
@@ -673,25 +683,37 @@ class TestInspectCreateController extends TestInspectController {
             this.preDoTestInspectComplete();
         }
     }
-    preDoTestInspectComplete(){
+    preDoTestInspectComplete() {
         let params = this.setBaseParams();
         this.service.validateTestInspect(params).then(validRtn => {
-            if (validRtn.data.createNc || this.getDefectsForceNC()){
-                this.doCreateNC();
+            this.validRtn = validRtn;
+            if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                this.modalYesEvent = this.pre2DoTestInspectComplete;
+                angular.element('#warningMessYesNo').modal('show');  
             } else if (!validRtn.data.validated) {      
                 this.warningMessage = validRtn.data.message;
                 angular.element('#warningMess').modal('show');
-            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
-                this.modalYesEvent = this.doTestInspectComplete;
-                angular.element('#warningMessYesNo').modal('show');
             } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
                 this.warningMessage = validRtn.data.message;
                 angular.element('#warningMess').modal('show');
             } else {
-                this.doTestInspectComplete();
+                this.pre2DoTestInspectComplete();
             }
         });
+    }
+    pre2DoTestInspectComplete() {
+        if (this.validRtn.data.createNc || this.getDefectsForceNC()) {
+            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) {  //A message about Class K / Excessive Rework / Delidding Nonconformance needed. 
+                this.warningMessage = this.validRtn.data.message;
+                this.warningMessOkEvent = this.doCreateNC;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.doCreateNC();
+            }
+        } else {
+            this.doTestInspectComplete();
+        }
     }
     clickGetSupplierFromReceiver() {
         this.setSupplierFromReceiver();
@@ -788,14 +810,18 @@ class TestInspectCreateController extends TestInspectController {
         this.modalYesEvent();
         this.modalYesEvent = null;
     }
+    defaultWarningOkEvent() {}
+    warningMessOkClick() {
+        this.warningMessOkEvent();
+        this.warningMessOkEvent = this.defaultWarningOkEvent;
+    }
     navBack() {
         this.domain.clearData();  //Going back to the test inspect list, clear any saved domain data. 
         this.$state.go('app.testinspect.testinspectlist');
     }
-
     selectDefectCode() {
         $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
-        let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+        let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
         this.dataObject.defectCodeDesc = tempCode.defLongDesc;
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
