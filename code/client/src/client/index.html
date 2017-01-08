@@ -30,10 +30,51 @@
         loginID: "pre",
         businessUnit: "ORA",
         orderNum: "PRE1.7.17.2",
+        operation: "BURN-IN",
+        stepOrder: "50",
+        subStepOrder: "1",
+        serials: ["J1542", "J1543", "J1544", "J1545", "J1546","JPC1"],
+        ipType: "DEFAULT",
+        lotQty: "5",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    };	
+/*
+    var ipInspectionPostMessage = {
+        loginID: "pre",
+        businessUnit: "ORA",
+        orderNum: "PRE1.7.17.1",
         operation: "T/I NO POP",
         stepOrder: "50",
         subStepOrder: "1",
-        serials: ["J1542", "J1543", "J1544", "J1545", "J1546"],
+        serials: ["J1537", "J1538", "J1539", "J1540", "J1541"],
+        ipType: "DEFAULT",
+        lotQty: "5",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    };	
+*/	
+/*
+    var ipInspectionPostMessage = {
+        loginID: "pre",
+        businessUnit: "ORA",
+        orderNum: "PRE12.28.16",
+        operation: "CUSTOM",
+        stepOrder: "40",
+        subStepOrder: "1",
+        serials: ["J1433", "J1434", "J1435", "J1436", "J1437"],
         ipType: "DEFAULT",
         lotQty: "5",
         location: "TEST",
@@ -45,15 +86,16 @@
         programCode: "PROGRAM",
         processCodes: null
     };		
-
+*/
     var nonconformancePostMessage = {
         atRework: "N",
         businessUnit: "ORA",	
-        operation: "T/I NO POP",
-        orderNum: "PRE1.7.17.2",
-        stepOrder: "50",
+        operation: "CUSTOM",
+        orderNum: "PRE12.28.16",
+        stepOrder: "40",
         subStepOrder: "1",
-        serials:["J1542", "J1543", "J1544", "J1545", "J1546"],
+        serials: ["J1433", "J1434", "J1435", "J1436", "J1437"],
+        lotQty: "5",
         buyer: null,
         commodity: null,
         contract: null,
@@ -78,24 +120,242 @@
         workCenter: "WC100"
     };
 
-    var tcPostMessage = {
-        "businessUnit": "ORA",
-        "orderNum": "PRE1.7.17.2",
-        serials: ["J1542", "J1543", "J1544", "J1545", "J1546"],
-        loginID: "pre"
-    };
-	
-	var woPostMessage = {
-        loginID: "pre",
+/*
+    var ipInspectionPostMessage = {
+        loginID: "jmw",
         businessUnit: "ORA",
-      	orderNum: "PRE1.7.17.2",
-        serials:  ["J1542", "J1543", "J1544", "J1545", "J1546"],
-        operation: "T/I NO POP",
+        orderNum: "JMW01.04.17.1",
+        operation: "FINS",
+        stepOrder: "25",
+        subStepOrder: "1",
+        serials: ["J1485"],
+        ipType: "DEFAULT",
+        lotQty: "1",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    };		
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "FINS",
+        orderNum: "JMW01.04.17.1",
+        stepOrder: "25",
+        subStepOrder: "1",
+        serials: ["J1485"],
+        lotQty: "1",
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "FC 001",
+        inspectionQty: null,
+        location: "SWISS HQ",
+        loginID: "jmw",
+        ncQty: null,
+        ncType: 'PD',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: "PROGRAM",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: "WC100"
+    };
+    */
+    /*
+    var ipInspectionPostMessage = {
+        loginID: "jmw",
+        businessUnit: "ORA",
+        orderNum: "JMW01.04.17.1",
+        operation: "FINSP",
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: ["J1485"],
+        ipType: "DEFAULT",
+        lotQty: "1",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    };		
+
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "FINP",
+        orderNum: "JMW01.04.17.1",
+        stepOrder: "20",
+        subStepOrder: "1",
+        serials: ["J1485"],
+        lotQty: "1",
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "FC 001",
+        inspectionQty: null,
+        location: "SWISS HQ",
+        loginID: "jmw",
+        ncQty: null,
+        ncType: 'PD',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: "PROGRAM",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: "WC100"
+    };
+*/
+/*
+    var ipInspectionPostMessage = {
+        loginID: "sat",
+        businessUnit: "ORA",
+        orderNum: "SAT-TESTINSP-001",
+        operation: "BURN-IN",
+        stepOrder: "25",
+//        operation: "SDAS",
+//        stepOrder: "10",
+        subStepOrder: "1",
+        serials: ["J1290", "J1291", "J1292", "J1293", "J1294"],
+        ipType: "DEFAULT",
+        lotQty: "5",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    };	
+*/
+/*
+    var ipInspectionPostMessage = {
+        loginID: "sat",
+        businessUnit: "ORA",
+        orderNum: "PRE12.28.16",
+        operation: "ASSY",
         stepOrder: "50",
         subStepOrder: "1",
+        serials: ["J1434"],
         ipType: "DEFAULT",
-	};
-	
+        lotQty: "1",
+        location: "TEST",
+        factory: "MAIN",
+        workCenter: "27760",
+        drawingRev: null,
+        releaseNum: null,
+        warehouse: null,
+        programCode: "PROGRAM",
+        processCodes: null
+    };	
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "ASSY",
+        orderNum: "PRE12.28.16",
+        stepOrder: "50",
+        subStepOrder: "1",
+        serials: ["J1434"],
+        lotQty: "1",
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "FC 001",
+        inspectionQty: null,
+        location: "SWISS HQ",
+        loginID: "pre",
+        ncQty: null,
+        ncType: 'PD',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: "PROGRAM",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: "WC100"
+    };
+*/        
+/*
+//, "EDL-00002", "EDL-00003", "EDL-00004", "EDL-00005", "EDL-00006", "EDL-00007", "EDL-00008", "EDL-00009", "EDL-0010", "EDL-0011"
+    var nonconformancePostMessage = {
+        atRework: "N",
+        businessUnit: "ORA",	
+        operation: "SDAS",
+        orderNum: "SAT-TESTINSP-001",
+        stepOrder: "10",
+        subStepOrder: "1",
+        serials: ["EDL-00007"],
+        lotQty: "1",
+        buyer: null,
+        commodity: null,
+        contract: null,
+        customerNum: null,
+        drawingNum: null,
+        drawingRev: null,
+        factory: "FC 001",
+        inspectionQty: null,
+        location: "SWISS HQ",
+        loginID: "sat",
+        ncQty: null,
+        ncType: '',
+        partCost: null,
+        partNum: null,
+        partRev: null,
+        planner: null,
+        priority: null,
+        programCode: "PROGRAM",
+        project: null,
+        summary: null,
+        supplierPart: null,
+        workCenter: "WC100"
+    };
+*/
+    var tcPostMessage = {
+        "businessUnit": "ORA",
+        "orderNum": "11.29.16",
+        serials: ["MK0095"],
+        loginID: "sat"
+    };
+
+	var woPostMessage = {
+        loginID: "sat",
+		businessUnit: "ORA",
+      	orderNum: "SAT-TESTINSP-001",
+        serials: ["EDL-00007"],
+        operation: "SDAS",
+        stepOrder: "10",
+        subStepOrder: "1",
+        ipType: "DEFAULT",
+	}; 
 	
     //listener for postmessage
     if (window.addEventListener) {
@@ -154,7 +414,7 @@
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab"
-                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">Inspection</a>
+                           onclick="setURL('ipinspection/ipinspectionlist', ipInspectionPostMessage)">IP Inspection</a>
                     </li>
                     <li role="presentation">
                         <a href="#" role="tab" data-toggle="tab" onclick="setURL('wostatus', woPostMessage)">WO Status</a>

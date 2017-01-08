@@ -68,6 +68,12 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             headerFilter: {
                 visible: true
             },
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(0);
+
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
+            },            
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
