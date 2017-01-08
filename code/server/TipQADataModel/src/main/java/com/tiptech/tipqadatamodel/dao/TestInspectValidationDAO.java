@@ -104,23 +104,23 @@ public class TestInspectValidationDAO {
     public Long getReworkDefectCount(String partNumber, String serialnum, String refDesig, String businessUnit, String masterBusinessUnit){
         Long defectCount = 0L;
         StringBuilder sql = new StringBuilder(256);
-        sql.append("select count(*) as DEFECT_COUNT from SN_TRANS_HIST");
-        sql.append("where (PART_NUMBER = :partNumber)");
-        sql.append("and (SERIALNUM = :serialNum)");
-        sql.append("and (DESIGNATE = :refDesig)");
-        sql.append("and (BUSINESS_UNIT = :businessUnit)");
-        sql.append("and (DEFECTNUM <> '0')");
-        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))");
-        sql.append("and (USE_FOR_EXCESSIVE_REWORK = \"T\") and (APPLIES_TO_SN = \"T\") and (R_STATUS = \"A\"))");
-        sql.append("UNION ALL");
-        sql.append("select count(*) as DEFECT_COUNT from INT_SN_TRANS_TMP");
-        sql.append("where (PART_NUMBER = :partNumber)");
-        sql.append("and (SERIALNUM = :serialNum)");
-        sql.append("and (DESIGNATE = :refDesig)");
-        sql.append("and (BUSINESS_UNIT = :businessUnit)");
-        sql.append("and (DEFECTNUM <> '0')");
-        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))");
-        sql.append("and (USE_FOR_EXCESSIVE_REWORK = \"T\") and (APPLIES_TO_SN = \"T\") and (R_STATUS = \"A\"))");
+        sql.append("select count(*) as DEFECT_COUNT from SN_TRANS_HIST ");
+        sql.append("where (PART_NUMBER = :partNumber) ");
+        sql.append("and (SERIALNUM = :serialNum) ");
+        sql.append("and (DESIGNATE = :refDesig) ");
+        sql.append("and (BUSINESS_UNIT = :businessUnit) ");
+        sql.append("and (DEFECTNUM <> '0') ");
+        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) ");
+        sql.append("and (USE_FOR_EXCESSIVE_REWORK = 'T') and (APPLIES_TO_SN = 'T') and (R_STATUS = 'A')) ");
+        sql.append("UNION ALL ");
+        sql.append("select count(*) as DEFECT_COUNT from INT_SN_TRANS_TMP ");
+        sql.append("where (PART_NUMBER = :partNumber) ");
+        sql.append("and (SERIALNUM = :serialNum) ");
+        sql.append("and (DESIGNATE = :refDesig) ");
+        sql.append("and (BUSINESS_UNIT = :businessUnit) ");
+        sql.append("and (DEFECTNUM <> '0') ");
+        sql.append("and DEFECTNUM in (select DEFECT_CODE from G_DEFECT_CODES where (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit)) ");
+        sql.append("and (USE_FOR_EXCESSIVE_REWORK = 'T') and (APPLIES_TO_SN = 'T') and (R_STATUS = 'A'))");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -129,9 +129,9 @@ public class TestInspectValidationDAO {
         query.setParameter("refDesig", refDesig);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        List<Object[]> result = query.list();
-        for(Object[] record : result){
-            defectCount += (int) record[0];
+        List<BigDecimal> queryResponse = query.list();
+        for(BigDecimal record : queryResponse){
+            defectCount += ((BigDecimal) record).longValue();
         }
         return defectCount;
     }
