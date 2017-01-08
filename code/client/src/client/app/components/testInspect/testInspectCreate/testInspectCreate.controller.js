@@ -688,7 +688,7 @@ class TestInspectCreateController extends TestInspectController {
         this.service.validateTestInspect(params).then(validRtn => {
             this.validRtn = validRtn;
             if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');  
             } else if (!validRtn.data.validated) {      
