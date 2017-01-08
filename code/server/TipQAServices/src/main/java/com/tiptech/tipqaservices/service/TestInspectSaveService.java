@@ -82,12 +82,12 @@ public class TestInspectSaveService {
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
         }
 
-        TestInspectValidationResponseDTO responseValidate = testInspectValidateService.validateTestInspect(requestDTO);
-        if (responseValidate.getValidated() == false) {
-            responseDTO.setMessage(responseValidate.getMessage());
-            responseDTO.setMessageType(responseValidate.getMessageType());
-            return responseDTO;
-        }
+//        TestInspectValidationResponseDTO responseValidate = testInspectValidateService.validateTestInspect(requestDTO);
+//        if (responseValidate.getValidated() == false) {
+//            responseDTO.setMessage(responseValidate.getMessage());
+//            responseDTO.setMessageType(responseValidate.getMessageType());
+//            return responseDTO;
+//        }
 
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
         setFailChainValues(requestDTO, responseDTO, snProcDTO); 
@@ -203,6 +203,7 @@ public class TestInspectSaveService {
         } else {
             snProcDTO.setAccepted(false);
         }
+        snProcDTO.setReinspect(requestDTO.getRetestInsp());  
         snProcDTO.setOpControlInspection("T");  //Test / Inspection always set this op controll inspection to T
         
         return snProcDTO;
@@ -215,8 +216,6 @@ public class TestInspectSaveService {
           //  snProcDTO.setNcLetter;
           //  snProcDTO.setNcQtyNc;
           //  snProcDTO.setFromHost;
-          //  snProcDTO.setComponentPart;
-          //  snProcDTO.setReinspect; ?? where is this from/used in legacy?
 
       }
     

@@ -167,7 +167,9 @@ public class TestInspectValidateService{
             if (("T".equals(gOperation.getReqToolUsage())) && (!"N".equals(snSetup.getToolNumbersEntered())) && (requestDTO.getToolNums().size() < gOperation.getMinToolsRequired())) {
                 message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). ");
                 if ("P".equals(snSetup.getToolNumbersEntered())) {
-                  isSuccessful = false;
+                    isSuccessful = false;
+                } else {
+                    response.setAskToContinue(true);                
                 }
             }
         }
@@ -199,7 +201,6 @@ public class TestInspectValidateService{
             if(message.length() > 0){
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage(message.toString());
-                response.setAskToContinue(true);
             }
         } else {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -236,8 +237,8 @@ public class TestInspectValidateService{
             resultDTO = forceClassKQaNC(partNumber, operationCode, businessUnit, gItemMaster.getClassKDefectLimit(), serialNums, refDesignators);
             if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
-                responseDTO.setMessage(resultDTO.getMessage());
             }
+            responseDTO.setMessage(resultDTO.getMessage());
             responseDTO.setCreateNc(resultDTO.isCreateNc());
         }
 
@@ -245,8 +246,8 @@ public class TestInspectValidateService{
             resultDTO = forceExcessiveDeliddingNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
             if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
-                responseDTO.setMessage(resultDTO.getMessage());
             }
+            responseDTO.setMessage(resultDTO.getMessage());
             responseDTO.setCreateNc(resultDTO.isCreateNc());
         }
 
@@ -254,8 +255,8 @@ public class TestInspectValidateService{
             resultDTO = forceExcessiveReworkNC(partNumber, operationCode, businessUnit, masterBusinessUnit, gItemMaster.getExcessiveDeliddingLimit(), serialNums, components, defectCodeList);
             if(!resultDTO.getIsSuccessful()){
                 responseDTO.setIsSuccessful(false);
-                responseDTO.setMessage(resultDTO.getMessage());
             }
+            responseDTO.setMessage(resultDTO.getMessage());
             responseDTO.setCreateNc(resultDTO.isCreateNc());
         }
 
@@ -296,14 +297,11 @@ public class TestInspectValidateService{
 
         if(counter == 0){
             responseDTO.setIsSuccessful(true);
-        }
-        else{
+        }else{
+            responseDTO.setMessage(strBuilder.toString());
             if(counter != serialNums.size()){
                 responseDTO.setIsSuccessful(false);
-                responseDTO.setMessage(strBuilder.toString());
-                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            }
-            else{
+            }else{
                 responseDTO.setIsSuccessful(true);
                 responseDTO.setCreateNc(true);
             }
@@ -356,14 +354,11 @@ public class TestInspectValidateService{
 
         if(counter == 0){
             responseDTO.setIsSuccessful(true);
-        }
-        else{
+        }else{
+            responseDTO.setMessage(strBuilder.toString());
             if(counter != serialNums.size()){
                 responseDTO.setIsSuccessful(false);
-                responseDTO.setMessage(strBuilder.toString());
-                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            }
-            else{
+            }else{
                 responseDTO.setIsSuccessful(true);
                 responseDTO.setCreateNc(true);
             }
@@ -416,14 +411,11 @@ public class TestInspectValidateService{
 
         if(counter == 0){
             responseDTO.setIsSuccessful(true);
-        }
-        else{
+        }else{
+            responseDTO.setMessage(strBuilder.toString());
             if(counter != serialNums.size()){
                 responseDTO.setIsSuccessful(false);
-                responseDTO.setMessage(strBuilder.toString());
-                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            }
-            else{
+            }else{
                 responseDTO.setIsSuccessful(true);
                 responseDTO.setCreateNc(true);
             }

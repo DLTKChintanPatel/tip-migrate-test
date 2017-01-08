@@ -397,9 +397,15 @@ public class SnProcService {
         snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
         snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
 
-        Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), aRequest.getPartNumber(),
-        serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub());
-        snTransCurr.setReworkStep(rework ? "T" : "F");
+        if (!"".equals(serialNum)) {
+            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), 
+                    aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub());
+            snTransCurr.setReworkStep(rework ? "T" : "F");
+            aRequest.setReinspect(rework); 
+        } else { //Non serialized, use the user's retest/reinspect checkbox setting.
+            snTransCurr.setReworkStep(aRequest.getReinspect() ? "T" : "F");
+            aRequest.setReinspect(aRequest.getReinspect());             
+        }
         if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
             snTransCurr.setOpControlInspection(aRequest.getOpControlInspection());
         }
