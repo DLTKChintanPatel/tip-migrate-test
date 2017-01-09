@@ -7,6 +7,8 @@ import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -24,6 +26,9 @@ public class NonconformanceTaskService {
     @Autowired
     private UserInfo userInfo;
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, NonconformanceTaskLoadRequestDTO.class));
+        }
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
@@ -42,6 +47,9 @@ public class NonconformanceTaskService {
     }
     
     public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(NonconformanceTaskSaveRequestDTO request) throws Exception{
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, NonconformanceTaskSaveRequestDTO.class));
+        }
         NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
         Long tpsn = request.getTpsn();
         Long ncsn = request.getNcsn();
@@ -60,9 +68,15 @@ public class NonconformanceTaskService {
         //TODO: check for null/empty values and set to known value.
         Long resultMtsn = 0L;
         if ("T".equals(isResultTextRevised)){
+            if(isNull(ncsn)){
+                throw new IllegalArgumentException(objToString(ncsn, Long.class));
+            }
             resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
         }
         Long attachGrpResult = request.getAttachGrpResult();
+        if(isNull(attachGrpResult)){
+            throw new IllegalArgumentException(objToString(attachGrpResult, Long.class));
+        }        
         int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");

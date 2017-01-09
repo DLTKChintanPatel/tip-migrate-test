@@ -41,8 +41,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     private RESTAuthenticationSuccessHandler authenticationSuccessHandler;    
         
     @Autowired
-    public void setTipAuth(TipAuthenticationProvider tipAuth) {
-        WebSecurityConfig.tipAuth = tipAuth;
+    public void setTipAuth(TipAuthenticationProvider tipAuthParam) {
+        tipAuth = tipAuthParam;
     }
     @Override
     protected void configure(HttpSecurity http) throws Exception {

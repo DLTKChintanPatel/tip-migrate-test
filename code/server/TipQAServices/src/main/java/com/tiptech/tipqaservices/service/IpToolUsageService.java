@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.IpToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,9 @@ public class IpToolUsageService {
     private DateUtils dateUtils;
         
     public IpToolUsageResponseDTO getIpToolUsage(IpToolUsageRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, IpToolUsageRequestDTO.class));
+        }
         IpToolUsageResponseDTO response = new IpToolUsageResponseDTO();
         String businessUnit = request.getBusinessUnit();
         Long ipsn = request.getIpsn();

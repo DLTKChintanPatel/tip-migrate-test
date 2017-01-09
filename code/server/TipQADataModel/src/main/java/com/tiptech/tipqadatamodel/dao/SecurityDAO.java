@@ -154,7 +154,6 @@ public class SecurityDAO extends BaseDAO {
         securityBlock.append("))) \n");//Close block with ).
         //Add the block to end of sqlString.
         sqlStr.append(securityBlock);
-        String test = sqlStr.toString();
         //Now we build the query from the query string.
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sqlStr.toString());
@@ -202,7 +201,6 @@ public class SecurityDAO extends BaseDAO {
         }
         securityBlock.append(") \n");//Close block with ).
         sqlStr.append(securityBlock);
-        String test = sqlStr.toString();
         //Now we build the query from the query string.
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sqlStr.toString());

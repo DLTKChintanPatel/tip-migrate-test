@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
@@ -39,8 +40,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Level;
 import org.apache.commons.beanutils.BeanUtils;
@@ -107,6 +110,9 @@ public class UserService {
             boolean isPortal, 
             String sfsAuthString,
             String absoluteContextPath) throws Exception {
+        if(isNull(userLoginRequestDTO)){
+            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
+        }
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
 
@@ -153,7 +159,9 @@ public class UserService {
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
             }
-            
+            if(isNull(gSetup)){
+                throw new IllegalArgumentException(objToString(gSetup, GSetup.class));
+            }
             if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
@@ -192,7 +200,7 @@ public class UserService {
         logger.info(String.format("Log In: User = %s, Business Unit = %s, Machine = %s, Session = %s.", loginId, businessUnitName, client, currentSession));
 
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnitName);
-                
+        
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);  //host name/ip from client
@@ -213,6 +221,9 @@ public class UserService {
             return userLoginResponseDTO;
         }
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
+        if (isNull(gBusinessUnit)) {
+            throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
+        }
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
 //        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
@@ -318,6 +329,9 @@ public class UserService {
             UserLoginRequestDTO userLoginRequestDTO,
             String client,
             String absoluteContextPath) throws Exception {
+        if(isNull(userLoginRequestDTO)){
+            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
+        }
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -398,9 +412,14 @@ public class UserService {
         }
     }
     
+    /* POSSIBLE REMOVAL
+     * Only use of this method is commented out
     // The default menu item access is false ("F").
     // If any of the user's security groups allow the user access to an item then we flag that item as true ("T").
     private Map consolidateSecurityGroups(List<AcSecurityGroup> securityGroups, GBusinessUnit gBusinessUnit) {
+        if(isNull(securityGroups)){
+            throw new IllegalArgumentException(objToString(securityGroups, List.class));
+        }
         Map consolidatedSecurityGroupMap = new HashMap(securityGroups.size());
         List<AcSecurityGroup> consolidatedSecurityGroupList = new ArrayList(securityGroups.size());
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
@@ -409,77 +428,80 @@ public class UserService {
                 consolidatedSecurityGroupMap.put(acSecurityGroup.getAcSecurityGroupPk(), consolidatedSecurityGroup);
             }
             AcSecurityGroup consolidateSecurityGroup = (AcSecurityGroup) consolidatedSecurityGroupMap.get(acSecurityGroup.getAcSecurityGroupPk());
-            if (acSecurityGroup.getAllowAmUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowAmUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowAmUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowCombAccessToTooltypes().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowCombAccessToTooltypes())) {
                 consolidateSecurityGroup.setAllowCombAccessToTooltypes("T");
             }
-            if (acSecurityGroup.getAllowDashboardConfig().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDashboardConfig())) {
                 consolidateSecurityGroup.setAllowDashboardConfig("T");
             }
-            if (acSecurityGroup.getAllowDenyAmType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyAmType())) {
                 consolidateSecurityGroup.setAllowDenyAmType("T");
             }
-            if (acSecurityGroup.getAllowDenyCaType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyCaType())) {
                 consolidateSecurityGroup.setAllowDenyCaType("T");
             }
-            if (acSecurityGroup.getAllowDenyChType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyChType())) {
                 consolidateSecurityGroup.setAllowDenyChType("T");
             }
-            if (acSecurityGroup.getAllowDenyDmType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyDmType())) {
                 consolidateSecurityGroup.setAllowDenyDmType("T");
             }
-            if (acSecurityGroup.getAllowDenyNcType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenyNcType())) {
                 consolidateSecurityGroup.setAllowDenyNcType("T");
             }
-            if (acSecurityGroup.getAllowDenySprType().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowDenySprType())) {
                 consolidateSecurityGroup.setAllowDenySprType("T");
             }
-            if (acSecurityGroup.getAllowEnterpriseIdChange().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowEnterpriseIdChange())) {
                 consolidateSecurityGroup.setAllowEnterpriseIdChange("T");
             }
-            if (acSecurityGroup.getAllowGtUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowGtUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowGtUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowIpUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowIpUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowIpUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowModifyAltOperation().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowModifyAltOperation())) {
                 consolidateSecurityGroup.setAllowModifyAltOperation("T");
             }
-            if (acSecurityGroup.getAllowPartHoldRelease().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowPartHoldRelease())) {
                 consolidateSecurityGroup.setAllowPartHoldRelease("T");
             }
-            if (acSecurityGroup.getAllowProprietaryAttachments().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowProprietaryAttachments())) {
                 consolidateSecurityGroup.setAllowProprietaryAttachments("T");
             }
-            if (acSecurityGroup.getAllowQueryLbuCodeMaint().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowQueryLbuCodeMaint())) {
                 consolidateSecurityGroup.setAllowQueryLbuCodeMaint("T");
             }
-            if (acSecurityGroup.getAllowRiUseCriteriaStatus().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowRiUseCriteriaStatus())) {
                 consolidateSecurityGroup.setAllowRiUseCriteriaStatus("T");
             }
-            if (acSecurityGroup.getAllowToReprintSerialnum().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowToReprintSerialnum())) {
                 consolidateSecurityGroup.setAllowToReprintSerialnum("T");
             }
-            if (acSecurityGroup.getAllowWoCloseVerification().equals("T")) {
+            if ("T".equals(acSecurityGroup.getAllowWoCloseVerification())) {
                 consolidateSecurityGroup.setAllowWoCloseVerification("T");
             }
-            if (acSecurityGroup.getEnablePartControl().equals("T")) {
+            if ("T".equals(acSecurityGroup.getEnablePartControl())) {
                 consolidateSecurityGroup.setEnablePartControl("T");
             }
-            if (acSecurityGroup.getItarAllowFindPartForm().equals("T")) {
+            if ("T".equals(acSecurityGroup.getItarAllowFindPartForm())) {
                 consolidateSecurityGroup.setItarAllowFindPartForm("T");
             }
-            if (acSecurityGroup.getItarAllowFindProcessForm().equals("T")) {
+            if ("T".equals(acSecurityGroup.getItarAllowFindProcessForm())) {
                 consolidateSecurityGroup.setItarAllowFindProcessForm("T");
             }
-            if (acSecurityGroup.getLimitUserToCurrOp().equals("T")) {
+            if ("T".equals(acSecurityGroup.getLimitUserToCurrOp())) {
                 consolidateSecurityGroup.setLimitUserToCurrOp("T");
             }
 
-            if (gBusinessUnit.getActivateArchiveData().equals("T")) {
+            if(isNull(gBusinessUnit)){
+                throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
+            }
+            if ("T".equals(gBusinessUnit.getActivateArchiveData())) {
                 consolidateSecurityGroup.setAllowViewArchive("T");
             }
 
@@ -487,8 +509,12 @@ public class UserService {
         }
         return consolidatedSecurityGroupMap;
     }
-
+    */
+    
     public boolean validate(String user, String password, AcIds acIds) {
+        if(isNull(acIds)){
+            throw new IllegalArgumentException(objToString(acIds, AcIds.class));
+        }
         boolean isValid = false;
 
 //        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
@@ -504,7 +530,13 @@ public class UserService {
 
     private String getHash(String user, String password) {
         ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+        if(isNull(user)){
+            throw new IllegalArgumentException(objToString(user, String.class));
+        }
+        if(isNull(password)){
+            throw new IllegalArgumentException(objToString(password, String.class));
+        }
+        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase(Locale.US);
         return hashedPassword;
     }    
     
@@ -521,7 +553,7 @@ public class UserService {
         List userDMTypesCreate = securityDAO.getUserDMTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userDMTypesEdit = securityDAO.getUserDMTypesEdit(businessUnit, businessUnitList, securityGroupList);
 
-        Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
+        Map<String, List<String>> allowDenyMap = new HashMap<>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
         allowDenyMap.put("NCTypesCreate", userNCTypesCreate);
         allowDenyMap.put("NCTypesEdit", userNCTypesEdit);
@@ -537,99 +569,97 @@ public class UserService {
     }
     
     public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal) {
+        if (isNull(userLoginRequestDTO)) {
+            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
+        }
+
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
-        AcIds acIds = businessUnitDAO.getAcIds(loginId);
-
-        userChangePasswordResponseDTO.setIsSuccess(false);
-        userChangePasswordResponseDTO.setMessage("Update failed");
-        if (!validate(loginId, password, acIds)) {
-            userChangePasswordResponseDTO.setMessage("Invalid LoginID/Password");
-            return userChangePasswordResponseDTO;
-        }
-        
-        if(!(newpassword.equals(confirmpassword))){
-            userChangePasswordResponseDTO.setMessage("2");
-            return userChangePasswordResponseDTO;
-        }
-        
-        if(newpassword.isEmpty() || password.isEmpty()){
-            userChangePasswordResponseDTO.setMessage("1");
-            return userChangePasswordResponseDTO;
-        }
-        
-        if(newpassword.equalsIgnoreCase(password)){
-            userChangePasswordResponseDTO.setMessage("3");
-            return userChangePasswordResponseDTO;
-        }
-        
-        GSetup gSetup = gSetupDAO.getGSetup();
-        
-        if(gSetup.getPasswdMinLength() > 0){
-            if(newpassword.length() < gSetup.getPasswdMinLength()){
-                userChangePasswordResponseDTO.setMessage("4");
-                return userChangePasswordResponseDTO;
-            }
-        }
-        
-        if("T".equals(gSetup.getPasswdDiffAlias())){
-            if(password.equalsIgnoreCase(acIds.getLoginidAlias())){
-                userChangePasswordResponseDTO.setMessage("5");
-                return userChangePasswordResponseDTO;
-            }
-        }
-        
         final String hashedPassword = getHash(loginId, newpassword);
-        if(gSetup.getPasswdNumToRemember() == 0){
-            final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
-            for(Object temp :oldPwdList){
-                if (temp.equals(hashedPassword)){
-                    userChangePasswordResponseDTO.setMessage("6");
-                    return userChangePasswordResponseDTO;
+
+        AcIds acIds = businessUnitDAO.getAcIds(loginId);
+        
+        String strPwErrorMessage = null;
+        userChangePasswordResponseDTO.setIsSuccess(false);
+        userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
+        if(password == null || newpassword == null || confirmpassword == null){
+            strPwErrorMessage = "ALL_FIELDS_ARE_REQUIRED";
+        }
+        else if (!validate(loginId, password, acIds)) {
+            strPwErrorMessage = "INVALID_LOGINID_PASSWORD";
+        } else if (!(newpassword.equals(confirmpassword))) {
+            strPwErrorMessage = "PASSWORD_DOES_NOT_MATCH";
+        } else if (newpassword.isEmpty() || password.isEmpty()) {
+            strPwErrorMessage = "PASSWORD_EMPTY_ERROR";
+        } else if (newpassword.equalsIgnoreCase(password)) {
+            strPwErrorMessage = "PASSWORD_SAME_AS_CURRENT_ONE";
+        } else {
+
+            GSetup gSetup = gSetupDAO.getGSetup();
+            
+            if (gSetup.getPasswdMinLength() > 0) {
+                if (newpassword.length() < gSetup.getPasswdMinLength()) {
+                    strPwErrorMessage = "PASSWORD_LESSTHAN_REQUIRED_LENGTH";
+                }
+            }
+            if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdDiffAlias())) {
+                if (password.equalsIgnoreCase(acIds.getLoginidAlias())) {
+                    strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
+                }
+            }
+
+            if (strPwErrorMessage == null && gSetup.getPasswdNumToRemember() > 0) {
+                final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
+                for (Object temp : oldPwdList) {
+                    if (temp.equals(hashedPassword)) {
+                        strPwErrorMessage = "PASSWORD_ONE_OF_THE_OLD_PASSWORD";
+                        break;
+                    }
+                }
+            }
+            if (strPwErrorMessage == null && "T".equals(gSetup.getPasswdAllowAlpha())) {
+
+                int counter = 0;
+                List<Character> validOp = Arrays.asList('!', '@', '#', '$', '%', '^', '&', '*', '(', ')');
+                boolean lowerCase = false;
+                boolean upperCase = false;
+                boolean digit = false;
+                boolean specialChar = false;
+                for (char ch : newpassword.toCharArray()) {
+                    if (Character.isUpperCase(ch) && upperCase == false) {
+                        counter += 1;
+                        upperCase = true;
+                    } else if (Character.isLowerCase(ch) && lowerCase == false) {
+                        counter += 1;
+                        lowerCase = true;
+                    } else if (Character.isDigit(ch) && digit == false) {
+                        counter += 1;
+                        digit = true;
+                    } else if (validOp.contains(ch) && specialChar == false) {
+                        counter += 1;
+                        specialChar = true;
+                    } else {
+                        //do nothing
+                    }
+                }
+
+                if (counter < 3) {
+                    strPwErrorMessage = "PASSWORD_CONSTRAINS_NOT_SATISFIED";
                 }
             }
         }
-        
-        int counter = 0;
-        List<Character> validOp = Arrays.asList('!','@','#','$','%','^','&','*','(',')');
-        boolean lowerCase =false;
-        boolean upperCase =false;
-        boolean digit =false;
-        boolean specialChar =false;
-        for(char ch : password.toCharArray()){
-            if(Character.isUpperCase(ch) && upperCase == false){
-                counter +=1;
-                upperCase =true;
+        if (strPwErrorMessage == null) {
+                final Boolean result = userDAO.updatePassword(loginId, hashedPassword);
+                if (result) {
+                    userChangePasswordResponseDTO.setIsSuccess(true);
+                    userChangePasswordResponseDTO.setMessage("SUCCESS");
+                }
+            } else {
+                userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
             }
-            else if(Character.isLowerCase(ch) && lowerCase == false){
-                counter +=1;
-                lowerCase = true;
-            }
-            else if(Character.isDigit(ch) && digit == false){
-                counter +=1;
-                digit = true;
-            }
-            else if(validOp.contains(ch) && specialChar == false){
-                counter += 1;
-                specialChar =true;
-            }
-            else{}
-        }
-        
-        if(counter < 3){
-            userChangePasswordResponseDTO.setMessage("7");
-            return userChangePasswordResponseDTO;
-        }
-
-        
-        final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
-        if (result) {
-            userChangePasswordResponseDTO.setIsSuccess(true);
-            userChangePasswordResponseDTO.setMessage("Success");            
-        }
         return userChangePasswordResponseDTO;
     }
 

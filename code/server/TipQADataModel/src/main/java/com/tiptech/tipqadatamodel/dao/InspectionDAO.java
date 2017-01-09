@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -73,7 +74,7 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();        
-        BeanUtils.copyProperties(ipRecordAudit, ipRecord);
+        PropertyHelper.copyProperties(ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames(ipRecord));
         IpRecordAudit auditCheck = getIpRecordAudit(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision());        
         boolean saveAuditTrail = auditCheck == null;
         if (!saveAuditTrail) {
@@ -135,7 +136,7 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             IpResultAudit ipResultAudit = new IpResultAudit();
-            BeanUtils.copyProperties(ipResultAudit, ipResult);
+            PropertyHelper.copyProperties(ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames(ipResult)); 
             session.saveOrUpdate(ipResult);
             session.save(ipResultAudit);
             tx.commit();
@@ -893,7 +894,6 @@ public class InspectionDAO extends BaseDAO {
             boolean processUsesOperationCode,
             String inspectionType) {
 
-        List<IpCommCritIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
         if ("T".equals(reqCritApproval)) {
             tableName = " IP_COMM_CRIT_HIST ";
@@ -928,8 +928,7 @@ public class InspectionDAO extends BaseDAO {
                 partGroup, 
                 processUsesOperationCode);
 
-        commonCriteriaList = query.list();
-        return commonCriteriaList;
+        return query.list();
     }
 
     private String buildQueryCriteriaForCommonCriteria(
@@ -1070,7 +1069,6 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit, String inspectionType) {
-        List<IpCriteriaIntfc> criteriaList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCriteria.class);
         
@@ -1093,8 +1091,7 @@ public class InspectionDAO extends BaseDAO {
                 break;
         }        
         
-        criteriaList = cr.list();
-        return criteriaList;
+        return cr.list();
     }
 
     public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit) {

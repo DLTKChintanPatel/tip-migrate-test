@@ -1,0 +1,105 @@
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+public class TestInspectCreateSetupRequestDTO extends BaseDTO{
+    private String businessUnit;
+    private String masterBusinessUnit;
+    private String workOrder;
+    private String operationCode;
+    private Long stepOrder;
+    private Long subStepOrder;
+    private String loginId;
+
+    /**
+     * @return the businessUnit
+     */
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    /**
+     * @param businessUnit the businessUnit to set
+     */
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    /**
+     * @return the masterBusinessUnit
+     */
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    /**
+     * @param masterBusinessUnit the masterBusinessUnit to set
+     */
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    /**
+     * @return the workOrder
+     */
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    /**
+     * @param workOrder the workOrder to set
+     */
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    /**
+     * @return the operationCode
+     */
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    /**
+     * @param operationCode the operationCode to set
+     */
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    /**
+     * @return the stepOrder
+     */
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    /**
+     * @param stepOrder the stepOrder to set
+     */
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    /**
+     * @return the subStepOrder
+     */
+    public Long getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    /**
+     * @param subStepOrder the subStepOrder to set
+     */
+    public void setSubStepOrder(Long subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+    
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }    
+}

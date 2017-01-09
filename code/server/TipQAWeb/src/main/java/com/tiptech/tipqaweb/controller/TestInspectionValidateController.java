@@ -1,0 +1,36 @@
+//Matthew P. Menze, Saturn Systems - 2016
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
+import com.tiptech.tipqaservices.service.TestInspectValidateService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class TestInspectionValidateController {
+
+    final static Logger logger = LogManager.getLogger(TestInspectionValidateController.class);
+    
+    @Autowired
+    TestInspectValidateService testInspectValidateService;
+    
+    @RequestMapping(value = "testInspectValidate/validateTestInspect", method = RequestMethod.PUT)
+    public TestInspectValidationResponseDTO testInspectList(@RequestBody TestInspectValidationRequestDTO request){
+        TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
+        try {
+            response = testInspectValidateService.validateTestInspect(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}

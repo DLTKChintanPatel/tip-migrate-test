@@ -1,10 +1,10 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -25,16 +26,17 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 
 import java.util.List;
-import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +60,7 @@ public class TraceableConfigurationListService {
     private SecurityDAO securityDAO;
 
     @Autowired
-    private DeviceApprovalDAO deviceApprovalDAO;
+    private DeviceApprovalService deviceApprovalService;
 
     @Autowired
     private MemosDAO memosDAO;
@@ -66,12 +68,20 @@ public class TraceableConfigurationListService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private SnSetupDAO snSetupDAO;
+
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
+        if (isNull(request)) {
+            throw new IllegalArgumentException(objToString(request, TraceableConfigurationListRequestDTO.class));
+        }
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
         List<String> serialsList = request.getSerials();
         Boolean isSerialized = request.getIsSerialized();
+        
+        
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) {
             businessUnit = null;
@@ -82,32 +92,42 @@ public class TraceableConfigurationListService {
         if ("".equals(orderNum)) {
             orderNum = null;
         }
+        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+        if(serialsList == null || serialsList.isEmpty()){
+            String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(businessUnit);
+            if(workOrderAsLotCode.equals("F")){
+                throw new IllegalStateException("Unsupported : Workorder as Lotcode parameter is turned OFF. Instead it should be ON");
+            }
+        }
         //Convert serialsList to string format expected by DAO:
-        String serials = "";
-        if (serialsList != null) {
+        String serials = null;
+        StringBuffer serialsBuf = new StringBuffer();
+        if (serialsList != null && serialsList.size() > 0) {
             for (int i = 0; i < serialsList.size(); i++) {
                 if (i < serialsList.size() - 1) {
-                    serials = serials + "'" + serialsList.get(i) + "', ";
+                    serialsBuf = serialsBuf.append("'").append(serialsList.get(i)).append("', ");
                 } else {
-                    serials = serials + "'" + serialsList.get(i) + "'";
+                    serialsBuf = serialsBuf.append("'").append(serialsList.get(i)).append("'");
                 }
             }
-        } else {
-            serials = null;
-        }
-        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+            serials = serialsBuf.toString();
+        }        
+        
         response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials,isSerialized));
         return response;
     }
 
     public TraceableConfigurationSetupResponseDTO getTraceableConfigurationSetup(TraceableConfigurationSetupRequestDTO reqDTO) {
+        if (isNull(reqDTO)) {
+            throw new IllegalArgumentException(objToString(reqDTO, TraceableConfigurationSetupRequestDTO.class));
+        }
         TraceableConfigurationSetupResponseDTO respDTO = new TraceableConfigurationSetupResponseDTO();
-        SnSetup snSetup = itemDAO.getSnSetup(reqDTO.getBusinessUnit());
+        SnSetup snSetup = snSetupDAO.getSnSetup(reqDTO.getBusinessUnit()); 
         if(snSetup != null) {
             respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
             respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
             respDTO.setUseDevHistRecsOnly(snSetup.getUseDevHistRecsOnly());  //JPC 5/3/16 ID#32538  
-            respDTO.setdeviceApprSkillLevel(snSetup.getdeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
+            respDTO.setdeviceApprSkillLevel(snSetup.getDeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
             respDTO.setAllowDupLl(snSetup.getAllowDupLl());  //JPC 8/2/16 ID#32909
         }
         List<GSkillsToEmp> gSkillsToEmpList
@@ -124,6 +144,12 @@ public class TraceableConfigurationListService {
     //TODO: convert this to use PropertyHelper.consolidateSecurityProperties 
     private void setSecurityFlags(TraceableConfigurationSetupRequestDTO reqDTO, 
         TraceableConfigurationSetupResponseDTO respDTO) {
+        if (isNull(reqDTO)) {
+            throw new IllegalArgumentException(objToString(reqDTO, TraceableConfigurationSetupRequestDTO.class));
+        }
+        if (isNull(respDTO)) {
+            throw new IllegalArgumentException(objToString(respDTO, TraceableConfigurationSetupResponseDTO.class));
+        }
         if (reqDTO.getSecurityGroups() != null) {
             List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(reqDTO.getSecurityGroups(), reqDTO.getBusinessUnit());
             respDTO.setAllowChangeNontraceFields("F");
@@ -156,6 +182,9 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationGetResponseDTO getTraceableConfiguration(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+        if (isNull(requestDTO)) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
+        }
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
         SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(),requestDTO.getUlLotCode());
@@ -174,6 +203,9 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationGetResponseDTO drillUp(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+        if (isNull(requestDTO)) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
+        }        
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
         //SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
@@ -193,6 +225,9 @@ public class TraceableConfigurationListService {
     }
     
     private List<LowerConfigurationDTO> loadLowerLevel(TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO) throws IllegalAccessException, InvocationTargetException {
+        if (isNull(traceableConfigurationGetResponseDTO)) {
+            throw new IllegalArgumentException(objToString(traceableConfigurationGetResponseDTO, TraceableConfigurationGetResponseDTO.class));
+        }
 
         List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev());
         List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelResponseDTOList.size());
@@ -206,6 +241,9 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationPickListResponseDTO getPickListValues(TraceableConfigurationPickListRequestDTO requestDTO) {
+        if (isNull(requestDTO)) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationPickListRequestDTO.class));
+        }
         TraceableConfigurationPickListResponseDTO responseDTO = new TraceableConfigurationPickListResponseDTO();
         List<GWorkOrdersPickList> gWorkOrdersPickListList = itemDAO.getPickListValues(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
         for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickListList) {
@@ -220,6 +258,9 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(TraceableConfigurationApplyChangesRequestDTO requestDTO) throws SQLException, Exception {
+        if (isNull(requestDTO) || isNull(requestDTO.getIsTextRevised()) || isNull(requestDTO.isCompletingConfig()) || isNull(requestDTO.isIsRowDeleted())) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationApplyChangesRequestDTO.class));
+        }
         TraceableConfigurationApplyChangesResponseDTO response = new TraceableConfigurationApplyChangesResponseDTO();       
           
         boolean isAttachmentRevised = ("T".equals(requestDTO.getIsAttachmentRevised()));
@@ -238,6 +279,9 @@ public class TraceableConfigurationListService {
                 response.setSuccess("F");
                 response.setErrorMessage("No old upper level found.");
                 return response;
+            }
+            if(isNull(requestDTO.getIsTextRevised())){
+                throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationApplyChangesRequestDTO.class));
             }
             BigDecimal UlRev = oldSnUpperLevel.getUlRev();
             oldSnUpperLevel.setRStatus(("I"));
@@ -281,7 +325,10 @@ public class TraceableConfigurationListService {
                 for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                     LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                     lowerConfigurationDTO.setUlRev(UlRev);
-                    lowerConfigurationDTO.setIsModified(true);            
+                    lowerConfigurationDTO.setIsModified(true);  
+                    if(isNull(lowerConfigurationDTO.isIsDeleted()) || isNull(lowerConfigurationDTO.isIsInserted()) || isNull(lowerConfigurationDTO.isIsModified())){
+                        throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                    }
                     if (lowerConfigurationDTO.isIsDeleted()) {
                         memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
                     } else if (lowerConfigurationDTO.isIsInserted()){
@@ -310,7 +357,10 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setCustomerReportable("F");
                         BeanUtils.copyProperties(newSnLowerLevel, requestDTO);
                         BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
-
+                        
+                        if(isNull(lowerConfigurationDTO.isIsTextRevised())){
+                            throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                        }
                         if (lowerConfigurationDTO.isIsTextRevised()){
                             newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                         }
@@ -329,7 +379,9 @@ public class TraceableConfigurationListService {
                         SnLowerLevel newSnLowerLevel = new SnLowerLevel();
                         BeanUtils.copyProperties(newSnLowerLevel, oldSnLowerLevel);
                         BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
-
+                        if(isNull(lowerConfigurationDTO.isIsTextRevised())){
+                            throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                        }
                         if (requestDTO.isCompletingConfig()){
                             newSnLowerLevel.setComponentRev(newSnLowerLevel.getComponentRev()+1);
                         }
@@ -368,4 +420,27 @@ public class TraceableConfigurationListService {
         }
         return response;
     }
+    
+    public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
+        SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);        
+        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel);
+        return resultList;
+    }
+    
+    public SnUpperLevel convertLowerConfigToSnUpper(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) {
+        if (isNull(lowerRec)) {
+            throw new IllegalArgumentException(objToString(lowerRec, TraceableConfigurationListRequestDTO.class));
+        }
+
+        SnUpperLevel snUpperLevel = new SnUpperLevel();
+        snUpperLevel.setBusinessUnit(requestDTO.getBusinessUnit());
+        snUpperLevel.setUlPartNumber(lowerRec.getLlPartNumber());
+        snUpperLevel.setUlSerialNumber(lowerRec.getLlSerialNumber());
+        snUpperLevel.setUlsn(lowerRec.getLlUlsn());
+        snUpperLevel.setUlLotCode(lowerRec.getLotCode());        
+        snUpperLevel.setUlHeatCode(lowerRec.getHeatCode());        
+        snUpperLevel.setDeviceApproved(null);
+
+        return snUpperLevel;
+    }   
 }

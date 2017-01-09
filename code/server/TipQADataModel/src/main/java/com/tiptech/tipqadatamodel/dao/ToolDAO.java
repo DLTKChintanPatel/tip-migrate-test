@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -18,6 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.beanutils.ConvertUtils;
+import org.apache.commons.beanutils.converters.BigDecimalConverter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -146,6 +149,7 @@ public class ToolDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             GtMasterHist gtMasterHist = new GtMasterHist();
+//            ConvertUtils.register(new BigDecimalConverter(null), java.math.BigDecimal.class);
             BeanUtils.copyProperties(gtMasterHist, gtMaster);
             session.saveOrUpdate(gtMaster);
             session.save(gtMasterHist);
@@ -181,6 +185,25 @@ public class ToolDAO extends BaseDAO {
         }      
     }
     
+    public void saveToolUsage(SnTransHistTools snTransHistTools) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.save(snTransHistTools);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
     //mob 10/31/2016 #32049
     public void saveGtToolUse(GtToolUse toolUse) throws Exception {
         ZNextId zNextId = null;

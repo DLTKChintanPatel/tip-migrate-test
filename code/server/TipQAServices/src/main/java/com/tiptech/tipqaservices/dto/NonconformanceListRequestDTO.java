@@ -16,6 +16,7 @@ public class NonconformanceListRequestDTO extends BaseDTO {
     private String partNum;
     private Long ipsn;
     private List<String> serialsList;
+    private String serialNumber;
 
     public String getAtRework() {
         return atRework;        
@@ -109,20 +110,21 @@ public class NonconformanceListRequestDTO extends BaseDTO {
             if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
                     || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
                     ) {
-                StringBuffer msg = new StringBuffer(500)
-                        .append("NC List request expects a value for the following : ")
-                        .append("\nReceived the values :")
-                        .append("\nBusiness Unit : " + getBusinessUnit())
-                        .append("\nWO Number : " + orderNum)
-                        .append("\nOperation : " + operation)
-                        .append("\nStep Order : " + stepOrder)
-                        .append("\nSub-step order : " + subStepOrder);
+                String msg = "NC List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() + "\nWO Number : " + orderNum + "\nOperation : " + operation + "\nStep Order : " + stepOrder + "\nSub-step order : " + subStepOrder;
                         //.append("\nSerials : " + ((serials != null) ? Arrays.toString(serials) : "null"))
-                throw new IllegalArgumentException(msg.toString());
+                throw new IllegalArgumentException(msg);
             }
             result = true;
         }
         return result;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
     }
     
     

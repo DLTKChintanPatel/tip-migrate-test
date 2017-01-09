@@ -3,10 +3,12 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SupplierPurchaseDAO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,9 @@ public class SupplierPurchaseService {
     private ExportLicenseService exportLicenseSvc;
     
     public List<SupplierPurchaseResponseDTO> getSupplierPurchaseOrder(PortalRequestDTO aRequest) {
+        if(isNull(aRequest)){
+            throw new IllegalArgumentException(objToString(aRequest, PortalRequestDTO.class));
+        }
         String partNumber;
         List<Object[]> resultList = supplierPurchaseDAO.getSupplierPurchaseOrder(aRequest);
         

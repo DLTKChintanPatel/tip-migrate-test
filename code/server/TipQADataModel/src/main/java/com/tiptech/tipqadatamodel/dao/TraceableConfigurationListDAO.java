@@ -26,7 +26,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         if (businessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
-        serials = serials.trim();
+        if(serials != null){
+          serials = serials.trim();  
+        }
         masterBusinessUnit = ((masterBusinessUnit == null) ? "" : masterBusinessUnit);
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
@@ -43,15 +45,15 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         if(isSerialized){
             if (serials.length() > 0) { 
-                sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append("))");
+                sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append(")) ");
             }  
         }
-        sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A')");
+        sql.append(" AND (SN_UPPER_LEVEL.R_STATUS = 'A') ");
         if(isSerialized){
-            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER");
+            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER ");
         }
         else{
-            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_LOT_CODE");
+            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_LOT_CODE ");
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -111,6 +113,23 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         zNextIdComponentId= getNext("SN_LOWER_LEVEL", businessUnit, "COMPONENT_ID");
         long componentId = zNextIdComponentId.getNextId();
         return componentId;
+    }
+
+    public String checkWOasLotCode(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
+        sql.append("order by BUSINESS_UNIT_REV desc) \n");
+        sql.append("where rownum = 1 \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+        
+        List<String> workOrderAsLotCode = query.list();
+        String flagValue = (workOrderAsLotCode.size() > 0) ? workOrderAsLotCode.get(0): null;
+        return flagValue;
+        
     }
     
 }

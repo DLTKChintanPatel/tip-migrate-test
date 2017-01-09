@@ -18,7 +18,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -105,7 +107,7 @@ public class EmailService {
                         if (!ccLogins.isEmpty()) {
                             ccLogins = ccLogins + System.lineSeparator();
                         }
-                        ccLogins = ccLogins + dto.getLoginId();
+                        ccLogins = ccLogins.concat(dto.getLoginId());
                     }  
                 }
             }
@@ -156,7 +158,7 @@ public class EmailService {
                 if (!ccLogins.isEmpty()) {
                     ccLogins = ccLogins + System.lineSeparator();
                 }
-                ccLogins = ccLogins + user;
+                ccLogins = ccLogins.concat(user);
             }
         }
         
@@ -235,7 +237,8 @@ public class EmailService {
     }
     
     private boolean isApprovalGroup(String aValue) {
-        return aValue.equals(aValue.toUpperCase());
+        // Approval Groups cannot be Numeric Only strings
+        return aValue.equals(aValue.toUpperCase(Locale.US)) && !StringUtils.isNumeric(aValue.trim());
     }
     
     private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 

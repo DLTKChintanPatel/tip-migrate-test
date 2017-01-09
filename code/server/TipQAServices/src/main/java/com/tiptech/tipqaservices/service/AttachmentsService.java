@@ -8,8 +8,10 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.sql.SQLException;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,9 @@ public class AttachmentsService {
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
+        if (isNull(aRequest)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, AttachmentRequestDTO.class));
+        }
         AttachmentResponseDTO response = attachmentsDAO.getAttachment(aRequest);
         //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
@@ -68,6 +73,9 @@ public class AttachmentsService {
     }
 	
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
+        if (isNull(request) || isNull(request.getCopyToAttachmentDTO()) || isNull(request.getCopyFromAttachmentDTO())){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, AttachmentCopyRequestDTO.class));
+        }
         long attachGrp;
         AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
         

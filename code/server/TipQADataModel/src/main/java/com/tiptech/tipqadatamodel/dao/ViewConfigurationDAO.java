@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.ViewConfigurationDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -179,119 +180,58 @@ public class ViewConfigurationDAO extends BaseDAO{
     private List<ViewConfigurationDTO> getNonconformanceData(Long ulsn, String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode, String upperHeatCode, String receiverNumber, String snOrSnPn, Boolean includeNC, Boolean showAllNC) throws Exception{
         List<ViewConfigurationDTO> response = new ArrayList();
         Long maxUlsn = getMaxUlsn();
-        //Build the query string:
-        StringBuilder sql = new StringBuilder(2048);
-        if (includeNC){
-            if (serialNumber != null || (serialNumber == null && workOrder == null)){
-                sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
-                //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
-                if ("P".equals(snOrSnPn)){
-                    sql.append("WHERE (NSM.SN = :serialNumber) \n");
-                    sql.append("AND (N.NCSN = NSM.NCSN) \n");
-                    sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
-                    sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                    sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                    sql.append("AND (N.NC_PN = :partNumber) \n");
-                } else {
-                    sql.append("WHERE (NSM.SN = :serialNumber) \n");
-                    sql.append("AND (N.NCSN = NSM.NCSN) \n");
-                    sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
-                    sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                    sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                }
-            } else if (serialNumber == null && workOrder != null){
-                sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
-                //sql.append("SELECT N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.WORK_ORDER, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM N, G_WORK_ORDERS GWO \n");
-                sql.append("WHERE (GWO.WORK_ORDER = :workOrder) \n");
-                sql.append("AND (GWO.ORDER_QTY = 1) \n");
-                sql.append("AND (N.WORK_ORDER = GWO.WORK_ORDER) \n");
-                sql.append("AND (N.BUSINESS_UNIT = GWO.BUSINESS_UNIT) \n");
-                sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                sql.append("AND (N.NC_PN = :partNumber) \n");
-            } 
-        } else if (showAllNC) {
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();        
+        List<Object[]>  queryResultList = null;
+        if (serialNumber != null || (serialNumber == null && workOrder == null)){
+            queryResultList = queryBasedOnSNandPN(businessUnit, serialNumber, partNumber, snOrSnPn, session);
+            if(queryResultList.size() > 0){
+               response = setResponseObject(queryResultList, maxUlsn, ulsn, businessUnit, serialNumber, partNumber, snOrSnPn);
+               return response;
+            }
+        } else if (serialNumber == null && workOrder != null){
+             queryResultList = queryBasedOnPNandWO(businessUnit, partNumber, workOrder, session);
+             
+            if(queryResultList.size() > 0){
+               response = setResponseObject(queryResultList, maxUlsn, ulsn, businessUnit, serialNumber, partNumber, snOrSnPn);
+               return response;
+            }
+        } 
+        if (showAllNC) {
             if (serialNumber == null && workOrder != null){
-                sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
-                //sql.append("SELECT NCSN, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, NC_TYPE, NC_TYPE_REV, WORK_ORDER, NC_DATE_CLS, NC_PN, NCNUMBER, NC_STATUS, NC_WHO_RESP, BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM \n");
-                sql.append("WHERE (WORK_ORDER = :workOrder) \n");
-                sql.append("AND (NC_STATUS <> 'VD') \n");
-                sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
-                sql.append("AND (NC_PN = :partNumber) \n");
-            } else if (serialNumber == null && receiverNumber != null){
-                sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
-                //sql.append("SELECT NCSN, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, NC_TYPE, NC_TYPE_REV, WORK_ORDER, NC_DATE_CLS, NC_PN, NCNUMBER, NC_STATUS, NC_WHO_RESP, BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM \n");
-                sql.append("WHERE (NC_REC_NUM = :receiverNumber) \n");
-                sql.append("AND (NC_STATUS <> 'VD') \n");
-                sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
-                sql.append("AND (NC_PN = :partNumber) \n");
-            } else if (serialNumber == null && upperLotCode != null){
-                sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
-                //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
-                sql.append("WHERE (NSM.LOT_CODE = :lotCode) \n");
-                sql.append("AND (N.NCSN = NSM.NCSN) \n");
-                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
-                sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                sql.append("AND (N.NC_PN = :partNumber) \n");
-            } else if (serialNumber == null && upperHeatCode != null){
-                sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
-                //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
-                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
-                sql.append("WHERE (NSM.HEAT_CODE = :heatCode) \n");
-                sql.append("AND (N.NCSN = NSM.NCSN) \n");
-                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
-                sql.append("AND (N.NC_STATUS <> 'VD') \n");
-                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
-                sql.append("AND (N.NC_PN = :partNumber) \n");
+                  queryResultList = getRecordsForAllNCwithPNandWO(businessUnit, partNumber, workOrder, session);
+                  if(queryResultList.size() > 0){
+                    response = setResponseObject(queryResultList, maxUlsn, ulsn, businessUnit, serialNumber, partNumber, snOrSnPn);
+                    return response;
+                 }
+            } 
+            if (serialNumber == null && receiverNumber != null){
+                 queryResultList = getRecordsForAllNCwithPNandRN(businessUnit, partNumber, receiverNumber, session);
+                 if(queryResultList.size() > 0){
+                    response = setResponseObject(queryResultList, maxUlsn, ulsn, businessUnit, serialNumber, partNumber, snOrSnPn);
+                    return response;
+                 }
+            } 
+            if (serialNumber == null && upperLotCode != null){
+                 queryResultList = getRecordsForAllNCwithPNandLC(businessUnit, partNumber, upperLotCode, session);
+                 if(queryResultList.size() > 0){
+                    response = setResponseObject(queryResultList, maxUlsn, ulsn, businessUnit, serialNumber, partNumber, snOrSnPn);
+                    return response;
+                 }
+            } 
+            if (serialNumber == null && upperHeatCode != null){
+                 queryResultList = getRecordsForAllNCwithPNandHC(businessUnit, partNumber, upperHeatCode, session);
+                 if(queryResultList.size() > 0){
+                    response = setResponseObject(queryResultList, maxUlsn, ulsn, businessUnit, serialNumber, partNumber, snOrSnPn);
+                    return response;
+                 }
             }
         }
-        //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        //Add parameters in:
-        if (sql.toString().contains("serialNumber")){
-            query.setParameter("serialNumber", serialNumber);
-        }
-        if (sql.toString().contains("businessUnit")){
-            query.setParameter("businessUnit", businessUnit);
-        }
-        if (sql.toString().contains("partNumber")){
-            query.setParameter("partNumber", partNumber);
-        }
-        if (sql.toString().contains("workOrder")){
-            query.setParameter("workOrder", workOrder);
-        }
-        if (sql.toString().contains("receiverNumber")){
-            query.setParameter("receiverNumber", receiverNumber);
-        }
-        if (sql.toString().contains("lotCode")){
-            query.setParameter("lotCode", upperLotCode);
-        }
-        if (sql.toString().contains("heatCode")){
-            query.setParameter("heatCode", upperHeatCode);
-        }
-        List<Object[]> queryResultList = query.list();
-        for (Object[] queryResult : queryResultList) {
-            ViewConfigurationDTO record = new ViewConfigurationDTO();
-            long ncsn = (queryResult[0] != null) ? ((BigDecimal)queryResult[0]).longValue() : 0;
-            String ncnumber = (String)queryResult[1];
-            String ncStatus = (String)queryResult[2];
-            record.setUlsn(ncsn+maxUlsn);
-            record.setParentUlsn(ulsn);
-            record.setSerialNumber("NONCONFORM");
-            record.setNcnumber(ncnumber);
-            record.setNcStatus(ncStatus);
-            record.setIsConfigComplete(getIsConfigComplete(businessUnit, snOrSnPn, partNumber, serialNumber));
-            response.add(record);
-        }
-        return response;
+
+     return response;
     }
+    
+
     
     public String getIsConfigComplete(String businessUnit, String snOrSnPn, String ulPartNumber, String ulSerialNumber) throws Exception{
         //Build the query string:
@@ -357,7 +297,7 @@ public class ViewConfigurationDAO extends BaseDAO{
         return (String)query.uniqueResult();
     }
     
-    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder , String upperLotCode) throws Exception{
+    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode) throws Exception{
         //Create new query:
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT ULSN \n");
@@ -367,6 +307,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         sql.append("AND (UL_PART_NUMBER = :partNumber) \n");
         if (serialNumber == null){
             sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+            if (!isNull(upperLotCode)){
+                sql.append("AND (UL_LOT_CODE = :upperLotCode) \n");
+            }
             if (workOrder == null){
                 sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
             } else {
@@ -400,12 +343,16 @@ public class ViewConfigurationDAO extends BaseDAO{
         if (sql.toString().contains("substWorkOrder")){
             query.setParameter("substWorkOrder", substWorkOrder);
         }
-        Object tmpQueryResult = query.uniqueResult();
-        String ulsn = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
+        }
+        List<Object> tmpQueryResult = query.list();
+        Object queryResult = tmpQueryResult.size() > 0 ? tmpQueryResult.get(0): null;
+        String ulsn = (queryResult != null) ? ((BigDecimal)queryResult).toString() : "0";
         return ulsn;
     }
     
-    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder,String upperLotCode) throws Exception{
+    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode) throws Exception{
         //Create new query:
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT UL_REV \n");
@@ -415,6 +362,9 @@ public class ViewConfigurationDAO extends BaseDAO{
         sql.append("AND (UL_PART_NUMBER = :partNumber) \n");
         if (serialNumber == null){
             sql.append("AND ((UL_SERIAL_NUMBER IS NULL) OR (UL_SERIAL_NUMBER = '')) \n");
+            if (!isNull(upperLotCode)){
+                sql.append("AND (UL_LOT_CODE = :upperLotCode) \n");
+            }
             if (workOrder == null){
                 sql.append("AND ((WORK_ORDER IS NULL) OR (WORK_ORDER = '') OR (WORK_ORDER = :substWorkOrder)) \n");
             } else {
@@ -448,8 +398,202 @@ public class ViewConfigurationDAO extends BaseDAO{
         if (sql.toString().contains("substWorkOrder")){
             query.setParameter("substWorkOrder", substWorkOrder);
         }
-        Object tmpQueryResult = query.uniqueResult();
-        String ulRev = (tmpQueryResult != null) ? ((BigDecimal)tmpQueryResult).toString() : "0";
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
+        }
+        List<Object> tmpQueryResult = query.list();
+        Object queryResult = tmpQueryResult.size() > 0 ? tmpQueryResult.get(0): null;
+        String ulRev = (queryResult != null) ? ((BigDecimal)queryResult).toString() : "0";
         return ulRev;
+    }
+
+    private List<Object[]> queryBasedOnSNandPN(String businessUnit, String serialNumber, String partNumber, String snOrSnPn, Session session) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
+            //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
+            sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
+            if ("P".equals(snOrSnPn)){
+                sql.append("WHERE (NSM.SN = :serialNumber) \n");
+                sql.append("AND (N.NCSN = NSM.NCSN) \n");
+                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
+                sql.append("AND (N.NC_STATUS <> 'VD') \n");
+                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+                sql.append("AND (N.NC_PN = :partNumber) \n");
+            } else {
+                sql.append("WHERE (NSM.SN = :serialNumber) \n");
+                sql.append("AND (N.NCSN = NSM.NCSN) \n");
+                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
+                sql.append("AND (N.NC_STATUS <> 'VD') \n");
+                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+            }
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            if (sql.toString().contains("serialNumber")){
+            query.setParameter("serialNumber", serialNumber);
+        }
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        
+        List<Object[]> queryResultList = query.list();
+        
+        return queryResultList;
+    }
+
+    private List<Object[]> queryBasedOnPNandWO(String businessUnit, String partNumber, String workOrder, Session session) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
+            //sql.append("SELECT N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.WORK_ORDER, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'F' AS NC_OPEN_NOT_UNIQUE \n");
+            sql.append("FROM NONCONFORM N, G_WORK_ORDERS GWO \n");
+            sql.append("WHERE (GWO.WORK_ORDER = :workOrder) \n");
+            sql.append("AND (GWO.ORDER_QTY = 1) \n");
+            sql.append("AND (N.WORK_ORDER = GWO.WORK_ORDER) \n");
+            sql.append("AND (N.BUSINESS_UNIT = GWO.BUSINESS_UNIT) \n");
+            sql.append("AND (N.NC_STATUS <> 'VD') \n");
+            sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append("AND (N.NC_PN = :partNumber) \n");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        if (sql.toString().contains("workOrder")){
+            query.setParameter("workOrder", workOrder);
+        }
+        List<Object[]> queryResultList = query.list();
+
+        return queryResultList;
+    }
+
+    private List<Object[]> getRecordsForAllNCwithPNandWO(String businessUnit, String partNumber, String workOrder, Session session) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
+                //sql.append("SELECT NCSN, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, NC_TYPE, NC_TYPE_REV, WORK_ORDER, NC_DATE_CLS, NC_PN, NCNUMBER, NC_STATUS, NC_WHO_RESP, BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
+        sql.append("FROM NONCONFORM \n");
+        sql.append("WHERE (WORK_ORDER = :workOrder) \n");
+        sql.append("AND (NC_STATUS <> 'VD') \n");
+        sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("AND (NC_PN = :partNumber) \n");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        if (sql.toString().contains("workOrder")){
+            query.setParameter("workOrder", workOrder);
+        }
+        List<Object[]> queryResultList = query.list();
+        
+        return queryResultList;
+    }
+
+    private List<Object[]> getRecordsForAllNCwithPNandRN(String businessUnit, String partNumber, String receiverNumber, Session session) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT NCSN, NCNUMBER, NC_STATUS \n");
+                //sql.append("SELECT NCSN, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, NC_TYPE, NC_TYPE_REV, WORK_ORDER, NC_DATE_CLS, NC_PN, NCNUMBER, NC_STATUS, NC_WHO_RESP, BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
+                sql.append("FROM NONCONFORM \n");
+                sql.append("WHERE (NC_REC_NUM = :receiverNumber) \n");
+                sql.append("AND (NC_STATUS <> 'VD') \n");
+                sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
+                sql.append("AND (NC_PN = :partNumber) \n");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        if (sql.toString().contains("receiverNumber")){
+            query.setParameter("receiverNumber", receiverNumber);
+        }
+        
+        List<Object[]> queryResultList = query.list();
+        
+        return queryResultList;
+    }
+
+    private List<Object[]> getRecordsForAllNCwithPNandLC(String businessUnit, String partNumber, String upperLotCode, Session session) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
+                //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
+                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
+                sql.append("WHERE (NSM.LOT_CODE = :upperLotCode) \n");
+                sql.append("AND (N.NCSN = NSM.NCSN) \n");
+                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
+                sql.append("AND (N.NC_STATUS <> 'VD') \n");
+                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+                sql.append("AND (N.NC_PN = :partNumber) \n");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                
+
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        if (sql.toString().contains("upperLotCode")){
+            query.setParameter("upperLotCode", upperLotCode);
+        }
+        System.out.println("QUERY" +sql.toString());
+        List<Object[]> queryResultList = query.list();
+        
+        return queryResultList;
+    }
+
+    private List<Object[]> getRecordsForAllNCwithPNandHC(String businessUnit, String partNumber, String upperHeatCode, Session session) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT N.NCSN, N.NCNUMBER, N.NC_STATUS \n");
+                //sql.append("SELECT NSM.SN, N.NCSN, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_TYPE, N.NC_TYPE_REV, N.NC_DATE_CLS, N.NC_PN, N.NCNUMBER, N.NC_STATUS, N.NC_WHO_RESP, N.BUSINESS_UNIT, 'T' AS NC_OPEN_NOT_UNIQUE \n");
+                sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER NSM \n");
+                sql.append("WHERE (NSM.HEAT_CODE = :heatCode) \n");
+                sql.append("AND (N.NCSN = NSM.NCSN) \n");
+                sql.append("AND (N.BUSINESS_UNIT = NSM.BUSINESS_UNIT) \n");
+                sql.append("AND (N.NC_STATUS <> 'VD') \n");
+                sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
+                sql.append("AND (N.NC_PN = :partNumber) \n");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+
+        if (sql.toString().contains("businessUnit")){
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (sql.toString().contains("partNumber")){
+            query.setParameter("partNumber", partNumber);
+        }
+        if (sql.toString().contains("heatCode")){
+            query.setParameter("heatCode", upperHeatCode);
+        }
+        
+        List<Object[]> queryResultList = query.list();
+        
+        return queryResultList;
+    }
+
+    private List<ViewConfigurationDTO> setResponseObject(List<Object[]> queryResultList, Long maxUlsn, Long ulsn, String businessUnit, String serialNumber, String partNumber, String snOrSnPn) throws Exception {
+        List<ViewConfigurationDTO> response = new ArrayList();  
+        for (Object[] queryResult : queryResultList) {
+            ViewConfigurationDTO record = new ViewConfigurationDTO();
+            long ncsn = (queryResult[0] != null) ? ((BigDecimal)queryResult[0]).longValue() : 0;
+            String ncnumber = (String)queryResult[1];
+            String ncStatus = (String)queryResult[2];
+            record.setUlsn(ncsn+maxUlsn);
+            record.setParentUlsn(ulsn);
+            record.setSerialNumber("NONCONFORM");
+            record.setNcnumber(ncnumber);
+            record.setNcStatus(ncStatus);
+            record.setIsConfigComplete(getIsConfigComplete(businessUnit, snOrSnPn, partNumber, serialNumber));
+            response.add(record);
+        }
+        return response;
     }
 }

@@ -1,7 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
-public class InspectionListingRequestDTO extends UserLoginResponseDTO {
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
+import java.lang.reflect.Field;
+import static java.util.Objects.isNull;
+
+public class InspectionListingRequestDTO extends UserLoginResponseDTO implements TipQADataModelIF {
 
     private long ipRecordPk;
     private long ipsn;
@@ -223,22 +227,37 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO {
                     || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
                     || (lotQty == null && (serials == null || serials.length == 0)) || (ipType == null)
                     || ((inspectionType != null) && (!"".equalsIgnoreCase(inspectionType)) && (!"L".equalsIgnoreCase(inspectionType)) && (!"E".equalsIgnoreCase(inspectionType)) && (!"R".equalsIgnoreCase(inspectionType)))) {
-                StringBuffer message = new StringBuffer(500)
-                        .append("IPInspection request expects a value for the following : ")
-                        .append("\nReceived the values :")
-                        .append("\nBusiness Unit : " + getBusinessUnit())
-                        .append("\nWO Number : " + orderNum)
-                        .append("\nOperation : " + operation)
-                        .append("\nStep Order : " + stepOrder)
-                        .append("\nSub-step order : " + subStepOrder)
-                        //.append("\nSerials : " + ((serials != null) ? Arrays.toString(serials) : "null"))
-                        .append("\nLot Quantity : " + lotQty)
-                        .append("\nIP Type : " + ipType)
-                        .append("\nInspection Type : " + inspectionType + ".  Accepted Inspection Type values are L, E, R, null or blank.");
-                throw new IllegalArgumentException(message.toString());
+                String message = "IPInspection request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() + "\nWO Number : " + orderNum + "\nOperation : " + operation + "\nStep Order : " + stepOrder + "\nSub-step order : " + subStepOrder + "\nLot Quantity : " + lotQty + "\nIP Type : " + ipType + "\nInspection Type : " + inspectionType + ".  Accepted Inspection Type values are L, E, R, null or blank.";
+                throw new IllegalArgumentException(message);
             }
             result = true;
         }
         return result;
+    }
+    
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        for (Field field : this.getClass().getDeclaredFields()){
+            try {
+                field.setAccessible(true);
+                strBuilder.append(field.getName());
+                strBuilder.append(" : ");
+                if (!isNull(field.get(this))){
+                    strBuilder.append(field.get(this).toString());
+                } else {
+                    strBuilder.append("null");
+                }
+                strBuilder.append("\n");
+            } catch (IllegalArgumentException | IllegalAccessException e) {
+                //do nothing since this method is only for logging
+            }
+        }
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
     }
 }

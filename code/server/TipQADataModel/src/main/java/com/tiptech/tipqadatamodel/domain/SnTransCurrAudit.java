@@ -24,14 +24,10 @@ public class SnTransCurrAudit  implements java.io.Serializable {
      private String RStatus;
      private Long ncsn;
      private String businessUnit;
-     private Long specInstSn;
-     private Long specInstRev;
      private String prevWorkOrder;
      private String ncnumber;
      private String ncLetter;
      private Long lineQty;
-     private Long genericInstSn;
-     private Long genericInstRev;
      private String workCenter;
      private String dateCode;
      private String accepted;
@@ -40,10 +36,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
      private long revision;
      private String whoModified;
      private Date dateModified;
-     private Long specInstRouteSn;
-     private Long specInstRouteRev;
-     private Long specInstPnRouteSn;
-     private Long specInstPnRouteRev;
      private String storedUid;
      private String rawUid;
      private String concatenatedUid;
@@ -68,14 +60,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
      private String opControlOsp;
      private Long snTransCurrPk;
      private long opcodeRevision;
-     private Long specInstOpPrSn;
-     private Long specInstOpPrRev;
-     private Long specInstOpWoPrSn;
-     private Long specInstOpWoPrRev;
-     private Long specInstOpPnPrSn;
-     private Long specInstOpPnPrRev;
-     private Long specInstOpPnWoPrSn;
-     private Long specInstOpPnWoPrRev;
 
     public SnTransCurrAudit() {
     }
@@ -111,14 +95,10 @@ public class SnTransCurrAudit  implements java.io.Serializable {
        this.RStatus = RStatus;
        this.ncsn = ncsn;
        this.businessUnit = businessUnit;
-       this.specInstSn = specInstSn;
-       this.specInstRev = specInstRev;
        this.prevWorkOrder = prevWorkOrder;
        this.ncnumber = ncnumber;
        this.ncLetter = ncLetter;
        this.lineQty = lineQty;
-       this.genericInstSn = genericInstSn;
-       this.genericInstRev = genericInstRev;
        this.workCenter = workCenter;
        this.dateCode = dateCode;
        this.accepted = accepted;
@@ -127,10 +107,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
        this.revision = revision;
        this.whoModified = whoModified;
        this.dateModified = dateModified;
-       this.specInstRouteSn = specInstRouteSn;
-       this.specInstRouteRev = specInstRouteRev;
-       this.specInstPnRouteSn = specInstPnRouteSn;
-       this.specInstPnRouteRev = specInstPnRouteRev;
        this.storedUid = storedUid;
        this.rawUid = rawUid;
        this.concatenatedUid = concatenatedUid;
@@ -155,14 +131,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
        this.opControlOsp = opControlOsp;
        this.snTransCurrPk = snTransCurrPk;
        this.opcodeRevision = opcodeRevision;
-       this.specInstOpPrSn = specInstOpPrSn;
-       this.specInstOpPrRev = specInstOpPrRev;
-       this.specInstOpWoPrSn = specInstOpWoPrSn;
-       this.specInstOpWoPrRev = specInstOpWoPrRev;
-       this.specInstOpPnPrSn = specInstOpPnPrSn;
-       this.specInstOpPnPrRev = specInstOpPnPrRev;
-       this.specInstOpPnWoPrSn = specInstOpPnWoPrSn;
-       this.specInstOpPnWoPrRev = specInstOpPnWoPrRev;
     }
    
     public long getSnTransCurrAuditPk() {
@@ -263,20 +231,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    public Long getSpecInstSn() {
-        return this.specInstSn;
-    }
-    
-    public void setSpecInstSn(Long specInstSn) {
-        this.specInstSn = specInstSn;
-    }
-    public Long getSpecInstRev() {
-        return this.specInstRev;
-    }
-    
-    public void setSpecInstRev(Long specInstRev) {
-        this.specInstRev = specInstRev;
-    }
     public String getPrevWorkOrder() {
         return this.prevWorkOrder;
     }
@@ -304,20 +258,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
     
     public void setLineQty(Long lineQty) {
         this.lineQty = lineQty;
-    }
-    public Long getGenericInstSn() {
-        return this.genericInstSn;
-    }
-    
-    public void setGenericInstSn(Long genericInstSn) {
-        this.genericInstSn = genericInstSn;
-    }
-    public Long getGenericInstRev() {
-        return this.genericInstRev;
-    }
-    
-    public void setGenericInstRev(Long genericInstRev) {
-        this.genericInstRev = genericInstRev;
     }
     public String getWorkCenter() {
         return this.workCenter;
@@ -374,34 +314,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
     
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
-    }
-    public Long getSpecInstRouteSn() {
-        return this.specInstRouteSn;
-    }
-    
-    public void setSpecInstRouteSn(Long specInstRouteSn) {
-        this.specInstRouteSn = specInstRouteSn;
-    }
-    public Long getSpecInstRouteRev() {
-        return this.specInstRouteRev;
-    }
-    
-    public void setSpecInstRouteRev(Long specInstRouteRev) {
-        this.specInstRouteRev = specInstRouteRev;
-    }
-    public Long getSpecInstPnRouteSn() {
-        return this.specInstPnRouteSn;
-    }
-    
-    public void setSpecInstPnRouteSn(Long specInstPnRouteSn) {
-        this.specInstPnRouteSn = specInstPnRouteSn;
-    }
-    public Long getSpecInstPnRouteRev() {
-        return this.specInstPnRouteRev;
-    }
-    
-    public void setSpecInstPnRouteRev(Long specInstPnRouteRev) {
-        this.specInstPnRouteRev = specInstPnRouteRev;
     }
     public String getStoredUid() {
         return this.storedUid;
@@ -571,66 +483,6 @@ public class SnTransCurrAudit  implements java.io.Serializable {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
-    public Long getSpecInstOpPrSn() {
-        return this.specInstOpPrSn;
-    }
-    
-    public void setSpecInstOpPrSn(Long specInstOpPrSn) {
-        this.specInstOpPrSn = specInstOpPrSn;
-    }
-    public Long getSpecInstOpPrRev() {
-        return this.specInstOpPrRev;
-    }
-    
-    public void setSpecInstOpPrRev(Long specInstOpPrRev) {
-        this.specInstOpPrRev = specInstOpPrRev;
-    }
-    public Long getSpecInstOpWoPrSn() {
-        return this.specInstOpWoPrSn;
-    }
-    
-    public void setSpecInstOpWoPrSn(Long specInstOpWoPrSn) {
-        this.specInstOpWoPrSn = specInstOpWoPrSn;
-    }
-    public Long getSpecInstOpWoPrRev() {
-        return this.specInstOpWoPrRev;
-    }
-    
-    public void setSpecInstOpWoPrRev(Long specInstOpWoPrRev) {
-        this.specInstOpWoPrRev = specInstOpWoPrRev;
-    }
-    public Long getSpecInstOpPnPrSn() {
-        return this.specInstOpPnPrSn;
-    }
-    
-    public void setSpecInstOpPnPrSn(Long specInstOpPnPrSn) {
-        this.specInstOpPnPrSn = specInstOpPnPrSn;
-    }
-    public Long getSpecInstOpPnPrRev() {
-        return this.specInstOpPnPrRev;
-    }
-    
-    public void setSpecInstOpPnPrRev(Long specInstOpPnPrRev) {
-        this.specInstOpPnPrRev = specInstOpPnPrRev;
-    }
-    public Long getSpecInstOpPnWoPrSn() {
-        return this.specInstOpPnWoPrSn;
-    }
-    
-    public void setSpecInstOpPnWoPrSn(Long specInstOpPnWoPrSn) {
-        this.specInstOpPnWoPrSn = specInstOpPnWoPrSn;
-    }
-    public Long getSpecInstOpPnWoPrRev() {
-        return this.specInstOpPnWoPrRev;
-    }
-    
-    public void setSpecInstOpPnWoPrRev(Long specInstOpPnWoPrRev) {
-        this.specInstOpPnWoPrRev = specInstOpPnWoPrRev;
-    }
-
-
-
-
 }
 
 

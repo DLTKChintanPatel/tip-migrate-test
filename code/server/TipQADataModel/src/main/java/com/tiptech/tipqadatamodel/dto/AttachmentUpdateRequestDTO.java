@@ -18,6 +18,7 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     private String dmsnBusinessUnit;
     private String docRev;
     private String docViewed;
+    private boolean reuseAttachGrp;
 
     public UpdateKind getUpdateKind() {
         return updateKind;
@@ -117,5 +118,12 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     public void setDocViewed(String docViewed) {
         this.docViewed = docViewed;
     }
-   
+
+    public boolean getReuseAttachGrp() {
+        return reuseAttachGrp;
+    }
+    
+    public void setReuseAttachGrp(boolean reuseAttachGrp) {
+        this.reuseAttachGrp = reuseAttachGrp;
+    }    
 }

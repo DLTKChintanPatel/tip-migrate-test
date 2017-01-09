@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
@@ -49,6 +51,7 @@ import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -138,9 +141,15 @@ public class ValidationService {
     private UserDAO userDAO;
     
     @Autowired
+    private SupplierDAO supplierDAO;
+    
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
+        if(isNull(aValidationType)){
+            throw new IllegalArgumentException(objToString(aValidationType, ValidationType.class));
+        }
         if (aValidationType.equals(ValidationType.Off)) {
             return true;
         } else {
@@ -364,6 +373,9 @@ public class ValidationService {
     }
 
     public UlLlDupCheckResponseDTO upperLevelLowerLevelDupCheck(TraceableConfigurationGetRequestDTO requestDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
+        }
         UlLlDupCheckResponseDTO ulLlDupCheckResponseDTO = new UlLlDupCheckResponseDTO();
         BeanUtils.copyProperties(ulLlDupCheckResponseDTO, requestDTO);
         BigDecimal duplicateCount = BigDecimal.ZERO;
@@ -419,6 +431,9 @@ public class ValidationService {
     }
     
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
+        if(isNull(req)){
+            throw new IllegalArgumentException(objToString(req, ToolNumberEnteredValidateRequestDTO.class));
+        }
         ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
         response.setValidated(false);
         response.setAskToContinue(false);
@@ -505,6 +520,23 @@ public class ValidationService {
         response.setMessage(s);
         return response;
     }
+    
+    public ResultAndMessage validateSupplier(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GVendor aRecord = supplierDAO.getSupplier(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getVNumber()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Supplier number", value);
+            }
+        }
+
+        return resultPair;
+    }
+
 
     //mob 11/1/2016 #30249
     public String validateAsset(AssetRequestDTO asset, GtMaster tool) throws InstantiationException, IllegalAccessException, SQLException, Exception {

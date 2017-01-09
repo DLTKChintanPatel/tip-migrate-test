@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.security.MessageDigest;
 import java.util.Base64;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -50,6 +52,9 @@ public class LicenseService {
     public LicenseResponseDTO verifyLicense(
             LicenseRequestDTO licenseRequestDTO,
             String absoluteContextPath) throws Exception {
+        if (isNull(licenseRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(licenseRequestDTO, LicenseRequestDTO.class));
+        }
         
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
@@ -123,6 +128,10 @@ public class LicenseService {
     public LicenseResponseDTO removeAudit(
             LicenseRequestDTO licenseRequestDTO,
             String absoluteContextPath) throws Exception {
+        if (isNull(licenseRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(licenseRequestDTO, LicenseRequestDTO.class));
+        }
+        
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
@@ -158,6 +167,10 @@ public class LicenseService {
     public LicenseResponseDTO verifyLicenseTest(
             LicenseRequestDTO licenseRequestDTO,
             String absoluteContextPath) throws Exception {
+        if (isNull(licenseRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(licenseRequestDTO, LicenseRequestDTO.class));
+        }
+        
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
@@ -169,7 +182,7 @@ public class LicenseService {
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
                 businessUnit, qaVersion, absoluteContextPath);
 
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         
         //0. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption

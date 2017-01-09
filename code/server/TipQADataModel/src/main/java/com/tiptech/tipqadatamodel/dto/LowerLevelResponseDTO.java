@@ -95,7 +95,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     // from GItemMaster
     private String partDesc;
     
-    private long totalQuantity;
+    private BigDecimal totalQuantity;
 
     public LowerLevelResponseDTO(Object[] queryResult) {
         this.llUlsn = queryResult[0]!=null ? ((BigDecimal) queryResult[0]).longValue() : 0L;
@@ -173,7 +173,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.snLowerLevelPk = queryResult[72]!=null ?((BigDecimal)queryResult[72]).longValue() : 0L;
 
         this.partDesc = (String) queryResult[73];
-        this.totalQuantity = queryResult[74]!=null ?((BigDecimal)queryResult[74]).longValue() : 0L;
+        this.totalQuantity = (BigDecimal)queryResult[74];
         
     }
 
@@ -769,11 +769,11 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.partDesc = partDesc;
     }
 
-    public long getTotalQuantity() {
+    public BigDecimal getTotalQuantity() {
         return totalQuantity;
     }
 
-    public void setTotalQuantity(long totalQuantity) {
+    public void setTotalQuantity(BigDecimal totalQuantity) {
         this.totalQuantity = totalQuantity;
     }
     

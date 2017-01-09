@@ -1,0 +1,65 @@
+//Matthew P. Menze, Saturn Systems - 2016
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository
+@Transactional
+public class TestInspectListDAO extends BaseDAO {
+
+final static Logger logger = LogManager.getLogger(TestInspectListDAO.class); 
+
+public List<TestInspectDTO> getTestInspectList(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit, List<String> serials) {             
+        List<TestInspectDTO> response = new ArrayList();
+        
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+        
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("operation", operationCode));
+        cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
+        cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if (serials != null && !serials.isEmpty()) {
+            cr.add(Restrictions.in("serialnum", serials));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<Object> queryResponse = cr.list();
+        
+        queryResponse.stream().forEach((record) -> {
+            response.add(new TestInspectDTO((SnTransHist)record));
+        });
+
+        return response;
+    }
+  
+    public List<GOperationToSkill> getGOperationToSkillList(String operation, String businessUnit, String masterBusinessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+        
+        Criteria cr = session.createCriteria(GOperationToSkill.class);
+        cr.add(Restrictions.eq("operationCode", operation));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<GOperationToSkill> queryResponse = cr.list();
+    
+        return queryResponse;
+    }
+
+}

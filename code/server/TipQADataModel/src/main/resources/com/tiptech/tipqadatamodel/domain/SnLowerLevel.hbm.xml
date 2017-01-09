@@ -327,5 +327,8 @@
     <property name="ecpNumber" type="string">
       <column length="30" name="ECP_NUMBER"/>
     </property>
+    <property name="totalQuantity" type="big_decimal">
+      <column name="TOTAL_QUANTITY" precision="14" scale="4"/>
+    </property>
   </class>
 </hibernate-mapping>

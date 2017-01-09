@@ -286,3 +286,16 @@ THE_SELECTED_NC_TYPE_FORCES_USE_OF_SERIAL_NUMBERS_AND_THE_WORK_ORDER_REQUIRES_SE
 PLEASE_SELECT_THE_SERIAL_NUMBERS = Please select the serial numbers.
 PLEASE_SELECT_AN_NC_TYPE = Please Select an NC Type
 LANGUAGE_SELECTED = English
+ALL_FIELDS_ARE_REQUIRED = All fields are required
+PASSWORD_CHANGE_SUCCESS = Success
+PASSWORD_EMPTY_ERROR = Password is empty
+PASSWORD_DOES_NOT_MATCH = Password does not match
+PASSWORD_SAME_AS_CURRENT_ONE = Password same as current one
+PASSWORD_LESSTHAN_REQUIRED_LENGTH = Password is shorther than required length
+PASSWORD_SAME_AS_ALIAS = Password same as Alias
+PASSWORD_ONE_OF_THE_OLD_PASSWORD = Password cannot be one of the old passwords
+PASSWORD_CONSTRAINS_NOT_SATISFIED = Password constrains not satisfied
+INVALID_LOGINID_PASSWORD = Invalid Loginid or Password
+PASSWORD_SUCCESSFULLY_CHANGED = Password successfully changed
+FORCE_PASSWORD_CHANGE = Please change your password in order to continue.
+NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = New password did not match confirm password

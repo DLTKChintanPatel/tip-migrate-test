@@ -17,12 +17,14 @@ import com.tiptech.tipqaservices.dto.PortalChartSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalNcSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalSummaryResponseDTO;
 import com.tiptech.tipqaservices.dto.PortalVendorSummaryDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -48,6 +50,9 @@ public class PortalService {
     private SupplierRatingDAO supplierRatingDAO;
 
     public PortalSummaryResponseDTO getPortalSummary(PortalRequestDTO req) throws Exception {
+        if(isNull(req)){
+            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
+        }
         PortalSummaryResponseDTO response = new PortalSummaryResponseDTO();
                 
         response.setNcSummary(getNonconformanceSummary(req));
@@ -59,14 +64,27 @@ public class PortalService {
         return response;
     }
     
-    private void setupChartSummaries(PortalRequestDTO req, PortalSummaryResponseDTO repsonse) throws Exception {
-        SrVendorLetter vendorLetter = supplierRatingDAO.getChartPeriods(req.getBusinessUnit(), req.getMasterBusinessUnit());
+    private void setupChartSummaries(PortalRequestDTO req, PortalSummaryResponseDTO response) throws Exception {
+        if(isNull(req)){
+            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
+        }
+        if(isNull(response)){
+            throw new IllegalArgumentException(objToString(response, PortalSummaryResponseDTO.class));
+        }
         
-        repsonse.setDeliverySummary(getDeliverySummary(req, vendorLetter.getPeriodsDelvryChart()));
-        repsonse.setQualitySummary(getQualitySummary(req, vendorLetter.getPeriodsQualityChart()));
+        SrVendorLetter vendorLetter = supplierRatingDAO.getChartPeriods(req.getBusinessUnit(), req.getMasterBusinessUnit());
+        if(isNull(vendorLetter)){
+            throw new IllegalArgumentException(objToString(vendorLetter, SrVendorLetter.class));
+        }
+        
+        response.setDeliverySummary(getDeliverySummary(req, vendorLetter.getPeriodsDelvryChart()));
+        response.setQualitySummary(getQualitySummary(req, vendorLetter.getPeriodsQualityChart()));
     }
     
     private List<PortalChartSummaryDTO> getDeliverySummary(PortalRequestDTO req, long chartPeriod) throws Exception {
+        if(isNull(req)){
+            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
+        }
         List<PortalChartSummaryDTO> deliverySummary = new ArrayList();
         long numberOfYears = (12/chartPeriod);
         
@@ -103,6 +121,9 @@ public class PortalService {
     }
     
     private List<PortalChartSummaryDTO> getQualitySummary(PortalRequestDTO req, long chartMonths) throws Exception {
+        if(isNull(req)){
+            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
+        }
         List<PortalChartSummaryDTO> qualitySummary = new ArrayList();
         long numberOfYears = (chartMonths / 12);
         

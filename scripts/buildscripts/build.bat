@@ -11,4 +11,4 @@ copy /B TipQABase\TipQAWeb\target\TipQAWeb.war product\.
 
 xcopy /S /Y TipQABase\TipQADataModel\lib product\.
 
-cd product
+rem cd product

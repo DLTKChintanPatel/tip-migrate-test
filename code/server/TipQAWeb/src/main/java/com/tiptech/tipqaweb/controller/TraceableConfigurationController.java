@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -27,6 +28,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
@@ -189,7 +191,15 @@ public class TraceableConfigurationController {
                     UlLlDupCheckResponseDTO dupCheckResponse = validationService.upperLevelLowerLevelDupCheck(dupCheckRequest);
                     llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
                     responseDTO.getLlCheckRows().add(llCheckRow);
-                }                
+                }
+                if (!done) {
+                    List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
+                    if (results.size() > 0) {
+                        done = true;
+                        responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        responseDTO.setMessage(results.toString());                        
+                    }
+                }
             }
             return responseDTO;
         } catch (Exception e) {

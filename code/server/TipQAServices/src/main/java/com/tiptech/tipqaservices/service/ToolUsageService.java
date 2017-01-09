@@ -6,16 +6,17 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +40,9 @@ public class ToolUsageService {
     
     
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         req.setModule("IP");        
         List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(req.getBusinessUnit(), req.getModuleSn());  
         for(IpToolUsageDTO tool : toolUsageList){
@@ -66,8 +70,13 @@ public class ToolUsageService {
         return null;
     }
 
-    public RecordToolUsageResponseDTO updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
-        return null;
+    public void updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
+        
+        req.setModule("SN");
+        update(ToolUpdateType.Inspection, req);            
     }
     
     //mob 11/6/2016 #32049
@@ -81,6 +90,9 @@ public class ToolUsageService {
     }    
 
     private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         writeNewToolUsageRecord(req);
         GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
@@ -105,6 +117,9 @@ public class ToolUsageService {
     }
     
     private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req,RecordToolUsageRequestDTO.class));
+        }
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
         
         if (!isNull(req.getModuleSn())) {
@@ -140,6 +155,12 @@ public class ToolUsageService {
     }
     
     private void updateGtMaster(GtMaster gtMaster, RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(gtMaster)) {
+            throw new IllegalArgumentException(objToString(gtMaster, GtMaster.class));
+        }
+        if (isNull(req) || isNull(req.getGtCalibrationInfo()) || isNull(req.getRequiresRevUpdate())) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         Date currentDBDate = dateUtils.getCurrentDBDate();
         if(req.getRequiresRevUpdate()) {
             long rev = gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() : 0L;
@@ -167,6 +188,12 @@ public class ToolUsageService {
     }
     
     private void updateGtPM(GtPreventMaintenance gtPM, RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(gtPM)) {
+            throw new IllegalArgumentException(objToString(gtPM, GtPreventMaintenance.class));
+        }
+        if (isNull(req) || isNull(req.getPMInfo())) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
         Date currentDBDate = dateUtils.getCurrentDBDate();
         if(req.getPMInfo()){
             gtPM.setPmDueDate(null);

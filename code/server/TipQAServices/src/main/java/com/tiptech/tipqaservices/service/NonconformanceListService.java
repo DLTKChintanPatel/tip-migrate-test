@@ -4,7 +4,9 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -17,6 +19,9 @@ public class NonconformanceListService {
     private NonconformanceListDAO nonconformanceListDAO;
     
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, NonconformanceListRequestDTO.class));
+        }
         String atRework = request.getAtRework();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
@@ -44,7 +49,7 @@ public class NonconformanceListService {
                 if (i<serialsList.size()-1){
                     serials = serials+"'"+serialsList.get(i)+"', ";
                 } else {
-                    serials = serials+"'"+serialsList.get(i)+"'";
+                    serials = serials.concat("'"+serialsList.get(i)+"'");
                 }
             }
         } else {
@@ -56,13 +61,18 @@ public class NonconformanceListService {
     }
     //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
     public NonconformanceListResponseDTO getOpenNcData(NonconformanceListRequestDTO request) throws Exception{   
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, NonconformanceListRequestDTO.class));
+        }
         Long ipsn = request.getIpsn();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
+        String orderNum = request.getOrderNum();
+        String serialNumber = request.getSerialNumber();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnit, masterBusinessUnit));
+        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(businessUnit, masterBusinessUnit, orderNum, serialNumber));
         return response;
     }
 }
