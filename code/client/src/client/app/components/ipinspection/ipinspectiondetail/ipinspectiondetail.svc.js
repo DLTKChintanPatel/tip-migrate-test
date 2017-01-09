@@ -34,7 +34,7 @@ class IpDetailService {
         return this.dataService.setInsertCommonCriteria(qryParms).then(result => result.data);                
     }        
     getStandardRemarkData(){
-        return this.dataService.getIpStandardRemarkData().then(result => result.data);
+        return this.dataService.getStandardRemarkData('IP').then(result => result.data);
     }
     getIpStandardRemarkMemo(qryParms){
         let parms = {
@@ -43,7 +43,7 @@ class IpDetailService {
             moduleType: 'G',
             businessUnit: qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu. 
         }
-        return this.dataService.getIpStandardRemarkMemo(parms).then(result => result.data);
+        return this.dataService.getStandardRemarkMemo(parms).then(result => result.data);
     }
     getIpStandardRemarkColumns(){
         return [
@@ -60,26 +60,29 @@ class IpDetailService {
             }
         ];
     }
-    getIpInspectionDetailsColumns(lookups, isSerialized) {
-        return [
+    getIpInspectionDetailsColumns(isSerialized) {     
+ 	return [
             {
                 allowEditing: false,
                 caption: 'Criteria Code',
                 cssClass: 'readonly',
                 dataField: 'critCode',                
-                width: '70px'
+                width: '70px',
+		        visibleIndex: 0
             }, {
                 allowEditing: false,
                 caption: 'Description',
                 cssClass: 'readonly',
-                dataField: 'critDesc'
-                // width: '141px'
+                dataField: 'critDesc',
+                width: '141px',
+		        visibleIndex: 1
             }, {
                 caption: 'Serial Number',
                 dataField: 'serialNumber',
-                lookup: lookups.serialNumber,
+                //ookup: lookups.serialNumber,
                 width: '143px',
                 visible: isSerialized,
+		        visibleIndex: 2,
                 cellTemplate: function (container, options) {
                     if (options.data.serialAutoPop) {
                         //container.css('background-color', '#D3D3D3');
@@ -91,6 +94,7 @@ class IpDetailService {
                 caption: 'Piece',
                 dataField: 'piece',
                 width: '57px',
+		        visibieIndex: 3,
                 cellTemplate: function (container, options) {
                     if (options.data.serialAutoPop) {
                         container.addClass('readonly'); 
@@ -102,6 +106,7 @@ class IpDetailService {
                 dataField: 'measure',
                 dataType: 'number',
                 width: '57px',
+		        visibleIndex: 4,
                 cellTemplate: (container, options) => {
                     if (options.data.measurementType === 'V') {
                         container.addClass('ge-blue-background');  //Gets overridden every even row.
@@ -113,8 +118,9 @@ class IpDetailService {
             }, {
                 caption: 'Pass/Fail',
                 dataField: 'attribute',
-                lookup: lookups.passfail,
+                //lookup: lookups.passfail,
                 width: '63px',
+		        visibleIndex: 5,
                 cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'A') {
                         //container.css('background-color', '#3693F8');
@@ -132,6 +138,7 @@ class IpDetailService {
                 dataField: 'target',
                 dataType: 'number',                
                 width: '51px',
+		        visibleIndex: 6,
                 cellTemplate: (container, options) => {
                     container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
                 }
@@ -140,11 +147,13 @@ class IpDetailService {
                 caption: 'Sample Qty',
                 cssClass: 'readonly',
                 dataField: 'sampleSize',
-                width: '57px'
+                width: '57px',
+		        visibleIndex: 7
             }, {
                 caption: 'Pass Qty',
                 dataField: 'measurePassQty',
                 width: '57px',
+		        visibleIndex: 8,
                 cellTemplate: function (container, options) {
                     container[0].innerText = options.data.measurePassQty;
                     if (options.data.measurePassQty > 0) {
@@ -155,6 +164,7 @@ class IpDetailService {
                 caption: 'Fail Qty',
                 dataField: 'measureFailQty',
                 width: '57px',
+		        visibleIndex: 9,
                 cellTemplate: function (container, options) {
                     container[0].innerText = options.data.measureFailQty;
                     if (options.data.measureFailQty > 0) {
@@ -164,8 +174,9 @@ class IpDetailService {
             }, {
                 caption: 'Status',
                 dataField: 'operationStatus',
-                lookup: lookups.statusCodes,
+                //lookup: lookups.statusCodes,
                 width: '66px',
+		        visibleIndex: 10,
                 cellTemplate: function (container, options) {  //Hide for non complete row  #32371
                     let o = options.data;
                     if ((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) {
@@ -175,8 +186,9 @@ class IpDetailService {
             }, {
                 caption: 'Defect Code',
                 dataField: 'defectCode',
-                lookup: lookups.defectCode,
+                //lookup: lookups.defectCode,
                 width: '66px',
+		        visibleIndex: 11,
                 cellTemplate: function (container, options) {  //Hide for non complete row  #32371
                     let o = options.data;
                     if (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0)) {
@@ -188,7 +200,8 @@ class IpDetailService {
                 caption: 'Row Order',
                 cssClass: 'readonly',
                 dataField: 'rowOrder',
-                width: '57px'
+                width: '57px',
+		        visibleIndex: 12
             }, {
                 allowEditing: false,
                 caption: 'Failed Row',
@@ -198,10 +211,219 @@ class IpDetailService {
             }
         ];
     }
+
+    getIpInspectionDetailsColumn(col, lookups, isSerialized) {
+        var column;
+        switch (col.dataField) {
+            case "critCode":
+                column = `{ 
+                    allowEditing: false, 
+                    caption: 'Criteria Code', 
+                    cssClass: 'readonly', 
+                    dataField: 'critCode', 
+                    width: '70px', 
+                    visibieIndex: 0,
+                    visible: true }`;                    
+		        break;
+	         case "critDesc":
+                column = `{
+                    allowEditing: false,
+                    caption: 'Description',
+                    cssClass: 'readonly',
+                    dataField: 'critDesc',
+                    visible: true,
+                    visibieIndex: 0,
+                    width: '180px'
+                }`; 
+		     break;
+	    case "serialNumber":
+            column = `{
+                allowEditing: false,
+                caption: 'Serial Number',
+                dataField: 'serialNumber',
+                width: '143px',
+                visible = $(isSerialized),
+                visibieIndex: 0,
+                lookup: ${lookups.serialNumber},
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        container.addClass('readonly'); 
+                    }                       
+                    	container[0].innerText = options.data.serialNumber;
+                    }  
+            }`;
+		    break;	
+	    case "piece":
+            column = `{
+                width: '57ppx',
+                caption: 'Piece',
+                cssClass: 'readonly',
+                dataField: 'piece',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        container.addClass('readonly'); 
+                    }
+                    	container[0].innerText = options.data.piece;
+                    }
+            }`;		    
+		    break;
+	    case "measure":
+            column = `{
+                caption = 'Variable Actual',
+                dataField: 'measure',
+                dataType: 'number',
+                width: '57px',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = (container, options) => {
+                    if (options.data.measurementType === 'V') {
+                        container.addClass('ge-blue-background');  
+                    } else {
+                        container.addClass('readonly'); 
+                    }
+                    	container[0].innerText = this.handleMinimumDecimalPrecision(options.data.measure, options.data.minimumDecimalPrecision);
+                    }
+            }`;		    
+		    break;
+	    case "attribute":
+            column = `{
+                caption: 'Pass/Fail',
+                dataField: 'attribute',
+                lookup: ${lookups.passFail},
+                width: '63px',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = function (container, options) {
+                    if (options.data.measurementType === 'A') {
+                        container.addClass('ge-blue-background'); 
+                    } else {
+                        container.addClass('readonly'); 
+                    }}
+            }`;		    
+		    break; 
+	    case "target":
+            column = `{
+                allowEditing: false,
+                caption: 'Target',
+                cssClass: 'readonly',
+                dataField: 'target',
+                dataType: 'number',
+                width: '51px',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = (container, options) => {
+                    	container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
+                    }
+            }`;
+		    break;
+	    case "sampleSize":
+            column = `{
+                allowEditing: false,
+                caption: 'Sample Qty',
+                cssClass: 'readonly',
+                dataField: 'sampleSize',
+                width: '57px',
+                visible: true,
+                visibieIndex: 0
+            }`;
+		    break;
+	    case "measurePassQty":
+            column = `{
+                caption: 'Pass Qty',
+                dataField: 'measurePassQty',
+                width: '57px',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = function (container, options) {
+                    	container[0].innerText = options.data.measurePassQty;
+                    	if (options.data.measurePassQty > 0) {
+                        	container.css('background-color', '#01FF33');
+                    	}
+                    }
+            }`;            
+		    break;
+	    case "measureFailQty":
+            column = `{
+                caption: 'Fail Qty',
+                dataField: 'measureFailQty',
+                width: '57px',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = function (container, options) {
+                    container[0].innerText = options.data.measureFailQty;
+                    if (options.data.measureFailQty > 0) {
+                        container.css('background-color', 'red');
+                    }
+                }
+            }`;		    
+		    break;
+	    case "operationStatus":
+            column = `{
+                caption: 'Status',
+                dataField: 'operationStatus',
+                width: '66px',
+                lookup: ${lookups.statusCodes},
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = function (container, options) {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    if ((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) {
+                        container[0].innerText = options.data.operationStatus;
+                    }
+                }
+            }`;
+		    break;
+	    case "defectCode":
+            column = `{
+                caption: 'Defect Code',
+                dataField: 'defectCode',
+                lookup: ${lookups.defectCode},
+                width: '66px',
+                visible: true,
+                visibieIndex: 0,
+                cellTemplate = function (container, options) {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    if (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0)) {
+                        container[0].innerText = options.data.defectCode;
+                    }
+                }
+            }`;
+		    break; 
+	    case "rowOrder":
+            column = `{
+                allowEditing: false,
+                caption: 'Row Order',
+                cssClass: 'readonly',
+                dataField: 'rowOrder',
+                width: '57px',
+                visible: true,
+                visibieIndex: 0
+            }`;		
+		    break;
+	    case "failed":
+            column = `{
+                allowEditing: false,
+                caption: 'Failed Row',
+                cssClass: 'readonly',
+                dataField: 'failed',
+                visible: false,
+                visibieIndex: -1;
+            }`;		
+		    break;                  
+        default:
+            column = `{ dataField: ` + col.dataField + `, visible: false }`
+            break;
+        }
+        return column;       
+ 
+    }
+
     //mwi 6/6/2016 #31965 - get the nc list information for any open NCs associated to the inspection
-    getOpenNcData(ipsn, businessUnit){
+    getOpenNcData(orderNum, serialNumber, businessUnit){
         var deferred = this.$q.defer();
-        this.dataService.getOpenNcData(ipsn, businessUnit).then(response => {
+        this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
             deferred.resolve(response.data);
         });
         return deferred.promise;
@@ -250,7 +472,7 @@ class IpDetailService {
             }
         ];
     }
-    renderIPRecordToolsGrid() {
+    renderIPRecordToolsGrid(user) {
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.criteriaToolUsageData'
@@ -267,7 +489,18 @@ class IpDetailService {
             pager: {
                 showNavigationButtons: false,
                 visible: true                                       
-            },            
+            },   
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(user, 'iprecordtools');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(user, 'iprecordtools',e);
+                }
+            },         
             wordWrapEnabled: true,
             selection: {mode: 'single'}
             //height:"100%"

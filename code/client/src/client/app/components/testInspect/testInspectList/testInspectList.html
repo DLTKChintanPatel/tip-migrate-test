@@ -1,0 +1,36 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-7 h2 margin2">Test / Inspection Listing</div>
+        <div class="col-xs-2 margin2"><label  id="WarningLabel" ng-show="!vm.userHasSkillLevel || vm.selectedPartOnHold" >{{vm.disabledMessage}}</label></div>
+        <div class="col-xs-3">
+            <button type="button" id="createTestInspect" class="btn btn-default" ng-disabled="!vm.userHasSkillLevel || vm.selectedPartOnHold" ng-click="vm.navToTestInspectDetail()">Create Test / Inspection</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <hr>
+        </div>
+    </div>
+    <div class='row'>
+        <div class="form-inline" id="staticDataHeader">
+            <div class='col-sm-6'>
+                <label for="txtPartNumber">Part Number:</label>
+                <input type="text" class="form-control" readonly id="txtPartNumber" value="{{vm.selectedPartNumber}}">
+            </div>
+            <div class='col-sm-6'>
+                <label for="txtDescription">Description:</label>
+                <input type="text" class="form-control" readonly id="txtDescription" value="{{vm.selectedDescription}}">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <hr>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+      </div>
+    </div>
+</div>

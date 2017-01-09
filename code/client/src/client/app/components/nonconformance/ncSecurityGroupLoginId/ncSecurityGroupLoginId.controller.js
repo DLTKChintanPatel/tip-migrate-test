@@ -10,7 +10,7 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
         this.$state = $state;
         this.ncData = $stateParams.ncData;
         this.navToIP = $stateParams.navToIP;
-        this.navToWOStatus = $stateParams.navToWOStatus;  //JPC 3/10/16 ID#31994
+        this.fromState = $stateParams.fromState;  //JPC 3/10/16 ID#31994
         this.ipStateData = $stateParams.ipStateData; 
         this.ncSecurityGroupLoginIdService = NCSecurityGroupLoginIdService;
         this.selectedUserId = '';
@@ -57,22 +57,35 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
             bindingOptions:{
                 dataSource: 'vm.queryResults'
             },
+            allowColumnReordering: true,
+            allowColumnReSizing: true,
             columns: resultGridColumnDefinitions,
             selectedRowKeys: [1],
             wordWrapEnabled: true,
             rowAlternationEnabled: true,
             onRowClick: this.onRowClick,
             selection: { mode: 'single' },
-            // stateStoring: {
-            //     enabled: true,
-            //     type: 'localStorage',
-            //     storageKey: 'ncSelectLoginStorage'
-            // },
             headerFilter: {
                 visible: true
+            },           
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ncsecuritygrouplogin');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ncsecuritygrouplogin',e);
+                }
             },
             paging: {
                 pageSize: 10
+            },
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(-1);
+                var selectedRowKey = e.component.getKeyByRowIndex(0);
+                $log.info('Selected row keys are : ', selectedRowKey);
             },
             // pager: {
             //     showPageSizeSelector: true,
@@ -86,34 +99,40 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
 
     onclickSelectLogin() {
         $log.info('Assigned User: ' + this.selectedUserId);
-        if(this.ncData != null){
-            //this.ncData.loginId = this.selectedUserId; //lgh - 4/10/2016 - 32320: shouldn't assign to loginId. Used on the server to set whoModified.
-            if(this.ncData.ncWhoResp != this.selectedUserId){
-                this.ncData.lastEscLoginid = "";
-                this.ncData.escsn = 0;
-            }
-            this.ncData.ncWhoResp = this.selectedUserId;
-            this.ncData.ncDeptResp = this.selectedDept;
-            this.ncSecurityGroupLoginIdService.saveExistingNonConformance(this.ncData).then(data=>{
-                this.unlockNC({
-                    "businessUnit" : this.businessUnit,
-                    "loginId" : this.loginId,
-                    "ncsn" : this.ncData.ncsn
+        if(this.ncData){
+            if (this.selectedUserId) {
+                //this.ncData.loginId = this.selectedUserId; //lgh - 4/10/2016 - 32320: shouldn't assign to loginId. Used on the server to set whoModified.
+                if(this.ncData.ncWhoResp != this.selectedUserId){
+                    this.ncData.lastEscLoginid = "";
+                    this.ncData.escsn = 0;
+                }
+                this.ncData.ncWhoResp = this.selectedUserId;
+                this.ncData.ncDeptResp = this.selectedDept;
+                this.ncSecurityGroupLoginIdService.saveExistingNonConformance(this.ncData).then(data=>{
+                    this.unlockNC({
+                        "businessUnit" : this.businessUnit,
+                        "loginId" : this.loginId,
+                        "ncsn" : this.ncData.ncsn
+                    });
+                    this.navBack();      //JPC 3/10/16 ID#31994       
                 });
-                this.navBack();      //JPC 3/10/16 ID#31994       
-            });
+            } else {
+                this.warningMessage = 'Please select a row before continuing.';
+                angular.element('#warningMess').modal('show');
+            }
+        } else {
+            this.warningMessage = 'Missing ncData error, please contact your system administrator.';
+            angular.element('#warningMess').modal('show');
         }
     }
     navBack() {  //JPC 3/10/16 ID#31994 
-        if(this.navToWOStatus) {
-            this.navigateBacktoWOStatus();            
-        } else {                
-            if (this.navToIP){
-                this.navigateBackToIP(this.ipStateData);
-            } else {
-                this.navigateToList();            
-            }
-        }             
+        if (this.navToIP) {
+            this.navigateBackToIP(this.ipStateData);
+        } else if (this.fromState) {
+            this.navigateBackTo(this.fromState, {ncsn: this.ncData.ncsn});
+        } else {
+            this.navigateToList();            
+        }           
     }
 
     onRowClick(e) {
@@ -127,7 +146,10 @@ class NcSecurityGroupLoginIdController extends NonConformanceController{
     unlockNC(data){
         return this.ncSecurityGroupLoginIdService.unlock(data);
     }    
-    
+    clickHideWarning() {
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+    }  
     getResults(){
         return this.dataService.getNonConformanceReassignPersonOrApprovalGroup(this.queryData).then(result => {
             $log.info('ncSecurityGroupLoginIdService data source result ', result.data.findPersonResponse);

@@ -16,8 +16,14 @@
         <div class="form-inline">
             <div class="row">
                 <div class='col-sm-11 text-right'>
-                    <label for="txtSerialNumber" class='input-sm'>Serial Number:</label>
-                    <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulSerialNumber" readonly id="txtSerialNumber">
+                    <div ng-show="vm.tcdata.isSerialized" style="display:inline">
+                        <label for="txtSerialNumber" class='input-sm'>Serial Number:</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulSerialNumber" readonly id="txtSerialNumber">
+                    </div>
+                    <div ng-hide="vm.tcdata.isSerialized" style="display:inline">
+                        <label for="txtLotCode" class='input-sm'>Lot Code:</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulLotCode" readonly id="txtLotCode">
+                    </div>
                     <label for="txtOperation" class='input-sm'>Operation Code:</label>
                     <input type="text" class="form-control input-sm" ng-model="vm.tcdata.ulOperation" readonly id="txtOperation">
                     <label for="txtPartNum" class='input-sm'>Part Number:</label>

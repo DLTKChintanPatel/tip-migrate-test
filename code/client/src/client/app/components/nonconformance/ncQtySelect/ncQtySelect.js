@@ -20,7 +20,8 @@ let ncQtySelectModule = angular.module('ncQtySelect', [
                 template: '<ncqtyselect></ncqtyselect>',
                 params: { 
                     nonconformanceListDto: null, 
-                    ipStateData: null 
+                    ipStateData: null,
+                    fromState: null 
                 }                
             });
     })

@@ -42,7 +42,8 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         dmsnBusinessUnit: "", 
         docRev: "", 
         docViewed: "",
-        attachment: ""
+        attachment: "",
+        reuseAttachGrp: false
     };
     
     var inputElem = null;
@@ -257,6 +258,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
         attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
         attachmentUploadDTO.docViewed = "F";
+        attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
         
         //var jsonData = JSON.stringify(attachmentUploadDTO);
         var jsonData = angular.toJson(attachmentUploadDTO);

@@ -1,0 +1,133 @@
+testinspectcreate #test-inspect-container {
+    padding-top: 5px;
+}
+
+testinspectcreate #test-inspect-image {
+    height: 218px;
+    width: 473px;
+}
+
+/*spec*/
+testinspectcreate #gridContainer {
+    padding: 1px;
+    margin-top: 2px;
+    height: 198px;
+    width: 100%;
+}
+
+testinspectcreate #standardRemark textarea{
+    resize:none
+}
+
+testinspectcreate .btn-wordwrap {
+    white-space: normal;
+}
+
+testinspectcreate .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: lightgrey;
+    border-bottom: 1px solid lightgrey;
+    border-top: 1px solid lightgrey;
+}
+
+testinspectcreate .dx-selection td[role=gridcell].readonly {
+    color: #ffffff;
+    background-color: #305496;
+}
+
+testinspectcreate #resultRemarksContainer {
+    padding-right: 0px;
+}
+
+testinspectcreate .criteriaFilterRow {
+    margin-top: -30px;
+}
+
+testinspectcreate #insertCriteria .tab-content {
+    height: 75px;
+}
+
+testinspectcreate .dropdown-menu {
+    min-width: 300px;
+    padding: 10px;
+}
+
+testinspectcreate .padLeft {
+    padding-left: 5px;
+}
+
+testinspectcreate #instructionsMemo {
+    height: 70px;
+}
+
+testinspectcreate #resultsMemo {
+    height: 70px;
+}
+
+.dx-datagrid-header-panel {
+    visibility: hidden;
+    height: 0px;
+}
+
+testinspectcreate .dx-texteditor-input{
+    text-transform: uppercase;
+} 
+
+testinspectcreate .invisible {
+    visibility: hidden;
+}
+
+testinspectcreate hr {
+  margin-top: 3px;
+  margin-bottom: 3px;
+  background-color: black;
+  height: 2px;
+}
+
+testinspectcreate .trace-span-format {
+  width: 150px;
+  height: 25px;
+  background-color: white;
+  margin: 4px;
+  padding: 3px;
+  font-size: 1.1em;
+  font-weight: normal;
+}
+
+testinspectcreate .form-height{
+  height: 355px;
+}
+
+testinspectcreate .selectedserial{
+  background-color: #305496;
+  color: white;
+}
+
+testinspectcreate .clickable{
+ cursor: pointer;
+}
+
+ testinspectcreate div.row {
+        margin-right: 0px;
+        margin-bottom: 0px;
+    }
+    
+testinspectcreate    .col-sm-6,
+testinspectcreate    .col-sm-12 {
+        padding-right: 2px;
+    }
+    
+ testinspectcreate   input[type=number]::-webkit-inner-spin-button,
+ testinspectcreate   input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+    
+ testinspectcreate   .zeroRightPadding {
+        padding-right: 0px;
+    }
+    
+ testinspectcreate   .zeroLeftPadding {
+        padding-left: 0px;
+    }

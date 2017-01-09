@@ -1,7 +1,8 @@
-'use strict';
+﻿'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import IpInspectionController from '../ipinspection.controller';
+import moment from 'moment';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -63,6 +64,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.getGridConfiguration();
+        this.gridLayout = null;
         
         this.specificCriteriaDTOList = null;
         this.entryStateParameters = null;
@@ -79,6 +81,7 @@ class IpinspectiondetailController extends IpInspectionController{
         
         this.StopNav = false;
         this.criteriaErrorModalAllowsUserToContinue = false;
+        this.selectedCritCodeDesc = '';
         this.upper = false;
         this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
@@ -208,7 +211,7 @@ class IpinspectiondetailController extends IpInspectionController{
         if (angular.isObject(this.$stateParams.data)) {
             //make sure we have these
             this.entryStateParameters = this.$stateParams.data;
-            //these are called in parrallel
+            //these are called in parallel
 
             this.setupAttachBars(this.instructionAttachSettings);
             this.setupAttachBars(this.resultAttachSettings);
@@ -478,10 +481,11 @@ class IpinspectiondetailController extends IpInspectionController{
         this.getAvailableNcCriteria(); //mwi 6/6/2016 #31965 - added a new method so the functionality could be called from multiple places
         $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
         if(this.failedCriteria.length > 0){
-            //mwi 6/6/2016 #31965 - if we have failed criteria and a nonconformance exists, check to see if it is open.
-            //If so, prompt the user to update the existing NC.  If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
-            if(this.ncExists){
-                this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
+            //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
+            //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
+            // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
+            if(this.isSerialized && this.serialList.length === 1){
+                this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
                     if(result.nonconformanceList.length > 0){
                         this.openNcData = result.nonconformanceList;
                         this.promptForNcCreation("complete");
@@ -521,6 +525,9 @@ class IpinspectiondetailController extends IpInspectionController{
             saveInspectionRowRequestDTO: null,
             failedCriteria: this.failedCriteria,
             ipRecordData: {
+                operationCode: this.data.operation,
+                stepOrder: this.data.stepOrder,
+                stepOrderSub: this.data.subStepOrder,
                 serialList: this.data.serialList,
                 isSerialized: this.isSerialized,
                 lotQty: this.data.lotQty,
@@ -839,7 +846,7 @@ class IpinspectiondetailController extends IpInspectionController{
     }
     showHeaderClick() {
         $log.info("showHeaderClick");
-//		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
+        //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
         //this.entryStateParameters.ipsn = this.ipInspection.ipsn;
         if(!this.recordIsViewOnly){   //Don't save a completed inspection.   
             this.saveInspection().then(result =>{
@@ -991,6 +998,11 @@ class IpinspectiondetailController extends IpInspectionController{
         }
         //Show modal?
     }    
+    selectCritCode(){
+        $log.info("selectCritCode::insertCriteria.selectedCommonCriteria", angular.fromJson(this.insertCriteria.selectedCommonCriteria));
+        let tempCode =  angular.fromJson(this.insertCriteria.selectedCommonCriteria);
+        this.selectedCritCodeDesc = tempCode.critDesc;
+    }
     insertCriteriaOkClick() {
         $log.info("Insert Criteria Selection: ", this.insertCriteria.insertCriteriaSelection);  
         switch (this.insertCriteria.insertCriteriaSelection.toLowerCase()) {
@@ -1447,7 +1459,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     e.key.measureFailQty = e.key.measureFailQty == 0? e.key.sampleSize : e.key.measureFailQty;
                     if(this.data.ipTypeObj){
                         if(!e.key.operationStatus){
-                            e.newDat.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                            e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                         }
                     }
                 } else {
@@ -1888,15 +1900,15 @@ class IpinspectiondetailController extends IpInspectionController{
 
         this.ipDetailService.getIpStandardRemarkMemo(selectedRowData)
         .then(data => {
-           this.standardRemarkModalValue = (data.text ? data.text : '');
+           this.standardRemarkModalValue = (data.text || '');
         });
 
-        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
+        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
     appendStandardRemarkModalValue(){
         //this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
-        this.resultRemarks = (this.resultRemarks ? this.resultRemarks : '') + '\n' + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
+        this.resultRemarks = (this.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
         if(this.isRowUpdated === false){
             this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
         };
@@ -1931,34 +1943,59 @@ class IpinspectiondetailController extends IpInspectionController{
     setupFirstRowHighlightClick(){
         $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
     }
-    //bk 10/18/2016 ID#32787//
     createTimeStamp(){
-        var mL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-        // var myText = $("#resultsMemo").GetText;
-       //  alert(myText);
-    function displayCurrentTime() {
-        var date = new Date();
-        var hours = date.getHours() > 12 ? date.getHours() - 12 : date.getHours();
-        var am_pm = date.getHours() >= 12 ? "PM" : "AM";
-        hours = ((hours < 10) ? ("0" + hours) : hours);
-        var minutes = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
-        var seconds = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
-        var time = hours + ":" + minutes + ":" + seconds + " " + am_pm;
-        return time;
-    };
-        var ct = new Date();
-        var timeStamp = mL[ct.getMonth()]+" "+ct.getDate()+", "+ct.getFullYear()+" at "+ displayCurrentTime();
-       // if ($("#resultsMemo").val() == null);
-        $("#resultsMemo").val(timeStamp+"\n"+$("#resultsMemo").val());
-      //  $("#resultsMemo").val($("#resultsMemo").val() + timeStamp.toString()); 
+        $log.info('createTimeStamp()');
+        let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
+
+        let userData = super.getUser().getUserData();
+        var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        var input = document.getElementById("resultsMemo");
+
+        if (input == undefined) { return; }
+        var scrollPos = input.scrollTop;
+        var pos = 0; // holds current cursor position
+        var browser = ((input.selectionStart || input.selectionStart == "0") ? 
+                   "ff" : (document.selection ? "ie" : false ) );
+         if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            pos = range.text.length;
+         }
+         else  { pos = input.selectionStart };
+
+         // if the text in this.resultRemarks does not have a line break 
+         // at the end, put one there.
+         let remarks = this.resultRemarks;
+         if (remarks && remarks.indexOf('\n') < remarks.length - 1) {
+             remarks = remarks + '\n';
+             if (pos != 0) {
+                 pos++; // add 1 to the cursor position for the line break
+             }
+         }
+        var front = remarks ? remarks.substring(0, pos) : '';  // text before the cursor (plus \n)
+        var back = remarks ? remarks.substring(pos, remarks.length) : '';  // text after the cursor
+        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+
+        pos = pos + timeStamp.length;
+        if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            range.moveStart ("character", pos);
+            range.moveEnd ("character", 0);
+            range.select();
+        }
+        else {
+            // put cursor at next position after time stamp
+            input.selectionStart = pos + 1;
+            input.selectionEnd = pos + 1;
+            input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info(angular.element(input).val());
+        this.resultRemarks = input.value || ''
     }
-
-    // getCursorPosition(){
-    //     alert();
-    // }
-    
-
-
     renderStandardRemarkGrid() {
 
         var gridConfig = {
@@ -1979,6 +2016,17 @@ class IpinspectiondetailController extends IpInspectionController{
             paging: {pageSize: 3},
             wordWrapEnabled: true,
             selection: {mode: 'single'},
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionstandardremarks');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionstandardremarks',e)                    ;
+                }
+            },
             onSelectionChanged: (e) => {
                 if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                     this.getIpStandardRemarkMemo(e.selectedRowsData[0]);
@@ -1989,12 +2037,66 @@ class IpinspectiondetailController extends IpInspectionController{
     }
 
     getGridConfiguration() {
+        // The grid's state' is stored when the stateStoring function customSave fires.
+        // The getGridLayout function retrieves the most recent saved state (for this user).
+	    this.getGridLayout();
+	    var grid = this;        
+
         var gridConfig = {
             bindingOptions: {
                 dataSource: 'vm.specificCriteriaDTOList',
-                'editing.allowUpdating': 'vm.gridCanEdit',
-                columns: 'vm.gridCols'
+                'editing.allowUpdating': 'vm.gridCanEdit'
             },
+            columns: this.ipDetailService.getIpInspectionDetailsColumns(grid.isSerialized),	 
+            // customizeColumns is used with this grid because it uses both lookup columns
+            // and column reordering/resizing.
+	        customizeColumns: function(columns) { 
+                $.each(columns, function(index, col) {
+                    if (col.dataField === 'defectCode') {
+                        col.lookup = {
+                            dataSource: grid.defectCode,
+                            valueExpr: 'defectCode',
+                            displayExpr: 'defectCode'
+                        }
+                    }
+                    if (col.dataField === 'serialNumber') {
+                        col.lookup = {
+                            dataSource: grid.serialDisplayList,
+                            valueExpr: 'serialNum',
+                            displayExpr: 'serialNum'
+                        }
+                    }
+                    if (col.dataField === 'attribute') {
+                        col.lookup = {
+                            dataSource: [
+                            {key: 'PASS', value: 'PASS'},  
+                            {key: 'FAIL', value: 'FAIL'},
+                            {key: '', value: ''}],
+                            valueExpr: 'key',
+                            displayExpr: 'value'
+                        }
+                    }
+                    if (col.dataField === 'operationStatus') {
+                        col.lookup = {
+                            dataSource: grid.operationStatus,
+                            valueExpr: 'statusCode',
+                            displayExpr: 'statusCode'
+                        }
+                    }
+                    // Find the column in the list of columns (state) returned from 
+                    // the most recent saved state (for this user).   
+                    if (grid.gridLayout) {                 
+                        let matchingCol = grid.gridLayout.columns.find(item => item.dataField == col.dataField);
+                        if (matchingCol) {
+                            //Override the visibleIndex and width to the user's settings
+                            col.visibleIndex = matchingCol.visibleIndex;                    		
+                            col.width = matchingCol.width || col.width;
+                            col.sortIndex = matchingCol.sortIndex || col.sortIndex;
+                            col.sortOrder = matchingCol.sortOrder || col.sortOrder;
+                        }
+                    } 	  
+                }); 
+            },	 
             allowColumnResizing: true,
             allowColumnReordering: true,
             columnAutoWidth: false,
@@ -2142,6 +2244,19 @@ class IpinspectiondetailController extends IpInspectionController{
                     }
                 })
             },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                //customLoad: () => {
+                //    $log.info("inside custom get");
+                //    return this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail');
+                //},
+                customSave: (e) => {
+                    $log.info("inside custom set");
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectiondetail',e)                    ;
+                }
+            },
             selection: {mode: 'single'},
             wordWrapEnabled: false
         };
@@ -2187,43 +2302,17 @@ class IpinspectiondetailController extends IpInspectionController{
         return {rowIndex: rowIndex, currentRow: currentRow};        
     }
     
-    setGridColumns(){
-        // Lookup Data for drop downs
-        var passFail = [
-            {key: 'PASS', value: 'PASS'},  //Key must match database value, so must be uppercase PASS/FAIL.
-            {key: 'FAIL', value: 'FAIL'},
-            {key: '', value: ''}
-        ];
-        
-        // Configuration of the lookup datasource
-        var lookups = {
-            serialNumber: {
-                dataSource: this.serialDisplayList,
-                valueExpr: 'serialNum',
-                displayExpr: 'serialNum'
-            },
-            passfail: {
-                dataSource: passFail,
-                valueExpr: 'key',
-                displayExpr: 'value'
-            },
-            statusCodes: {
-                dataSource: this.operationStatus,
-                valueExpr: 'statusCode',
-                displayExpr: 'statusCode'   //desc
-            },
-            defectCode: {
-                dataSource: this.defectCode,
-                valueExpr: 'defectCode',
-                displayExpr: 'defectCode'
-            }
-        };
-        return this.ipDetailService.getIpInspectionDetailsColumns(lookups, this.isSerialized);        
+    getGridLayout() {
+        this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail').then(result => {
+            this.gridLayout = result; 
+            if (!result) {
+                $log.info("No grid layout data found for this user - IpInspectionDetail grid.");
+            }               
+        });
     }
 
     getGridAndData() {
-        $log.info('ip details getData()');
-        
+        $log.info('ip details getData()');       
         return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
             .then(data => {
                 this.recordIsLocked = false; 
@@ -2371,10 +2460,8 @@ class IpinspectiondetailController extends IpInspectionController{
                 //JPC 8/18/16 ID#31946 IP Record Tools
                 this.ipToolUsageData = data.ipToolUsageData;
 
-                //Update grid configuration now that the inspection is loaded. 
-                this.gridCanEdit = !this.recordIsViewOnly;
-                this.gridCols = this.setGridColumns();
-                //return this.gridConfiguration;
+                //Update grid configuration now that the inspection is loaded. 		
+                this.gridCanEdit = !this.recordIsViewOnly;		
                 
                 this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
             });
@@ -2457,14 +2544,14 @@ class IpinspectiondetailController extends IpInspectionController{
             })      
         }, 250);
     }
-    //mwi 6/6/2016 #31965 - if the user is saving the inspection and chooses to create a nonconformance, if an NC is associated to the 
-    //inspection get the information for any open NCs and prompt the user to select on to add the failed criteria to.
-    //If there are no associated NCs then just open the ipnccriteriaselect screen so the user can create a new nonconformance.     
+    //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
+    //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
+    // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.   
     clickCreateNcQuestionOk() {
         $log.info("clickCreateNcQuestionOk");
         angular.element('#CreateNcQuestion').modal('hide');
-        if(this.ncExists){
-          this.ipDetailService.getOpenNcData(this.data.ipsn, this.data.businessUnit).then(result => {
+        if(this.isSerialized && this.serialList.length === 1){
+          this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
               if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                    this.openNcData = result.nonconformanceList;
                    this.promptForNcCreation("save");    
@@ -2497,6 +2584,17 @@ class IpinspectiondetailController extends IpInspectionController{
             },
             paging: {pageSize: 3},
             wordWrapEnabled: true,
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionnoprompt');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionnoprompt',e)                    ;
+                }
+            },
             selection: {mode: 'single'},
         };
         return gridConfig;
@@ -2549,7 +2647,7 @@ class IpinspectiondetailController extends IpInspectionController{
     getIPRecordToolsGridSettings(){
         $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
 
-        this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid();
+        this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid(super.getUser());
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $('#ipRecordTools').on('shown.bs.modal', function () {

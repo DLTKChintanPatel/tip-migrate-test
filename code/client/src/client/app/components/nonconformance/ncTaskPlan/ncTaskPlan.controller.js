@@ -149,13 +149,14 @@ class NcTaskPlanController extends NonConformanceController {
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
-                this.ncGridConfiguration = this.gridConfiguration;
+                this.ncGridConfiguration = this.getGridConfiguration();
                 this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
             });
     }
     
-    get gridConfiguration() {
+    getGridConfiguration() {
         $log.info('NcTaskPlanController::gridConfiguration');
+
         //Grid column field mapping to the inital query.
         //Column Caption, variable name
         //Task Code,        taskCode
@@ -170,7 +171,6 @@ class NcTaskPlanController extends NonConformanceController {
         //Completed By,     completedBy
         //Date Inspected,   dateInspected
         //Inspected by,     inspectedBy
-
         const gridColumns = [
             {
                 alignment: 'center',
@@ -260,7 +260,8 @@ class NcTaskPlanController extends NonConformanceController {
                 dataType: 'string'
             }
         ];
-        const result = {
+
+        let gridConfiguration = {
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
@@ -269,6 +270,17 @@ class NcTaskPlanController extends NonConformanceController {
             editing: { mode: 'cell', allowUpdating: !this.recordIsViewOnly },
             onCellClick: this.onCellClick,
             onSelectionChanged: this.onSelectionChanged,
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'nctaskplan');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'nctaskplan',e)                    ;
+                }
+            },
             onContentReady: this.onContentReady,
             onRowUpdated: this.rowUpdated,
             onEditingStart: this.editingStart,
@@ -278,7 +290,7 @@ class NcTaskPlanController extends NonConformanceController {
             selection: { mode: 'single' },
             wordWrapEnabled: true
         };
-        return result;
+        return gridConfiguration;
     }
     
     loadNonGridFieldsBasedOffOfRowData(data) {
@@ -505,7 +517,14 @@ class NcTaskPlanController extends NonConformanceController {
         //mob 4/5/16 # 32249/32250: skillLevels is the list of valid Skill Levels (obtained, non-expired).
         //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
         //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
-        const hasSkillz = (this.selectedTaskPlan.skillLevel == null) || (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
+        let hasSkillz = this.selectedTaskPlan && !this.selectedTaskPlan.skillLevel;
+        if (this.selectedTaskPlan && this.selectedTaskPlan.skillLevel) {
+            if (this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0){
+                hasSkillz = true;
+            }
+
+        }
+        //const hasSkillz = (this.selectedTaskPlan.skillLevel == null) || (this.selectedTaskPlan && this.vm.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0);
         
         //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
         if (hasSkillz  || this.vm.allowTaskPlanWoSkill == '2') {

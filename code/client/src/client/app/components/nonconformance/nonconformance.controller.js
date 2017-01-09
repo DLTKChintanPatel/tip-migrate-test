@@ -16,9 +16,9 @@ class NonConformanceController extends ComponentController {
                 closureComments: closureComments, 
                 originalClosureComments: originalClosureComments });
         };
-        this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData) => {
-            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData };
-            $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData]);
+        this.navigateToCreate = (ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) => {
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState: fromState };
+            $log.info('navigateToCreate', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
             this.$state.go('app.nonconformance.nccreate', params);
         };
         this.navigateToHeader = (nonconformCloseResponseDto, ncCreateObj) => {
@@ -37,10 +37,12 @@ class NonConformanceController extends ComponentController {
                 this.$state.go('app.ipinspection.ipnccriteriaselect', { data: data });                
             }
         };
-        this.navigateBacktoWOStatus = () => {  //JPC 3/10/16 ID#31994 
-            $log.info('navigateBackToWOStatus');
-            this.$state.go('app.wostatus');            
-        }
+        this.navigateBackTo = (fromState, ncResults) => {
+            if (fromState) {
+                $log.info('navBackTo --' + fromState);
+                this.$state.go(fromState, ncResults);
+            }
+        };        
         this.navigateToReassign = (data) => {
             $log.info('navigateToReassign', data);
             this.$state.go('app.nonconformance.ncreassign', { data: data });
@@ -75,29 +77,28 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToTaskPlan', param);
             this.$state.go('app.nonconformance.nctaskplan', param);
         };
-        this.navigateToQtySelect = (nonconformanceListDto, ipStateData) => {
-            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData]);
-            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData });
+        this.navigateToQtySelect = (nonconformanceListDto, ipStateData, fromState) => {
+            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
+            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
         };
-        this.navigateToDispositionManager = (nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData) => {
+        this.navigateToDispositionManager = (nonconformanceListDto, ncData, fromIP, ipStateData, fromState) => {
             var param = { 
                 nonconformanceListDto: nonconformanceListDto, 
                 ncData: ncData,
-                linkFromIP: linkFromIP, 
-                linkFromWO: linkFromWO,
-                linkFromNCList: linkFromNCList,
-                ipStateData: ipStateData
+                linkFromIP: fromIP,
+                ipStateData: ipStateData,
+                fromState: fromState
             };
-            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, linkFromIP, linkFromWO, linkFromNCList, ipStateData]);
+            $log.info('navigateToDispositionManager', [nonconformanceListDto, ncData, fromIP, ipStateData, fromState]);
             this.$state.go('app.nonconformance.ncdispositionmanager', param);
-        };
+        };        
     }
     
     //mwi 6/6/2016
     updateNC(defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, ipsn, entryStateParams){
         if(ncStatus == "NEW"){
             //mwi 6/6/2016 #31965 - if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
-            this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements).then(response =>{
+            this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements, entryStateParams.ipRecordData.operationCode, entryStateParams.ipRecordData.stepOrder, entryStateParams.ipRecordData.stepOrderSub).then(response =>{
                 if(response){
                     this.navigateToCreate(null, nonconformanceListDto, null, entryStateParams); 
                 }
@@ -106,7 +107,7 @@ class NonConformanceController extends ComponentController {
             //mwi 6/6/2016 #31965 - if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
             this.dataService.reverseNonconformance(ncNumber, businessUnit).then(response =>{
                 if(response){
-                     this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements).then(response =>{
+                     this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements, entryStateParams.ipRecordData.operationCode, entryStateParams.ipRecordData.stepOrder, entryStateParams.ipRecordData.stepOrderSub).then(response =>{
                          this.navigateToCreate(null, nonconformanceListDto, null, entryStateParams);    
                      })
                 }

@@ -10,8 +10,10 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.tcdata = this.traceConfig.getTcData();   
         
         this.serialNumber = this.tcdata.ulSerialNumber;
+        this.noSerial = this.serialNumber? false:true;
         this.operation = this.tcdata.ulOperation;
         this.partNumber = this.tcdata.ulPartNumber
+        this.lotCode = this.tcdata.ulLotCode;
         this.isIncludeNonconformances = false;
         this.gridData = null;
         this.gridConfiguration = this.getGridConfiguration();
@@ -133,7 +135,18 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
             rowAlternationEnabled: true,
             wordWrapEnabled: false,
             allowColumnReordering: true,
-            allowColumnResizing: true,           
+            allowColumnResizing: true, 
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'tcdetailconfiguration');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'tcdetailconfiguration',e)                    ;
+                }
+            },          
             sorting: { mode: 'none' }
         };
 

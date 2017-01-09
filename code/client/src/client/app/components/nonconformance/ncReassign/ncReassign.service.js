@@ -10,7 +10,7 @@ class NcReassignService {
         this.dataService = dataService;
     }
 
-    get approvalGridColumnDefinitions(){
+    getApprovalGridColumnDefinitions(){
         return [
             {
                 alignment: "center",
@@ -22,17 +22,18 @@ class NcReassignService {
                 caption: 'Description'
             },{
                 alignment: "center",
-                dataField: 'escalationEmail',
+                datafield: 'loginId',
+                //dataField: 'escalationEmail',
                 caption: 'NC Escalation Email User'
             },{
                 alignment: "center",
-                dataField: 'busUnit',
-                caption: 'Buisiness Unit'
+                dataField: 'businessUnit',
+                caption: 'Business Unit'
             }
         ];
     }
 
-    get resultGridColumnDefinitions(){
+    getResultGridColumnDefinitions(){
         return [
             {
                 alignment: "center",

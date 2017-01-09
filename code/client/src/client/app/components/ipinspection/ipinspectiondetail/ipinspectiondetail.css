@@ -67,3 +67,6 @@ ipinspectiondetail #resultsMemo {
     visibility: hidden;
     height: 0px;
 }
+ipinspectiondetail .zeroRightPadding {
+        padding-right: 0px;
+}

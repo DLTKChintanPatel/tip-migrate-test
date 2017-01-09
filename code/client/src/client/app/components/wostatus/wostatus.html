@@ -1,6 +1,6 @@
-<div class="container">
+<div class="container-fluid" style="overflow-y:auto; height: 458px;">
     <div class="row">
-        <div class="col-xs-7 margin2">IP Inspection</div>
+        <div class="col-xs-7 margin2"><div ng-show="vm.showIpGrid" >IP Inspection</div></div>
         <div class="col-xs-5">
             <button type="button" class="btn input-sm" id="viewAll" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewAllAndQuery(true)">View All Operations</button>
             <button type="button" class="btn input-sm" id="viewCurrent" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewAllAndQuery(false)">View Current Operation</button>
@@ -8,7 +8,15 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <div id="gridContainerInsp" dx-data-grid="vm.gridIpInspectConfig"></div>
+            <div id="gridContainerInsp" dx-data-grid="vm.gridIpInspectConfig" ng-show="vm.showIpGrid"></div>
+        </div>
+    </div>
+    <div class="row" ng-show="vm.showTiGrid">
+        <div class="col-xs-12 margin2">Test / Inspection</div>
+    </div>
+     <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainerTestInsp" dx-data-grid="vm.gridTestInspectConfig" ng-show="vm.showTiGrid"></div>
         </div>
     </div>
     <div class="row">
@@ -35,7 +43,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+                <button type="button" class="btn btn-primary"  data-dismiss="modal">OK</button>
             </div>
         </div>
     </div>

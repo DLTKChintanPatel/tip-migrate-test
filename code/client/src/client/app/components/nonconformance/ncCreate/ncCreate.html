@@ -91,7 +91,7 @@
                         <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;">
+                        <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 329px;">
                     </div>
                 </div>
             </div>
@@ -185,7 +185,7 @@
     </div>
 </div>
 <!-- Standard Disp modal -->
-<div class="modal fade" id="standardDisp" tabindex="-1" role="dialog" >
+<div class="modal fade" id="standardDisp" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -225,7 +225,7 @@
     </div>
 </div>
 <!-- NC Type Select -->
-<div class="modal fade" id="NcTypeSelect" tabindex="-1" role="dialog" >
+<div class="modal fade" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
