@@ -29,6 +29,7 @@ class WoListController extends ComponentController {
         this.rowKeyToCollapse = -1;
         this.pageIndex=0;
 		this.dataService.returnLanguage();
+        super.activate();
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         // this.frcPasswordChange = this.dataService.getUser().getUserData().lastPasswordChangeDate;
