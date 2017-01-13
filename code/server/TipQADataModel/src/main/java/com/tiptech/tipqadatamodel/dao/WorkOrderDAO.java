@@ -169,10 +169,7 @@ public class WorkOrderDAO extends BaseDAO {
             
             if(dateReleased != null)
             {
-                
-                
-                    sql.append("AND G.JOBDATE  = :dateReleased\n");
-                
+                    sql.append("AND G.JOBDATE  = :dateReleased\n");   
             }
             
             if(factoryCode != null)
@@ -201,7 +198,7 @@ public class WorkOrderDAO extends BaseDAO {
             {
                 if(serialNumber.contains("%") || serialNumber.contains("_") )
                 {
-                    sql.append("AND S.SERIALNUM like :serialNumber\n");
+                    sql.append("AND (G.WORK_ORDER IN (SELECT WORK_ORDER FROM G_SERIAL_ASSIGN S WHERE S.SERIALNUM like :serialNumber AND S.BUSINESS_UNIT = :businessUnit))\n");
                 }
                 else{
                     sql.append("AND (G.WORK_ORDER IN (SELECT WORK_ORDER FROM G_SERIAL_ASSIGN S WHERE S.SERIALNUM = :serialNumber AND S.BUSINESS_UNIT = :businessUnit))\n");
