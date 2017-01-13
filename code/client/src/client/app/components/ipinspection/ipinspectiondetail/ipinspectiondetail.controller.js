@@ -157,6 +157,7 @@ class IpinspectiondetailController extends IpInspectionController{
         }
 
         this.ipConfigBtnClicked = false;
+        this.ipCompleteBtnClicked = false;
         this.MAX_MEASUREMENT = 9999999;  //number(13,6)
         
         this.activate();
@@ -174,11 +175,13 @@ class IpinspectiondetailController extends IpInspectionController{
             if(super.checkStates() && this.getGoingToState() != "app.ipinspection.ipinspectionlist"){
                 if (!this.recordIsViewOnly) {
                     if(!this.ipConfigBtnClicked){
-                        this.saveInspection();
+                        if(!this.ipCompleteBtnClicked){
+                            this.saveInspection();
+                        }
                     }
                 }
             }
-            doLogout = false;;
+            doLogout = false;
             
         }
         if (eventType === "messageHandler") {
@@ -534,6 +537,7 @@ class IpinspectiondetailController extends IpInspectionController{
             }       
         } else {  //No Failed Criteria!  And no unused failed criteria. 
             //Tell Server Inspection Complete. 
+            this.ipCompleteBtnClicked = true;
             $log.info('IP Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the IP.');
             this.saveInspectionRowRequestDTO.isCompleting = true;
             this.saveInspectionRowRequestDTO.qtyAccepted = this.data.lotQty;  //JPC 4/13/16 32326 set IP qtys
@@ -2507,6 +2511,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 this.ipInspection.addIpData(this.data);
 
                 this.recordIsViewOnly = this.recordIsLocked || (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F"));
+                
                 if (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F")) {
                     $log.info('You do not have the security authorization to edit closed inspections.');
                     this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
