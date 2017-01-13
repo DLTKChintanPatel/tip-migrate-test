@@ -121,6 +121,7 @@ class AppController extends ComponentController {
         });
          $(document).on('SELECTSERIAL', (e) => {
                 // $('#selectSerials').modal('show');
+                this.currentPage = 0;
                 this.enableAutoSelected = true;
                 this.allSelected = false;
                 this.hasOnlyOneSerials = false;
@@ -315,7 +316,7 @@ class AppController extends ComponentController {
                         var temp = result.data.masterBUList;
                     
                         for(var i=0;i<temp.length;i++){
-                            if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null){
+                            if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null || temp[i].parentBu == ""){
                                 resultData.push(temp[i]);
                             }
                         }
@@ -374,7 +375,9 @@ class AppController extends ComponentController {
                     userObj.defaultBU = defaultBU;
                     console.log(self.dataService.getUser().getUserData());
                     angular.element("#selectBU").modal("hide");
-                    angular.element('#successUpdate').modal('show');
+                    document.getElementById("defaultBUBtn").disabled = true;
+                    document.getElementById("submitBU").disabled = true;
+                    angular.element('#successDefaultBU').modal('show');
                 }
             });
 
@@ -434,6 +437,11 @@ class AppController extends ComponentController {
          this.successOK =() =>{
              angular.element('#successUpdate').modal('hide');
              angular.element('#changePassword').modal('hide');
+         }
+
+         this.successOKDefaultBU =()  =>{
+             angular.element("#selectBU").modal("hide");
+             angular.element('#successDefaultBU').modal('hide');
          }
 
          this.warningYes =() =>{
@@ -507,7 +515,7 @@ class AppController extends ComponentController {
                 if(typeof dataService.getUser().getUserData().selectedSerialNums == "undefined"){
                     this.serialNumberList = lodash.map(this.selectedSerialNumbers, function(serialNumber) {
                         return { SerialNumber: serialNumber, Selected: false };
-                    });
+                    });   
                 }else{
                     this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
                 }

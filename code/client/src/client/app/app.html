@@ -232,6 +232,18 @@
         </div>
     </div>
 </div>
+<!--Success Modal-->
+<div class="modal fade" id="successDefaultBU" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 170px;width:200px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" id="body">
+                {{vm.vari[0].SUCCESS_DEFAULT_BU }}
+                <button class="btn btn-primary changePWDModal" style="margin-left:20px" type="button" data-dismiss="modal"
+                    ng-click="vm.successOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 <!--Change Password Modal-->
 <div class="modal fade" id="changePassword" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 170px;width:275px;">
