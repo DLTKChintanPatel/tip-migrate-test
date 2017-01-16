@@ -18,6 +18,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.serialNumberList = this.ncCreateObj.ncSerial;
         this.setUpSerialSelections();
         this.clickSNSelected();  //Set allowsubmit after selected serials have been highlighted. 
+		super.activate();
         this.vari = REST.get(this).returnLanguage();
         var self = this;
         $scope.$parent.$on('UPDATE_LANG',function(event,arg){

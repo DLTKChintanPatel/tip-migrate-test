@@ -48,6 +48,7 @@ class NcReassignController extends NonConformanceController {
         
     }
     activate() {
+		super.activate();
         this.gridConfiguration = new GridController().getGridDefaultConfig();
         this.gridConfiguration['bindingOptions'] = {
             // dataSource: 'vm.queryResults' ,

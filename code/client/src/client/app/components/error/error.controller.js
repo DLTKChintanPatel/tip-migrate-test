@@ -1,13 +1,16 @@
 'use strict';
 import $log from 'hlog';
+import ComponentController from '../components.controller';
 const REST = new WeakMap();
 
-class ErrorController {
-	constructor($stateParams,dataService,$scope){
+class ErrorController extends ComponentController {
+	constructor($stateParams,dataService,$state,$q,$scope){
+        super('error', dataService, $state, $q, $scope);
 		REST.set(this, dataService); 
 		this.dataService = dataService;
 		this.name = 'error';
         this.error = $stateParams.data;
+		super.activate();
 		this.vari = REST.get(this).returnLanguage();
 		var self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
