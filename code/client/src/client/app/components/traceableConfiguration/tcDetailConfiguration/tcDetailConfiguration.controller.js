@@ -50,6 +50,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         angular.element('#warningMess').modal('hide');        
     }          
     activate(){
+		super.activate();
         //Call the server right away.
         this.getViewConfigurationData(this.isIncludeNonconformances);
     }    

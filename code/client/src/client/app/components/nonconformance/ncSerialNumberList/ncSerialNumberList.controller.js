@@ -25,6 +25,7 @@ class NcSerialNumberListController extends NonConformanceController {
         this.ncCreateObj = $stateParams.ncCreateObj;
         this.ncStatus = $stateParams.ncStatus.toLowerCase();
         $log.info('NcSerialNumberListController: [serialNumberList, ncStatus]', [this.serialNumberList, this.ncStatus]);
+		super.activate();
         this.vari = REST.get(this).returnLanguage();
         var self = this;
         $scope.$parent.$on('UPDATE_LANG',function(event,arg){
