@@ -185,7 +185,7 @@ public class UserService {
                 
         //mob: Added license verification and update GAudit
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
-        licenseRequestDTO.setClient(userLoginRequestDTO.getRemoteHost());  //host name/ip from client
+        licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         licenseRequestDTO.setModuleId("SFS");  //For iFrame, pbly we can set to WEB for now
@@ -275,7 +275,7 @@ public class UserService {
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
         //Update the UserInfo object with UserLoginResponseDTO object
-        this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
+        this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO, client);
         
         // Initialize Export License
         exportLicense.setLoginId(loginId);
@@ -309,7 +309,7 @@ public class UserService {
      * @param userInfo
      * @param userLoginResponseDTO 
      */
-    private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO) {
+    private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO, String remoteHost) {
         userInfo.setActivateSupplierBySiteCode(userLoginResponseDTO.isActivateSupplierBySiteCode());
         userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
         userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
@@ -323,6 +323,7 @@ public class UserService {
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
         userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
+        userInfo.setRemoteHost(remoteHost);
     }
    
     //mob: Added logout to remove GAudit for a loginId

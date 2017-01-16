@@ -308,15 +308,24 @@
         
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
-        <security:intercept-url pattern="/IPInspectionListing" access="isAuthenticated()"/>
-        <security:intercept-url pattern="/getNonconformanceList" access="isAuthenticated()"/>
-        <security:intercept-url pattern="/views/index.spa.html" access="isAuthenticated()"/>
-        <security:intercept-url pattern="/*" />
+        <security:intercept-url pattern="/views/home.html" access="permitAll"/>
+        <security:intercept-url pattern="/views/login.html" access="permitAll"/>
+        <security:intercept-url pattern="/views/scripts/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/images/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/styles/**" access="permitAll"/>
+        <security:intercept-url pattern="/views/fonts/**" access="permitAll"/>
+        <security:intercept-url pattern="/authorize" access="permitAll"/>
+        <security:intercept-url pattern="/sfs/login" access="permitAll"/>
+        <security:intercept-url pattern="/sfs/logout" access="permitAll"/>
+        <security:intercept-url pattern="/**" access="isAuthenticated()"/>
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
         <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
         <security:access-denied-handler ref="myAuthenticationAccessDeniedHandler" />
         <security:logout logout-url="/j_spring_security_logout" success-handler-ref="successLogoutHandler" delete-cookies="JSESSIONID" invalidate-session="true"/>
+<!--        <security:session-management> 
+            <security:concurrency-control max-sessions="0" exprired-url="/views/home.html" />
+        </security:session-management> -->
     </security:http>
     
     <!-- Secured pages with SAML as entry point -->
@@ -325,4 +334,5 @@
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
         <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
     </security:http>-->
+    
 </beans>

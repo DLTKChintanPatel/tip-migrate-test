@@ -32,6 +32,7 @@ public class UserLoginResponseDTO extends BaseDTO {
 	private String defaultBU;
     private String projectAccess;
     private long loginSessionID;
+    
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
         overageDelayInSeconds = 0;

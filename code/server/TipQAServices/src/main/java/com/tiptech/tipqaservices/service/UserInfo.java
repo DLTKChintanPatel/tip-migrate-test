@@ -36,6 +36,7 @@ public class UserInfo implements Serializable {
     private Map securityGroupMap;
     private Map menuAccessMap;
     private Map allowDenyMap;
+    private String remoteHost;
     
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -141,5 +142,13 @@ public class UserInfo implements Serializable {
 
     public void setAllowDenyMap(Map allowDenyMap) {
         this.allowDenyMap = allowDenyMap;
+    }
+
+    public String getRemoteHost() {
+        return remoteHost;
+    }
+
+    public void setRemoteHost(String remoteHost) {
+        this.remoteHost = remoteHost;
     }
 }
