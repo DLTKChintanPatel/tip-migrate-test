@@ -226,7 +226,8 @@ class DataService {
         }, response =>{            
             $log.error('Server Request Error: ', response);
              $log.info('response: ', response.statusText);
-             if(response.statusText == 'Unauthorized'){
+             if(response.status == 401 || response.statusText == 'Unauthorized'){
+                 this.logout(this.getUser().loginId, this.getUser().businessUnit, 0, false);
                  alert("You are not logged in. Please login!");
                  window.location.replace("home.html");
              }
