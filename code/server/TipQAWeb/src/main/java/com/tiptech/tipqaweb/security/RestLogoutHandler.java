@@ -24,7 +24,7 @@ public class RestLogoutHandler extends SimpleUrlLogoutSuccessHandler {
     public void onLogoutSuccess(HttpServletRequest request, HttpServletResponse response,
         Authentication authentication) throws IOException, ServletException {
         
-        response.getWriter().append("Success");
+        response.getWriter().append("\"Success\"");
         response.setStatus(HttpServletResponse.SC_OK, "Logout Success");
 //        super.onLogoutSuccess(request, response, authentication);       
     }

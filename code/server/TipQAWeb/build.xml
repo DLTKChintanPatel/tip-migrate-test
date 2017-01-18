@@ -72,7 +72,7 @@
               </field>-->
             <!-- classes, packages, methods, and fields which should not obfuscated are specified here -->
             <class name="com.tiptech.tipqadatamodel.util.TipCustomDialectResolver"/>
-			 <class name="com.tiptech.tipqadatamodel.util.TipSqlServerDialect"/>
+			<class name="com.tiptech.tipqadatamodel.util.TipSqlServerDialect"/>
             <class name="com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory"/>                
             <class name="com.tiptech.tipqadatamodel.dto.BaseDTO"/>
             <class classes="private"

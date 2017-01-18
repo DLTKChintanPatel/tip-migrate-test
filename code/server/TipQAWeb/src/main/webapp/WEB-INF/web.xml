@@ -53,7 +53,7 @@
         <param-value>
             /WEB-INF/customContext.xml
         </param-value>
-    </context-param>
+    </context-param>    
     <filter>
         <filter-name>springSecurityFilterChain</filter-name>
         <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
@@ -62,6 +62,11 @@
         <filter-name>springSecurityFilterChain</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+    <listener>
+        <listener-class>
+            org.springframework.security.web.session.HttpSessionEventPublisher
+        </listener-class>        
+    </listener>    
     <listener>
  	<listener-class>
             org.springframework.web.context.request.RequestContextListener
@@ -72,12 +77,5 @@
             org.springframework.web.context.ContextLoaderListener
         </listener-class>
     </listener>
-    <listener>
-        <listener-class>
-            org.springframework.security.web.session.HttpSessionEventPublisher
-        </listener-class>        
-    </listener>
-<!--    <session-config>
-        <session-timeout>0</session-timeout>
-    </session-config>-->
+
 </web-app>

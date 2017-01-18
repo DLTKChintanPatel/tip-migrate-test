@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.security.TipAuthenticationProvider;
+import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -156,23 +157,31 @@ public class LoginController {
         logger.info("sessionId :"+request.getSession().getId());
         logger.info("authentication.getName :"+authentication.getName());
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
+        boolean addTipInfoToAuth = false; 
         try{
             SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
             logger.info("credential:"+ credential); 
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            addTipInfoToAuth = true;
         }catch(Exception e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
         }       
         try {
-                requestDTO.setRemoteHost(request.getRemoteHost());
-                response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
-            } catch (Exception e) {
-                e.printStackTrace();
-                throw new AuthenticationServiceException(e.getMessage());
-            }
+            requestDTO.setRemoteHost(request.getRemoteHost());
+            response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
+            if (addTipInfoToAuth) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
+                authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }            
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new AuthenticationServiceException(e.getMessage());
+        }
         return response;
     }
     
@@ -197,7 +206,8 @@ public class LoginController {
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
-                final UserDetails principal = new User(username, password, grantedAuths);     //We do not need to worry about password because user is already authenticated by third party
+                //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, grantedAuths);     
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
@@ -245,7 +255,7 @@ public class LoginController {
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
 //                final UserDetails principal = new User(username, password, grantedAuths);
 //                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
-                final UserDetails principal = new User(username, "none", grantedAuths);     //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
@@ -265,6 +275,7 @@ public class LoginController {
         }
         return "Success";
     }
+    
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
     public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException{ 
 

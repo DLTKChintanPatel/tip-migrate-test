@@ -76,6 +76,10 @@
 <!--    <bean id="successLogoutHandler" class="org.springframework.security.web.authentication.logout.SimpleUrlLogoutSuccessHandler">
     </bean>-->
     
+    <!-- Define the session listner here, becuase this file describes the Spring Root Web Application Context.  Session messages can only be received from here. http://stackoverflow.com/questions/12810153/spring-session-handling-httpsessiondestroyedevent-not-received -->
+    <bean id="SessionEndedListener" class="com.tiptech.tipqaweb.security.SessionEndedListener">
+    </bean>    
+    
     <!-- Handler for successful logout -->
     <bean id="successLogoutHandler" class="com.tiptech.tipqaweb.security.RestLogoutHandler">
     </bean>
@@ -316,19 +320,22 @@
         <security:intercept-url pattern="/views/fonts/**" access="permitAll"/>
         <security:intercept-url pattern="/authorize" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
-        <security:intercept-url pattern="/sfs/logout" access="permitAll"/>
+        <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
         <security:custom-filter after="BASIC_AUTH_FILTER" ref="samlFilter"/>
         <security:access-denied-handler ref="myAuthenticationAccessDeniedHandler" />
         <security:logout logout-url="/j_spring_security_logout" success-handler-ref="successLogoutHandler" delete-cookies="JSESSIONID" invalidate-session="true"/>
-<!--        <security:session-management> 
-            <security:concurrency-control max-sessions="0" exprired-url="/views/home.html" />
+        <!--<security:session-management invalid-session-url="/views/home.html"> 
+            <security:concurrency-control max-sessions="100" expired-url="/views/home.html"/>
         </security:session-management> -->
     </security:http>
     
+    
+    
     <!-- Secured pages with SAML as entry point -->
+    
 <!--    <security:http entry-point-ref="samlEntryPoint" use-expressions="false">
         <security:intercept-url pattern="/**" access="IS_AUTHENTICATED_FULLY"/>
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>

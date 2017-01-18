@@ -275,7 +275,7 @@ public class UserService {
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
         //Update the UserInfo object with UserLoginResponseDTO object
-        this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO, client);
+        this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
         
         // Initialize Export License
         exportLicense.setLoginId(loginId);
@@ -309,7 +309,7 @@ public class UserService {
      * @param userInfo
      * @param userLoginResponseDTO 
      */
-    private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO, String remoteHost) {
+    private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO) {
         userInfo.setActivateSupplierBySiteCode(userLoginResponseDTO.isActivateSupplierBySiteCode());
         userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
         userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
@@ -323,7 +323,6 @@ public class UserService {
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
         userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
-        userInfo.setRemoteHost(remoteHost);
     }
    
     //mob: Added logout to remove GAudit for a loginId
