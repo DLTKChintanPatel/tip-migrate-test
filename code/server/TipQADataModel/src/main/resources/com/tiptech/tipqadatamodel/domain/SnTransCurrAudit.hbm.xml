@@ -74,16 +74,6 @@
                 system.</comment>
       </column>
     </property>
-    <property name="specInstSn" type="java.lang.Long">
-      <column name="SPEC_INST_SN" precision="10" scale="0">
-        <comment>Specific Instruction Sequence Number. A system generated sequence number to identify Specific Instructions.</comment>
-      </column>
-    </property>
-    <property name="specInstRev" type="java.lang.Long">
-      <column name="SPEC_INST_REV" precision="10" scale="0">
-        <comment>Specific Instruction Revision: The sequence number that is incremented each time a change to this screen is posted.</comment>
-      </column>
-    </property>
     <property name="prevWorkOrder" type="string">
       <column length="50" name="PREV_WORK_ORDER"/>
     </property>
@@ -102,12 +92,6 @@
       <column name="LINE_QTY" precision="10" scale="0">
         <comment>Quantity: Quantity applicable to this field</comment>
       </column>
-    </property>
-    <property name="genericInstSn" type="java.lang.Long">
-      <column name="GENERIC_INST_SN" precision="10" scale="0"/>
-    </property>
-    <property name="genericInstRev" type="java.lang.Long">
-      <column name="GENERIC_INST_REV" precision="10" scale="0"/>
     </property>
     <property name="workCenter" type="string">
       <column length="30" name="WORK_CENTER">
@@ -147,26 +131,6 @@
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
-      </column>
-    </property>
-    <property name="specInstRouteSn" type="java.lang.Long">
-      <column name="SPEC_INST_ROUTE_SN" precision="10" scale="0">
-        <comment>Operation/ Route Code specific instructions Serial Number.</comment>
-      </column>
-    </property>
-    <property name="specInstRouteRev" type="java.lang.Long">
-      <column name="SPEC_INST_ROUTE_REV" precision="10" scale="0">
-        <comment>Operation/ Route Code specific instructions Revision.</comment>
-      </column>
-    </property>
-    <property name="specInstPnRouteSn" type="java.lang.Long">
-      <column name="SPEC_INST_PN_ROUTE_SN" precision="10" scale="0">
-        <comment>Operation/ Part Number/ Route Code specific instructions Serial Number.</comment>
-      </column>
-    </property>
-    <property name="specInstPnRouteRev" type="java.lang.Long">
-      <column name="SPEC_INST_PN_ROUTE_REV" precision="10" scale="0">
-        <comment>Operation/ Part Number/ Route Code specific instructions Revision.</comment>
       </column>
     </property>
     <property name="storedUid" type="string">
@@ -259,30 +223,6 @@
     </property>
     <property name="opcodeRevision" type="long">
       <column name="OPCODE_REVISION" not-null="true" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpPrSn" type="java.lang.Long">
-      <column name="SPEC_INST_OP_PR_SN" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpPrRev" type="java.lang.Long">
-      <column name="SPEC_INST_OP_PR_REV" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpWoPrSn" type="java.lang.Long">
-      <column name="SPEC_INST_OP_WO_PR_SN" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpWoPrRev" type="java.lang.Long">
-      <column name="SPEC_INST_OP_WO_PR_REV" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpPnPrSn" type="java.lang.Long">
-      <column name="SPEC_INST_OP_PN_PR_SN" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpPnPrRev" type="java.lang.Long">
-      <column name="SPEC_INST_OP_PN_PR_REV" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpPnWoPrSn" type="java.lang.Long">
-      <column name="SPEC_INST_OP_PN_WO_PR_SN" precision="10" scale="0"/>
-    </property>
-    <property name="specInstOpPnWoPrRev" type="java.lang.Long">
-      <column name="SPEC_INST_OP_PN_WO_PR_REV" precision="10" scale="0"/>
     </property>
   </class>
 </hibernate-mapping>

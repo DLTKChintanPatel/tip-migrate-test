@@ -66,15 +66,11 @@ public class IntSnTransTmp  implements java.io.Serializable {
      private String otherDetect;
      private String otherDetectDesc;
      private String businessUnit;
-     private Long specInstSn;
-     private Long specInstRev;
      private String partRev;
      private String prevWorkOrder;
      private String ncnumber;
      private String ncLetter;
      private Long lineQty;
-     private Long genericInstSn;
-     private Long genericInstRev;
      private String workCenter;
      private String dateCode;
      private String accepted;
@@ -102,10 +98,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
      private String field19;
      private String field20;
      private Long customPopRevision;
-     private Long specInstRouteSn;
-     private Long specInstRouteRev;
-     private Long specInstPnRouteSn;
-     private Long specInstPnRouteRev;
      private String storedUid;
      private String rawUid;
      private String concatenatedUid;
@@ -135,14 +127,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
      private String project;
      private String createConfiguration;
      private Long opcodeRevision;
-     private Long specInstOpPrSn;
-     private Long specInstOpPrRev;
-     private Long specInstOpWoPrSn;
-     private Long specInstOpWoPrRev;
-     private Long specInstOpPnPrSn;
-     private Long specInstOpPnPrRev;
-     private Long specInstOpPnWoPrSn;
-     private Long specInstOpPnWoPrRev;
 
     public IntSnTransTmp() {
     }
@@ -157,7 +141,7 @@ public class IntSnTransTmp  implements java.io.Serializable {
         this.fromHost = fromHost;
         this.RStatus = RStatus;
     }
-    public IntSnTransTmp(long intSnTransTmpPk, String serialnum, String partNumber, String workOrder, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transTmpMtsn, String operresp, BigDecimal queTimeHrs, String retestInsp, Long defectQty, Long ncsn, Byte chamber, String testSet, Byte system, String station, Byte channel, String cycle, String temp, String voltage, String vib, Long notesMtsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSessionSn, Date essTestdate, Long essSetNumber, Long essSetPosition, long attachmentGrp, Long defectPopupSn, String testCycle, String testTime, String eti, String failDepOnEnv, String ambient, String burninTemp, String burninTempDesc, String vibrLvl, String vibrLvlDesc, String otherEnv, String bit, String functional, String atp, String ate, String visual, String photometrics, String otherDetect, String otherDetectDesc, String businessUnit, Long specInstSn, Long specInstRev, String partRev, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, Long genericInstSn, Long genericInstRev, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, String snPopupType, BigDecimal field1, BigDecimal field2, BigDecimal field3, BigDecimal field4, BigDecimal field5, BigDecimal field6, BigDecimal field7, BigDecimal field8, BigDecimal field9, BigDecimal field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, Long customPopRevision, Long specInstRouteSn, Long specInstRouteRev, Long specInstPnRouteSn, Long specInstPnRouteRev, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, Long stepOrder, String heatCode, String transactionType, String siteCode, Long usageSn, String custSerialNumber, String contract, Long contractLine, String assetId, String customerNumber, String locateCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long partModSn, String componentSn, String RStatus, Long nextOperationStepOrder, String factoryCode, Long stepOrderSub, String project, String createConfiguration, Long opcodeRevision, Long specInstOpPrSn, Long specInstOpPrRev, Long specInstOpWoPrSn, Long specInstOpWoPrRev, Long specInstOpPnPrSn, Long specInstOpPnPrRev, Long specInstOpPnWoPrSn, Long specInstOpPnWoPrRev) {
+    public IntSnTransTmp(long intSnTransTmpPk, String serialnum, String partNumber, String workOrder, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transTmpMtsn, String operresp, BigDecimal queTimeHrs, String retestInsp, Long defectQty, Long ncsn, Byte chamber, String testSet, Byte system, String station, Byte channel, String cycle, String temp, String voltage, String vib, Long notesMtsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSessionSn, Date essTestdate, Long essSetNumber, Long essSetPosition, long attachmentGrp, Long defectPopupSn, String testCycle, String testTime, String eti, String failDepOnEnv, String ambient, String burninTemp, String burninTempDesc, String vibrLvl, String vibrLvlDesc, String otherEnv, String bit, String functional, String atp, String ate, String visual, String photometrics, String otherDetect, String otherDetectDesc, String businessUnit, String partRev, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, String snPopupType, BigDecimal field1, BigDecimal field2, BigDecimal field3, BigDecimal field4, BigDecimal field5, BigDecimal field6, BigDecimal field7, BigDecimal field8, BigDecimal field9, BigDecimal field10, String field11, String field12, String field13, String field14, String field15, String field16, String field17, String field18, String field19, String field20, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, Long stepOrder, String heatCode, String transactionType, String siteCode, Long usageSn, String custSerialNumber, String contract, Long contractLine, String assetId, String customerNumber, String locateCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long partModSn, String componentSn, String RStatus, Long nextOperationStepOrder, String factoryCode, Long stepOrderSub, String project, String createConfiguration, Long opcodeRevision) {
        this.intSnTransTmpPk = intSnTransTmpPk;
        this.serialnum = serialnum;
        this.partNumber = partNumber;
@@ -213,15 +197,11 @@ public class IntSnTransTmp  implements java.io.Serializable {
        this.otherDetect = otherDetect;
        this.otherDetectDesc = otherDetectDesc;
        this.businessUnit = businessUnit;
-       this.specInstSn = specInstSn;
-       this.specInstRev = specInstRev;
        this.partRev = partRev;
        this.prevWorkOrder = prevWorkOrder;
        this.ncnumber = ncnumber;
        this.ncLetter = ncLetter;
        this.lineQty = lineQty;
-       this.genericInstSn = genericInstSn;
-       this.genericInstRev = genericInstRev;
        this.workCenter = workCenter;
        this.dateCode = dateCode;
        this.accepted = accepted;
@@ -249,10 +229,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
        this.field19 = field19;
        this.field20 = field20;
        this.customPopRevision = customPopRevision;
-       this.specInstRouteSn = specInstRouteSn;
-       this.specInstRouteRev = specInstRouteRev;
-       this.specInstPnRouteSn = specInstPnRouteSn;
-       this.specInstPnRouteRev = specInstPnRouteRev;
        this.storedUid = storedUid;
        this.rawUid = rawUid;
        this.concatenatedUid = concatenatedUid;
@@ -282,14 +258,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
        this.project = project;
        this.createConfiguration = createConfiguration;
        this.opcodeRevision = opcodeRevision;
-       this.specInstOpPrSn = specInstOpPrSn;
-       this.specInstOpPrRev = specInstOpPrRev;
-       this.specInstOpWoPrSn = specInstOpWoPrSn;
-       this.specInstOpWoPrRev = specInstOpWoPrRev;
-       this.specInstOpPnPrSn = specInstOpPnPrSn;
-       this.specInstOpPnPrRev = specInstOpPnPrRev;
-       this.specInstOpPnWoPrSn = specInstOpPnWoPrSn;
-       this.specInstOpPnWoPrRev = specInstOpPnWoPrRev;
     }
    
     public long getIntSnTransTmpPk() {
@@ -677,20 +645,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    public Long getSpecInstSn() {
-        return this.specInstSn;
-    }
-    
-    public void setSpecInstSn(Long specInstSn) {
-        this.specInstSn = specInstSn;
-    }
-    public Long getSpecInstRev() {
-        return this.specInstRev;
-    }
-    
-    public void setSpecInstRev(Long specInstRev) {
-        this.specInstRev = specInstRev;
-    }
     public String getPartRev() {
         return this.partRev;
     }
@@ -725,20 +679,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
     
     public void setLineQty(Long lineQty) {
         this.lineQty = lineQty;
-    }
-    public Long getGenericInstSn() {
-        return this.genericInstSn;
-    }
-    
-    public void setGenericInstSn(Long genericInstSn) {
-        this.genericInstSn = genericInstSn;
-    }
-    public Long getGenericInstRev() {
-        return this.genericInstRev;
-    }
-    
-    public void setGenericInstRev(Long genericInstRev) {
-        this.genericInstRev = genericInstRev;
     }
     public String getWorkCenter() {
         return this.workCenter;
@@ -928,34 +868,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
     
     public void setCustomPopRevision(Long customPopRevision) {
         this.customPopRevision = customPopRevision;
-    }
-    public Long getSpecInstRouteSn() {
-        return this.specInstRouteSn;
-    }
-    
-    public void setSpecInstRouteSn(Long specInstRouteSn) {
-        this.specInstRouteSn = specInstRouteSn;
-    }
-    public Long getSpecInstRouteRev() {
-        return this.specInstRouteRev;
-    }
-    
-    public void setSpecInstRouteRev(Long specInstRouteRev) {
-        this.specInstRouteRev = specInstRouteRev;
-    }
-    public Long getSpecInstPnRouteSn() {
-        return this.specInstPnRouteSn;
-    }
-    
-    public void setSpecInstPnRouteSn(Long specInstPnRouteSn) {
-        this.specInstPnRouteSn = specInstPnRouteSn;
-    }
-    public Long getSpecInstPnRouteRev() {
-        return this.specInstPnRouteRev;
-    }
-    
-    public void setSpecInstPnRouteRev(Long specInstPnRouteRev) {
-        this.specInstPnRouteRev = specInstPnRouteRev;
     }
     public String getStoredUid() {
         return this.storedUid;
@@ -1160,66 +1072,6 @@ public class IntSnTransTmp  implements java.io.Serializable {
     public void setOpcodeRevision(Long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
-    public Long getSpecInstOpPrSn() {
-        return this.specInstOpPrSn;
-    }
-    
-    public void setSpecInstOpPrSn(Long specInstOpPrSn) {
-        this.specInstOpPrSn = specInstOpPrSn;
-    }
-    public Long getSpecInstOpPrRev() {
-        return this.specInstOpPrRev;
-    }
-    
-    public void setSpecInstOpPrRev(Long specInstOpPrRev) {
-        this.specInstOpPrRev = specInstOpPrRev;
-    }
-    public Long getSpecInstOpWoPrSn() {
-        return this.specInstOpWoPrSn;
-    }
-    
-    public void setSpecInstOpWoPrSn(Long specInstOpWoPrSn) {
-        this.specInstOpWoPrSn = specInstOpWoPrSn;
-    }
-    public Long getSpecInstOpWoPrRev() {
-        return this.specInstOpWoPrRev;
-    }
-    
-    public void setSpecInstOpWoPrRev(Long specInstOpWoPrRev) {
-        this.specInstOpWoPrRev = specInstOpWoPrRev;
-    }
-    public Long getSpecInstOpPnPrSn() {
-        return this.specInstOpPnPrSn;
-    }
-    
-    public void setSpecInstOpPnPrSn(Long specInstOpPnPrSn) {
-        this.specInstOpPnPrSn = specInstOpPnPrSn;
-    }
-    public Long getSpecInstOpPnPrRev() {
-        return this.specInstOpPnPrRev;
-    }
-    
-    public void setSpecInstOpPnPrRev(Long specInstOpPnPrRev) {
-        this.specInstOpPnPrRev = specInstOpPnPrRev;
-    }
-    public Long getSpecInstOpPnWoPrSn() {
-        return this.specInstOpPnWoPrSn;
-    }
-    
-    public void setSpecInstOpPnWoPrSn(Long specInstOpPnWoPrSn) {
-        this.specInstOpPnWoPrSn = specInstOpPnWoPrSn;
-    }
-    public Long getSpecInstOpPnWoPrRev() {
-        return this.specInstOpPnWoPrRev;
-    }
-    
-    public void setSpecInstOpPnWoPrRev(Long specInstOpPnWoPrRev) {
-        this.specInstOpPnWoPrRev = specInstOpPnWoPrRev;
-    }
-
-
-
-
 }
 
 

@@ -39,8 +39,6 @@ public class SnTransHist  implements java.io.Serializable {
      private long attachmentGrp;
      private long defectPopupSn;
      private String businessUnit;
-     private Long specInstSn;
-     private Long specInstRev;
      private String partRev;
      private String RStatus;
      private String workOrder;
@@ -48,8 +46,6 @@ public class SnTransHist  implements java.io.Serializable {
      private String ncnumber;
      private String ncLetter;
      private Long lineQty;
-     private Long genericInstSn;
-     private Long genericInstRev;
      private String workCenter;
      private String dateCode;
      private String accepted;
@@ -62,10 +58,6 @@ public class SnTransHist  implements java.io.Serializable {
      private String isAttachmentRevised;
      private String snPopupType;
      private Long customPopRevision;
-     private Long specInstRouteSn;
-     private Long specInstRouteRev;
-     private Long specInstPnRouteSn;
-     private Long specInstPnRouteRev;
      private String storedUid;
      private String rawUid;
      private String concatenatedUid;
@@ -92,14 +84,6 @@ public class SnTransHist  implements java.io.Serializable {
      private String opControlManufacturing;
      private String opControlOsp;
      private long opcodeRevision;
-     private Long specInstOpPrSn;
-     private Long specInstOpPrRev;
-     private Long specInstOpWoPrSn;
-     private Long specInstOpWoPrRev;
-     private Long specInstOpPnPrSn;
-     private Long specInstOpPnPrRev;
-     private Long specInstOpPnWoPrSn;
-     private Long specInstOpPnWoPrRev;
 
     public SnTransHist() {
     }
@@ -123,7 +107,7 @@ public class SnTransHist  implements java.io.Serializable {
         this.opControlOsp = opControlOsp;
         this.opcodeRevision = opcodeRevision;
     }
-    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, long attachmentGrp, long defectPopupSn, String businessUnit, Long specInstSn, Long specInstRev, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, Long genericInstSn, Long genericInstRev, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, Long specInstRouteSn, Long specInstRouteRev, Long specInstPnRouteSn, Long specInstPnRouteRev, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision, Long specInstOpPrSn, Long specInstOpPrRev, Long specInstOpWoPrSn, Long specInstOpWoPrRev, Long specInstOpPnPrSn, Long specInstOpPnPrRev, Long specInstOpPnWoPrSn, Long specInstOpPnWoPrRev) {
+    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
        this.snTransHistPk = snTransHistPk;
        this.serialnum = serialnum;
        this.partNumber = partNumber;
@@ -153,8 +137,6 @@ public class SnTransHist  implements java.io.Serializable {
        this.attachmentGrp = attachmentGrp;
        this.defectPopupSn = defectPopupSn;
        this.businessUnit = businessUnit;
-       this.specInstSn = specInstSn;
-       this.specInstRev = specInstRev;
        this.partRev = partRev;
        this.RStatus = RStatus;
        this.workOrder = workOrder;
@@ -162,8 +144,6 @@ public class SnTransHist  implements java.io.Serializable {
        this.ncnumber = ncnumber;
        this.ncLetter = ncLetter;
        this.lineQty = lineQty;
-       this.genericInstSn = genericInstSn;
-       this.genericInstRev = genericInstRev;
        this.workCenter = workCenter;
        this.dateCode = dateCode;
        this.accepted = accepted;
@@ -176,10 +156,6 @@ public class SnTransHist  implements java.io.Serializable {
        this.isAttachmentRevised = isAttachmentRevised;
        this.snPopupType = snPopupType;
        this.customPopRevision = customPopRevision;
-       this.specInstRouteSn = specInstRouteSn;
-       this.specInstRouteRev = specInstRouteRev;
-       this.specInstPnRouteSn = specInstPnRouteSn;
-       this.specInstPnRouteRev = specInstPnRouteRev;
        this.storedUid = storedUid;
        this.rawUid = rawUid;
        this.concatenatedUid = concatenatedUid;
@@ -206,14 +182,6 @@ public class SnTransHist  implements java.io.Serializable {
        this.opControlManufacturing = opControlManufacturing;
        this.opControlOsp = opControlOsp;
        this.opcodeRevision = opcodeRevision;
-       this.specInstOpPrSn = specInstOpPrSn;
-       this.specInstOpPrRev = specInstOpPrRev;
-       this.specInstOpWoPrSn = specInstOpWoPrSn;
-       this.specInstOpWoPrRev = specInstOpWoPrRev;
-       this.specInstOpPnPrSn = specInstOpPnPrSn;
-       this.specInstOpPnPrRev = specInstOpPnPrRev;
-       this.specInstOpPnWoPrSn = specInstOpPnWoPrSn;
-       this.specInstOpPnWoPrRev = specInstOpPnWoPrRev;
     }
    
     public long getSnTransHistPk() {
@@ -419,20 +387,6 @@ public class SnTransHist  implements java.io.Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    public Long getSpecInstSn() {
-        return this.specInstSn;
-    }
-    
-    public void setSpecInstSn(Long specInstSn) {
-        this.specInstSn = specInstSn;
-    }
-    public Long getSpecInstRev() {
-        return this.specInstRev;
-    }
-    
-    public void setSpecInstRev(Long specInstRev) {
-        this.specInstRev = specInstRev;
-    }
     public String getPartRev() {
         return this.partRev;
     }
@@ -481,20 +435,6 @@ public class SnTransHist  implements java.io.Serializable {
     
     public void setLineQty(Long lineQty) {
         this.lineQty = lineQty;
-    }
-    public Long getGenericInstSn() {
-        return this.genericInstSn;
-    }
-    
-    public void setGenericInstSn(Long genericInstSn) {
-        this.genericInstSn = genericInstSn;
-    }
-    public Long getGenericInstRev() {
-        return this.genericInstRev;
-    }
-    
-    public void setGenericInstRev(Long genericInstRev) {
-        this.genericInstRev = genericInstRev;
     }
     public String getWorkCenter() {
         return this.workCenter;
@@ -579,34 +519,6 @@ public class SnTransHist  implements java.io.Serializable {
     
     public void setCustomPopRevision(Long customPopRevision) {
         this.customPopRevision = customPopRevision;
-    }
-    public Long getSpecInstRouteSn() {
-        return this.specInstRouteSn;
-    }
-    
-    public void setSpecInstRouteSn(Long specInstRouteSn) {
-        this.specInstRouteSn = specInstRouteSn;
-    }
-    public Long getSpecInstRouteRev() {
-        return this.specInstRouteRev;
-    }
-    
-    public void setSpecInstRouteRev(Long specInstRouteRev) {
-        this.specInstRouteRev = specInstRouteRev;
-    }
-    public Long getSpecInstPnRouteSn() {
-        return this.specInstPnRouteSn;
-    }
-    
-    public void setSpecInstPnRouteSn(Long specInstPnRouteSn) {
-        this.specInstPnRouteSn = specInstPnRouteSn;
-    }
-    public Long getSpecInstPnRouteRev() {
-        return this.specInstPnRouteRev;
-    }
-    
-    public void setSpecInstPnRouteRev(Long specInstPnRouteRev) {
-        this.specInstPnRouteRev = specInstPnRouteRev;
     }
     public String getStoredUid() {
         return this.storedUid;
@@ -790,66 +702,6 @@ public class SnTransHist  implements java.io.Serializable {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
-    public Long getSpecInstOpPrSn() {
-        return this.specInstOpPrSn;
-    }
-    
-    public void setSpecInstOpPrSn(Long specInstOpPrSn) {
-        this.specInstOpPrSn = specInstOpPrSn;
-    }
-    public Long getSpecInstOpPrRev() {
-        return this.specInstOpPrRev;
-    }
-    
-    public void setSpecInstOpPrRev(Long specInstOpPrRev) {
-        this.specInstOpPrRev = specInstOpPrRev;
-    }
-    public Long getSpecInstOpWoPrSn() {
-        return this.specInstOpWoPrSn;
-    }
-    
-    public void setSpecInstOpWoPrSn(Long specInstOpWoPrSn) {
-        this.specInstOpWoPrSn = specInstOpWoPrSn;
-    }
-    public Long getSpecInstOpWoPrRev() {
-        return this.specInstOpWoPrRev;
-    }
-    
-    public void setSpecInstOpWoPrRev(Long specInstOpWoPrRev) {
-        this.specInstOpWoPrRev = specInstOpWoPrRev;
-    }
-    public Long getSpecInstOpPnPrSn() {
-        return this.specInstOpPnPrSn;
-    }
-    
-    public void setSpecInstOpPnPrSn(Long specInstOpPnPrSn) {
-        this.specInstOpPnPrSn = specInstOpPnPrSn;
-    }
-    public Long getSpecInstOpPnPrRev() {
-        return this.specInstOpPnPrRev;
-    }
-    
-    public void setSpecInstOpPnPrRev(Long specInstOpPnPrRev) {
-        this.specInstOpPnPrRev = specInstOpPnPrRev;
-    }
-    public Long getSpecInstOpPnWoPrSn() {
-        return this.specInstOpPnWoPrSn;
-    }
-    
-    public void setSpecInstOpPnWoPrSn(Long specInstOpPnWoPrSn) {
-        this.specInstOpPnWoPrSn = specInstOpPnWoPrSn;
-    }
-    public Long getSpecInstOpPnWoPrRev() {
-        return this.specInstOpPnWoPrRev;
-    }
-    
-    public void setSpecInstOpPnWoPrRev(Long specInstOpPnWoPrRev) {
-        this.specInstOpPnWoPrRev = specInstOpPnWoPrRev;
-    }
-
-
-
-
 }
 
 
