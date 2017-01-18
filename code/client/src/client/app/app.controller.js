@@ -614,11 +614,11 @@ class AppController extends ComponentController {
         this.logout = () =>{
             let loginId = this.dataService.getUser().getUserData().loginId;
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
-            dataService.logout(loginId, businessUnit, false).then(result => {
+            //dataService.logout(loginId, businessUnit, false).then(result => {
                     dataService.springLogout().then(result2 => {
                         window.location.replace("home.html");
                     });
-            });     
+            //});     
             
             // dataService.springLogout().then(result => {
             //     REST.get(this).setMRUToDb().then(mruData1 => {
@@ -630,7 +630,11 @@ class AppController extends ComponentController {
             //     window.location.replace("login.html");
             // });     
         }
-
+        this.goHome = () =>{  //Called from session timeout logout modal dialog. 
+            $log.info('Redirect to home.html.');
+            this.cleanup();  //Remove listeners. 
+            window.location.replace("home.html");
+        }
         // this.BUImage;
         // dataService.getUser().getUserData().then(result => {
         //     this.a = result.data;

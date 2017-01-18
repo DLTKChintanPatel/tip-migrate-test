@@ -247,13 +247,14 @@ class ComponentController {
     }
     
     logout(sync) {
-        let user = this.getUser();
         $log.info("Logout");
+        let user = this.getUser();
         this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), sync);
+        //this.dataService.springLogout(sync);
     }
     
     cleanup(eventType) {
-         $log.info("COmponent CleanUp");
+        $log.info("Component CleanUp");
         this.removeOrAddListeners(false);   
         return true;      
     }

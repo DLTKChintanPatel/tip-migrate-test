@@ -225,12 +225,10 @@ class DataService {
             return data;                        
         }, response =>{            
             $log.error('Server Request Error: ', response);
-             $log.info('response: ', response.statusText);
-             if(response.status == 401 || response.statusText == 'Unauthorized'){
-                 this.logout(this.getUser().loginId, this.getUser().businessUnit, 0, false);
-                 alert("You are not logged in. Please login!");
-                 window.location.replace("home.html");
-             }
+            $log.info('response: ', response.statusText);
+            if(response.status == 401 || response.statusText == 'Unauthorized'){
+                $('#loggedoutMessage').modal('show');  //Modal will redirect user to home.html 
+            }
             this.updateReponses(hideLoadPanel);
             return Q.get(this).reject(response); 
         });
@@ -369,7 +367,15 @@ class DataService {
         } else {
             return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
-    }    // Start NonconformanceClosureController
+    }    
+    springLogout(sync){
+        if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            this.doSyncPut('j_spring_security_logout', {});
+        } else {
+            return this.doPut('j_spring_security_logout', {});
+        }        
+    }    
+    // Start NonconformanceClosureController
     
     //Start NcDispositionManagerController
     
@@ -778,10 +784,6 @@ class DataService {
 
     getUserFromServer(){
         return this.doPut('sfs/getUser',{});
-    }
-
-    springLogout(){
-        return this.doPut('j_spring_security_logout',{});
     }
 
     getSnParameter(params){
