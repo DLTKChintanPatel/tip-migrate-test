@@ -157,9 +157,6 @@
                         <distributionFile>
                             <origin>sfs_installation_root/security.properties.READ_ME.rtf</origin>
                         </distributionFile>
-                        <distributionFile>
-                            <origin>sfs_installation_root/CreatingLanguageFiles.rtf</origin>
-                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
