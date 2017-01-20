@@ -22,7 +22,7 @@ class DataService {
         this.woListSelectedRowKey=0;
         this.pageIndex;
         this.childIndex=0;
-        this.woListState;
+        this.woListState={};
         this.hasLangObj = false;
          
     }

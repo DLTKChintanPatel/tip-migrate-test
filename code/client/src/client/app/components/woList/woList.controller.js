@@ -268,6 +268,7 @@ class WoListController extends ComponentController {
             this.woListService.getData(searchData).then(data =>{
                 this.result = data.workListResults;
                 
+                
                 if(data.messageType == "INFO" && data.message == "So many records"){
                     angular.element('#warnWorkOrderRecords').modal('show');
                 }
@@ -301,6 +302,7 @@ class WoListController extends ComponentController {
             }
         });
         var gridConfig = new GridController().getGridDefaultConfig();
+        var rowClickFlag = false;
         var customGridConfig = {
             dataSource: {
                 store: {
@@ -319,7 +321,7 @@ class WoListController extends ComponentController {
                 info.component.state(this.dataService.getWoListState());
             },
             onContentReady: (info) =>{
-                
+                rowClickFlag = false;
                 if(!(this.flag)){
                     info.component.pageIndex(this.pageIndex);
                     info.component.selectRowsByIndexes(info.component.getRowIndexByKey(this.rowKey));
@@ -333,6 +335,16 @@ class WoListController extends ComponentController {
             onRowClick: (info) =>{
                 this.flag = true;
                 console.log("onRowClick",info);
+                if(!rowClickFlag){
+                    let childRowIndex =0 ;
+                    self.dataService.setChildIndex(0);
+                    $("#txtWorkOrderHeader").val(info.data.workOrder);
+                    $("#txtPartNumberHeader").val(info.data.partNumber);
+                    $("#txtOrderQtyHeader").val(info.data.orderQty);
+                    $("#txtOperationHeader").val(info.data.workListRouting[childRowIndex].operationCode);
+                    $("#txtStepHeader").val(info.data.workListRouting[childRowIndex].stepOrder);
+                    $("#txtSubStepHeader").val(info.data.workListRouting[childRowIndex].stepOrderSub);
+                }
                 // info.component.collapseAll(-1);
                 // this.rowKey = info.key;
                 // info.component.expandRow(info.key);
@@ -444,6 +456,8 @@ class WoListController extends ComponentController {
                             $("#txtOperationHeader").val(info.data.operationCode);
                             $("#txtStepHeader").val(info.data.stepOrder);
                             $("#txtSubStepHeader").val(info.data.stepOrderSub);
+                            rowClickFlag = true;
+                            self.dataService.setChildIndex(info.rowIndex);
                             console.log("Calling Service...............",);
                             //angular.merge(super.getUser().getUserData(), info.data);
                             let user = super.getUser().getUserData();
@@ -455,7 +469,7 @@ class WoListController extends ComponentController {
                             user.orderQty = info.data.orderQty;
                             user.launchExternalType = info.data.launchExternalType;
                             user.opControlInspection = info.data.opControlInspection;
-                            console.log('onRowClick');
+                            console.log('onRowClick Child',info);
                             let searchData = {
                                 workOrder: user.orderNum,
                                 businessUnit: user.businessUnit,
@@ -501,7 +515,7 @@ class WoListController extends ComponentController {
                         }, 
                         {
                             dataField: "launchExternalType",
-                            caption: "Launch External Type"
+                            caption: "Operation Method"
                         }, 
                         {
                             dataField: "workCenter",
@@ -567,7 +581,7 @@ class WoListController extends ComponentController {
                         // this.childRowIndex = j;
                         this.dataService.setChildIndex(j);
                         console.log(i);
-                        console.log("Key "+this.rowKey+" Index "+this.pageIndex+" Chold Index "+this.childRowIndex)
+                        console.log("Key "+this.rowKey+" Index "+this.pageIndex+" Child Index "+this.childRowIndex)
                         break Loop1;
                     }
                     // else{
@@ -618,7 +632,8 @@ class WoListController extends ComponentController {
                 }
             }
         });
-            this.flag = false;
+        this.flag = datas.length == 0? true: false;
+        
     }     
 }
 export default WoListController;

@@ -1027,6 +1027,7 @@ class NcCreateController extends NonConformanceController {
                 mode: 'cell',
                 allowUpdating: false
         }
+        gridConfig['headerFilter'] = {visible:false}
         gridConfig['paging'] = {
             pageSize: 3
         }
