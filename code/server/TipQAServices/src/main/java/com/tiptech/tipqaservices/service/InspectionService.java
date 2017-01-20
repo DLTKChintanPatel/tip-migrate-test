@@ -1062,11 +1062,6 @@ public class InspectionService {
         }
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
         for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
-//            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
-//12/6/16 TODO: getDateNextLoad and other methods always return null.  That needs to be corrected.  These dates can be null from the database so the code below has to properly account for that.
-//            if (isNull(ipCriteria.getDateNextLoad()) || isNull(ipCriteria.getDateExpires())){
-//                throw new IllegalArgumentException(ipCriteria.toString());
-//            }
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
@@ -1089,10 +1084,10 @@ public class InspectionService {
             }
 
             Date currentDBDate = dateUtils.getCurrentDBDate();
-            if (("S".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateNextLoad().after(currentDBDate)))) {
+            if (("S".equals(ipCriteria.getPeriodType()) && (!isNull(ipCriteria.getDateNextLoad()) && ipCriteria.getDateNextLoad().after(currentDBDate)))) {
                 loadThisCrit = false;
             }
-            if (("E".equals(ipCriteria.getPeriodType()) && (ipCriteria.getDateExpires().before(currentDBDate)))) {
+            if (("E".equals(ipCriteria.getPeriodType()) && (isNull(ipCriteria.getDateExpires()) || (!isNull(ipCriteria.getDateExpires()) && ipCriteria.getDateExpires().before(currentDBDate))))) {
                 loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
