@@ -148,7 +148,7 @@ public class LicenseDAO extends BaseDAO {
         cr.add(Restrictions.eq("moduleid", moduleId));
         List<GAudit> gAudits = cr.list();
         
-        return ((gAudits != null) && (gAudits.isEmpty()));
+        return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }    
 
     public int getUserCount(String moduleId) {
