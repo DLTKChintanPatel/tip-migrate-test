@@ -39,6 +39,7 @@ class NcReassignController extends NonConformanceController {
 
         this.queryListTabActive = true;
         this.resultListTabActive = false;
+        super.activate();
     }
     getGridConfigurationPerson() {
 

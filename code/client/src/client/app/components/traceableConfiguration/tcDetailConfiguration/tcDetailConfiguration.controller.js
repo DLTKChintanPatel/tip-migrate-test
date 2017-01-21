@@ -12,7 +12,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.serialNumber = this.tcdata.ulSerialNumber;
         this.noSerial = this.serialNumber? false:true;
         this.operation = this.tcdata.ulOperation;
-        this.partNumber = this.tcdata.ulPartNumber
+        this.partNumber = this.tcdata.ulPartNumber;
         this.lotCode = this.tcdata.ulLotCode;
         this.isIncludeNonconformances = false;
         this.gridData = null;
@@ -30,6 +30,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         angular.element('#warningMess').modal('hide');        
     }          
     activate(){
+        super.activate();
         //Call the server right away.
         this.getViewConfigurationData(this.isIncludeNonconformances);
     }    

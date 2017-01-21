@@ -11,6 +11,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         this.allSelected = false;
         let serialNumbers = null;
         this.allowSubmit = false;
+        super.activate();
         if (angular.isObject($stateParams.data)) {
             serialNumbers = $stateParams.data;
         } else {

@@ -12,7 +12,7 @@ class NcSerialNumberListController extends NonConformanceController {
         this.domain = domain;
         this.currentPage = 0;
         this.pageSize = 50;
-
+        super.activate();
         this.serialNumberList = lodash.map($stateParams.serialNumbers, function(serialNumber) {
             return { SerialNumber: serialNumber, Selected: true };
         });
