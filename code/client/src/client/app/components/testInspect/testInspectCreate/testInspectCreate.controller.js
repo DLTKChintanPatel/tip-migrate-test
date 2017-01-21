@@ -846,7 +846,6 @@ class TestInspectCreateController extends TestInspectController {
             }
             else {
                 super.cleanup();
-                doLogout = false;
             }
         }
         return doLogout;
@@ -1098,10 +1097,15 @@ class TestInspectCreateController extends TestInspectController {
         $log.info("gridRefDesModalSubmit");
         angular.element('#tiBomRefDes').modal('hide');
         let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
-        let gridKeys = this.grid().getSelectedRowKeys();  // selected keys from primary grid     
-        if (keys[0] && gridKeys[0]) {           
-            gridKeys[0].refDesignator = keys[0].llRefDesignator;
+        if(keys[0]) {
+            this.setGridRefDesignator(keys[0].llRefDesignator)
         }
+    }
+    setGridRefDesignator(refDes){
+        let gridKeys = this.grid().getSelectedRowKeys();  // selected keys from primary grid     
+        if (refDes && gridKeys[0]) {           
+            gridKeys[0].refDesignator = refDes;
+        }        
     }
     setComponentRefDesFromBOM() {
         if ((this.componentDetails.partNumber) 
@@ -1114,16 +1118,23 @@ class TestInspectCreateController extends TestInspectController {
             };
             this.fromGridRefDes = 'false';
             return this.service.getComponentRefDesFromBOM(qryParams).then(data => {
-                this.initializeRefDesModal();
-                this.BOMRefDesList = data.snRefDesignators;
-                angular.element("#tiBOMGridContainer").dxDataGrid('instance').option('dataSource', this.BOMRefDesList);
-                angular.element("#tiBomRefDes").modal("show");
+                if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
+                    if (data.snRefDesignators.length == 1) {
+                       this.setGridRefDesignator(data.snRefDesignators[0].llRefDesignator);
+                    } else {
+                        this.initializeRefDesModal(this.componentDetails.partNumber);
+                        this.BOMRefDesList = data.snRefDesignators;
+                        this.refDesGrid().option('dataSource', this.BOMRefDesList);
+                        angular.element("#tiBomRefDes").modal("show");
+                    }
+                }
             });                                   
         }
     }
-    initializeRefDesModal() {
+    initializeRefDesModal(partNumber) {
         this.BOMRefDesList = [];
         this.tiRefDesRowSelected = 'false';
+        this.BOMPartNumber = partNumber;
     }
     clickCancelBOMRef() {
         $log.info("clickCancelBOMRef");
@@ -1139,9 +1150,14 @@ class TestInspectCreateController extends TestInspectController {
     }
     componentPartRevModalSubmit() {
         $log.info("componentPartRevModalSubmit");
-        this.service.componentPartRevModalSubmit(this.partRevGrid(), this.dataObject.partNumber, this.componentDetails.refDesignator).then( data => {
-            this.componentDetails.partNumber = data;
-        });
+        let keys = this.partRevGrid().getSelectedRowKeys();
+        if (keys[0]) {
+            let selectedRow = this.partRevGrid().getRowIndexByKey(keys[0]);
+            this.componentDetails.partNumber = this.partRevGrid().cellValue(selectedRow, 'partNumber');
+        }
+        // this.service.componentPartRevModalSubmit(this.partRevGrid(), this.dataObject.partNumber, this.componentDetails.refDesignator).then( data => {
+        //     this.componentDetails.partNumber = data;
+        // });
         angular.element('#tiBomPartRevision').modal('hide');         
     }
     gridPartRevModalSubmit() {
@@ -1149,7 +1165,6 @@ class TestInspectCreateController extends TestInspectController {
         let keys = this.partRevGrid().getSelectedRowKeys();  
         let gridKeys = this.grid().getSelectedRowKeys(); 
         angular.element('#tiBomPartRevision').modal('hide');  
-        var partRevision;    
         if (keys[0] && gridKeys[0]) {
             gridKeys[0].partNumber = keys[0].partNumber;
         }        
@@ -1167,7 +1182,7 @@ class TestInspectCreateController extends TestInspectController {
                 refDesignator: this.componentDetails.refDesignator.toUpperCase()
             };
             this.service.getComponentPartFromBOM(qryParams).then(data => {
-                if (data.componentParts.length !== 0)  {
+                if (data && data.componentParts && data.componentParts.length !== 0)  {
                     if (data.componentParts.length === 1) {
                         this.componentDetails.partNumber = data.componentParts[0].partNumber;
                     } else {
@@ -1194,11 +1209,15 @@ class TestInspectCreateController extends TestInspectController {
         }
         this.fromGridRefDes = 'true';
         this.service.getComponentRefDesFromBOM(qryParams).then(data => {
-            if (data.snRefDesignators.length !== 0) {
-                this.initializeRefDesModal();
-                this.BOMRefDesList = data.snRefDesignators;     
-                angular.element("#tiBOMGridContainer").dxDataGrid('instance').option('dataSource', this.BOMRefDesList);           
-                angular.element("#tiBomRefDes").modal("show");
+            if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
+                if (data.snRefDesignators.length == 1) {
+                    this.setGridRefDesignator(qryParams.component);
+                } else {
+                    this.initializeRefDesModal(qryParams.component);
+                    this.BOMRefDesList = data.snRefDesignators;     
+                    this.refDesGrid().option('dataSource', this.BOMRefDesList);           
+                    angular.element("#tiBomRefDes").modal("show");
+                }
             }
         });
     }  
@@ -1214,10 +1233,10 @@ class TestInspectCreateController extends TestInspectController {
                 partRev: '',
                 businessUnit: this.dataService.getUser().getUserData().businessUnit,
                 refDesignator: e.row.data.refDesignator ? e.row.data.refDesignator.toUpperCase() : ""
-            }
+            };
             this.service.getComponentPartFromBOM(qryParams).then(data => {
-                if (data) {
-                    if (data.componentParts.length === 1) {
+                if (data && data.componentParts && data.componentParts.length != 0) {
+                    if (data.componentParts.length == 1) {
                         let keys = this.grid().getSelectedRowKeys();
                         if (keys[0]) {
                             keys[0].partNumber = data.componentParts[0].partNumber;
@@ -1236,10 +1255,10 @@ class TestInspectCreateController extends TestInspectController {
     rowUpdating(e) {
         if (this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
-                this.setGridPartFromBOM(e);
+                this.setGridRefDesFromBOM(e);
             }
             if ((e.newdata.refDesignator) && (!e.newdata.partNumber) && (!e.olddata.partNumber)) {
-                this.setGridRefDesFromBOM(e);
+                this.setGridPartFromBOM(e);
             }
         }
     }

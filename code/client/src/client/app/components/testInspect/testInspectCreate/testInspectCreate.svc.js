@@ -229,11 +229,6 @@ class testInspectCreateService {
             {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Part Number',
-                dataField: 'llPartNumber'          
-            }, {
-                alignment: "center",
-                allowEditing: false,
                 caption: 'Reference Designator',
                 dataField: 'llRefDesignator'
             }],       
@@ -269,14 +264,14 @@ class testInspectCreateService {
             columns: [
             {
                 alignment: 'center',
-                caption: 'Part Number',
-                allowEditing: false,
-                dataField: 'partNumber'                    
-            }, {
-                alignment: 'center',
                 caption: 'Part Rev',
                 allowEditing: false,
-                dataField: 'partRev'                    
+                dataField: 'partRev'
+            }, {
+                alignment: 'center',
+                caption: 'Part Number',
+                allowEditing: false,
+                dataField: 'partNumber'
             }],
             onSelectionChanged: (e) => {
                 me.tiPartRevSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
@@ -469,32 +464,32 @@ class testInspectCreateService {
 
         return deferred.promise;
     }
-    componentPartRevModalSubmit(partGrid, partNumber, refDesignator) {
-        $log.info("svc::componentPartRevModalSubmit");
-        var deferred = this.$q.defer();
-        let keys = partGrid.getSelectedRowKeys();
-        if (keys[0]) {
-            let selectedRow = partGrid.getRowIndexByKey(keys[0]);
-            var partRevision = partGrid.cellValue(selectedRow, 'partRev');
-            let qryParams = {
-                serialnum: '',
-                partNumber: partNumber, 
-                partRev: partRevision.toUpperCase(),
-                businessUnit: this.dataService.getUser().getUserData().businessUnit,
-                refDesignator: refDesignator.toUpperCase()
-            };
-            this.getComponentPartFromBOM(qryParams).then(data => {
-                if (data && data.componentParts !== 'undefined') {
-                        deferred.resolve(data.componentParts[0].partNumber);
-                } else{
-                    deferred.resolve("");
-                }
-            });
-        } else {
-            deferred.resolve("");
-        }    
-         return deferred.promise;       
-    }
+    // componentPartRevModalSubmit(partGrid, partNumber, refDesignator) {
+    //     $log.info("svc::componentPartRevModalSubmit");
+    //     var deferred = this.$q.defer();
+    //     let keys = partGrid.getSelectedRowKeys();
+    //     if (keys[0]) {
+    //         let selectedRow = partGrid.getRowIndexByKey(keys[0]);
+    //         var partRevision = partGrid.cellValue(selectedRow, 'partRev');
+    //         let qryParams = {
+    //             serialnum: '',
+    //             partNumber: partNumber, 
+    //             partRev: partRevision.toUpperCase(),
+    //             businessUnit: this.dataService.getUser().getUserData().businessUnit,
+    //             refDesignator: refDesignator.toUpperCase()
+    //         };
+    //         this.getComponentPartFromBOM(qryParams).then(data => {
+    //             if (data && data.componentParts && angular.isArray(data.componentParts)) {
+    //                 deferred.resolve(data.componentParts[0].partNumber);
+    //             } else{
+    //                 deferred.resolve("");
+    //             }
+    //         });
+    //     } else {
+    //         deferred.resolve("");
+    //     }    
+    //     return deferred.promise;       
+    // }
     // end  misc functions from controller
     //******************************************************************************************************
     // controller init functions
