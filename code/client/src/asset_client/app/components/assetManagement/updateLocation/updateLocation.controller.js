@@ -165,12 +165,17 @@ class UpdateLocationController extends AssetManagementController {
     
     addAsset(anAsset) {
         let lengthOfAssets = this.assets.push(anAsset);
-
         this.gridIndex = lengthOfAssets - 1;
+        $('#changeBU').attr('disabled',true);
     };
     
     removeAsset(anAssetName) {
         this.assets = this.assets.filter(function(ary){return ary.toolNum !== anAssetName});
+        if(this.assets.length <= 0 ){
+            $('#changeBU').attr('disabled',false);
+        }else{
+            $('#changeBU').attr('disabled',true);
+        }
     };
     
     saveAssets() {
@@ -205,6 +210,7 @@ class UpdateLocationController extends AssetManagementController {
     };
 
     activate() {
+        $('#changeBU').attr('disabled',false);
         this.vari = this.dataService.returnLanguage();
         this.$scope.$parent.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -236,7 +242,7 @@ class UpdateLocationController extends AssetManagementController {
 
         result['columns'] = this.updateLocationService.getUpdateLocationColumns();
         result['selection'] = {mode: 'single'}               
-        result['paging'] = {pageSize: 7}
+        result['paging'] = {pageSize: 9}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
         result['height'] = 322

@@ -22,7 +22,7 @@ class AssetCheckInController extends AssetManagementController {
 
         this.gridContainer = 'checkInGridContainer';
         this.gridConfiguration = this.RenderGrid();
-
+        
         this.activate();
     };
     
@@ -305,6 +305,7 @@ class AssetCheckInController extends AssetManagementController {
     };
 
     activate() {
+        $('#changeBU').attr('disabled',false);
         this.vari = this.dataService.returnLanguage();
         this.$scope.$parent.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -359,7 +360,7 @@ class AssetCheckInController extends AssetManagementController {
 
         result['columns'] = this.assetCheckInService.getAssetCheckInColumns();
         result['selection'] = {mode: 'single'}               
-        result['paging'] = {pageSize: 5}
+        result['paging'] = {pageSize: 6}
         result['searchPanel'] = {visible: true, placeholder: 'Type to search...', width: 200}
         result['columnChooser'] = {enabled: true}
         result['height'] = 245

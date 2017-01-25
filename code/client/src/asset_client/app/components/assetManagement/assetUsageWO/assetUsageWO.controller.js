@@ -163,7 +163,7 @@ class AssetUsageWOController extends AssetManagementController {
             let saveAsset = {};
             saveAsset.workOrder = angular.uppercase(asset.workOrder);
             saveAsset.toolNum = asset.toolNum;
-            saveAsset.operation = asset.operation;
+            saveAsset.operation = asset.operationCode;
             saveAsset.stepOrder = asset.stepOrder;
             saveAsset.stepOrderSub = asset.stepOrderSub;
             saveAsset.businessUnit = businessUnit;
@@ -204,6 +204,7 @@ class AssetUsageWOController extends AssetManagementController {
     };
 
     activate() {
+        $('#changeBU').attr('disabled',false);
         this.vari = this.dataService.returnLanguage();
         this.$scope.$parent.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();

@@ -15,6 +15,7 @@ class AssetHomeController extends AssetManagementController {
         this.$scope = $scope;
         this.dataService = dataService;
         $log.info("AssetHomeController!");
+        $('#changeBU').attr('disabled',false);
         this.assetHomeService = assetHomeService;
     };
 
