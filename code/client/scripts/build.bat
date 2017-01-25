@@ -1,4 +1,4 @@
-REM build iframe app.js file and asset management asset.app.min.js. Last updated 11/16/16 by njp.  
+REM build iframe app.js file and asset management asset.app.min.js. Last updated 1/25/17
 rem echo off
 cd ..
 del /Q .\product\*
