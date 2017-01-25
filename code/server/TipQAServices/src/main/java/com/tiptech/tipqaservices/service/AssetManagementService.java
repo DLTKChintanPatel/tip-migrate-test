@@ -109,7 +109,7 @@ public class AssetManagementService {
      * @throws java.lang.IllegalAccessException
      * @throws java.sql.SQLException
      */
-    public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException {
+    public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult = "";
         
@@ -121,8 +121,11 @@ public class AssetManagementService {
             if(tool.getCalDueDate() != null){
                 if(currentDate.after(tool.getCalDueDate())){
                     validationResult = "Calibration on this tool is due. Cannot Check Out/Check In/Record Tool Usage.";
-                }else{
+                }   
+            }
+            if (validationResult.isEmpty()){
                     validationResult = validationService.validateAsset(req, tool);
+            }
                     if (validationResult.isEmpty()) {
                         resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                         resp.setToolNum(tool.getToolNum());
@@ -135,21 +138,6 @@ public class AssetManagementService {
                         resp.setPriority(tool.getPriority());
                         resp.setStockRoomLocation(tool.getLocation());
                     }
-                }   
-            }else{
-                 if (validationResult.isEmpty()) {
-                        resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                        resp.setToolNum(tool.getToolNum());
-                        resp.setToolNumDesc(tool.getToolNumDesc());
-                        resp.setCalDueDate(tool.getCalDueDate());
-                        resp.setGtStatusCode(tool.getGtStatusCode());
-                        resp.setGtype(tool.getGtype());
-                        resp.setStockRoom(tool.getStockRoom());
-                        resp.setToolCriticalityCode(tool.getToolCriticalityCode());
-                        resp.setPriority(tool.getPriority());
-                        resp.setStockRoomLocation(tool.getLocation());
-                    }
-            }
             
         }
         
@@ -170,8 +158,16 @@ public class AssetManagementService {
     public AssetSaveResponseDTO updateAssetLocations(AssetSaveRequestListDTO req) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
         for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
+            boolean isNewTool = false;
+            if(asset.getGtStatusCode() != null){
+                if(asset.getGtStatusCode().equals("NEW")){
+                    isNewTool = true;
+                }
+            }
+            if(!isNewTool){ 
             asset.setGtStatusCode("IE");
             checkInAsset(asset);
+            }
             
             asset.setGtStatusCode("OE");
             checkOutAsset(asset);
@@ -274,7 +270,7 @@ public class AssetManagementService {
     public WorkOrderOperationResponseListDTO getWorkOrderOperations(WorkOrderOperationRequestDTO req) {
         WorkOrderOperationResponseListDTO response = new WorkOrderOperationResponseListDTO();
         WorkOrderOperationResponseDTO woOperationDTO;
-        List<GWorkOrderOperationSteps> woOperations = workOrderDAO.getGWorkOrderOperationSteps(req.getWorkOrder(), req.getBusinessUnit(), 0L);
+        List<GWorkOrderOperationSteps> woOperations = workOrderDAO.getGWorkOrderOperationSteps(req.getWorkOrder(), req.getBusinessUnit());
         List<WorkOrderOperationResponseDTO> woOperationListDTO = new ArrayList(woOperations.size());
         for (GWorkOrderOperationSteps woOperation : woOperations) {
             woOperationDTO = new WorkOrderOperationResponseDTO();
@@ -461,7 +457,7 @@ public class AssetManagementService {
             gtToolUse.setOutDate(currentDBDate);
             gtToolUse.setOutLocation(asset.getStockRoomLocation());
             gtToolUse.setOutStockRoom(stockRoom);
-            
+            gtToolUse.setIssuedToLocation(asset.getLocationCode()); 
             mtsn = 0L; //we don't currently pass in toolUseOutMtsn, but we should default to 0 rather than null
             gtToolUse.setToolUseOutMtsn(mtsn);
         }
@@ -486,14 +482,13 @@ public class AssetManagementService {
             gtToolUse.setInDate(currentDBDate);
             gtToolUse.setInLocation(asset.getStockRoomLocation());
             gtToolUse.setInStockRoom(stockRoom);
-            gtToolUse.setOutLocation(asset.getLocationCode()); 
             mtsn = 0L;
             if (!isNullorEmpty(asset.getCheckInComment())) {
                 mtsn = memoService.saveMemo("GT", asset.getBusinessUnit(), asset.getCheckInComment(), mtsn);  
             }
             gtToolUse.setToolUseInMtsn(mtsn);
         }
-
+        gtToolUse.setGtStatusCode(asset.getGtStatusCode()); 
         //shouldn't be null ever, but if so let's fail early.
         gtToolUse.setGtype(toolType);
         gtToolUse.setBusinessUnit(asset.getBusinessUnit());

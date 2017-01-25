@@ -146,5 +146,10 @@
     <property name="contract" type="string">
       <column length="130" name="CONTRACT"/>
     </property>
+    <property name="gtStatusCode" type="string">
+      <column length="4" name="GT_STATUS_CODE">
+        <comment>GT Status Code: Current status of tool</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
