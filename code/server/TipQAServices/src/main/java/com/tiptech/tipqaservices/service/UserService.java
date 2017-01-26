@@ -191,7 +191,7 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
-		userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
+        userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
         
         //Log the successful login, generate a session and pass it to the client.
         long currentSession = getAndIncrementSession();
@@ -300,26 +300,28 @@ public class UserService {
             throw new Exception (ex.getMessage());
         }
         
-        // Initialize Export License
-        exportLicense.setLoginId(loginId);
-        exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
-        exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
-        exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
-        List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
-        
-        List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
-        exportLicense.setLicenseDetails(exportDetails);
-                
-        Map<String, Boolean> countryMap = new HashMap();
-        for (String code : countryCodes) {
-            countryMap.put(code, true);
+        if (isPortal) {
+            // Initialize Export License
+            exportLicense.setLoginId(loginId);
+            exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());
+            exportLicense.setMasterBusinessUnit(gBusinessUnit.getParentBu());        
+            exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
+            List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
+
+            List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+            exportLicense.setLicenseDetails(exportDetails);
+
+            Map<String, Boolean> countryMap = new HashMap();
+            for (String code : countryCodes) {
+                countryMap.put(code, true);
+            }
+            exportLicense.setCountryCodeMap(countryMap);
+
+            Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+            exportLicense.setAllowProprietary(propAttach);
+            Map<String, Boolean> partMap = new HashMap();
+            exportLicense.setPartNumberMap(partMap);
         }
-        exportLicense.setCountryCodeMap(countryMap);
-        
-        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
-        exportLicense.setAllowProprietary(propAttach);
-        Map<String, Boolean> partMap = new HashMap();
-        exportLicense.setPartNumberMap(partMap);
                  
         return userLoginResponseDTO;
     }

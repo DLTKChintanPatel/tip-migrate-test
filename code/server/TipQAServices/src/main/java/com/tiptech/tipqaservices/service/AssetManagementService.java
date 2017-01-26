@@ -70,7 +70,7 @@ import org.springframework.stereotype.Service;
  * @author mob
  */
 
-@Service
+@Service(value = "AssetManagementService")
 @Scope("singleton")
 public class AssetManagementService {
 

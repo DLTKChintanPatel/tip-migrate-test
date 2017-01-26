@@ -48,7 +48,7 @@ public class SnProcDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
-    final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);    
+    final static Logger logger = LogManager.getLogger(SnProcDAO.class);    
     
     public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum) {
         Session session = sessionFactory.getCurrentSession();
