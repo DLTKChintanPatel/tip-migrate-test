@@ -161,6 +161,9 @@ public class BusinessUnitDTO {
      private String oraMaterialLotTransaction;
      private String receiverAsLotCode;
      private String referentialTraceability;//Added for issue 31427.    
+     private String ipCreateOutboundOnInsert;  //34241/34161
+     private String ipCreateOutboundOnComplete;  //34241/34161
+     private String ipCreateOutboundOnUpdate;  //34241/34161     
 
     public long getGBusinessUnitPk() {
         return GBusinessUnitPk;
@@ -1301,4 +1304,28 @@ public class BusinessUnitDTO {
     public void setReferentialTraceability(String referentialTraceability) {
         this.referentialTraceability = referentialTraceability;
     }
+
+    public String getIpCreateOutboundOnInsert() {
+        return ipCreateOutboundOnInsert;
+    }
+
+    public void setIpCreateOutboundOnInsert(String ipCreateOutboundOnInsert) {
+        this.ipCreateOutboundOnInsert = ipCreateOutboundOnInsert;
+    }
+
+    public String getIpCreateOutboundOnComplete() {
+        return ipCreateOutboundOnComplete;
+    }
+
+    public void setIpCreateOutboundOnComplete(String ipCreateOutboundOnComplete) {
+        this.ipCreateOutboundOnComplete = ipCreateOutboundOnComplete;
+    }
+
+    public String getIpCreateOutboundOnUpdate() {
+        return ipCreateOutboundOnUpdate;
+    }
+
+    public void setIpCreateOutboundOnUpdate(String ipCreateOutboundOnUpdate) {
+        this.ipCreateOutboundOnUpdate = ipCreateOutboundOnUpdate;
+    }  
 }
