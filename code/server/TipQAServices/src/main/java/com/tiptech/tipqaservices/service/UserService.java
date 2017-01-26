@@ -191,7 +191,7 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
-		userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
+        userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
         
         //Log the successful login, generate a session and pass it to the client.
         long currentSession = getAndIncrementSession();
