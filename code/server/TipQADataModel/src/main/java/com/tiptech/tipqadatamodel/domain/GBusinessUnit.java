@@ -410,7 +410,6 @@ public class GBusinessUnit  implements java.io.Serializable {
        this.oraMaterialLotTransaction = oraMaterialLotTransaction;
        this.receiverAsLotCode = receiverAsLotCode;
        this.referentialTraceability = referentialTraceability;
-       this.referentialTraceability = referentialTraceability;
        this.ipCreateOutboundOnInsert = ipCreateOutboundOnInsert;
        this.ipCreateOutboundOnComplete = ipCreateOutboundOnComplete;
        this.ipCreateOutboundOnUpdate = ipCreateOutboundOnUpdate;
