@@ -1120,7 +1120,7 @@ class TestInspectCreateController extends TestInspectController {
             return this.service.getComponentRefDesFromBOM(qryParams).then(data => {
                 if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
                     if (data.snRefDesignators.length == 1) {
-                       this.setGridRefDesignator(data.snRefDesignators[0].llRefDesignator);
+                       this.componentDetails.refDesignator = data.snRefDesignators[0].llRefDesignator;
                     } else {
                         this.initializeRefDesModal(this.componentDetails.partNumber);
                         this.BOMRefDesList = data.snRefDesignators;
