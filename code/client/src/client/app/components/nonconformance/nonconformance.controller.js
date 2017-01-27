@@ -42,7 +42,11 @@ class NonConformanceController extends ComponentController {
                 $log.info('navBackTo --' + fromState);
                 this.$state.go(fromState, ncResults);
             }
-        };        
+        };
+        this.navigateBacktoWOStatus = () => {  //JPC 3/10/16 ID#31994 
+            $log.info('navigateBackToWOStatus');
+            this.$state.go('app.wostatus');            
+        }                
         this.navigateToReassign = (data) => {
             $log.info('navigateToReassign', data);
             this.$state.go('app.nonconformance.ncreassign', { data: data });
