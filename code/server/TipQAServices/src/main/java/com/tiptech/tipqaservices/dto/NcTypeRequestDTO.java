@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.Map;
 
 /**
  *
@@ -17,6 +18,7 @@ public class NcTypeRequestDTO extends BaseDTO {
     private String businessUnit;
     private String loginId;
     private Long ncQty;
+    private Map allowDenyMap;       
 
     public String getTypeCode() {
         return typeCode;
@@ -57,5 +59,12 @@ public class NcTypeRequestDTO extends BaseDTO {
     public void setNcQty(Long ncQty) {
         this.ncQty = ncQty;
     }
-    
+
+    public Map getAllowDenyMap() {
+        return allowDenyMap;
+    }
+
+    public void setAllowDenyMap(Map allowDenyMap) {
+        this.allowDenyMap = allowDenyMap;
+    } 
 }

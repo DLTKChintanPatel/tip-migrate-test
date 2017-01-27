@@ -294,13 +294,13 @@ public class UserService {
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
-        try {
-            BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
-        } catch (IllegalAccessException | InvocationTargetException ex) {
-            throw new Exception (ex.getMessage());
-        }
-        
-        if (isPortal) {
+        if (isPortal) {        
+            try {
+                BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
+            } catch (IllegalAccessException | InvocationTargetException ex) {
+                throw new Exception (ex.getMessage());
+            }
+            
             // Initialize Export License
             exportLicense.setLoginId(loginId);
             exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());

@@ -216,7 +216,7 @@ public class NonconformanceClosureService {
         return response;
     }
     
-    public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request) throws Exception{
+    public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request) throws Exception {
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformProcessToCloseRequestDTO.class));
         }
@@ -270,13 +270,13 @@ public class NonconformanceClosureService {
         
         agingService.saveAgingInfo("NC", nonconformToUpdate.getNcsn(), originalStatus, nonconformToUpdate.getNcStatus(), 
                             nonconformToUpdate.getNcWhoResp(), nonconformToUpdate.getNcDeptResp(), nonconformToUpdate.getNcRev(),
-                            null, userInfo.getLoginId(), nonconformToUpdate.getBusinessUnit());
+                            null, loginId, nonconformToUpdate.getBusinessUnit());
         
         response.setSuccess("T");
         return response;
     }
     
-    public BaseDTO writeSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String dispCode, String serialNum)  throws Exception {
+    public BaseDTO writeSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String loginId, String dispCode, String serialNum) throws Exception {
         if (isNull(nonconform)){
             throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
         }
@@ -341,7 +341,7 @@ public class NonconformanceClosureService {
             
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
             ipTransact.setMrpStatus("M".equals(dispCode) ? "N" : dispCode);
-            ipTransact.setWhoResp(userInfo.getLoginId());
+            ipTransact.setWhoResp(loginId);
             ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
             
             nonconformanceClosureDAO.commitChanges(ipTransact);
@@ -448,7 +448,7 @@ public class NonconformanceClosureService {
                     accept++;
                 }
                 if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
-                    BaseDTO snResponse = writeSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
+                    BaseDTO snResponse = writeSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit, loginId,
                             affectedSerial[0], affectedSerial[1]);
 
                     if (snResponse.getMessage() != null) {                               

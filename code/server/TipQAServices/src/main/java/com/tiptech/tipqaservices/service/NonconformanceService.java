@@ -585,9 +585,9 @@ public class NonconformanceService {
         nonconformanceDAO.saveNonconformance(nonconformance);
         agingService.saveAgingInfo("NC", nonconformance.getNcsn(), "-", nonconformance.getNcStatus(),
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
-                            null, userInfo.getLoginId(), nonconformance.getBusinessUnit());
+                            null, aRequest.getLoginId(), nonconformance.getBusinessUnit());
 
-        createNcEmail(nonconformance);
+        createNcEmail(nonconformance, aRequest.getLoginId());
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
 //        aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -632,7 +632,7 @@ public class NonconformanceService {
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
         updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258
 
-        long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
+        long revision = updateNonconformance(updates, aRequest.getLoginId(), PropertyHelper.getAllPropertyNames(aRequest));
 
         if (revision > -1) {
             aRequest.setRevision(revision);
@@ -646,7 +646,7 @@ public class NonconformanceService {
         return aRequest;
     }
 
-    private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {
+    private long updateNonconformance(Nonconform updates, String loginId, String... updateProperties) throws Exception {
         if (isNull(updates)){
             throw new IllegalArgumentException(DebugUtility.objToString(updates, Nonconform.class));
         }
@@ -677,11 +677,11 @@ public class NonconformanceService {
             if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
                 agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                         fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
-                                        null, userInfo.getLoginId(), fetched.getBusinessUnit());
+                                        null, loginId, fetched.getBusinessUnit());
             }
 
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-                createNcEmail(fetched);
+                createNcEmail(fetched, loginId);
             }
         }
 
@@ -808,7 +808,7 @@ public class NonconformanceService {
         } while (!done);
 
         if (!"CLS".equals(tempStatus)){
-            if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
+            if (updateNonconformance(nonconformance, aRequest.getLoginId(), PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
                 doMrbUploadHold(nonconformance);   //JPC 12/27/15
 
                 BeanUtils.copyProperties(nonconformance, responseDTO);
@@ -972,7 +972,7 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
-    private void createNcEmail(Nonconform aNonconformance) throws Exception{
+    private void createNcEmail(Nonconform aNonconformance, String loginId) throws Exception{
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -1004,7 +1004,7 @@ public class NonconformanceService {
         }
 
         emailService.createEmailRecord(aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(),
-                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, customEmailValue, aNonconformance.getNcsn(),
+                                        loginId, aNonconformance.getBusinessUnit(), null, null, customEmailValue, aNonconformance.getNcsn(),
                                         0, aNonconformance.getNcQtyNc(), null, null, null, false, false);
 
     }
@@ -1570,8 +1570,8 @@ public class NonconformanceService {
 
         fetched.setNcStatus("NEW");
         fetched.setNcRev(newNcRev);
-        fetched.setNcWhoResp(userInfo.getLoginId());
-        fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, userInfo.getLoginId()));
+        fetched.setNcWhoResp(params.getLoginId());
+        fetched.setNcDeptResp(userDAO.getDeptForUser(businessUnit, params.getLoginId()));
         fetched.setReworkOperationCode(null);
         fetched.setReworkStepOrder(null);
         fetched.setReworkStepOrderSub(null);
@@ -1590,7 +1590,7 @@ public class NonconformanceService {
         //mwi 6/6/2016 #31965 - update the NC Aging data
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
-                                null, userInfo.getLoginId(), fetched.getBusinessUnit());
+                                null, params.getLoginId(), fetched.getBusinessUnit());
 
         NcType ncType = ncTypeDAO.getNcType(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
         //mwi 6/6/2016 #31965 - update the NC Escalation data
@@ -1616,7 +1616,7 @@ public class NonconformanceService {
         nclines.addAll(newNcLines);
         ncResponse.setNcline(nclines);
         //mwi 6/6/2016 #31965 - create and save the NC Line data
-        saveNcLines(ncResponse.getNcline(), fetched.getNcsn(), userInfo.getLoginId(), businessUnit);
+        saveNcLines(ncResponse.getNcline(), fetched.getNcsn(), params.getLoginId(), businessUnit);
 
         if("T".equals(fetched.getNcSerials())){
             //#34018 Create new serialMaster and persist the serialCreate records to the database.
@@ -1777,7 +1777,7 @@ public class NonconformanceService {
             throw new IllegalArgumentException(DebugUtility.objToString(request, NcTypeRequestDTO.class));
         }
 
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        Map<String, List<String>> allowDenyMap = request.getAllowDenyMap();
         List<String> ncTypes = allowDenyMap.get("NCTypesCreate");
 
         List<NcTypeResponseDTO> response = new ArrayList();

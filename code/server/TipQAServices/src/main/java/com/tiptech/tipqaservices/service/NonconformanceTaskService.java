@@ -77,7 +77,7 @@ public class NonconformanceTaskService {
         if(isNull(attachGrpResult)){
             throw new IllegalArgumentException(objToString(attachGrpResult, Long.class));
         }        
-        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);
+        int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, request.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);
         if (recordsUpdated < 1){
             response.setMessage("There was an error updating the task plan records.");
             return response;
