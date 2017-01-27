@@ -831,6 +831,7 @@ public class NonconformanceDAO extends BaseDAO {
         if(fromTable.equalsIgnoreCase("NC_SERIAL_DISP")){
             sql.append(" (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = ");
             sql.append("  (select DISPOSITION from NCLINE_D where NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN ");
+            sql.append("  and NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT ");
             sql.append("  and NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER ");
             sql.append("  and NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER) ");
             sql.append("  and G_DISP_CODES.BUSINESS_UNIT in (NC_SERIAL_DISP.BUSINESS_UNIT, :MBU)), ");
