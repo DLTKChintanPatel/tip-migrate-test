@@ -610,19 +610,21 @@ class DataService {
     }
 
     //mwi 6/6/2016 #31965
-    reverseNonconformance(ncNumber, businessUnit) {
+    reverseNonconformance(ncNumber, businessUnit, loginId) {
         const params = {
             ncnumber: ncNumber,
-            businessUnit: businessUnit
+            businessUnit: businessUnit,
+            loginId: loginId
         };
         return this.doPut('reverseNonconformance', params, true);
     }
 
     //mwi 6/6/2016 #31965    
-    appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub) {
+    appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub) {
         const params = {
             ncnumber: ncNumber,
             businessUnit: businessUnit,
+            loginId: loginId,
             modLinkSn: ipsn,
             defects: defects,
             traceableElements: traceableElements,

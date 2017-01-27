@@ -404,7 +404,7 @@ class IpnccriteriaselectController extends NonConformanceController {
         if (this.isSerialized) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if(this.processMode == "update"){
-                super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.ipRecordData.businessUnit, this.ipRecordData.ipsn, this.entryStateParams);
+                super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.ipRecordData.businessUnit, this.dataService.getUser().getLoginId(), this.ipRecordData.ipsn, this.entryStateParams);
             } else{
                 this.navigateToCreate(null, nonconformanceListDto, null, this.entryStateParams);
             }                                    

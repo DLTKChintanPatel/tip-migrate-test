@@ -96,7 +96,7 @@ class NcQtySelectController extends NonConformanceController {
             }  
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
             if(this.processMode == "update"){
-                super.updateNC(this.nonconformanceListDto.defects, this.nonconformanceListDto.traceableElements, this.nonconformanceListDto, this.ipStateData.ncStatus, this.ipStateData.ncNumber, this.ipStateData.businessUnit, this.ipStateData.ipsn, this.ipStateData);    
+                super.updateNC(this.nonconformanceListDto.defects, this.nonconformanceListDto.traceableElements, this.nonconformanceListDto, this.ipStateData.ncStatus, this.ipStateData.ncNumber, this.ipStateData.businessUnit, this.dataService.getUser().getLoginId(), this.ipStateData.ipsn, this.ipStateData);    
             } else{       
                 this.navigateToCreate(null, this.nonconformanceListDto, null, this.ipStateData, this.fromState);
             }

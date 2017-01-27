@@ -95,19 +95,19 @@ class NonConformanceController extends ComponentController {
     }
     
     //mwi 6/6/2016
-    updateNC(defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, ipsn, entryStateParams){
+    updateNC(defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, entryStateParams){
         if(ncStatus == "NEW"){
             //mwi 6/6/2016 #31965 - if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
-            this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements, entryStateParams.ipRecordData.operationCode, entryStateParams.ipRecordData.stepOrder, entryStateParams.ipRecordData.stepOrderSub).then(response =>{
+            this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, entryStateParams.ipRecordData.operationCode, entryStateParams.ipRecordData.stepOrder, entryStateParams.ipRecordData.stepOrderSub).then(response =>{
                 if(response){
                     this.navigateToCreate(null, nonconformanceListDto, null, entryStateParams); 
                 }
             })
         } else{
             //mwi 6/6/2016 #31965 - if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
-            this.dataService.reverseNonconformance(ncNumber, businessUnit).then(response =>{
+            this.dataService.reverseNonconformance(ncNumber, businessUnit, loginId).then(response =>{
                 if(response){
-                     this.dataService.appendToNonconformance(ncNumber, businessUnit, ipsn, defects, traceableElements, entryStateParams.ipRecordData.operationCode, entryStateParams.ipRecordData.stepOrder, entryStateParams.ipRecordData.stepOrderSub).then(response =>{
+                     this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, entryStateParams.ipRecordData.operationCode, entryStateParams.ipRecordData.stepOrder, entryStateParams.ipRecordData.stepOrderSub).then(response =>{
                          this.navigateToCreate(null, nonconformanceListDto, null, entryStateParams);    
                      })
                 }

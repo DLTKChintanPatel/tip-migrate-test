@@ -1094,7 +1094,8 @@ class NcCreateController extends NonConformanceController {
     getAvailableNcTypes() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
-            "ncQty": this.NumberOfSerials
+            "ncQty": this.NumberOfSerials,
+            "allowDenyMap": this.hostData.allowDenyMap
         };
         return this.ncCreateService.getAvailableNcTypes(ncRequestDTO);        
     } 
@@ -1114,7 +1115,7 @@ class NcCreateController extends NonConformanceController {
             },
             paging: {pageSize: 5},
             wordWrapEnabled: true,
-            selection: {mode: 'single'},
+            selection: {mode: 'single'}
         };
         return gridConfig;
     } 
