@@ -32,7 +32,7 @@ public class VersionInfoController {
             response = versionInfoService.getVersionInfo(warPath);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage("Service failed due to unexpected exception. " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

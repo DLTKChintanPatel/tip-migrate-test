@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 public class VersionInfo {
     
     public Map<String, String> getVersionInfo(String warPath) throws Exception{
-        Scanner sc = new Scanner(new File(warPath+"\\META-INF\\MANIFEST.MF"));
+        Scanner sc = new Scanner(new File(warPath + File.separator + "META-INF" + File.separator + "MANIFEST.MF"));   // forward slash "/" works too for both Unix and Windows.
         Map<String, String> response = new HashMap();
         while (sc.hasNextLine()) {
             String[] line = sc.nextLine().split(": ");
