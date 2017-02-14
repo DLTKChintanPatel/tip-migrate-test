@@ -19,6 +19,7 @@ public class AssetRequestDTO extends BaseRequestDTO {
     private String requestingEmployee;
     private String loginId;
     private String requestingPassword;
+    private Boolean isFromHandHeld;
 
     public ASSET_TRANSACTION_TYPE getTransactionType() {
         return transactionType;
@@ -59,5 +60,14 @@ public class AssetRequestDTO extends BaseRequestDTO {
     public void setRequestingPassword(String requestingPassword) {
         this.requestingPassword = requestingPassword;
     }
+
+    public Boolean getIsFromHandHeld() {
+        return isFromHandHeld;
+    }
+
+    public void setIsFromHandHeld(Boolean isFromHandHeld) {
+        this.isFromHandHeld = isFromHandHeld;
+    }
+
     
 }

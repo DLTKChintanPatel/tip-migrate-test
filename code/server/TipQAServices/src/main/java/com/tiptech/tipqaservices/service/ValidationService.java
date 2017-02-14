@@ -518,6 +518,7 @@ public class ValidationService {
         /** TODO!!!  How do we get Master Business Unit? */
         GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
 	
+
         resultPair = validateAssetEmployee(asset, gtType, toolType);
         if (!resultPair.isSuccessful) {
             return resultPair.message;
@@ -814,6 +815,7 @@ public class ValidationService {
         if(gtType == null){ 
             throw new Exception("No GT types available for the business unit "+ asset.getBusinessUnit() + " and "+"tool type " + toolType);
         }else{
+            if(asset.getIsFromHandHeld() == null || asset.getIsFromHandHeld() == false){
             if ("T".equals(gtType.getEmployeeValidateTrans())) {
                 acIds = validateLoginid(requesting, resultPair);
 
@@ -838,7 +840,8 @@ public class ValidationService {
                             resultPair.message = VALIDATE_PASSWORD;
                         }    
                     }    
-                }      
+                }  
+            }
         }
 
         return resultPair;

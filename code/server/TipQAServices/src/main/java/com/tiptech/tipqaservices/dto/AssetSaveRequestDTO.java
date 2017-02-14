@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.sql.Clob;
 
 /**
@@ -25,6 +26,7 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
     private String checkInComment;
     
     private String loginId;
+    private EnumTypes.ASSET_TRANSACTION_TYPE transactionType;
 
     public String getLocationCode() {
         return locationCode;
@@ -96,6 +98,14 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public EnumTypes.ASSET_TRANSACTION_TYPE getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(EnumTypes.ASSET_TRANSACTION_TYPE transactionType) {
+        this.transactionType = transactionType;
     }
 
 }

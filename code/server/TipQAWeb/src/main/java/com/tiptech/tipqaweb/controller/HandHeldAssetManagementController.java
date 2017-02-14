@@ -1,0 +1,150 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AssetRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
+import com.tiptech.tipqaservices.dto.HanHeldCheckInToolGetBUResponseDTO;
+import com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBURequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateIPRequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO;
+import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
+import com.tiptech.tipqaservices.service.HandHeldAssetManagementService;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class HandHeldAssetManagementController {
+    final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
+
+    @Autowired
+    HandHeldAssetManagementService handHeldAssetManagementService;
+    
+    @Autowired
+    private ServletContext context;
+    
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/updateLocations", method = RequestMethod.PUT)
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
+        HandHeldUpdateLocationAndCheckOutResponseDTO response;
+        try {
+             response = handHeldAssetManagementService.updateLocations(req , request.getRemoteHost(), context.getRealPath(""));
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/checkOutTools", method = RequestMethod.PUT)
+    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
+        HandHeldUpdateLocationAndCheckOutResponseDTO response;
+        try {
+             response = handHeldAssetManagementService.checkOutTools(req , request.getRemoteHost(), context.getRealPath(""));
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperation", method = RequestMethod.PUT)
+    public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
+        HandHeldToolUsageGetOperationResponseDTO response;
+        try {
+             response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req , request.getRemoteHost(), context.getRealPath(""));
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new HandHeldToolUsageGetOperationResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/handHeldToolUsageUpdateWO", method = RequestMethod.PUT)
+    public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(@RequestBody HandHeldToolUsageUpdateWORequestDTO req, HttpServletRequest request) {
+        HandHeldToolUsageUpdateWOResponseDTO response;
+        try {
+            response = handHeldAssetManagementService.updateAssetsUsageWO(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new HandHeldToolUsageUpdateWOResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/getBusinessUnitForCheckIn", method = RequestMethod.PUT)
+    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(@RequestBody HandHeldCheckInToolGetBURequestDTO req, HttpServletRequest request) {
+        HanHeldCheckInToolGetBUResponseDTO response;
+        try {
+             response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req , request.getRemoteHost(), context.getRealPath(""));
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new HanHeldCheckInToolGetBUResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn", method = RequestMethod.PUT)
+    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
+        AssetUsageIpSnResponseListDTO response;
+        try {
+             response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req , request.getRemoteHost(), context.getRealPath(""));
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetUsageIpSnResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/updateAssetsUsageIP", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody HandHeldToolUsageUpdateIPRequestDTO req, HttpServletRequest request) {
+        AssetSaveResponseDTO response;
+        try {
+            response = handHeldAssetManagementService.updateAssetsUsageIP(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+}
