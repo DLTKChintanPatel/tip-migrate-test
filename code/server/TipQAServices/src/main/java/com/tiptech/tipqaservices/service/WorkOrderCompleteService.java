@@ -129,7 +129,7 @@ public class WorkOrderCompleteService {
                 }        
                 if (configCount.longValue() < orderQty.longValue()) {
                     workOrderCompleteResponse.setCanClose("N");
-                    workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration and none is on file");
+                    workOrderCompleteResponse.getResults().add("The Part Number associated to the Work Order requires a Traceable Configuration whose quantity matches the Work Order quantity and none is on file");
                 }
             }
         }

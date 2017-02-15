@@ -301,13 +301,13 @@ public class ItemDAO extends BaseDAO {
         sb.append("and (R_STATUS = 'A')  ");
         sb.append("and (UL_PART_NUMBER = :UL_PART_NUMBER)  ");
         sb.append("and UL_SERIAL_NUMBER in (SELECT SERIALNUM  ");
-        sb.append("				from G_SERIAL_ASSIGN  ");
-        sb.append("				where BUSINESS_UNIT = :BUSINESS_UNIT  ");
-        sb.append("				and WORK_ORDER = :WORK_ORDER)  ");
-        sb.append("				and UL_SERIAL_NUMBER not in (Select SERIALNUM  ");
-        sb.append("                						from SN_TRANS_HIST  ");
-        sb.append("								where BUSINESS_UNIT = :BUSINESS_UNIT  ");
-        sb.append("								and OPERATION = :SCRAP_OPERATION) ");
+        sb.append("    from G_SERIAL_ASSIGN  ");
+        sb.append("    where BUSINESS_UNIT = :BUSINESS_UNIT  ");
+        sb.append("    and WORK_ORDER = :WORK_ORDER)  ");
+        sb.append("and UL_SERIAL_NUMBER not in (Select SERIALNUM  ");
+        sb.append("    from SN_TRANS_HIST  ");
+        sb.append("    where BUSINESS_UNIT = :BUSINESS_UNIT  ");
+        sb.append("    and OPERATION = :SCRAP_OPERATION) ");
 
         if (isConfigComplete.length() > 0) {
             sb.append("and (IS_CONFIG_COMPLETE = '" + isConfigComplete + "') ");
