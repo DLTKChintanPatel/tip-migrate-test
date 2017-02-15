@@ -147,7 +147,7 @@ public class NonconformanceListDAO extends BaseDAO{
         if (businessUnit != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append(" SELECT ");
+            sql.append("SELECT ");
             sql.append(" S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
             sql.append("    (SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
@@ -169,7 +169,8 @@ public class NonconformanceListDAO extends BaseDAO{
             sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
             sql.append("AND S.SN = :serialNumber \n");
             sql.append("AND N.NC_SERIALS = 'T' \n");
-            sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD')");
+            sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD') \n");
+            sql.append("AND T.ALLOW_MULTI_IP_POPULATE = 'T' \n");   //Only return nonconformances with NC types which allow multiple IPs.
             sql.append("ORDER BY N.NCSN \n");
 
             //Get current session and create query:
