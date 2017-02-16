@@ -1,6 +1,6 @@
-REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 1/25/17 by jpc.  
+REM build iframe app.js file and copy to source views folder for packaging in the WAR file.  Last updated 2/16/17 by jpc.  
 echo on
-Echo "TeamCity GE iFrame Build version 1/25/17."
+Echo "TeamCity GE iFrame Build version 2/16/17."
 cd iframe
 call npm install
 copy /Y .\src\client\app\app.js .\src\client\app\app.bak.js
@@ -25,13 +25,13 @@ type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
 
 REM Copy artifacts to java project and build. 
-rem copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views\
+rem copy /Y product\app.js ..\source\TipQABase\TipQAWebProficy`\src\main\webapp\views\
 rem FOR /F %%a in ('git rev-parse head') do set githash=%%a
 rem copy .\product\app.js .\product\temp.js
 rem echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.js
 rem type .\product\temp.js >> .\product\app.js
 rem del .\product\temp.js
-rem copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views
+rem copy /Y product\app.js ..\source\TipQABase\TipQAWebProficy\src\main\webapp\views
 REM powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''''\);', 'restServiceProvider.setBaseUrl(''http://localhost:8080'');' } | Set-Content .\src\client\app\app.js}"
 REM sed -i "s#restServiceProvider.setBaseUrl('');#restServiceProvider.setBaseUrl('http://localhost:8080');#" .\src\client\app\app.js
 rem cd ..\source\tipqabase
