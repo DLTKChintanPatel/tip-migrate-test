@@ -115,10 +115,10 @@
         </dependency> 
     </dependencies>   
     <modules>
-        <module>TipQAWeb</module>
         <module>TipQADataModel</module>
         <module>TipQAServices</module>
         <module>TipQAPortal</module>
+        <module>TipQAWebProficy</module>
     </modules>
     <build>
         <plugins>

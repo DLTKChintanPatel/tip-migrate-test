@@ -8,11 +8,11 @@
     </parent>
 
     <groupId>com.tiptech</groupId>
-    <artifactId>TipQAWeb</artifactId>
+    <artifactId>TipQAWebProficy</artifactId>
     <version>1.0.0</version>
     <packaging>war</packaging>
 
-    <name>TipQAWeb</name>
+    <name>TipQAWebProficy</name>
     <build>
         <finalName>
             ${project.artifactId}
