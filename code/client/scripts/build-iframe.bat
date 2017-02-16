@@ -18,7 +18,7 @@ copy .\product\app.js .\product\temp.js
 echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
-copy /Y product\app.js ..\source\TipQABase\TipQAWeb\src\main\webapp\views
+copy /Y product\app.js ..\source\TipQABase\TipQAWebProficy\src\main\webapp\views
 REM powershell -command "& {(Get-Content .\src\client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''''\);', 'restServiceProvider.setBaseUrl(''http://localhost:8080'');' } | Set-Content .\src\client\app\app.js}"
 REM sed -i "s#restServiceProvider.setBaseUrl('');#restServiceProvider.setBaseUrl('http://localhost:8080');#" .\src\client\app\app.js
 
