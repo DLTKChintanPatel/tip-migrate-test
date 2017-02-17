@@ -5,10 +5,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveRequestDTO;
@@ -28,6 +31,7 @@ import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -36,10 +40,12 @@ import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FilenameFilter;
+import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Properties;
+import javafx.beans.binding.Bindings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -64,8 +70,11 @@ public class HandHeldAssetManagementService {
     @Autowired
     private WorkOrderDAO workOrderDAO;
     
+    @Autowired
+    private GTransactionAuditDAO gTransactionAuditDAO;
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO  updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
@@ -77,7 +86,7 @@ public class HandHeldAssetManagementService {
         Boolean isLocationCodeValid;
         
         
-        if((loginUserObj.getMessage()).contains("Invalid")){
+        if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             updateLocationAndCheckOutResponseObj.setMessage("Invalid LoginId");
             updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return updateLocationAndCheckOutResponseObj;
@@ -94,7 +103,7 @@ public class HandHeldAssetManagementService {
             return updateLocationAndCheckOutResponseObj;
         }
         
-        List<AssetSaveRequestDTO> assetsInfoList = null;
+        List<AssetSaveRequestDTO> assetsInfoList = new ArrayList<>();
         AssetSaveRequestListDTO assetSaveListObj =  new AssetSaveRequestListDTO();
         for(String toolNum: req.getToolNumbers()){
             AssetRequestDTO assetRequestObj = new AssetRequestDTO();
@@ -106,7 +115,7 @@ public class HandHeldAssetManagementService {
             assetRequestObj.setBusinessUnit(businessUnit);
             AssetResponseDTO assetResponseObj;
             assetResponseObj = assetManagementService.getAsset(assetRequestObj);
-            if(assetResponseObj.getMessage() != null && !(assetResponseObj.getMessage()).isEmpty()){
+            if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                 updateLocationAndCheckOutResponseObj.setMessage(assetResponseObj.getMessage());
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
@@ -128,10 +137,22 @@ public class HandHeldAssetManagementService {
         AssetSaveResponseDTO assetSaveResponseObj;
         assetSaveResponseObj = assetManagementService.updateAssetLocations(assetSaveListObj);
         updateLocationAndCheckOutResponseObj.setIsAssetUpdated(assetSaveResponseObj.getIsAssetUpdated());
+        if(updateLocationAndCheckOutResponseObj.getIsAssetUpdated()){
+            GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+            gTransactionAuditObj.setLoginId(loginId);
+            gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
+            gTransactionAuditObj.setBusinessUnit(businessUnit);
+            gTransactionAuditObj.setTransactionType("UPDATE_LOCATION");
+            gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
+            gTransactionAuditObj.setMachine(remoteHost);
+            gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+            
+        }
         updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
         updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         return updateLocationAndCheckOutResponseObj;
-    
+        
     }
     
     public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
@@ -145,7 +166,7 @@ public class HandHeldAssetManagementService {
         String businessUnit,loginId;
         Boolean isLocationCodeValid;
         
-        if((loginUserObj.getMessage()).contains("Invalid")){
+        if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             updateLocationAndCheckOutResponseObj.setMessage("Invalid LoginId");
             updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return updateLocationAndCheckOutResponseObj;
@@ -162,7 +183,7 @@ public class HandHeldAssetManagementService {
             return updateLocationAndCheckOutResponseObj;
         }
         
-        List<AssetSaveRequestDTO> assetsInfoList = null;
+        List<AssetSaveRequestDTO> assetsInfoList = new ArrayList<>();
         AssetSaveRequestListDTO assetSaveListObj =  new AssetSaveRequestListDTO();
         for(String toolNum: req.getToolNumbers()){
             AssetRequestDTO assetRequestObj = new AssetRequestDTO();
@@ -174,7 +195,7 @@ public class HandHeldAssetManagementService {
             assetRequestObj.setBusinessUnit(businessUnit);
             AssetResponseDTO assetResponseObj;
             assetResponseObj = assetManagementService.getAsset(assetRequestObj);
-            if(assetResponseObj.getMessage() != null && !(assetResponseObj.getMessage()).isEmpty()){
+            if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                 updateLocationAndCheckOutResponseObj.setMessage(assetResponseObj.getMessage());
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
@@ -196,6 +217,18 @@ public class HandHeldAssetManagementService {
         AssetSaveResponseDTO assetSaveResponseObj;
         assetSaveResponseObj = assetManagementService.checkOutAssets(assetSaveListObj);
         updateLocationAndCheckOutResponseObj.setIsAssetUpdated(assetSaveResponseObj.getIsAssetUpdated());
+        if(updateLocationAndCheckOutResponseObj.getIsAssetUpdated()){
+            GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+            gTransactionAuditObj.setLoginId(loginId);
+            gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
+            gTransactionAuditObj.setBusinessUnit(businessUnit);
+            gTransactionAuditObj.setTransactionType("CHECK_OUT_TOOL");
+            gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
+            gTransactionAuditObj.setMachine(remoteHost);
+            gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+            
+        }
         updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
         updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         return updateLocationAndCheckOutResponseObj;
@@ -211,7 +244,7 @@ public class HandHeldAssetManagementService {
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         String businessUnit,loginId;
         
-        if((loginUserObj.getMessage()).contains("Invalid")){
+        if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             toolUsageGetOperationResponseObj.setMessage("Invalid LoginId");
             toolUsageGetOperationResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return toolUsageGetOperationResponseObj;
@@ -227,9 +260,9 @@ public class HandHeldAssetManagementService {
         return toolUsageGetOperationResponseObj;
      }
      
-     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req) throws Exception {
+     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost) throws Exception {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
-        List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = null;
+        List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
         for(String toolNum : req.getToolNumbers()){
             AssetRequestDTO assetRequestObj = new AssetRequestDTO();
@@ -241,7 +274,7 @@ public class HandHeldAssetManagementService {
             assetRequestObj.setIsFromHandHeld(true);
             AssetResponseDTO assetResponseObj;
             assetResponseObj = assetManagementService.getAsset(assetRequestObj);
-            if(assetResponseObj.getMessage() != null && !(assetResponseObj.getMessage()).isEmpty()){
+            if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                 toolUsageUpdateWO.setMessage(assetResponseObj.getMessage());
                 toolUsageUpdateWO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return toolUsageUpdateWO;
@@ -261,15 +294,27 @@ public class HandHeldAssetManagementService {
         assetUsageSaveRequestList.setAssetUsages(toolUsageInfoReqObj);
         AssetSaveResponseDTO assetSaveResponseObj = null;
         assetSaveResponseObj = assetManagementService.updateAssetUsageWOs(assetUsageSaveRequestList);
+        if(assetSaveResponseObj.getIsAssetUpdated()){
+            GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+            gTransactionAuditObj.setLoginId(req.getLoginId());
+            gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
+            gTransactionAuditObj.setBusinessUnit(req.getBusinessUnit());
+            gTransactionAuditObj.setTransactionType("USAGE_TOOL_WO");
+            gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
+            gTransactionAuditObj.setMachine(remoteHost);
+            gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+            
+        }
         toolUsageUpdateWO.setIsAssetUpdated(assetSaveResponseObj.getIsAssetUpdated());
         toolUsageUpdateWO.setMessage(assetSaveResponseObj.getMessage());
         toolUsageUpdateWO.setMessageType(assetSaveResponseObj.getMessageType());
         return toolUsageUpdateWO;
      }
      
-     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req) throws Exception {
+     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost) throws Exception {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
-        List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = null;
+        List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
         for(int i=0;i<req.getCritCodeList().size();i++){
             for(String toolNum : req.getToolNumbers()){
@@ -283,7 +328,7 @@ public class HandHeldAssetManagementService {
                     assetRequestObj.setIsFromHandHeld(true);
                     AssetResponseDTO assetResponseObj;
                     assetResponseObj = assetManagementService.getAsset(assetRequestObj);
-                    if(assetResponseObj.getMessage() != null && !(assetResponseObj.getMessage()).isEmpty()){
+                    if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                         assetSaveResponseObj.setMessage(assetResponseObj.getMessage());
                         assetSaveResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                         return assetSaveResponseObj;
@@ -310,7 +355,20 @@ public class HandHeldAssetManagementService {
         }
         assetUsageSaveRequestList.setAssetUsages(toolUsageInfoReqObj);
         
+        
         assetSaveResponseObj = assetManagementService.updateAssetUsageIPs(assetUsageSaveRequestList);
+         if(assetSaveResponseObj.getIsAssetUpdated()){
+            GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+            gTransactionAuditObj.setLoginId(req.getLoginId());
+            gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
+            gTransactionAuditObj.setBusinessUnit(req.getBusinessUnit());
+            gTransactionAuditObj.setTransactionType("USAGE_TOOL_IP");
+            gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
+            gTransactionAuditObj.setMachine(remoteHost);
+            gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+            
+        }
         return assetSaveResponseObj;
      }
      
@@ -324,7 +382,7 @@ public class HandHeldAssetManagementService {
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         String businessUnit,loginId;
         
-        if((loginUserObj.getMessage()).contains("Invalid")){
+        if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             getBuRequestObj.setMessage("Invalid LoginId");
             getBuRequestObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return getBuRequestObj;
@@ -350,7 +408,7 @@ public class HandHeldAssetManagementService {
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         String businessUnit,loginId;
         
-        if((loginUserObj.getMessage()).contains("Invalid")){
+        if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             toolUsageOperationAndIpSnResponseListObj.setMessage("Invalid LoginId");
             toolUsageOperationAndIpSnResponseListObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return toolUsageOperationAndIpSnResponseListObj;
@@ -360,6 +418,11 @@ public class HandHeldAssetManagementService {
         loginId = loginUserObj.getLoginId();
         
         HandHeldToolUsageGetOperationResponseDTO toolUsageGetOperationResponseObj = getAssetUsageOperations(req.getWorkOrder(), businessUnit, req.getStepOrder());
+        if(!StringHelper.isNullorEmpty(toolUsageGetOperationResponseObj.getMessage())){
+            toolUsageOperationAndIpSnResponseListObj.setMessage(toolUsageGetOperationResponseObj.getMessage());
+            toolUsageOperationAndIpSnResponseListObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return toolUsageOperationAndIpSnResponseListObj;
+        }
         AssetUsageIpSnRequestDTO assetIpSnRequestObj = new AssetUsageIpSnRequestDTO();
         assetIpSnRequestObj.setBusinessUnit(businessUnit);
         assetIpSnRequestObj.setOperationCode(toolUsageGetOperationResponseObj.getOperationCode());
@@ -430,15 +493,22 @@ public class HandHeldAssetManagementService {
         
         String originalLoginId = (req.getLoginId()).substring(Integer.parseInt(value));
         req.setLoginId(originalLoginId);
-        loginResponseObj = userService.login(req, false, "IFRAME", absoluteContexPath);
+        loginResponseObj = userService.login(req, false, "MINI_ASSET", absoluteContexPath);
         
         return loginResponseObj;
     }
             
     private Boolean validateLocationCode(LocationCodeRequestDTO req, String locationCode){
         LocationCodeResponseListDTO locationCodeList;
+        Boolean isValid = false;
         locationCodeList = locationService.getLocationCodes(req);
-        return (locationCodeList.getLocationCodes()).contains(locationCode);
+        for(LocationCodeResponseDTO tempObj : locationCodeList.getLocationCodes()){
+            if(tempObj.getLocateCode().equals(locationCode)){
+                isValid = true;
+                break;
+            }
+        }
+        return isValid;
     }
             
 }

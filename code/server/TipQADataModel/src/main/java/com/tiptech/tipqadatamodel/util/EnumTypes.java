@@ -15,4 +15,13 @@ public final class EnumTypes {
         CHECK_OUT_EMPLOYEE,
         CHECK_OUT_SUUPLIER
     };
+    
+    public static enum HANDHELD_ASSET_TRANSACTION_TYPE {
+        NONE,
+        TOOL_CHECK_IN,
+        TOOL_CHECK_OUT,
+        UPDATE_LOCATION,
+        TOOL_USAGE_IP,
+        TOOL_USAGE_WO
+    };
 }

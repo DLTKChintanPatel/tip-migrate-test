@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -59,6 +60,9 @@ public class UserService {
 
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private LicenseDAO licenseDAO;
 
     @Autowired
     private UserDAO userDAO;
@@ -96,7 +100,7 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String sfsAuthString, String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
@@ -153,8 +157,8 @@ public class UserService {
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         } else {
-            if (!sfsAuthString.equals("SFS_AUTHENTICATED")) {    //will be called only when SFS Tip Authentication used
-                if(sfsAuthString.equals("SFS")){               //will not evaluate password during iframe login
+            if (!appAuthentication.equals("SFS_AUTHENTICATED")) {    //will be called only when SFS Tip Authentication used
+                if(appAuthentication.equals("SFS")){               //will not evaluate password during iframe login
                    if (!validate(loginId, password, acIds)) {
                         System.out.println("Validating password");
                         userLoginResponseDTO.setLoginId(loginId);
@@ -188,7 +192,13 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("SFS");  //For iFrame, pbly we can set to WEB for now
+         //For iFrame, pbly we can set to WEB for now
+        if(appAuthentication.equals("MINI_ASSET")){
+            licenseRequestDTO.setModuleId("WEB");
+        }
+        else{
+            licenseRequestDTO.setModuleId("SFS"); 
+        }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
@@ -200,6 +210,15 @@ public class UserService {
             userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
             logger.debug("License response message: " + resp);
             return userLoginResponseDTO;
+        }
+        else{
+            if(!appAuthentication.equals("MINI_ASSET")){
+                if (!licenseDAO.syncAudit(licenseRequestDTO.getClient(), licenseRequestDTO.getModuleId(), licenseRequestDTO.getLoginId(), licenseRequestDTO.getBusinessUnit(), licenseRequestDTO.getIsLogout())) {
+                userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                userLoginResponseDTO.setMessage(String.format("Error on sync up GAudit"));
+                return userLoginResponseDTO;
+            }
+        }
         }
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);

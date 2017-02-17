@@ -120,7 +120,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkInAssets(req);
+             response = assetManagementService.checkInAssets(req , null , null);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
