@@ -35,8 +35,9 @@ class AssetUsageIPController extends AssetManagementController {
 
         this.activate();
 
-        $(document).delegate('#stepOrderField', 'keydown', (e) => {
+        $('#stepOrderFieldIP').on('keydown', (e) => {
         var keyCode = e.keyCode || e.which;
+        
         if (keyCode == 9 || keyCode == 13) {
             e.preventDefault();
             // alert("tabed");
@@ -48,7 +49,7 @@ class AssetUsageIPController extends AssetManagementController {
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
-            if(elementIdNumber >= 5){
+            if(elementIdNumber >= 1){
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
@@ -115,20 +116,7 @@ class AssetUsageIPController extends AssetManagementController {
         this.saveAssets();
     };
     
-    
-    clickMinus() {
-        let rowData = gridGetSelectedRowsData(this.gridContainer);
 
-        let rowAssetName = rowData.toolNum; 
-
-        this.removeAsset(rowAssetName); 
-    };
-    
-    addAsset(anAsset) {
-        let lengthOfAssets = this.assets.push(anAsset);
-
-        this.gridIndex = lengthOfAssets - 1;
-    };
     
     removeAsset(anAssetName) {
         this.assets = this.assets.filter(function(ary){return ary.toolNum !== anAssetName});

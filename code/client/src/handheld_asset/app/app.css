@@ -6550,19 +6550,25 @@ button.close {
 
 /* AssetUpdateLocation   */
 .scrollable-div{
-  height:342px;
+  height:307px;
+  margin: 20 10;
+  overflow-y: scroll;
+}
+
+.scrollable-div-WO{
+  height:207px;
   margin: 20 10;
   overflow-y: scroll;
 }
 
 .scrollable-div-ip{
-  height:190px;
+  height:80px;
   margin: 20 10;
   overflow-y: scroll;
 }
 
 .scrollable-div-checkin{
-  height:204px;
+  height:83px;
   margin: 20 10;
   overflow-y: scroll;
 }
@@ -6596,6 +6602,11 @@ button.close {
 .scrollable-div-ip input{
   height:27px !important;
 }
+
+.scrollable-div-checkin input{
+  height:27px !important;
+}
+
 
 .input-heights-tool-details{
   height:22px !important;

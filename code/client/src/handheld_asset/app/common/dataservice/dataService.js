@@ -337,7 +337,7 @@ class DataService {
     }
 
     getHandHeldToolUsageOperation(request){
-        return this.doPut('HandHeldAssetManagement/checkOutTools', request);
+        return this.doPut('HandHeldAssetManagement/getHandHeldToolUsageOperation', request);
     }
 
     handHeldUpdateAssetsUsageWO(request){
@@ -349,19 +349,16 @@ class DataService {
     }
 
     handHeldUpdateAssetsUsageIP(request){
-        return this.doPut('HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn', request);
+        return this.doPut('HandHeldAssetManagement/updateAssetsUsageIP', request);
     }
 
     getBusinessUnitForCheckIn(request){
         return this.doPut('HandHeldAssetManagement/getBusinessUnitForCheckIn', request);
     }
 
-
-    getUserFromServer(){
-        return this.doPut('HandHeldAssetManagement/updateAssetsUsageIP',request);
+    handHeldAssetCheckIn(request){
+        return this.doPut('HandHeldAssetManagement/checkInAssets', request);
     }
-
-
 
     springLogout(){
         return this.doPut('j_spring_security_logout',{});

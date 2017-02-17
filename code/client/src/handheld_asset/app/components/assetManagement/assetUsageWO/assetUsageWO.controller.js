@@ -23,25 +23,43 @@ class AssetUsageWOController extends AssetManagementController {
         this.loginId = '';
         this.workOrder = '';
         this.stepOrder = '';
-        this.stepOrderSub = 'a';
-        this.operationCode = 'a';
+        this.stepOrderSub = '';
+        this.operationCode = '';
         this.userMessage = "";
         this.toolNumbers = [];
 
-        $(document).delegate('#stepOrderField', 'keydown', (e) => {
+        $('#stepOrderFieldWO').on('keydown', (e) => {
         var keyCode = e.keyCode || e.which;
         if (keyCode == 9 || keyCode == 13) {
             e.preventDefault();
             // alert("tabed");
-            this.getHandHeldToolUsageOperation();
-        }
+            // this.getHandHeldToolUsageOperation();
+            let operationRequest = {
+                loginId: this.loginId,
+                workOrder: angular.uppercase(this.workOrder),
+                stepOrder: this.stepOrder
+            };
+
+        this.assetUsageWOService.getHandHeldToolUsageOperations(operationRequest).then(data => {
+                if (data) {
+                    if ((data.message) && data.message !== "") {
+                        this.showMessage(data.message);
+                    } else {
+                        this.operationCode = data.operationCode;
+                        this.loginId = data.loginId;
+                        this.businessUnit = data.businessUnit;
+                        this.stepOrderSub = data.stepOrderSub;
+                    };
+                }
+            });
+          }
         });
 
          $("#toolList").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
-            if(elementIdNumber >= 8){
+            if(elementIdNumber >= 4){
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
@@ -49,6 +67,12 @@ class AssetUsageWOController extends AssetManagementController {
                 }
             }
         });
+
+
+        this.getHandHeldToolUsageOperation = () => {
+        
+        
+    };
     };
 
     validateWorkOrder() {
@@ -165,27 +189,7 @@ submitToolInfo() {
             }
         };
 
-getHandHeldToolUsageOperation() {
-        
-        let operationRequest = {
-                loginId: this.loginId,
-                workOrder: angular.uppercase(this.workOrder),
-                stepOrder: this.stepOrder
-            };
 
-        this.assetUsageWOService.getHandHeldToolUsageOperation(operationRequest).then(data => {
-            if (data) {
-                if ((data.message) && data.message !== "") {
-                    this.showMessage(data.message);
-                } else {
-                    this.operationCode = data.operationCode;
-                    this.loginId = data.loginId;
-                    this.businessUnit = data.businessUnit;
-                    this.stepOrderSub = data.stepOrderSub;
-                };
-            }
-        });
-    };
 
     activate() {
         $('#changeBU').attr('disabled',false);
