@@ -5,9 +5,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
@@ -56,6 +58,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import java.net.InetAddress;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -98,6 +101,9 @@ public class AssetManagementService {
     @Autowired
     private InspectionDAO inspectionDAO;
     
+    @Autowired
+    private GTransactionAuditDAO gTransactionAuditDAO;
+
     @Autowired
     private IpToolUsageService ipToolUsageService;
     
@@ -197,15 +203,34 @@ public class AssetManagementService {
         return assetSave;
     }
 				
-    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req) throws Exception {
+    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req , String calledFrom, String remoteHost) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
+        String loginId, businessUnit;
+        loginId = req.getSaveRequests().get(0).getLoginId();
+        businessUnit = req.getSaveRequests().get(0).getBusinessUnit();
         for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
             checkInAsset(asset);
 	}
         
         /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
-        assetSave.setIsAssetUpdated(Boolean.TRUE);
         
+        assetSave.setIsAssetUpdated(Boolean.TRUE);
+        if(assetSave.getIsAssetUpdated() && !StringHelper.isNullorEmpty(calledFrom)){
+            if(calledFrom.equals("HANDHELD_ASSET")){
+                GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+                gTransactionAuditObj.setLoginId(loginId);
+                gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
+                gTransactionAuditObj.setBusinessUnit(businessUnit);
+                gTransactionAuditObj.setTransactionType("TOOL_CHECK_IN");
+                gTransactionAuditObj.setTransactionQuantity(req.getSaveRequests().size());
+                gTransactionAuditObj.setMachine(remoteHost);
+                gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                if(!isInsertedInGTransactionAudit) {
+                    assetSave.setMessage("Entry in G Transaction Audit is Unsucessful");
+                }
+            }
+        }
         return assetSave;
     }
 				

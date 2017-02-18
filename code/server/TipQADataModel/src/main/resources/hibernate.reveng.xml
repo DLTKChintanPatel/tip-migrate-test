@@ -841,4 +841,5 @@
   <table-filter match-name="IP_MEMO_TEXT"/>
   <table-filter match-name="NC_DETAIL_POP9"/>
   <table-filter match-name="GT_TOOL_CRITICALITY"/>
+  <table-filter match-name="G_TRANSACTION_AUDIT"/>
 </hibernate-reverse-engineering>

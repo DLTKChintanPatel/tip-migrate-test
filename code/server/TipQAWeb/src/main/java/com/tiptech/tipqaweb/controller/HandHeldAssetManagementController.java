@@ -7,6 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
 import com.tiptech.tipqaservices.dto.HanHeldCheckInToolGetBUResponseDTO;
@@ -18,7 +19,9 @@ import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
+import com.tiptech.tipqaservices.service.AssetManagementService;
 import com.tiptech.tipqaservices.service.HandHeldAssetManagementService;
+import static com.tiptech.tipqaweb.controller.AssetManagementController.logger;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -27,16 +30,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  *
  * @author Dhaivat
  */
+@RestController
 public class HandHeldAssetManagementController {
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
 
     @Autowired
     HandHeldAssetManagementService handHeldAssetManagementService;
+    
+    @Autowired
+    AssetManagementService assetManagementService;
     
     @Autowired
     private ServletContext context;
@@ -91,7 +99,7 @@ public class HandHeldAssetManagementController {
     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(@RequestBody HandHeldToolUsageUpdateWORequestDTO req, HttpServletRequest request) {
         HandHeldToolUsageUpdateWOResponseDTO response;
         try {
-            response = handHeldAssetManagementService.updateAssetsUsageWO(req);
+            response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost());
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldToolUsageUpdateWOResponseDTO();
@@ -118,6 +126,21 @@ public class HandHeldAssetManagementController {
         return response;
     }
     
+    @RequestMapping(value = "/HandHeldAssetManagement/checkInAssets", method = RequestMethod.PUT)
+    public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
+        AssetSaveResponseDTO response = null;
+        try {
+             response = assetManagementService.checkInAssets(req, "HANDHELD_ASSET", request.getRemoteHost());
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn", method = RequestMethod.PUT)
     public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
         AssetUsageIpSnResponseListDTO response;
@@ -137,7 +160,7 @@ public class HandHeldAssetManagementController {
     public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody HandHeldToolUsageUpdateIPRequestDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response;
         try {
-            response = handHeldAssetManagementService.updateAssetsUsageIP(req);
+            response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost());
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
