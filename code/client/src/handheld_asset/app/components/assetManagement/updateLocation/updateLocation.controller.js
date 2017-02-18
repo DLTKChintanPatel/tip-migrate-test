@@ -27,7 +27,7 @@ class UpdateLocationController extends AssetManagementController {
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
-            if(elementIdNumber >= 8){
+            if(elementIdNumber >= 7){
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
@@ -41,6 +41,7 @@ class UpdateLocationController extends AssetManagementController {
     };
 
     submitToolInfo(){
+            this.toolNumbers = [];
             let numberOfTools = $("#toolList input").length;
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
@@ -55,7 +56,7 @@ class UpdateLocationController extends AssetManagementController {
             }
             else{
                 let updateLocatinObject = {
-                    loginid : this.loginId,
+                    loginId : this.loginId,
                     locationCode: this.locationCode,
                     toolNumbers: this.toolNumbers
                 }

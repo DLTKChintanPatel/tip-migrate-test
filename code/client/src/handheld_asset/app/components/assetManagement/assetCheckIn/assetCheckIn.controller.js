@@ -82,7 +82,7 @@ class AssetCheckInController extends AssetManagementController {
     addInputElement(elementIdNumber){
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
-            if(elementIdNumber >= 4){              
+            if(elementIdNumber >= 1){              
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
                     this.maxElementId = temp;

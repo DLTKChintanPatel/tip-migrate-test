@@ -96,6 +96,10 @@ class AssetCheckInService
         return this.dataService.checkInAssets(qryParms).then(result => result.data);
     }
 
+    handHeldAssetCheckIn(qryParms) {
+        return this.dataService.handHeldAssetCheckIn(qryParms).then(result => result.data);
+    }
+
     static factory (dataService) {
         return new AssetCheckInService(dataService);
     }

@@ -95,7 +95,7 @@ class AssetUsageWOService
             ];
     }
 
-    getHandHeldToolUsageOperation(qryParms) {
+    getHandHeldToolUsageOperations(qryParms) {
         return this.dataService.getHandHeldToolUsageOperation(qryParms).then(result => result.data);
     }
     

@@ -28,7 +28,7 @@ class AssetCheckOutController extends AssetManagementController {
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
-            if(elementIdNumber >= 8){
+            if(elementIdNumber >= 7){
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
@@ -55,7 +55,7 @@ class AssetCheckOutController extends AssetManagementController {
             }
             else{
                 let checkOutToolObject = {
-                    loginid : this.loginId,
+                    loginId : this.loginId,
                     locationCode: this.locationCode,
                     toolNumbers: this.toolNumbers
                 }

@@ -1,4 +1,4 @@
-<div class="container-fluid form-group" style="height:600px;padding:0">
+<div class="container-fluid form-group" style="padding:0">
     <div class="row ">
         <div class="col-xs-12">
              <h4 style="margin:0">Tool Usage - Work Order</h3>   
@@ -17,20 +17,20 @@
     </div> 
     <div class="row common-margin">
         <div class="col-xs-8">
-            <input placeholder="Scan Step Order" class="form-control" id="stepOrderField" ng-model="vm.stepOrder" ng-disabled="vm.loginId =='' || vm.workOrder ==''">
+            <input placeholder="Scan Step Order" class="form-control" id="stepOrderFieldWO" ng-model="vm.stepOrder" ng-disabled="vm.loginId =='' || vm.workOrder ==''">
         </div> 
     </div> 
     <div class="row common-margin">
         <div class="col-xs-6">
             <label for="txtOperationCode" class='input-sm' ng-class="" style="width: 120px;padding:0;height:10px">Operation Code</label>
-            <input placeholder="" class="form-control" id="operationCodeField" ng-model="vm.operationCode" ng-readonly="true">
+            <input placeholder="" class="form-control" id="operationCodeFieldWO" ng-model="vm.operationCode" ng-readonly="true">
         </div>
         <div class="col-xs-6">
             <label for="txtSubStepOrder" class='input-sm' ng-class="" style="width: 120px;padding:0;height:10px">Sub Step Order</label>
-            <input placeholder="" class="form-control" id="stepOrderSubField" ng-model="vm.stepOrderSub" ng-readonly="true">
+            <input placeholder="" class="form-control" id="stepOrderSubFieldWO" ng-model="vm.stepOrderSub" ng-readonly="true">
         </div> 
     </div>
-    <div id="toolList" class="scrollable-div common-margin">
+    <div id="toolList" class="scrollable-div-WO common-margin">
         <fieldset ng-disabled="vm.stepOrderSub == '' || vm.operationCode == ''">
             <input placeholder="Scan Tool 1" id="tool1" class="form-control placeholder-center" >
             <input placeholder="Scan Tool 2" id="tool2" class="form-control placeholder-center" >
@@ -38,10 +38,6 @@
             <input placeholder="Scan Tool 4" id="tool4" class="form-control placeholder-center" >
             <input placeholder="Scan Tool 5" id="tool5" class="form-control placeholder-center" >
             <input placeholder="Scan Tool 6" id="tool6" class="form-control placeholder-center" >
-            <input placeholder="Scan Tool 7" id="tool7" class="form-control placeholder-center" >
-            <input placeholder="Scan Tool 8" id="tool8" class="form-control placeholder-center" >
-            <input placeholder="Scan Tool 9" id="tool9" class="form-control placeholder-center" >
-            <input placeholder="Scan Tool 10" id="tool10" class="form-control placeholder-center">
         </fieldset>
     </div>
     <div class="row button-position" style="margin-top:10px">
