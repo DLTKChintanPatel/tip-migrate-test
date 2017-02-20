@@ -36,7 +36,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Dhaivat
  */
-@RestController
+@RestController(value = "HandHeldAssetManagementController")
 public class HandHeldAssetManagementController {
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
 

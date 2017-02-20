@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author mob
  */
 
-@RestController
+@RestController(value = "AssetManagementController")
 public class AssetManagementController {
     
     final static Logger logger = LogManager.getLogger(AssetManagementController.class);
