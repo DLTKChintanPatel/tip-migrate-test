@@ -4,7 +4,7 @@
             <label for="">Nonconformance Disposition Manager</label>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()">Audit Trail</button>
         </div>
-        <div class="col-xs-3">
+        <div class="col-xs-4">
             <button class="btn btn-default btn" type="submit" ng-click="vm.saveButtonClick()">Save</button>
             <button class="btn btn-default btn" type="submit" ng-click="vm.processClick()" ng-disabled="vm.dispositionManagerIsIncomplete || vm.recordIsViewOnly">Process</button>
         </div>                
@@ -21,6 +21,7 @@
             </select>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-click="vm.addLetterButtonClick()">Add Letter</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-click="vm.addDispositionButtonClick()">Add Disposition</button>
+            <button class="btn btn-default btn" type="submit" ng-click="vm.navigateBackToNcClosure()" ng-show="vm.isNcClosureButtonVisible">NC Closure</button>
         </div>                
     </div>
     <br>

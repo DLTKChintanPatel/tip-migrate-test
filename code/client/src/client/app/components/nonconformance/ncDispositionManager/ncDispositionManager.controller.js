@@ -81,6 +81,7 @@ class NcDispositionManagerController extends NonConformanceController {
             viewingDoc: false
         };
 
+        this.this.isNcClosureButtonVisible =  false;
         this.ncDispositionManagerService = NCDispositionManagerService;
         this.gridConfiguration = null;
         this.gridConfigurationAuditTrail = null;
@@ -96,7 +97,10 @@ class NcDispositionManagerController extends NonConformanceController {
         this.ncDispositionManagerData = {};
 
         this.isRowUpdated = false;
-
+        if($state.previousState.name == 'app.nonconformance.ncclosure'){
+            this.recordIsViewOnly = true;
+            this.isNcClosureButtonVisible =  true;
+        }
         if ($state.params.nonconformanceListDto) {
             this.ncParam = $stateParams.nonconformanceListDto;
             this.ncnumber = this.ncParam.ncnumber || '';
@@ -221,6 +225,10 @@ class NcDispositionManagerController extends NonConformanceController {
 
     clickHideError(){
         angular.element('#errorMess').modal('hide');
+    }
+
+    navigateBackToNcClosure(){
+        this.navigateToClosure($state.params.nonconformanceListDto, null);
     }
 
     getNCData(data) {
