@@ -81,6 +81,7 @@ class NcDispositionManagerController extends NonConformanceController {
             viewingDoc: false
         };
 
+        this.$state = $state;
         this.isNcClosureButtonVisible =  false;
         this.ncDispositionManagerService = NCDispositionManagerService;
         this.gridConfiguration = null;
@@ -228,7 +229,7 @@ class NcDispositionManagerController extends NonConformanceController {
     }
 
     navigateBackToNcClosure(){
-        this.navigateToClosure($state.params.nonconformanceListDto, null);
+        this.navigateToClosure(this.$state.params.nonconformanceListDto, null);
     }
 
     getNCData(data) {
