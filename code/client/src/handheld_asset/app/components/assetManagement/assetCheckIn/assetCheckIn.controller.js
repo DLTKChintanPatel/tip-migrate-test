@@ -71,7 +71,7 @@ class AssetCheckInController extends AssetManagementController {
             }
         });
 
-        $("#toolList").delegate("input", "change", function(e){
+        $("#toolListCheckIn").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
             e.preventDefault();
             this.addInputElement(elementIdNumber);
@@ -86,7 +86,7 @@ class AssetCheckInController extends AssetManagementController {
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
                     this.maxElementId = temp;
-                    $("#toolList").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListCheckIn").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
                 }
             }
     }
@@ -301,7 +301,7 @@ class AssetCheckInController extends AssetManagementController {
     
     submitToolInfo() {
             let saveReq = {saveRequests: []};
-            let numberOfTools = $("#toolList input").length;
+            let numberOfTools = $("#toolListCheckIn input").length;
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){

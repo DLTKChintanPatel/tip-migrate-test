@@ -45,7 +45,7 @@ class AssetUsageIPController extends AssetManagementController {
         }
         });
 
-         $("#toolList").delegate("input", "change", function(e){
+         $("#toolListIP").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
@@ -53,12 +53,28 @@ class AssetUsageIPController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolList").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListIP").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
                 }
             }
         });
     };
     
+    initVars(){
+        this.workOrder = '';
+        this.stepOrder = '';
+        this.opereationCode = '';
+        this.stepOrderSub = '';
+        this.toolNumbers =[];
+
+        this.criteriaMap = {};
+        this.selectedCriteria = [];
+        this.criteria = []; 
+
+        this.ipsn = '';
+        this.ipsns = [];
+
+        this.userMessage = "";
+    }
 
     getHandHeldToolUsageOperationAndIpSn() {
         
@@ -123,7 +139,8 @@ class AssetUsageIPController extends AssetManagementController {
     };
     
     submitToolInfo() {
-            let numberOfTools = $("#toolList input").length;
+            this.toolNumbers = [];
+            let numberOfTools = $("#toolListIP input").length;
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){

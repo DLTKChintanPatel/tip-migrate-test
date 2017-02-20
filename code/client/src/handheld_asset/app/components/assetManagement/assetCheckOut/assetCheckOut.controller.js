@@ -24,7 +24,7 @@ class AssetCheckOutController extends AssetManagementController {
         this.isSubmitDisable = true;  
         var self = this; 
         $("#submitButton").prop("disabled",true);
-        $("#toolList").delegate("input", "change", function(e){
+        $("#toolListCheckOut").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
@@ -32,7 +32,7 @@ class AssetCheckOutController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolList").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListCheckOut").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
                 }
             }
         });
@@ -41,7 +41,7 @@ class AssetCheckOutController extends AssetManagementController {
     
     submitToolInfo(){
             this.toolNumbers = [];
-            let numberOfTools = $("#toolList input").length;
+            let numberOfTools = $("#toolListCheckOut input").length;
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){

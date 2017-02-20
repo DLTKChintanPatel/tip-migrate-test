@@ -55,7 +55,7 @@ class AssetUsageWOController extends AssetManagementController {
           }
         });
 
-         $("#toolList").delegate("input", "change", function(e){
+         $("#toolListWO").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
@@ -63,7 +63,7 @@ class AssetUsageWOController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolList").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListWO").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
                 }
             }
         });
@@ -74,6 +74,15 @@ class AssetUsageWOController extends AssetManagementController {
         
     };
     };
+
+    initVars(){
+        this.workOrder = '';
+        this.stepOrder = '';
+        this.stepOrderSub = '';
+        this.operationCode = '';
+        this.userMessage = "";
+        this.toolNumbers = [];
+    }
 
     validateWorkOrder() {
         if (this.workOrder === "") {
@@ -152,7 +161,8 @@ class AssetUsageWOController extends AssetManagementController {
     
     
 submitToolInfo() {
-            let numberOfTools = $("#toolList input").length;
+            this.toolNumbers = [];
+            let numberOfTools = $("#toolListWO input").length;
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
