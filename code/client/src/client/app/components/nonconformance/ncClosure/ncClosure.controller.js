@@ -90,10 +90,7 @@ class NcClosureController extends NonConformanceController {
 
         // if an ncList is passed in than shove that into the domain
         if ($state.params.nonconformanceListDto) {
-            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
-             if ($state.params.nonconformanceListDto.activateDispositionManager == 'T') {
-                 this.isDmActive = true;
-             }         
+            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);      
         }
         if (!this.taskPlanComplete) {
             // TODO determine if this should get pushed into the domain
@@ -102,6 +99,9 @@ class NcClosureController extends NonConformanceController {
         if (!this.domain.nonconformanceListDto) {
             $log.error("ncList is missing from the state params. Can't load page");
             this.navigateToList();
+        }
+        if(this.domain.nonconformanceListDto.activateDispositionManager == 'T'){
+            this.isDmActive = true;
         }
 
         this.currentLineLetter = null;
