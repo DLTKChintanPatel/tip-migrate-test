@@ -81,7 +81,7 @@ class NcDispositionManagerController extends NonConformanceController {
             viewingDoc: false
         };
 
-        this.this.isNcClosureButtonVisible =  false;
+        this.isNcClosureButtonVisible =  false;
         this.ncDispositionManagerService = NCDispositionManagerService;
         this.gridConfiguration = null;
         this.gridConfigurationAuditTrail = null;
