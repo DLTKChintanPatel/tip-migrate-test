@@ -31,6 +31,6 @@ del .\product\temp.js
 del .\product\app.min.js
 
 REM Copy artifacts to java project and build. *** Please modify for your GIT folder names if you want to copy the app.js output to the source java folder. 
-REM copy /Y product\handheld_asset.app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\handheldasset\"
-REM copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\handheldasset\styles\"
+copy /Y product\handheld_asset.app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\handheldasset\"
+copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\handheldasset\styles\"
 
