@@ -194,7 +194,7 @@ public class UserService {
         licenseRequestDTO.setBusinessUnit(businessUnitName);
          //For iFrame, pbly we can set to WEB for now
         if(appAuthentication.equals("MINI_ASSET")){
-            licenseRequestDTO.setModuleId("WEB");
+            licenseRequestDTO.setModuleId("MINI_ASSET");
         }
         else{
             licenseRequestDTO.setModuleId("SFS"); 

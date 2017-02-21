@@ -22,7 +22,7 @@
       </column>
     </property>
     <property name="moduleid" type="string">
-      <column length="3" name="MODULEID">
+      <column length="20" name="MODULEID">
         <comment>Module Name. Used for internal version checking and sorting</comment>
       </column>
     </property>
@@ -56,7 +56,7 @@
       <column length="7" name="LAST_PING_TIME"/>
     </property>
     <property name="modulefrom" type="string">
-      <column length="3" name="MODULEFROM">
+      <column length="20" name="MODULEFROM">
         <comment>Used to record which module AqSys is being called from.</comment>
       </column>
     </property>
