@@ -151,6 +151,7 @@ class NcDispositionManagerController extends NonConformanceController {
                 }
             });
         }
+        
         if (!this.ncParam && !this.ncData) {
             $log.error("ncList and ncData are missing from the state params. Can't load page");
             this.navigateToList();
@@ -674,7 +675,7 @@ class NcDispositionManagerController extends NonConformanceController {
         if (this.vm.currentRowIsReadOnly) {
             e.cancel = true;
         } else {
-            if (this.vm.ncStatus === 'WD' && !this.vm.recordIsViewOnly) {
+            if (this.ncStatus === 'WD' && !this.recordIsViewOnly) {
                 if (e.column.dataField === 'inspectionCompleteBool' && e.data.inspectionCompleteIsEditable) {
                     e.cancel = false;
                 }
@@ -724,14 +725,14 @@ class NcDispositionManagerController extends NonConformanceController {
             return;
         }
 
-        if ((dataField == 'actionCompleteBool' && !data.actionCompleteIsEditable) || this.vm.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
+        if ((dataField == 'actionCompleteBool' && !data.actionCompleteIsEditable) || this.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
             $log.info('action complete checkbox is NOT editable');
             return;
         } else {
             $log.info('action complete checkbox is are editable');
         }
 
-        if ((dataField == 'inspectionCompleteBool' && !data.inspectionCompleteIsEditable) || this.vm.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
+        if ((dataField == 'inspectionCompleteBool' && !data.inspectionCompleteIsEditable) || this.recordIsViewOnly || this.vm.currentRowIsReadOnly) {
             $log.info('inspection complete checkbox is NOT editable');
             return;
         } else {
