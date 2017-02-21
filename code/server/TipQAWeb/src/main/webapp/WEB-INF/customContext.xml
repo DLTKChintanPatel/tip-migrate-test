@@ -323,10 +323,7 @@
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
-        <security:intercept-url pattern="/AssetManagement/getGtToolCriticalities" access="permitAll"/>
-        <security:intercept-url pattern="/AssetManagement/getGtStatuses" access="permitAll"/>
-        <security:intercept-url pattern="/AssetManagement/getStockRoomLocations" access="permitAll"/>
-        <security:intercept-url pattern="/AssetManagement/checkInAssets" access="permitAll"/>
+        <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>
