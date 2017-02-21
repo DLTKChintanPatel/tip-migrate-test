@@ -206,7 +206,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("WEB");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId("IFRAME");  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
@@ -374,7 +374,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("WEB");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId("IFRAME");  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
