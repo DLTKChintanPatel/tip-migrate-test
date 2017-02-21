@@ -227,7 +227,7 @@ class UpdateLocationController extends AssetManagementController {
         //let businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
 
 
-        $("#loginId").focus(); 
+        $("#loginIdUpdateLocation").focus(); 
     };
 
     
@@ -242,7 +242,7 @@ class UpdateLocationController extends AssetManagementController {
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
         this.userMessage = "";
-        $('#loginId').focus();
+        $('#loginIdUpdateLocation').focus();
         
         
     };

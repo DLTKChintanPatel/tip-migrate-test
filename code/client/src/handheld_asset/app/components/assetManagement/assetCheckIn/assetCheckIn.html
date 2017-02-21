@@ -5,14 +5,14 @@
             <hr>
         </div>
     </div>
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-12">
-            <input placeholder="Scan Badge" class="form-control input-heights" id="loginIdField" ng-model="vm.loginId" >
+            <input placeholder="Scan Badge" class="form-control input-heights" id="loginIdFieldCheckIn" ng-model="vm.loginId" >
         </div> 
     </div>
     <div class="tool-info-div">
         <h4 style="font-weight: bold;margin:0;text-align:center">Tool Information</h4>
-        <div class="row common-margin">
+        <div class="row">
             <div class="col-xs-12">
                 <label for="txtToolStatus" class='input-sm' ng-class="" style="padding:0;height:10px">Tool Status</label>
                 <select type="text" class="form-control input-sm input-heights" ng-class="" list="statusList" style="text-transform: uppercase" ng-model="vm.toolStatus" id="txtToolStatus" ng-disabled="vm.loginId ==''">
@@ -22,7 +22,7 @@
                 </select>
             </div>
         </div>
-        <div class="row common-margin">
+        <div class="row">
             <div class="col-xs-7">
                 <label for="txtToolCriticality" class='input-sm' ng-class="" style="padding:0;height:10px">Tool Criticality</label>
                 <select type="text" class="form-control input-sm input-heights" ng-class="" list="criticalityList" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.toolCriticality" ng-blur="" ng-change="vm.onCriticalityChange()" id="txtToolCriticality">
@@ -40,13 +40,13 @@
                 </select>                 
             </div>
         </div>
-        <div class="row common-margin">
+        <div class="row">
             <div class="col-xs-12">
                 <label for="txtToolNumber" class='input-sm' ng-class="" style="padding:0;height:10px">Tool Number:</label>
-                <input type="text" class="form-control input-sm input-heights" ng-class="" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.assetName" ng-blur="" ng-change="" id="txtToolNumber">
+                <input type="text" class="form-control input-sm input-heights" ng-class="" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.assetName" ng-blur="" ng-change="" id="txtToolNumberCheckIn">
             </div>
         </div>
-        <div class="row common-margin">
+        <div class="row">
             <div class="col-xs-12">
                 <label for="txtStockRoomLocation" class='input-sm' ng-class="" style="padding:0;height:10px">Stockroom Location:</label>
                 <select type="text" class="form-control input-sm input-heights" ng-class="" list="stockRoomLocationList" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.stockRoomLocation" ng-blur="" ng-change="" id="txtStockRoomLocation">

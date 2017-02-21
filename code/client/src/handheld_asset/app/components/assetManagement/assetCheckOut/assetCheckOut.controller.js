@@ -253,7 +253,7 @@ class AssetCheckOutController extends AssetManagementController {
             this.vari = this.dataService.returnLanguage();
         });
 
-        $("#loginId").focus(); 
+        $("#loginIdCheckOut").focus(); 
     };
 
     RenderGrid(){
@@ -297,7 +297,7 @@ class AssetCheckOutController extends AssetManagementController {
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
         this.userMessage = "";  
-        $('#loginId').focus();     
+        $('#loginIdCheckOut').focus();     
     };
 
     cancelCheckOut(){

@@ -208,7 +208,7 @@ submitToolInfo() {
             this.vari = this.dataService.returnLanguage();
         });
 
-        $("#loginId").focus(); 
+        $("#loginIdFieldIP").focus(); 
     };
 
 
@@ -222,10 +222,7 @@ submitToolInfo() {
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
         this.userMessage = "";
-        if (this.focusId) {       
-            $('#'+this.focusId).focus();
-            this.focusId = "";
-        }
+        $('#loginIdFieldWO').focus();
     };
 
     cancelToolUsageWO(){

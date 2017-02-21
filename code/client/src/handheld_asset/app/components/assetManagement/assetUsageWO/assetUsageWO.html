@@ -5,22 +5,22 @@
             <hr>
         </div>
     </div>
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-12">
-            <input placeholder="Scan Badge" class="form-control" id="loginIdField" ng-model="vm.loginId">
+            <input placeholder="Scan Badge" class="form-control" id="loginIdFieldWO" ng-model="vm.loginId">
         </div> 
     </div> 
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-12">
             <input placeholder="Scan Work Order" class="form-control" id="workOrderField" ng-model="vm.workOrder" ng-disabled="vm.loginId ==''" >
         </div> 
     </div> 
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-8">
             <input placeholder="Scan Step Order" class="form-control" id="stepOrderFieldWO" ng-model="vm.stepOrder" ng-disabled="vm.loginId =='' || vm.workOrder ==''">
         </div> 
     </div> 
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-6">
             <label for="txtOperationCode" class='input-sm' ng-class="" style="width: 120px;padding:0;height:10px">Operation Code</label>
             <input placeholder="" class="form-control" id="operationCodeFieldWO" ng-model="vm.operationCode" ng-readonly="true">

@@ -195,7 +195,7 @@ class AssetUsageIPController extends AssetManagementController {
             this.vari = this.dataService.returnLanguage();
         });
 
-        $("#txtWorkOrder").focus(); 
+        $("#loginIdFieldIP").focus(); 
     };
 
    
@@ -249,10 +249,7 @@ class AssetUsageIPController extends AssetManagementController {
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
         this.userMessage = "";
-        if (this.focusId) {       
-            $('#'+this.focusId).focus();
-            this.focusId = "";
-        }
+        $('#loginIdFieldIP').focus();
     };
 
     cancelToolUsageIP(){

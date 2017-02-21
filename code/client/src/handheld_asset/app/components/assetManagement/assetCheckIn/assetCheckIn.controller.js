@@ -50,9 +50,9 @@ class AssetCheckInController extends AssetManagementController {
         this.isAssetValidated = false;
         this.isLoginIdValid = true;
         this.gtType;
+        $('#loginIdFieldCheckIn').focus();
 
-
-        $(document).delegate('#loginIdField', 'keydown', (e) => {
+        $('#loginIdFieldCheckIn').on('keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
@@ -62,7 +62,7 @@ class AssetCheckInController extends AssetManagementController {
         });
         
 
-        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
+        $('#txtToolNumberCheckIn').on('keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
@@ -401,10 +401,7 @@ class AssetCheckInController extends AssetManagementController {
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
         this.userMessage = "";
-        if (this.focusId) {       
-            $('#'+this.focusId).focus();
-            this.focusId = "";
-        }
+        $('#loginIdFieldCheckIn').focus();
     };
     
     cancelCheckIn(){

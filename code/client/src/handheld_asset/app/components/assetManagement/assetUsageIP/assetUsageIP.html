@@ -5,22 +5,22 @@
             <hr>
         </div>
     </div>
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-12">
-            <input placeholder="Scan Badge" class="form-control" id="loginIdField" ng-model="vm.loginId">
+            <input placeholder="Scan Badge" class="form-control" id="loginIdFieldIP" ng-model="vm.loginId">
         </div> 
     </div> 
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-12">
             <input placeholder="Scan Work Order" class="form-control" id="workOrderField" ng-model="vm.workOrder" ng-disabled="vm.loginId ==''" >
         </div> 
     </div> 
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-8">
             <input placeholder="Scan Step Order" class="form-control" id="stepOrderFieldIP" ng-model="vm.stepOrder" ng-disabled="vm.loginId =='' || vm.workOrder ==''">
         </div> 
     </div> 
-    <div class="row common-margin">
+    <div class="row">
         <div class="col-xs-6">
             <label for="txtOperationCode" class='input-sm' ng-class="" style="width: 120px;padding:0;height:10px">Operation Code</label>
             <input placeholder="" class="form-control" id="operationCodeFieldIP" ng-model="vm.operationCode" ng-readonly="true">
@@ -30,7 +30,7 @@
             <input placeholder="" class="form-control" id="stepOrderSubFieldIP" ng-model="vm.stepOrderSub" ng-readonly="true">
         </div>
     </div>
-    <div class="common-margin">
+    <div class="">
         <label for="txtSelectInspectionSequence" class='input-sm' ng-class="" style="padding:0;height:10px">Select Inspection Sequence</label>
          <select type="text" class="form-control input-sm" ng-class="" list="sequenceList" style="text-transform: uppercase"  ng-model="vm.ipsn" ng-change="vm.onSequenceChange()"  id="txtSequence" ng-disabled="vm.operationCode =='' || vm. stepOrderSub ==''">
                 <datalist id="sequenceList">
@@ -38,7 +38,7 @@
                 </datalist>
         </select>
     </div>
-    <div class="common-margin">
+    <div class="">
         <label for="txtSelectCriteria" class='input-sm' ng-class="" style="padding:0;height:10px;display:block">Select Criteria</label>
         <select multiple id="txtCriteria" ng-class=""  ng-model="vm.selectedCriteria" style="width: 312px; height: 72px;" ng-disabled="vm.operationCode =='' || vm. stepOrderSub ==''">
             <option ng-repeat="criterion in vm.criteria" ng-value="criterion.critCode" title="">{{criterion.critCode}}</option>
@@ -51,7 +51,7 @@
             <input placeholder="Scan Tool 3" id="tool3" class="form-control placeholder-center ">
         </fieldset>
     </div>
-    <div class="row button-position" style="margin-top:10px">
+    <div class="row button-position" style="margin-top:6px">
         <div class="col-xs-6">
              <button type="button" class="btn btn-default" ng-disabled="false" ng-click="vm.cancelToolUsageIP()">Cancel</button>
         </div>
