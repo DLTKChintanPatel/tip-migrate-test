@@ -357,18 +357,18 @@ public class HandHeldAssetManagementService {
         
         
         assetSaveResponseObj = assetManagementService.updateAssetUsageIPs(assetUsageSaveRequestList);
-         if(assetSaveResponseObj.getIsAssetUpdated()){
-            GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
-            gTransactionAuditObj.setLoginId(req.getLoginId());
-            gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
-            gTransactionAuditObj.setBusinessUnit(req.getBusinessUnit());
-            gTransactionAuditObj.setTransactionType("USAGE_TOOL_IP");
-            gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
-            gTransactionAuditObj.setMachine(remoteHost);
-            gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+        
+        GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+        gTransactionAuditObj.setLoginId(req.getLoginId());
+        gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
+        gTransactionAuditObj.setBusinessUnit(req.getBusinessUnit());
+        gTransactionAuditObj.setTransactionType("USAGE_TOOL_IP");
+        gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
+        gTransactionAuditObj.setMachine(remoteHost);
+        gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+        Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
             
-        }
+        
         return assetSaveResponseObj;
      }
      
