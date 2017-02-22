@@ -44,6 +44,7 @@ class AssetUsageWOController extends AssetManagementController {
                 if (data) {
                     if ((data.message) && data.message !== "") {
                         this.showMessage(data.message);
+                        this.initVars();
                     } else {
                         this.operationCode = data.operationCode;
                         this.loginId = data.loginId;
@@ -63,7 +64,7 @@ class AssetUsageWOController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolListWO").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListWO").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center uppercase">')
                 }
             }
         });
@@ -76,11 +77,9 @@ class AssetUsageWOController extends AssetManagementController {
     };
 
     initVars(){
-        this.workOrder = '';
         this.stepOrder = '';
         this.stepOrderSub = '';
         this.operationCode = '';
-        this.userMessage = "";
         this.toolNumbers = [];
     }
 
@@ -90,12 +89,16 @@ class AssetUsageWOController extends AssetManagementController {
         };
     };
 
-   
+   loginIdChanged(){
+       this.workOrder = '';
+       this.initVars();
+   }
 
     onWorkOrderChange() {
         if (this.workOrder === "") {
-            this.initVars();
+            
         }
+        this.initVars();
     };
 
     onGridContentReady(){
@@ -166,7 +169,7 @@ submitToolInfo() {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push($("#tool"+i).val());
+                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);

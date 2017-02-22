@@ -79,6 +79,31 @@ class AssetCheckInController extends AssetManagementController {
         // this.activate();
     };
 
+    initVars(){
+         this.priority = '';
+        this.priorities = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+        this.toolCriticality = '';
+        this.toolCriticalities = [];
+
+        this.toolStatus = "IE";
+        this.toolStatuses = [];
+
+        this.stockRoomLocations = [];
+        this.stockRoomLocation = '';
+        this.stockRoomLocationTempSelected = '';
+
+        this.defaultToolCriticalities = {};
+        this.defaultToolCriticality = '';
+
+        this.assetName = '';
+        this.assetResponse = {};
+
+        this.userMessage = '';
+        this.isAssetValidated = false;
+        this.isLoginIdValid = true;
+    }
+
     addInputElement(elementIdNumber){
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
@@ -86,10 +111,15 @@ class AssetCheckInController extends AssetManagementController {
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
                     this.maxElementId = temp;
-                    $("#toolListCheckIn").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListCheckIn").append('<input placeholder="Tool '+temp+' details" id="tool'+temp+'" class="form-control placeholder-center">')
                 }
             }
     }
+
+    loginIdChanged(){
+        this.initVars();
+    }
+
 
     getBusinessUnitForCheckIn(){
         let queryParams = {
@@ -161,6 +191,7 @@ class AssetCheckInController extends AssetManagementController {
         //     }
         // );
         let defaultPriority = this.defaultToolCriticalities[currentToolCriticality];
+        console.log("defaultPriority",defaultPriority);
         if (defaultPriority) {
             this.priority = defaultPriority;
         }
@@ -197,7 +228,7 @@ class AssetCheckInController extends AssetManagementController {
                     if (this.isAssetValidated) {
                         return; //already fetched data, don't overwrite changes. Checking for requesting employee passwork.
                     }
-                    
+                    console.log("getAsset data",data);
                     this.assetResponse = {
                             toolNum: data.toolNum, 
                             toolNumDesc: data.toolNumDesc, 
@@ -211,7 +242,7 @@ class AssetCheckInController extends AssetManagementController {
                             stockRoom: data.stockRoom,
                             stockRoomLocation: data.stockRoomLocation
                     };
-                    
+                    this.stockRoomLocation = data.stockRoomLocation;
                     this.locationCode = this.assetResponse.locationCode;
                     this.toolStatus = this.assetResponse.gtStatusCode;
                     if(this.toolCriticality == '' && this.priority == ''){
@@ -246,7 +277,7 @@ class AssetCheckInController extends AssetManagementController {
     }
 
     addToolInList(){
-        let inputString = this.toolStatus+"|"+this.toolCriticality+"|"+this.priority+"|"+this.assetName+"|"+this.stockRoomLocation+"|"+this.gtType;
+        let inputString = this.toolStatus+"|"+this.toolCriticality+"|"+this.priority+"|"+this.assetName+"|"+this.stockRoomLocation+"|"+this.assetResponse.gType;
         if($('#tool'+this.elementId)){
             $('#tool'+this.elementId).val(inputString);
             this.elementId++;
@@ -309,12 +340,12 @@ class AssetCheckInController extends AssetManagementController {
                     let saveAsset = {};
 
                     saveAsset.locationCode = this.locationCode;
-                    saveAsset.toolNum = arrayOfToolInfo[3];
+                    saveAsset.toolNum = eachToolInfoTemp[3];
                     saveAsset.requestingEmployee = this.loginId;
                     saveAsset.gtStatusCode = eachToolInfoTemp[0];
-                    saveAsset.toolCriticality = arrayOfToolInfo[1];
-                    saveAsset.priority = arrayOfToolInfo[2];
-                    saveAsset.stockRoomLocation = arrayOfToolInfo[4];
+                    saveAsset.toolCriticality = eachToolInfoTemp[1];
+                    saveAsset.priority = eachToolInfoTemp[2];
+                    saveAsset.stockRoomLocation = eachToolInfoTemp[4];
                     saveAsset.businessUnit = this.businessUnit;
                     saveAsset.loginId = this.loginId;
                     saveAsset.checkInComment = null;
@@ -328,7 +359,7 @@ class AssetCheckInController extends AssetManagementController {
                 angular.element('#userMessage').modal('show'); 
             }
             else{
-                this.assetCheckInService.checkIn(saveReq).then(data => {
+                this.assetCheckInService.handHeldAssetCheckIn(saveReq).then(data => {
                 if (data) {
                         if ((data.message) && data.message !== "") {
                             this.showMessage(data.message);

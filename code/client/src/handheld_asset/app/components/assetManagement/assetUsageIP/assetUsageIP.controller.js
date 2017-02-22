@@ -20,7 +20,7 @@ class AssetUsageIPController extends AssetManagementController {
         this.loginId = '';
         this.workOrder = '';
         this.stepOrder = '';
-        this.opereationCode = '';
+        this.operationCode = '';
         this.stepOrderSub = '';
         this.toolNumbers =[];
 
@@ -53,16 +53,15 @@ class AssetUsageIPController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolListIP").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListIP").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center uppercase">')
                 }
             }
         });
     };
     
     initVars(){
-        this.workOrder = '';
         this.stepOrder = '';
-        this.opereationCode = '';
+        this.operationCode = '';
         this.stepOrderSub = '';
         this.toolNumbers =[];
 
@@ -73,7 +72,11 @@ class AssetUsageIPController extends AssetManagementController {
         this.ipsn = '';
         this.ipsns = [];
 
-        this.userMessage = "";
+    }
+
+    loginIdChanged(){
+        this.workOrder ='';
+        this.initVars();
     }
 
     getHandHeldToolUsageOperationAndIpSn() {
@@ -88,6 +91,7 @@ class AssetUsageIPController extends AssetManagementController {
             if (data) {
                 if ((data.message) && data.message !== "") {
                     this.showMessage(data.message);
+                    this.initVars();
                 } else {
                     this.operationCode = data.operationCode;
                     this.stepOrderSub =  data.stepOrderSub;
@@ -116,8 +120,9 @@ class AssetUsageIPController extends AssetManagementController {
 
     onWorkOrderChange() {
         if (this.workOrder === "") {
-            this.initVars();
+            
         }
+        this.initVars();
     };
 
     onSequenceChange() {
@@ -144,7 +149,7 @@ class AssetUsageIPController extends AssetManagementController {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push($("#tool"+i).val());
+                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);

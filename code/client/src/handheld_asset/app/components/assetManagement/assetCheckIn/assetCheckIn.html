@@ -7,7 +7,7 @@
     </div>
     <div class="row" style="margin-bottom:12px">
         <div class="col-xs-12">
-            <input placeholder="Scan Badge" class="form-control input-heights" id="loginIdFieldCheckIn" ng-model="vm.loginId" >
+            <input placeholder="Scan Badge" class="form-control input-heights" id="loginIdFieldCheckIn" ng-model="vm.loginId" ng-change="vm.loginIdChanged()">
         </div> 
     </div>
     <div class="tool-info-div">
@@ -87,7 +87,7 @@
              <button type="button" class="btn btn-default" ng-disabled="false" ng-click="vm.cancelCheckIn()">Cancel</button>
         </div>
         <div class="col-xs-6">
-             <button type="button" class="btn btn-default" ng-click="vm.submitToolInfo()" ng-disabled="vm.loginId == '' || vm.toolStatus == '' || vm.toolCriticality == '' || vm.priority == '' || vm.toolName =='' || vm.stockRoomLocation ==''">Submit</button>
+             <button type="button" class="btn btn-default" ng-click="vm.submitToolInfo()" ng-disabled="vm.loginId == '' || vm.toolStatus == '' || vm.toolCriticality == '' || vm.priority == '' || vm.assetlName =='' || vm.stockRoomLocation ==''">Submit</button>
         </div> 
     </div> 
 </div>

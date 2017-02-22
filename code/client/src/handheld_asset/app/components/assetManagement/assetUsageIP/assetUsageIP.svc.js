@@ -118,7 +118,7 @@ class AssetUsageIPService
     }
     
     handHeldUpdateAssetsUsageIP(qryParms) {
-        return this.dataService.updateAssetsUsageIP(qryParms).then(result => result.data);
+        return this.dataService.handHeldUpdateAssetsUsageIP(qryParms).then(result => result.data);
     }
 
     getHandHeldToolUsageOperationAndIpSn(qryParms) {

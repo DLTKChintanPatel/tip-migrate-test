@@ -90,6 +90,7 @@ class UpdateLocationController extends AssetManagementController {
     loginIdChanged(){
         if(!this.loginId){
             $("#submitButton").prop("disabled",true);
+            this.locationCode = '';
         }
         else{
             if(this.locationCode){

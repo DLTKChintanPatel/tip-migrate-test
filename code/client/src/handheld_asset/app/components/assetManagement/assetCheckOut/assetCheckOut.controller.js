@@ -32,7 +32,7 @@ class AssetCheckOutController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolListCheckOut").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListCheckOut").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center uppercase">')
                 }
             }
         });
@@ -97,6 +97,7 @@ class AssetCheckOutController extends AssetManagementController {
     loginIdChanged(){
         if(!this.loginId){
             $("#submitButton").prop("disabled",true);
+            this.locationCode = '';
         }
         else{
             if(this.locationCode){
