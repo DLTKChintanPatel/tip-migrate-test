@@ -134,7 +134,7 @@ public class HandHeldAssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkInAssets(req, "HANDHELD_ASSET", request.getRemoteHost(), context.getRealPath(""));
+             response = assetManagementService.checkInAssets(req, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), request.getRemoteHost(), context.getRealPath(""));
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();

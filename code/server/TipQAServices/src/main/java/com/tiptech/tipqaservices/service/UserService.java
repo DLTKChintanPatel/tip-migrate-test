@@ -193,11 +193,11 @@ public class UserService {
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
          //For iFrame, pbly we can set to WEB for now
-        if(appAuthentication.equals("HANDHELD_ASSET")){
-            licenseRequestDTO.setModuleId("HANDHELD_ASSET");
+        if(appAuthentication.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
         }
         else{
-            licenseRequestDTO.setModuleId("SFS"); 
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFS.toString()); 
         }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);

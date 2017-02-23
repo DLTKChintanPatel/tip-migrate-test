@@ -44,6 +44,8 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Properties;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -71,6 +73,7 @@ public class HandHeldAssetManagementService {
     @Autowired
     private GTransactionAuditDAO gTransactionAuditDAO;
     
+    final static Logger logger = LogManager.getLogger(HandHeldAssetManagementService.class);
     
     public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
         UserLoginResponseDTO loginUserObj;
@@ -151,6 +154,7 @@ public class HandHeldAssetManagementService {
         updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
         updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         }catch(Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e); 
         }finally{
             if(!StringHelper.isNullorEmpty(loginUserObj.getDefaultBU()) && !StringHelper.isNullorEmpty(loginUserObj.getLoginId())){
                 logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath);
@@ -239,6 +243,7 @@ public class HandHeldAssetManagementService {
         updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
         updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         }catch(Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e); 
         }finally{
             if(!StringHelper.isNullorEmpty(loginUserObj.getDefaultBU()) && !StringHelper.isNullorEmpty(loginUserObj.getLoginId())){
                 logout(loginUserObj.getLoginId(),loginUserObj.getDefaultBU(),remoteHost,absoluteContexPath);
@@ -325,7 +330,7 @@ public class HandHeldAssetManagementService {
         toolUsageUpdateWO.setMessage(assetSaveResponseObj.getMessage());
         toolUsageUpdateWO.setMessageType(assetSaveResponseObj.getMessageType());
         }catch(Exception e){
-            
+            logger.error("Exception Occured : " + e.getMessage(), e); 
         }finally{
             logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath);
         }
@@ -390,6 +395,7 @@ public class HandHeldAssetManagementService {
         gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
         Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
         }catch(Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e); 
         }finally{
             logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath);
         }
@@ -517,7 +523,7 @@ public class HandHeldAssetManagementService {
         
         String originalLoginId = (req.getLoginId()).substring(Integer.parseInt(value));
         req.setLoginId(originalLoginId);
-        loginResponseObj = userService.login(req, false, "HANDHELD_ASSET", absoluteContexPath);
+        loginResponseObj = userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath);
         
         return loginResponseObj;
     }

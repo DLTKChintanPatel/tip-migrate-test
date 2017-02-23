@@ -66,6 +66,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -118,7 +120,12 @@ public class AssetManagementService {
      * @throws java.lang.InstantiationException
      * @throws java.lang.IllegalAccessException
      * @throws java.sql.SQLException
+     * 
      */
+    
+    final static Logger logger = LogManager.getLogger(AssetManagementService.class);
+    
+    
     public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult = "";
@@ -240,8 +247,9 @@ public class AssetManagementService {
             }
         }
         catch(Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e); 
         }finally{
-            if(calledFrom.equals("HANDHELD_ASSET")){
+            if(calledFrom.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
                 UserLoginRequestDTO obj = new UserLoginRequestDTO();
                     obj.setLoginId(loginId);
                     obj.setBusinessUnit(businessUnit);
