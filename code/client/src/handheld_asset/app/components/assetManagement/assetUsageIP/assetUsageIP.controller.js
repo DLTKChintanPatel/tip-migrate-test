@@ -265,13 +265,11 @@ class AssetUsageIPController extends AssetManagementController {
                 loginId: this.loginId,
                 businessUnit: this.businessUnit
              };
-            this.assetUsageIPService.handHeldLogOut().then(data => {
-                this.$state.go("app.assetmanagement.assethome");
+            this.assetUsageIPService.handHeldLogOut(request).then(data => {
+                
             });
         }
-        else{
-            this.$state.go("app.assetmanagement.assethome");
-        }
+        this.$state.go("app.assetmanagement.assethome");
     }
 
 }
