@@ -129,6 +129,10 @@ class AssetUsageIPService
         return this.dataService.getAssetUsageIpCriteria(qryParms).then(result => result.data);
     }	
 
+    handHeldLogOut(qryParms){
+        return this.dataService.handHeldLogOut(qryParms).then(result => result.data);
+    }
+
     static factory (dataService) {
         return new AssetUsageIPService(dataService);
     }

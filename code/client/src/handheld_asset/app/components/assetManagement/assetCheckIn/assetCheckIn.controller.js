@@ -24,7 +24,7 @@ class AssetCheckInController extends AssetManagementController {
         // this.initVars();
 
         this.loginId = '';
-        this.businessUnit;
+        this.businessUnit = '';
 
         this.locationCode = ''
 
@@ -80,6 +80,7 @@ class AssetCheckInController extends AssetManagementController {
     };
 
     initVars(){
+        this.businessUnit = '';
          this.priority = '';
         this.priorities = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -313,7 +314,7 @@ class AssetCheckInController extends AssetManagementController {
         if(arrayOfToolInfo.length > 0){
             this.toolStatus = arrayOfToolInfo[0];
             this.toolCriticality = arrayOfToolInfo[1]
-            this.priority = arrayOfToolInfo[2];
+            this.priority = this.priorities[arrayOfToolInfo[2]];
             this.assetName = arrayOfToolInfo[3]
             this.stockRoomLocation = arrayOfToolInfo[4];
             this.gtType = arrayOfToolInfo[5];
@@ -436,7 +437,19 @@ class AssetCheckInController extends AssetManagementController {
     };
     
     cancelCheckIn(){
-        this.$state.go("app.assetmanagement.assethome");
+        if(this.loginId && this.businessUnit){
+            let request = {
+                loginId: this.loginId,
+                businessUnit: this.businessUnit
+             };
+            this.assetCheckInService.handHeldLogOut().then(data => {
+                this.$state.go("app.assetmanagement.assethome");
+            });
+        }
+        else{
+            this.$state.go("app.assetmanagement.assethome");
+        }
+        
     }
 
 }

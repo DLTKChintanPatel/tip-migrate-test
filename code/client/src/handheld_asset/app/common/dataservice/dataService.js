@@ -360,6 +360,10 @@ class DataService {
         return this.doPut('HandHeldAssetManagement/checkInAssets', request);
     }
 
+    handHeldLogOut(request){
+        return this.doPut('HandHeldAssetManagement/logOut', request);
+    }
+
     springLogout(){
         return this.doPut('j_spring_security_logout',{});
     }

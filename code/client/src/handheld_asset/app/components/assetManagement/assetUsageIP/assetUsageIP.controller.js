@@ -17,6 +17,7 @@ class AssetUsageIPController extends AssetManagementController {
         $log.info("AssetUsageIPController!");
         this.assetUsageIPService = assetUsageIPService;
 
+        this.businessUnit ='';
         this.loginId = '';
         this.workOrder = '';
         this.stepOrder = '';
@@ -75,6 +76,7 @@ class AssetUsageIPController extends AssetManagementController {
     }
 
     loginIdChanged(){
+        this.businessUnit ='';
         this.workOrder ='';
         this.initVars();
     }
@@ -258,7 +260,18 @@ class AssetUsageIPController extends AssetManagementController {
     };
 
     cancelToolUsageIP(){
-        this.$state.go("app.assetmanagement.assethome");
+       if(this.loginId && this.businessUnit){
+            let request = {
+                loginId: this.loginId,
+                businessUnit: this.businessUnit
+             };
+            this.assetUsageIPService.handHeldLogOut().then(data => {
+                this.$state.go("app.assetmanagement.assethome");
+            });
+        }
+        else{
+            this.$state.go("app.assetmanagement.assethome");
+        }
     }
 
 }

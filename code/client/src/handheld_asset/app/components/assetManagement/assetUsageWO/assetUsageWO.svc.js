@@ -107,6 +107,10 @@ class AssetUsageWOService
         return this.dataService.handHeldUpdateAssetsUsageWO(qryParms).then(result => result.data);
     }
 
+    handHeldLogOut(qryParms){
+        return this.dataService.handHeldLogOut(qryParms).then(result => result.data);
+    }
+
     static factory (dataService) {
         return new AssetUsageWOService(dataService);
     }

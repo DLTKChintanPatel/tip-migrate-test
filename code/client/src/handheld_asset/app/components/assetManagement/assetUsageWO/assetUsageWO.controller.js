@@ -18,7 +18,7 @@ class AssetUsageWOController extends AssetManagementController {
         this.assetUsageWOService = assetUsageWOService;
 
         this.locationCode;
-
+        this.businessUnit='';
         this.activate();
         this.loginId = '';
         this.workOrder = '';
@@ -90,6 +90,7 @@ class AssetUsageWOController extends AssetManagementController {
     };
 
    loginIdChanged(){
+       this.businessUnit ='';
        this.workOrder = '';
        this.initVars();
    }
@@ -229,7 +230,18 @@ submitToolInfo() {
     };
 
     cancelToolUsageWO(){
-        this.$state.go("app.assetmanagement.assethome");
+       if(this.loginId && this.businessUnit){
+            let request = {
+                loginId: this.loginId,
+                businessUnit: this.businessUnit
+             };
+            this.assetUsageWOService.handHeldLogOut().then(data => {
+                this.$state.go("app.assetmanagement.assethome");
+            });
+        }
+        else{
+            this.$state.go("app.assetmanagement.assethome");
+        }
     }
 
 }
