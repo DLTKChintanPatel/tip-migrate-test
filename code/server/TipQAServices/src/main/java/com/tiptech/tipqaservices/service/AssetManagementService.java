@@ -54,6 +54,7 @@ import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
@@ -88,6 +89,9 @@ public class AssetManagementService {
 
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private UserService userService;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -203,32 +207,45 @@ public class AssetManagementService {
         return assetSave;
     }
 				
-    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req , String calledFrom, String remoteHost) throws Exception {
+    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req , String calledFrom, String remoteHost, String absPath) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
-        String loginId, businessUnit;
-        loginId = req.getSaveRequests().get(0).getLoginId();
-        businessUnit = req.getSaveRequests().get(0).getBusinessUnit();
-        for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
-            checkInAsset(asset);
-	}
         
-        /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
-        
-        assetSave.setIsAssetUpdated(Boolean.TRUE);
-        if(assetSave.getIsAssetUpdated() && !StringHelper.isNullorEmpty(calledFrom)){
-            if(calledFrom.equals("HANDHELD_ASSET")){
-                GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
-                gTransactionAuditObj.setLoginId(loginId);
-                gTransactionAuditObj.setApplicationId("HANDHELD_ASSET");
-                gTransactionAuditObj.setBusinessUnit(businessUnit);
-                gTransactionAuditObj.setTransactionType("TOOL_CHECK_IN");
-                gTransactionAuditObj.setTransactionQuantity(req.getSaveRequests().size());
-                gTransactionAuditObj.setMachine(remoteHost);
-                gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
-                if(!isInsertedInGTransactionAudit) {
-                    assetSave.setMessage("Entry in G Transaction Audit is Unsucessful");
+            String loginId, businessUnit;
+            loginId = req.getSaveRequests().get(0).getLoginId();
+            businessUnit = req.getSaveRequests().get(0).getBusinessUnit();
+        try{
+            for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
+                checkInAsset(asset);
+            }
+
+            /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
+
+            assetSave.setIsAssetUpdated(Boolean.TRUE);
+            if(assetSave.getIsAssetUpdated() && !StringHelper.isNullorEmpty(calledFrom)){
+                if(calledFrom.equals("HANDHELD_ASSET")){
+                    GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+                    gTransactionAuditObj.setLoginId(loginId);
+                    gTransactionAuditObj.setApplicationId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+                    gTransactionAuditObj.setBusinessUnit(businessUnit);
+                    gTransactionAuditObj.setTransactionType(EnumTypes.HANDHELD_ASSET_TRANSACTION_TYPE.TOOL_CHECK_IN.toString());
+                    gTransactionAuditObj.setTransactionQuantity(req.getSaveRequests().size());
+                    gTransactionAuditObj.setMachine(remoteHost);
+                    gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+                    Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                    if(!isInsertedInGTransactionAudit) {
+                        assetSave.setMessage("Entry in G Transaction Audit is Unsucessful");
+                    }
+                    
                 }
+            }
+        }
+        catch(Exception e){
+        }finally{
+            if(calledFrom.equals("HANDHELD_ASSET")){
+                UserLoginRequestDTO obj = new UserLoginRequestDTO();
+                    obj.setLoginId(loginId);
+                    obj.setBusinessUnit(businessUnit);
+                    userService.logout(obj, remoteHost, absPath, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
             }
         }
         return assetSave;

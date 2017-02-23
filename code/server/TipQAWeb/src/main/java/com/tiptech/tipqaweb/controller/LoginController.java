@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
@@ -327,7 +328,7 @@ public class LoginController {
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
-            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
+            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
             return resp;
         } catch (Throwable e) {
             System.out.println(userLoginRequestDTO.toString());

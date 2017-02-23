@@ -193,8 +193,8 @@ public class UserService {
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
          //For iFrame, pbly we can set to WEB for now
-        if(appAuthentication.equals("MINI_ASSET")){
-            licenseRequestDTO.setModuleId("MINI_ASSET");
+        if(appAuthentication.equals("HANDHELD_ASSET")){
+            licenseRequestDTO.setModuleId("HANDHELD_ASSET");
         }
         else{
             licenseRequestDTO.setModuleId("SFS"); 
@@ -211,15 +211,7 @@ public class UserService {
             logger.debug("License response message: " + resp);
             return userLoginResponseDTO;
         }
-        else{
-            if(!appAuthentication.equals("MINI_ASSET")){
-                if (!licenseDAO.syncAudit(licenseRequestDTO.getClient(), licenseRequestDTO.getModuleId(), licenseRequestDTO.getLoginId(), licenseRequestDTO.getBusinessUnit(), licenseRequestDTO.getIsLogout())) {
-                userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                userLoginResponseDTO.setMessage(String.format("Error on sync up GAudit"));
-                return userLoginResponseDTO;
-            }
-        }
-        }
+
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
@@ -345,7 +337,7 @@ public class UserService {
     }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String moduleId) throws Exception {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -386,7 +378,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("SFS");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId(moduleId);
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);

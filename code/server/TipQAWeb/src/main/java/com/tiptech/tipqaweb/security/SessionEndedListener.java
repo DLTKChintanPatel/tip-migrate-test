@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.security;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import javax.servlet.ServletContext;
@@ -38,7 +39,7 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
             userLoginRequestDTO.setBusinessUnit(user.getBusinessUnit());
             
             try {
-                userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""));
+                userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
             } catch (Exception e) {
                 System.out.println(userLoginRequestDTO.toString());
                 logger.error(e.getMessage(), e);

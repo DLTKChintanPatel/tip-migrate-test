@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -220,7 +221,7 @@ public class TraceableConfigurationController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(requestDTO.getLoginId());
             userLoginRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();

@@ -109,7 +109,11 @@ public class LicenseService {
         }
 
         //Sync up the G_AUDIT: Insert or Update on login, Delete on logout
-        
+        if (!licenseDAO.syncAudit(client, moduleId, loginId, businessUnit, isLogout)) {
+            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
+            return licenseResponseDTO;
+        }
        
         return licenseResponseDTO;
     }    

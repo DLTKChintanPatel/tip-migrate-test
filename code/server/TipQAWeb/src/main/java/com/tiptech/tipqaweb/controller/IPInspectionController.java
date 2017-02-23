@@ -146,7 +146,7 @@ public class IPInspectionController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(req.getLoginId());
             userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""),EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);

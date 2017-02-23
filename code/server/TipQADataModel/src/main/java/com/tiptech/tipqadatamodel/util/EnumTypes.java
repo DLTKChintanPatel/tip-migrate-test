@@ -16,6 +16,12 @@ public final class EnumTypes {
         CHECK_OUT_SUUPLIER
     };
     
+    public static enum APPLICATION_ID {
+        HANDHELD_ASSET,
+        IFRAME,
+        SFS,
+    };
+    
     public static enum HANDHELD_ASSET_TRANSACTION_TYPE {
         NONE,
         TOOL_CHECK_IN,

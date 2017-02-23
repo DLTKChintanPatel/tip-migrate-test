@@ -12,6 +12,8 @@ import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
 import com.tiptech.tipqaservices.dto.HanHeldCheckInToolGetBUResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBURequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldLogOutRequestDTO;
+import com.tiptech.tipqaservices.dto.HandHeldLogOutResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateIPRequestDTO;
@@ -19,6 +21,8 @@ import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.service.AssetManagementService;
 import com.tiptech.tipqaservices.service.HandHeldAssetManagementService;
 import static com.tiptech.tipqaweb.controller.AssetManagementController.logger;
@@ -99,7 +103,7 @@ public class HandHeldAssetManagementController {
     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(@RequestBody HandHeldToolUsageUpdateWORequestDTO req, HttpServletRequest request) {
         HandHeldToolUsageUpdateWOResponseDTO response;
         try {
-            response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost());
+            response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost(), context.getRealPath(""));
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldToolUsageUpdateWOResponseDTO();
@@ -130,7 +134,7 @@ public class HandHeldAssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkInAssets(req, "HANDHELD_ASSET", request.getRemoteHost());
+             response = assetManagementService.checkInAssets(req, "HANDHELD_ASSET", request.getRemoteHost(), context.getRealPath(""));
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -160,10 +164,28 @@ public class HandHeldAssetManagementController {
     public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody HandHeldToolUsageUpdateIPRequestDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response;
         try {
-            response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost());
+            response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost(), context.getRealPath(""));
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/HandHeldAssetManagement/logOut", method = RequestMethod.PUT)
+    public HandHeldLogOutResponseDTO logOut(@RequestBody HandHeldLogOutRequestDTO req, HttpServletRequest request) {
+        HandHeldLogOutResponseDTO response = new HandHeldLogOutResponseDTO();
+        try {
+            UserLoginResponseDTO obj;
+             obj = handHeldAssetManagementService.logout(req.getLoginId(), req.getBusinessUnit(), request.getRemoteHost(), context.getRealPath(""));
+             if(obj != null){
+                 response.setIsLogOutSuccess(Boolean.TRUE);
+             }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(e.getMessage(), e);
