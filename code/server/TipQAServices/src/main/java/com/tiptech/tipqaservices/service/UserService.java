@@ -54,6 +54,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -206,7 +207,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("IFRAME");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
@@ -374,7 +375,7 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId("IFRAME");  //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  //For iFrame, pbly we can set to WEB for now
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);

@@ -15,4 +15,10 @@ public final class EnumTypes {
         CHECK_OUT_EMPLOYEE,
         CHECK_OUT_SUUPLIER
     };
+    
+    public static enum APPLICATION_ID {
+        HANDHELD_ASSET,
+        IFRAME,
+        SFS,
+    };
 }
