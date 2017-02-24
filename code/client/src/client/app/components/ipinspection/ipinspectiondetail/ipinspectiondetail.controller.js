@@ -64,6 +64,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.getGridConfiguration();
+        $log.info('GridConfiguration: '+ gridConfiguration);
         this.gridLayout = null;
         
         this.specificCriteriaDTOList = null;
@@ -780,6 +781,7 @@ class IpinspectiondetailController extends IpInspectionController{
 
         this.saveInspectionRowRequestDTO.isSaving = true;
         const hideLoadPanel = false;
+        $log.info('saveInspectionRowRequestDTO' + this.saveInspectionRowRequestDTO);
         return this.saveRow(row, hideLoadPanel, sync).then(result =>{
             this.saveInspectionRowRequestDTO.isSaving = false;                    
         });        
@@ -2060,6 +2062,7 @@ class IpinspectiondetailController extends IpInspectionController{
                         }
                     }
                     if (col.dataField === 'serialNumber') {
+                        $log.info('grid.serialDisplayList' +grid.serialDisplayList);
                         col.lookup = {
                             dataSource: grid.serialDisplayList,
                             valueExpr: 'serialNum',
@@ -2370,7 +2373,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     this.serialDisplayList.push({serialNum: row.serialNum});
                 });
                 this.serialDisplayList.push({serialNum: ""});
-
+                $log.info('this.serialDisplayList '+this.serialDisplayList);
                 //Set the Status dropdown items list
                 this.operationStatus = data.gOperationStatusList;
                 if (!this.operationStatus) {
