@@ -64,7 +64,7 @@ class IpinspectiondetailController extends IpInspectionController{
         this.gridCols = null;
         this.gridCanEdit = null;
         this.gridConfiguration = this.getGridConfiguration();
-        $log.info('GridConfiguration: '+ gridConfiguration);
+        $log.info('GridConfiguration: '+ this.gridConfiguration);
         this.gridLayout = null;
         
         this.specificCriteriaDTOList = null;
