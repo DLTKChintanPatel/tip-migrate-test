@@ -359,7 +359,7 @@ public class NcTypeHist  implements java.io.Serializable {
      private String enableApprovalRelation;
      private Long ncTypePk;
      private String enableNcHold;
-     private String activateOutboundWorkflow; 
+     private String activateOutboundWorkflow;
      private String activateDispositionManager;    
      private String dfltDispMngDispCode;
 
@@ -3440,7 +3440,7 @@ public class NcTypeHist  implements java.io.Serializable {
     public void setActivateOutboundWorkflow(String activateOutboundWorkflow) {
         this.activateOutboundWorkflow = activateOutboundWorkflow;
     }
-    
+
     public String getActivateDispositionManager() {
         return activateDispositionManager;
     }
@@ -3456,6 +3456,8 @@ public class NcTypeHist  implements java.io.Serializable {
     public void setDfltDispMngDispCode(String dfltDispMngDispCode) {
         this.dfltDispMngDispCode = dfltDispMngDispCode;
     }
+    
+    
 }
 
 

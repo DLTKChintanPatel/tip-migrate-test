@@ -6,7 +6,9 @@
     <comment>Audit Process Audit Cost Popup table.</comment>
     <id name="amAuditCostPk" type="long">
       <column name="AM_AUDIT_COST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">AM_AUDIT_COST_SEQ</param>
+      </generator>
     </id>
     <property name="amsn" type="long">
       <column name="AMSN" not-null="true" precision="10" scale="0">

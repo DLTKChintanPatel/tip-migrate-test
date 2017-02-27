@@ -28,9 +28,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>        
     </properties>
-    <!--<scm>
-        <connection>scm:git:ssh://git@10.0.0.35:/~git/source.git</connection>
-        <developerConnection>scm:git:ssh://git@10.0.0.35:/~git/source.git</developerConnection>
+<!--    <scm>
+    <connection>scm:git:ssh://git@10.0.0.35:/~git/source.git</connection>
     </scm>-->
     <dependencies>
         <dependency>
@@ -154,7 +153,8 @@
                  <doCheck>false</doCheck>
                  <doUpdate>false</doUpdate>
                 </configuration>
-            </plugin>  -->          
+            </plugin>  -->  
+                      
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
@@ -166,6 +166,8 @@
                             <Build-Date>${maven.build.timestamp}</Build-Date>
                             <Build-Number>${buildNumber}</Build-Number>
                             <TipQA-DB-Compatible-Version>${TipqaDBCompatibleVersion}</TipQA-DB-Compatible-Version>
+                            <ServerGitHash>${serverHash}</ServerGitHash>
+                            <ClientGitHash>${clientHash}</ClientGitHash> 
                         </manifestEntries>
                     </archive>
                 </configuration>

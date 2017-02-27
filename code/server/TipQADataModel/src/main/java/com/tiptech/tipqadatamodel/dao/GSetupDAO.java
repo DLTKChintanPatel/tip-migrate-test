@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "GSetupDAO")
 @Transactional
 public class GSetupDAO {
     @Autowired

@@ -6,7 +6,9 @@
     <comment>Location Code Master Table.</comment>
     <id name="GLocationCodesPk" type="long">
       <column name="G_LOCATION_CODES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_LOCATION_CODES_SEQ</param>
+      </generator>
     </id>
     <property name="locateCode" type="string">
       <column length="60" name="LOCATE_CODE" not-null="true"/>

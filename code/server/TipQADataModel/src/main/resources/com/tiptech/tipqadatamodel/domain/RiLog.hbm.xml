@@ -6,7 +6,9 @@
     <comment>Receiving Inspection Daily History Report Table. This table populated while running the Daily Inspection Log Report.</comment>
     <id name="riLogPk" type="long">
       <column name="RI_LOG_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+          <param name="sequence">RI_LOG_SEQ</param>
+        </generator>
     </id>
     <property name="dateRec" type="timestamp">
       <column length="7" name="DATE_REC" not-null="true">

@@ -1,0 +1,42 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
+import static com.tiptech.tipqaservices.service.ItemMasterHoldService.logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service(value = "ItemMasterService")
+@Scope("singleton")
+public class ItemMasterService {
+
+    @Autowired
+    ItemDAO itemDao;
+    
+    final static Logger logger = LogManager.getLogger(ItemMasterService.class);
+    
+    public String getTraceBySerialNumber(ItemMasterGetItemRequestDTO request) throws Exception{
+        
+        String traceBySerialStatus = "";
+        GItemMaster gItemMaster = itemDao.getItemMaster(request.getPartNum(), request.getBusinessUnit(), request.getMasterBusinessUnit());
+            
+        try{
+            traceBySerialStatus = gItemMaster.getTraceBySerialNumber(); 
+        }catch(Throwable th){
+           String err = "Bad request parameter passed to getItemMaster(). Parameters = " + request.toString();
+           logger.error(th.getMessage());
+           return err;
+        }
+        return traceBySerialStatus;
+    } 
+}

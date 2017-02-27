@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
  * @author mob
  */
 
-@Service
+@Service(value = "LocationService")
 @Scope("singleton")
 public class LocationService {
 

@@ -105,4 +105,35 @@ public class FindPersonOrApprGrpRequestDTO extends BaseDTO{
         this.email = email;
     }
 
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n searchItem : ")
+                .append(this.searchItem)
+                .append("/n moduleType : ")
+                .append(this.moduleType)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n masterBusinessUnit : ")
+                .append(this.masterBusinessUnit)
+                .append("/n approvalGroup : ")
+                .append(this.approvalGroup)
+                .append("/n description : ")
+                .append(this.description)
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n firstName : ")
+                .append(this.firstName)
+                .append("/n lastName : ")
+                .append(this.lastName)
+                .append("/n department : ")
+                .append(this.department)
+                .append("/n email : ")
+                .append(this.email);
+
+            return strBu.toString(); 
+    }
 }

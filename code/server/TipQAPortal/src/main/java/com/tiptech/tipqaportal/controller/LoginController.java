@@ -23,6 +23,9 @@ public class LoginController {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private ServletContext context;
 
     public LoginController() {
     }
@@ -31,16 +34,13 @@ public class LoginController {
     public Principal user(Principal user) {
         return user;
     }
-    @Autowired
-    private ServletContext context;
     
     @RequestMapping(value = "/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response;
         try {
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
-            response = userService.login(
-                    userLoginRequestDTO, true, "", context.getRealPath(""));
+            response = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
           
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -55,8 +55,7 @@ public class LoginController {
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
-            UserLoginResponseDTO resp = userService.login(
-                    userLoginRequestDTO, false, "", context.getRealPath(""));
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, "IFRAME", context.getRealPath(""));
             return resp;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

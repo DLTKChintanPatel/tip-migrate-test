@@ -11,7 +11,6 @@ package com.tiptech.tipqaservices.dto;
  */
 public class GetLanguagePreferanceRequestDTO {
     
-    
     private String loginId;
 
     public String getLoginId() {
@@ -20,6 +19,17 @@ public class GetLanguagePreferanceRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId);
+
+            return strBu.toString(); 
     }
 
 }

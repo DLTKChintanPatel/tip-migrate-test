@@ -36,7 +36,7 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "ToolDAO")
 @Transactional
 public class ToolDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(ToolDAO.class);

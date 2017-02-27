@@ -6,7 +6,9 @@
     <comment>Part Group Master Table.</comment>
     <id name="GPartGroupPk" type="long">
       <column name="G_PART_GROUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_PART_GROUP_SEQ</param>
+      </generator>
     </id>
     <property name="partGroup" type="string">
       <column length="20" name="PART_GROUP" not-null="true">

@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.GUpgradeInfo" table="G_UPGRADE_INFO">
     <id name="GUpgradeInfoPk" type="long">
       <column name="G_UPGRADE_INFO_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_UPGRADE_INFO_SEQ</param>
+      </generator>
     </id>
     <version name="version" type="string">
       <column length="8" name="VERSION" not-null="true" unique="true"/>

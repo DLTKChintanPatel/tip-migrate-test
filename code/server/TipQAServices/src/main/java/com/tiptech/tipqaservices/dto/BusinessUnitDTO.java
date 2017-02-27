@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Blob;
@@ -17,7 +18,7 @@ import java.util.Date;
  *
  * @author lgh
  */
-public class BusinessUnitDTO {
+public class BusinessUnitDTO{
      private long GBusinessUnitPk;
      private String businessUnit;
      private long businessUnitRev;

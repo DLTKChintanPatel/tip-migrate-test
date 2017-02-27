@@ -6,7 +6,9 @@
     <comment>Defect Code Master Table.</comment>
     <id name="GDefectCodesPk" type="long">
       <column name="G_DEFECT_CODES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_DEFECT_CODES_SEQ</param>
+      </generator>
     </id>
     <property name="defectCode" type="string">
       <column length="8" name="DEFECT_CODE" not-null="true">

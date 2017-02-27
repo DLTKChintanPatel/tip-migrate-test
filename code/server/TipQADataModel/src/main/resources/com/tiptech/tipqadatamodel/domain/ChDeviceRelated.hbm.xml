@@ -6,7 +6,9 @@
     <comment>Complaint Handling Device Related Code records.</comment>
     <id name="chDeviceRelatedPk" type="long">
       <column name="CH_DEVICE_RELATED_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">CH_DEVICE_RELATED_SEQ</param>
+      </generator>
     </id>
     <property name="deviceRelCode" type="string">
       <column length="6" name="DEVICE_REL_CODE" not-null="true">

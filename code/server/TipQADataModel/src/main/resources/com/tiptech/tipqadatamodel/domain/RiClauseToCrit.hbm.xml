@@ -6,7 +6,10 @@
     <comment>Clause to RI Criteria relation.</comment>
     <id name="riClauseToCritPk" type="long">
       <column name="RI_CLAUSE_TO_CRIT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">RI_CLAUSE_TO_CRIT_SEQ</param>
+      </generator>
     </id>
     <property name="clauseCode" type="string">
       <column length="20" name="CLAUSE_CODE" not-null="true">

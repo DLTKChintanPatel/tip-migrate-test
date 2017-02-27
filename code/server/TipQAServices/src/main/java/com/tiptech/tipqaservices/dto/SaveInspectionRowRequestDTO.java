@@ -146,4 +146,42 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setInspBy(String inspBy) {
         this.inspBy = inspBy;
     }
+    
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n ipsn : ")
+                .append(this.ipsn)
+                .append("/n isCompleting : ")
+                .append(this.isCompleting)
+                .append("/n isSaving : ")
+                .append(this.isSaving)
+                .append("/n isCriteriaRowSaving : ")
+                .append(this.isCriteriaRowSaving)
+                .append("/n inspStatus : ")
+                .append(this.inspStatus)
+                .append("/n qtyAccepted : ")
+                .append(this.qtyAccepted)
+                .append("/n qtyRejected : ")
+                .append(this.qtyRejected)
+                .append("/n qtyMrb : ")
+                .append(this.qtyMrb)
+                .append("/n whoModified : ")
+                .append(this.whoModified)
+                .append("/n dateModified : ")
+                .append(this.dateModified)
+                .append("/n hostOrderNumber : ")
+                .append(this.hostOrderNumber)
+                .append("/n ipCrit size : ")
+                .append(this.ipCrit.size())
+                .append("/n serialNumbers size : ")
+                .append(this.serialNumbers.size())
+                .append("/n inspBy : ")
+                .append(this.inspBy);
+        
+            return strBu.toString(); 
+    }
 }

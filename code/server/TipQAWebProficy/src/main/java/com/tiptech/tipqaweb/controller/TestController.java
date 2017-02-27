@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
-@Controller
+@Controller(value = "TestController")
 @SessionAttributes("userMap")
 public class TestController {
     

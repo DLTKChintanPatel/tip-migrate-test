@@ -44,7 +44,7 @@ import org.springframework.stereotype.Service;
  *
  * @author rjw
  */
-@Service
+@Service(value = "DeviceApprovalService")
 @Scope("singleton")
 public class DeviceApprovalService {
     @Autowired

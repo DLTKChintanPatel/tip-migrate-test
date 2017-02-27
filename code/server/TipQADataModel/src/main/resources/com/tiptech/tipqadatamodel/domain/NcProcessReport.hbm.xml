@@ -6,7 +6,10 @@
     <comment>Nonconformance Process Report Setup Table</comment>
     <id name="ncProcessReportPk" type="long">
       <column name="NC_PROCESS_REPORT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_PROCESS_REPORT_SEQ</param>
+      </generator>
     </id>
     <property name="ncRptType" type="string">
       <column length="20" name="NC_RPT_TYPE" not-null="true">

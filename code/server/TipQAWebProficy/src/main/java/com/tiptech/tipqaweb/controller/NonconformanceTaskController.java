@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "NonconformanceTaskController")
 public class NonconformanceTaskController {
     
     final static Logger logger = LogManager.getLogger(NonconformanceTaskController.class);
@@ -29,14 +29,14 @@ public class NonconformanceTaskController {
     NonconformanceTaskService nonconformanceTaskService;
         
     @Autowired
-    private UserService userService;    
+    private UserService userService; 
     
-    @Autowired
-    private RecordLockingService recordLockingService;        
-
     @Autowired
     private ServletContext context;
     
+    @Autowired
+    private RecordLockingService recordLockingService;        
+  
     @RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
         try{
@@ -72,7 +72,7 @@ public class NonconformanceTaskController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getLoginId());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());

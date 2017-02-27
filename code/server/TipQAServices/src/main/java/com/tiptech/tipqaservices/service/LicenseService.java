@@ -16,8 +16,6 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.security.MessageDigest;
-import java.util.Base64;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,12 +35,11 @@ import org.apache.logging.log4j.Logger;
  * Not a singleton
  */
 
-@Service
+@Service(value = "LicenseService")
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
     public static final String TARGET_TIPQA_VERSION = "7.9.6"; 
-    //public static final String TARGET_TIPQA_VERSION = "7.8.1";
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -61,11 +58,10 @@ public class LicenseService {
         String moduleId = licenseRequestDTO.getModuleId();
         String loginId = licenseRequestDTO.getLoginId();
         String businessUnit = licenseRequestDTO.getBusinessUnit();
-        String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
+        String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
-                businessUnit, qaVersion, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, absoluteContextPath);
 
         String resp;
         
@@ -77,7 +73,14 @@ public class LicenseService {
             licenseResponseDTO.setMessage(resp);
             return licenseResponseDTO;
         }
-        
+
+        if(!this.checkModuleLicense(moduleId, licenseInfo)){
+            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            resp = String.format("You don't have license to use TIPQA "+moduleId);
+            licenseResponseDTO.setMessage(resp);
+            return licenseResponseDTO;
+        }
+                  
         //1. The application shall warn user when license has reached the expiration date.
         if (licenseInfo.isExpired()) {  //Warning and continue
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
@@ -90,7 +93,7 @@ public class LicenseService {
         licenseInfo.setUserAlreadyLoggedIn(licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId));
 
         //6. User Count Exceeded
-        licenseInfo.setUserCount(licenseDAO.getUserCount());
+        licenseInfo.setUserCount(licenseDAO.getUserCount(moduleId));
         if (licenseInfo.isUserCountExceeded()) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             resp = String.format("User Count Exceeded");
@@ -125,9 +128,7 @@ public class LicenseService {
         return licenseResponseDTO;
     }    
 
-    public LicenseResponseDTO removeAudit(
-            LicenseRequestDTO licenseRequestDTO,
-            String absoluteContextPath) throws Exception {
+    public LicenseResponseDTO removeAudit(LicenseRequestDTO licenseRequestDTO, String absoluteContextPath) throws Exception {
         if (isNull(licenseRequestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(licenseRequestDTO, LicenseRequestDTO.class));
         }
@@ -140,8 +141,7 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
-                businessUnit, qaVersion, absoluteContextPath);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, absoluteContextPath);
 
         String resp;
         
@@ -163,6 +163,147 @@ public class LicenseService {
        
         return licenseResponseDTO;
     }    
+    
+    private Boolean checkModuleLicense(String moduleId, TipQALicenseInfo licenseInfo){
+        Boolean isAccessAllowed = true;
+        switch(moduleId){
+                case "AC" :
+                    if(!licenseInfo.hasACLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "AM" :
+                    if(!licenseInfo.hasAMLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "CA" :
+                    if(!licenseInfo.hasCALicense()){
+                        isAccessAllowed = false;                      
+                    }
+                    break;
+                case "CH" :
+                    if(!licenseInfo.hasCHLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "DM" :
+                    if(!licenseInfo.hasDMLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "GT" :
+                    if(!licenseInfo.hasGTLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IP" :
+                    if(!licenseInfo.hasIPLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "MES" :
+                    if(!licenseInfo.hasMESLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "NC" :
+                    if(!licenseInfo.hasNCLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "PS" :
+                    if(!licenseInfo.hasPSLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "RI" :
+                    if(!licenseInfo.hasRILicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SFE" :
+                    if(!licenseInfo.hasSFELicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SN" :
+                    if(!licenseInfo.hasSNLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SPC" :
+                    if(!licenseInfo.hasSPCLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SPR" :
+                    if(!licenseInfo.hasSPRLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SR" :
+                    if(!licenseInfo.hasSRLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "TI" :
+                    if(!licenseInfo.hasTILicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "TM" :
+                    if(!licenseInfo.hasTMLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IDeltek" :
+                    if(!licenseInfo.hasIDeltekLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IGeneric" :
+                    if(!licenseInfo.hasIGenericLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IInfor" :
+                    if(!licenseInfo.hasIInforLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IManu" :
+                    if(!licenseInfo.hasIManuLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IMSDAX" :
+                    if(!licenseInfo.hasIMSDAXLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "IOracle" :
+                    if(!licenseInfo.hasIOracleLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "ISAP" :
+                    if(!licenseInfo.hasISAPLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SFS" :
+                    if(!licenseInfo.hasSfsLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SFSSeats" :
+                    if(!licenseInfo.hasSFSSeatsLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                default :
+            }
 
     public LicenseResponseDTO verifyLicenseTest(
             LicenseRequestDTO licenseRequestDTO,
@@ -184,119 +325,7 @@ public class LicenseService {
 
         StringBuilder sb = new StringBuilder();
         
-        //0. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
-        // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        sb.append("*License is Valid?: ").append(licenseInfo.isLicenseValid(qaVersion)).append(System.lineSeparator());
-        sb.append("*License Expiration Date: ").append(licenseInfo.qaLicense.expiration).append(System.lineSeparator());
+        return isAccessAllowed;
+    }
 
-        //1. The application shall warn user when license has reached the expiration date  *True=Warning 
-        sb.append("License is expired: ").append(licenseInfo.isExpired()).append(System.lineSeparator());
-
-        //2. The application shall terminate when license expiration date has reached 30 days overdue  *True=Error
-        sb.append("*License is over due pased 30 days (ExpirationOverdue)? ").append(licenseInfo.isExpirationOverdue()).append(System.lineSeparator());
-
-        //Not sure if we need to do this in the web? probably not!
-        //3. The application shall block users from running a module that is not licensed
-        sb.append("*Module AC is licensed?: ").append(licenseInfo.qaLicense.ac).append(System.lineSeparator()); 
-        sb.append("*Module AM is licensed?: ").append(licenseInfo.qaLicense.am).append(System.lineSeparator()); 
-        //and so on...
-
-        //5. The application shall allow a concurrent license user to be logged on to more than one computer as configured in Global Product settings
-        sb.append("*Max Login Computers: ").append(licenseInfo.getMaxLoginComputers()).append(System.lineSeparator());
-
-        //isUserAlreadyLoggedIn
-        boolean userAlreadyLoggedIn = licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId);
-        licenseInfo.setUserAlreadyLoggedIn(userAlreadyLoggedIn);
-        sb.append("*User already logged-in?: ").append(licenseInfo.isUserAlreadyLoggedIn()).append(System.lineSeparator());
-
-        //getUserCount
-        int userCount = licenseDAO.getUserCount();
-        sb.append("*Current User Count: ").append(userCount).append(System.lineSeparator());
-        licenseInfo.setUserCount(userCount);
-        sb.append("*User Count Exceeded?: ").append(licenseInfo.isUserCountExceeded()).append(System.lineSeparator());
-
-        //getComputerCount for a LoginId
-        int computerCount = licenseDAO.getComputerCount(loginId, moduleId);
-        sb.append("*Computer Count: ").append(computerCount).append(" for loginId: ").append(loginId).append(System.lineSeparator());
-        licenseInfo.setComputerCount(computerCount);
-        sb.append("*Computer Count Exceeded?: ").append(licenseInfo.isComputerCountExceeded()).append(System.lineSeparator());
-
-        //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
-        //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer 
-        //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
-        long overageCount = licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2));  //20% buffer
-        licenseInfo.setOverageCount(overageCount);
-        sb.append("*Overage Count: ").append(overageCount).append(System.lineSeparator());
-        
-        boolean overageCountExceeded = licenseInfo.isOverageCountExceeded();
-        sb.append("*Overage Count Exceeded?: ").append(overageCountExceeded).append(System.lineSeparator());
-        
-        int overageDelayInSeconds = licenseInfo.getOverageDelayInSeconds();
-        sb.append("*GetOverageDelayInSeconds: ").append(overageDelayInSeconds).append(System.lineSeparator());
-        sb.append("*Net overgage delay in seconds: ").append(overageCountExceeded ? overageDelayInSeconds : 0).append(System.lineSeparator());
-
-//        boolean resp = licenseDAO.mergeAudit(client, moduleId, loginId, businessUnit, isLogout);
-//        sb.append("*Audit Update: ").append(resp ? "Successful" : "Failed!").append(System.lineSeparator());
-
-        
-        //Sync up the G_AUDIT: Insert or Update on login, Delete on logout
-        boolean resp = licenseDAO.syncAudit(client, moduleId, loginId, businessUnit, isLogout);
-        sb.append("*Sync Audit: ").append(resp ? "Successful" : "Failed!").append(System.lineSeparator());
-       
-        
-        //Sync up the G_AUDIT_HOURLY_CNT:  This will be set up as a spring framework scheduling timed task
-        resp = licenseDAO.syncHourlyAudit();
-        sb.append("*Sync Hourly Audit Counts: ").append(resp ? "Successful" : "Failed!").append(System.lineSeparator());
-
-        
-        //Sync up the aggregate G_AUDIT_HOURLY_CNT:  This will be set up as a spring framework scheduling timed task
-        resp = licenseDAO.syncAggregateHourlyAudit();
-        sb.append("*Sync Aggregate Hourly Audit Counts: ").append(resp ? "Successful" : "Failed!").append(System.lineSeparator());
-
-        logger.debug(sb.toString());
-
-        //For debugging only---
-        //str = sb + licenseInString + System.lineSeparator();
-
-//        if (licenseInString != null){
-//            String decodeString = decode(licenseInString, license.tqaLicense.InstanceID, license.tqaLicense.Version);
-//            System.out.println("after decode license string:");
-//            System.out.println(decodeString);
-//        }
-        //str = sb + "*Computer Name: " +  InetAddress.getLocalHost().getHostName() + System.lineSeparator();
-        //str = sb + "\r\nComputer Name (System.getenv(\"COMPUTERNAME\")): " + System.getenv("COMPUTERNAME");
-
-        licenseResponseDTO.setInstanceID(licenseInfo.qaLicense.instanceID);
-        licenseResponseDTO.setVersion(licenseInfo.qaLicense.version);
-        licenseResponseDTO.setLocation(licenseInfo.qaLicense.location);
-        licenseResponseDTO.setSiteName(licenseInfo.qaLicense.siteName);
-        licenseResponseDTO.setModSeats(licenseInfo.qaLicense.modSeats);
-        licenseResponseDTO.setExpiration(licenseInfo.qaLicense.expiration);
-        licenseResponseDTO.setModuleSet(licenseInfo.qaLicense.moduleSet);
-        
-        //For pre-7.8
-        if (qaVersion.compareTo(TipQALicenseInfo.TIPQA_VERSION_78) < 0) {
-            //This is for debugging only, don't expose the licenseString otherwise!
-            //licenseResponseDTO.setSerialNumber(licenseInfo.qaLicense.licenseString1
-            //        + licenseInfo.qaLicense.licenseString1
-            //        + licenseInfo.qaLicense.licenseString2
-            //        + licenseInfo.qaLicense.licenseString3
-            //        + licenseInfo.qaLicense.licenseString4
-            //        + licenseInfo.qaLicense.licenseString5);
-        }
-        else {
-            licenseResponseDTO.setIsNamedUser(licenseInfo.qaLicense.isNamedUser);
-            licenseResponseDTO.setPsSeats(licenseInfo.qaLicense.psSeats);
-            licenseResponseDTO.setSfeSeats(licenseInfo.qaLicense.sfeSeats);
-
-            //This is for debugging only, don't expose the licenseString otherwise!
-            //ObjectMapper mapper = new ObjectMapper();
-            //String licenseInString = mapper.writeValueAsString(licenseInfo);
-            //licenseResponseDTO.setSerialNumber(licenseInString);
-        }
-
-        licenseResponseDTO.setMessage(sb.toString());
-        return licenseResponseDTO;
-    }    
-       
 }

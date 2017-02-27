@@ -61,4 +61,22 @@ public class GridLayoutDTO extends BaseDTO{
     public void setLdata(String ldata) {
         this.ldata = ldata;
     }
+    
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n moduleId : ")
+                .append(this.moduleId)
+                .append("/n screenName : ")
+                .append(this.screenName)
+                .append("/n ldata : ")
+                .append(this.ldata);
+
+            return strBu.toString(); 
+    }
 }

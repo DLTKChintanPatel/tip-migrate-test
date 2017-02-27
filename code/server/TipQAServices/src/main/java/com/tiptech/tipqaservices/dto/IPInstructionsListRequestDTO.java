@@ -13,4 +13,14 @@ public class IPInstructionsListRequestDTO {
         this.instructions = instructions;
     }
     
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n instructions Size : ")
+                .append(this.instructions.size());
+                  
+            return strBu.toString(); 
+    }
 }

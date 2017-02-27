@@ -5,8 +5,10 @@
   <class name="com.tiptech.tipqadatamodel.domain.DmMemoText" optimistic-lock="version" table="DM_MEMO_TEXT">
     <comment>Document Management Memo Table.</comment>
     <id name="dmMemoTextPk" type="long">
-      <column name="DM_MEMO_TEXT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+	  <column name="DM_MEMO_TEXT_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">DM_MEMO_TEXT_SEQ</param>
+      </generator>
     </id>
     <property name="mtsn" type="long">
       <column name="MTSN" not-null="true" precision="10" scale="0"/>

@@ -41,7 +41,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author lgh
  */
 
-@Controller
+@Controller(value = "NonconformanceController")
 public class NonconformanceController {
     
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
@@ -104,7 +104,7 @@ public class NonconformanceController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getLoginId());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
@@ -270,14 +270,16 @@ public class NonconformanceController {
     
     @RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
     public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
+        List<NcTypeResponseDTO> response = null;
         try {
-            return nonconformanceService.getAvailableNcTypes(request);
+            response =  nonconformanceService.getAvailableNcTypes(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<NcTypeResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new NcTypeResponseDTO());
             response.get(0).setMessage(e.getMessage());
-            return null;
         }
+        return response;
     }
+    
 }

@@ -6,7 +6,9 @@
     <comment>Supplier Rating Memo History Table.</comment>
     <id name="srMemoHistPk" type="long">
       <column name="SR_MEMO_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+            <param name="sequence">SR_MEMO_HIST_SEQ</param>
+        </generator>
     </id>
     <property name="mtsn" type="long">
       <column name="MTSN" not-null="true" precision="10" scale="0"/>

@@ -22,7 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "SecurityDAO")
 @Transactional
 public class SecurityDAO extends BaseDAO {
 
@@ -147,7 +147,7 @@ public class SecurityDAO extends BaseDAO {
             securityBlock.append("          where SECURITY_GROUP = '").append(securityGroup).append("' \n");
             securityBlock.append("          and (").append(allowTypeField).append("='T') \n");
             securityBlock.append("          and (BUSINESS_UNIT=:BUSINESS_UNIT))");
-            if ( i < (securityGroupList.size()-1)) {
+            if (i<(securityGroupList.size()-1)) {
                 securityBlock.append("      or ");
             }
         }
@@ -166,7 +166,7 @@ public class SecurityDAO extends BaseDAO {
         StringBuilder businessUnitListStr = new StringBuilder();
         for (int i=0; i<businessUnitList.size(); i++){
             businessUnitListStr.append(" '").append(businessUnitList.get(i)).append("'");
-            if (i < (businessUnitList.size()-1)) {
+            if (i < (businessUnitList.size()-1)){
                 businessUnitListStr.append(",");
             }
         }

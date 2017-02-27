@@ -5,9 +5,11 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
@@ -52,16 +54,20 @@ import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import java.net.InetAddress;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -87,6 +93,9 @@ public class AssetManagementService {
     private ValidationService validationService;
     
     @Autowired
+    private UserService userService;
+    
+    @Autowired
     private WorkOrderDAO workOrderDAO;
     
     @Autowired
@@ -99,6 +108,9 @@ public class AssetManagementService {
     private InspectionDAO inspectionDAO;
     
     @Autowired
+    private GTransactionAuditDAO gTransactionAuditDAO;
+
+    @Autowired
     private IpToolUsageService ipToolUsageService;
     
     /**
@@ -108,7 +120,12 @@ public class AssetManagementService {
      * @throws java.lang.InstantiationException
      * @throws java.lang.IllegalAccessException
      * @throws java.sql.SQLException
+     * 
      */
+    
+    final static Logger logger = LogManager.getLogger(AssetManagementService.class);
+    
+    
     public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult = "";
@@ -167,6 +184,7 @@ public class AssetManagementService {
                 asset.setGtStatusCode("IE");
                 checkInAsset(asset);
             }
+            }
             
             asset.setGtStatusCode("OE");
             checkOutAsset(asset);
@@ -196,15 +214,48 @@ public class AssetManagementService {
         return assetSave;
     }
 				
-    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req) throws Exception {
+    public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req , String calledFrom, String remoteHost, String absPath) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
-        for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
-            checkInAsset(asset);
-	}
         
-        /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
-        assetSave.setIsAssetUpdated(Boolean.TRUE);
-        
+            String loginId, businessUnit;
+            loginId = req.getSaveRequests().get(0).getLoginId();
+            businessUnit = req.getSaveRequests().get(0).getBusinessUnit();
+        try{
+            for(AssetSaveRequestDTO asset : req.getSaveRequests()) {
+                checkInAsset(asset);
+            }
+
+            /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
+
+            assetSave.setIsAssetUpdated(Boolean.TRUE);
+            if(assetSave.getIsAssetUpdated() && !StringHelper.isNullorEmpty(calledFrom)){
+                if(calledFrom.equals("HANDHELD_ASSET")){
+                    GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+                    gTransactionAuditObj.setLoginId(loginId);
+                    gTransactionAuditObj.setApplicationId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+                    gTransactionAuditObj.setBusinessUnit(businessUnit);
+                    gTransactionAuditObj.setTransactionType(EnumTypes.HANDHELD_ASSET_TRANSACTION_TYPE.TOOL_CHECK_IN.toString());
+                    gTransactionAuditObj.setTransactionQuantity(req.getSaveRequests().size());
+                    gTransactionAuditObj.setMachine(remoteHost);
+                    gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+                    Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                    if(!isInsertedInGTransactionAudit) {
+                        assetSave.setMessage("Entry in G Transaction Audit is Unsucessful");
+                    }
+                    
+                }
+            }
+        }
+        catch(Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e); 
+        }finally{
+            if(calledFrom.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
+                UserLoginRequestDTO obj = new UserLoginRequestDTO();
+                    obj.setLoginId(loginId);
+                    obj.setBusinessUnit(businessUnit);
+                    userService.logout(obj, remoteHost, absPath, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+            }
+        }
         return assetSave;
     }
 				

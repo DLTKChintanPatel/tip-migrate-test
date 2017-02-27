@@ -368,7 +368,7 @@ public class NcType  implements java.io.Serializable {
      private String activateOutboundWorkflow;
      private String activateDispositionManager;    
      private String dfltDispMngDispCode;
-
+     
     public NcType() {
     }
 
@@ -3493,7 +3493,7 @@ public class NcType  implements java.io.Serializable {
     public void setActivateOutboundWorkflow(String activateOutboundWorkflow) {
         this.activateOutboundWorkflow = activateOutboundWorkflow;
     }
-    
+
     public String getActivateDispositionManager() {
         return activateDispositionManager;
     }
@@ -3509,6 +3509,8 @@ public class NcType  implements java.io.Serializable {
     public void setDfltDispMngDispCode(String dfltDispMngDispCode) {
         this.dfltDispMngDispCode = dfltDispMngDispCode;
     }
+    
+    
 }
 
 

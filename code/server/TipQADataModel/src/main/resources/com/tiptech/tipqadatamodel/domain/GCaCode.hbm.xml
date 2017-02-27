@@ -6,7 +6,9 @@
     <comment>Corrective Action Code Master Table.</comment>
     <id name="GCaCodePk" type="long">
       <column name="G_CA_CODE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_CA_CODE_SEQ</param>
+      </generator>
     </id>
     <property name="correctCode" type="string">
       <column length="3" name="CORRECT_CODE" not-null="true">

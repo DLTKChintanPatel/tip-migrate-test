@@ -6,7 +6,10 @@
     <comment>Nonconformance Attachment Group to Attachment Table.</comment>
     <id name="ncGrpToAttachPk" type="long">
       <column name="NC_GRP_TO_ATTACH_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_GRP_TO_ATTACH_SEQ</param>
+      </generator>
     </id>
     <property name="attachmentGrp" type="long">
       <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">

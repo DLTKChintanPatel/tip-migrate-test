@@ -6,11 +6,12 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 /**
  *
- * @author mwi
+ * @author Dhaivat
  */
-public class NcTypeResponseDTO extends BaseDTO  {
+public class NcTypeResponseDTO extends BaseDTO{
     private String typeCode;
     private String typeDesc;
 

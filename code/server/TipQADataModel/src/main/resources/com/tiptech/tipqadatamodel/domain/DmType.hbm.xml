@@ -6,7 +6,9 @@
     <comment>Document Management Type table.</comment>
     <id name="dmTypePk" type="long">
       <column name="DM_TYPE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">DM_TYPE_SEQ</param>
+      </generator>
     </id>
     <property name="dmTypeCode" type="string">
       <column length="30" name="DM_TYPE_CODE" not-null="true"/>

@@ -6,7 +6,10 @@
     <comment>Arrangement Code Master Table.</comment>
     <id name="ncArrangementPk" type="long">
       <column name="NC_ARRANGEMENT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_ARRANGEMENT_SEQ</param>
+      </generator>
     </id>
     <property name="arrangeCode" type="string">
       <column length="2" name="ARRANGE_CODE" not-null="true">

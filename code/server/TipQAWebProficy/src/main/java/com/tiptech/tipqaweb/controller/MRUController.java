@@ -40,6 +40,7 @@ public class MRUController {
         try {    
             response = mruService.getMRUList(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new MRUResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -58,6 +59,7 @@ public class MRUController {
                 response.setMessage("The MRU Update was not successfull");
             }
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }

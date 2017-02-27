@@ -21,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
-@Service
+@Service(value = "ReceivingInspectionService")
 @Scope("singleton")
 public class ReceivingInspectionService {
 
@@ -54,7 +54,7 @@ public class ReceivingInspectionService {
                 recordStatus);
         List<ReceivingInspectionDTO> receivingInspectionDTOList = new ArrayList(receivingInspection.size());
         for (RiRecord rirecord : receivingInspection) {
-            if (!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "")) {
+            if (!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
                 ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
                 BeanUtils.copyProperties(receivingInspectionDTO, rirecord);
                 receivingInspectionDTOList.add(receivingInspectionDTO);

@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author mob
  */
 
-@RestController
+@RestController(value = "AssetManagementController")
 public class AssetManagementController {
     
     final static Logger logger = LogManager.getLogger(AssetManagementController.class);
@@ -120,7 +120,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkInAssets(req);
+             response = assetManagementService.checkInAssets(req , null , null, null);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();

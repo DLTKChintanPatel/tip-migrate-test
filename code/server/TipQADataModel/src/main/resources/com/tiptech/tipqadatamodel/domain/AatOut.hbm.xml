@@ -6,7 +6,9 @@
     <comment>CompassContract Outgoing Interface Table</comment>
     <id name="aatOutPk" type="long">
       <column name="AAT_OUT_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">AAT_OUT_SEQ</param>
+      </generator>
     </id>
     <property name="transtat" type="string">
       <column length="1" name="TRANSTAT">

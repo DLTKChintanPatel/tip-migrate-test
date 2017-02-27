@@ -1,19 +1,26 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "RecordLockingDAO")
 @Transactional
 public class RecordLockingDAO extends BaseDAO{
     
     public Object[] determineRecordLock(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT G.LOCK_BY, G.LOCK_DATE, (\n");
-        sql.append("    SELECT FIRSTNAME || ' ' || LASTNAME \n");
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("    SELECT FIRSTNAME || ' ' || LASTNAME \n");
+        }else{
+            sql.append("    SELECT ISNULL(FIRSTNAME, '') + ' ' + ISNULL(LASTNAME, '') \n");
+        }
+    
         sql.append("    FROM AC_IDS \n");
         sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
         sql.append("    AS NAME \n");

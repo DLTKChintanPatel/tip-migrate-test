@@ -19,5 +19,15 @@ public class getLanguageRequestDTO {
     public void setLanguage(String language) {
         this.language = language;
     }
-
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n language : ")
+                .append(this.language);
+                
+            return strBu.toString(); 
+    }
 }

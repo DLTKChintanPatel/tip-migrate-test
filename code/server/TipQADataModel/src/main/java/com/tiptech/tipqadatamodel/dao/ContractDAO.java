@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "ContractDAO")
 @Transactional
 public class ContractDAO extends BaseDAO {
     @Autowired

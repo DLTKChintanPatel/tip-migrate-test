@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller
+@Controller(value = "IPInspectionListingController")
 public class IPInspectionListingController {
 
     final static Logger logger = LogManager.getLogger(IPInspectionListingController.class);
@@ -31,10 +31,12 @@ public class IPInspectionListingController {
                                         req.getOrderNum(), 
                                         req.getOperation(), 
                                         req.getStepOrder(), 
-                                        req.getSubStepOrder(), 
+                                        req.getSubStepOrder(),
+                                        req.getIpType(),
                                         req.getSerials());
             return response;
         } catch (Throwable e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             InspectionListingResponseDTO response = new InspectionListingResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

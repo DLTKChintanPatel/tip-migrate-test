@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
  * @author Rich Werning
  */
 
-@Service
+@Service(value = "SupplierPurchaseService")
 @Scope("singleton")
 public class SupplierPurchaseService {
     @Autowired
@@ -37,7 +37,7 @@ public class SupplierPurchaseService {
         List<SupplierPurchaseResponseDTO> responseList = new ArrayList(resultList.size());
         for (Object[] approval: resultList){
             partNumber = (String)approval[5];
-            if (!exportLicenseSvc.exportRestricted(partNumber, "")) {                        
+            if (!exportLicenseSvc.exportRestricted(partNumber, "", true)) {                        
                 SupplierPurchaseResponseDTO responseDTO = new SupplierPurchaseResponseDTO();
                 responseDTO.setSiteCode((String)approval[0]);
                 responseDTO.setBusinessUnit((String)approval[1]);

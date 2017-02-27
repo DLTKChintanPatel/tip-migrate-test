@@ -57,7 +57,7 @@ import org.apache.logging.log4j.Logger;
  *
  * @author rjw
  */
-@Service
+@Service(value = "SnProcService")
 @Scope("singleton")
 public class SnProcService {
     @Autowired

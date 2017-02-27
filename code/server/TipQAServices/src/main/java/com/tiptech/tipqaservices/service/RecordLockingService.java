@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service(value = "RecordLockingService")
 @Scope("singleton")
 public class RecordLockingService {
     

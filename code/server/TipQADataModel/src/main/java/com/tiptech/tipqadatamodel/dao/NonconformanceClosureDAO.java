@@ -24,7 +24,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "NonconformanceClosureDAO")
 @Transactional
 public class NonconformanceClosureDAO extends BaseDAO{
 
@@ -250,7 +250,9 @@ public class NonconformanceClosureDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        return ((BigDecimal) query.uniqueResult() == BigDecimal.ZERO);
+//        return ((BigDecimal) query.uniqueResult() == BigDecimal.ZERO);
+        long value = ((Number)query.uniqueResult()).longValue();
+        return (value == 0);  
     }
     
     public List<String[]> getAffectedNCSerials(String businessUnit, String masterBusinessUnit, Long ncsn){
@@ -406,7 +408,9 @@ public class NonconformanceClosureDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("IPSN", ipsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+//        BigDecimal count = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
         return count;
                 
     }

@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -24,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author mwi
  */
 
-@Repository
+@Repository(value = "NonconformanceDispositionManagerDAO")
 @Transactional
 public class NonconformanceDispositionManagerDAO extends BaseDAO {
     
@@ -65,15 +66,20 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
             sql.append(") ");
         } 
         sql.append("SELECT :NCSN, :NC_LETTER, :NC_LINE, :BUSINESS_UNIT, :ACTION_COMPLETE, :INSPECTION_COMPLETE, :REVISION, ");
-        sql.append(":ATTACHMENT_GRP_ACTION_NEEDED, :ATTACHMENT_GRP_ACTION_TAKEN, :WHO_MODIFIED, :DATE_MODIFIED");
+        sql.append(":ATTACHMENT_GRP_ACTION_NEEDED, :ATTACHMENT_GRP_ACTION_TAKEN, :WHO_MODIFIED, :DATE_MODIFIED ");
         if (disposition != null){
-            sql.append(", :LINE_NUMBER, :DISPOSITION, :TASK_CODE FROM DUAL ");
-        } else {
-            sql.append(" FROM DUAL ");
-        }
+                sql.append(", :LINE_NUMBER, :DISPOSITION, :TASK_CODE ");
+            }
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            
+                sql.append(" FROM DUAL ");
+            }
+        
         if (ncLine.length() == 1) {
-            sql.append("WHERE NOT EXISTS (SELECT 1 FROM NC_DISP_MANAGER WHERE NCSN = :NCSN AND NC_LETTER = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT)");
+            sql.append(" WHERE NOT EXISTS (SELECT 1 FROM NC_DISP_MANAGER WHERE NCSN = :NCSN AND NC_LETTER = :NC_LINE AND BUSINESS_UNIT = :BUSINESS_UNIT)");
         }
+        System.out.println("ncDManager query: "+sql.toString());
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("NC_LETTER", ncLetter);
@@ -349,7 +355,10 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         sql.append("(NCSN, NC_LETTER, LINE_NUMBER, PHYSICAL_QTY, CLOSE_MTSN, LOGINID, NDATE, POPUP_LN_COMPLETE, NC_LETTER_ORD, POPUP_COMPLETE, ATTACHMENT_GRP, ");
         sql.append("BUSINESS_UNIT, REVISION, IS_TEXT_REVISED, IS_POPUP_REVISED, IS_ATTACHMENT_REVISED, IS_LETTER_DELETED) ");
         sql.append("SELECT :NCSN, :NC_LETTER, :LINE_NUMBER, :PHYSICAL_QTY, :CLOSE_MTSN, :WHO_MODIFIED, :DATE_MODIFIED, :POPUP_LN_COMPLETE, :NC_LETTER_ORD, :POPUP_COMPLETE, :ATTACHMENT_GRP, ");
-        sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :IS_LETTER_DELETED FROM DUAL ");
+        sql.append(":BUSINESS_UNIT, :REVISION, :IS_TEXT_REVISED, :IS_POPUP_REVISED, :IS_ATTACHMENT_REVISED, :IS_LETTER_DELETED ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("FROM DUAL ");
+        }
         sql.append("WHERE NOT EXISTS (SELECT 1 FROM NCLINE_CLS WHERE NCSN = :NCSN AND NC_LETTER = :NC_LETTER AND LINE_NUMBER = :LINE_NUMBER AND BUSINESS_UNIT = :BUSINESS_UNIT)");
                 
         SQLQuery query = session.createSQLQuery(sql.toString());

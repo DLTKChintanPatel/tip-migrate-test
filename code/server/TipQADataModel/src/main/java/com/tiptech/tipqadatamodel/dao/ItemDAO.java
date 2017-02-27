@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -23,7 +24,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "ItemDAO")
 @Transactional
 public class ItemDAO extends BaseDAO {
 
@@ -76,6 +77,29 @@ public class ItemDAO extends BaseDAO {
 
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
+    }
+    
+    //For part replacement - njp
+    public SnUpperLevel getPnBySnUpperLevel(String businessUnit, String serialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+
+        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        
+        return snUpperLevel;
+    }
+    
+    public SnLowerLevel getPnBySnLowerLevel(String businessUnit, String serialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnLowerLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("llSerialNumber", serialNumber));
+        SnLowerLevel snlowerLevel = (SnLowerLevel) cr.uniqueResult();
+        
+        return snlowerLevel;
     }
     
     public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, String ulLotCode) {
@@ -262,8 +286,9 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
-        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal configCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
 
@@ -288,8 +313,9 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
-        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal configCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
 
@@ -323,8 +349,9 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("UL_PART_NUMBER", ulPartNumber);
         query.setParameter("SCRAP_OPERATION", scrapOperation);
-        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal configCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
 
@@ -396,8 +423,9 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("llPartNumber", partNumber);
         query.setParameter("ulsn", ulsn);
-        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
-
+//        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal dupCount = new BigDecimal(result.toString());
         return dupCount;
     }
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
@@ -434,4 +462,95 @@ public class ItemDAO extends BaseDAO {
         Object[] o  = (Object[])query.uniqueResult();        
         return ((o != null) && ("P".equals((String) o[1])));
     }    
+
+    public List<Object[]> getRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+//        sql.append("Select SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK from SN_LOWER_LEVEL INNER JOIN SN_UPPER_LEVEL ON SN_LOWER_LEVEL.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
+//        sql.append("WHERE SN_UPPER_LEVEL.UL_SERIAL_NUMBER =  :ulSerialNumber ");
+//        sql.append("AND SN_UPPER_LEVEL.UL_PART_NUMBER = :ulPartNumber ");
+//        sql.append("AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+//        sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+//        sql.append("AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :llSerialNumber ");
+//        sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :llPartNumber ");
+        
+        sql.append("with THIS(COMPUTEDLEVEL, BUSINESS_UNIT, UL_PART_NUMBER, UL_SERIAL_NUMBER, SN_UPPER_LEVEL_PK, LL_PART_NUMBER, LL_SERIAL_NUMBER,  SN_LOWER_LEVEL_PK ) \n" +
+                    "as\n" +
+                    "(\n" +
+                    "select \n" +
+                    "0, \n" +
+                    "UL.BUSINESS_UNIT,      \n" +
+                    "UL.UL_PART_NUMBER, \n" +
+                    "UL.UL_SERIAL_NUMBER, \n" +
+                    "UL.SN_UPPER_LEVEL_PK, \n" +
+                    "LL.LL_PART_NUMBER, \n" +
+                    "LL.LL_SERIAL_NUMBER, \n" +
+                    "LL.SN_LOWER_LEVEL_PK\n" +
+                    "from            \n" +
+                    "SN_UPPER_LEVEL as UL full outer join\n" +
+                    "SN_LOWER_LEVEL as LL on UL.ULSN = LL.LL_ULSN \n" +
+                    "and UL.ULSN = LL.LL_ULSN \n" +
+                    "and UL.UL_REV = LL.UL_REV \n" +
+                    "and UL.BUSINESS_UNIT = LL.BUSINESS_UNIT\n" +
+                    "where UL.R_STATUS = 'A'\n" +
+                    "and UL.BUSINESS_UNIT = :businessUnit     \n" + //BU
+                    "and LL.LL_PART_NUMBER = :llPartNumber    \n" + //Lower level part number
+                    "and LL.LL_SERIAL_NUMBER = :llSerialNumber \n" +   //Lower level serial number
+                    "\n" +
+                    "union all\n" +
+                    "\n" +
+                    "select  \n" +
+                    "COMPUTEDLEVEL + 1,  \n" +
+                    "LL.BUSINESS_UNIT,\n" +
+                    "UL.UL_PART_NUMBER, \n" +
+                    "UL.UL_SERIAL_NUMBER, \n" +
+                    "UL.SN_UPPER_LEVEL_PK, \n" +
+                    "LL.LL_PART_NUMBER, \n" +
+                    "LL.LL_SERIAL_NUMBER, \n" +
+                    "LL.SN_LOWER_LEVEL_PK\n" +
+                    "from            \n" +
+                    "SN_UPPER_LEVEL as UL   join\n" +
+                    "SN_LOWER_LEVEL as LL on UL.ULSN = LL.LL_ULSN \n" +
+                    "and  UL.UL_REV = LL.UL_REV \n" +
+                    "and  UL.BUSINESS_UNIT = LL.BUSINESS_UNIT\n" +
+                    "join  THIS as YUP on  YUP.UL_PART_NUMBER  = LL.LL_PART_NUMBER \n" +
+                    "and YUP.UL_SERIAL_NUMBER = LL.LL_SERIAL_NUMBER\n" +
+                    "and YUP.BUSINESS_UNIT = LL.BUSINESS_UNIT\n" +
+                    ")\n" +
+                    "\n" +
+                    "select  \n" +
+                    "* \n" +
+                    "from \n" +
+                    "THIS \n" +
+                    "where COMPUTEDLEVEL = (select max(COMPUTEDLEVEL) from THIS)");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+//        query.setParameter("ulSerialNumber", ulSerialNumber);
+//        query.setParameter("ulPartNumber", ulPartNumber);
+        query.setParameter("llSerialNumber", llSerialNumber);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("llPartNumber", llPartNumber);
+        
+        
+        List<Object[]> queryResult = new ArrayList();
+        queryResult = query.list();
+        return queryResult;
+    }
+
+    public Boolean updateRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber, String llPk, String newllPartNumber, String newllSerialNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("UPDATE SN_LOWER_LEVEL ");
+        sql.append("SET SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :newllSerialNumber, SN_LOWER_LEVEL.LL_PART_NUMBER = :newllPartNumber ");
+        sql.append("WHERE SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = :llPk ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("newllSerialNumber", newllSerialNumber);
+        query.setParameter("newllPartNumber", newllPartNumber);
+        BigDecimal key = new BigDecimal(llPk);
+        query.setParameter("llPk", key); 
+        
+        int isSucess = query.executeUpdate();
+        return (isSucess > 0)? true : false;
+    }
 }

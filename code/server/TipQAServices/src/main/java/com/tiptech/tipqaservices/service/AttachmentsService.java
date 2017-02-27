@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
  * @author rjw
  */
 
-@Service
+@Service(value = "AttachmentsService")
 @Scope("singleton")
 public class AttachmentsService {
     @Autowired

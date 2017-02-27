@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import java.util.Date;
 
 public class RecordToolUsageRequestDTO {
@@ -33,6 +34,8 @@ public class RecordToolUsageRequestDTO {
     private Boolean PMInfo;
     private Boolean isMasterUpdated;
     private Boolean requiresRevUpdate;
+    private ASSET_TRANSACTION_TYPE transactionType;
+    private String requestingEmployee;
 
     public RecordToolUsageRequestDTO() {
         this.requiresRevUpdate = true;
@@ -271,4 +274,21 @@ public class RecordToolUsageRequestDTO {
     public void setCritSn(Long critSn) {
         this.critSn = critSn;
     }
+
+    public ASSET_TRANSACTION_TYPE getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(ASSET_TRANSACTION_TYPE transactionType) {
+        this.transactionType = transactionType;
+    }
+
+    public String getRequestingEmployee() {
+        return requestingEmployee;
+    }
+
+    public void setRequestingEmployee(String requestingEmployee) {
+        this.requestingEmployee = requestingEmployee;
+    }
+
 }

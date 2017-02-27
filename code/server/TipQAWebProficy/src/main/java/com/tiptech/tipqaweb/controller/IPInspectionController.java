@@ -32,10 +32,17 @@ import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ResponseBody;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 
-@RestController
+
+
+@RestController(value = "IPInspectionController")
 public class IPInspectionController {
 
+    @Autowired
+    private ServletContext context;
+    
     final static Logger logger = LogManager.getLogger(IPInspectionController.class);
     
     @Autowired
@@ -50,9 +57,6 @@ public class IPInspectionController {
     @Autowired
     private IpToolUsageService ipToolUsageService;
     
-    @Autowired
-    private ServletContext context;
- 
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
         InspectionResponseDTO inspectionResponseDTO = null;
@@ -61,6 +65,7 @@ public class IPInspectionController {
                 inspectionResponseDTO = inspectionService.getInspectionDTO(req);
             }
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             inspectionResponseDTO = new InspectionResponseDTO();
             inspectionResponseDTO.setMessage("Exception Occured: " + th.getMessage());
@@ -84,6 +89,7 @@ public class IPInspectionController {
             memoResponseDTO = inspectionService.getMemoText(req);
             
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             memoResponseDTO = new MemoResponseDTO();
             memoResponseDTO.setMessage("Service failed due to unexpected exception.");
@@ -98,6 +104,7 @@ public class IPInspectionController {
         try {
             response = inspectionService.getMemoTextlist(req);            
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             response = new IPInstructionsListResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -111,6 +118,7 @@ public class IPInspectionController {
         try {
             inspectionService.deleteInspectionRow(req);
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             req.setMessage("Service failed due to unexpected exception."); 
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -123,6 +131,7 @@ public class IPInspectionController {
         try {
             inspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             th.printStackTrace();
             req.setMessage("Service failed due to unexpected exception."); 
@@ -137,8 +146,9 @@ public class IPInspectionController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(req.getLoginId());
             userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""),EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             th.printStackTrace();
             req.setMessage("Service failed due to unexpected exception."); 
@@ -162,6 +172,7 @@ public class IPInspectionController {
             return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
              
         } catch (Exception th) {
+            System.out.println(aRequest.toString());
             logger.error(th.getMessage(), th);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ th.getMessage());
@@ -177,6 +188,7 @@ public class IPInspectionController {
         try {
             resp = inspectionService.insertCommonCriteria(req);
         } catch (Throwable th) {
+            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             resp = new InsertCommonCriteriaResponseDTO();
             resp.setMessage("Service failed due to unexpected exception."); 

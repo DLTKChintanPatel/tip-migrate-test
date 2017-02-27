@@ -6,7 +6,10 @@
     <comment>Nonconformance Creation Tempates Table.</comment>
     <id name="ncTemplatesPk" type="long">
       <column name="NC_TEMPLATES_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_TEMPLATES_SEQ</param>
+      </generator>
     </id>
     <property name="templateName" type="string">
       <column length="20" name="TEMPLATE_NAME" not-null="true">

@@ -6,7 +6,9 @@
     <comment>Serialized Test and Inspection Defect Code Master Table.</comment>
     <id name="snDefectsPk" type="long">
       <column name="SN_DEFECTS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+            <param name="sequence">SN_DEFECTS_SEQ</param>
+        </generator>
     </id>
     <property name="defectcode" type="string">
       <column length="8" name="DEFECTCODE" not-null="true">

@@ -21,4 +21,13 @@ public final class EnumTypes {
         IFRAME,
         SFS,
     };
+    
+    public static enum HANDHELD_ASSET_TRANSACTION_TYPE {
+        NONE,
+        TOOL_CHECK_IN,
+        TOOL_CHECK_OUT,
+        UPDATE_LOCATION,
+        TOOL_USAGE_IP,
+        TOOL_USAGE_WO
+    };
 }

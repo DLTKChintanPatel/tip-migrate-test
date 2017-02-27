@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -43,7 +44,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service(value = "TraceableConfigurationListService")
 @Scope("singleton")
 public class TraceableConfigurationListService {
     
@@ -67,6 +68,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
 
     @Autowired
     private SnSetupDAO snSetupDAO;
@@ -113,7 +117,18 @@ public class TraceableConfigurationListService {
             serials = serialsBuf.toString();
         }        
         
-        response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials,isSerialized));
+        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+        //response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
+        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials);
+        if (tcTempList != null) {
+            List<TraceableConfigurationListDTO> tcList = new ArrayList();
+            for (TraceableConfigurationListDTO traceableConfigurationItem : tcTempList) {
+                if (!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", false)) {
+                    tcList.add(traceableConfigurationItem);
+                }
+            }
+            response.setTCList(tcList);
+        }
         return response;
     }
 

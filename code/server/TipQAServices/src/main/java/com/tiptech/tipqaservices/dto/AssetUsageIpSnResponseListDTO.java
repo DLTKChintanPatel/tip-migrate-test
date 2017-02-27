@@ -17,6 +17,10 @@ public class AssetUsageIpSnResponseListDTO extends BaseDTO {
     
     private List<AssetUsageIpSnResponseDTO> usageIpSNs;
     private Map<Long, AssetUsageIpCriteriaResponseListDTO> criteria;
+    private String businessUnit;
+    private String operationCode;
+    private Long stepOrderSub;
+    private String loginId;
 
     public List<AssetUsageIpSnResponseDTO> getUsageIpSNs() {
         return usageIpSNs;
@@ -33,5 +37,38 @@ public class AssetUsageIpSnResponseListDTO extends BaseDTO {
     public void setCriteria(Map<Long, AssetUsageIpCriteriaResponseListDTO> criteria) {
         this.criteria = criteria;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+    
     
 }

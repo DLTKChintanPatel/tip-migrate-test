@@ -12,7 +12,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "ViewConfigurationDAO")
 @Transactional
 public class ViewConfigurationDAO extends BaseDAO{
     
@@ -174,7 +174,8 @@ public class ViewConfigurationDAO extends BaseDAO{
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        return ((BigDecimal)query.uniqueResult()).longValueExact();
+        long value = ((Number)query.uniqueResult()).longValue();
+        return value;
     }
     
     private List<ViewConfigurationDTO> getNonconformanceData(Long ulsn, String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode, String upperHeatCode, String receiverNumber, String snOrSnPn, Boolean includeNC, Boolean showAllNC) throws Exception{

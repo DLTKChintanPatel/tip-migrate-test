@@ -6,7 +6,9 @@
     <comment>Software Problem Reporting Type to Approvals Relationship Table. Each SPR Type can be associated to multiple Login IDs/Approval Groups.</comment>
     <id name="sprApprovalsPk" type="long">
       <column name="SPR_APPROVALS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+            <param name="sequence">SPR_APPROVALS_SEQ</param>
+        </generator>
     </id>
     <property name="sprType" type="string">
       <column length="2" name="SPR_TYPE" not-null="true"/>

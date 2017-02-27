@@ -22,8 +22,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "NonconformanceClosureController")
 public class NonconformanceClosureController {
+    
     
     final static Logger logger = LogManager.getLogger(NonconformanceClosureController.class);
 
@@ -34,11 +35,11 @@ public class NonconformanceClosureController {
     private UserService userService;    
     
     @Autowired
-    private RecordLockingService recordLockingService;    
-
-    @Autowired
     private ServletContext context;
-       
+    
+    @Autowired
+    private RecordLockingService recordLockingService;    
+      
     @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){
         try{
@@ -72,7 +73,7 @@ public class NonconformanceClosureController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getLoginId());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());

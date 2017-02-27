@@ -6,7 +6,9 @@
     <comment>Lower Level Serialized BOM Records</comment>
     <id name="snBomLowerPk" type="long">
       <column name="SN_BOM_LOWER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+            <param name="sequence">SN_BOM_LOWER_SEQ</param>
+        </generator>
     </id>
     <property name="llsn" type="long">
       <column name="LLSN" not-null="true" precision="10" scale="0">

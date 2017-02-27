@@ -29,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author rjw
  */
-@Repository
+@Repository(value = "DeviceApprovalDAO")
 @Transactional
 public class DeviceApprovalDAO {
     @Autowired
@@ -340,7 +340,8 @@ public class DeviceApprovalDAO {
         query.setParameter("SN", serialNumber);
         Object[] o  = (Object[])query.uniqueResult();
         if (o != null) {
-            BigDecimal rowCount = (BigDecimal)o[1];
+//            BigDecimal rowCount = (BigDecimal)o[1];
+            BigDecimal rowCount = new BigDecimal(((Number)o[1]).toString());
             response = (rowCount.compareTo(BigDecimal.ZERO) > 0);
         }
 

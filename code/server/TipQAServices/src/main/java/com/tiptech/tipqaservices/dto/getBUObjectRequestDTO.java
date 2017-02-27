@@ -21,4 +21,14 @@ public class getBUObjectRequestDTO {
         this.businessUnit = businessUnit;
     }
     
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n businessUnit : ")
+                .append(this.businessUnit);
+        
+            return strBu.toString(); 
+    }
 }

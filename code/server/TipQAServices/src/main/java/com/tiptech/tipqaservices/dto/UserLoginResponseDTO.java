@@ -30,6 +30,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private GSetup setupObj;
     private int overageDelayInSeconds;  //mob: added for license
     private String defaultBU;
+    private String projectAccess;
     private long loginSessionID;
     
     public UserLoginResponseDTO() {
@@ -224,8 +225,16 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setOverageDelayInSeconds(int overageDelayInSeconds) {
         this.overageDelayInSeconds = overageDelayInSeconds;
     }
-	
-    public long getLoginSessionID() {
+
+    public String getProjectAccess() {
+        return projectAccess;
+    }
+
+    public void setProjectAccess(String projectAccess) {
+        this.projectAccess = projectAccess;
+    }
+
+	public long getLoginSessionID() {
         return loginSessionID;
     }
 

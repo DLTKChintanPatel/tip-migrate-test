@@ -30,7 +30,7 @@ import org.springframework.stereotype.Service;
  * @author lgh
  */
 
-@Service
+@Service(value = "EmailService")
 @Scope("singleton")
 public class EmailService {
     @Autowired

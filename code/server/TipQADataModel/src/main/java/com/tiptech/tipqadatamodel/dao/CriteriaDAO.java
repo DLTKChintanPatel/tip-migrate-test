@@ -10,7 +10,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "CriteriaDAO")
 @Transactional
 public class CriteriaDAO extends BaseDAO{
     

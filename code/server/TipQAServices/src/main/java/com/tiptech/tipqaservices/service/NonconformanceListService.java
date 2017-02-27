@@ -2,8 +2,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import java.util.ArrayList;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -11,12 +13,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service(value = "NonconformanceListService")
 @Scope("singleton")
 public class NonconformanceListService {
     
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
+    
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
     
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         if(isNull(request)){
@@ -56,7 +61,15 @@ public class NonconformanceListService {
             serials = null;
         }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+//        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
+        List<NonconformanceListDTO> nonconformanceTempList = nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum);
+        List<NonconformanceListDTO> nonconformanceList = new ArrayList();
+        for(NonconformanceListDTO nonconformanceItem: nonconformanceTempList){
+            if (!exportLicenseSvc.exportRestricted(nonconformanceItem.getNcPn(), "", false)) {
+                nonconformanceList.add(nonconformanceItem);
+            }
+        }
+        response.setNonconformanceList(nonconformanceList); 
         return response;
     }
     //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances

@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.SprAttachHist" optimistic-lock="version" table="SPR_ATTACH_HIST">
     <id name="sprAttachHistPk" type="long">
       <column name="SPR_ATTACH_HIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+            <param name="sequence">SPR_ATTACH_HIST_SEQ</param>
+        </generator>
     </id>
     <property name="atSn" type="long">
       <column name="AT_SN" not-null="true" precision="10" scale="0">

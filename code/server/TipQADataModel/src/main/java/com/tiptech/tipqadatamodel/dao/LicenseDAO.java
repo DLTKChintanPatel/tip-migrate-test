@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.TipQALicenseInfo;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import org.hibernate.SQLQuery;
@@ -19,12 +18,11 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
-import com.tiptech.tipqadatamodel.domain.GAuditHourlyCnt;
+import java.io.File;
 import java.io.File;
 import java.math.BigDecimal;
 import java.net.InetAddress;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
 import org.hibernate.criterion.Restrictions;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -33,6 +31,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 
 
 /**
@@ -65,8 +64,8 @@ public class LicenseDAO extends BaseDAO {
             }
             StringBuffer libPathBuff = new StringBuffer(50)
                     .append(absoluteContextPath)
-                    .append(".").append(File.separator).append("WEB-INF").append(File.separator);
-            
+//                    .append(".").append(File.separator).append("WEB-INF").append(File.separator);
+                    .append(File.separator).append("WEB-INF").append(File.separator);
             if(!isOSUnixBased) {
                 libPathBuff.append("dll").append(File.separator).append("chilkat.dll");
             } else {
@@ -79,11 +78,8 @@ public class LicenseDAO extends BaseDAO {
             System.exit(1);
         }
   
-}
-    public TipQALicenseInfo getLicense(
-            String businessUnit, 
-            String qaVersion, 
-            String absoluteContextPath) throws Exception {
+    }
+    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, String absoluteContextPath) throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
         GSetup gSetup = gSetupDAO.getGSetup();
@@ -108,14 +104,10 @@ public class LicenseDAO extends BaseDAO {
                     gSetup.getCompanyName(),
                     gSetup.getLocation(),
                     gSetup.getNumUsers());
-        }
-        else {
-            //For 7.8.x and up
-            /**
-             * @TODO This is just for testing in 7.8x only, once we figure out
-             * encryption, will remove this.
-             */
+        } else {  //For 7.8.x and up
+            /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
             //licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
+            
             loadDependentLibs(absoluteContextPath);
             CkCrypt2 crypt = new CkCrypt2();
 
@@ -145,7 +137,7 @@ public class LicenseDAO extends BaseDAO {
                     return super.nameForGetterMethod(config, method, defaultName);
                 }
             });
-
+            
             licenseInfo = mapper.readValue(lic, TipQALicenseInfo.class);
             logger.debug(licenseInfo.qaLicense.version);
 
@@ -162,23 +154,19 @@ public class LicenseDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GAudit.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("machine", machine));
-        if ((!"SFE".equals(moduleId)) && (!"PS".equals(moduleId))) {
-            cr.add(Restrictions.not(Restrictions.in("machine", new String[]{"SFE", "PS"})));
-        }
+        cr.add(Restrictions.eq("moduleid", moduleId));
         List<GAudit> gAudits = cr.list();
         
-        return ((gAudits != null) && (gAudits.isEmpty()));
+        return ((gAudits.size() != 0) && !(gAudits.isEmpty()));
     }    
 
-    public int getUserCount() {
+    public int getUserCount(String moduleId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAudit.class);
-        cr.add(Restrictions.ne("loginid", "ti_user"));
-        cr.add(Restrictions.not(Restrictions.in("moduleid", new String[]{"SFE", "PS"})));
-        cr.setProjection(Projections.projectionList().add(Projections.groupProperty("loginid")).add(Projections.groupProperty("machine")));
+        cr.add(Restrictions.eq("moduleid", moduleId));
+        cr.setProjection(Projections.projectionList().add(
+                Projections.groupProperty("loginid")).add(Projections.groupProperty("machine")));
         return cr.list().size();
-        //GAudit gAudit = cr.setResultTransformer(Transformers.aliasToBean(GAudit.class));        
-        //List<GAudit> objectList = (List<GAudit>) cr.list();
        
     }
     
@@ -186,14 +174,8 @@ public class LicenseDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAudit.class);
         cr.add(Restrictions.eq("loginid", loginId));
-        if ((!"SFE".equals(moduleId)) && (!"PS".equals(moduleId))) {
-            cr.add(Restrictions.not(Restrictions.in("moduleid", new String[]{"SFE", "PS"})));
-        }
-        else {
-            cr.add(Restrictions.eq("moduleid", moduleId));
-        }
+        cr.add(Restrictions.eq("moduleid", moduleId));
         return cr.list().size();
-
     }
     
     public long getOverageCount(int licenseCount) {
@@ -207,10 +189,18 @@ public class LicenseDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         //Oracle
         sql.append("select count(g.userCount) as TimesLicenseCountExceeded ");
-        sql.append("from (select trunc(DATE_HOUR) as DAY, max(USER_COUNT) as userCount ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("from (select trunc(DATE_HOUR) as DAY, max(USER_COUNT) as userCount ");
+        }else{
+            sql.append("from (select convert(datetime, convert(date,DATE_HOUR)) as DAY, max(USER_COUNT) as userCount ");
+        }    
         sql.append("from G_AUDIT_HOURLY_CNT where BUSINESS_UNIT = :businessUnit ");
-        sql.append("and DATE_HOUR >= trunc(sysdate - 30) group by trunc(DATE_HOUR)) g where g.userCount > :licenseCount");
-        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("and DATE_HOUR >= trunc(sysdate - 30) group by trunc(DATE_HOUR)) g where g.userCount > :licenseCount");
+        }else{
+            sql.append("and DATE_HOUR >= convert(datetime, convert(date,getdate() - 30)) group by convert(datetime, convert(date,DATE_HOUR))) g where g.userCount > :licenseCount");
+        }  
+         
         //MsSql
         //select count(g.userCount) AS TimesLicenseCountExceeded
         //  from (select dateadd(DD, datediff(DD, 0, DATE_HOUR), 0) as DAY, MAX(userCount) as userCount
@@ -224,8 +214,14 @@ public class LicenseDAO extends BaseDAO {
         query.setParameter("licenseCount", licenseCount);
 
         /** @TODO For Global License, businessUnit = "!!!", for BU license we have to set the BusinessUnit here once we're ready. */
-        query.setParameter("businessUnit", "!!!");  
-        return ((BigDecimal)query.uniqueResult()).longValueExact();
+        query.setParameter("businessUnit", "!!!");          
+//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+//            return ((BigDecimal)query.uniqueResult()).longValueExact();
+//        }else{
+//            return ((Integer)query.uniqueResult());
+//        }
+        long value = ((Number)query.uniqueResult()).longValue();
+        return value;  
     }
     
     /**
@@ -306,230 +302,5 @@ public class LicenseDAO extends BaseDAO {
             return true;  //Error here should not prevent login/logout.
         }
     }
-    
-    /**
-     * Update the G_AUDIT's ping-time for all the Business Units and Login IDs by client's machine, moduleId, and serverName
-     * 
-     * @param client: Machine Id of a calling client
-     * @param moduleId: Module Id of a calling client
-     * @param loginId: Login Id of a calling client
-     * @param businessUnit: Business Unit of a calling client
-     * @return void
-     */
-    //update the audit ping-time for all the bu's and loginid's for the client's machine, moduleId, and serverName
-    private void updateAudit(String client, String moduleId, String loginId, String businessUnit) {
-        try {
-            String serverName = InetAddress.getLocalHost().getHostName();
-            Session session = sessionFactory.getCurrentSession();
-            StringBuilder sb = new StringBuilder(200);
-
-            sb.append("update GAudit");
-            sb.append(" set lastPingTime=:lastPingTime, businessUnit=:businessUnit, loginid=:loginid");
-            sb.append(" where machine=:machine and moduleid=:moduleid and serverName=:serverName");
-
-            Query query = session.createQuery(sb.toString());
-            query.setParameter("lastPingTime", dateUtils.getCurrentDBDate());
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("loginid", loginId);
-            query.setParameter("machine", client);
-            query.setParameter("moduleid", moduleId);
-            query.setParameter("serverName", serverName);
-            query.executeUpdate();
-        }
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-        }
-    }
-    
-    /**
-     * Hourly Audit Count (per Business Unit)
-     * The merge handles both Insert and Update
-     * 
-     * @return true/false
-     */
-    public boolean syncHourlyAudit() {
-        try {
-            StringBuilder sb = new StringBuilder(2048);
-            sb.append("merge into G_AUDIT_HOURLY_CNT target ");
-            sb.append("using (select GROUPED.USER_COUNT, GROUPED.BUSINESS_UNIT from G_AUDIT_HOURLY_CNT, ");
-            sb.append("         (select count(*) as USER_COUNT, BUSINESS_UNIT from ");
-            sb.append("           (select LOGINID, MACHINE, BUSINESS_UNIT from G_AUDIT ");
-            sb.append("            where (LOGINID <> 'ti_user') ");
-            sb.append("              and not (MODULEID in ('PS', 'SFE', 'MES')) ");
-            sb.append("              and (MODULEFROM is null or (not MODULEFROM in ('PS', 'SFE'))) ");
-            sb.append("            group by LOGINID, MACHINE, BUSINESS_UNIT) GROUPED_AUDIT ");
-            sb.append("          group by BUSINESS_UNIT) GROUPED ");
-            sb.append("          where G_AUDIT_HOURLY_CNT.DATE_HOUR = :dateHour ");
-            sb.append("            and G_AUDIT_HOURLY_CNT.BUSINESS_UNIT = GROUPED.BUSINESS_UNIT ");
-            sb.append("            and GROUPED.USER_COUNT > G_AUDIT_HOURLY_CNT.USER_COUNT ");
-            sb.append("      ) source ");
-            sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = source.BUSINESS_UNIT) ");
-            sb.append("when matched then update set target.USER_COUNT = source.USER_COUNT ");
-            sb.append("when not matched then ");
-            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
-            sb.append("values (:dateHour, source.USER_COUNT, source.BUSINESS_UNIT)");
-            
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter("dateHour", dateUtils.getDateHour());
-            return (query.executeUpdate() >= 0);
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
-    /**
-     * Aggregate Hourly Audit Count: Insert Default (tagged as !!!)
-     * Note: Used table G_HELP as a dummy table to inject the default values into the SQL.
-     * This serves a replacement of Oracle DUAL to have a common SQL for Oracle/MsSql.
-     * 
-     * @return true/false
-     */
-    private boolean insertDefaultAggregateHourlyAudit() {
-        try {
-            StringBuilder sb = new StringBuilder(2048);
-            sb.append("merge into G_AUDIT_HOURLY_CNT target ");
-            sb.append("using (select :dateHour as DATE_HOUR, 0 as USER_COUNT, '!!!' as BUSINESS_UNIT from G_HELP where G_HELP_PK = (select min(G_HELP_PK) from G_HELP)) source ");
-            sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = '!!!') ");
-            sb.append("when not matched then ");
-            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
-            sb.append("values (source.DATE_HOUR, source.USER_COUNT, source.BUSINESS_UNIT)");
-
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter("dateHour", dateUtils.getDateHour());
-            return (query.executeUpdate() >= 0);
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
-    /**
-     * Sync Aggregate Hourly Audit Count (tagged as !!!)
-     * Note: Used table G_HELP as a dummy table to inject the default values into the SQL.
-     * This serves a replacement of Oracle DUAL to have a common SQL for Oracle/MsSql.
-     * 
-     * @return true/false
-     */
-    public boolean syncAggregateHourlyAudit() {
-        try {
-            //Insert default: Couldn't figure out the insert into the same merge below yet, 
-            // so written a separate insert which is called before update.  It only executes if default doesn't exist already.
-            boolean resp = insertDefaultAggregateHourlyAudit();
-            
-            if (resp){
-                //Update
-                StringBuilder sb = new StringBuilder(2048);
-                sb.append("merge into G_AUDIT_HOURLY_CNT target ");
-                sb.append("using (select GROUPED.USER_COUNT, GROUPED.BUSINESS_UNIT from G_AUDIT_HOURLY_CNT, ");
-                sb.append("         (select count(*) as USER_COUNT, '!!!' as BUSINESS_UNIT from ");
-                sb.append("           (select LOGINID, MACHINE from G_AUDIT ");
-                sb.append("            where (LOGINID <> 'ti_user') ");
-                sb.append("              and not (MODULEID in ('PS', 'SFE', 'MES')) ");
-                sb.append("              and (MODULEFROM is null or (not MODULEFROM in ('PS', 'SFE'))) ");
-                sb.append("            group by LOGINID, MACHINE) GROUPED_AUDIT ");
-                sb.append("         ) GROUPED ");
-                sb.append("         where G_AUDIT_HOURLY_CNT.DATE_HOUR = :dateHour ");
-                sb.append("           and G_AUDIT_HOURLY_CNT.BUSINESS_UNIT = '!!!' ");
-                sb.append("           and GROUPED.USER_COUNT > G_AUDIT_HOURLY_CNT.USER_COUNT ");
-                sb.append("      ) source ");
-                sb.append("on (target.DATE_HOUR = :dateHour and target.BUSINESS_UNIT = source.BUSINESS_UNIT) ");
-                sb.append("when matched then update set target.USER_COUNT = source.USER_COUNT ");
-//            sb.append("when not matched then ");
-//            sb.append("insert (DATE_HOUR, USER_COUNT, BUSINESS_UNIT) ");
-//            sb.append("values (:dateHour, source.USER_COUNT, source.BUSINESS_UNIT)");
-
-                Session session = sessionFactory.getCurrentSession();
-                SQLQuery query = session.createSQLQuery(sb.toString());
-                query.setParameter("dateHour", dateUtils.getDateHour());
-                resp = (query.executeUpdate() >= 0);
-            }
-            return resp;
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
-    //Not being used currently but preserving the code. Its a single merge sql to handle insert/update/delete 
-    // but couldn't figure out the common sql for both oracle/sql. So written an alternative methods syncAudit/updateAudit above.
-    public boolean mergeAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
-        try {
-            /** @TODO This is an Oracle version SQL, for MsSql version, enable gblDbType below */
-            //Differences:
-            // 1. Oracle has WHERE clause in UPDATE, DELETE and INSERT but MsSql has the condition in WHEN
-            // 2. DUAL
-            String serverName = InetAddress.getLocalHost().getHostName();
-            StringBuilder sb = new StringBuilder(2048);
-            sb.append("merge into G_AUDIT target ");
-            sb.append("using (select '")
-              .append(client).append("' as MACHINE, '")
-              .append(moduleId).append("' as MODULEID, '")
-              .append(loginId).append("' as LOGINID, '")
-              .append(businessUnit).append("' as BUSINESS_UNIT, '")
-              .append(serverName).append("' as SERVER_NAME, '")
-              .append(isLogout ? 'T' : 'F').append("' as IS_LOGOUT ")
-              .append("from dual")
-              .append(") source ");
-            sb.append("on (target.MACHINE = source.MACHINE and target.MODULEID = source.MODULEID and target.LOGINID = source.LOGINID ");
-            sb.append("  and target.BUSINESS_UNIT = source.BUSINESS_UNIT and target.SERVER_NAME = source.SERVER_NAME) ");
-            sb.append("when matched then ");
-            sb.append("  update set target.LAST_PING_TIME = :currDate ");  // I want to add "WHERE source.IS_LOGOUT = 'F'" at this line but Oracle doesn't like it!
-            sb.append("  delete where source.IS_LOGOUT = 'T' ");
-            sb.append("when not matched then ");
-            sb.append("  insert (MACHINE, OSUSER, MODULEID, LOGIN_TIME, LOGINID, BUSINESS_UNIT, LAST_PING_TIME, MODULEFROM, SERVER_NAME) ");
-            sb.append("  values (:client, :loginId, :moduleId, :currDate, :loginId, :businessUnit, :currDate, :moduleId, :serverName) ");
-            sb.append("  where source.IS_LOGOUT = 'F'");
-            
-//MS-SQL version            
-//merge into G_AUDIT target
-//using (select 'MOB-TIP' as MACHINE, 'USM' as MODULEID, 'mob1' as LOGINID, 'OR2' as BUSINESS_UNIT, 'MOB-TIP' as SERVER_NAME, 'T' as IS_LOGOUT) source
-//on (target.MACHINE = source.MACHINE and target.MODULEID = source.MODULEID and target.LOGINID = source.LOGINID and target.BUSINESS_UNIT = source.BUSINESS_UNIT and target.SERVER_NAME = source.SERVER_NAME)
-//when matched and SOURCE.IS_LOGOUT = 'F' then 
-//  update set target.LAST_PING_TIME = :currDate
-//when matched and source.IS_LOGOUT = 'T' then 
-//  delete
-//when not matched and source.IS_LOGOUT = 'F' then
-//  insert (MACHINE, OSUSER, MODULEID, LOGIN_TIME, LOGINID, BUSINESS_UNIT, LAST_PING_TIME, MODULEFROM, SERVER_NAME) 
-//  values ('MOB-TIP', 'mob1', 'USM', :currDate, 'mob1', 'OR2', :currDate, 'USM', 'MOB-TIP');
-  
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter("client", client);
-            query.setParameter("loginId", loginId);
-            query.setParameter("moduleId", moduleId);
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("currDate", dateUtils.getCurrentDBDate());
-            query.setParameter("serverName", serverName);
-            return query.executeUpdate() >= 0;
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-
-    //not being used currently but preserving the code
-    public boolean syncHourly() {
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(GAuditHourlyCnt.class);
-            cr.add(Restrictions.ne("loginid", "ti_user"));
-            cr.add(Restrictions.not(Restrictions.in("moduleid", new String[]{"SFE", "PS"})));
-            cr.setProjection(Projections.projectionList().add(Projections.groupProperty("loginid")).add(Projections.groupProperty("machine")));
-            cr.list().size();
-            return true;
-        } 
-        catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return false;
-        }
-    }
-    
 }
     

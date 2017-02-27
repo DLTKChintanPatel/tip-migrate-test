@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author rjw
  */
 
-@Controller
+@Controller(value = "AttachmentController")
 public class AttachmentController {
     final static Logger logger = LogManager.getLogger(AttachmentController.class);
 
@@ -41,6 +41,7 @@ public class AttachmentController {
         try {
             return attachmentsService.getAttachmentList(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             List<AttachmentResponseDTO> response = new ArrayList();
             response.add(new AttachmentResponseDTO());
@@ -54,6 +55,7 @@ public class AttachmentController {
         try {
             return attachmentsService.getAttachment(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             AttachmentResponseDTO response = new AttachmentResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -86,6 +88,7 @@ public class AttachmentController {
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             return response;
         } catch (SQLException e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -114,6 +117,7 @@ public class AttachmentController {
             
             return response;
         } catch (Exception e) {
+            System.out.println(" dmsm : "+dmsn+", docRev : "+docRev+", fileName : "+fileName+", businessUnit : "+businessUnit);
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -128,6 +132,7 @@ public class AttachmentController {
         try {
             return attachmentsService.updateAttachment(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             AttachmentResponseDTO response = new AttachmentResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -140,6 +145,7 @@ public class AttachmentController {
         try {
             return attachmentsService.copyAttachments(request);
         } catch (Exception e) {
+            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             return 0;
         }

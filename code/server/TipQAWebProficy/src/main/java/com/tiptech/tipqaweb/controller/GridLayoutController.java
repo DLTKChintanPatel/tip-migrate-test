@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "GridLayoutController")
 public class GridLayoutController {
 
     final static Logger logger = LogManager.getLogger(GridLayoutController.class);
@@ -27,6 +27,7 @@ public class GridLayoutController {
             GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
             return gridLayoutDTO;
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             GridLayoutDTO response = new GridLayoutDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -40,6 +41,7 @@ public class GridLayoutController {
             SetGridLayoutResponseDTO setGridLayoutResponseDTO = gridLayoutService.setGridLayout(layout);
             return setGridLayoutResponseDTO;
         } catch (Exception e) {
+            System.out.println(layout.toString());
             logger.error(e.getMessage(), e);
             SetGridLayoutResponseDTO response = new SetGridLayoutResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

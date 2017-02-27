@@ -6,7 +6,9 @@
     <comment>Corrective Action Type to Corrective Action Code Relationship Table. Each Corrective Action Type can be associated to multiple Corrective Action Codes.</comment>
     <id name="caTypeCaCdRelPk" type="long">
       <column name="CA_TYPE_CA_CD_REL_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">CA_TYPE_CA_CD_REL_SEQ</param>
+      </generator>
     </id>
     <property name="caType" type="string">
       <column length="2" name="CA_TYPE" not-null="true">

@@ -81,6 +81,7 @@ public class LanguageController {
                 response.setIsSuccess("true");
             }
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessageUpdate("Service failed due to unexpected exception.");
         }
@@ -93,6 +94,7 @@ public class LanguageController {
     try {    
             response = langService.getLanguage(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GetLanguagePreferanceResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

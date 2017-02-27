@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "MemoController")
 public class MemoController {
 
     final static Logger logger = LogManager.getLogger(MemoController.class);
@@ -29,6 +29,7 @@ public class MemoController {
         try {
             resp = memoService.getMemoText(req, req.getBusinessUnit());
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             resp.setMessage("Service failed due to unexpected exception.");
         }
@@ -53,6 +54,7 @@ public class MemoController {
             MemoResponseDTO response = memoService.getMemoHistText(request);
             return response;
         } catch (Exception e) {
+            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             MemoResponseDTO response = new MemoResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

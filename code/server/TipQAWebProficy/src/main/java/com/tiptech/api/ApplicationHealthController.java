@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller
+@Controller(value = "ApplicationHealthController")
 public class ApplicationHealthController {
     
     final static Logger logger = LogManager.getLogger(ApplicationHealthController.class);

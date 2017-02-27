@@ -74,7 +74,7 @@ import org.springframework.util.StringUtils;
  *
  * @author lgh
  */
-@Service
+@Service(value = "ValidationService")
 @Scope("singleton")
 public class ValidationService {
 
@@ -846,6 +846,7 @@ public class ValidationService {
         if(gtType == null){ 
             throw new Exception("No GT types available for the business unit "+ asset.getBusinessUnit() + " and "+"tool type " + toolType);
         }else{
+            if(asset.getIsFromHandHeld() == null || asset.getIsFromHandHeld() == false){
             if ("T".equals(gtType.getEmployeeValidateTrans())) {
                 acIds = validateLoginid(requesting, resultPair);
 
@@ -870,9 +871,9 @@ public class ValidationService {
                             resultPair.message = VALIDATE_PASSWORD;
                         }    
                     }    
-                }      
+                }  
+            }
         }
-        
 
         return resultPair;
     }

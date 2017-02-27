@@ -6,7 +6,9 @@
     <comment>In-Process Inspection Master Inspection Table.</comment>
     <id name="ipRecordPk" type="long">
       <column name="IP_RECORD_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">IP_RECORD_SEQ</param>
+        </generator>
     </id>
     <property name="ipsn" type="long">
       <column name="IPSN" not-null="true" precision="10" scale="0">

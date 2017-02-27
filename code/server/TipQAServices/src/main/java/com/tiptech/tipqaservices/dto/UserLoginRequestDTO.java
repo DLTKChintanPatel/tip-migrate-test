@@ -7,16 +7,9 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     private String loginId;
     private String password;
     private String businessUnit;
-    private String loginSessionID;
+	private String loginSessionID;
     private String remoteHost;
-
-    public String getRemoteHost() {
-        return remoteHost;
-    }
-
-    public void setRemoteHost(String remoteHost) {
-        this.remoteHost = remoteHost;
-    }
+    
 
     public String getLoginId() {
         return loginId;
@@ -42,11 +35,36 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
         this.businessUnit = businessUnit;
     }
 
+    public String getRemoteHost() {
+        return remoteHost;
+    }
+
+    public void setRemoteHost(String remoteHost) {
+        this.remoteHost = remoteHost;
+    }
+    
     public String getLoginSessionID() {
         return loginSessionID;
     }
 
     public void setLoginSessionID(String loginSessionID) {
         this.loginSessionID = loginSessionID;
+    }
+
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n loginId : ")
+                .append(this.loginId)
+                .append("/n password : ")
+                .append(this.password)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n remoteHost : ")
+                .append(this.remoteHost);
+                
+            return strBu.toString(); 
     }
 }

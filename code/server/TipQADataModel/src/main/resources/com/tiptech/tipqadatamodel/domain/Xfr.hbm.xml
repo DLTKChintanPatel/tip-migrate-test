@@ -6,7 +6,9 @@
     <comment>Interface table used for outgoing disposition transactions from RI/NC.</comment>
     <id name="xfrPk" type="long">
       <column name="XFR_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">XFR_SEQ</param>
+      </generator>
     </id>
     <property name="xfrNum" type="long">
       <column name="XFR_NUM" not-null="true" precision="10" scale="0">

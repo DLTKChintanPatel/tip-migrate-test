@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
  * @author lgh
  */
 
-@Service
+@Service(value = "SupplierPartCertificationsService")
 @Scope("singleton")
 public class SupplierPartCertificationsService {
     @Autowired
@@ -39,7 +39,7 @@ public class SupplierPartCertificationsService {
 
         List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(results.size());
         for (SrPnCert pnCert: results){
-            if (!exportLicenseSvc.exportRestricted(pnCert.getPartNumber(), "")) {            
+            if (!exportLicenseSvc.exportRestricted(pnCert.getPartNumber(), "", true)) {            
                 SupplierPartCertificationsResponseDTO responseDTO = new SupplierPartCertificationsResponseDTO();
                 responseDTO.setSiteCode(pnCert.getSiteCode());
                 responseDTO.setBusinessUnit(pnCert.getBusinessUnit());

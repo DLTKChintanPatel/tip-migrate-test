@@ -75,4 +75,29 @@ public class DeleteInspectionRowRequestDTO extends BaseDTO {
     public void setCritType(String critType) {
         this.critType = critType;
     }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n deleteCriteria : ")
+                .append(this.deleteCriteria)
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n ipsn : ")
+                .append(this.ipsn)
+                .append("/n numResultSn : ")
+                .append(this.numResultSn)
+                .append("/n critCode : ")
+                .append(this.critCode)
+                .append("/n critRev : ")
+                .append(this.critRev)
+                .append("/n critSn : ")
+                .append(this.critSn)
+                .append("/n critType : ")
+                .append(this.critType);
+
+            return strBu.toString(); 
+    }
 }

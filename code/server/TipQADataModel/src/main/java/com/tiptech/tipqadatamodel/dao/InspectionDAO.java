@@ -44,7 +44,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "InspectionDAO")
 @Transactional
 public class InspectionDAO extends BaseDAO {
     
@@ -482,7 +482,7 @@ public class InspectionDAO extends BaseDAO {
         return riRecords;
     }
 
-    public List getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String serials) {
+    public List getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
         try {
             boolean isSeralized = !StringHelper.isNullorEmpty(serials);
             StringBuilder sql = new StringBuilder(2048);
@@ -505,6 +505,10 @@ public class InspectionDAO extends BaseDAO {
             if (subStepOrder != null) {
                 sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
             }
+            if(ipType != null){
+                sql.append("AND IP.TYPE_CODE = :IpType");
+            }
+//            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
             if (isSeralized) {
                 sql.append("AND T.SERIAL_NUM IN (");
@@ -528,6 +532,9 @@ public class InspectionDAO extends BaseDAO {
             }
             if (subStepOrder != null) {
                 query.setParameter("SubStepOrder", subStepOrder);
+            }
+            if (ipType != null) {
+                query.setParameter("IpType", ipType);
             }
             //Get the query:
             List inspectionListings = query.list();
@@ -586,7 +593,9 @@ public class InspectionDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+//        BigDecimal count = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
         return count;
     }
 

@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.GtProgramToLogin" optimistic-lock="version" table="GT_PROGRAM_TO_LOGIN">
     <id name="gtProgramToLoginPk" type="long">
       <column name="GT_PROGRAM_TO_LOGIN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">GT_PROGRAM_TO_LOGIN_SEQ</param>
+      </generator>
     </id>
     <property name="programCode" type="string">
       <column length="20" name="PROGRAM_CODE" not-null="true"/>

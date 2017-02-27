@@ -6,7 +6,10 @@
     <comment>Additional Nonconformance Security Parameters by Security Group.</comment>
     <id name="ncPwadminPk" type="long">
       <column name="NC_PWADMIN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_PWADMIN_SEQ</param>
+      </generator>
     </id>
     <property name="securityGroup" type="string">
       <column length="10" name="SECURITY_GROUP" not-null="true">

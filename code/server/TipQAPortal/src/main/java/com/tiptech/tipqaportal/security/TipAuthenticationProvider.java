@@ -33,6 +33,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
     
     @Autowired
     private ServletContext context;
+        
     @Override
     public Authentication authenticate(Authentication a) throws AuthenticationException {
         final String name = a.getName();
@@ -49,6 +50,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         UserLoginResponseDTO response = null;
         
         try {
+            login.setRemoteHost("");
             response = userService.login(login, true, "", context.getRealPath(""));
         } catch (Exception e) {
             e.printStackTrace();

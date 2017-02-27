@@ -42,13 +42,30 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author rjw
  */
-@Repository
+@Repository(value = "SnProcDAO")
 @Transactional
 public class SnProcDAO extends BaseDAO {    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
     final static Logger logger = LogManager.getLogger(SnProcDAO.class);    
+
+    public SnSetup getSnSetup(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("SELECT * ");
+        sb.append("from SN_SETUP  ");
+        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append("and SNSETUP_SN = (select Max(SNSETUP_SN)  ");
+        sb.append("        	      from SN_SETUP  ");
+        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnSetup.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        SnSetup snSetup = (SnSetup) query.uniqueResult();
+        return snSetup;
+    }
     
     public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum) {
         Session session = sessionFactory.getCurrentSession();
@@ -206,7 +223,9 @@ public class SnProcDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+//        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal rev = new BigDecimal(result.toString());
         if (rev != null) {            
             revision = rev.longValue();
         }
@@ -359,11 +378,14 @@ public class SnProcDAO extends BaseDAO {
         query.setParameter("SERIALNUM", serialnum);
         query.setParameter("PART_NUMBER", aRequest.getPartNumber());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-        BigDecimal rev  = (BigDecimal) query.uniqueResult();
-        long response = 1L;
-        if (rev != null) {
-            response = rev.longValue() + 1;
-        }
+//        BigDecimal rev  = (BigDecimal) query.uniqueResult();
+//        long response = 1L;
+//        if (rev != null) {
+//            response = rev.longValue() + 1;
+//        }
+        long rev = ((Number)query.uniqueResult()).longValue();
+        long response = rev + 1;
+        
         return response;
     }
        
@@ -396,6 +418,27 @@ public class SnProcDAO extends BaseDAO {
         }
     }
     
+    public List<String> getSnTransCurr(String workOrder, String businessUnit){
+        logger.info("workOrder :"+ workOrder);
+        logger.info("businessUnit :"+ businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sq1 = new StringBuilder(2048);
+        sq1.append("SELECT SERIALNUM FROM SN_TRANS_CURR ");
+        sq1.append("WHERE WORK_ORDER = :WO ");
+        sq1.append("AND BUSINESS_UNIT = :BU ");
+        sq1.append("AND EXISTS (SELECT SERIALNUM FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = :WO ");
+        sq1.append("AND BUSINESS_UNIT = :BU AND SERIALNUM = SN_TRANS_CURR.SERIALNUM)");
+        logger.info("Serialnum query: "+ sq1);
+        SQLQuery query = session.createSQLQuery(sq1.toString());
+        query.setParameter("WO", workOrder);
+        query.setParameter("BU", businessUnit);
+        List<Object> queryResponseList = query.list();
+        List<String> response = new ArrayList();
+        for (Object queryResponse : queryResponseList) {
+            response.add((String)queryResponse); 
+        }
+        return response;
+    }
     public SnTransHist getSnTransHistWithoutFailChain(long snsn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);

@@ -6,7 +6,10 @@
     <comment>Nonconformance Type to Approvals Relationship Table. Each NonconformanceType can be associated to multiple Login IDs/Approval Groups.</comment>
     <id name="ncApprovalsPk" type="long">
       <column name="NC_APPROVALS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_APPROVALS_SEQ</param>
+      </generator>
     </id>
     <property name="ncType" type="string">
       <column length="2" name="NC_TYPE" not-null="true">

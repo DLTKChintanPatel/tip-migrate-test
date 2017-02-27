@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 import org.apache.commons.beanutils.BeanUtils;
 
 
-@Service
+@Service(value = "IpToolUsageService")
 @Scope("singleton")
 public class IpToolUsageService {
     

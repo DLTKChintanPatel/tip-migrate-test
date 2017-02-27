@@ -91,7 +91,7 @@ import java.util.Locale;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
         
-@Service
+@Service(value = "InspectionService")
 @Scope("singleton")
 public class InspectionService {
 
@@ -880,6 +880,13 @@ public class InspectionService {
             }
         }
 
+            
+        if("T".equals(ipType.getForceWoSn()) && "T".equals(gItemMaster.getTraceBySerialNumber()) && inspectionListingRequestDTO.getSerials().length <= 0){
+                logger.error("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection");
+                inspectionResponseDTO.setMessage("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection");
+                inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
+        }
+        else{
         
         inspectionResponseDTO.setInspStatus("S");
         inspectionResponseDTO.setFromHost("F");
@@ -1016,6 +1023,7 @@ public class InspectionService {
         
         inspectionResponseDTO.setSpecificCriteriaDTOList(criteriaDTOList);
         processDMTemplatesAndUpdateCriteriaDTOList(inspectionResponseDTO);
+        }
         return inspectionResponseDTO;
     }
 

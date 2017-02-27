@@ -32,4 +32,17 @@ public class StandardRemarkRequestDTO extends BaseDTO{
     public void setModule(String module) {
         this.module = module;
     }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n masterBusinessUnit : ")
+                .append(this.masterBusinessUnit);
+               
+            return strBu.toString(); 
+    }
 }

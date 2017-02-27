@@ -23,5 +23,17 @@ public class CommonCriteriaLookupRequestDTO extends BaseDTO{
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
     }
-    
+ 
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n masterBusinessUnit : ")
+                .append(this.masterBusinessUnit);
+
+            return strBu.toString(); 
+    }
 }

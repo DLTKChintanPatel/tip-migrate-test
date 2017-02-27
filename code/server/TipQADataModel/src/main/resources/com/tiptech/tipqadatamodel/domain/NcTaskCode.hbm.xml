@@ -6,7 +6,10 @@
     <comment>NC Task Plan Code master table.</comment>
     <id name="ncTaskCodePk" type="long">
       <column name="NC_TASK_CODE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_TASK_CODE_SEQ</param>
+      </generator>
     </id>
     <property name="taskCode" type="string">
       <column length="10" name="TASK_CODE" not-null="true"/>

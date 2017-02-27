@@ -278,7 +278,6 @@ public class GtToolUse  implements java.io.Serializable {
     public void setContract(String contract) {
         this.contract = contract;
     }
-    
     public String getGtStatusCode() {
         return gtStatusCode;
     }
@@ -286,7 +285,6 @@ public class GtToolUse  implements java.io.Serializable {
     public void setGtStatusCode(String gtStatusCode) {
         this.gtStatusCode = gtStatusCode;
     }
-  
 
 }
 

@@ -5,7 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.IntWoPickList" optimistic-lock="version" table="INT_WO_PICK_LIST">
     <id name="intWoPickListPk" type="long">
       <column name="INT_WO_PICK_LIST_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+          <param name="sequence">INT_WO_PICK_LIST_SEQ</param>
+        </generator>
     </id>
     <property name="intWoPickListSn" type="long">
       <column name="INT_WO_PICK_LIST_SN" not-null="true" precision="10" scale="0">

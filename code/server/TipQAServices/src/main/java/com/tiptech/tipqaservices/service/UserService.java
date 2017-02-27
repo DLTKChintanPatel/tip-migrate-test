@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -17,8 +18,6 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
@@ -45,8 +44,6 @@ import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.logging.Level;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,6 +66,9 @@ public class UserService {
 
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    private LicenseDAO licenseDAO;
 
     @Autowired
     private UserDAO userDAO;
@@ -106,17 +106,13 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(
-            UserLoginRequestDTO userLoginRequestDTO, 
-            boolean isPortal, 
-            String sfsAuthString,
-            String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Exception {
         if(isNull(userLoginRequestDTO)){
             throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
-
+        
         String defaultBU;
         AcIdSupplierRel acIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
@@ -129,12 +125,14 @@ public class UserService {
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id or password");  
+            userLoginResponseDTO.setMessage("Invalid login id or password");
             return userLoginResponseDTO;
         }
         
         if (StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
+            
+            
         }
         defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
@@ -169,9 +167,9 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
-        }else{
-            if(!sfsAuthString.equals("SFS_AUTHENTICATED")){    //will be called only when SFS Tip Authentication used
-                if(sfsAuthString.equals("SFS")){               //will not evaluate password during iframe login
+        } else {
+            if (!appAuthentication.equals("SFS_AUTHENTICATED")) {    //will be called only when SFS Tip Authentication used
+                if(appAuthentication.equals("SFS")){               //will not evaluate password during iframe login
                    if (!validate(loginId, password, acIds)) {
                         System.out.println("Validating password");
                         userLoginResponseDTO.setLoginId(loginId);
@@ -208,8 +206,14 @@ public class UserService {
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  //For iFrame, pbly we can set to WEB for now
+         //For iFrame, pbly we can set to WEB for now
+        if(appAuthentication.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+        }
+        else{
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFS.toString()); 
+        }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -221,6 +225,7 @@ public class UserService {
             logger.debug("License response message: " + resp);
             return userLoginResponseDTO;
         }
+
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
         if (isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
@@ -276,6 +281,8 @@ public class UserService {
         userLoginResponseDTO.setDefaultBU(defaultBU);
         userLoginResponseDTO.setMasterBusinessUnit(gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu());
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
+        //Add the projectAccess parameter to the responseDTO
+        userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
         if(acIdSupplierRel != null) {
             userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
             userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
@@ -295,6 +302,8 @@ public class UserService {
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
         
+        //Update the UserInfo object with UserLoginResponseDTO object
+        this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
         if (isPortal) {        
             try {
                 BeanUtils.copyProperties(userInfo, userLoginResponseDTO);
@@ -326,12 +335,33 @@ public class UserService {
                  
         return userLoginResponseDTO;
     }
+    
+    /**
+     * Method that updates the passed UserInfo object reference with the values
+     * part of UserLoginReponseDTO. An alternate to BeanUtils.copyProperties due to
+     * Obfuscation confusion.
+     * 
+     * @param userInfo
+     * @param userLoginResponseDTO 
+     */
+    private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO) {
+        userInfo.setActivateSupplierBySiteCode(userLoginResponseDTO.isActivateSupplierBySiteCode());
+        userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
+        userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
+        userInfo.setAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());
+        userInfo.setFirstName(userLoginResponseDTO.getFirstName());
+        userInfo.setLastName(userLoginResponseDTO.getLastName());
+        userInfo.setLoginId(userLoginResponseDTO.getLoginId());
+        userInfo.setMasterBusinessUnit(userLoginResponseDTO.getMasterBusinessUnit());
+        userInfo.setMenuAccessMap(userLoginResponseDTO.getMenuAccessMap());
+        userInfo.setRestrictCustomer(userLoginResponseDTO.getRestrictCustomer());
+        userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
+        userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
+        userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
+    }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(
-            UserLoginRequestDTO userLoginRequestDTO,
-            String client,
-            String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String moduleId) throws Exception {
         if(isNull(userLoginRequestDTO)){
             throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
@@ -379,8 +409,7 @@ public class UserService {
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
-        LicenseResponseDTO licenseResponseDTO = 
-                licenseService.removeAudit(licenseRequestDTO, absoluteContextPath);
+        LicenseResponseDTO licenseResponseDTO = licenseService.removeAudit(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
 
         userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

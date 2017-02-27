@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  *
  * @author rjw
  */
-@Service
+@Service(value = "ExportLicenseService")
 @Scope("singleton")
 public class ExportLicenseService {
     @Autowired
@@ -40,11 +40,14 @@ public class ExportLicenseService {
     private boolean foundLogin = false;
     private boolean denyLogin = true;
     
-    public Boolean exportRestricted(String partNumber, String countryCode) {
+    public Boolean exportRestricted(String partNumber, String countryCode, Boolean checkRestriction) {
         Boolean response;
         
         partNumber = StringUtils.trimToEmpty(partNumber); // remove control characters, whitespace & convert null to ""
         // If ActivateExportControl is off and user has ProprietarySecurity, show part
+        if(!checkRestriction){
+            return false;
+        }
         if (("".equals(partNumber)) || ((!exportLicense.getActivateExportControl()) && exportLicense.getAllowProprietary())) {
             return false;
         }

@@ -6,7 +6,9 @@
     <comment>Custom Popup Table</comment>
     <id name="snDefectPopupPk" type="long">
       <column name="SN_DEFECT_POPUP_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+        <generator class="native">
+            <param name="sequence">SN_DEFECT_POPUP_SEQ</param>
+        </generator>
     </id>
     <property name="chamber" type="java.lang.Byte">
       <column name="CHAMBER" precision="2" scale="0">

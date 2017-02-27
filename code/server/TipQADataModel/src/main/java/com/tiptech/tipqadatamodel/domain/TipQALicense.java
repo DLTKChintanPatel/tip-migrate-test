@@ -115,7 +115,6 @@ public class TipQALicense {
     
     @JsonProperty("SFSSeats")
     public boolean sFSSeats;
-    
     //Additional 7.7 properties and constructor:
     @JsonIgnore
     public String licenseString1;

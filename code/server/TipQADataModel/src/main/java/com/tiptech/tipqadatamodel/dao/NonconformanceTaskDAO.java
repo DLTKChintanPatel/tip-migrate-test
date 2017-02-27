@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository(value = "NonconformanceTaskDAO")
 @Transactional
 public class NonconformanceTaskDAO extends BaseDAO{
     
@@ -31,9 +32,14 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
         sql.append(" AND ((DATE_SKILL_EXPIRES IS NULL) \n");
-        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");
-        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= CURRENT_DATE))) \n");
-
+        if(ConnectionStats.SUPPORTED_DATABASES.ORACLE.equals(ConnectionStats.USED_DATABASE)) {
+            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");
+            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= CURRENT_DATE))) \n");
+        } else {
+            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= GETDATE())) \n");
+            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= GETDATE()))) \n");
+        
+        }
 //        sql.append("SELECT SKILL_LEVEL \n");
 //        sql.append("FROM G_SKILLS_TO_EMP \n");
 //        sql.append("WHERE (LOGINID = :loginId) \n");

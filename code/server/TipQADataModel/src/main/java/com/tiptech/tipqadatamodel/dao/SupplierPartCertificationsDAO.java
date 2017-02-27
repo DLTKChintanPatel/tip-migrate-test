@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author lgh
  */
 
-@Repository
+@Repository(value = "SupplierPartCertificationsDAO")
 @Transactional
 public class SupplierPartCertificationsDAO {
 

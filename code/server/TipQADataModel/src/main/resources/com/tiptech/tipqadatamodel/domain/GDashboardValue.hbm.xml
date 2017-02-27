@@ -6,7 +6,9 @@
     <comment>Dashboard values master table.</comment>
     <id name="GDashboardValuePk" type="long">
       <column name="G_DASHBOARD_VALUE_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_DASHBOARD_VALUE_SEQ</param>
+      </generator>
     </id>
     <property name="itemId" type="long">
       <column name="ITEM_ID" not-null="true" precision="10" scale="0">

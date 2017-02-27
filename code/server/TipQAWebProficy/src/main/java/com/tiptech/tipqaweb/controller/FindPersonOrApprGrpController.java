@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "FindPersonOrApprGrpController")
 public class FindPersonOrApprGrpController {
     
     final static Logger logger = LogManager.getLogger(FindPersonOrApprGrpController.class);
@@ -26,6 +26,7 @@ public class FindPersonOrApprGrpController {
             FindPersonOrApprGrpResponseDTO response = findPersonOrApprGrpService.findPersonOrApprGrp(request);
             return response;
         } catch (Exception e) {
+            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             FindPersonOrApprGrpResponseDTO response = new FindPersonOrApprGrpResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

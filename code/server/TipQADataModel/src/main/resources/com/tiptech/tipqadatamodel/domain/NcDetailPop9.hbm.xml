@@ -6,7 +6,10 @@
     <comment>Custom Popup Table</comment>
     <id name="ncDetailPop9Pk" type="long">
       <column name="NC_DETAIL_POP9_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_DETAIL_POP9_SEQ</param>
+      </generator>
     </id>
     <property name="pop9Id" type="long">
       <column name="POP9_ID" not-null="true" precision="10" scale="0">

@@ -42,7 +42,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "TraceableConfigurationController")
 public class TraceableConfigurationController {
 
     final static Logger logger = LogManager.getLogger(TraceableConfigurationController.class);
@@ -60,11 +60,11 @@ public class TraceableConfigurationController {
     private UserService userService;
     
     @Autowired
-    private RecordLockingService recordLockingService;
-    
-    @Autowired
     private ServletContext context;
     
+    @Autowired
+    private RecordLockingService recordLockingService;
+      
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         try {
@@ -230,7 +230,7 @@ public class TraceableConfigurationController {
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(requestDTO.getLoginId());
             userLoginRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""));
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();

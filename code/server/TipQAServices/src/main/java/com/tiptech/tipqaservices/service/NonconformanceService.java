@@ -89,7 +89,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.util.Locale;
 
-@Service
+@Service(value = "NonconformanceService")
 @Scope("singleton")
 public class NonconformanceService {
 
@@ -184,7 +184,7 @@ public class NonconformanceService {
         List<Nonconform> results = nonconformanceDAO.getPortalNonconformances(aPortalRequest, ncTypes);
         List<PortalNonconformanceResponseDTO> nonconformanceList = new ArrayList(results.size());
         for (Nonconform nonconformance: results){
-            if (!exportLicenseSvc.exportRestricted(nonconformance.getNcPn(), "")) {
+            if (!exportLicenseSvc.exportRestricted(nonconformance.getNcPn(), "", true)) {            
                 PortalNonconformanceResponseDTO response = new PortalNonconformanceResponseDTO();
                 response.setSiteCode(nonconformance.getSiteCode());
                 response.setBusinessUnit(nonconformance.getBusinessUnit());
@@ -217,20 +217,20 @@ public class NonconformanceService {
         List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
 
         syncSerials(nclines, traceableElements, serialCreates);
-
-        ncResponse.setStepOrder(nonconformance.getStepOrder().toString());  //Long to string.
-        ncResponse.setStepOrderSub(nonconformance.getStepOrderSub().toString());
-        ncResponse.setHoldStepOrder(nonconformance.getHoldStepOrder());    //Maybe already assigned by copyProperties.
-        ncResponse.setHoldStepOrderSub(nonconformance.getHoldStepOrderSub());
-        ncResponse.setReworkStepOrder(nonconformance.getReworkStepOrder());
-        ncResponse.setReworkStepOrderSub(nonconformance.getReworkStepOrderSub());
+        
+        ncResponse.setStepOrder((nonconformance.getStepOrder() != null) ? nonconformance.getStepOrder().toString() : "");       //Long to string. 
+        ncResponse.setStepOrderSub((nonconformance.getStepOrderSub() != null) ? nonconformance.getStepOrderSub().toString() : "");
+        ncResponse.setHoldStepOrder( ((nonconformance.getHoldStepOrder()!= null) ? nonconformance.getHoldStepOrder() : 0));    //Maybe already assigned by copyProperties. 
+        ncResponse.setHoldStepOrderSub(((nonconformance.getHoldStepOrderSub() != null) ? nonconformance.getHoldStepOrderSub() : 0));
+        ncResponse.setReworkStepOrder((nonconformance.getReworkStepOrder() != null) ? nonconformance.getReworkStepOrder() : 0);   
+        ncResponse.setReworkStepOrderSub((nonconformance.getReworkStepOrderSub() != null) ? nonconformance.getReworkStepOrderSub() : 0);
         ncResponse.setNcline(nclines);
         ncResponse.setSerialMaster(traceableElements);
         ncResponse.setSerialCreate(serialCreates);
 
         ncResponse.setLoginId(aRequest.getLoginId());
-        ncResponse.setSeralized(nonconformance.getNcSerials().equals("T"));
-        ncResponse.setLotControlled(nonconformance.getNcLotControlled().equals("T"));
+        ncResponse.setSeralized(("T").equals(nonconformance.getNcSerials()));
+        ncResponse.setLotControlled(("T").equals(nonconformance.getNcLotControlled()));
 
         setupNcType(ncResponse);
         setupNcPwadmin(ncResponse);
@@ -512,6 +512,10 @@ public class NonconformanceService {
                 }
             }
 
+            
+            
+           
+          
             GItemMaster part = itemDAO.getItemMaster(nonconformance.getNcPn(), nonconformance.getBusinessUnit(), userService.getParentBusinessUnit(nonconformance.getBusinessUnit()));
             if (nonNull(part)) {
                 aRequest.setNcPnDesc(part.getPartDesc());
@@ -1784,7 +1788,9 @@ public class NonconformanceService {
         String businessUnit = request.getBusinessUnit();
         Long ncQty = request.getNcQty();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
 
         List<NcType> results = ncTypeDAO.getAvailableNcTypes(businessUnit, ncQty, ncTypes);
 

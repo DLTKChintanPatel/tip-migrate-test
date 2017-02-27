@@ -6,7 +6,10 @@
     <comment>Nonconformance Serial Number Allocation Master Table</comment>
     <id name="ncSerialMasterPk" type="long">
       <column name="NC_SERIAL_MASTER_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_SERIAL_MASTER_SEQ</param>
+      </generator>
     </id>
     <property name="ncsn" type="java.lang.Long">
       <column name="NCSN" precision="10" scale="0">

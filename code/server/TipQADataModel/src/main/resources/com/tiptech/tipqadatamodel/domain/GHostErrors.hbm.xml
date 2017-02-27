@@ -6,8 +6,10 @@
     <comment>TIPQA Interface Error Table. Note this table is only populated by some of the TIPQA interfaces. Each interface is designed jointly with Business Partners to get
         the most functionality out of the interfaces.</comment>
     <id name="GHostErrorsPk" type="long">
-      <column name="G_HOST_ERRORS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+	  <column name="G_HOST_ERRORS_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_HOST_ERRORS_SEQ</param>
+      </generator>
     </id>
     <property name="errorSn" type="long">
       <column name="ERROR_SN" not-null="true" precision="10" scale="0">

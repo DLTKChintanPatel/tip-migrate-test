@@ -5,7 +5,10 @@
   <class name="com.tiptech.tipqadatamodel.domain.NcProgramToLogin" optimistic-lock="version" table="NC_PROGRAM_TO_LOGIN">
     <id name="ncProgramToLoginPk" type="long">
       <column name="NC_PROGRAM_TO_LOGIN_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">NC_PROGRAM_TO_LOGIN_SEQ</param>
+      </generator>
     </id>
     <property name="programCode" type="string">
       <column length="20" name="PROGRAM_CODE" not-null="true">

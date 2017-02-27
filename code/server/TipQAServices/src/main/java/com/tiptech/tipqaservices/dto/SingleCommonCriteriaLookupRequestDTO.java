@@ -41,4 +41,19 @@ public class SingleCommonCriteriaLookupRequestDTO extends BaseDTO{
     public void setCritRev(Long critRevision) {
         this.critRev = critRevision;
     }
+    
+    @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n businessUnit : ")
+                .append(this.businessUnit)
+                .append("/n critCode : ")
+                .append(this.critCode)
+                .append("/n lotQty : ")
+                .append(this.lotQty);
+
+            return strBu.toString(); 
+    }
 }

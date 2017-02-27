@@ -6,7 +6,9 @@
     <comment>Complaint Handling Identification Tab Standard data. This data corresponds to the Complaint Handling status of 'NEW' for Standard Complaints.</comment>
     <id name="chIdentificationStdPk" type="long">
       <column name="CH_IDENTIFICATION_STD_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">CH_IDENTIFICATION_STD_SEQ</param>
+      </generator>
     </id>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">

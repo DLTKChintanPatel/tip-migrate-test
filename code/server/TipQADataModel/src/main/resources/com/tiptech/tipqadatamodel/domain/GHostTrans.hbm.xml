@@ -6,7 +6,9 @@
     <comment>Interface table used for outgoing disposition transactions from RI/IP.</comment>
     <id name="GHostTransPk" type="long">
       <column name="G_HOST_TRANS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+          <param name="sequence">G_HOST_TRANS_SEQ</param>
+      </generator>
     </id>
     <property name="moduleCode" type="string">
       <column length="3" name="MODULE_CODE" not-null="true">

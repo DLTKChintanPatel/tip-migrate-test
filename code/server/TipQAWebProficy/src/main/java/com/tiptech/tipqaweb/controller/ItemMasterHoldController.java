@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-@Controller
+@Controller(value = "ItemMasterHoldController")
 public class ItemMasterHoldController {
     final static Logger logger = LogManager.getLogger(ItemMasterHoldController.class);
     
@@ -24,6 +24,7 @@ public class ItemMasterHoldController {
         try {
             return itemMasterHoldService.getItemMasterOnHold(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
