@@ -13,21 +13,16 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.tcdata = this.traceConfig.getTcData();   
         
-        // this.$stateParams = $stateParams;
-        // console.log($stateParams.data);
-        // if($stateParams.data){
-        //     this.serialNumber = this.$stateParams.data[0].serialNumber;
-        //     this.partNumber = this.$stateParams.data[0].partNumber;
-        //     this.isFromPartReplacement = this.$stateParams.data[0].navFromPartReplacement;
-        // }else{
-            this.serialNumber = this.tcdata.ulSerialNumber;
-            this.operation = this.tcdata.ulOperation;
-            this.partNumber = this.tcdata.ulPartNumber
-        // }
-        
+        this.serialNumber = this.tcdata.ulSerialNumber;
+        this.noSerial = this.serialNumber? false:true;
+        this.operation = this.tcdata.ulOperation;
+        this.partNumber = this.tcdata.ulPartNumber;
+        this.lotCode = this.tcdata.ulLotCode;
         this.isIncludeNonconformances = false;
         this.gridData = null;
         this.gridConfiguration = this.getGridConfiguration();
+        this.tcdata.isSerialized = (!this.tcdata.ulSerialNumber) ? false: true;
+        $log.info('tcData',  this.tcdata);  
         this.gridContainer = 'gridContainer';
         this.clickOk = () =>{
             $log.info("clickOk");
@@ -64,6 +59,7 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         // parms.serialNumber = this.tcdata.ulSerialNumber ? this.tcdata.ulSerialNumber:this.$stateParams.data[0].serialNumber;
         parms.workOrder =  this.tcdata.ulOrderNum;
         parms.includeNCs = includeNcs;
+        parms.ulLotCode = this.tcdata.ulLotCode;
         this.tcDetailService.getViewConfiguation(parms).then(result => { 
             $log.info('getViewConfiguation returned result:',  result);   
             if (result.message != null) {
@@ -159,6 +155,17 @@ class TcDetailConfigurationController extends TraceableConfigurationController {
         config['columns'] = columns;
         config['paging'] = {pageSize:8};
         config['wordWrapEnabled'] = false;
+		config['stateStoring'] = {
+			enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'tcdetailconfiguration');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'tcdetailconfiguration',e)                    ;
+                }
+		}
         config['headerFilter'] = {
             // visible: 'none'
         }

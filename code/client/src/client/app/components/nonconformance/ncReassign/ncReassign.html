@@ -14,8 +14,16 @@
 
     <div class="row">
         <div class="col-xs-12">
-            <uib-tabset>
-                <uib-tab heading="Result List" active="vm.resultListTabActive">
+            <div class="row">
+                <div class="col-xs-12">
+                    <ul class="nav nav-tabs" role="tablist">     
+                        <li ng-class="{active: vm.resultListTabActive}"><a href="#resultsTab" data-toggle="tab" ng-click="vm.onClickResultsTab()">Result List</a></li>         
+                        <li ng-class="{active: vm.queryListTabActive}"><a href="#queryTab" data-toggle="tab" ng-click="vm.onClickQueryTab()">Query</a></li>       
+                    </ui>   
+                </div>
+            </div>         
+            <div class="tab-content">
+                <div class=tab-pane" id="resultsTab" ng-show="vm.resultListTabActive">    
                     <div class="row">
                         <div class="col-xs-3">
                             <h5><div class="fixed-length" style="width: 130px;" ng-attr-title="{{vm.vari[0].REASSIGN_RESULT_LIST }}">{{ vm.vari[0].REASSIGN_RESULT_LIST }}</div></h5>
@@ -38,10 +46,14 @@
                             <!--Injecting Grid Directive-->
                             <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfiguration" results="vm.queryResults"></tipgrid>     
                         </div>
-                    </div>
-                </uib-tab>
-
-                <uib-tab heading="Query" active="vm.queryListTabActive">
+                    </div> 
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <div id="gridContainer2" dx-data-grid="vm.gridConfigurationGroup" ng-show="vm.showGroup"></div>
+                        </div>
+                    </div> 
+                </div>
+                <div class="tab-pane active" id="queryTab" ng-show="vm.queryListTabActive">    
                     <!-- first row-->
                     <div class="row">
                         <!-- radio input panel-->
@@ -166,8 +178,8 @@
                             </div>
                         </div>
                     </div>
-                </uib-tab>
-            </uib-tabset>
+                </div>
+            </div>
         </div>
     </div>
 </div>

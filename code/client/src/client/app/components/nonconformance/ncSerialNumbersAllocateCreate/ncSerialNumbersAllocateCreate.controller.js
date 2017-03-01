@@ -16,6 +16,7 @@ class NcSerialNumbersAllocateCreateController extends NonConformanceController {
         this.allowSubmit = false;        
         this.ncCreateObj = this.$stateParams.ncCreateObj;
         this.serialNumberList = this.ncCreateObj.ncSerial;
+        super.activate();
         this.setUpSerialSelections();
         this.clickSNSelected();  //Set allowsubmit after selected serials have been highlighted. 
 		super.activate();

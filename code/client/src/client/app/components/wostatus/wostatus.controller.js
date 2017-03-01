@@ -21,9 +21,13 @@ class WostatusController extends ComponentController {
         //     this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
         // }
         
+        this.showIpGrid = false;
+        this.showTiGrid = false;
+        this.partIsOnHold = false;
         this.gridIpInspectConfig = this.gridConfigurationInspections;
         this.gridNonconformanceConfig = this.gridConfigurationNonconformance;
         this.gridSourceTraceConfig = this.gridConfigurationTrace;
+        this.gridTestInspectConfig = this.gridConfigurationTestInspect;
         this.gridContainerInsp = 'gridContainerInsp';
         this.gridContainerNC = 'gridContainerNC';
         this.gridContainerTrace = 'gridContainerTrace';
@@ -44,6 +48,11 @@ class WostatusController extends ComponentController {
                 dataField: 'sn',
                 caption: 'Serial Number',
                 visible: this.isSerailized
+            },{
+                alignment: "center",
+                dataField: 'ncsn',
+                caption: 'Ncsn',
+                visible: false
             },{
                 alignment: "center",
                 dataField: 'operationCode',
@@ -94,10 +103,20 @@ class WostatusController extends ComponentController {
                      visible: true 
                 }
                 result['paging'] = {
-                    pageSize: this.isSerailized == true ? 2 : 4
+                    pageSize: 2
                 }
                 result['wordWrapEnabled'] = false;
-                
+                result['stateStoring'] = {
+					enabled: true,
+                    savingTimeout: 5000,
+                    type: 'custom',
+                    customLoad: () => {
+                        return this.dataService.getGridLayout(super.getUser(), 'wononconformance');
+                    },
+                    customSave: (e) => {
+                        return this.dataService.setGridLayout(super.getUser(), 'wononconformance',e)                    ;
+                    }
+				}
             // let result = {
             //     bindingOptions: {
             //         dataSource: 'vm.gridDataSourceNonconformance' 
@@ -201,6 +220,17 @@ class WostatusController extends ComponentController {
             result['paging'] = {
                 pageSize: this.isSerailized == true ? 2 : 4
             }
+			result['stateStoring'] = {
+				enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'woinspection');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'woinspection',e)                    ;
+                }
+			}
             result['wordWrapEnabled'] = false;
         // let result = {
         //     bindingOptions: {
@@ -236,7 +266,13 @@ class WostatusController extends ComponentController {
             {
                 alignment: "center",
                 dataField: 'ulSerialNumber',
-                caption: 'Serial Number'
+                caption: 'Serial Number',
+                visible : this.isSerailized
+            },{
+                alignment: "center",
+                dataField: 'lotCode',
+                caption: 'Lot Code',
+                visible : !this.isSerailized
             },{
                 alignment: "center",
                 dataField: 'isConfigComplete',
@@ -281,6 +317,17 @@ class WostatusController extends ComponentController {
                 pageSize: 2
             }
             result['wordWrapEnabled'] = false;
+			result['stateStoring'] ={
+				enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'wotrace');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'wotrace',e);
+                }
+			}
         // let result = {
         //     bindingOptions: {
         //         dataSource: 'vm.gridDataSourceTrace' 
@@ -313,10 +360,106 @@ class WostatusController extends ComponentController {
 
         return result;
     }
+
+    get gridConfigurationTestInspect() {
+        var gridColumns = [
+            {
+                alignment: "center",
+                dataField: 'serialnum',
+                caption: 'Serial Number'
+            },{
+                alignment: "center",
+                dataField: 'snsn',
+                caption: 'Sequence Number'
+            },{
+                alignment: "center",
+                dataField: 'dateCodeQuantity',
+                caption: 'Insp. Qty'
+            },{
+                alignment: "center",
+                dataField: 'defectQty',
+                caption: 'Defect Quantity'
+            },{
+                alignment: "center",
+                dataField: 'defectnum',
+                caption: 'Defect Code',
+            },{
+                alignment: "center",
+                dataField: 'retestInsp',
+                caption: 'Reinspection',
+                dataType: 'boolean'
+            },{
+                alignment: "center",
+                dataField: 'operation',
+                caption: 'Operation Code'
+            },{
+                alignment: "center",
+                dataField: 'stepOrder',
+                caption: 'Operation'
+            },{
+                alignment: "center",
+                dataField: 'stepOrderSub',
+                caption: 'Sub Step Order'
+            },{
+                alignment: "center",
+                dataField: 'opdatetime',
+                caption: 'Date Completed'
+            },{
+                alignment: "center",
+                dataField: 'operator',
+                caption: 'Completed By'
+            }
+        ];
+
+        let result = {
+            bindingOptions: {
+                dataSource: 'vm.gridDataSourceTestInspect'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columns: gridColumns,
+            headerFilter: {
+                visible: true
+            },
+            rowAlternationEnabled: true,
+            selection: { mode: 'single' },
+            pager: {
+                showNavigationButtons: false,
+                visible: true
+            },
+            paging: {
+                pageSize: 2
+            },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'wotestinspect');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'wotestinspect',e);
+                }
+            }, 
+            wordWrapEnabled: false
+        };
+
+        return result;
+    }
     clickIPInspection(row) {
+        if (!this.partIsOnHold){
+            let params = this.setQueryParms(row);       
+            $log.info('navigateToIPDetail', params);
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });                    
+        } else {
+            this.warningMessage = "The Part is on Hold, editing the Inspection is not allowed.";
+            angular.element('#warningMess').modal('show'); 
+        }
+    }
+    clickTestInspect(row) {
         let params = this.setQueryParms(row);       
-        $log.info('navigateToIPDetail', params);
-        this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });        
+        $log.info('navigateToTestInspect', params);
+        this.$state.go('app.testinspect.testinspectcreate', { data: params });        
     }
     clickNonconformance(row) {
         //Based on status.
@@ -328,23 +471,34 @@ class WostatusController extends ComponentController {
             case 'cls':
                 this.navToNCClosure(row);
                 break;
-            case 'wd':
-                const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
-                $log.error(message);
-                this.warningMessage = message;
-                angular.element('#warningMess').modal('show'); 
+            case 'wd':         
+                if (row.activateDispositionManager == 'T') {
+                    this.navigateToDispositionManager(row, null, false, null, null);
+                } else{
+                    $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
+                    const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
+                    this.warningMessage = message;
+                    angular.element('#warningMess').modal('show'); 
+                }
                 break;
             default:
                 $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                 break;
         }
     }
-    clickHideWarning(){
-        $log.info('clickHideWarning');
-        angular.element('#warningMess').modal('hide');
-    }   
+    navigateToDispositionManager(row, ncData, fromIP, ipStateData, fromState) {
+        var param = { 
+            nonconformanceListDto: row, 
+            ncData: ncData,
+            linkFromIP: fromIP,
+            ipStateData: ipStateData,
+            fromState: fromState
+        };
+        $log.info('navigateToDispositionManager', [row, ncData, fromIP, ipStateData, fromState]);
+        this.$state.go('app.nonconformance.ncdispositionmanager', param);
+    }    
     navToNCCreate(row) {
-        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null };
+        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null, fromState: 'app.wostatus' };
         $log.info('navigateToNCCreate', params);
         this.$state.go('app.nonconformance.nccreate', params);               
     }        
@@ -354,10 +508,13 @@ class WostatusController extends ComponentController {
     }        
     clickTraceableConfig(row) {
         let params = {
+            ulLotCode: row.lotCode,
             ulSerialNumber: row.ulSerialNumber,
-            ulPartNumber: row.ulPartNumber
+            ulPartNumber: row.ulPartNumber,
+            isSerialized: this.isSerailized
         }
         params = this.setQueryParms(params);
+        params.fromState = 'app.wostatus';
         $log.info('navigateToTCDetail', params);        
         this.$state.go('app.traceableconfiguration.tcdetail', { data: params });
     }
@@ -375,32 +532,45 @@ class WostatusController extends ComponentController {
         this.getWOStatus(this.viewAll);
     }
     getWOStatus(viewAll){
-         return this.wostatusservice.getWOStatus(viewAll).then(data => {
-             if (data.message) {
-                 $log.info('Looks like an exception occured during WO Status request processing', data.message);
-                 this.$state.go('error', { data: data.message });
-             }
-             this.gridDataSourceInspections = {store: data.ip};
-             this.gridDataSourceNonconformance = {store: data.nc};
-             this.gridDataSourceTrace = {store: data.tc};
-             
-             if (angular.isArray(data.ip) && data.ip.length < 2) {
-                 //ID#33521
-                 gridOption(this.gridContainerInsp , 'height', 120);
-                //  $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
-             }
-             if (angular.isArray(data.nc) && data.nc.length < 2) {
-                 gridOption(this.gridContainerNC, 'height', 120);
-                //  $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
-             }
-             if (angular.isArray(data.tc) && data.tc.length < 2) {
-                gridOption(this.gridContainerTrace , 'height', 120);
-                //  $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
-             }
-             this.vari = REST.get(this).returnLanguage();
-        //    console.log(this.vari[0]); 
-         });
-     }
+        return this.wostatusservice.getWOStatus(viewAll).then(data => {
+            if (data.message) {
+                $log.info('Looks like an exception occured during WO Status request processing', data.message);
+                this.$state.go('error', { data: data.message });
+            }
+            this.gridDataSourceInspections = {store: data.ip};
+            this.gridDataSourceNonconformance = {store: data.nc};
+            this.gridDataSourceTrace = {store: data.tc};
+            this.gridDataSourceTestInspect = {store: data.ti};
+            this.showIpGrid = false;
+            this.showTiGrid = false;   
+            this.partIsOnHold = data.partIsOnHold;          
+            data.ip.forEach((element) => {
+                if (element.operationMethod !== "S"){
+                    this.showIpGrid = true;
+                }
+            }, this);
+            
+            data.ti.forEach((element) => {
+                if (element.operationMethod === "S"){
+                    this.showTiGrid = true;
+                }
+            }, this);
+
+            if (angular.isArray(data.ip) && data.ip.length < 2) {
+                $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);                              
+            }
+            if (angular.isArray(data.nc) && data.nc.length < 2) {
+                $("#gridContainerNC").dxDataGrid("instance").option('height', 120);                              
+            }
+            if (angular.isArray(data.tc) && data.tc.length < 2) {
+                $("#gridContainerTrace").dxDataGrid("instance").option('height', 120);                              
+            }
+            if (angular.isArray(data.ti) && data.ti.length < 2) {
+                $("#gridContainerTestInsp").dxDataGrid("instance").option('height', 120);                             
+            }
+			this.vari = REST.get(this).returnLanguage();
+        });
+    }
 }
 
 

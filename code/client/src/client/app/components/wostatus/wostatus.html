@@ -1,4 +1,4 @@
-<div class="container">
+<div class="container-fluid" style="overflow-y:auto; height: 458px;">
     <div class="row">
         <div class="col-xs-7 margin2" data-toggle="tooltip" ng-attr-title="{{vm.vari[0].IP_INSPECTION}}" ><div class="fixed-length" style="width: 90px;">{{ vm.vari[0].IP_INSPECTION }} </div></div>
         <div class="col-xs-5">
@@ -13,6 +13,14 @@
             <tipgrid gridcontainer="vm.gridContainerInsp" gridconfig="vm.gridIpInspectConfig" results="vm.gridDataSourceInspections"></tipgrid>       
         </div>
     </div>
+    <div class="row" ng-show="vm.showTiGrid">
+        <div class="col-xs-12 margin2">Test / Inspection</div>
+    </div>
+     <div class="row">
+        <div class='col-xs-12'>
+            <div id="gridContainerTestInsp" dx-data-grid="vm.gridTestInspectConfig" ng-show="vm.showTiGrid"></div>
+        </div>
+    </div>
     <div class="row">
         <div class="col-xs-12 margin2" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}"><div class="fixed-length" style="width: 95px;" >{{ vm.vari[0].NONCONFORMANCE }}</div></div>
     </div>
@@ -23,10 +31,10 @@
             <tipgrid gridcontainer="vm.gridContainerNC" gridconfig="vm.gridNonconformanceConfig" results="vm.gridDataSourceNonconformance"></tipgrid> 
         </div>
     </div>
-    <div class="row" ng-show="vm.isSerailized">
+    <div class="row">
         <div class="col-xs-12 margin2" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION }}"><div class="fixed-length" style="width: 120px;">{{ vm.vari[0].TRACEABLE_CONFIGURATION }}</div></div>
     </div>
-    <div class="row" ng-show="vm.isSerailized">
+    <div class="row">
         <div class='col-xs-12'>
             <!--<div id="gridContainerTrace" dx-data-grid="vm.gridSourceTraceConfig"></div>-->
             <!--Injecting Grid Directive-->

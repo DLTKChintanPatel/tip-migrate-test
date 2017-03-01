@@ -1,0 +1,72 @@
+ipinspectiondetail #ip-inspection-container {
+    padding-top: 5px;
+}
+
+ipinspectiondetail #ip-inspection-image {
+    height: 218px;
+    width: 476px;
+}
+
+/*spec*/
+ipinspectiondetail #gridContainer {
+    padding: 1px;
+    margin-top: 2px;
+    height: 198px;
+    width: 100%;
+}
+
+ipinspectiondetail #standardRemark textarea{
+    resize:none
+}
+
+ipinspectiondetail .btn-wordwrap {
+    white-space: normal;
+}
+
+ipinspectiondetail .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: lightgrey;
+    border-bottom: 1px solid lightgrey;
+    border-top: 1px solid lightgrey;
+}
+
+ipinspectiondetail .dx-selection td[role=gridcell].readonly {
+    color: #ffffff;
+    background-color: #305496;
+}
+
+ipinspectiondetail #resultRemarksContainer {
+    padding-right: 0px;
+}
+
+ipinspectiondetail .criteriaFilterRow {
+    margin-top: -30px;
+}
+
+ipinspectiondetail #insertCriteria .tab-content {
+    height: 75px;
+}
+
+ipinspectiondetail .dropdown-menu {
+    min-width: 300px;
+    padding: 10px;
+}
+
+ipinspectiondetail .padLeft {
+    padding-left: 5px;
+}
+
+ipinspectiondetail #instructionsMemo {
+    height: 70px;
+}
+
+ipinspectiondetail #resultsMemo {
+    height: 70px;
+}
+
+.dx-datagrid-header-panel {
+    visibility: hidden;
+    height: 0px;
+}
+ipinspectiondetail .zeroRightPadding {
+        padding-right: 0px;
+}

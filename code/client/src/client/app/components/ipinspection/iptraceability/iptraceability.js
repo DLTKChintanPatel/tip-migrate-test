@@ -17,11 +17,5 @@ let iptraceabilityModule = angular.module('iptraceability', [
             });
     })
 .directive('iptraceability', iptraceabilityComponent)
-.filter('startFrom', function () {
-  return function (input, start) {
-      start = +start; //parse to int
-      return input.slice(start);
-    };
-});
 
 export default iptraceabilityModule;

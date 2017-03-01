@@ -81,6 +81,7 @@ class NcClosureController extends NonConformanceController {
         this.taskPlanComplete = $state.params.taskPlanComplete;
         
         this.recordIsViewOnly = false; 
+        this.isDmActive = false;
 
         //mob 7/14/16 #32597: Use the domain object to hold the original location of the page it came from.
         if (!this.domain.fromWOStatus) {
@@ -95,9 +96,11 @@ class NcClosureController extends NonConformanceController {
             }
         }
 
+        
+
         // if an ncList is passed in than shove that into the domain
         if ($state.params.nonconformanceListDto) {
-            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
+            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);      
         }
         if (!this.taskPlanComplete) {
             // TODO determine if this should get pushed into the domain
@@ -106,6 +109,9 @@ class NcClosureController extends NonConformanceController {
         if (!this.domain.nonconformanceListDto) {
             $log.error("ncList is missing from the state params. Can't load page");
             this.navigateToList();
+        }
+        if(this.domain.nonconformanceListDto.activateDispositionManager == 'T'){
+            this.isDmActive = true;
         }
 
         this.currentLineLetter = null;
@@ -618,6 +624,10 @@ class NcClosureController extends NonConformanceController {
 
             this.updateMemoFields();
         };
+
+        this.goToDispositionManager = () =>{
+            this.navigateToDispositionManager($state.params.nonconformanceListDto, null, false, null, null);
+        }
 
         this.updateMemoFields = () => {
             // TODO: these need to be updated when the line letters change

@@ -21,7 +21,7 @@ let ncSecurityGroupLoginIdModule = angular.module('ncSecurityGroupLoginId', [
                 params:{
                     ncData: null,
                     navToIP: false,
-                    navToWOStatus: false,  //JPC 3/10/16 ID#31994 
+                    fromState: null,  //JPC 3/10/16 ID#31994 
                     ipStateData: null
                 }
             });

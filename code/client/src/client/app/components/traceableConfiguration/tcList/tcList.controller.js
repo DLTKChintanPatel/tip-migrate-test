@@ -11,6 +11,7 @@ class TcListController extends TraceableConfigurationController {
         this.tcListService = tcListService;
         REST.set(this, dataService); 
 
+        this.isSerialized = super.getUser().getIsSerialized();
         $log.info('tcList controller', $state.current);
         this.gridContainer = 'gridContainer';
         this.gridConfiguration = null;
@@ -19,10 +20,12 @@ class TcListController extends TraceableConfigurationController {
         this.selectedPartNumber = null;
         this.selectedDescription = null;
         this.ipStateData = null;
+        this.fromState = null;
         this.ipSerials = null;
-        if ($stateParams.data){
+        if ($stateParams.data) {
+            this.fromState = $stateParams.data.fromState;
             this.ipStateData = angular.isDefined($stateParams.data.ipStateData) ? $stateParams.data.ipStateData : null;
-            this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;            
+            this.ipSerials = angular.isDefined($stateParams.data.serials) ? $stateParams.data.serials : null;
         }
         this.fromIP = this.ipStateData ? true : false; //this.$state.previousState.name === 'app.ipinspection.ipinspectiondetail';
 
@@ -56,8 +59,14 @@ class TcListController extends TraceableConfigurationController {
         this.gridConfiguration['selection'] = {mode: 'single'}
         this.gridConfiguration['stateStoring'] = {
             enabled: true,
-            type: 'localStorage',
-            storageKey: 'tcListStorage'
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'tclist');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'tclist', e);
+                }
         }
         this.gridConfiguration['onSelectionChanged'] = (selectedItems) => {
             $log.info('onSelectionChanged');
@@ -143,7 +152,8 @@ class TcListController extends TraceableConfigurationController {
 
     getGridAndData() {
         let qryParms = angular.merge({}, this.getUser().getUserData());
-        if (this.fromIP) {
+        qryParms.isSerialized = this.isSerialized;
+        if (this.fromIP || this.fromState) {
             qryParms.serials = this.ipSerials
         }
         return this.tcListService.getTCList(qryParms)
@@ -162,17 +172,34 @@ class TcListController extends TraceableConfigurationController {
         }
         if (this.fromIP) {
             parms.ipStateData = this.ipStateData;
+        } else {
+            if (this.fromState) {
+                parms.fromState = this.fromState;
+            }
         }
+        parms.ulLotCode = parms.orderNum;
+        parms.isSerialized = this.isSerialized;
+        $log.info('parms', parms);
         this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
+        this.$state.go("app.traceableconfiguration.tcdetail", { data: parms });
     }
 
-    navBackToIP() {
-        $log.info('navBackToIP');
-        this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData }); 
+    navBackTo() {
+        $log.info('navBackTo');
+
+        if(this.fromIP) {
+            $log.info('navBackToIP');
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
+        } else {
+            if (this.fromState) {
+                $log.info('navBackTo � ' + this.fromState);
+                this.$state.go(this.fromState);
+            }
+        }
     }
-    
+
     setQueryParms(data) {
-        return angular.merge({},super.getUser().getUserData(),data);
+        return angular.merge({}, super.getUser().getUserData(), data);
     }
 }
 

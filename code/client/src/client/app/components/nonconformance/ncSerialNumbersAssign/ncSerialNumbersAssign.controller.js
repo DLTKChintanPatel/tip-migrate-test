@@ -7,7 +7,6 @@ const REST = new WeakMap();
 class NcSerialNumbersAssignController extends NonConformanceController {
     constructor(dataService, $state, $stateParams, $q, ncdomain, $scope) {
         super('ncSerialNumbersAssign', dataService, $state, $q, $scope);
-
         REST.set(this, dataService);
         this.dataService = dataService;
         this.currentPage = 0;
@@ -27,7 +26,7 @@ class NcSerialNumbersAssignController extends NonConformanceController {
 		super.activate();
         if (serialNumbers && angular.isArray(serialNumbers) && serialNumbers.length == 1) {
             this.onclickAllSerialNumbers();
-            this.clickSubmit();    
+            this.clickSubmit(''); //app.nonconformance.nclist');    
         }   
         this.vari = REST.get(this).returnLanguage();
         var self = this;
@@ -54,13 +53,13 @@ class NcSerialNumbersAssignController extends NonConformanceController {
         $log.info('Create NC Cancel Onclick');
         this.navigateToList();
     }
-    clickSubmit() {
+    clickSubmit(fromState) {
         $log.info('Create NC Cancel Onclick');
         if (this.allowSubmit) {  //mob 4/1/16 #32255: Create NC only if SN selected
             const selectedSerialNumbers = lodash.filter(
                 this.serialNumberList,
                 function (serialNumber) { return serialNumber.Selected });
-            this.navigateToCreate(null, null, selectedSerialNumbers, null);
+            this.navigateToCreate(null, null, selectedSerialNumbers, null, fromState);
         }
     }
     clickSNSelected() {  //mob 4/1/16 #32255

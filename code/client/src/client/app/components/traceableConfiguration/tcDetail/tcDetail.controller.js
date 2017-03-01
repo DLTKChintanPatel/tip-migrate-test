@@ -17,9 +17,12 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.ipStateData = this.$stateParams.data.ipStateData;
         this.fromIP = this.ipStateData ? true : false;   
-        this.fromWOStatus = this.$state.previousState.name === 'app.wostatus';
+        this.fromState = this.$stateParams.data.fromState;
         this.recordIsViewOnly = true;
         this.showTCRemoveButton = true;
+        this.lotCode ="";
+        this.isSerialized = super.getUser().getIsSerialized();
+        
         this.gridContainer = 'gridContainer' //#33521
         this.upperLevelAttachSettings = {
             isViewOnly: false,
@@ -99,6 +102,7 @@ class TcDetailController extends TraceableConfigurationController {
         };
 
         //load grid
+        
         this.gridConfiguration = this.RenderGrid();
         this.vari; 
         var self = this;
@@ -163,6 +167,8 @@ class TcDetailController extends TraceableConfigurationController {
     clickDrillUp(){
         $log.info("clickDrillUp", this.$stateParams.data);
         let queryData = this.dataService.getUser().getUserData();  //Pass down login data and it will come back up in the response. 
+        $log.info("queryData clickDrillUp", queryData);
+        queryData.ulLotCode = this.lotCode
         queryData.serialNumber = this.serialNumber;
         queryData.partNumber = this.partNumber;
         queryData.workOrder = this.$stateParams.data.orderNum;
@@ -188,6 +194,8 @@ class TcDetailController extends TraceableConfigurationController {
         if (angular.isObject(queryData)){                
             $log.info("clickDrillDown:queryData", queryData);
             this.unLockRecord();
+            queryData.isSerialized = (queryData.traceBySerialNumber == "F" && queryData.traceByLotCode =="T")? false: true;
+            queryData.ulLotCode = queryData.lotCode;
             queryData.ulSerialNumber = queryData.llSerialNumber;
             queryData.ulPartNumber = queryData.llPartNumber;
             queryData.orderNum = queryData.workOrder;
@@ -395,6 +403,8 @@ class TcDetailController extends TraceableConfigurationController {
             if (result) {
                 let parms = {};
                 parms.businessUnit = this.$stateParams.data.businessUnit;
+                parms.isSerialised = !this.noSerial;
+                parms.ulLotCode = this.lotCode;
                 parms.partNumber = this.partNumber;
                 parms.serialNumber = this.serialNumber;
                 parms.workOrder = this.$stateParams.data.orderNum;
@@ -466,8 +476,8 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     navBack() {
-        if (this.fromWOStatus) {  //JPC 3/10/16 ID#31994
-            this.$state.go('app.wostatus');            
+        if (this.fromState) {  //JPC 3/10/16 ID#31994
+            this.$state.go(this.fromState);            
         } else {        
             if (this.fromIP) {
                 this.$state.go('app.ipinspection.ipinspectiondetail', { data: this.ipStateData });
@@ -584,6 +594,13 @@ class TcDetailController extends TraceableConfigurationController {
                         });                        
                     }
                 }
+
+                if (cont && (result.message) && (result.messageType == "ERROR")) {
+                    cont = false;
+                    this.warningMessage = "Cannot Complete this Configuration: " + result.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                
                 deferred.resolve(cont);
             });
         } else {
@@ -654,7 +671,7 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                if (e.row.data.llComponentBomConfigId) {
                     e.cancel = true;                    
                 }
                 $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
@@ -665,9 +682,12 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
-                    e.cancel = true;                    
+                if(!this.noSerial){
+                    if (e.row.data.llComponentBomConfigId) {
+                        e.cancel = true;                    
+                    }
                 }
+                
                 $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "heatCode") {
@@ -676,8 +696,10 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
-                    e.cancel = true;                    
+                if(!this.noSerial){
+                    if (e.row.data.llComponentBomConfigId) {
+                        e.cancel = true;                    
+                    }
                 }
                 $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
             }
@@ -807,25 +829,25 @@ class TcDetailController extends TraceableConfigurationController {
     rowUpdating(e){
          $log.info('rowUpdating:e', e);
          this.stopNav = true;
-         if (e.newData.llSerialNumber){
+         if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== ""){
              e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
          }
-         if (e.newData.heatCode){
+         if (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== ""){
              e.newData.heatCode = angular.uppercase(e.newData.heatCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
          }
-         if (e.newData.lotCode){
+         if (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== ""){
              e.newData.lotCode = angular.uppercase(e.newData.lotCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
             }
          }
-         if (e.newData.llPartNumber){
+         if (e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== ""){
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
              if(!e.oldData.isInserted){
@@ -851,21 +873,13 @@ class TcDetailController extends TraceableConfigurationController {
                         // let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey(e.oldData.id);
                         gridEditCell(this.gridContainer, row, 'llPartNumber');
                         // $("#gridContainer").dxDataGrid('instance').editCell(row, 'llPartNumber');
-                        //$("#gridContainer").dxDataGrid('instance').cellValue(row, 'llPartNumber', '');
-                        
-                        // this sort of works     
-                        //     let row = $("#gridContainer").dxDataGrid('instance').getRowIndexByKey( $("#gridContainer").dxDataGrid('instance').getSelectedRowKeys());
-                        //     let cell = $("#gridContainer").dxDataGrid('instance').getCellElement(row, 4);           
-                        //     $("#gridContainer").dxDataGrid('instance').focus(cell);
-                    
                     } 
                     
                 });
          }
 
          this.updateMissingFlag(e);
-
-         if (e.newData.llRefDesignator){
+         if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== ""){
              e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
@@ -899,6 +913,17 @@ class TcDetailController extends TraceableConfigurationController {
     RenderGrid(){
         let result = new GridController().getGridDefaultConfig();
         result['wordWrapEnabled'] = false; 
+		result['stateStoring'] = {
+			enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'tcdetail');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'tcdetail',e);
+                }
+		}
         result['bindingOptions'] = {
             // dataSource: 'vm.store',  
             dataSource: 'vm.results',   
@@ -935,7 +960,7 @@ class TcDetailController extends TraceableConfigurationController {
                 gridByKey(this.gridContainer, e.key).then(result => {rowdata = result;
                     console.log("rowData",rowdata);
                     if(rowdata.llSerialNumber){
-                    if (rowdata.llSerialNumber.trim()) {  //JPC 8/2/16 ID#32909
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) {  //JPC 8/2/16 ID#32909
                         this.checkDoubles(rowdata).then(rtn => {
                             this.checkDupCount(rtn, rowdata);
                         });
@@ -1098,6 +1123,7 @@ class TcDetailController extends TraceableConfigurationController {
     
     setDataElements(data, queryData){
         this.data = data;
+       
         $log.info('tc tcDetailService.getTcDetail', data);
                 
         if (angular.isObject(data.lowerConfigurationList)){
@@ -1144,6 +1170,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.data.orderNum = queryData.orderNum; //Make orderNum part of the TC domain. querydata is stateparam.data. 
             this.data.fromIP = this.fromIP;
             this.data.ipStateData = this.ipStateData; 
+            this.lotCode = this.data.ulLotCode;
             this.traceConfig.addTcData(this.data);
             var setupData = this.traceConfig.getTcData();
             $log.warn('setupData', setupData);
@@ -1158,7 +1185,9 @@ class TcDetailController extends TraceableConfigurationController {
             this.partNumber = data.ulPartNumber;
             this.isComplete = data.isConfigComplete === 'T';
             this.isDeviceApproval = data.deviceApproved === 'T';
-
+            this.noSerial = this.serialNumber? false:true;
+            let isSerialised = !this.noSerial;
+            setupData.ulLotCode = this.lotCode;
             this.lowerConfigurationList = data.lowerConfigurationList;
             $log.info('lowerConfigurationList', this.lowerConfigurationList);
 

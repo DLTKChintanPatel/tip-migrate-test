@@ -11,12 +11,18 @@ class TCListService
     return this.dataService.getTcListing(qryParms).then(result => result.data);
   }
 
-  getTcListingColumnDefinitions(){
+  getTcListingColumnDefinitions(isSerialized){
       return [
             {
                 alignment: "center",
                 dataField: 'ulSerialNumber',
-                caption: 'Serial Number'
+                caption: 'Serial Number',
+                visible: isSerialized
+            },{
+                alignment: "center",
+                dataField: 'ulLotCode',
+                caption: 'Lot Code',
+                visible: !isSerialized
             },{
                 alignment: "center",
                 dataField: 'ulOperation',

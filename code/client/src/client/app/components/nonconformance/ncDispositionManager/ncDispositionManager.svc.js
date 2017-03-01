@@ -236,7 +236,11 @@ class NCDispositionManagerService {
     }
     
     saveExistingNonConformance(data, cleanup) {
-        return this.dataService.nonconformanceUpdate(data, cleanup).then(result => result.data);
+        if(cleanup){
+            return this.dataService.nonconformanceUpdate(data, cleanup);
+        }else{
+            return this.dataService.nonconformanceUpdate(data, cleanup).then(result => result.data);
+        }
         // const url = REST.get(this).getUrl() + '/Nonconformances/Update';
         // return HTTP.get(this).put(url, data).then(result => result.data);
     }
