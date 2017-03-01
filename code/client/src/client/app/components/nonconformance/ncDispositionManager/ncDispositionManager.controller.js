@@ -104,6 +104,7 @@ class NcDispositionManagerController extends NonConformanceController {
         }
         if ($state.params.nonconformanceListDto) {
             this.ncParam = $stateParams.nonconformanceListDto;
+            console.log("this.ncParams",this.ncParam);
             this.ncnumber = this.ncParam.ncnumber || '';
             this.ncStatus = this.ncParam.ncStatus;
             this.ncsn = this.ncParam.ncsn || 0;
@@ -548,7 +549,9 @@ class NcDispositionManagerController extends NonConformanceController {
             height: 350,
             selection: { mode: 'single' },
             onSelectionChanged: this.onSelectionChanged,
-            onEditingStart: this.editingStart,
+            onEditingStart: (e) =>{
+                this.editingStart(e);
+            },
             onCellPrepared: this.onCellPrepared,
             onRowUpdated: this.rowUpdated,
             onCellClick: this.onCellClick,
@@ -672,7 +675,8 @@ class NcDispositionManagerController extends NonConformanceController {
 
     editingStart(e) {
         e.cancel = true;
-        if (this.vm.currentRowIsReadOnly) {
+        console.log("Editing Start ", e);
+        if (this.currentRowIsReadOnly) {
             e.cancel = true;
         } else {
             if (this.ncStatus === 'WD' && !this.recordIsViewOnly) {
