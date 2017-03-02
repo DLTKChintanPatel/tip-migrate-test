@@ -41,7 +41,7 @@
     <div class="">
         <label for="txtSelectCriteria" class='input-sm' ng-class="" style="padding:0;height:10px;display:block">Select Criteria</label>
         <select multiple id="txtCriteria" ng-class=""  ng-model="vm.selectedCriteria" style="width: 332px; height: 72px;" ng-disabled="vm.operationCode =='' || vm. stepOrderSub ==''">
-            <option ng-repeat="criterion in vm.criteria" ng-value="criterion.critCode" title="">{{criterion.critCode}}</option>
+            <option ng-repeat="criterion in vm.criteria" ng-value="criterion.critCode" ng-attr-title="">{{criterion.critCode}}</option>
         </select>
     </div>
     <div class="scrollable-div-ip common-margin" id="toolListIP">
