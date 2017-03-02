@@ -665,7 +665,7 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("appliesToIp", "T"));
         
 
-        if ("T".equals(allowIpUseCriteriaStatus)) {
+        if ("F".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
             cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
         }
