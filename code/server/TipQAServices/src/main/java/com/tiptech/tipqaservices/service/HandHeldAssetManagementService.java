@@ -6,9 +6,11 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.EnumTypes.HANDHELD_ASSET_TRANSACTION_TYPE;
@@ -40,9 +42,12 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FilenameFilter;
 import java.net.InetAddress;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Enumeration;
 import java.util.List;
+import static java.util.Objects.isNull;
 import java.util.Properties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -69,6 +74,13 @@ public class HandHeldAssetManagementService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private ToolDAO toolDAO;
+    
+    @Autowired
+    private ValidationService validationService;
+    
     
     @Autowired
     private GTransactionAuditDAO gTransactionAuditDAO;
@@ -116,7 +128,7 @@ public class HandHeldAssetManagementService {
             assetRequestObj.setIsFromHandHeld(true);
             assetRequestObj.setBusinessUnit(businessUnit);
             AssetResponseDTO assetResponseObj;
-            assetResponseObj = assetManagementService.getAsset(assetRequestObj);
+            assetResponseObj = getAssetForUpdateLocation(assetRequestObj);
             if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                 updateLocationAndCheckOutResponseObj.setMessage(assetResponseObj.getMessage());
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
@@ -467,6 +479,46 @@ public class HandHeldAssetManagementService {
         toolUsageOperationAndIpSnResponseListObj.setBusinessUnit(businessUnit);
         
         return toolUsageOperationAndIpSnResponseListObj;
+    }
+    
+    private AssetResponseDTO getAssetForUpdateLocation(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
+        AssetResponseDTO resp = new AssetResponseDTO();
+        String validationResult = "";
+        
+        GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
+//        Date currentDate = new Date();
+        if (isNull(tool)) {
+            validationResult = "Tool number doesn't exist in GT Master";
+        }else{
+//            if(tool.getCalDueDate() != null){
+//                if(currentDate.after(tool.getCalDueDate())){
+//                    validationResult = "Calibration on this tool is due. Cannot Check Out/Check In/Record Tool Usage.";
+//                }   
+//            }
+            if (validationResult.isEmpty()){
+                    validationResult = validationService.validateAsset(req, tool);
+            }
+                    if (validationResult.isEmpty()) {
+                        resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        resp.setToolNum(tool.getToolNum());
+                        resp.setToolNumDesc(tool.getToolNumDesc());
+                        resp.setCalDueDate(tool.getCalDueDate());
+                        resp.setGtStatusCode(tool.getGtStatusCode());
+                        resp.setGtype(tool.getGtype());
+                        resp.setStockRoom(tool.getStockRoom());
+                        resp.setToolCriticalityCode(tool.getToolCriticalityCode());
+                        resp.setPriority(tool.getPriority());
+                        resp.setStockRoomLocation(tool.getLocation());
+                    }
+            
+        }
+        
+        if (!validationResult.isEmpty()) {
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            resp.setMessage(validationResult);
+        }
+
+        return resp;
     }
 
      
