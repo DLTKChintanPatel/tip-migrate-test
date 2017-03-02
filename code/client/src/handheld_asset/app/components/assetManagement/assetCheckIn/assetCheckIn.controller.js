@@ -2,8 +2,8 @@
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import AssetManagementController from '../assetManagement.controller';
-import GridController from '../../grid/grid.controller';
-import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
+//import GridController from '../../grid/grid.controller';
+//import { gridOption, gridSaveEditData, gridGetSelectedRowsData, gridAddRow, getGridInstance, gridFilter, gridSelectRows, gridSelectRowsByIndexes, gridGetRowIndexByKey, gridByKey, gridEditCell} from '../../grid/grid.controller';
 import controller from '../../../app.controller';
 
 class AssetCheckInController extends AssetManagementController {
@@ -62,14 +62,14 @@ class AssetCheckInController extends AssetManagementController {
         });
         
 
-        $('#txtToolNumberCheckIn').on('keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
-                // alert("tabed");
-                this.getAsset(this.assetName);
-            }
-        });
+        // $('#txtToolNumberCheckIn').on('keydown', (e) => {
+        //     var keyCode = e.keyCode || e.which;
+        //     if (keyCode == 9 || keyCode == 13) {
+        //         e.preventDefault();
+        //         // alert("tabed");
+        //         // this.getAsset(this.assetName);
+        //     }
+        // });
 
         $("#toolListCheckIn").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
@@ -199,13 +199,13 @@ class AssetCheckInController extends AssetManagementController {
     }
 
         
-    getAsset(anAssetName) {
-        if (anAssetName.length == 0) {
+    getAsset() {
+        if (this.assetName.length == 0) {
             return;
         }
         
         
-        let assetRequest = {toolNum: angular.uppercase(anAssetName),
+        let assetRequest = {toolNum: angular.uppercase(this.assetName),
                             businessUnit: this.businessUnit,
                             requestingEmployee: this.loginId,
                             requestingPassword: '',

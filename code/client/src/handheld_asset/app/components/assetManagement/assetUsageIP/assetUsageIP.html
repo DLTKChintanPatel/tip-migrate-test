@@ -34,7 +34,7 @@
         <label for="txtSelectInspectionSequence" class='input-sm' ng-class="" style="padding:0;height:10px">Select Inspection Sequence</label>
          <select type="text" class="form-control input-sm" ng-class="" list="sequenceList" style="text-transform: uppercase"  ng-model="vm.ipsn" ng-change="vm.onSequenceChange()"  id="txtSequence" ng-disabled="vm.operationCode =='' || vm. stepOrderSub ==''">
                 <datalist id="sequenceList">
-                    <option ng-repeat="seq in vm.ipsns" value="{{seq.ipsn}}" title="seq.ipsn">{{seq.ipsn}}</option>
+                    <option ng-repeat="seq in vm.ipsns" value="{{seq.ipsn}}" ng-attr-title="{{seq.ipsn}}">{{seq.ipsn}}</option>
                 </datalist>
         </select>
     </div>

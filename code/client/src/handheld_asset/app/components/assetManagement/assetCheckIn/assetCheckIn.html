@@ -17,7 +17,7 @@
                 <label for="txtToolStatus" class='input-sm' ng-class="" style="padding:0;height:10px">Tool Status</label>
                 <select type="text" class="form-control input-sm input-heights" ng-class="" list="statusList" style="text-transform: uppercase" ng-model="vm.toolStatus" id="txtToolStatus" ng-disabled="vm.loginId ==''">
                 <datalist id="statusList">
-                    <option ng-repeat="status in vm.toolStatuses" ng-value="status.gtStatusCode" title="location.statusDesc">{{status.gtStatusCode}}</option>
+                    <option ng-repeat="status in vm.toolStatuses" ng-value="status.gtStatusCode" ng-attr-title="{{status.statusDesc}}">{{status.gtStatusCode}}</option>
                 </datalist>
                 </select>
             </div>
@@ -27,7 +27,7 @@
                 <label for="txtToolCriticality" class='input-sm' ng-class="" style="padding:0;height:10px">Tool Criticality</label>
                 <select type="text" class="form-control input-sm input-heights" ng-class="" list="criticalityList" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.toolCriticality" ng-blur="" ng-change="vm.onCriticalityChange()" id="txtToolCriticality">
                 <datalist id="criticalityList">
-                    <option ng-repeat="criticality in vm.toolCriticalities" ng-value="criticality.toolCriticalityCode" title="criticality.toolCriticalityDesc">{{criticality.toolCriticalityCode}}</option>
+                    <option ng-repeat="criticality in vm.toolCriticalities" ng-value="criticality.toolCriticalityCode" ng-attr-title="{{criticality.toolCriticalityDesc}}">{{criticality.toolCriticalityCode}}</option>
                 </datalist>
                 </select>
             </div>
@@ -43,17 +43,18 @@
         <div class="row">
             <div class="col-xs-12">
                 <label for="txtToolNumber" class='input-sm' ng-class="" style="padding:0;height:10px">Tool Number:</label>
-                <input type="text" class="form-control input-sm input-heights" ng-class="" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.assetName" ng-blur="" ng-change="" id="txtToolNumberCheckIn">
+                <input type="text" class="form-control input-sm input-heights" ng-class="" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.assetName" ng-blur="vm.getAsset()" ng-change="" id="txtToolNumberCheckIn">
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12">
                 <label for="txtStockRoomLocation" class='input-sm' ng-class="" style="padding:0;height:10px">Stockroom Location:</label>
-                <select type="text" class="form-control input-sm input-heights" ng-class="" list="stockRoomLocationList" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.stockRoomLocation" ng-blur="" ng-change="" id="txtStockRoomLocation">
+                <input type="text" class="form-control input-sm input-heights" ng-class="" style="text-transform: uppercase"  ng-model="vm.stockRoomLocation" ng-blur="" ng-change="" id="txtStockRoomLocation" ng-readonly="true">
+                <!--<select type="text" class="form-control input-sm input-heights" ng-class="" list="stockRoomLocationList" style="text-transform: uppercase" ng-disabled="vm.loginId ==''" ng-model="vm.stockRoomLocation" ng-blur="" ng-change="" id="txtStockRoomLocation">
                 <datalist id="stockRoomLocationList">
                     <option ng-repeat="location in vm.stockRoomLocations" ng-value="location.location" title="location.locationDesc">{{location.location}}</option>
                 </datalist>
-                </select>            
+                </select>            -->
             </div>
         </div>
     </div>

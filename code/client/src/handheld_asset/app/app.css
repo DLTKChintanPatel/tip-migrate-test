@@ -106,7 +106,7 @@ IFRAME app.css -----------------------------------------------------------------
 .invalid-label {
   color: red; }
 
-#app-containe {
+#app-container {
   width: 240px;
   height: 600px;
   /*height: 100%;*/
@@ -5811,7 +5811,7 @@ button.close {
 
 @media (min-width: 768px) {
   .modal-dialog {
-    width: 600px;
+    width: 320px;
     margin: 30px auto; }
   .modal-content {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); }
@@ -6547,67 +6547,55 @@ button.close {
   pointer-events: none;
   cursor: default; }
 
-
 /* AssetUpdateLocation   */
-.scrollable-div{
-  height:307px;
+.scrollable-div {
+  height: 307px;
   margin: 20 10;
-  overflow-y: scroll;
-}
+  overflow-y: scroll; }
 
-.scrollable-div-WO{
-  height:207px;
+.scrollable-div-WO {
+  height: 207px;
   margin: 20 10;
-  overflow-y: scroll;
-}
+  overflow-y: scroll; }
 
-.scrollable-div-ip{
-  height:80px;
+.scrollable-div-ip {
+  height: 107px;
   margin: 20 10;
-  overflow-y: scroll;
-}
+  overflow-y: scroll; }
 
-.scrollable-div-checkin{
-  height:83px;
+.scrollable-div-checkin {
+  height: 109px;
   margin: 20 10;
-  overflow-y: scroll;
-}
+  overflow-y: scroll; }
 
-.common-margin{
-    margin:6px 0;
-}
+.common-margin {
+  margin: 6px 0; }
 
-.placeholder-center, .button-position{
-  text-align:center;
-}
+.placeholder-center, .button-position {
+  text-align: center; }
 
-.wo-labels{
+.wo-labels {
   padding: 0;
-  height:10px
-}
+  height: 10px; }
 
-.tool-info-div{
+.tool-info-div {
   border-style: solid;
-  height: 235px;
-}
+  height: 201px; }
 
-.big-glyphicons{
-  font-size:22px;
-}
+.big-glyphicons {
+  font-size: 22px; }
 
-.input-heights{
-  height:27px !important;
-}
+.input-heights {
+  height: 27px !important; }
 
-.scrollable-div-ip input{
-  height:27px !important;
-}
+.scrollable-div-ip input {
+  height: 27px !important; }
 
-.scrollable-div-checkin input{
-  height:27px !important;
-}
+.scrollable-div-checkin input {
+  height: 27px !important; }
 
+.input-heights-tool-details {
+  height: 22px !important; }
 
-.input-heights-tool-details{
-  height:22px !important;
-}
+.uppercase {
+  text-transform: uppercase; }
