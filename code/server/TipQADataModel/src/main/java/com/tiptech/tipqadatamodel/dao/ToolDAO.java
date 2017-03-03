@@ -117,6 +117,26 @@ public class ToolDAO extends BaseDAO {
         GtPreventMaintenance gtPreventMaintenance = (GtPreventMaintenance) cr.uniqueResult();
         return gtPreventMaintenance;     
     }
+
+    public void saveToolUsage(SnTransHistTools snTransHistTools) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.save(snTransHistTools);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
     
     public void saveGtMasterUsage(GtMasterUsage gtMasterUsage) throws Exception {
         ZNextId zNextId = null;
