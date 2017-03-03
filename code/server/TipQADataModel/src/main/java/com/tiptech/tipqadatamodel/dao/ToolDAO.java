@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -11,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
-import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -19,8 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.beanutils.ConvertUtils;
-import org.apache.commons.beanutils.converters.BigDecimalConverter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -33,12 +31,17 @@ import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ToolDAO")
 @Transactional
 public class ToolDAO extends BaseDAO {
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
     final static Logger logger = LogManager.getLogger(ToolDAO.class);
     
     public GtMaster getToolNumber(String toolNumber, String businessUnit) {
@@ -149,7 +152,6 @@ public class ToolDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             GtMasterHist gtMasterHist = new GtMasterHist();
-//            ConvertUtils.register(new BigDecimalConverter(null), java.math.BigDecimal.class);
             BeanUtils.copyProperties(gtMasterHist, gtMaster);
             session.saveOrUpdate(gtMaster);
             session.save(gtMasterHist);
@@ -185,25 +187,6 @@ public class ToolDAO extends BaseDAO {
         }      
     }
     
-    public void saveToolUsage(SnTransHistTools snTransHistTools) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            session.save(snTransHistTools);
-            tx.commit();
-            session.close();
-            
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-    }
     //mob 10/31/2016 #32049
     public void saveGtToolUse(GtToolUse toolUse) throws Exception {
         ZNextId zNextId = null;
@@ -354,9 +337,13 @@ public class ToolDAO extends BaseDAO {
 
     // This method returns the list of GT Statuses for the drop-down in Asset Management screens.
     public List<GtStatus> getGtStatuses(String businessUnit) {
+        GBusinessUnit record = businessUnitDAO.getGBusinessUnit(businessUnit);
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(record.getParentBu());
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStatus.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GtStatus> gtStatuses = cr.list();
         return gtStatuses;     
