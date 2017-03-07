@@ -1571,9 +1571,9 @@ public class NonconformanceService {
         fetched.setReworkOperationCode(null);
         fetched.setReworkStepOrder(null);
         fetched.setReworkStepOrderSub(null);
-        fetched.setHoldOperationCode(fetched.getOperationCode());
-        fetched.setHoldStepOrder(fetched.getStepOrder());
-        fetched.setHoldStepOrderSub(fetched.getStepOrderSub());
+        fetched.setHoldOperationCode(null);
+        fetched.setHoldStepOrder(null);
+        fetched.setHoldStepOrderSub(null);
         fetched.setNcDateCls(null);
         fetched.setNcDateAppr(null);
         fetched.setNcDateDis(null);
