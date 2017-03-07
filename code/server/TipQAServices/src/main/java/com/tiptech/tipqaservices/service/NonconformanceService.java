@@ -220,10 +220,7 @@ public class NonconformanceService {
         
         ncResponse.setStepOrder((nonconformance.getStepOrder() != null) ? nonconformance.getStepOrder().toString() : "");       //Long to string. 
         ncResponse.setStepOrderSub((nonconformance.getStepOrderSub() != null) ? nonconformance.getStepOrderSub().toString() : "");
-        ncResponse.setHoldStepOrder( ((nonconformance.getHoldStepOrder()!= null) ? nonconformance.getHoldStepOrder() : 0));    //Maybe already assigned by copyProperties. 
-        ncResponse.setHoldStepOrderSub(((nonconformance.getHoldStepOrderSub() != null) ? nonconformance.getHoldStepOrderSub() : 0));
-        ncResponse.setReworkStepOrder((nonconformance.getReworkStepOrder() != null) ? nonconformance.getReworkStepOrder() : 0);   
-        ncResponse.setReworkStepOrderSub((nonconformance.getReworkStepOrderSub() != null) ? nonconformance.getReworkStepOrderSub() : 0);
+
         ncResponse.setNcline(nclines);
         ncResponse.setSerialMaster(traceableElements);
         ncResponse.setSerialCreate(serialCreates);
