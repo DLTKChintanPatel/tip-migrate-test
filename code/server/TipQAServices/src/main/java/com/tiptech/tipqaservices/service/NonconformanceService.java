@@ -1627,9 +1627,6 @@ public class NonconformanceService {
         fetched.setOperationCode(params.getOperationCode());
         fetched.setStepOrder(Long.parseLong(params.getStepOrder()));
         fetched.setStepOrderSub(Long.parseLong(params.getStepOrderSub()));
-        fetched.setHoldOperationCode(params.getOperationCode());
-        fetched.setHoldStepOrder(Long.parseLong(params.getStepOrder()));
-        fetched.setHoldStepOrderSub(Long.parseLong(params.getStepOrderSub()));
         nonconformanceDAO.updateNonconformance(fetched);
         updateIpForNewNc(ncResponse, params);
 
