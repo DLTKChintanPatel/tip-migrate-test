@@ -22,7 +22,7 @@
         </finalName>
     </build>
     <properties>
-        <buildNumber>10.0.0-SFS.02</buildNumber>
+        <buildNumber>10.0.0-iFrame.12</buildNumber>
         <TipqaDBCompatibleVersion>7.9.11</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
@@ -86,8 +86,8 @@
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
             <version>3.0.1</version>
-        </dependency>
-        Spring Security -->
+        </dependency>-->
+        <!-- Spring Security 
         <dependency>
             <groupId>org.springframework.security.extensions</groupId>
             <artifactId>spring-security-saml2-core</artifactId>
@@ -103,5 +103,6 @@
                 <artifactId>spring-security-config</artifactId>
                 <version>3.2.4.RELEASE</version>
         </dependency>
+        -->
     </dependencies>
 </project>
