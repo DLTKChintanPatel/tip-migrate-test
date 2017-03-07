@@ -459,10 +459,6 @@ public class NonconformanceService {
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
             nonconformance.setTypeSrClass(aRequest.getNcTypeObject().getTypeSrClass());
             nonconformance.setCheckedStatus("O"); //lgh - 12/17/2015: This is being defaulted to O in udmNcProcess in Delphi. Not sure where and if it is ever changed.
-            //Set the HOLD At values to equal the Found at values.
-            nonconformance.setHoldOperationCode(nonconformance.getOperationCode());
-            nonconformance.setHoldStepOrder(nonconformance.getStepOrder());
-            nonconformance.setHoldStepOrderSub(nonconformance.getStepOrderSub());
 
             if (gWorkOrders != null) {
                 if (isNullorEmpty(nonconformance.getWorkSupervisor()) && nonNull(gWorkOrders.getWorkSupervisor())) {
@@ -511,10 +507,6 @@ public class NonconformanceService {
                     nonconformance.setNcProgramcode(records.get(0).getProgramCode());
                 }
             }
-
-            
-            
-           
           
             GItemMaster part = itemDAO.getItemMaster(nonconformance.getNcPn(), nonconformance.getBusinessUnit(), userService.getParentBusinessUnit(nonconformance.getBusinessUnit()));
             if (nonNull(part)) {
@@ -595,9 +587,6 @@ public class NonconformanceService {
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
 //        aRequest.setNcnumber(nonconformance.getNcnumber());
-//        aRequest.setHoldOperationCode(nonconformance.getHoldOperationCode());
-//        aRequest.setHoldStepOrder(nonconformance.getHoldStepOrder());
-//        aRequest.setHoldStepOrderSub(nonconformance.getHoldStepOrderSub());
 //        aRequest.setNcDateCreat(nonconformance.getNcDateCreat());
 
         copyProperties(nonconformance, aRequest, getNullPropertyNames(nonconformance));
@@ -763,11 +752,14 @@ public class NonconformanceService {
         NonconformanceStatus tempStatus = originalStatus;
         NcType anNcType = setupNcType(responseDTO);
         NcPwadmin ncPwadminObject = setupNcPwadmin(responseDTO);
-
+        
         do {
             tempStatus = tempStatus.getNext();
             switch (tempStatus) {
                 case SPR:
+                    //Processing out of new, update Hold AT values.
+                    setNCHoldAtValues(anNcType.getEnableNcHold(), nonconformance);
+                    
                     if ("T".equals(anNcType.getActivateSpr()) && "T".equals(ncPwadminObject.getSprvsrApprReq()))
                         done = processToSPR(nonconformance);
                     break;
@@ -784,6 +776,9 @@ public class NonconformanceService {
                         done = processToWaitingDisposition(nonconformance, responseDTO);
                     break;
                 case WA:
+                    //Processing out of WD, update rework at hold values.
+                    setNCReworkHoldValues(anNcType.getActivateOutboundWorkflow(), nonconformance);
+                    
                     if ("T".equals(anNcType.getActivateApp()))
                         done = processToWaitingApproval(nonconformance, responseDTO);
                     break;
@@ -802,8 +797,8 @@ public class NonconformanceService {
                         done = processToWaitingClose(nonconformance, responseDTO);
                     break;
                 case CLS:
-                        nonconformance = processToClosed(nonconformance, responseDTO);
-                        done = true;
+                    nonconformance = processToClosed(nonconformance, responseDTO);
+                    done = true;
                     break;
                 default:
                     aRequest.setMessage("Could not process to next status!");
@@ -1969,6 +1964,52 @@ public class NonconformanceService {
                             i++;
                         }
                     }
+                }
+            }
+        }
+    }
+
+    private void setNCHoldAtValues(String enableNcHold, Nonconform aNonconformance) {
+        //Check NC Parameter is set.
+        if ("T".equals(enableNcHold)) {
+            //Populate the Hold AT values only if they are not already populated.
+            if (isNull(aNonconformance.getHoldStepOrder())
+                    && //Long
+                    isNull(aNonconformance.getHoldStepOrderSub())
+                    && //Long
+                    isNullorEmpty(aNonconformance.getHoldOperationCode())) {
+
+                aNonconformance.setHoldStepOrder(aNonconformance.getStepOrder());
+                aNonconformance.setHoldStepOrderSub(aNonconformance.getStepOrderSub());
+                aNonconformance.setHoldOperationCode(aNonconformance.getOperationCode());
+            }
+        }
+    }
+
+    private void setNCReworkHoldValues(String activateOutboundWorkflow, Nonconform aNonconformance) {
+        //Check NC Parameter is set.
+        if ("T".equals(activateOutboundWorkflow)) {
+            //Populate the Rework Hold values only if they all are not already populated.
+            if (isNull(aNonconformance.getReworkStepOrder())
+                    && //Long
+                    isNull(aNonconformance.getReworkStepOrderSub())
+                    && //Long
+                    isNullorEmpty(aNonconformance.getReworkOperationCode())) {
+
+                //If all the Hold At values are present, then use them for the Rework Values, else use the Found at values.
+                if (!isNull(aNonconformance.getHoldStepOrder())
+                        && //Long
+                        !isNull(aNonconformance.getHoldStepOrderSub())
+                        && //Long
+                        !isNullorEmpty(aNonconformance.getHoldOperationCode())) {
+
+                    aNonconformance.setReworkStepOrder(aNonconformance.getHoldStepOrder());
+                    aNonconformance.setReworkStepOrderSub(aNonconformance.getHoldStepOrderSub());
+                    aNonconformance.setReworkOperationCode(aNonconformance.getHoldOperationCode());
+                } else {
+                    aNonconformance.setReworkStepOrder(aNonconformance.getStepOrder());
+                    aNonconformance.setReworkStepOrderSub(aNonconformance.getStepOrderSub());
+                    aNonconformance.setReworkOperationCode(aNonconformance.getOperationCode());
                 }
             }
         }
