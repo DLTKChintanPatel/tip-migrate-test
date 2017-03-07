@@ -304,7 +304,10 @@ public class LicenseService {
                     break;
                 default :
             }
-
+        
+        return isAccessAllowed;
+    }
+    
     public LicenseResponseDTO verifyLicenseTest(
             LicenseRequestDTO licenseRequestDTO,
             String absoluteContextPath) throws Exception {
@@ -324,8 +327,7 @@ public class LicenseService {
                 businessUnit, qaVersion, absoluteContextPath);
 
         StringBuilder sb = new StringBuilder();
-        
-        return isAccessAllowed;
+        return licenseResponseDTO;
     }
 
 }

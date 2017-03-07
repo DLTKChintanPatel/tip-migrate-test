@@ -184,7 +184,6 @@ public class AssetManagementService {
                 asset.setGtStatusCode("IE");
                 checkInAsset(asset);
             }
-            }
             
             asset.setGtStatusCode("OE");
             checkOutAsset(asset);

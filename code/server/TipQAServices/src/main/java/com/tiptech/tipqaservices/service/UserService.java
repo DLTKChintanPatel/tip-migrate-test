@@ -52,6 +52,7 @@ import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
+import org.apache.commons.beanutils.BeanUtils;
 
 @Service(value = "UserService")
 @Scope("singleton")

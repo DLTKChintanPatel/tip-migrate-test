@@ -117,9 +117,9 @@ public class TraceableConfigurationListService {
             serials = serialsBuf.toString();
         }        
         
-        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+//        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
         //response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
-        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials);
+        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials, isSerialized);
         if (tcTempList != null) {
             List<TraceableConfigurationListDTO> tcList = new ArrayList();
             for (TraceableConfigurationListDTO traceableConfigurationItem : tcTempList) {

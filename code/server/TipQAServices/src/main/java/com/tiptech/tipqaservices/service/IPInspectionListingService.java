@@ -35,7 +35,7 @@ public class IPInspectionListingService {
     @Autowired
     ItemMasterHoldService itemMasterHoldService;
     
-    public InspectionListingResponseDTO getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String[] serials) throws Exception{
+    public InspectionListingResponseDTO getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials) throws Exception{
         StringBuilder serialsStr = new StringBuilder();
         if (serials != null && serials.length > 0){
             for (int i=0; i<serials.length; i++) {
@@ -60,7 +60,7 @@ public class IPInspectionListingService {
             if ("".compareTo(operation)==0){
                 operation = null;
             }
-        List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, serialsStr.toString());
+        List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
         List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
         for (Object[] inspection: receivingInspectionListings){
             IPInspectionListDTO ipInspectionListDTO = new IPInspectionListDTO();
