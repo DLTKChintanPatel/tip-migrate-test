@@ -530,7 +530,7 @@ class IpDetailService {
         }        
         return osCode; 
     }   
-    allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(rowOperationStatus,operationStatusList){
+    IsSuppressCriteriaMeasureIp(rowOperationStatus, operationStatusList){
         const operationStatusCode = this.getOperationStatusRecordFromCode(rowOperationStatus, operationStatusList);
         let ok = false; 
         if (operationStatusCode) {
@@ -543,7 +543,7 @@ class IpDetailService {
         let failedCrit = [];
         if (ipSetup.toolNumbersEntered != "N") {
             failedCrit = specificCriteriaDTOList.filter(row => {
-                if(!this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(row.operationStatus, operationStatusList)){
+                if(!this.IsSuppressCriteriaMeasureIp(row.operationStatus, operationStatusList)){
                     if (row.toolNumbersRequired === "T") {
                         let critTools = ipToolUsageData.filter(tool => {
                             return (tool.critCode === row.critCode) && (tool.critSn === row.critSN) && (tool.critType === row.critType);

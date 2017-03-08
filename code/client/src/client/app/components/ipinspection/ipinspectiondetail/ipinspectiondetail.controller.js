@@ -430,7 +430,7 @@ class IpinspectiondetailController extends IpInspectionController{
         }  
         //Validate the number of tools entered per criteria. 
         if (this.data.ipSetup && this.data.ipSetup.toolNumbersEntered.toUpperCase() != "N") {
-            failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup,this.operationStatus);
+            failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup, this.operationStatus);
             if (failedCrit.length > 0) {
                 validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
                 switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
@@ -1274,14 +1274,7 @@ class IpinspectiondetailController extends IpInspectionController{
         }
         return ok;            
     }
-    allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(operationStatus){
-        const operationStatusCode = this.getOperationStatusRecordFromCode(operationStatus);
-        let ok = false; 
-        if (operationStatusCode) {
-            ok = operationStatusCode.suppressCriteriaMeasureIp === "T";
-        }
-        return ok;   
-    }
+
     changeRow(rowData) {
         $log.info('changeRow');
       //$log.info(angular.toJson(rowData));
@@ -1651,7 +1644,7 @@ class IpinspectiondetailController extends IpInspectionController{
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });
             if(angular.isDefined(e.newData.operationStatus)){
-                let suppressCriteria = this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(e.newData.operationStatus);
+                let suppressCriteria = this.ipDetailService.IsSuppressCriteriaMeasureIp(e.newData.operationStatus, this.operationStatus);
                 if(!suppressCriteria){
                     if (!e.oldData.operationStatus && (e.newData.operationStatus.length > 0) && !this.ipDetailService.validateNumberOfToolsForCriteria(e.key, this.ipToolUsageData, this.data.ipSetup)) {
                             this.StopNav = true;
@@ -1813,8 +1806,8 @@ class IpinspectiondetailController extends IpInspectionController{
                                                 if (this.isSerialized && this.validateOnePiecePerSerial(row)) {
                                                     row.failed = true;
                                                 } else {
-                                                    if ((!this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(row.operationStatus))? !this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup) : false) {
-                                                        row.failed = false;
+                                                    if ((!this.ipDetailService.IsSuppressCriteriaMeasureIp(row.operationStatus, this.operationStatus))? !this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup) : false) {
+                                                        row.failed = true;
                                                     } else {
                                                         if ((this.data.ipTypeObj.reqResultText != "N") && !row.result) {
                                                             row.failed = true;
