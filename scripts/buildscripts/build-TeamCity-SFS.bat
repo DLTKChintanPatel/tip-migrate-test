@@ -1,7 +1,7 @@
 echo on
 set serverHash=%~1
 set clientHash=%~2
-cd source\TipQABase
+cd TipQABase
 
 call mvn install:install-file -Dfile=.\TipQADataModel\lib\com\chilkatsoft\chilkat\9.5.0\chilkat-9.5.0.jar -DgroupId=com.chilkatsoft -DartifactId=chilkat -Dversion=9.5.0 -Dpackaging=jar
 
