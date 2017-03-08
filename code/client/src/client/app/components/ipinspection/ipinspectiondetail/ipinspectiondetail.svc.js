@@ -531,12 +531,12 @@ class IpDetailService {
         return osCode; 
     }   
     allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(rowOperationStatus,operationStatusList){
-            const operationStatusCode = this.getOperationStatusRecordFromCode(rowOperationStatus, operationStatusList);
-            let ok = false; 
-            if (operationStatusCode) {
-                ok = operationStatusCode.suppressCriteriaMeasureIp === "T";
-            }
-            return ok;   
+        const operationStatusCode = this.getOperationStatusRecordFromCode(rowOperationStatus, operationStatusList);
+        let ok = false; 
+        if (operationStatusCode) {
+            ok = operationStatusCode.suppressCriteriaMeasureIp === "T";
+        }
+        return ok;   
     }
 
     validateNumberOfToolsForAllCriteria(specificCriteriaDTOList, ipToolUsageData, ipSetup, operationStatusList) {  //returns array of failed criteria. 

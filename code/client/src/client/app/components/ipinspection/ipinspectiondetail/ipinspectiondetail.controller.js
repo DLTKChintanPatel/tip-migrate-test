@@ -1652,7 +1652,7 @@ class IpinspectiondetailController extends IpInspectionController{
             });
             if(angular.isDefined(e.newData.operationStatus)){
                 let suppressCriteria = this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(e.newData.operationStatus);
-                    if(!suppressCriteria){
+                if(!suppressCriteria){
                     if (!e.oldData.operationStatus && (e.newData.operationStatus.length > 0) && !this.ipDetailService.validateNumberOfToolsForCriteria(e.key, this.ipToolUsageData, this.data.ipSetup)) {
                             this.StopNav = true;
                             this.isRowUpdated = true;
