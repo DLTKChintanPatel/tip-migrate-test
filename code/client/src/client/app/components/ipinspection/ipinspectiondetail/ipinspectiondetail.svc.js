@@ -519,17 +519,42 @@ class IpDetailService {
         }
         return pass;
     }
-    validateNumberOfToolsForAllCriteria(specificCriteriaDTOList, ipToolUsageData, ipSetup) {  //returns array of failed criteria. 
+    getOperationStatusRecordFromCode(operationStatus, operationStatusList) { //JPC 5/2/16 ID#32409
+        //Find operation code record by operation code.
+        let osCode = null; 
+        for (let j = 0; j < operationStatusList.length-1; j++) {
+            if (operationStatusList[j].statusCode === operationStatus) {
+                osCode = operationStatusList[j];
+                break;
+            }
+        }        
+        return osCode; 
+    }   
+    allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(rowOperationStatus,operationStatusList){
+            const operationStatusCode = this.getOperationStatusRecordFromCode(rowOperationStatus, operationStatusList);
+            let ok = false; 
+            if (operationStatusCode) {
+                ok = operationStatusCode.suppressCriteriaMeasureIp === "T";
+            }
+            return ok;   
+    }
+
+    validateNumberOfToolsForAllCriteria(specificCriteriaDTOList, ipToolUsageData, ipSetup, operationStatusList) {  //returns array of failed criteria. 
         let failedCrit = [];
         if (ipSetup.toolNumbersEntered != "N") {
             failedCrit = specificCriteriaDTOList.filter(row => {
-                if (row.toolNumbersRequired === "T") {
-                    let critTools = ipToolUsageData.filter(tool => {
-                        return (tool.critCode === row.critCode) && (tool.critSn === row.critSN) && (tool.critType === row.critType);
-                    });
-                    let failed = critTools.length < row.minimumNumberToolsRequired;
-                    return failed;
-                } else {
+                if(!this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(row.operationStatus, operationStatusList)){
+                    if (row.toolNumbersRequired === "T") {
+                        let critTools = ipToolUsageData.filter(tool => {
+                            return (tool.critCode === row.critCode) && (tool.critSn === row.critSN) && (tool.critType === row.critType);
+                        });
+                        let failed = critTools.length < row.minimumNumberToolsRequired;
+                        return failed;
+                    } else {
+                        return false;
+                    }
+                }
+                else{
                     return false;
                 }
             });

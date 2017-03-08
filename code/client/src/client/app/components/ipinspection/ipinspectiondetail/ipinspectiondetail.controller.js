@@ -430,7 +430,7 @@ class IpinspectiondetailController extends IpInspectionController{
         }  
         //Validate the number of tools entered per criteria. 
         if (this.data.ipSetup && this.data.ipSetup.toolNumbersEntered.toUpperCase() != "N") {
-            failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup);
+            failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.ipToolUsageData, this.data.ipSetup,this.operationStatus);
             if (failedCrit.length > 0) {
                 validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
                 switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
@@ -1274,6 +1274,14 @@ class IpinspectiondetailController extends IpInspectionController{
         }
         return ok;            
     }
+    allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(operationStatus){
+        const operationStatusCode = this.getOperationStatusRecordFromCode(operationStatus);
+        let ok = false; 
+        if (operationStatusCode) {
+            ok = operationStatusCode.suppressCriteriaMeasureIp === "T";
+        }
+        return ok;   
+    }
     changeRow(rowData) {
         $log.info('changeRow');
       //$log.info(angular.toJson(rowData));
@@ -1643,24 +1651,27 @@ class IpinspectiondetailController extends IpInspectionController{
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });
             if(angular.isDefined(e.newData.operationStatus)){
-                if (!e.oldData.operationStatus && (e.newData.operationStatus.length > 0) && !this.ipDetailService.validateNumberOfToolsForCriteria(e.key, this.ipToolUsageData, this.data.ipSetup)) {
-                        this.StopNav = true;
-                        this.isRowUpdated = true;
-                        switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
-                        case "P":
-                            e.newData.operationStatus = ""; 
-                            this.warningMessage = this.warningMessage.concat("This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Please record tools before continuing.  \n"));
-                            showMessageDialog = true;
-                            keepUserOnRow = true;
-                            allowUserToContinue = false;
-                            break;
-                        case "M":
-                            this.warningMessage = this.warningMessage.concat("Warning: This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Press OK to continue.  \n"));
-                            showMessageDialog = true;                            
-                            allowUserToContinue = true;
-                            break;
-                        default:
-                            $log.warn("invalid ipSetup.toolNumbersEntered value, displaing number of tools validation on RowUpdating() for new operationStatus.");
+                let suppressCriteria = this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(e.newData.operationStatus);
+                    if(!suppressCriteria){
+                    if (!e.oldData.operationStatus && (e.newData.operationStatus.length > 0) && !this.ipDetailService.validateNumberOfToolsForCriteria(e.key, this.ipToolUsageData, this.data.ipSetup)) {
+                            this.StopNav = true;
+                            this.isRowUpdated = true;
+                            switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
+                            case "P":
+                                e.newData.operationStatus = ""; 
+                                this.warningMessage = this.warningMessage.concat("This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Please record tools before continuing.  \n"));
+                                showMessageDialog = true;
+                                keepUserOnRow = true;
+                                allowUserToContinue = false;
+                                break;
+                            case "M":
+                                this.warningMessage = this.warningMessage.concat("Warning: This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Press OK to continue.  \n"));
+                                showMessageDialog = true;                            
+                                allowUserToContinue = true;
+                                break;
+                            default:
+                                $log.warn("invalid ipSetup.toolNumbersEntered value, displaing number of tools validation on RowUpdating() for new operationStatus.");
+                        }
                     }
                 }
                 let suppressCriteriaValidation = !this.allowCriteriaValidationFromOperationStatus(e.newData.operationStatus); //JPC 5/2/16 32409
@@ -1802,7 +1813,7 @@ class IpinspectiondetailController extends IpInspectionController{
                                                 if (this.isSerialized && this.validateOnePiecePerSerial(row)) {
                                                     row.failed = true;
                                                 } else {
-                                                    if (!this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup)) {
+                                                    if ((!this.allowCriteriaValidationFromOperationStatusForSuppressCriteriaMeasureIp(row.operationStatus))? !this.ipDetailService.validateNumberOfToolsForCriteria(row, this.ipToolUsageData, this.data.ipSetup) : false) {
                                                         row.failed = false;
                                                     } else {
                                                         if ((this.data.ipTypeObj.reqResultText != "N") && !row.result) {
