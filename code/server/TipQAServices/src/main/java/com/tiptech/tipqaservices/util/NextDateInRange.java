@@ -17,7 +17,7 @@ public class NextDateInRange {
         
         List<GWorkDays> workDays = workDayCalendarDAO.getWorkDayCalendarDates(indexDate, offset, businessUnit);
         
-        if (workDays != null && workDays.size() > 0 && offset <= workDays.size()) {
+        if (workDays != null && offset > 0 && workDays.size() > 0 && offset <= workDays.size()) {
             nextDate = workDays.get(offset-1).getCalendarDate();
         }
         

@@ -506,7 +506,7 @@ public class InspectionDAO extends BaseDAO {
                 sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
             }
             if(ipType != null){
-                sql.append("AND IP.TYPE_CODE = :IpType");
+                sql.append("AND IP.TYPE_CODE = :IpType ");
             }
 //            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
