@@ -34,25 +34,30 @@ class AssetUsageWOController extends AssetManagementController {
             e.preventDefault();
             // alert("tabed");
             // this.getHandHeldToolUsageOperation();
-            let operationRequest = {
-                loginId: this.loginId,
-                workOrder: angular.uppercase(this.workOrder),
-                stepOrder: this.stepOrder
-            };
+            if(angular.isNumber(this.stepOrder)){
+                let operationRequest = {
+                    loginId: this.loginId,
+                    workOrder: angular.uppercase(this.workOrder),
+                    stepOrder: this.stepOrder
+                };
 
-        this.assetUsageWOService.getHandHeldToolUsageOperations(operationRequest).then(data => {
-                if (data) {
-                    if ((data.message) && data.message !== "") {
-                        this.showMessage(data.message);
-                        this.initVars();
-                    } else {
-                        this.operationCode = data.operationCode;
-                        this.loginId = data.loginId;
-                        this.businessUnit = data.businessUnit;
-                        this.stepOrderSub = data.stepOrderSub;
-                    };
-                }
-            });
+                this.assetUsageWOService.getHandHeldToolUsageOperations(operationRequest).then(data => {
+                    if (data) {
+                        if ((data.message) && data.message !== "") {
+                            this.showMessage(data.message);
+                            this.initVars();
+                        } else {
+                            this.operationCode = data.operationCode;
+                            this.loginId = data.loginId;
+                            this.businessUnit = data.businessUnit;
+                            this.stepOrderSub = data.stepOrderSub;
+                        };
+                    }
+                });
+            }
+            else{
+                this.showMessage("Step Order has to be Number");
+            }
           }
         });
 

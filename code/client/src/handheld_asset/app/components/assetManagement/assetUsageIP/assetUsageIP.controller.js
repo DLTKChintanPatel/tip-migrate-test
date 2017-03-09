@@ -42,7 +42,12 @@ class AssetUsageIPController extends AssetManagementController {
         if (keyCode == 9 || keyCode == 13) {
             e.preventDefault();
             // alert("tabed");
-            this.getHandHeldToolUsageOperationAndIpSn();
+            if(angular.isNumber(this.stepOrder)){
+                this.getHandHeldToolUsageOperationAndIpSn();
+            }
+            else{
+                this.showMessage("Step Order has to be Number");
+            }
         }
         });
 

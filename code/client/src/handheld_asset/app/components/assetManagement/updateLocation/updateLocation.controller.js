@@ -46,7 +46,7 @@ class UpdateLocationController extends AssetManagementController {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push($("#tool"+i).val());
+                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);
@@ -57,7 +57,7 @@ class UpdateLocationController extends AssetManagementController {
             else{
                 let updateLocatinObject = {
                     loginId : this.loginId,
-                    locationCode: this.locationCode,
+                    locationCode: angular.uppercase(this.locationCode),
                     toolNumbers: this.toolNumbers
                 }
                 this.updateLocationService.handHeldUpdateLocations(updateLocatinObject).then(data => {

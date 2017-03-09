@@ -45,7 +45,7 @@ class AssetCheckOutController extends AssetManagementController {
             console.log('numberOfTools',numberOfTools);
             for(let i=1;i<=numberOfTools;i++){
                 if($("#tool"+i).val().trim() != "" && $("#tool"+i).val() != undefined){
-                    this.toolNumbers.push($("#tool"+i).val());
+                    this.toolNumbers.push(angular.uppercase($("#tool"+i).val()));
                 }
             }
             console.log("this.toolNumbers",this.toolNumbers);
@@ -56,7 +56,7 @@ class AssetCheckOutController extends AssetManagementController {
             else{
                 let checkOutToolObject = {
                     loginId : this.loginId,
-                    locationCode: this.locationCode,
+                    locationCode: angular.uppercase(this.locationCode),
                     toolNumbers: this.toolNumbers
                 }
                 this.assetCheckOutService.handHeldCheckOutTools(checkOutToolObject).then(data => {
