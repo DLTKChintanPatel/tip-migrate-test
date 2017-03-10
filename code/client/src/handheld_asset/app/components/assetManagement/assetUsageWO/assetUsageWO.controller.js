@@ -27,6 +27,7 @@ class AssetUsageWOController extends AssetManagementController {
         this.operationCode = '';
         this.userMessage = '';
         this.toolNumbers = [];
+        this.errorCause ='';
 
         $('#stepOrderFieldWO').on('keydown', (e) => {
         var keyCode = e.keyCode || e.which;
@@ -57,6 +58,8 @@ class AssetUsageWOController extends AssetManagementController {
             }
             else{
                 this.showMessage("Step Order has to be Number");
+                this.stepOrder = '';
+                this.errorCause = 'dataTypeOfStepOrder';
             }
           }
         });
@@ -224,14 +227,19 @@ submitToolInfo() {
     showMessage(aMessage) {
         this.userMessage = '';
         if (aMessage !== "") {
-            angular.element('#userMessage').modal('show');                            
             this.userMessage = aMessage;
+            angular.element('#userMessage').modal('show');                            
         }
     };
 
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
-        $('#loginIdFieldWO').focus();
+        if(this.errorCause === "dataTypeOfStepOrder"){
+            $("#stepOrderFieldWO").focus();
+        }else{
+            $("#loginIdFieldWO").focus();
+        }
+        this.errorCause ='';
     };
 
     cancelToolUsageWO(){

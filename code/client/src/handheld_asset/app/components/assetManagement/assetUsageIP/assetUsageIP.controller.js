@@ -47,6 +47,8 @@ class AssetUsageIPController extends AssetManagementController {
                 }
                 else{
                     this.showMessage("Step Order has to be Number");
+                    this.stepOrder = '';
+                    this.errorCause == "dataTypeOfStepOrder";
                 }
             }
         });
@@ -99,6 +101,7 @@ class AssetUsageIPController extends AssetManagementController {
                 if ((data.message) && data.message !== "") {
                     this.showMessage(data.message);
                     this.initVars();
+                    $("#loginIdFieldIP").focus();
                 } else {
                     this.operationCode = data.operationCode;
                     this.stepOrderSub =  data.stepOrderSub;
@@ -261,7 +264,12 @@ class AssetUsageIPController extends AssetManagementController {
 
     clickHideMessage() {
         angular.element('#userMessage').modal('hide'); 
-        $('#loginIdFieldIP').focus();
+        if(this.errorCause === "dataTypeOfStepOrder"){
+            $("#stepOrderFieldIP").focus();
+        }else{
+            $("#loginIdFieldIP").focus();
+        }
+        this.errorCause ='';
     };
 
     cancelToolUsageIP(){
