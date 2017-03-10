@@ -25,7 +25,7 @@ class AssetUsageWOController extends AssetManagementController {
         this.stepOrder = '';
         this.stepOrderSub = '';
         this.operationCode = '';
-        this.userMessage = "";
+        this.userMessage = '';
         this.toolNumbers = [];
 
         $('#stepOrderFieldWO').on('keydown', (e) => {
@@ -34,7 +34,7 @@ class AssetUsageWOController extends AssetManagementController {
             e.preventDefault();
             // alert("tabed");
             // this.getHandHeldToolUsageOperation();
-            if(angular.isNumber(this.stepOrder)){
+            if(this.stepOrder != '' ? !isNaN(this.stepOrder) : false){
                 let operationRequest = {
                     loginId: this.loginId,
                     workOrder: angular.uppercase(this.workOrder),
@@ -222,15 +222,15 @@ submitToolInfo() {
 
 
     showMessage(aMessage) {
+        this.userMessage = '';
         if (aMessage !== "") {
-            this.userMessage = aMessage;
             angular.element('#userMessage').modal('show');                            
+            this.userMessage = aMessage;
         }
     };
 
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
-        this.userMessage = "";
         $('#loginIdFieldWO').focus();
     };
 

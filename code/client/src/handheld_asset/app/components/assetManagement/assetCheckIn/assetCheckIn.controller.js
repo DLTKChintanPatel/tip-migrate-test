@@ -424,6 +424,7 @@ class AssetCheckInController extends AssetManagementController {
 
 
     showMessage(aMessage) {
+        this.userMessage = '';
         if (aMessage !== "") {
             this.userMessage = aMessage;
             angular.element('#userMessage').modal('show');                            
@@ -432,7 +433,6 @@ class AssetCheckInController extends AssetManagementController {
 
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
-        this.userMessage = "";
         $('#loginIdFieldCheckIn').focus();
     };
     

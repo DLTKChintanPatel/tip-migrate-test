@@ -16,7 +16,7 @@ class AssetCheckOutController extends AssetManagementController {
         this.dataService = dataService;
         $log.info("AssetCheckOutController!");
         this.assetCheckOutService = assetCheckOutService;
-
+        this.userMessage = '';
         this.activate();
         this.locationCode='';
         this.loginId='';
@@ -289,6 +289,7 @@ class AssetCheckOutController extends AssetManagementController {
     };
 
     showMessage(aMessage) {
+        this.userMessage = '';  
         if (aMessage !== "") {
             this.userMessage = aMessage;
             angular.element('#userMessage').modal('show');                            
@@ -297,7 +298,6 @@ class AssetCheckOutController extends AssetManagementController {
 
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
-        this.userMessage = "";  
         $('#loginIdCheckOut').focus();     
     };
 

@@ -32,26 +32,26 @@ class AssetUsageIPController extends AssetManagementController {
         this.ipsn = '';
         this.ipsns = [];
 
-        this.userMessage = "";
+        this.userMessage = '';
 
         this.activate();
 
         $('#stepOrderFieldIP').on('keydown', (e) => {
         var keyCode = e.keyCode || e.which;
         
-        if (keyCode == 9 || keyCode == 13) {
-            e.preventDefault();
-            // alert("tabed");
-            if(angular.isNumber(this.stepOrder)){
-                this.getHandHeldToolUsageOperationAndIpSn();
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault();
+                // alert("tabed");
+                if(this.stepOrder != '' ? !isNaN(this.stepOrder) : false){
+                    this.getHandHeldToolUsageOperationAndIpSn();
+                }
+                else{
+                    this.showMessage("Step Order has to be Number");
+                }
             }
-            else{
-                this.showMessage("Step Order has to be Number");
-            }
-        }
         });
 
-         $("#toolListIP").delegate("input", "change", function(e){
+        $("#toolListIP").delegate("input", "change", function(e){
             let elementIdNumber = parseInt(e.target.id.substring(4));
             console.log('elementIdNumber',elementIdNumber);
             $("#submitButton").prop("disabled",false);
@@ -252,6 +252,7 @@ class AssetUsageIPController extends AssetManagementController {
     }
 
     showMessage(aMessage) {
+        this.userMessage = '';
         if (aMessage !== "") {
             this.userMessage = aMessage;
             angular.element('#userMessage').modal('show');                            
@@ -259,8 +260,7 @@ class AssetUsageIPController extends AssetManagementController {
     };
 
     clickHideMessage() {
-        angular.element('#userMessage').modal('hide');
-        this.userMessage = "";
+        angular.element('#userMessage').modal('hide'); 
         $('#loginIdFieldIP').focus();
     };
 

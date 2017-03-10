@@ -16,7 +16,7 @@ class UpdateLocationController extends AssetManagementController {
         this.dataService = dataService;
         $log.info("UpdateLocationController!");
         this.updateLocationService = updateLocationService;
-
+        this.userMessage = '';
         this.locationCode='';
         this.loginId='';
         this.toolNumbers = [];
@@ -234,6 +234,7 @@ class UpdateLocationController extends AssetManagementController {
     
 
     showMessage(aMessage) {
+        this.userMessage = '';
         if (aMessage !== "") {
             this.userMessage = aMessage;
             angular.element('#userMessage').modal('show');                            
@@ -242,10 +243,7 @@ class UpdateLocationController extends AssetManagementController {
 
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
-        this.userMessage = "";
-        $('#loginIdUpdateLocation').focus();
-        
-        
+        $('#loginIdUpdateLocation').focus();  
     };
 
     cancelUpdate(){
