@@ -5,7 +5,7 @@ const WOS = new WeakMap();
 class WOStatusDomain {
     constructor() {
         const init = {
-            viewRepairOrder: false,
+            repairOrderView: false,
             viewAllOperations: true
         };
         WOS.set(this, init);

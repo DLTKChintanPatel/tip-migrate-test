@@ -16,7 +16,7 @@ class WostatusController extends ComponentController {
         //     this.isSerailized = angular.isArray($stateParams.serials) && $stateParams.serials.length > 0;
         // }
         this.hasRepairOrder = false;
-        this.viewRepairOrder = this.domain.viewRepairOrder;
+        this.repairOrderView = this.domain.repairOrderView;
         this.showIpGrid = false;
         this.showTiGrid = false;
         this.partIsOnHold = false;
@@ -485,15 +485,15 @@ class WostatusController extends ComponentController {
     setQueryParms(data) {
         return angular.merge({}, super.getUser().getUserData(), data);
     }
-    setViewRepairOrderAndQuery(viewRepairOrder) {
-        if (viewRepairOrder) { //Keep highlighing consistent after pressing the button. //http://stackoverflow.com/questions/23443579/how-to-stop-buttons-from-staying-depressed-with-bootstrap-3
-            $("#viewRepairOrder").blur();
+    setrepairOrderViewAndQuery(repairOrderView) {
+        if (repairOrderView) { //Keep highlighing consistent after pressing the button. //http://stackoverflow.com/questions/23443579/how-to-stop-buttons-from-staying-depressed-with-bootstrap-3
+            $("#repairOrderView").blur();
         } else {
             $("#viewWorkOrder").blur();
         }
-        this.viewRepairOrder = viewRepairOrder;
-        this.domain.viewRepairOrder = viewRepairOrder;
-        this.getWOStatus(this.viewAll, this.viewRepairOrder);
+        this.repairOrderView = repairOrderView;
+        this.domain.repairOrderView = repairOrderView;
+        this.getWOStatus(this.viewAll, this.repairOrderView);
     }
     setViewWorkOrderTypeAndQuery(viewAll) {
         //JPC 3/29/16 ID#31951 http://stackoverflow.com/questions/23443579/how-to-stop-buttons-from-staying-depressed-with-bootstrap-3
@@ -504,10 +504,10 @@ class WostatusController extends ComponentController {
         }
         this.viewAll = viewAll;
         this.domain.viewAllOperations = viewAll;
-        this.getWOStatus(this.viewAll, this.viewRepairOrder);
+        this.getWOStatus(this.viewAll, this.repairOrderView);
     }
-    getWOStatus(viewAll, viewRepairOrder) {
-        return this.wostatusservice.getWOStatus(viewAll, viewRepairOrder).then(data => {
+    getWOStatus(viewAll, repairOrderView) {
+        return this.wostatusservice.getWOStatus(viewAll, repairOrderView).then(data => {
             if (data.message) {
                 $log.info('Looks like an exception occured during WO Status request processing', data.message);
                 this.$state.go('error', { data: data.message });
@@ -535,15 +535,15 @@ class WostatusController extends ComponentController {
                 }, this);
             }
 
-            $("#gridContainerInsp").dxDataGrid("instance").columnOption('workOrder', 'visible', viewRepairOrder);
-            $("#gridContainerInsp").dxDataGrid("instance").columnOption('startedBy', 'visible', !viewRepairOrder);
+            $("#gridContainerInsp").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
+            $("#gridContainerInsp").dxDataGrid("instance").columnOption('startedBy', 'visible', !repairOrderView);
 
-            $("#gridContainerNC").dxDataGrid("instance").columnOption('workOrder', 'visible', viewRepairOrder);
-            $("#gridContainerNC").dxDataGrid("instance").columnOption('ncInspector', 'visible', !viewRepairOrder);
+            $("#gridContainerNC").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
+            $("#gridContainerNC").dxDataGrid("instance").columnOption('ncInspector', 'visible', !repairOrderView);
 
-            $("#gridContainerTrace").dxDataGrid("instance").columnOption('workOrder', 'visible', viewRepairOrder);
+            $("#gridContainerTrace").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
 
-            $("#gridContainerTestInsp").dxDataGrid("instance").columnOption('workOrder', 'visible', viewRepairOrder);
+            $("#gridContainerTestInsp").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
 
             if (angular.isArray(data.ip) && data.ip.length < 2) {
                 $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);

@@ -505,9 +505,9 @@ class DataService {
     inspectionUnlock(qryParms) {
         return this.doSyncPut('Inspection/Unlock', qryParms, true);
     }
-    getWOStatus(viewAll, viewRepairOrder) {
+    getWOStatus(viewAll, repairOrderView) {
         const userData = this.getUser().getUserData();
-        const dontPassOpInfo = viewAll || viewRepairOrder;  //If viewing all operations or in view repair order mode, do not pass operationCode, stepOrder or subStepOrder. 
+        const dontPassOpInfo = viewAll || repairOrderView;  //If viewing all operations or in view repair order mode, do not pass operationCode, stepOrder or subStepOrder. 
         const operationCode = dontPassOpInfo ? null : userData.operation;
         const stepOrder = dontPassOpInfo ? null : userData.stepOrder;
         const subStepOrder = dontPassOpInfo ? null : userData.subStepOrder;
@@ -520,7 +520,7 @@ class DataService {
             subStepOrder: subStepOrder,
             serials: userData.serials,
             partNum: userData.partNum,
-            viewRepairOrder: viewRepairOrder
+            repairOrderView: repairOrderView
         };
         return this.doPut('getWOStatus', request);
     }

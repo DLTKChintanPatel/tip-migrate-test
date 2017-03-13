@@ -5,8 +5,8 @@ class WOStatusService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    getWOStatus(viewAll, viewRepairOrder) {
-        return this.dataService.getWOStatus(viewAll, viewRepairOrder).then(result => result.data);
+    getWOStatus(viewAll, repairOrderView) {
+        return this.dataService.getWOStatus(viewAll, repairOrderView).then(result => result.data);
     }
     //Returns true if the clocked on work order have a repair order.  
     getWorkOrderHasRepairOrder() {
