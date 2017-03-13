@@ -89,7 +89,6 @@ class NcDispositionManagerController extends NonConformanceController {
 
         this.user = dataService.getUser();
         this.userData = this.user.getUserData();
-
         this.ncData = {};
 
         this.dispositionCode = null;
@@ -680,10 +679,10 @@ class NcDispositionManagerController extends NonConformanceController {
             e.cancel = true;
         } else {
             if (this.ncStatus === 'WD' && !this.recordIsViewOnly) {
-                if (e.column.dataField === 'inspectionCompleteBool' && e.data.inspectionCompleteIsEditable) {
+                if (e.column.dataField === 'inspectionCompleteBool' && e.data.inspectionCompleteIsEditable && (this.ncData.ncPwadminObject.allowMarkDispInspectComp === 'T')) {
                     e.cancel = false;
                 }
-                if (e.column.dataField === 'actionCompleteBool' && e.data.actionCompleteIsEditable) {
+                if (e.column.dataField === 'actionCompleteBool' && e.data.actionCompleteIsEditable && (this.ncData.ncPwadminObject.allowMarkDispActionComp === 'T')) {
                     e.cancel = false;
                 }
             }
