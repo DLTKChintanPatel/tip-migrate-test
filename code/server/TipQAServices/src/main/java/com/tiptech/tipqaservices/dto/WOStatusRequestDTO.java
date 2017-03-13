@@ -14,6 +14,7 @@ public class WOStatusRequestDTO extends BaseDTO{
     private String subStepOrder;
     private List<String> serials;
     private String partNum;
+    private Boolean repairOrderView;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -78,6 +79,15 @@ public class WOStatusRequestDTO extends BaseDTO{
     public void setPartNum(String partNum) {
         this.partNum = partNum;
     }
+
+    public Boolean getRepairOrderView() {
+        return repairOrderView;
+    }
+
+    public void setRepairOrderView(Boolean repairOrderView) {
+        this.repairOrderView = repairOrderView;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate();
