@@ -27,7 +27,7 @@ public class WOStatusDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(WOStatusDAO.class);
 
     private String getRepairOrderSubQueryText() {
-        return "(SELECT work_order FROM g_work_orders WHERE repair_number = :repairNumber AND r_status = 'A' AND business_unit = : businessUnit) ";
+        return " (SELECT work_order FROM g_work_orders WHERE repair_number = :repairNumber AND r_status = 'A' AND business_unit = :businessUnit) ";
     }
 
     public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum, boolean repairOrderView, String repairOrderNumber) {
@@ -150,6 +150,7 @@ public class WOStatusDAO extends BaseDAO {
         } else {
             sql.append("    (N.WORK_ORDER IN ");
             sql.append(getRepairOrderSubQueryText());
+            sql.append(") ");
         }
         sql.append("    OR ( \n");
         sql.append("        N.NCSN IN ( \n");
