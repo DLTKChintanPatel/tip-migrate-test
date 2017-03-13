@@ -1,9 +1,13 @@
 <div class="container-fluid" style="overflow-y:auto; height: 458px;">
     <div class="row">
-        <div class="col-xs-7 margin2"><div ng-show="vm.showIpGrid" >IP Inspection</div></div>
+        <div class="col-xs-3 margin2"><div ng-show="vm.showIpGrid" >IP Inspection</div></div>
+        <div class="col-xs-4">
+            <button type="button" class="btn input-sm" id="repairOrderView" ng-show="vm.hasRepairOrder" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.repairOrderView]" ng-click="vm.setrepairOrderViewAndQuery(true)">View Repair Order</button>
+            <button type="button" class="btn input-sm" id="viewWorkOrder" ng-show="vm.hasRepairOrder" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.repairOrderView]" ng-click="vm.setrepairOrderViewAndQuery(false)">View Work Order</button>
+        </div>
         <div class="col-xs-5">
-            <button type="button" class="btn input-sm" id="viewAll" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewAllAndQuery(true)">View All Operations</button>
-            <button type="button" class="btn input-sm" id="viewCurrent" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewAllAndQuery(false)">View Current Operation</button>
+            <button type="button" class="btn input-sm" id="viewAll" ng-show="!vm.repairOrderView" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.viewAll]" ng-click="vm.setViewWorkOrderTypeAndQuery(true)">View All Operations</button>
+            <button type="button" class="btn input-sm" id="viewCurrent" ng-show="!vm.repairOrderView" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.viewAll]" ng-click="vm.setViewWorkOrderTypeAndQuery(false)">View Current Operation</button>
         </div>
     </div>
     <div class="row">

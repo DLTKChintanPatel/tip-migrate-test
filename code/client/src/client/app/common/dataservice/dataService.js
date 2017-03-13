@@ -184,10 +184,10 @@ class DataService {
     getOperation(qryParms) {
         return this.doPut('getOperationCode', qryParms);
     }
-    getSupplierFromReceiver (params){
+    getSupplierFromReceiver(params) {
         return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
     }
-    getSupplierSiteCodes(params){
+    getSupplierSiteCodes(params) {
         return this.doPut('/testInspect/getSupplierSiteCodes', params, false);
     }
     getTestInspectList(qryParms) {
@@ -274,12 +274,12 @@ class DataService {
     //public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
     saveDispositionManagerData(ncDispositionManagerSaveRequestDTO, cleanup) {
         if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            
+
             return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO);  //cleanup performs closureSave, unlock and logout.
         } else {
-            
+
             return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
-        }    
+        }
     }
 
     //@RequestMapping(value = "/updateDispositionManagerData", method = RequestMethod.PUT)
@@ -479,7 +479,7 @@ class DataService {
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
-    saveTestInspect(params){
+    saveTestInspect(params) {
         return this.doPut('/testInspect/saveTestInspect', params, false);
     }
     saveInspection(saveRequest, hideLoadPanel, sync) {
@@ -505,11 +505,12 @@ class DataService {
     inspectionUnlock(qryParms) {
         return this.doSyncPut('Inspection/Unlock', qryParms, true);
     }
-    getWOStatus(viewAll) {
+    getWOStatus(viewAll, repairOrderView) {
         const userData = this.getUser().getUserData();
-        const operationCode = viewAll == true ? null : userData.operation;
-        const stepOrder = viewAll == true ? null : userData.stepOrder;
-        const subStepOrder = viewAll == true ? null : userData.subStepOrder;
+        const dontPassOpInfo = viewAll || repairOrderView;  //If viewing all operations or in view repair order mode, do not pass operationCode, stepOrder or subStepOrder. 
+        const operationCode = dontPassOpInfo ? null : userData.operation;
+        const stepOrder = dontPassOpInfo ? null : userData.stepOrder;
+        const subStepOrder = dontPassOpInfo ? null : userData.subStepOrder;
         const request = {
             businessUnit: userData.businessUnit,
             masterBusinessUnit: userData.masterBusinessUnit,
@@ -518,9 +519,18 @@ class DataService {
             stepOrder: stepOrder,
             subStepOrder: subStepOrder,
             serials: userData.serials,
-            partNum: userData.partNum
-        }
+            partNum: userData.partNum,
+            repairOrderView: repairOrderView
+        };
         return this.doPut('getWOStatus', request);
+    }
+    getWorkOrderHasRepairOrder() {
+        const userData = this.getUser().getUserData();
+        const request = {
+            businessUnit: userData.businessUnit,
+            orderNum: userData.orderNum
+        };
+        return this.doPut('workorder/hasRepairOrder', request);
     }
 
     getGridLayout(user, gridName) {
@@ -628,8 +638,8 @@ class DataService {
             modLinkSn: ipsn,
             defects: defects,
             traceableElements: traceableElements,
-            operationCode: operationCode, 
-            stepOrder: stepOrder, 
+            operationCode: operationCode,
+            stepOrder: stepOrder,
             stepOrderSub: stepOrderSub
         };
         return this.doPut('appendToNonconformance', params, true);
@@ -644,7 +654,7 @@ class DataService {
         };
         return this.doPut('tools/validateToolNumberEntered', params, false);
     }
-    validateTestInspect(params){
+    validateTestInspect(params) {
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
     ipSaveTool(params) {
@@ -654,19 +664,19 @@ class DataService {
         return this.doPut('IPInspection/deleteTool', params, true);
     }
     getSerialReworkOrScrap(params) {
-	return this.doPut('testInspect/serialRework', params, false);
+        return this.doPut('testInspect/serialRework', params, false);
     }
-    getSerialRework(params) {  
-	return this.doPut('testInspect/serialRework', params, false);
+    getSerialRework(params) {
+        return this.doPut('testInspect/serialRework', params, false);
     }
     getSerialScrap(params) {
-    	return this.getSerialRework(params);
+        return this.getSerialRework(params);
     }
     getComponentRefDesFromBOM(params) {
-	return this.doPut('testInspect/getComponentRefDesFromBOM', params, false);
+        return this.doPut('testInspect/getComponentRefDesFromBOM', params, false);
     }
     getComponentPartFromBOM(params) {
-	return this.doPut('testInspect/getComponentPartFromBOM', params, false);
+        return this.doPut('testInspect/getComponentPartFromBOM', params, false);
     }
 
     static factory($q, $http, restService) {

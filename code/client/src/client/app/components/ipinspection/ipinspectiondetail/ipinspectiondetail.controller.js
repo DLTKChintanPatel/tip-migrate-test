@@ -2092,7 +2092,7 @@ class IpinspectiondetailController extends IpInspectionController{
                     }
                     // Find the column in the list of columns (state) returned from 
                     // the most recent saved state (for this user).   
-                    if (grid.gridLayout) {                 
+                    if (grid.gridLayout && grid.gridLayout.columns) {                 
                         let matchingCol = grid.gridLayout.columns.find(item => item.dataField == col.dataField);
                         if (matchingCol) {
                             //Override the visibleIndex and width to the user's settings
