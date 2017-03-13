@@ -8,6 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import WOStatusService from './wostatus.svc';
+import WOStatusDomain from './wostatus.domain';
 
 let wostatusModule = angular.module('wostatus', [
     'ui.router', 'ui.bootstrap', 'app.common'
@@ -22,6 +23,7 @@ let wostatusModule = angular.module('wostatus', [
             });
     })
     .directive('wostatus', wostatusComponent)
-    .factory('WOStatusService', WOStatusService.factory);
+    .factory('WOStatusService', WOStatusService.factory)
+    .factory('WOStatusDomain', WOStatusDomain.factory);   //Captialization matters on the factory string name.
 
 export default wostatusModule;
