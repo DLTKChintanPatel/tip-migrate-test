@@ -245,7 +245,6 @@ class AssetCheckInController extends AssetManagementController {
                     };
                     this.stockRoomLocation = data.stockRoomLocation;
                     this.locationCode = this.assetResponse.locationCode;
-                    this.toolStatus = this.assetResponse.gtStatusCode;
                     if(this.toolCriticality == '' && this.priority == ''){
                          this.toolCriticality = this.assetResponse.toolCriticalityCode;
                         console.log("priority: "+this.assetResponse.priority);
@@ -341,7 +340,7 @@ class AssetCheckInController extends AssetManagementController {
                     let saveAsset = {};
 
                     saveAsset.locationCode = this.locationCode;
-                    saveAsset.toolNum = eachToolInfoTemp[3];
+                    saveAsset.toolNum = angular.uppercase(eachToolInfoTemp[3]);
                     saveAsset.requestingEmployee = this.loginId;
                     saveAsset.gtStatusCode = eachToolInfoTemp[0];
                     saveAsset.toolCriticality = eachToolInfoTemp[1];
