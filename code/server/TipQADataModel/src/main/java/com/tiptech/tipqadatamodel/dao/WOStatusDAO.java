@@ -38,7 +38,7 @@ public class WOStatusDAO extends BaseDAO {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT ");
-            if (serials != null) {
+            if (repairOrderView || serials != null) {   //Display any serial numbers when viewing repair order.
                 sql.append("T.SERIAL_NUM,");
             } else {
                 sql.append("'' as SERIAL_NUM,");
@@ -81,10 +81,10 @@ public class WOStatusDAO extends BaseDAO {
             if (subStepOrder != null) {
                 sql.append("AND IP.STEP_ORDER_SUB = :subStepOrder \n");
             }
-            if (!repairOrderView && partNum != null) {
+            if (!repairOrderView && partNum != null) {  //Do not query on part number when viewing repair orders
                 sql.append("AND IP.PART_NUMBER = :partNum \n");
             }
-            if (serials != null) {
+            if (!repairOrderView && serials != null) {  //Do not query on serial numbers when viewing repair orders
                 sql.append("AND T.SERIAL_NUM IN (:serials) \n");
             }
             sql.append("ORDER BY IP.IPSN \n");
@@ -99,7 +99,7 @@ public class WOStatusDAO extends BaseDAO {
             } else {
                 query.setParameter("repairNumber", repairOrderNumber);
             }
-            if (serials != null) {
+            if (!repairOrderView && serials != null) {   //Do not query on serial numbers when viewing repair orders
                 query.setParameterList("serials", serials);
             }
             if (operation != null) {
@@ -111,7 +111,7 @@ public class WOStatusDAO extends BaseDAO {
             if (subStepOrder != null) {
                 query.setParameter("subStepOrder", subStepOrder);
             }
-            if (!repairOrderView && partNum != null) {
+            if (!repairOrderView && partNum != null) {  //Do not query on part number when viewing repair orders
                 query.setParameter("partNum", partNum);
             }
             //Get query response and convert it to required return object:
@@ -135,10 +135,13 @@ public class WOStatusDAO extends BaseDAO {
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
-        if (serials != null) {
+        if (repairOrderView || serials != null) {
             sql.append("SELECT S.SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, NT.ACTIVATE_DISPOSITION_MANAGER, N.NCSN, N.WORK_ORDER \n");
             sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
-            sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT AND S.SN IN (:serials) \n");
+            sql.append("WHERE N.NCSN = S.NCSN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT ");
+            if (!repairOrderView && serials != null) {
+                sql.append("AND S.SN IN (:serials) \n");
+            }
             sql.append("AND ( \n");
         } else {
             sql.append("SELECT '' as SN, N.OPERATION_CODE, N.STEP_ORDER, N.NCNUMBER, N.NC_STATUS, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, NT.ACTIVATE_DISPOSITION_MANAGER, N.NCSN, N.WORK_ORDER \n");
@@ -200,7 +203,7 @@ public class WOStatusDAO extends BaseDAO {
         if (!repairOrderView && partNum != null) {
             query.setParameter("partNum", partNum);
         }
-        if (serials != null) {
+        if (!repairOrderView && serials != null) {
             query.setParameterList("serials", serials);
         }
         //Get query response and convert it to required return object:
@@ -258,7 +261,7 @@ public class WOStatusDAO extends BaseDAO {
         if (!repairOrderView && partNum != null) {
             sql.append("AND (UL_PART_NUMBER = :partNum) \n");
         }
-        if (isSerailized) {
+        if (!repairOrderView && isSerailized) {
             sql.append("AND (UL_SERIAL_NUMBER in (:serials)) \n");
         }
         sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
@@ -278,7 +281,7 @@ public class WOStatusDAO extends BaseDAO {
         } else {
             query.setParameter("repairNumber", repairOrderNumber);
         }
-        if (isSerailized) {
+        if (!repairOrderView && isSerailized) {
             query.setParameterList("serials", serials);
         }
         if (!repairOrderView && partNum != null) {
@@ -329,7 +332,7 @@ public class WOStatusDAO extends BaseDAO {
         if (!repairOrderView && partNum != null) {
             sql.append("AND (S.PART_NUMBER = :partNum) \n");
         }
-        if (serials != null) {
+        if (!repairOrderView && serials != null) {
             sql.append("AND (S.SERIALNUM in (:serials)) \n");
         }
         sql.append("AND (S.R_STATUS = 'A') \n");
@@ -350,7 +353,7 @@ public class WOStatusDAO extends BaseDAO {
         if (!repairOrderView && partNum != null) {
             query.setParameter("partNum", partNum);
         }
-        if (serials != null) {
+        if (!repairOrderView && serials != null) {
             query.setParameterList("serials", serials);
         }
         query.setParameter("businessUnit", businessUnit);
