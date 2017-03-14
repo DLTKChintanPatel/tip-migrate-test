@@ -248,7 +248,7 @@ public class ToolDAO extends BaseDAO {
             case "GtTransUse": 
                 snFieldName = "transUseSn";
                 break;
-            case "GtCustUse": 
+            case "GtCustTrans": 
                 snFieldName = "custUseSn";
                 break;
         }

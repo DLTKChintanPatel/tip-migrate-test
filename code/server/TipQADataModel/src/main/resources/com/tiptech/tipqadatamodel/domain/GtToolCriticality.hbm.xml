@@ -5,7 +5,10 @@
     <comment>GT Tool Criticality Table.</comment>
     <id name="gtToolCriticalityPk" type="long">
       <column name="GT_TOOL_CRITICALITY_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">GT_TOOL_CRITICALITY_SEQ</param>
+      </generator>
     </id>
     <property name="toolCriticalityCode" type="string">
       <column length="20" name="TOOL_CRITICALITY_CODE" not-null="true">
