@@ -277,7 +277,7 @@ class AssetCheckInController extends AssetManagementController {
     }
 
     addToolInList(){
-        let inputString = this.toolStatus+"|"+this.toolCriticality+"|"+this.priority+"|"+this.assetName+"|"+this.stockRoomLocation+"|"+this.assetResponse.gType;
+        let inputString = this.toolStatus+"|"+this.toolCriticality+"|"+this.priority+"|"+angular.uppercase(this.assetName)+"|"+this.stockRoomLocation+"|"+this.assetResponse.gType;
         if($('#tool'+this.elementId)){
             $('#tool'+this.elementId).val(inputString);
             this.elementId++;
