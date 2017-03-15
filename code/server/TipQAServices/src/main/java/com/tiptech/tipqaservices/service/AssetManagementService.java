@@ -187,7 +187,7 @@ public class AssetManagementService {
             }
             
             asset.setGtStatusCode("OE");
-            checkOutAsset(asset);
+            checkOutAssetForUpdateLocation(asset);
 	}
         
         /** TODO!!! Set the result (Boolean flag and message) from an error if any during save. */
@@ -212,6 +212,21 @@ public class AssetManagementService {
         assetSave.setIsAssetUpdated(Boolean.TRUE);
         
         return assetSave;
+    }
+    
+    private void checkOutAssetForUpdateLocation(AssetSaveRequestDTO asset) throws Exception {
+	GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
+	String toolType = gtMaster.getGtype();
+	String stockRoom = gtMaster.getStockRoom();
+
+        if (isNullorEmpty(asset.getStockRoomLocation())) {
+            asset.setStockRoomLocation(gtMaster.getLocation());
+        }
+        
+        //CheckOut = Insert
+        insertOrUpdateGtToolUse(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
+					
+	    updateGtMaster(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE);
     }
 				
     public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req , String calledFrom, String remoteHost, String absPath) throws Exception {
@@ -462,6 +477,13 @@ public class AssetManagementService {
             gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setCalDueDate(null);
+            gtMaster.setRecalcCalDue("F");
+        }
+        else if(assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE){
+            gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
+            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
+            gtMaster.setEscCalibLoginid(null);
+//            gtMaster.setCalDueDate(null);
             gtMaster.setRecalcCalDue("F");
         }
         else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {

@@ -13,7 +13,8 @@ public final class EnumTypes {
         CHECK_IN_EMPLOYEE,
         CHECK_IN_SUPPLIER,
         CHECK_OUT_EMPLOYEE,
-        CHECK_OUT_SUUPLIER
+        CHECK_OUT_SUUPLIER,
+        UPDATE_LOCATION_EMPLOYEE
     };
     
     public static enum APPLICATION_ID {
