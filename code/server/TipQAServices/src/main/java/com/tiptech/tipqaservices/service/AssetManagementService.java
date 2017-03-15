@@ -405,6 +405,8 @@ public class AssetManagementService {
 					
 	updateGtMaster(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
     }
+    
+
 				
     /**
     * get the asset from the DAO
@@ -471,6 +473,8 @@ public class AssetManagementService {
         }
         toolDAO.saveGtMaster(gtMaster);
     }
+    
+   
 	
     private Date getEscCalibDate(AssetSaveRequestDTO asset, GtMaster gtMaster) {
         int escNotifyCalib = 0;
