@@ -20,7 +20,7 @@ let ipinspectiondetailModule = angular.module('ipinspectiondetail', [
         $stateProvider
             .state('app.ipinspection.ipinspectiondetail', {
                 url: '/ipinspectiondetail',
-                params: { data: null },
+                params: { data: null, fromState: null, readOnly: false },
                 template: '<ipinspectiondetail></ipinspectiondetail>'
                 //  ,onExit: function() {
                 //      ipinspectiondetailComponent.controller.getTest();  //Can't call Controller methods from here. Can use a service.  Better to use $scope.$on in controller().

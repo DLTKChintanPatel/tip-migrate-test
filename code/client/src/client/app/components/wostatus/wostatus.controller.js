@@ -414,7 +414,7 @@ class WostatusController extends ComponentController {
         if (!this.partIsOnHold) {
             let params = this.setQueryParms(row);
             $log.info('navigateToIPDetail', params);
-            this.$state.go('app.ipinspection.ipinspectiondetail', { data: params });
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: params, fromState: 'app.wostatus', readOnly: this.repairOrderView });
         } else {
             this.warningMessage = "The Part is on Hold, editing the Inspection is not allowed.";
             angular.element('#warningMess').modal('show');

@@ -9,9 +9,9 @@ class IpInspectionController extends ComponentController{
         this.ipInspection = ipInspection;
         this.$stateParams = $stateParams;
         $log.info("IpInspection Constructor for[",name,"]");
-        if(doSync) {
-            this.ipInspection.addIpData(dataService.getUser().getUserData());
-        }
+        // if(doSync) {
+        //     this.ipInspection.addIpData(dataService.getUser().getUserData());
+        // }
     }
 }
 

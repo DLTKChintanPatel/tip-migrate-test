@@ -51,7 +51,8 @@
                     ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.data.ipPwadmin.insertCriteria != 'T'" ng-click="vm.setupInsertCriteriaClick()">Insert Criteria</button>
             </div>
             <div class="col-sm-3">
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.saveButtonClick()">Save</button>
+                <button class="btn btn-default btn-sm" type="submit" ng-show="!vm.recordIsViewOnly" ng-click="vm.saveButtonClick()">Save</button>
+                <button class="btn btn-default btn-sm" type="submit" ng-show="vm.recordIsViewOnly"  ng-click="vm.saveButtonClick()">Back</button>
                 <button class="btn btn-default btn-sm" type="submit" ng-click="vm.inspectionCompleteClick()" ng-disabled="vm.ipInspection.isIpClosed() || vm.recordIsViewOnly || vm.data.ipPwadmin.allowCompleteInspection != 'T'">IP Complete</button>
             </div> 
         </div>     

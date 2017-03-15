@@ -140,6 +140,14 @@ class IpInspectionDomain {
         return this.getIpData()['ipType'];
     }
 
+    get fromState() {
+        return this.getIpData().fromState;
+    }
+
+    get readOnly() {
+        return this.getIpData().readOnly;
+    }
+
     isIpClosed(){
         return this.inspStatus == 'C';
         //return angular.Equals(this.inspStatus,'C');
