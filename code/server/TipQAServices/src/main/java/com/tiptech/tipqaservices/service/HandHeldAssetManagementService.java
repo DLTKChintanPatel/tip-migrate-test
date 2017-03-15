@@ -99,72 +99,72 @@ public class HandHeldAssetManagementService {
         Boolean isLocationCodeValid;
         
         try{
-        if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
-            updateLocationAndCheckOutResponseObj.setMessage(loginUserObj.getMessage());
-            updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return updateLocationAndCheckOutResponseObj;
-        }
-        
-        businessUnit = loginUserObj.getDefaultBU();
-        loginId = loginUserObj.getLoginId();
-        
-        locationCodeObj.setAppliesToGt("T");
-        locationCodeObj.setBusinessUnit(businessUnit);
-        isLocationCodeValid = validateLocationCode(locationCodeObj, req.getLocationCode());
-        if(!isLocationCodeValid){
-            updateLocationAndCheckOutResponseObj.setMessage("Invalid Location Code");
-            updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
-            return updateLocationAndCheckOutResponseObj;
-        }
-        
-        List<AssetSaveRequestDTO> assetsInfoList = new ArrayList<>();
-        AssetSaveRequestListDTO assetSaveListObj =  new AssetSaveRequestListDTO();
-        for(String toolNum: req.getToolNumbers()){
-            AssetRequestDTO assetRequestObj = new AssetRequestDTO();
-            assetRequestObj.setLoginId(loginId);
-            assetRequestObj.setToolNum(toolNum);
-            assetRequestObj.setRequestingEmployee(loginId);
-            assetRequestObj.setTransactionType(EnumTypes.ASSET_TRANSACTION_TYPE.NONE);
-            assetRequestObj.setIsFromHandHeld(true);
-            assetRequestObj.setBusinessUnit(businessUnit);
-            AssetResponseDTO assetResponseObj;
-            assetResponseObj = getAssetForUpdateLocation(assetRequestObj);
-            if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
-                updateLocationAndCheckOutResponseObj.setMessage(assetResponseObj.getMessage());
+            if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
+                updateLocationAndCheckOutResponseObj.setMessage(loginUserObj.getMessage());
+                updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return updateLocationAndCheckOutResponseObj;
+            }
+
+            businessUnit = loginUserObj.getDefaultBU();
+            loginId = loginUserObj.getLoginId();
+
+            locationCodeObj.setAppliesToGt("T");
+            locationCodeObj.setBusinessUnit(businessUnit);
+            isLocationCodeValid = validateLocationCode(locationCodeObj, req.getLocationCode());
+            if(!isLocationCodeValid){
+                updateLocationAndCheckOutResponseObj.setMessage("Invalid Location Code");
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
             }
-            AssetSaveRequestDTO assetSaveReqObj = new AssetSaveRequestDTO();
-            assetSaveReqObj.setLocationCode(req.getLocationCode());
-            assetSaveReqObj.setToolNum(assetResponseObj.getToolNum());
-            assetSaveReqObj.setRequestingEmployee(loginId);
-            assetSaveReqObj.setGtStatusCode(assetResponseObj.getGtStatusCode());
-            assetSaveReqObj.setPriority(null);
-            assetSaveReqObj.setToolCriticality("");
-            assetSaveReqObj.setStockRoomLocation("");
-            assetSaveReqObj.setBusinessUnit(businessUnit);
-            assetSaveReqObj.setLoginId(loginId);
-                                    
-            assetsInfoList.add(assetSaveReqObj);
-        }
-        assetSaveListObj.setSaveRequests(assetsInfoList);
-        AssetSaveResponseDTO assetSaveResponseObj;
-        assetSaveResponseObj = assetManagementService.updateAssetLocations(assetSaveListObj);
-        updateLocationAndCheckOutResponseObj.setIsAssetUpdated(assetSaveResponseObj.getIsAssetUpdated());
-        if(updateLocationAndCheckOutResponseObj.getIsAssetUpdated()){
-            GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
-            gTransactionAuditObj.setLoginId(loginId);
-            gTransactionAuditObj.setApplicationId(APPLICATION_ID.HANDHELD_ASSET.toString());
-            gTransactionAuditObj.setBusinessUnit(businessUnit);
-            gTransactionAuditObj.setTransactionType(HANDHELD_ASSET_TRANSACTION_TYPE.UPDATE_LOCATION.toString());
-            gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
-            gTransactionAuditObj.setMachine(remoteHost);
-            gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
-            
-        }
-        updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
-        updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
+
+            List<AssetSaveRequestDTO> assetsInfoList = new ArrayList<>();
+            AssetSaveRequestListDTO assetSaveListObj =  new AssetSaveRequestListDTO();
+            for(String toolNum: req.getToolNumbers()){
+                AssetRequestDTO assetRequestObj = new AssetRequestDTO();
+                assetRequestObj.setLoginId(loginId);
+                assetRequestObj.setToolNum(toolNum);
+                assetRequestObj.setRequestingEmployee(loginId);
+                assetRequestObj.setTransactionType(EnumTypes.ASSET_TRANSACTION_TYPE.NONE);
+                assetRequestObj.setIsFromHandHeld(true);
+                assetRequestObj.setBusinessUnit(businessUnit);
+                AssetResponseDTO assetResponseObj;
+                assetResponseObj = getAssetForUpdateLocation(assetRequestObj);
+                if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
+                    updateLocationAndCheckOutResponseObj.setMessage(assetResponseObj.getMessage());
+                    updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
+                    return updateLocationAndCheckOutResponseObj;
+                }
+                AssetSaveRequestDTO assetSaveReqObj = new AssetSaveRequestDTO();
+                assetSaveReqObj.setLocationCode(req.getLocationCode());
+                assetSaveReqObj.setToolNum(assetResponseObj.getToolNum());
+                assetSaveReqObj.setRequestingEmployee(loginId);
+                assetSaveReqObj.setGtStatusCode(assetResponseObj.getGtStatusCode());
+                assetSaveReqObj.setPriority(null);
+                assetSaveReqObj.setToolCriticality("");
+                assetSaveReqObj.setStockRoomLocation("");
+                assetSaveReqObj.setBusinessUnit(businessUnit);
+                assetSaveReqObj.setLoginId(loginId);
+
+                assetsInfoList.add(assetSaveReqObj);
+            }
+            assetSaveListObj.setSaveRequests(assetsInfoList);
+            AssetSaveResponseDTO assetSaveResponseObj;
+            assetSaveResponseObj = assetManagementService.updateAssetLocations(assetSaveListObj);
+            updateLocationAndCheckOutResponseObj.setIsAssetUpdated(assetSaveResponseObj.getIsAssetUpdated());
+            if(updateLocationAndCheckOutResponseObj.getIsAssetUpdated()){
+                GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
+                gTransactionAuditObj.setLoginId(loginId);
+                gTransactionAuditObj.setApplicationId(APPLICATION_ID.HANDHELD_ASSET.toString());
+                gTransactionAuditObj.setBusinessUnit(businessUnit);
+                gTransactionAuditObj.setTransactionType(HANDHELD_ASSET_TRANSACTION_TYPE.UPDATE_LOCATION.toString());
+                gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
+                gTransactionAuditObj.setMachine(remoteHost);
+                gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+
+            }
+            updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
+            updateLocationAndCheckOutResponseObj.setMessageType(assetSaveResponseObj.getMessageType());
         }catch(Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e); 
         }finally{
