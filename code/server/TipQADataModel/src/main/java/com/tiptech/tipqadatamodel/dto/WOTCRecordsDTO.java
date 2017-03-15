@@ -21,6 +21,7 @@ public class WOTCRecordsDTO {
     private Date dateModified;
     private String whoModified;
     private String lotCode;
+    private String workOrder;
     
     public WOTCRecordsDTO(){
         super();
@@ -47,6 +48,7 @@ public class WOTCRecordsDTO {
         if(!isSerailized){
             this.lotCode = (String)queryResponse[7];
         }
+        this.workOrder = (String)queryResponse[8]; 
     }
 
     public String getUlSerialNumber() {
@@ -111,5 +113,13 @@ public class WOTCRecordsDTO {
 
     public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
     }
 }

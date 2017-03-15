@@ -49,6 +49,7 @@ public class WOStatusService {
         String subStepOrder = request.getSubStepOrder();
         List<String> serialsList = request.getSerials();
         String partNum = request.getPartNum();
+        boolean repairOrderView = (request.getRepairOrderView() == null) ? false : request.getRepairOrderView();
         
         //DAO expects null, not empty parameters.
         if ((StringHelper.EMPTY_STRING).equals(businessUnit)) {
@@ -83,27 +84,37 @@ public class WOStatusService {
         }
 
         String holdPartNum = "";
-        if(partNum == null || partNum.isEmpty()){
+        Boolean partIsOnHold = Boolean.FALSE;
+        String repairOrderNumber = null;
+        if (repairOrderView) {
             GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(orderNum, businessUnit);
             if(isNull(gWorkOrder)){
-                throw new IllegalArgumentException(objToString(gWorkOrder, GWorkOrders.class));
+                throw new IllegalArgumentException("Work Order cannot be found. " + objToString(gWorkOrder, GWorkOrders.class));
             }
-            holdPartNum = gWorkOrder.getPartNumber();
+            repairOrderNumber = gWorkOrder.getRepairNumber();            
+        } else {
+            if(partNum == null || partNum.isEmpty()){
+                GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(orderNum, businessUnit);
+                if(isNull(gWorkOrder)){
+                    throw new IllegalArgumentException(objToString(gWorkOrder, GWorkOrders.class));
+                }
+                holdPartNum = gWorkOrder.getPartNumber();
+            }
+
+            ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = new ItemMasterHoldRequestDTO();
+            itemMasterHoldRequestDTO.setPartNumber(holdPartNum);
+            itemMasterHoldRequestDTO.setHoldCheck(ItemMasterHoldCheck.COMPLETEIPINSPECTION);
+            itemMasterHoldRequestDTO.setBusinessUnit(businessUnit);
+            itemMasterHoldRequestDTO.setMasterBusinessUnit(masterBusinessUnit);
+            partIsOnHold = itemMasterHoldService.getItemMasterOnHold(itemMasterHoldRequestDTO).isIsOnHold();
         }
-        
-        ItemMasterHoldRequestDTO itemMasterHoldRequestDTO = new ItemMasterHoldRequestDTO();
-        itemMasterHoldRequestDTO.setPartNumber(holdPartNum);
-        itemMasterHoldRequestDTO.setHoldCheck(ItemMasterHoldCheck.COMPLETEIPINSPECTION);
-        itemMasterHoldRequestDTO.setBusinessUnit(businessUnit);
-        itemMasterHoldRequestDTO.setMasterBusinessUnit(masterBusinessUnit);
-        Boolean partIsOnHold = itemMasterHoldService.getItemMasterOnHold(itemMasterHoldRequestDTO).isIsOnHold();
 
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
         response.setPartIsOnHold(partIsOnHold);        
-        List<WOIPRecordsDTO> woIpTempList = woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum);
-        List<WONCRecordsDTO> woNcTempList = woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum);
-        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum);
+        List<WOIPRecordsDTO> woIpTempList = woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber);
+        List<WONCRecordsDTO> woNcTempList = woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber);
+        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber);
 
         
         List<WOIPRecordsDTO> woIpList = new ArrayList();
@@ -115,6 +126,7 @@ public class WOStatusService {
             }
         }
 
+        //TODO: DAO is not populating the part number, thus export check will not work for SFS
         for(WONCRecordsDTO woNcItem: woNcTempList){
             if (!exportLicenseSvc.exportRestricted(woNcItem.getNcPartNumber(), "", false)) {
                 woNcList.add(woNcItem);
@@ -127,7 +139,9 @@ public class WOStatusService {
             }
         }
         
-        response.setIp(woIpList);
+        //TODO: TO add export license checking to TI in SFS, ensure the DAO returns the part number.
+        response.setTi(woStatusDAO.getWOTIRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber));        
+        response.setIp(woIpList);         
         response.setNc(woNcList);
         response.setTc(woTcList);
         

@@ -33,6 +33,7 @@ public class WOTIRecordsDTO {
     private Date opdatetime;
     private String operator;
     private String operationMethod;
+    private String workOrder;
     
     public void updateObject(Object[] queryResponse) {
         
@@ -58,6 +59,7 @@ public class WOTIRecordsDTO {
         this.opdatetime = (Date)queryResponse[9];
         this.operator = (String)queryResponse[10];
         this.operationMethod = (String)queryResponse[11];
+        this.workOrder = (String)queryResponse[12];
     }
     
     public String getSerialnum() {
@@ -155,4 +157,12 @@ public class WOTIRecordsDTO {
     public void setOperationMethod(String operationMethod) {
         this.operationMethod = operationMethod;
     }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }    
 }

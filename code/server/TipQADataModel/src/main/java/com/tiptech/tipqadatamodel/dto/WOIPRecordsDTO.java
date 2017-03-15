@@ -32,6 +32,7 @@ public class WOIPRecordsDTO {
     private String ncStatus;
     private String ipType;
     private String operationMethod;
+    private String workOrder;
     
     public WOIPRecordsDTO() {
         super();
@@ -72,6 +73,7 @@ public class WOIPRecordsDTO {
         this.ncStatus = (String)queryResponse[13];
         this.ipType = (String)queryResponse[14];
         this.operationMethod = (String)queryResponse[15];
+        this.workOrder = (String)queryResponse[16];
     }
 
     public String getSerialNum() {
@@ -201,4 +203,12 @@ public class WOIPRecordsDTO {
     public void setOperationMethod(String operationMethod) {
         this.operationMethod = operationMethod;
     }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }    
 }
