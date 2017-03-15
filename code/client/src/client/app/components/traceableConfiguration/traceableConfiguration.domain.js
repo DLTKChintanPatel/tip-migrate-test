@@ -25,6 +25,10 @@ class TraceableConfigurationDomain {
         return TC.get(this);
     }
 
+    clearData(){
+        TC.set(this, {});
+    }
+
     get factoryCode(){
         return this.getTcData()['factoryCode'];
     }

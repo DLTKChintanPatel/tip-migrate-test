@@ -12,7 +12,8 @@
                 <button class="btn" ng-click="vm.clickReassign()" ng-disabled="vm.isReassignDisabled || vm.recordIsViewOnly">Reassign</button>
             </div>
             <button class="btn" ng-click="vm.clickShowHeader()">Show Header</button>
-            <button class="btn" ng-click="vm.clickSave()">Save</button>
+            <button class="btn" ng-hide="vm.recordIsViewOnly" ng-click="vm.clickSave()">Save</button>
+            <button class="btn" ng-show="vm.recordIsViewOnly" ng-click="vm.clickSave()">Back</button>
             <button class="btn" ng-click="vm.clickProcess()" ng-disabled="vm.isProcessButtonDisabled || vm.recordIsViewOnly">Process</button>
         </div>
     </div>

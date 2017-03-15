@@ -13,8 +13,17 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.ipStateData = this.$stateParams.data.ipStateData;
         this.fromIP = this.ipStateData ? true : false;   
-        this.fromState = this.$stateParams.data.fromState;
-        this.recordIsViewOnly = true;
+        let domainData = this.traceConfig.getTcData();
+        if (domainData && domainData.fromState) {
+            this.fromState = domainData.fromState;
+            this.recordIsViewOnly = domainData.readOnly;
+        } else {
+            this.fromState = this.$stateParams.data.fromState;
+            domainData.fromState = this.fromState;
+            this.recordIsViewOnly = this.$stateParams.data.readOnly;
+            domainData.readOnly = this.recordIsViewOnly;
+        }
+
         this.showTCRemoveButton = true;
         this.lotCode ="";
         this.isSerialized = super.getUser().getIsSerialized();
@@ -430,6 +439,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     navBack() {
+        this.traceConfig.clearData();
         if (this.fromState) {  //JPC 3/10/16 ID#31994
             this.$state.go(this.fromState);            
         } else {        
@@ -968,22 +978,26 @@ class TcDetailController extends TraceableConfigurationController {
         return this.tcDetailService.getTcDetail(queryData)
             .then(data => {
                 if (data.ulsn > 0) {
-                    //lockRecord.
-                    let params = {            
-                        lockSN: data.ulsn,
-                        loginId: data.loginId,
-                        businessUnit: this.$stateParams.data.businessUnit 
-                    };
-                    this.tcDetailService.lockRecord(params).then(response =>{
-                        this.recordIsViewOnly = !response.success;
-                        if (!response.success) {
-                            //Show message
-                            $log.info(`Record Locked : ${response.message}`);
-                            this.warningMessage = response.message;
-                            angular.element('#warningMess').modal('show');
-                        }
-                        return this.setDataElements(data, queryData);                    
-                    });
+                    if (!this.recordIsViewOnly) {
+                        //lockRecord.
+                        let params = {            
+                            lockSN: data.ulsn,
+                            loginId: data.loginId,
+                            businessUnit: this.$stateParams.data.businessUnit 
+                        };
+                        this.tcDetailService.lockRecord(params).then(response =>{
+                            if (!response.success) {
+                                this.recordIsViewOnly = true;
+                                //Show message
+                                $log.info(`Record Locked : ${response.message}`);
+                                this.warningMessage = response.message;
+                                angular.element('#warningMess').modal('show');
+                            }
+                            return this.setDataElements(data, queryData);                    
+                        });
+                    } else {
+                        return this.setDataElements(data, queryData);
+                    }
                 }
             });
     }

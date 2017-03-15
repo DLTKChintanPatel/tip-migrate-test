@@ -152,7 +152,7 @@ class TcListController extends TraceableConfigurationController {
         parms.isSerialized = this.isSerialized;
         $log.info('parms', parms);
         this.$state.go("app.traceableconfiguration.tcdetail", {data: parms});
-        this.$state.go("app.traceableconfiguration.tcdetail", { data: parms });
+        //this.$state.go("app.traceableconfiguration.tcdetail", { data: parms });
     }
 
     navBackTo() {

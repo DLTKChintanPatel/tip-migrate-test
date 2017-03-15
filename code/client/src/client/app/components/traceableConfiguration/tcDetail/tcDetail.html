@@ -35,7 +35,8 @@
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickNext()"><span class='glyphicon glyphicon-forward '></span></button>
             <button type="button" class="btn btn-default btn-sm" ng-disabled="vm.stopNav" ng-click="vm.clickLast()"><span class='glyphicon glyphicon-step-forward '></span></button>
 
-            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickSave()">Save</button>
+            <button type="button" class="btn btn-default btn-sm" ng-hide="vm.isComplete || vm.recordIsViewOnly" ng-click="vm.clickSave()">Save</button>
+            <button type="button" class="btn btn-default btn-sm" ng-show="vm.isComplete || vm.recordIsViewOnly" ng-click="vm.clickSave()">Back</button>
         </div>
     </div>
     <hr>

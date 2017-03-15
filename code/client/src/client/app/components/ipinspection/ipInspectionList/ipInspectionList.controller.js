@@ -149,7 +149,7 @@ class IpInspectionListController extends IpInspectionController {
             }        
             $log.info('navToIpInspectionDetail');
             parms.autoNavigated = autoNavigated;   //JPC 4/5/16 ID#31948 Tell IP Detail the navigation state
-            this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms });
+            this.$state.go('app.ipinspection.ipinspectiondetail', { data: parms, fromState: 'app.ipinspection.ipinspectionlist', readOnly: false });
         }
     }
     setQueryParms(data) {

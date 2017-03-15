@@ -3,9 +3,9 @@ import $log from 'hlog';
 import NonConformanceController from '../nonconformance.controller';
 
 class NcCreateController extends NonConformanceController {
-    constructor($state, $stateParams, NCCreateService, dataService, $q, $scope) {
+    constructor($state, $stateParams, NCCreateService, dataService, $q, $scope, domain) {
         super('nccreate', dataService, $state, $q, $scope);
-        
+
         this.descriptionAttachSettings = {
             isViewOnly: false,
             moduleType: "NC",
@@ -29,13 +29,24 @@ class NcCreateController extends NonConformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-                
+
         this.isSerialized = false;
         this.ncTypeData = null;
         this.ncTypeSelectGridConfiguration = null;
 
-        if ($stateParams.ncCreateObj == null) {
+        this.domain = domain;
+        let domainData = this.domain.getNcData();
+        if (domainData && domainData.fromState) {
+            this.fromState = domainData.fromState;
+            this.recordIsViewOnly = domainData.readOnly;
+        } else {
+            this.fromState = $stateParams.fromState ? $stateParams.fromState : this.$state.previousState.name;
+            domainData.fromState = this.fromState;
+            this.recordIsViewOnly = $stateParams.readOnly;
+            domainData.readOnly = this.recordIsViewOnly;
+        }
 
+        if ($stateParams.ncCreateObj == null) {
             this.name = 'nccreate';
             this.$state = $state;
             this.$stateParams = $stateParams;
@@ -51,18 +62,16 @@ class NcCreateController extends NonConformanceController {
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
             this.hostData = this.$state.$current.locals.globals.user.getUserData();
             $log.info('PostMessageData', this.hostData);
-            this.recordIsViewOnly = false; 
-            this.fromState = $stateParams.fromState ? $stateParams.fromState : this.$state.previousState.name;
             this.fromNCList = this.fromState === 'app.nonconformance.nclist';
             this.fromNCSerial = this.fromState === 'app.nonconformance.ncserialnumbersassign';
             this.fromNcQtySelect = this.fromState === 'app.nonconformance.ncqtyselect';
-            this.fromWOStatus = this.fromState === 'app.wostatus'; 
+            this.fromWOStatus = this.fromState === 'app.wostatus';
             this.fromTestInspectCreate = this.fromState === 'app.testinspect.testinspectcreate';
-            this.ipStateData = this.$stateParams.ipStateData;  
+            this.ipStateData = this.$stateParams.ipStateData;
             this.processMode = this.ipStateData ? this.ipStateData.processMode : ""; //mwi 6/9/2016 #31965
             this.fromIP = this.ipStateData ? true : false;  //this.$state.previousState.name === 'app.ipinspection.ipnccriteriaselect';
             if (this.fromNCSerial || this.fromNcQtySelect) this.fromState = null;  //We are creating an NC standalone (not from IP or TI) so go back to the NC List
-            this.createFromLinked = (((this.ncParam) && this.ncParam.modLinkFrom) || this.fromIP) 
+            this.createFromLinked = (((this.ncParam) && this.ncParam.modLinkFrom) || this.fromIP)
                 && (!this.fromNCList && !this.fromWOStatus && !(this.processMode == 'update'))
             if (this.createFromLinked) {
                 this.isSerialized = this.ncParam.isSerialized;
@@ -77,7 +86,7 @@ class NcCreateController extends NonConformanceController {
             this.standardDispData = null;
             this.standardDispGridConfiguration = null;
             this.standardDispModalValue = null;
-            
+
             //JPC 4/10/16 ID#31953 red-borders
             this.focusId = "";
             this.validations = {
@@ -100,56 +109,56 @@ class NcCreateController extends NonConformanceController {
                     required: true,
                     invalid: false,
                     tooltip: ""
-                },    
+                },
                 ncDescription: {
                     required: true,
                     invalid: false,
-                    tooltip: ""  
-                },     
+                    tooltip: ""
+                },
                 referenceDesignator: {
                     required: true,
                     invalid: false,
                     tooltip: ""
-                },   
+                },
                 allocateDeallocate: {
                     required: true,
                     invalid: false,
                     tooltip: ""
-                }            
+                }
             }
-                        
+
             this.currentNumber = 0;
             this.letterHighest = 'A';
             this.defectCode = {};
             this.defectLocation = {};
             this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
             this.defectLocations = [{ "defectLocation": '', "defLocDesc": '' }];
-                        
+
             this.ncLineItem =
-            {
-                "ncsn": 0,
-                "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                "revision": 0,
-                "businessUnit": this.businessUnit,
-                "defectCode": '',
-                "loginid": this.loginId,
-                "defectQty": 0,
-                "lineQty": 0,                
-                "description": '',
-                "nclineMtsn": 0,
-                "attachmentGrp": 0,
-                "dispPn": null,
-                "dispPnSn": null,
-                "modLinkFrom": '',
-                "defectLocation": '',
-                "modLinkSN": 0,
-                "referenceDesignator": '',
-                "serials": [],
-                "isTextRevised": 'F'
-            };
+                {
+                    "ncsn": 0,
+                    "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                    "revision": 0,
+                    "businessUnit": this.businessUnit,
+                    "defectCode": '',
+                    "loginid": this.loginId,
+                    "defectQty": 0,
+                    "lineQty": 0,
+                    "description": '',
+                    "nclineMtsn": 0,
+                    "attachmentGrp": 0,
+                    "dispPn": null,
+                    "dispPnSn": null,
+                    "modLinkFrom": '',
+                    "defectLocation": '',
+                    "modLinkSN": 0,
+                    "referenceDesignator": '',
+                    "serials": [],
+                    "isTextRevised": 'F'
+                };
             //mwi 6/6/2016 #31965 - added processMode check.  If we are trying to update an existing NC, we do not need
             //to populate all of the NC creation fields.
-           if (!this.fromNCList && !this.fromWOStatus && !(this.processMode == "update")) {
+            if (!this.fromNCList && !this.fromWOStatus && !(this.processMode == "update")) {
                 //Only some fields need to be filled in.  The server create method populates many.
                 this.ncData.businessUnit = this.businessUnit;
                 //this.ncData.ncType = this.hostData.ncType;
@@ -163,7 +172,7 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.ncDrawRev = this.hostData.drawingRev;
                 this.ncData.ncDrawNum = this.hostData.drawingNum;
                 if (this.ncParam && this.ncParam.lotQty) {
-                    this.ncData.ncLotQty = this.ncParam.lotQty; 
+                    this.ncData.ncLotQty = this.ncParam.lotQty;
                 } else {
                     this.ncData.ncLotQty = this.hostData.lotQty;
                 }
@@ -177,7 +186,7 @@ class NcCreateController extends NonConformanceController {
                         this.ncData.ncQtyNc = this.ncSerial.length;
                 }
                 if (this.ncParam && this.ncParam.inspectionQty) {
-                    this.ncData.ncQtyInsp = this.ncParam.inspectionQty;                    
+                    this.ncData.ncQtyInsp = this.ncParam.inspectionQty;
                 } else {
                     this.ncData.ncQtyInsp = this.hostData.inspectionQty;
                 }
@@ -201,7 +210,7 @@ class NcCreateController extends NonConformanceController {
                 this.ncData.loginId = this.loginId;
                 this.ncData.ncWhoResp = this.loginId;
 
-               if (this.createFromLinked) {
+                if (this.createFromLinked) {
                     // if (this.ncParam.isSerialized === false) {
                     //     this.ncData.ncLotQty = this.ncParam.lotQty;
                     //     this.ncData.ncQtyNc = this.ncParam.lotQty;
@@ -223,7 +232,7 @@ class NcCreateController extends NonConformanceController {
                     this.ncData.ncDrawRev = this.ncParam.drawingRev;
                     //this.createNCDataFromLinked(this.ncData);
                 } else if (this.fromNCSerial || this.fromNcQtySelect) {
-                   this.ncData.serialCreate = [];
+                    this.ncData.serialCreate = [];
                     this.ncData.ncline = [
                         {
                             "ncsn": 0,
@@ -250,16 +259,16 @@ class NcCreateController extends NonConformanceController {
                         this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
                         this.ncLineItem.lineQty = 1;
                         this.ncData.serialCreate.push(
-                        {
-                            "ncsn": 1,
-                            "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                            "ncTransactSN": 0,
-                            "businessUnit": this.businessUnit,
-                            "quantity": 1,
-                            "serialNumber": this.ncSerial[0].SerialNumber
-                        });
+                            {
+                                "ncsn": 1,
+                                "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                                "ncTransactSN": 0,
+                                "businessUnit": this.businessUnit,
+                                "quantity": 1,
+                                "serialNumber": this.ncSerial[0].SerialNumber
+                            });
                     }
-                    
+
                     this.ncData.serialMaster = [];
                     for (let i = 0; i < this.ncSerial.length; i++) {
                         this.ncData.serialMaster.push({
@@ -275,20 +284,20 @@ class NcCreateController extends NonConformanceController {
                             "modLinkFrom": null
                         });
                     }
-                    if (!this.isSerialized && this.ncData.ncQtyNc == 1){  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
+                    if (!this.isSerialized && this.ncData.ncQtyNc == 1) {  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
                         this.ncLineItem.lineQty = 1;
                         this.ncLineItem.defectQty = 1;
                     }
                     //this.createNCData(this.ncData);
                 }
                 this.getAvailableNcTypes().then(data => {
-                    if (data.length == 1){
+                    if (data.length == 1) {
                         $log.info('One available NC Type : ', data[0]);
                         this.ncData.ncType = data[0].ncTypeCode;
                         if (this.createFromLinked) {
                             this.createNCDataFromLinked(this.ncData);
                         } else if (this.fromNCSerial || this.fromNcQtySelect) {
-                            this.createNCData(this.ncData);     
+                            this.createNCData(this.ncData);
                         }
                     } else {
                         $log.info('Multiple available NC Types');
@@ -303,7 +312,7 @@ class NcCreateController extends NonConformanceController {
                                 this.defectCodes.push(data[i]);
                             }
                         }
-                        this.defectCode = angular.merge({},this.defectCodes[0]);
+                        this.defectCode = angular.merge({}, this.defectCodes[0]);
                         this.defectCodesLoaded = true;
                     });
 
@@ -319,18 +328,19 @@ class NcCreateController extends NonConformanceController {
                 }
             } else {
                 //mwi 6/6/2016 #31965 - populate the ncnumber based on where we have the value    
-               var ncnumber = this.ncParam.ncnumber == null ? this.ipStateData.ncNumber : this.ncParam.ncnumber;     
+                var ncnumber = this.ncParam.ncnumber == null ? this.ipStateData.ncNumber : this.ncParam.ncnumber;
                 this.getNCData({
                     "businessUnit": this.businessUnit,
                     "loginId": this.loginId,
-                    "ncnumber": ncnumber
+                    "ncnumber": ncnumber,
+                    "lockRecord": !this.recordIsViewOnly
                 }).then(data => {
                     this.isLoaded = true;
                 });
                 //     }
                 // });
             }
-       } else {
+        } else {
             for (var obj in $stateParams.ncCreateObj) {
                 this[obj] = $stateParams.ncCreateObj[obj];
             }
@@ -340,21 +350,21 @@ class NcCreateController extends NonConformanceController {
             this.dataService = dataService;
             this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
         }
-        
+
         this.setupAttachBars(this.descriptionAttachSettings); //lgh: not sure why there isn't an activate() method
-        
+
         //JPC 3/7/16 ID#31955 Standard Disposition setup attachment bar 
         this.setupAttachBars(this.standardDispAttachSettings);
-                                           
+
         super.activate();
     }
-    
+
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-            this.saveNCData();            
+            this.saveNCData();
         }
         if (eventType === "unloadHandler") {
             if (this.descriptionAttachSettings.viewingDoc) {
@@ -367,20 +377,20 @@ class NcCreateController extends NonConformanceController {
                 this.saveNCData(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event. 
                 doLogout = false;
             }
-        }        
-        return doLogout;        
+        }
+        return doLogout;
     }
     clickReassign() {
         $log.info('clickReassign');
         this.$state.go('app.nonconformance.ncreassign', { ncCreateObj: this });
     }
-    
+
     clickShowHeader() {
         $log.info('clickShowHeader');
 
         this.navigateToHeader(null, this);  //this.ncData
     }
-    
+
     //mob 3/29/16 #32173: Created another method just for message handlers
     saveNCData(cleanup) {
         if (this.currentNumber >= 0) {
@@ -399,47 +409,54 @@ class NcCreateController extends NonConformanceController {
 
     clickSave() {
         $log.info('showclickSaveHeader');
-        $log.info(this.ncData.ncDateCreat);
-        if (this.currentNumber >= 0) {
-            this.writeToExistingLineItem(this.ncLineItem);
+        if (this.recordIsViewOnly) {
+            this.navBack(); 
+        } else {
+            $log.info(this.ncData.ncDateCreat);
+            if (this.currentNumber >= 0) {
+                this.writeToExistingLineItem(this.ncLineItem);
+            }
+            this.saveExistingNCData(this.ncData)
+                .then(data => {
+                    this.unlockNC({
+                        "businessUnit": this.businessUnit,
+                        "loginId": this.loginId,
+                        "ncsn": this.ncData.ncsn
+                    });
+                    this.navBack();  //JPC 3/10/16 ID#31994 
+                });
         }
-        this.saveExistingNCData(this.ncData)
-            .then(data => {
-                this.unlockNC({
-                "businessUnit": this.businessUnit,
-                "loginId": this.loginId,
-                "ncsn": this.ncData.ncsn
-            });
-            this.navBack();  //JPC 3/10/16 ID#31994 
-        });
     }
-    navBack() {  //JPC 3/10/16 ID#31994 
+    navBack() {  //JPC 3/10/16 ID#31994
+        this.domain.clear();  //Clear any saved state.
+
         if (this.fromIP) {
             this.navigateBackToIP(this.ipStateData);
         } else if (this.fromState) {
-            this.navigateBackTo(this.fromState, {ncsn: this.ncData.ncsn});
+            this.navigateBackTo(this.fromState, { ncsn: this.ncData.ncsn });
         } else {
             this.navigateToList();
-        }        
+        }
     }
     clickProcess() {
-        $log.info('clickProcess',this.ncData,this.ncLineItem);
+        $log.info('clickProcess', this.ncData, this.ncLineItem);
         this.writeToExistingLineItem(this.ncLineItem);
         if (this.validate(this.ncData)) {
             this.saveExistingNCData(this.ncData)
                 .then(data => {
                     this.ncCreateService.process(this.ncData)
                         .then(data => {
-                            if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD"){
-                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, this.fromState);    
+                            this.domain.clear(); //Clear any saved state.
+                            if (data.ncTypeObject.activateDispositionManager == "T" && data.ncStatus == "WD") {
+                                this.navigateToDispositionManager(null, data, this.fromIP, this.ipStateData, this.fromState);
                             } else {
-                                this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });  //JPC 3/10/16 ID#31994 added fromWOStatus    
+                                this.$state.go('app.nonconformance.ncsecuritygrouploginid', { ncData: data, navToIP: this.fromIP, fromState: this.fromState, ipStateData: this.ipStateData });
                             }
                         });
                 });
         }
     }
-    
+
     clickAllocateDeallocate() {
         if (this.currentNumber < 0) {
             return;
@@ -448,7 +465,7 @@ class NcCreateController extends NonConformanceController {
         $log.info('clickAllocateDeallocate');
         this.$state.go('app.nonconformance.ncserialnumbersallocatecreate', { ncCreateObj: this });
     }
-    
+
     clickFirst() {
         $log.info('clickFirst');
         if (this.currentNumber <= 0) {
@@ -460,7 +477,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
-    
+
     clickPrevious() {
         $log.info('clickPrevious');
         if (this.currentNumber <= 0) {
@@ -472,7 +489,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
-    
+
     clickNext() {
         $log.info('clickNext');
         if (this.currentNumber < 0 || this.currentNumber >= 701 || this.currentNumber >= this.getNumberFromLetter(this.letterHighest)) {
@@ -484,7 +501,7 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
-    
+
     clickLast() {
         $log.info('clickLast');
         if (this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter(this.letterHighest)) {
@@ -496,12 +513,12 @@ class NcCreateController extends NonConformanceController {
         this.updateNCValues();
         this.saveExistingNCData(this.ncData);
     }
-    
+
     clickAdd() {
         $log.info('clickAdd');
         if (this.letterHighest === 'ZZ') {
-            this.userMessage = 'You have already created the maximum number of NCLines. Please delete one and try again.'; 
-            angular.element('#userMessage').modal('show');                            
+            this.userMessage = 'You have already created the maximum number of NCLines. Please delete one and try again.';
+            angular.element('#userMessage').modal('show');
             return;
         }
         if (this.currentNumber >= 0) {
@@ -509,50 +526,50 @@ class NcCreateController extends NonConformanceController {
         }
         this.currentNumber = this.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
         this.ncLineItem =
-        {
-            "ncsn": 0,
-            "ncLetter": this.getLetterFromNumber(this.currentNumber),
-            "revision": 0,
-            "businessUnit": this.businessUnit,
-            "defectCode": '',
-            "loginid": this.loginId,
-            "defectQty": 0,
-            "description": '',
-            "nclineMtsn": 0,
-            "attachmentGrp": 0,
-            "dispPn": null,
-            "dispPnSn": null,
-            "modLinkFrom": '',
-            "defectLocation": '',
-            "modLinkSN": 0,
-            "referenceDesignator": '',
-            "serials": [],
-            "isTextRevised": 'F'
-        };
+            {
+                "ncsn": 0,
+                "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                "revision": 0,
+                "businessUnit": this.businessUnit,
+                "defectCode": '',
+                "loginid": this.loginId,
+                "defectQty": 0,
+                "description": '',
+                "nclineMtsn": 0,
+                "attachmentGrp": 0,
+                "dispPn": null,
+                "dispPnSn": null,
+                "modLinkFrom": '',
+                "defectLocation": '',
+                "modLinkSN": 0,
+                "referenceDesignator": '',
+                "serials": [],
+                "isTextRevised": 'F'
+            };
         if (this.ncSerial.length === 1) {
             this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
 
             this.ncData.serialCreate.push(
-            {
-                "ncsn": 1,
-                "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                "ncTransactSN": 0,
-                "businessUnit": this.businessUnit,
-                "quantity": 1,
-                "serialNumber": this.ncSerial[0].SerialNumber
-            });
+                {
+                    "ncsn": 1,
+                    "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                    "ncTransactSN": 0,
+                    "businessUnit": this.businessUnit,
+                    "quantity": 1,
+                    "serialNumber": this.ncSerial[0].SerialNumber
+                });
         }
-        if (!this.isSerialized && this.ncData.ncQtyNc == 1){  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
+        if (!this.isSerialized && this.ncData.ncQtyNc == 1) {  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
             this.ncLineItem.lineQty = 1;
             this.ncLineItem.defectQty = 1;
         }
-        
+
         this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
         this.updateNCValues();
-        this.saveExistingNCData(this.ncData);        
+        this.saveExistingNCData(this.ncData);
     }
-    
+
     clickDelete() {
         $log.info('clickDelete');
         this.clickLast();
@@ -565,40 +582,40 @@ class NcCreateController extends NonConformanceController {
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
         this.updateNCValues();
-        this.saveExistingNCData(this.ncData);        
+        this.saveExistingNCData(this.ncData);
     }
-    
+
     clickCancel() {
         $log.info('clickCancel');
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
     }
-    
+
     getNCData(data) {
         return this.ncCreateService.getNonConformances(data).then(data => {
             this.ncData = data;
-             $log.info(`Message type received from server is : ${this.ncData.messageType}`);
-                if (this.ncData.message) {
-                    if (this.ncData.messageType && this.ncData.messageType == "INFO") {
-                        const errorMessage = "This Record has already been locked by";
-                        if (this.ncData.message.substr(0, errorMessage.length) == errorMessage) {
-                            $log.info(`Record Locked : ${this.ncData.message}`);
-                            this.userMessage = this.ncData.message;
-                            this.recordIsViewOnly = true;
-                            angular.element('#userMessage').modal('show');
-                        }
-                    } else if (this.ncData.messageType && this.ncData.messageType == "ERROR") {
-                        this.$state.go('error', { data: this.ncData.message });
-                    } else {
-                        //Do Nothing
+            $log.info(`Message type received from server is : ${this.ncData.messageType}`);
+            if (this.ncData.message) {
+                if (this.ncData.messageType && this.ncData.messageType == "INFO") {
+                    const errorMessage = "This Record has already been locked by";
+                    if (this.ncData.message.substr(0, errorMessage.length) == errorMessage) {
+                        $log.info(`Record Locked : ${this.ncData.message}`);
+                        this.userMessage = this.ncData.message;
+                        this.recordIsViewOnly = true;
+                        angular.element('#userMessage').modal('show');
                     }
+                } else if (this.ncData.messageType && this.ncData.messageType == "ERROR") {
+                    this.$state.go('error', { data: this.ncData.message });
+                } else {
+                    //Do Nothing
+                }
             }
             this.isSerialized = data.seralized;
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
     }
-    
+
     createNCData(data) {
         return this.ncCreateService.saveNewNonConformance(data).then(data => {
             this.ncData = data;
@@ -608,7 +625,7 @@ class NcCreateController extends NonConformanceController {
             //     "ncnumber" : this.ncData.ncnumber
             // });
             if (this.ncData.message) {
-                this.recordIsViewOnly = true; 
+                this.recordIsViewOnly = true;
                 this.descriptionAttachSettings.isViewOnly = this.recordIsViewOnly;
                 this.navBackMessage = this.ncData.message;
                 angular.element('#navBackMessage').modal('show');
@@ -618,7 +635,7 @@ class NcCreateController extends NonConformanceController {
             this.setupRedborders();  //JPC 4/10/16 ID#31953 Setup red-border validations.
         });
     }
-    
+
     createNCDataFromLinked(data) {
         return this.ncCreateService.saveNewNonConformanceFromLinked(data).then(data => {
             this.ncData = data;
@@ -629,13 +646,13 @@ class NcCreateController extends NonConformanceController {
             // });
             if (this.ncData.message) {
                 this.navBackMessage = this.ncData.message;
-                angular.element('#navBackMessage').modal('show');                            
+                angular.element('#navBackMessage').modal('show');
             }
             this.refreshViewAfterDataLoad();
             this.ncDataLoaded = true;
         });
     }
-    
+
     refreshViewAfterDataLoad() {
         this.ncLineItem = this.getNCLine('A');
 
@@ -671,17 +688,17 @@ class NcCreateController extends NonConformanceController {
                         while (i < this.defectCodes.length && !found) {
                             if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
                                 found = true;
-                                this.defectCode = angular.merge({},this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                                this.defectCode = angular.merge({}, this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
                             }
                             i++;
                         }
                         if (!found) {
-                            this.defectCode = angular.merge({},this.defectCodes[0]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                            this.defectCode = angular.merge({}, this.defectCodes[0]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
                         }
                     }
                 }
                 this.defectCodesLoaded = true;
-                
+
                 this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
             });
             this.getDefectLocations().then(data => {
@@ -710,13 +727,13 @@ class NcCreateController extends NonConformanceController {
             });
         }
     }
-    
+
     saveDescriptionAttach(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.writeToExistingLineItem(this.ncLineItem);
-        this.saveExistingNCData(this.ncData);    
+        this.saveExistingNCData(this.ncData);
     }
-    
+
     saveExistingNCData(data, cleanup) {
         $log.info('saveExistingNCData: beginning', data);
         return this.ncCreateService.saveExistingNonConformance(data, cleanup)
@@ -726,19 +743,19 @@ class NcCreateController extends NonConformanceController {
                 this.ncData = data;
             });
     }
-    
+
     unlockNC(data) {
         this.ncCreateService.unlock(data);
     }
-    
+
     lockNC(data) {
         return this.ncCreateService.lock(data);
     }
-    
+
     process(data) {
         this.ncCreateService.process(data);
     }
-    
+
     getDefectCodes() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
@@ -746,7 +763,7 @@ class NcCreateController extends NonConformanceController {
         };
         return this.ncCreateService.getDefectCodes(ncRequestDTO);
     }
-    
+
     getDefectLocations() {
         const ncRequestDTO = {
             "businessUnit": this.businessUnit,
@@ -754,7 +771,7 @@ class NcCreateController extends NonConformanceController {
         };
         return this.ncCreateService.getDefectLocations(ncRequestDTO);
     }
-    
+
     getLetterFromNumber(currentNumber) {
         if (currentNumber < 0) {
             return '';
@@ -769,7 +786,7 @@ class NcCreateController extends NonConformanceController {
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
     }
-    
+
     getNumberFromLetter(letter) {
         if (letter.length > 1) {
             return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
@@ -777,7 +794,7 @@ class NcCreateController extends NonConformanceController {
             return letter.charCodeAt(0) - 65;
         }
     }
-    
+
     getNCLine(currentLetter) {
         if (currentLetter != '') {
             if (this.ncData.ncline && this.ncData.ncline.length > 0) {
@@ -790,7 +807,7 @@ class NcCreateController extends NonConformanceController {
         }
         return {};
     }
-    
+
     getNCLineIndex(currentLetter) {
         if (this.ncData.ncline && this.ncData.ncline.length > 0) {
             for (let i = 0; i < this.ncData.ncline.length; i++) {
@@ -801,7 +818,7 @@ class NcCreateController extends NonConformanceController {
         }
         return -1; //Line doesn't exist
     }
-    
+
     getHighestNCLine() {
         if (this.ncData.ncline && this.ncData.ncline.length > 0) {
             let largestNCLineIndex = 0;
@@ -814,7 +831,7 @@ class NcCreateController extends NonConformanceController {
         }
         return {};
     }
-    
+
     writeToExistingLineItem(ncLineItem) {
         const index = this.getNCLineIndex(ncLineItem.ncLetter);
         if (index != -1) {
@@ -823,11 +840,11 @@ class NcCreateController extends NonConformanceController {
             this.ncData.ncline[index] = jQuery.extend(true, {}, ncLineItem);
         }
     }
-    
+
     objectIsEmpty(obj) {
         return Object.keys(obj).length <= 0;
     }
-    
+
     updateNCValues() {
         if (this.isSerialized) {
             this.ncLineItem.lineQty = this.getNCLine(this.getLetterFromNumber(this.currentNumber)).serials.length;
@@ -837,7 +854,7 @@ class NcCreateController extends NonConformanceController {
         if (this.defectCodes) {
             for (let i = 0; i < this.defectCodes.length; i++) {
                 if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
-                    this.defectCode = angular.merge({},this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                    this.defectCode = angular.merge({}, this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
                 }
             }
         }
@@ -850,7 +867,7 @@ class NcCreateController extends NonConformanceController {
         }
         this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
     }
-    
+
     validate(data) {
         let message = '';
         //JPC 4/10/16 ID#31953 reset validation state. 
@@ -869,7 +886,7 @@ class NcCreateController extends NonConformanceController {
                 message = message.concat(`You have not allocated ${data.serialMaster[i].serialNumber} to a letter yet.\n`);
                 this.validations.allocateDeallocate.invalid = true;
                 this.validations.allocateDeallocate.tooltip = "Please allocate remaining serial numbers to a Letter.";
-                this.focusId = "allocateDeallocate"; 
+                this.focusId = "allocateDeallocate";
             }
         }
         let sumLineQty = 0;
@@ -877,77 +894,77 @@ class NcCreateController extends NonConformanceController {
             sumLineQty += data.ncline[i].lineQty;
             if (this.validations.defectCode.required && !data.ncline[i].defectCode) {
                 message = message.concat(`Defect code is blank for letter ${data.ncline[i].ncLetter}\n`);
-                this.validations.defectCode.invalid = true; 
+                this.validations.defectCode.invalid = true;
                 this.validations.defectCode.tooltip = "Enter a Defect Code.";
                 this.focusId = "defectCode";
             }
             //JPC 4/9/16 ID#31953 only validate defect location based on nctype param. 
             if (this.validations.defectLocation.required && !data.ncline[i].defectLocation) {
                 message = message.concat(`Defect location is blank for letter ${data.ncline[i].ncLetter}\n`);
-                this.validations.defectLocation.invalid = true; 
+                this.validations.defectLocation.invalid = true;
                 this.validations.defectLocation.tooltip = "Enter a Defect Location.";
                 this.focusId = "defectLocation";
             }
             if (this.ncData.ncTypeObject.mustEnterNonconformDesc === "P" && !data.ncline[i].description) {
                 message = message.concat(`Nonconformance description is blank for letter ${data.ncline[i].ncLetter}\n`);
-                this.validations.ncDescription.invalid = true; 
+                this.validations.ncDescription.invalid = true;
                 this.validations.ncDescription.tooltip = "Enter a nonconformance description.";
                 this.focusId = "ncDescription";
-            } 
+            }
             if (this.isSerialized && data.ncline[i].serials.length < 1) {
                 message = message.concat(`You have not allocated any serials for letter ${data.ncline[i].ncLetter}\n`);
                 this.validations.allocateDeallocate.invalid = true;
                 this.validations.allocateDeallocate.tooltip = "Please allocate a serial number to this Letter.";
-                this.focusId = "allocateDeallocate"; 
+                this.focusId = "allocateDeallocate";
             }
             if (this.validations.defectQty.required && (data.ncline[i].defectQty < data.ncline[i].lineQty)) {
-                message = message.concat(`Defect Quantity must be greater than or equal to Quantity for letter ${data.ncline[i].ncLetter}\n`);                
-                this.validations.defectQty.invalid = true; 
+                message = message.concat(`Defect Quantity must be greater than or equal to Quantity for letter ${data.ncline[i].ncLetter}\n`);
+                this.validations.defectQty.invalid = true;
                 this.validations.defectQty.tooltip = "Enter a Defect Quantity.";
                 this.focusId = "defectQty";
             }
             if (!this.isSerialized) {
                 if (data.ncline[i].lineQty <= 0) {
-                    message = message.concat(`Quantity must be greater than zero for letter ${data.ncline[i].ncLetter}\n`);                                    
-                    this.validations.lineQty.invalid = true; 
+                    message = message.concat(`Quantity must be greater than zero for letter ${data.ncline[i].ncLetter}\n`);
+                    this.validations.lineQty.invalid = true;
                     this.validations.lineQty.tooltip = "Enter a Quantity.";
                     this.focusId = "lineQty";
-                }    
+                }
                 if (data.ncline[i].lineQty > this.ncData.ncQtyNc) {
-                    message = message.concat(`Quantity must be equal to or less than the quantity Nonconforming (${data.ncQtyNc}) for letter ${data.ncline[i].ncLetter}\n`);                                    
-                    this.validations.lineQty.invalid = true; 
+                    message = message.concat(`Quantity must be equal to or less than the quantity Nonconforming (${data.ncQtyNc}) for letter ${data.ncline[i].ncLetter}\n`);
+                    this.validations.lineQty.invalid = true;
                     this.validations.lineQty.tooltip = "Enter a Quantity.";
                     this.focusId = "lineQty";
-                }    
-            } 
+                }
+            }
         }
         if (sumLineQty < this.ncData.ncQtyNc) {
-            message = message.concat(`The Sum Quantity of all the lettered line items (Item A, Item B, etc.) must be greater than or equal to the Quantity Nonconforming.\n`);                                                
-            this.validations.lineQty.invalid = true; 
+            message = message.concat(`The Sum Quantity of all the lettered line items (Item A, Item B, etc.) must be greater than or equal to the Quantity Nonconforming.\n`);
+            this.validations.lineQty.invalid = true;
             this.validations.lineQty.tooltip = "Enter a Quantity.";
             this.focusId = "lineQty";
         }
-        
+
         if (message != '') {
             this.userMessage = message;
-            angular.element('#userMessage').modal('show');                            
+            angular.element('#userMessage').modal('show');
         }
         return message == '';
     }
     clickHideMessage() {
         angular.element('#userMessage').modal('hide');
         if (this.focusId) { //JPC 4/10/16 ID#31953 set focus for validation.        
-            $('#'+this.focusId).focus();
+            $('#' + this.focusId).focus();
             this.focusId = "";
         }
-    }    
+    }
     //mob 3/31/16 #32187
     clickNavBackMessage() {
         angular.element('#navBackMessage').modal('hide');
-        setTimeout(()=>{
-           this.navBack();
+        setTimeout(() => {
+            this.navBack();
         }, 400);
-    }    
+    }
     //JPC 3/7/16 ID#31955 Setup standard disp grid
     getStandardDispGridConfig(useFctryStdDsp) {
         let useFactoryCode = useFctryStdDsp === 'T';
@@ -956,23 +973,23 @@ class NcCreateController extends NonConformanceController {
                 dataSource: 'vm.standardDispData'
             },
             columns: [
-            {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Factory Code',
-                dataField: 'factoryCode',
-                visible: useFactoryCode             
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Description',
-                dataField: 'shortDesc'
-            }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Business Unit',
-                dataField: 'businessUnit'
-            } ],
+                {
+                    alignment: "center",
+                    allowEditing: false,
+                    caption: 'Factory Code',
+                    dataField: 'factoryCode',
+                    visible: useFactoryCode
+                }, {
+                    alignment: "center",
+                    allowEditing: false,
+                    caption: 'Description',
+                    dataField: 'shortDesc'
+                }, {
+                    alignment: "center",
+                    allowEditing: false,
+                    caption: 'Business Unit',
+                    dataField: 'businessUnit'
+                }],
             allowColumnReordering: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
@@ -980,9 +997,9 @@ class NcCreateController extends NonConformanceController {
                 mode: 'cell',
                 allowUpdating: false
             },
-            paging: {pageSize: 3},
+            paging: { pageSize: 3 },
             wordWrapEnabled: true,
-            selection: {mode: 'single'},
+            selection: { mode: 'single' },
             stateStoring: {
                 enabled: true,
                 savingTimeout: 5000,
@@ -991,50 +1008,50 @@ class NcCreateController extends NonConformanceController {
                     return this.dataService.getGridLayout(super.getUser(), 'ncstandarddispgrid');
                 },
                 customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ncstandarddispgrid',e)                    ;
+                    return this.dataService.setGridLayout(super.getUser(), 'ncstandarddispgrid', e);
                 }
             },
             onSelectionChanged: (e) => {
-                if(angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                     this.getStandardDispMemo(e.selectedRowsData[0]);
                 }
             }
         };
         return gridConfig;
-    }    
+    }
     //JPC 3/7/16 ID#31955 get standard disp memo on row change in the modal
     getStandardDispMemo(selectedRowData) {
         $log.info('ncCreateController::getIpStandardDispMemo()', angular.toJson(selectedRowData));
 
         this.ncCreateService.getStandardDispMemo(selectedRowData).then(data => {
-           this.standardDispModalValue = (data.text ? data.text : '');
+            this.standardDispModalValue = (data.text ? data.text : '');
         });
 
         this.standardDispAttachSettings.attachmentGrp = selectedRowData.attachmentGrp ? selectedRowData.attachmentGrp : 0;
     }
     //JPC 3/7/16 ID#31955  Append standard disp text and attachments to the NC
-    appendStandardDispModalValue(){  
+    appendStandardDispModalValue() {
         this.ncLineItem.description = (this.ncLineItem.description ? this.ncLineItem.description : '') + '\n' + (this.standardDispModalValue ? this.standardDispModalValue : '');
         // if(this.isRowUpdated === false){
         //     this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
         // };
-        
+
         if (this.standardDispAttachSettings.attachmentGrp != 0) {
             var copyAttachmentsDTO = {
                 copyFromAttachmentDTO: {},
                 copyToAttachmentDTO: {}
             };
-            
+
             copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardDispAttachSettings.moduleType;
             copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispAttachSettings.businessUnit;
             copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispAttachSettings.attachmentGrp;
-            
+
             copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.descriptionAttachSettings.moduleType;
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.descriptionAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.descriptionAttachSettings.attachmentGrp;
-            
+
             this.dataService.copyAttachments(copyAttachmentsDTO)
                 .then(result => {
                     this.saveDescriptionAttach(result.data);
@@ -1043,26 +1060,26 @@ class NcCreateController extends NonConformanceController {
         }
     }
     //JPC 3/7/16 ID#31955 when the user presses cancel on the standard disp modal
-    clearStandardDispModalValue(){
-        this.standardDispModalValue=null;
-    }    
+    clearStandardDispModalValue() {
+        this.standardDispModalValue = null;
+    }
     //JPC 3/7/16 ID#31955 called by activate to get the standard disp data one time.    
-    getStandardDispGridAndData(){
+    getStandardDispGridAndData() {
         $log.info('ncCreateController::getStandardDispGridAndData()');
         $log.info('ncTypeObject.useFctryStdDsp & ncFactoryCode: ', this.ncData.ncTypeObject.useFctryStdDsp, this.ncData.ncFactoryCode);
         return this.ncCreateService.getStandardDispData(this.ncData.ncTypeObject.useFctryStdDsp === 'T', this.ncData.ncFactoryCode).then(data => {
             $log.info('getStandardDispData():', data);
-            if(angular.isObject(data.standardDisp)) {
+            if (angular.isObject(data.standardDisp)) {
                 this.standardDispData = data.standardDisp;
                 this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
             }
         });
     }
-	//JPC 3/8/16 ID#31954 lookup Defect Code description
+    //JPC 3/8/16 ID#31954 lookup Defect Code description
     updateDefectCodeFromSelect() {
         $log.info("defect code", this.defectCode.defectCodes);
         let defectDesc = "";
-        for(let i=0; i<this.defectCodes.length; i++) {
+        for (let i = 0; i < this.defectCodes.length; i++) {
             if (this.defectCodes[i].defectCodes === this.defectCode.defectCodes) {
                 defectDesc = this.defectCodes[i].defLongDesc;
                 break;
@@ -1073,7 +1090,7 @@ class NcCreateController extends NonConformanceController {
     //JPC 4/10/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
     setupRedborders() {
         let canEdit = !this.recordIsViewOnly;
-        
+
         this.validations.lineQty.required = !this.isSerialized && canEdit;
 
         this.validations.defectQty.required = this.ncData.ncTypeObject.forceDefectQty === "T" && canEdit;
@@ -1086,8 +1103,8 @@ class NcCreateController extends NonConformanceController {
 
         r = this.ncData.ncTypeObject.mustEnterNonconformDesc != "N";
         this.validations.ncDescription.requried = r && canEdit;
-        
-        this.validations.referenceDesignator.required = this.ncData.ncTypeObject.forceReferenceDesig === "T" && canEdit; 
+
+        this.validations.referenceDesignator.required = this.ncData.ncTypeObject.forceReferenceDesig === "T" && canEdit;
 
         this.validations.allocateDeallocate.required = this.isSerialized && canEdit && this.ncSerial.length > 1;
     }
@@ -1097,8 +1114,8 @@ class NcCreateController extends NonConformanceController {
             "ncQty": this.NumberOfSerials,
             "allowDenyMap": this.hostData.allowDenyMap
         };
-        return this.ncCreateService.getAvailableNcTypes(ncRequestDTO);        
-    } 
+        return this.ncCreateService.getAvailableNcTypes(ncRequestDTO);
+    }
     renderNcTypeSelectGrid() {
 
         var gridConfig = {
@@ -1113,43 +1130,43 @@ class NcCreateController extends NonConformanceController {
                 mode: 'cell',
                 allowUpdating: false
             },
-            paging: {pageSize: 5},
+            paging: { pageSize: 5 },
             wordWrapEnabled: true,
-            selection: {mode: 'single'}
+            selection: { mode: 'single' }
         };
         return gridConfig;
-    } 
-    promptForNcType(){
+    }
+    promptForNcType() {
         $log.info('NcCreateController::promptForNcType()');
-        
+
         this.ncTypeSelectGridConfiguration = this.renderNcTypeSelectGrid();
-        setTimeout(()=>{
-            $("#NcTypeSelectGridContainer").dxDataGrid('instance').selectRowsByIndexes(0);  
-        }, 250); 
+        setTimeout(() => {
+            $("#NcTypeSelectGridContainer").dxDataGrid('instance').selectRowsByIndexes(0);
+        }, 250);
         angular.element('#NcTypeSelect').modal('show');
     }
     ncTypeSelectOKClick() {
         let rows = $('#NcTypeSelectGridContainer').dxDataGrid('instance').getSelectedRowsData();
         let currentRow = rows[0];
         this.ncData.ncType = currentRow.ncTypeCode;
-        if (this.fromTestInspectCreate){
+        if (this.fromTestInspectCreate) {
             // Use this ro remove a partial modal window blocking the ability to edit the ncCreate page.
             $('.modal-backdrop').remove();
         }
         if (this.createFromLinked) {
             this.createNCDataFromLinked(this.ncData);
         } else if (this.fromNCSerial || this.fromNcQtySelect) {
-            this.createNCData(this.ncData);     
+            this.createNCData(this.ncData);
         }
     }
-    
+
     ncTypeSelectCancelClick() {
         $log.info("createNcTypeSelectCancelClick");
         angular.element('#NcTypeSelect').modal('hide');
-        setTimeout(()=>{
-            this.navBack();        
+        setTimeout(() => {
+            this.navBack();
         }, 250);
-    }  
+    }
 }
 
 export default NcCreateController;

@@ -8,6 +8,7 @@ class NonconformanceDomain {
         NC.set(this, {});
     }
     clear() {
+        NC.set(this, {});
         this.setNcCreateObj(null);
         this.setNonconformCloseResponseDto(null);
         this.setNonconformanceListDto(null);

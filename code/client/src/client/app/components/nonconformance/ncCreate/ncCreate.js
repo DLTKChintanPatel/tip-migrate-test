@@ -25,7 +25,8 @@ let ncCreateModule = angular.module('ncCreate', [
                     nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
                     ncSerial: [],
                     ipStateData: null,    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
-                    fromState: null
+                    fromState: null,
+                    readOnly: false
                 }
             });
     })

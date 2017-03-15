@@ -892,7 +892,7 @@ class IpinspectiondetailController extends IpInspectionController {
         
         this.ipInspection.clearIPdata();  //Clear domain data when navigating back to caller.
 
-        if (this.fromState === 'app.ipinspection.ipinspectionlist') {
+        if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
             this.$state.go('app.ipinspection.ipinspectionlist', { data: this.entryStateParameters });
         } else {
             this.$state.go(this.fromState);
@@ -2322,7 +2322,21 @@ class IpinspectiondetailController extends IpInspectionController {
 
     getGridAndData() {
         $log.info('ip details getData()');
-        return this.ipDetailService.getIpInspectionDetails(this.$stateParams.data)
+
+        let domainData = this.ipInspection.getIpData(); 
+        if (domainData.ipsn) {
+            this.fromState = domainData.fromState;
+            this.readOnly = domainData.readOnly;
+        } else {
+            this.fromState = this.$stateParams.fromState;
+            this.readOnly = this.$stateParams.readOnly;
+            // this.data.fromState = this.fromState;
+            // this.data.readOnly = this.readOnly;
+            this.ipInspection.addIpData({fromState: this.fromState, readOnly: this.readOnly});
+        }        
+
+        const params = angular.merge({}, this.$stateParams.data, {lockRecord: !this.readOnly});
+        return this.ipDetailService.getIpInspectionDetails(params)
             .then(data => {
                 this.recordIsLocked = false;
                 $log.info(`Message type received from server is : ${data.messageType}`);
@@ -2358,19 +2372,8 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.saveInspectionRowRequestDTO.inspBy = data.loginId;
 
                 this.data = data;
+                this.ipInspection.addIpData(this.data);
                 $log.info("Received IP Record data:", data);
-
-                let domainData = this.ipInspection.getIpData(); 
-                if (domainData.ipsn) {
-                    this.fromState = domainData.fromState;
-                    this.readOnly = domainData.readOnly;
-                } else {
-                    this.fromState = this.$stateParams.fromState;
-                    this.readOnly = this.$stateParams.readOnly;
-                    this.data.fromState = this.fromState;
-                    this.data.readOnly = this.readOnly;
-                    this.ipInspection.addIpData(this.data);
-                }
 
                 this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F"));
                 if (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F")) {

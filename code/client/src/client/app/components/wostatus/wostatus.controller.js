@@ -437,7 +437,7 @@ class WostatusController extends ComponentController {
                 break;
             case 'wd':
                 if (row.activateDispositionManager == 'T') {
-                    this.navigateToDispositionManager(row, null, false, null, null);
+                    this.navigateToDispositionManager(row, null, false, null, 'app.wostatus', this.repairOrderView);
                 } else {
                     $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
                     const message = "Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation. The status is WD.";
@@ -450,25 +450,26 @@ class WostatusController extends ComponentController {
                 break;
         }
     }
-    navigateToDispositionManager(row, ncData, fromIP, ipStateData, fromState) {
+    navigateToDispositionManager(row, ncData, fromIP, ipStateData, fromState, readOnly) {
         var param = {
             nonconformanceListDto: row,
             ncData: ncData,
             linkFromIP: fromIP,
             ipStateData: ipStateData,
-            fromState: fromState
+            fromState: fromState,
+            readOnly: readOnly
         };
-        $log.info('navigateToDispositionManager', [row, ncData, fromIP, ipStateData, fromState]);
+        $log.info('navigateToDispositionManager', [row, ncData, fromIP, ipStateData, fromState, readOnly]);
         this.$state.go('app.nonconformance.ncdispositionmanager', param);
     }
     navToNCCreate(row) {
-        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null, fromState: 'app.wostatus' };
+        var params = { ncCreateObj: null, nonconformanceListDto: row, ncSerial: null, fromState: 'app.wostatus', readOnly: this.repairOrderView };
         $log.info('navigateToNCCreate', params);
         this.$state.go('app.nonconformance.nccreate', params);
     }
     navToNCClosure(row) {
         $log.info('navigateToNCClose', row);
-        this.$state.go('app.nonconformance.ncclosure', { nonconformanceListDto: row, taskPlanComplete: null });
+        this.$state.go('app.nonconformance.ncclosure', { nonconformanceListDto: row, taskPlanComplete: null, closureComments: null, originalClosureComments: null, readOnly: this.repairOrderView });
     }
     clickTraceableConfig(row) {
         let params = {
@@ -479,6 +480,7 @@ class WostatusController extends ComponentController {
         }
         params = this.setQueryParms(params);
         params.fromState = 'app.wostatus';
+        params.readOnly = this.repairOrderView;
         $log.info('navigateToTCDetail', params);
         this.$state.go('app.traceableconfiguration.tcdetail', { data: params });
     }

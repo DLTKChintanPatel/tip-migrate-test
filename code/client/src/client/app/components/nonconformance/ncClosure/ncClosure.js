@@ -10,19 +10,21 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
 let ncClosureModule = angular.module('ncClosure', [
-        'ui.router', 'ui.bootstrap'
-    ])
+    'ui.router', 'ui.bootstrap'
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.nonconformance.ncclosure', {
                 url: '/ncclosure',
-                params: { 
-                    nonconformanceListDto: null, 
+                params: {
+                    nonconformanceListDto: null,
                     taskPlanComplete: null,
-                    closureComments: null, 
-                    originalClosureComments: null },
+                    closureComments: null,
+                    originalClosureComments: null,
+                    readOnly: false
+                },
                 template: '<ncclosure></ncclosure>'
             });
     })

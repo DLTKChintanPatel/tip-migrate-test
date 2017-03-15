@@ -23,7 +23,7 @@ import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransfe
 import NonconformCloseSaveRequestDto from '../../../common/dataservice/dataTransferObject/nonconformCloseSaveRequestDto';
 
 class NcClosureController extends NonConformanceController {
-    constructor(dataService, $state, $q, domain, ncClosureService, $scope) {
+    constructor(dataService, $state, $q, domain, ncClosureService, $scope, $stateParams) {
         super('ncclosure', dataService, $state, $q, $scope);
         this.domain = domain;
         this.domain.dumpToLog();
@@ -39,8 +39,8 @@ class NcClosureController extends NonConformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        
-       this.dispositionAttachSettings = {
+
+        this.dispositionAttachSettings = {
             isViewOnly: true,
             moduleType: "NC",
             canInsertAttachment: false,
@@ -51,8 +51,8 @@ class NcClosureController extends NonConformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        
-       this.closureAttachSettings = {
+
+        this.closureAttachSettings = {
             isViewOnly: true,
             moduleType: "NC",
             canInsertAttachment: false,
@@ -63,21 +63,24 @@ class NcClosureController extends NonConformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        
+
         this.closureAttachDirty = false;
-        
+
         this.ncClosureService = ncClosureService;
 
         this.taskPlanComplete = $state.params.taskPlanComplete;
-        
-        this.recordIsViewOnly = false; 
+
+        this.recordIsViewOnly = false;
         this.isDmActive = false;
 
         //mob 7/14/16 #32597: Use the domain object to hold the original location of the page it came from.
         if (!this.domain.fromWOStatus) {
-            this.fromWOStatus = $state.previousState.name === 'app.wostatus';  //JPC 3/10/16 ID#31994 
+            this.fromWOStatus = $state.previousState.name === 'app.wostatus';
             this.domain.setFromWOStatus(this.fromWOStatus);
+            this.recordIsViewOnly = $stateParams.readOnly;
+            this.domain.getNcData().readOnly = this.recordIsViewOnly;
         } else {
+            this.recordIsViewOnly = this.domain.getNcData().readOnly;
             if ($state.previousState.name === 'app.nonconformance.ncList') {
                 this.fromWOStatus = false;
                 this.domain.setFromWOStatus(this.fromWOStatus);
@@ -86,11 +89,9 @@ class NcClosureController extends NonConformanceController {
             }
         }
 
-        
-
         // if an ncList is passed in than shove that into the domain
         if ($state.params.nonconformanceListDto) {
-            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);      
+            this.domain.setNonconformanceListDto($state.params.nonconformanceListDto);
         }
         if (!this.taskPlanComplete) {
             // TODO determine if this should get pushed into the domain
@@ -100,7 +101,7 @@ class NcClosureController extends NonConformanceController {
             $log.error("ncList is missing from the state params. Can't load page");
             this.navigateToList();
         }
-        if(this.domain.nonconformanceListDto.activateDispositionManager == 'T'){
+        if (this.domain.nonconformanceListDto.activateDispositionManager == 'T') {
             this.isDmActive = true;
         }
 
@@ -145,7 +146,7 @@ class NcClosureController extends NonConformanceController {
         this.isTaskPlanHidden = false;
         this.isReassignDisabled = false;
         this.isSerialized = false;
-        
+
         //JPC 4/11/16 ID#31953 red-borders
         this.focusId = "";
         this.validations = {
@@ -154,7 +155,7 @@ class NcClosureController extends NonConformanceController {
                 invalid: false,
                 tooltip: ""
             }
-        }        
+        }
 
         var nonconformCloseRequestDto = new NonconformCloseRequestDto();
 
@@ -165,49 +166,53 @@ class NcClosureController extends NonConformanceController {
         nonconformCloseRequestDto.ncsn = this.domain.nonconformanceListDto.ncsn;
         nonconformCloseRequestDto.securityGroups = this.userData.securityGroups;
 
-        this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto)
-            .then(response => {
-                if (response.message) {
-                    this.userMessage = response.message;
-                    angular.element('#userMessage').modal('show');
-                }               
-                
-                this.domain.setNonconformCloseResponseDto(response);                
-                this.bindMainScreenData();
-                this.updateMemoFields();
-                $log.info('autoprocess check');
-                //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
-                //mwi 4/21/2016 #32403 - added isProcessButtonDisabled.  If the user is not allowed to click the button, we should not allow them to close the NC by completing the task plan.
-                if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan && !this.isProcessButtonDisabled) {
-                    //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
-                    $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
-                    this.clickProcess(true);
-                }
-                //var loginId = this.user.getLoginId();
-                //var data = this.domain.nonconformCloseResponseDto;
-                //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
-                //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
-                var request = new NonconformanceGetRequestDto();
-                request.ncsn = response.ncsn;  // this.domain.nonconformCloseResponseDto.ncsn;
-                request.ncnumber = response.ncnumber; //this.domain.nonconformanceListDto.ncnumber;
-                request.loginId = this.userData.loginId;
-                request.businessUnit = this.userData.businessUnit;
+        this.ncClosureService.nonconformanceClosureGet(nonconformCloseRequestDto).then(response => {
+            if (response.message) {
+                this.userMessage = response.message;
+                angular.element('#userMessage').modal('show');
+            }
 
-                return dataService.nonconformanceLock(request)
-                    .then(lockResponse => {
-                        $log.info('nonconformanceLock', lockResponse);
-                        this.recordIsViewOnly = !lockResponse.data.success;
-                        if (this.recordIsViewOnly)  
-                            this.closureAttachSettings.isViewOnly = true;
-                        if (lockResponse.data.success) {
-                            $log.info('nonconformanceLock success', lockResponse);
-                        } else {
-                            $log.error('nonconformanceLock error', lockResponse);
-                            this.userMessage = lockResponse.data.message;
-		                    angular.element('#userMessage').modal('show');
-                        }
-                    });
-            });
+            this.domain.setNonconformCloseResponseDto(response);
+            this.bindMainScreenData();
+            this.updateMemoFields();
+            $log.info('autoprocess check');
+            //When the user clicks the Task Plan button, completes the Tasks and navigates back to this screen, the Task Plan screen returns a value indicating if the Tasks were completed (e.x. taskPlanComplete = true).
+            //mwi 4/21/2016 #32403 - added isProcessButtonDisabled.  If the user is not allowed to click the button, we should not allow them to close the NC by completing the task plan.
+            if (this.taskPlanComplete && this.domain.nonconformCloseResponseDto.ncType.autoCloseAfterTaskPlan && !this.isProcessButtonDisabled) {
+                //If the task are completed and autoCloseAfterTaskPlan = 'T' then process the noconformance to close by executing the actions when the user presses the "Process" button.
+                $log.warn('The tasks are completed and autoCloseAfterTaskPlan = T. Processing the nonconformance to close by executing the actions when the user presses the Process button.');
+                this.clickProcess(true);
+            }
+            //var loginId = this.user.getLoginId();
+            //var data = this.domain.nonconformCloseResponseDto;
+            //Next Lock nonconformance record with the 'Nonconformances/Lock' server method.
+            //Get the ncsn value from NonconformCloseResponseDTO response and loginId and businessUnit from the current logged in user.
+            var request = new NonconformanceGetRequestDto();
+            request.ncsn = response.ncsn;  // this.domain.nonconformCloseResponseDto.ncsn;
+            request.ncnumber = response.ncnumber; //this.domain.nonconformanceListDto.ncnumber;
+            request.loginId = this.userData.loginId;
+            request.businessUnit = this.userData.businessUnit;
+
+            if (!this.recordIsViewOnly) {
+                return dataService.nonconformanceLock(request).then(lockResponse => {
+                    $log.info('nonconformanceLock', lockResponse);
+                    if (!lockResponse.data.success) {
+                        this.recordIsViewOnly = true;
+                        this.closureAttachSettings.isViewOnly = true;
+                    }
+                    if (lockResponse.data.success) {
+                        $log.info('nonconformanceLock success', lockResponse);
+                    } else {
+                        $log.error('nonconformanceLock error', lockResponse);
+                        this.userMessage = lockResponse.data.message;
+                        angular.element('#userMessage').modal('show');
+                    }
+                });
+            }
+        });
+
+        super.activate();
+        //End of constructor.
 
         this.bindMainScreenData = () => {
             $log.info('bindMainScreenData');
@@ -219,9 +224,9 @@ class NcClosureController extends NonConformanceController {
             this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
 
             this.setupAttachBars(this.dispositionAttachSettings);
-            this.setupAttachBars(this.closureAttachSettings);            
+            this.setupAttachBars(this.closureAttachSettings);
             this.setupAttachBars(this.descriptionAttachSettings);
-            
+
             if (this.domain.nonconformCloseResponseDto.ncLineLetters.length > 0) {
                 this.lineLetters = this.domain.nonconformCloseResponseDto.ncLineLetters;
                 this.currentLineLetterIndex = 0;
@@ -245,8 +250,8 @@ class NcClosureController extends NonConformanceController {
             }
 
             //The Closure Comments text area is editable
-            //  if ncStatus = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
-            if (this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
+            //  if nc is not view onlync and Status = 'WCL' and NcTypeRec.restrictCls = 'F' and the ncWhoResp value is in the secApprGroups list.
+            if (!this.recordIsViewOnly && this.domain.nonconformCloseResponseDto.ncStatus.toLowerCase() === 'wcl'
                 && this.domain.nonconformCloseResponseDto.ncType.restrictCls.toLowerCase() === 'f') {
                 $log.info('The Closure Comments text area is editable');
                 this.isClosureCommentsReadonly = false;
@@ -300,14 +305,14 @@ class NcClosureController extends NonConformanceController {
                     this.navigateToHeader();
                 });
         };
-        
+
         this.saveClosureAttachments = (attachmentGrp) => {
             this.currentLineLetter.attachmentGrp = attachmentGrp;
             this.closureAttachDirty = true;
             this.saveNonconformance()
                 .then(response => {
-                    this.closureAttachDirty = false;        
-                });       
+                    this.closureAttachDirty = false;
+                });
         };
 
         this.saveNonconformance = (cleanup) => {
@@ -340,21 +345,21 @@ class NcClosureController extends NonConformanceController {
                         if (response.data.errorMessage) {
                             $log.error('nonconformanceClosureSave', response);
                             this.userMessage = `Error message: ${response.data.errorMessage}`;
-                            angular.element('#userMessage').modal('show');                            
+                            angular.element('#userMessage').modal('show');
                             return deferred.resolve(false);
                         }
                         // As a bonus feature, sometimes the error message is in the message property!
                         if (response.data.message) {
                             $log.error('nonconformanceClosureSave', response);
                             this.userMessage = `Error message: ${response.data.message}`;
-                            angular.element('#userMessage').modal('show');                            
+                            angular.element('#userMessage').modal('show');
                             return deferred.resolve(false);
                         }
                         this.ncWhoRespIsDirty = false;
 
                         if (response.data && angular.isDefined(response.data.closeMtsn) && response.data.revision) {
                             this.currentLineLetter.revision = response.data.revision;
-                            this.currentLineLetter.closeMtsn = response.data.closeMtsn;                            
+                            this.currentLineLetter.closeMtsn = response.data.closeMtsn;
                             deferred.resolve(true);
                         } else {
                             $log.error('Success was false but there was no error. This is something to look into...', response);
@@ -370,31 +375,34 @@ class NcClosureController extends NonConformanceController {
 
         this.clickSave = () => {
             $log.info('click Save');
-
-            this.saveNonconformance()
-                .then(isSaved => {
-
+            if (!this.recordIsViewOnly) {
+                this.saveNonconformance().then(isSaved => {
                     //  Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
                     if (isSaved) {
-                        this.unlock()
-                            .then(unlockResponse => {
-                                if (unlockResponse.data.success) {
-                                    if(this.fromWOStatus) {  //JPC 3/10/16 ID#31994 
-                                        this.navigateBacktoWOStatus();            
-                                    } else {           
-                                        this.navigateToList();
-                                    }
-                                } else {
-                                    $log.error(unlockResponse.data.message);
-                                }
-                            });
+                        this.unlock().then(unlockResponse => {
+                            if (unlockResponse.data.success) {
+                                this.navBack();
+                            } else {
+                                $log.error(unlockResponse.data.message);
+                            }
+                        });
                     } else {
-                        // if it didn't save then...
-                        // reset to dto? who knows.
+                        $log.error("clickSave: NC Failed to save.");
                     }
                 });
+            } else {  //readonly so just nav back. 
+                this.navBack();
+            }
         };
+        this.navBack = () => {
+            this.domain.clear();  //Clear domain when navigating back to caller. 
 
+            if (this.fromWOStatus) {  
+                this.navigateBacktoWOStatus();
+            } else {
+                this.navigateToList();
+            }
+        };
         this.processNonconformance = () => {
             //  When the user presses the "Process" button,
             //  call the ProcessToClose server method.
@@ -434,29 +442,29 @@ class NcClosureController extends NonConformanceController {
 
         this.clickProcess = (taskPlanComplete) => {
             $log.info('clickProcess');
-            
+
             //JPC 4/11/16 ID#31953 reset validation state. 
             for (var obj in this.validations) {
                 this.validations[obj].invalid = false;
                 this.validations[obj].tooltip = "";
             };
             this.userMessage = "";
-            
-            this.lineLetters.forEach(line =>{
+
+            this.lineLetters.forEach(line => {
                 if (this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N") {
                     let fail = false;
                     if (!taskPlanComplete && (line.ncLetter + line.lineNumber) === this.letterCurrent) {  //If coming back from Task Plan and it's completed, the closure memo may not have loaded yet. 
                         if (!this.closureComments) {
                             fail = true;
-                        }     
+                        }
                     } else {
                         if (line.closeMtsn <= 0) {
                             fail = true;
                         }
                     }
                     if (fail) {
-                        this.validations.closureComments.invalid = true; 
-                        this.focusId = "closureComments";                        
+                        this.validations.closureComments.invalid = true;
+                        this.focusId = "closureComments";
                         if (this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment === "M") {
                             this.validations.closureComments.tooltip = "Missing closure comment";
                             this.userMessage = "Warning: A closure comment is missing for letter ".concat(line.ncLetter).concat(line.lineNumber).concat(" \n");
@@ -464,39 +472,35 @@ class NcClosureController extends NonConformanceController {
                             this.validations.closureComments.tooltip = "A closure comment is required";
                             this.userMessage = "A closure comment is required for letter ".concat(line.ncLetter).concat(line.lineNumber).concat(" \n");
                         }
-                    }    
-                }                
+                    }
+                }
             });
-                    
+
             var totalPhysicalQty = 0;
-            
-            this.lineLetters.forEach(line =>{
-                totalPhysicalQty += line.physicalQty;                    
+
+            this.lineLetters.forEach(line => {
+                totalPhysicalQty += line.physicalQty;
             });
-            
+
             // for (var line in this.lineLetters) {
             //     totalPhysicalQty = line.physicalQty;    
             // }
-            
+
             if (totalPhysicalQty != this.ncQtyNc) {
                 this.userMessage = "Total closure quantity must be equal to quantity nonconforming.";
             }
             if (this.userMessage) {
-                angular.element('#userMessage').modal('show');                     
-                return;                    
+                angular.element('#userMessage').modal('show');
+                return;
             }
-            
+
             this.processNonconformance().then(response => {
                 $log.info('NonconformanceClosureProcessToClose response: ', response);
                 if (response.data.success && response.data.success.toLowerCase() === 't') {
                     // If success = 'T' then, Unlock the nonconformance before navigating back to the Nonconformance Status list screen.
                     this.unlock().then(response => {
                         if (response.data.success) {
-                            if(this.fromWOStatus) {  //JPC 3/10/16 ID#31994 
-                                this.navigateBacktoWOStatus();            
-                            } else {                             
-                                this.navigateToList();
-                            }
+                            this.navBack();
                         } else {
                             const message = 'Failed to unlock nonconformance.';
                             $log.error(message, response);
@@ -513,7 +517,7 @@ class NcClosureController extends NonConformanceController {
                         message = response.data.message;
                     }
                     this.userMessage = `Error Message from server: ${message}`;
-                    angular.element('#userMessage').modal('show');                            
+                    angular.element('#userMessage').modal('show');
                 }
             });
         };
@@ -602,10 +606,10 @@ class NcClosureController extends NonConformanceController {
             this.descriptionAttachSettings.attachmentGrp = this.currentLineLetter.nclineAttachmentGrp;
             this.dispQty = this.currentLineLetter.dispQty;
             this.currentLineLetterSerials = this.currentLineLetter.serialNumbers;
-            
+
             //Hide the "Task Plan" button if detailTaskPlanReq = 'F' 
             // TODO this needs to be updated when the nc line letter changes
-            if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f' ) {
+            if (this.currentLineLetter.detailTaskPlanReq.toLowerCase() === 'f') {
                 $log.info("Hide the 'Task Plan' button if detailTaskPlanReq = 'F'", [this.currentLineLetter.detailTaskPlanReq.toLowerCase()]);
                 this.isTaskPlanHidden = true;
             } else {
@@ -615,7 +619,7 @@ class NcClosureController extends NonConformanceController {
             this.updateMemoFields();
         };
 
-        this.goToDispositionManager = () =>{
+        this.goToDispositionManager = () => {
             this.navigateToDispositionManager($state.params.nonconformanceListDto, null, false, null, null);
         }
 
@@ -665,28 +669,26 @@ class NcClosureController extends NonConformanceController {
                 });
         };
         this.clickHideMessage = () => {
-            angular.element('#userMessage').modal('hide');   
+            angular.element('#userMessage').modal('hide');
             if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
-                $('#'+this.focusId).focus();
+                $('#' + this.focusId).focus();
                 this.focusId = "";
             }
-        }  
+        }
         //JPC 4/11/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
         this.setupRedborders = () => {
-            let canEdit = !this.recordIsViewOnly; 
-            
+            let canEdit = !this.recordIsViewOnly;
+
             let r = this.domain.nonconformCloseResponseDto.ncType.mustEnterClosureComment != "N";
             this.validations.closureComments.required = r && canEdit;
-        }          
-       
-        super.activate();
+        }
     }
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (eventType === "messageHandler") {
             super.cleanup();
-            this.clickSave(false);                        
+            this.clickSave(false);
         }
         if (eventType === "unloadHandler") {
             if (this.dispositionAttachSettings.viewingDoc || this.closureAttachSettings.viewingDoc || this.descriptionAttachSettings.viewingDoc) {
@@ -700,8 +702,8 @@ class NcClosureController extends NonConformanceController {
                 //There can be only one call to the server, so the unlock and logout will be done with the saveNonconformance call.
                 this.saveNonconformance(true);  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
                 doLogout = false;
-            }               
-        }        
+            }
+        }
         return doLogout;
     }
 }

@@ -12,7 +12,8 @@
                 <button class="btn" ng-disabled="vm.recordIsViewOnly" ng-click="vm.clickReassign()">Reassign</button>
             </div>
             <button class="btn" ng-click="vm.clickShowHeader()">Show Header</button>
-            <button class="btn" ng-click="vm.clickSave()">Save</button>
+            <button class="btn" ng-hide="vm.recordIsViewOnly" ng-click="vm.clickSave()">Save</button>
+            <button class="btn" ng-show="vm.recordIsViewOnly" ng-click="vm.clickSave()">Back</button>
             <button class="btn" ng-disabled="vm.recordIsViewOnly" ng-click="vm.clickProcess()">Process</button>
         </div>
     </div>
@@ -88,7 +89,8 @@
                     <div class="form-group">
                         <label class="control-label text-right" ng-class="{'invalid-label': vm.validations.defectCode.invalid}">Defect Code</label>
                         <!--<select class="form-control input-sm" ng-model="vm.defectCode" ng-options="n.defectCodes for n in vm.defectCodes" ng-disabled="vm.recordIsViewOnly"></select>-->
-                        <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
+                        <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" 
+                            ng-disabled="vm.recordIsViewOnly" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
                         <input type="text" class="form-control input-sm" id="" readonly ng-model="vm.defectCode.defLongDesc" style="width: 329px;">

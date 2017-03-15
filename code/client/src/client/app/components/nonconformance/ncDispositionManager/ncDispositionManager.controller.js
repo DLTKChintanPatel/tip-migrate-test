@@ -97,13 +97,19 @@ class NcDispositionManagerController extends NonConformanceController {
         this.ncDispositionManagerData = {};
 
         this.isRowUpdated = false;
+
+        this.recordIsViewOnly = $stateParams.readOnly;  //default is false
+        this.ipStateData = $stateParams.ipStateData;
+        this.fromIP = $stateParams.linkFromIP;
+        this.fromState = $stateParams.fromState;  //If fromState is null then it DispMan will nav back to ncList.
+
         if($state.previousState.name == 'app.nonconformance.ncclosure'){
             this.recordIsViewOnly = true;
-            this.isNcClosureButtonVisible =  true;
+            this.isNcClosureButtonVisible = true;
         }
         if ($state.params.nonconformanceListDto) {
             this.ncParam = $stateParams.nonconformanceListDto;
-            console.log("this.ncParams",this.ncParam);
+            $log.info("this.ncParams",this.ncParam);
             this.ncnumber = this.ncParam.ncnumber || '';
             this.ncStatus = this.ncParam.ncStatus;
             this.ncsn = this.ncParam.ncsn || 0;
@@ -115,9 +121,10 @@ class NcDispositionManagerController extends NonConformanceController {
             nonconformanceGetRequestDto.ncsn = this.ncsn;
             nonconformanceGetRequestDto.ncnumber = this.ncnumber;
             this.getNCData({
-                "businessUnit": this.userData.businessUnit,
-                "loginId": this.userData.loginId,
-                "ncnumber": this.ncnumber
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                ncnumber: this.ncnumber,
+                lockRecord: !this.recordIsViewOnly  //don't lock if we are in view only mode.
             }).then(data => {
                 this.isLoaded = true;
                 this.getDispositionManagerData(nonconformanceGetRequestDto);
@@ -136,7 +143,6 @@ class NcDispositionManagerController extends NonConformanceController {
             this.ncStatus = this.ncData.ncStatus;
             this.ncsn = this.ncData.ncsn;
             this.serialNumber = this.ncData.serialMaster[0].serialNumber;
-            this.recordIsViewOnly = false;
             var nonconformanceGetRequestDto = new NonconformanceGetRequestDto();
 
             nonconformanceGetRequestDto.businessUnit = this.userData.businessUnit;
@@ -156,10 +162,6 @@ class NcDispositionManagerController extends NonConformanceController {
             $log.error("ncList and ncData are missing from the state params. Can't load page");
             this.navigateToList();
         }
-
-        this.fromIP = $stateParams.linkFromIP;
-        this.fromState = $stateParams.fromState;
-        this.ipStateData = $stateParams.ipStateData;
 
         this.ncDescriptionMemoIsReadOnly = true;
         this.actionNeededMemoIsReadOnly = true;
@@ -571,12 +573,14 @@ class NcDispositionManagerController extends NonConformanceController {
     }
 
     updateMemoFields(data) {
-        this.ncDescriptionMemoIsReadOnly = data.ncLine.length != 1;
+        this.ncDescriptionMemoIsReadOnly = data.ncLine.length != 1 || this.recordIsViewOnly;
         this.ncDescriptionAttachSettings.isViewOnly = this.ncDescriptionMemoIsReadOnly;
-        this.actionNeededMemoIsReadOnly = ((data.ncLine.length == 1) ||
+        this.actionNeededMemoIsReadOnly = 
+            this.recordIsViewOnly ||
+            (data.ncLine.length == 1) ||
             (data.taskCode == "A" && data.actionCompleteBool) ||
             (data.taskCode == "I" && data.inspectionCompleteBool) ||
-            (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool));
+            (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool);
         this.actionNeededAttachSettings.isViewOnly = this.actionNeededMemoIsReadOnly;
         this.actionTakenMemoIsReadOnly = this.actionNeededMemoIsReadOnly;
         this.actionTakenAttachSettings.isViewOnly = this.actionTakenMemoIsReadOnly;
@@ -850,27 +854,31 @@ class NcDispositionManagerController extends NonConformanceController {
 
     saveButtonClick() {
         $log.info('saveButtonClick');
-        if ((this.isRowUpdated)
-            || (this.originalActionNeededMemo !== this.actionNeededMemo)
-            || (this.originalActionTakenMemo !== this.actionTakenMemo)
-            || (this.originalncDescriptionMemo !== this.ncDescription)) {
-            if (angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].ncLine.length == 1) {
-                this.saveNcLine(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0])
-                    .then(data => {
-                        this.unlockNC();
-                        this.navBack();
-
-                    })
-            } else {
-                this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0])
-                    .then(data => {
-                        this.unlockNC();
-                        this.navBack();
-                    });
-            }
+        if (this.recordIsViewOnly) {  //no need to save or lock if in view only mode.
+            this.navBack();    
         } else {
-            this.unlockNC();
-            this.navBack();
+            if ((this.isRowUpdated)
+                || (this.originalActionNeededMemo !== this.actionNeededMemo)
+                || (this.originalActionTakenMemo !== this.actionTakenMemo)
+                || (this.originalncDescriptionMemo !== this.ncDescription)) {
+                if (angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].ncLine.length == 1) {
+                    this.saveNcLine(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0])
+                        .then(data => {
+                            this.unlockNC();
+                            this.navBack();
+
+                        })
+                } else {
+                    this.saveDispositionManager(angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0])
+                        .then(data => {
+                            this.unlockNC();
+                            this.navBack();
+                        });
+                }
+            } else {
+                this.unlockNC();
+                this.navBack();
+            }
         }
     }
 

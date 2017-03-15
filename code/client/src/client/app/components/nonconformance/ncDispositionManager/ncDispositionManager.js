@@ -24,7 +24,8 @@ let ncDispositionManagerModule = angular.module('ncDispositionManager', [
                     ncData: null,
                     linkFromIP: false,                    
                     ipStateData: null,
-                    fromState: null                    
+                    fromState: null,
+                    readOnly: false                 
                 }                
             });
     })
