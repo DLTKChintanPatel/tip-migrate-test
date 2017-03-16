@@ -67,7 +67,7 @@ public class LoginController {
         try {  //mob: Added HttpServletRequest to get client ipAddress
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             UserLoginResponseDTO resp = userService.login(
-                    userLoginRequestDTO, false, "", context.getRealPath(""));
+                    userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME.toString(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();
