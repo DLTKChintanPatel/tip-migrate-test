@@ -178,8 +178,10 @@ public class InspectionService {
                     ipRecord.getBusinessUnit());
 
             String errorMessage = "";
+            
             boolean lockRecord = isNull(inspectionListingRequestDTO.getLockRecord()) ? true : inspectionListingRequestDTO.getLockRecord(); //If opening the IP in read-only mode do not lock.
-            if (lockRecord && !"C".equals(ipRecord.getInspStatus()) || (ipPwadmin != null && "T".equals(ipPwadmin.getEditClosedInsp()) && "C".equals(ipRecord.getInspStatus()))) {
+            boolean canEdit = !"C".equals(ipRecord.getInspStatus()) || (ipPwadmin != null && "T".equals(ipPwadmin.getEditClosedInsp()) && "C".equals(ipRecord.getInspStatus()));
+            if (lockRecord && canEdit) {
                 RecordLockingResponseDTO recordLockingResponseDTO
                         = recordLockingService.lockRecord(
                                 inspectionListingRequestDTO.getIpsn(),

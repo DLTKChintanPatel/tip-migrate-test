@@ -28,24 +28,32 @@ public class ConnectionStats {
         DataSource dataSourceObj = (DataSource)dsObj;
         Connection conn = null;
         try {
-            conn = dataSourceObj.getConnection();
-        } catch (SQLException ex) {
-            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        String driverClass = "";
-        try {
-            Driver drv = DriverManager.getDriver(conn.getMetaData().getURL());
-            driverClass = drv.getClass().getName();
-            System.out.println("Database Driver: "+driverClass);
-        } catch (SQLException ex) {
-            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        if(driverClass.contains("microsoft")) {
-            USED_DATABASE = SUPPORTED_DATABASES.MSSQL;
-        } else if(driverClass.contains("oracle")) {
-            USED_DATABASE = SUPPORTED_DATABASES.ORACLE;
-        } else {
-            return "UNKNOWN DATABASE";
+            try {
+                conn = dataSourceObj.getConnection();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            String driverClass = "";
+            try {
+                Driver drv = DriverManager.getDriver(conn.getMetaData().getURL());
+                driverClass = drv.getClass().getName();
+                System.out.println("Database Driver: "+driverClass);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            if(driverClass.contains("microsoft")) {
+                USED_DATABASE = SUPPORTED_DATABASES.MSSQL;
+            } else if(driverClass.contains("oracle")) {
+                USED_DATABASE = SUPPORTED_DATABASES.ORACLE;
+            } else {
+                return "UNKNOWN DATABASE";
+            }
+        } finally {
+            try {
+                conn.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, null, ex);           
+            }
         }
         
         if(dsName.equals("org.jboss.as.connector.subsystems.datasources.WildFlyDataSource")){
