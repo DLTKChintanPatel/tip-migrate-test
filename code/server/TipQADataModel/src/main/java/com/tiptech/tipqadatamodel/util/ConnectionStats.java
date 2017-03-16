@@ -23,12 +23,7 @@ public class ConnectionStats {
 
         ORACLE, MSSQL
     };
-
-    public ConnectionStats() {
-        super();
-        initializeDBConfiguration();
-    }
-    
+ 
     private void initializeDBConfiguration() {
         Connection conn = null;
         try {
@@ -75,7 +70,9 @@ public class ConnectionStats {
     public String getConnectionStats() {
         String connectionStats = "Unable to provide ConnectionStats";
         try {
-
+			if (USED_DATABASE == null) {
+                initializeDBConfiguration();
+            }
             InitialContext ctx = new InitialContext();
             Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
             final String dsName = dsObj.getClass().getName();
