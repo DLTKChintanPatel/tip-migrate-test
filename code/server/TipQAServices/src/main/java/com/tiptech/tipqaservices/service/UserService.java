@@ -205,14 +205,13 @@ public class UserService {
         LicenseRequestDTO licenseRequestDTO = new LicenseRequestDTO();
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
-        licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  //For iFrame, pbly we can set to WEB for now
-         //For iFrame, pbly we can set to WEB for now
+        licenseRequestDTO.setBusinessUnit(businessUnitName); 
+         //ToDo: Need to add SFS when we start using one UserService for all
         if(appAuthentication.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
         }
         else{
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFS.toString()); 
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString()); 
         }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
@@ -406,7 +405,8 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  //For iFrame, pbly we can set to WEB for now
+        //ToDo: Need to find a way to set moduleId without hardcoding or without passing moduleId from parent method
+        licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
