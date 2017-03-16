@@ -177,10 +177,9 @@ public class InspectionService {
                     ipRecord.getTypeRev(),
                     ipRecord.getBusinessUnit());
 
-            boolean recordLockOk = true;
             String errorMessage = "";
-
-            if (!"C".equals(ipRecord.getInspStatus()) || (ipPwadmin != null && "T".equals(ipPwadmin.getEditClosedInsp()) && "C".equals(ipRecord.getInspStatus()))) {
+            boolean lockRecord = isNull(inspectionListingRequestDTO.getLockRecord()) ? true : inspectionListingRequestDTO.getLockRecord(); //If opening the IP in read-only mode do not lock.
+            if (lockRecord && !"C".equals(ipRecord.getInspStatus()) || (ipPwadmin != null && "T".equals(ipPwadmin.getEditClosedInsp()) && "C".equals(ipRecord.getInspStatus()))) {
                 RecordLockingResponseDTO recordLockingResponseDTO
                         = recordLockingService.lockRecord(
                                 inspectionListingRequestDTO.getIpsn(),
@@ -188,7 +187,7 @@ public class InspectionService {
                                 inspectionListingRequestDTO.getLoginId(),
                                 inspectionListingRequestDTO.getBusinessUnit());
 
-                recordLockOk = recordLockingResponseDTO.isSuccess();
+                boolean recordLockOk = recordLockingResponseDTO.isSuccess();
                 if (!recordLockOk) {
                     errorMessage = recordLockingResponseDTO.getMessage();
                     inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

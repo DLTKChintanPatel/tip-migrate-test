@@ -16,6 +16,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private String ncnumber; 
     private String loginId;
     private String businessUnit;
+    private Boolean lockRecord;  //Don't lock after retreiving the record.
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -47,6 +48,14 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
 
     public void setncnumber(String ncnumber) {
         this.ncnumber = ncnumber;
+    }
+
+    public Boolean getLockRecord() {
+        return lockRecord;
+    }
+
+    public void setLockRecord(Boolean lockRecord) {
+        this.lockRecord = lockRecord;
     }
 
 }

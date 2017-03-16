@@ -234,10 +234,13 @@ public class NonconformanceService {
 
         ncResponse.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
 
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
-        if (!lockResponse.isSuccess()) {
-            ncResponse.setMessage(lockResponse.getMessage());
-            ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        boolean lockRecord = isNull(aRequest.getLockRecord()) ? true : aRequest.getLockRecord(); //If opening the NC in read-only mode do not lock.
+        if (lockRecord) {   
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                ncResponse.setMessage(lockResponse.getMessage());
+                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
 
         return ncResponse;

@@ -406,21 +406,7 @@ public class AssetManagementService {
 	updateGtMaster(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
     }
     
-    private void checkOutAssetForUpdateLocation(AssetSaveRequestDTO asset) throws Exception {
-	GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
-	String toolType = gtMaster.getGtype();
-	String stockRoom = gtMaster.getStockRoom();
 
-        if (isNullorEmpty(asset.getStockRoomLocation())) {
-            asset.setStockRoomLocation(gtMaster.getLocation());
-        }
-        
-        //CheckOut = Insert
-        insertOrUpdateGtToolUse(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
-					
-		updateGtMasterForUpdateLocation(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
-    }
-    
 				
     /**
     * get the asset from the DAO
@@ -488,36 +474,7 @@ public class AssetManagementService {
         toolDAO.saveGtMaster(gtMaster);
     }
     
-    private void updateGtMasterForUpdateLocation(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType) throws SQLException, Exception {
-        Date currentDBDate = dateUtils.getCurrentDBDate();
-        GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), toolType, stockRoom);
-        //PropertyHelper.copyProperties(asset, gtMaster);
-
-        long rev = !isNull(gtMaster.getToolNumRev()) ? gtMaster.getToolNumRev() : 0L;
-        gtMaster.setToolNumRev(rev + 1L);
-        gtMaster.setGtStatusCode(asset.getGtStatusCode());  //OE
-        gtMaster.setStatusCodeDate(currentDBDate);
-        gtMaster.setDateModified(currentDBDate);
-        gtMaster.setWhoModified(asset.getLoginId());
-        gtMaster.setStatusCodeLogin(asset.getRequestingEmployee());
-        gtMaster.setToolNum(asset.getToolNum());
-        gtMaster.setGtype(toolType);
-        gtMaster.setStockRoom(stockRoom);
-        gtMaster.setBusinessUnit(asset.getBusinessUnit());
-        gtMaster.setDueDate(null);
-        gtMaster.setEscTransDate(null);
-        gtMaster.setEscTransLoginid(null);
-        
-        
-        gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
-        gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
-        gtMaster.setEscCalibLoginid(null);
-//        gtMaster.setCalDueDate(null);
-        gtMaster.setRecalcCalDue("F");
-        
-        
-        toolDAO.saveGtMaster(gtMaster);
-    }
+   
 	
     private Date getEscCalibDate(AssetSaveRequestDTO asset, GtMaster gtMaster) {
         int escNotifyCalib = 0;

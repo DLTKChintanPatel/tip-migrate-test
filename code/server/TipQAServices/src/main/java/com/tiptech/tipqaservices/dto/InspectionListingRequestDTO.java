@@ -29,6 +29,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO implements
     private String partGroup;
     private String attribute;
     private String inspectionType;
+    private Boolean lockRecord;
 
     public InspectionListingRequestDTO() {
         super();
@@ -210,6 +211,15 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO implements
     public void setInspectionType(String inspectionType) {
         this.inspectionType = inspectionType;
     }
+
+    public Boolean getLockRecord() {
+        return lockRecord;
+    }
+
+    public void setLockRecord(Boolean lockRecord) {
+        this.lockRecord = lockRecord;
+    }   
+    
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate();
