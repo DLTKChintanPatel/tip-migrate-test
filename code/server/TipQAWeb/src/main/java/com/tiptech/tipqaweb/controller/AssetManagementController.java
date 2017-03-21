@@ -61,7 +61,6 @@ public class AssetManagementController {
             response = new LocationCodeResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -76,7 +75,6 @@ public class AssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -96,7 +94,6 @@ public class AssetManagementController {
             response = new AssetResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -111,7 +108,6 @@ public class AssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -126,7 +122,6 @@ public class AssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -141,7 +136,6 @@ public class AssetManagementController {
             response = new GtStatusResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -156,7 +150,6 @@ public class AssetManagementController {
             response = new GtToolCriticalityResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -171,7 +164,6 @@ public class AssetManagementController {
             response = new StockRoomLocationResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -193,7 +185,6 @@ public class AssetManagementController {
             response = new WorkOrderOperationResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -208,7 +199,6 @@ public class AssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -223,7 +213,6 @@ public class AssetManagementController {
             response = new AssetUsageIpSnResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;      
     }
@@ -242,7 +231,6 @@ public class AssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
