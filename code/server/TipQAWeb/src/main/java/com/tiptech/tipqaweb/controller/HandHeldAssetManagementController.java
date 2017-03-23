@@ -64,7 +64,6 @@ public class HandHeldAssetManagementController {
             response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -79,7 +78,6 @@ public class HandHeldAssetManagementController {
             response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -94,7 +92,6 @@ public class HandHeldAssetManagementController {
             response = new HandHeldToolUsageGetOperationResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -109,7 +106,6 @@ public class HandHeldAssetManagementController {
             response = new HandHeldToolUsageUpdateWOResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -125,7 +121,6 @@ public class HandHeldAssetManagementController {
             response = new HanHeldCheckInToolGetBUResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -140,7 +135,6 @@ public class HandHeldAssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -155,7 +149,6 @@ public class HandHeldAssetManagementController {
             response = new AssetUsageIpSnResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -170,7 +163,6 @@ public class HandHeldAssetManagementController {
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -188,7 +180,6 @@ public class HandHeldAssetManagementController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            logger.error(e.getMessage(), e);
         }
         return response;
     }
