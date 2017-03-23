@@ -626,6 +626,7 @@ public class NonconformanceService {
         updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258
 
         long revision = updateNonconformance(updates, aRequest.getLoginId(), PropertyHelper.getAllPropertyNames(aRequest));
+        BeanUtils.copyProperties(updates, aRequest);  //Copy changes made by DB triggers back to response.  
 
         if (revision > -1) {
             aRequest.setRevision(revision);
@@ -662,11 +663,10 @@ public class NonconformanceService {
             }
 
             BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
-
             fetched.setRevision(revision);
 
             nonconformanceDAO.updateNonconformance(fetched);
-
+            
             if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
                 agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                         fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
@@ -676,6 +676,8 @@ public class NonconformanceService {
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
                 createNcEmail(fetched, loginId);
             }
+            
+            BeanUtils.copyProperties(fetched, updates);  //Copy all changes back to updates so the caller/client can have them.  
         }
 
         return revision;
