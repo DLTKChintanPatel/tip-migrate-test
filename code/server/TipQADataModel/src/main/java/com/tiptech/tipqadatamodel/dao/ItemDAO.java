@@ -13,8 +13,11 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -27,6 +30,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "ItemDAO")
 @Transactional
 public class ItemDAO extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger(ItemDAO.class);
 
     public List<SnUpperLevel> getSnUpperLevelList(ItemApprovalRequest itemApprovalRequest) {
         Session session = sessionFactory.getCurrentSession();
@@ -42,13 +47,14 @@ public class ItemDAO extends BaseDAO {
         return approvalList;
     }
 
-    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean isSrialised, String ulLotCode) {
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, Boolean aIsSerialized, String ulLotCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulPartNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(isSrialised){
+        boolean isSerialized = isNull(aIsSerialized) ? false : aIsSerialized;
+        if (isSerialized) {
             if (!StringUtils.isEmpty(serialNumber)) {
                 cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
             } else {
@@ -65,20 +71,26 @@ public class ItemDAO extends BaseDAO {
                     }
                 }
             }
-        }
-        else{
-			if(ulLotCode != null){
-             cr.add(Restrictions.eq("ulLotCode", ulLotCode));
-             cr.addOrder(Order.asc("ulLotCode"));
-			}
+        } else {
+            if (ulLotCode != null) {
+                cr.add(Restrictions.eq("ulLotCode", ulLotCode));
+                cr.addOrder(Order.asc("ulLotCode"));
+            }
         }
         cr.addOrder(Order.asc("ulPartNumber"));
-        
-
-        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
+        SnUpperLevel snUpperLevel = null;
+        List<SnUpperLevel> snUpperLevelList = cr.list();
+        if (!snUpperLevelList.isEmpty()) {
+            snUpperLevel = snUpperLevelList.get(0); //Return first record in list. 
+            if (snUpperLevelList.size() > 1) {
+                logger.debug("getSnUpperLevel found " + snUpperLevelList.size() + " upper level records.");
+            }
+        } else {
+            logger.debug("getSnUpperLevel found no matching upper level SN records.");
+        }        
         return snUpperLevel;
     }
-    
+
     //For part replacement - njp
     public SnUpperLevel getPnBySnUpperLevel(String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
@@ -88,20 +100,20 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
 
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
-        
+
         return snUpperLevel;
     }
-    
+
     public SnLowerLevel getPnBySnLowerLevel(String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnLowerLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("llSerialNumber", serialNumber));
         SnLowerLevel snlowerLevel = (SnLowerLevel) cr.uniqueResult();
-        
+
         return snlowerLevel;
     }
-    
+
     public SnUpperLevel getSnUpperLevelDrillUp(String businessUnit, String partNumber, String serialNumber, String traceBySerialNumber, String workOrder, String substWorkOrder, String ulLotCode) {
         StringBuilder sb = new StringBuilder(2048);
 //        sb.append("SELECT SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV, SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_PART_NUMBER, ");
@@ -115,48 +127,57 @@ public class ItemDAO extends BaseDAO {
         sb.append(" AND (SN_UPPER_LEVEL.UL_REV = SN_LOWER_LEVEL.UL_REV) ");
         sb.append(" AND (SN_UPPER_LEVEL.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT) ");
         sb.append(" AND (SN_LOWER_LEVEL.LL_PART_NUMBER = :PART_NUMBER) ");
-        
+
         boolean snAdded = false;
         boolean workOrderAdded = false;
         boolean lotCodeAdded = false;
-        
+
         if (!StringUtils.isEmpty(serialNumber)) {
             sb.append(" AND (SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :SERIAL_NUMBER) ");
             snAdded = true;
         } else {
-            if ("F".equals(traceBySerialNumber) ) {
+            if ("F".equals(traceBySerialNumber)) {
 //                sb.append(" AND (UL_SERIAL_NUMBER IS NULL) ");                
-            } 
+            }
             if ("T".equals(traceBySerialNumber) && !substWorkOrder.equals(workOrder)) {
                 sb.append(" AND (SN_LOWER_LEVEL.WORK_ORDER = :WORK_ORDER) ");
-                workOrderAdded = true; 
+                workOrderAdded = true;
             }
-            if(ulLotCode != null)
-            {   sb.append(" AND (SN_LOWER_LEVEL.LOT_CODE = :ulLotCode) ");
-                lotCodeAdded = true; 
+            if (ulLotCode != null) {
+                sb.append(" AND (SN_LOWER_LEVEL.LOT_CODE = :ulLotCode) ");
+                lotCodeAdded = true;
             }
-        } 
+        }
         sb.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(SnUpperLevel.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("PART_NUMBER", partNumber);
-        if(snAdded){
+        if (snAdded) {
             query.setParameter("SERIAL_NUMBER", serialNumber);
         }
-        if(workOrderAdded){
+        if (workOrderAdded) {
             query.setParameter("WORK_ORDER", workOrder);
         }
-        if(lotCodeAdded){
+        if (lotCodeAdded) {
             query.setParameter("ulLotCode", ulLotCode);
         }
-        SnUpperLevel snUpperLevel = (SnUpperLevel) query.uniqueResult();
-       
+        SnUpperLevel snUpperLevel = null;
+        List<SnUpperLevel> snUpperLevelList = query.list();
+        if (!snUpperLevelList.isEmpty()) {
+            snUpperLevel = snUpperLevelList.get(0); //Return first record in list. 
+            if (snUpperLevelList.size() > 1) {
+                logger.debug("Drill up found " + snUpperLevelList.size() + " upper level records.");
+            }
+        } else {
+            logger.debug("Drill up found no matching upper level SN records.");
+        }
+
         return snUpperLevel;
     }
-    
+
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnUpperLevel.class);
@@ -252,7 +273,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("MASTER_BUSINESS_UNIT", masterBusinessUnit);
-        
+
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
@@ -287,7 +308,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-        Object result = (Number)query.uniqueResult();
+        Object result = (Number) query.uniqueResult();
         BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
@@ -314,7 +335,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-        Object result = (Number)query.uniqueResult();
+        Object result = (Number) query.uniqueResult();
         BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
@@ -350,7 +371,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("UL_PART_NUMBER", ulPartNumber);
         query.setParameter("SCRAP_OPERATION", scrapOperation);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
-        Object result = (Number)query.uniqueResult();
+        Object result = (Number) query.uniqueResult();
         BigDecimal configCount = new BigDecimal(result.toString());
         return configCount;
     }
@@ -424,15 +445,16 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("llPartNumber", partNumber);
         query.setParameter("ulsn", ulsn);
 //        BigDecimal dupCount = (BigDecimal) query.uniqueResult();
-        Object result = (Number)query.uniqueResult();
+        Object result = (Number) query.uniqueResult();
         BigDecimal dupCount = new BigDecimal(result.toString());
         return dupCount;
     }
+
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdSnUpperLevel = null;
 
-        if (snUpperLevel.getUlsn()== 0) {
+        if (snUpperLevel.getUlsn() == 0) {
             zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
             snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
         }
@@ -451,17 +473,17 @@ public class ItemDAO extends BaseDAO {
         }
     }
 
-   public Boolean isPhantomPart(String partNumber, String businessUnit) {
+    public Boolean isPhantomPart(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append("SELECT ITEM_TYPE FROM G_ITEM_MASTER ");
         sql.append("where PART_NUMBER = :PART_NUMBER and BUSINESS_UNIT = :BUSINESS_UNIT ");
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("PART_NUMBER", partNumber);
-        query.setParameter("BUSINESS_UNIT", businessUnit);        
-        Object[] o  = (Object[])query.uniqueResult();        
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        Object[] o = (Object[]) query.uniqueResult();
         return ((o != null) && ("P".equals((String) o[1])));
-    }    
+    }
 
     public List<Object[]> getRecordsToChangePart(String businessUnit, String ulPartNumber, String ulSerialNumber, String llPartNumber, String llSerialNumber) {
         Session session = sessionFactory.getCurrentSession();
@@ -473,65 +495,67 @@ public class ItemDAO extends BaseDAO {
 //        sql.append("AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
 //        sql.append("AND SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :llSerialNumber ");
 //        sql.append("AND SN_LOWER_LEVEL.LL_PART_NUMBER = :llPartNumber ");
-        
-        sql.append("with THIS(COMPUTEDLEVEL, BUSINESS_UNIT, UL_PART_NUMBER, UL_SERIAL_NUMBER, SN_UPPER_LEVEL_PK, LL_PART_NUMBER, LL_SERIAL_NUMBER,  SN_LOWER_LEVEL_PK ) \n" +
-                    "as\n" +
-                    "(\n" +
-                    "select \n" +
-                    "0, \n" +
-                    "UL.BUSINESS_UNIT,      \n" +
-                    "UL.UL_PART_NUMBER, \n" +
-                    "UL.UL_SERIAL_NUMBER, \n" +
-                    "UL.SN_UPPER_LEVEL_PK, \n" +
-                    "LL.LL_PART_NUMBER, \n" +
-                    "LL.LL_SERIAL_NUMBER, \n" +
-                    "LL.SN_LOWER_LEVEL_PK\n" +
-                    "from            \n" +
-                    "SN_UPPER_LEVEL as UL full outer join\n" +
-                    "SN_LOWER_LEVEL as LL on UL.ULSN = LL.LL_ULSN \n" +
-                    "and UL.ULSN = LL.LL_ULSN \n" +
-                    "and UL.UL_REV = LL.UL_REV \n" +
-                    "and UL.BUSINESS_UNIT = LL.BUSINESS_UNIT\n" +
-                    "where UL.R_STATUS = 'A'\n" +
-                    "and UL.BUSINESS_UNIT = :businessUnit     \n" + //BU
-                    "and LL.LL_PART_NUMBER = :llPartNumber    \n" + //Lower level part number
-                    "and LL.LL_SERIAL_NUMBER = :llSerialNumber \n" +   //Lower level serial number
-                    "\n" +
-                    "union all\n" +
-                    "\n" +
-                    "select  \n" +
-                    "COMPUTEDLEVEL + 1,  \n" +
-                    "LL.BUSINESS_UNIT,\n" +
-                    "UL.UL_PART_NUMBER, \n" +
-                    "UL.UL_SERIAL_NUMBER, \n" +
-                    "UL.SN_UPPER_LEVEL_PK, \n" +
-                    "LL.LL_PART_NUMBER, \n" +
-                    "LL.LL_SERIAL_NUMBER, \n" +
-                    "LL.SN_LOWER_LEVEL_PK\n" +
-                    "from            \n" +
-                    "SN_UPPER_LEVEL as UL   join\n" +
-                    "SN_LOWER_LEVEL as LL on UL.ULSN = LL.LL_ULSN \n" +
-                    "and  UL.UL_REV = LL.UL_REV \n" +
-                    "and  UL.BUSINESS_UNIT = LL.BUSINESS_UNIT\n" +
-                    "join  THIS as YUP on  YUP.UL_PART_NUMBER  = LL.LL_PART_NUMBER \n" +
-                    "and YUP.UL_SERIAL_NUMBER = LL.LL_SERIAL_NUMBER\n" +
-                    "and YUP.BUSINESS_UNIT = LL.BUSINESS_UNIT\n" +
-                    ")\n" +
-                    "\n" +
-                    "select  \n" +
-                    "* \n" +
-                    "from \n" +
-                    "THIS \n" +
-                    "where COMPUTEDLEVEL = (select max(COMPUTEDLEVEL) from THIS)");
-        
+
+        sql.append("with THIS(COMPUTEDLEVEL, BUSINESS_UNIT, UL_PART_NUMBER, UL_SERIAL_NUMBER, SN_UPPER_LEVEL_PK, LL_PART_NUMBER, LL_SERIAL_NUMBER,  SN_LOWER_LEVEL_PK ) \n"
+                + "as\n"
+                + "(\n"
+                + "select \n"
+                + "0, \n"
+                + "UL.BUSINESS_UNIT,      \n"
+                + "UL.UL_PART_NUMBER, \n"
+                + "UL.UL_SERIAL_NUMBER, \n"
+                + "UL.SN_UPPER_LEVEL_PK, \n"
+                + "LL.LL_PART_NUMBER, \n"
+                + "LL.LL_SERIAL_NUMBER, \n"
+                + "LL.SN_LOWER_LEVEL_PK\n"
+                + "from            \n"
+                + "SN_UPPER_LEVEL as UL full outer join\n"
+                + "SN_LOWER_LEVEL as LL on UL.ULSN = LL.LL_ULSN \n"
+                + "and UL.ULSN = LL.LL_ULSN \n"
+                + "and UL.UL_REV = LL.UL_REV \n"
+                + "and UL.BUSINESS_UNIT = LL.BUSINESS_UNIT\n"
+                + "where UL.R_STATUS = 'A'\n"
+                + "and UL.BUSINESS_UNIT = :businessUnit     \n"
+                + //BU
+                "and LL.LL_PART_NUMBER = :llPartNumber    \n"
+                + //Lower level part number
+                "and LL.LL_SERIAL_NUMBER = :llSerialNumber \n"
+                + //Lower level serial number
+                "\n"
+                + "union all\n"
+                + "\n"
+                + "select  \n"
+                + "COMPUTEDLEVEL + 1,  \n"
+                + "LL.BUSINESS_UNIT,\n"
+                + "UL.UL_PART_NUMBER, \n"
+                + "UL.UL_SERIAL_NUMBER, \n"
+                + "UL.SN_UPPER_LEVEL_PK, \n"
+                + "LL.LL_PART_NUMBER, \n"
+                + "LL.LL_SERIAL_NUMBER, \n"
+                + "LL.SN_LOWER_LEVEL_PK\n"
+                + "from            \n"
+                + "SN_UPPER_LEVEL as UL   join\n"
+                + "SN_LOWER_LEVEL as LL on UL.ULSN = LL.LL_ULSN \n"
+                + "and  UL.UL_REV = LL.UL_REV \n"
+                + "and  UL.BUSINESS_UNIT = LL.BUSINESS_UNIT\n"
+                + "join  THIS as YUP on  YUP.UL_PART_NUMBER  = LL.LL_PART_NUMBER \n"
+                + "and YUP.UL_SERIAL_NUMBER = LL.LL_SERIAL_NUMBER\n"
+                + "and YUP.BUSINESS_UNIT = LL.BUSINESS_UNIT\n"
+                + ")\n"
+                + "\n"
+                + "select  \n"
+                + "* \n"
+                + "from \n"
+                + "THIS \n"
+                + "where COMPUTEDLEVEL = (select max(COMPUTEDLEVEL) from THIS)");
+
         SQLQuery query = session.createSQLQuery(sql.toString());
 //        query.setParameter("ulSerialNumber", ulSerialNumber);
 //        query.setParameter("ulPartNumber", ulPartNumber);
         query.setParameter("llSerialNumber", llSerialNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("llPartNumber", llPartNumber);
-        
-        
+
         List<Object[]> queryResult = new ArrayList();
         queryResult = query.list();
         return queryResult;
@@ -543,14 +567,14 @@ public class ItemDAO extends BaseDAO {
         sql.append("UPDATE SN_LOWER_LEVEL ");
         sql.append("SET SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :newllSerialNumber, SN_LOWER_LEVEL.LL_PART_NUMBER = :newllPartNumber ");
         sql.append("WHERE SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = :llPk ");
-        
+
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("newllSerialNumber", newllSerialNumber);
         query.setParameter("newllPartNumber", newllPartNumber);
         BigDecimal key = new BigDecimal(llPk);
-        query.setParameter("llPk", key); 
-        
+        query.setParameter("llPk", key);
+
         int isSucess = query.executeUpdate();
-        return (isSucess > 0)? true : false;
+        return (isSucess > 0) ? true : false;
     }
 }
