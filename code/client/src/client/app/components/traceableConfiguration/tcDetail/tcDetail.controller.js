@@ -263,6 +263,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (curIndex != 0){
             this.unLockRecord();
             const row = this.mergeWithCommonData(data[0]);
+            row.isSerialized = this.isSerialized;
             this.getGridAndData(row); 
         }
     };
@@ -275,6 +276,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (newIndex >= 0){
             this.unLockRecord();
             const row = this.mergeWithCommonData(data[newIndex]);
+            row.isSerialized = this.isSerialized;
             this.getGridAndData(row); 
         }
     };
@@ -287,6 +289,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (newIndex < data.length){
             this.unLockRecord();
             const row = this.mergeWithCommonData(data[newIndex]);
+            row.isSerialized = this.isSerialized;
             this.getGridAndData(row); 
         }
     };
@@ -298,6 +301,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (curIndex != data.length-1){
             this.unLockRecord();
             const row = this.mergeWithCommonData(data[data.length-1]);
+            row.isSerialized = this.isSerialized;
             this.getGridAndData(row); 
        }
     };
@@ -372,7 +376,7 @@ class TcDetailController extends TraceableConfigurationController {
             if (result) {
                 let parms = {};
                 parms.businessUnit = this.$stateParams.data.businessUnit;
-                parms.isSerialised = !this.noSerial;
+                parms.isSerialised = !this.noSerial;  //Not used on server. 
                 parms.ulLotCode = this.lotCode;
                 parms.partNumber = this.partNumber;
                 parms.serialNumber = this.serialNumber;
