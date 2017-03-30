@@ -13,7 +13,7 @@ public class ApplicationHealthService {
     @Autowired
     ConnectionStats connectionStats;
     
-    public String getDatabaseConnectionStats() throws NamingException {
+    public String getDatabaseConnectionStats() throws NamingException, Throwable {
         return connectionStats.getConnectionStats();
     }
 }

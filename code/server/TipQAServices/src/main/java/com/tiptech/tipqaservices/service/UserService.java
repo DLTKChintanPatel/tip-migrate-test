@@ -107,7 +107,7 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Throwable {
         if(isNull(userLoginRequestDTO)){
             throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }

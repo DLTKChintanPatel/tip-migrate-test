@@ -87,7 +87,7 @@ public class HandHeldAssetManagementService {
     
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementService.class);
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
@@ -175,7 +175,7 @@ public class HandHeldAssetManagementService {
         
     }
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
@@ -262,7 +262,7 @@ public class HandHeldAssetManagementService {
     }
     
     
-     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldToolUsageGetOperationResponseDTO toolUsageGetOperationResponseObj = new HandHeldToolUsageGetOperationResponseDTO();
@@ -287,7 +287,7 @@ public class HandHeldAssetManagementService {
         return toolUsageGetOperationResponseObj;
      }
      
-     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Exception {
+     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
@@ -344,7 +344,7 @@ public class HandHeldAssetManagementService {
         return toolUsageUpdateWO;
      }
      
-     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception {
+     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
@@ -407,7 +407,7 @@ public class HandHeldAssetManagementService {
      }
      
      
-    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HanHeldCheckInToolGetBUResponseDTO getBuRequestObj = new HanHeldCheckInToolGetBUResponseDTO();
@@ -433,7 +433,7 @@ public class HandHeldAssetManagementService {
     
     }
     
-    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         AssetUsageIpSnResponseListDTO toolUsageOperationAndIpSnResponseListObj = new AssetUsageIpSnResponseListDTO();
@@ -536,7 +536,7 @@ public class HandHeldAssetManagementService {
         return handHeldToolUsageGetOperationResponseObj;
     }
     
-    private UserLoginResponseDTO  validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Exception{
+    private UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
     
         UserLoginResponseDTO loginResponseObj;
         String propFile;

@@ -42,7 +42,7 @@ public class LoginController {
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             response = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
           
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new UserLoginResponseDTO();
             response.setMessage("Service failed due to unexpected exception : "+ e.getMessage());
@@ -57,7 +57,7 @@ public class LoginController {
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, "IFRAME", context.getRealPath(""));
             return resp;
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();
             response.setMessage("Service failed due to unexpected exception: " + e.getMessage());

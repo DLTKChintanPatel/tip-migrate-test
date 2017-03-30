@@ -23,6 +23,11 @@ public class ConnectionStats {
 
         ORACLE, MSSQL
     };
+    
+    private ConnectionStats() {
+        super();
+        initializeDBConfiguration();
+    }
 
     private void initializeDBConfiguration() {
         Connection conn = null;
@@ -50,7 +55,7 @@ public class ConnectionStats {
                 throw new IllegalStateException("UNKNOWN DATABASE" + driverClass);
             }
         } catch (NamingException nex) {
-            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Naming exception while defining initial contect", nex);
+            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Naming exception while defining initial context", nex);
         } catch (SQLException ex) {
             Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Unable to get Connection", ex);
         } catch (Throwable ex) {
@@ -67,7 +72,7 @@ public class ConnectionStats {
         }
     }
 
-    public String getConnectionStats() {
+    public String getConnectionStats() throws Throwable {
         
         String connectionStats = "Unable to provide ConnectionStats";
         try {
@@ -98,9 +103,10 @@ public class ConnectionStats {
                 throw new IllegalStateException("UNKNOWN datasource" + dsName);
             }
         } catch (NamingException nex) {
-            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Naming exception while defining initial contect", nex);
+            Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Naming exception while defining initial contect", nex);            
         } catch (Throwable ex) {
             Logger.getLogger(ConnectionStats.class.getName()).log(Level.SEVERE, "Exception occured", ex);
+            throw ex;
         }
         return connectionStats;
     }

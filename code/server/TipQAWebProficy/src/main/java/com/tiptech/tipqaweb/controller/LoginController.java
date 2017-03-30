@@ -54,7 +54,7 @@ public class LoginController {
             UserLoginResponseDTO resp = userService.login(
                     userLoginRequestDTO, true, "", context.getRealPath(""));
             return resp;
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             UserLoginResponseDTO response = new UserLoginResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
@@ -67,7 +67,7 @@ public class LoginController {
         try {  //mob: Added HttpServletRequest to get client ipAddress
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             UserLoginResponseDTO resp = userService.login(
-                    userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME.toString(), context.getRealPath(""));
+                userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME.toString(), context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             e.printStackTrace();
