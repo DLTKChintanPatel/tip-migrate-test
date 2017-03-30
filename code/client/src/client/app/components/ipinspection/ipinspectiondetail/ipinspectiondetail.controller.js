@@ -2378,8 +2378,8 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F"));
                 if (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F")) {
                     $log.info('You do not have the security authorization to edit closed inspections.');
-                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
-                    angular.element('#warnAndGoToList').modal('show');
+//                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
+//                    angular.element('#warnAndGoToList').modal('show');
                 }
 
                 //Set the list of possible serial numbers on the inpsection.
@@ -2547,7 +2547,13 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
             })
         }, 250);
-
+    }
+    //#34548 When there are existing NCs give the user a choice to create a standalone instead of adding defects to an existing NC.
+    createNewNC() {
+        angular.element('#CreateNcPrompt').modal('hide');
+        setTimeout(() => {
+            this.openIpNcCriteriaSelect("save", null, null, this.saveMode);
+        }, 250);        
     }
     //mwi 6/6/2016 #31965 - if the user is saving the inspection and chooses not to create a nonconformance, just hide the popup window and refresh the inspection
     clickCreateNcQuestionCancel() {
