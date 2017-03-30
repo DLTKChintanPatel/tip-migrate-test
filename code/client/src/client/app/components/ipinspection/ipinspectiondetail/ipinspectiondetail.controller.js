@@ -220,6 +220,7 @@ class IpinspectiondetailController extends IpInspectionController {
             this.getStandardRemarkGridAndData();
             this.getCommonCriteriaLookup();
             this.getIPRecordToolsGridSettings();
+            this.createNcPromptGridConfiguration = this.renderCreateNcPromptGrid();
         }
     }
 
@@ -2517,22 +2518,22 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.saveMode = saveMode;
 
-        this.createNcPromptGridConfiguration = this.renderCreateNcPromptGrid();
-        setTimeout(() => {
-            $("#CreateNcPromptGridContainer").dxDataGrid('instance').selectRowsByIndexes(0);
-        }, 250);
         angular.element('#CreateNcPrompt').modal('show');
     }
     //mwi 6/6/2016 #31965 - if the user clicks the add to existing button on the promptForNcCreation popup, 
     //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
     addToExistingNc() {
-        angular.element('#CreateNcPrompt').modal('hide');
         let rows = $('#CreateNcPromptGridContainer').dxDataGrid('instance').getSelectedRowsData();
         let currentRow = rows[0];
-        setTimeout(() => {
-            this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, this.saveMode);
-        }, 250);
-
+        if (currentRow) {
+            angular.element('#CreateNcPrompt').modal('hide');
+            setTimeout(() => {
+                this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, this.saveMode);
+            }, 250);
+        } else {
+            this.warningMessage = "Cannot add to existing NC.  A nonconformance record was not selected.";
+            angular.element('#warningMess').modal('show');
+        }
     }
     //mwi 6/6/2016 #31965 - if the user clicks cancel on the promptForNcCreation popup, just save the inspection
     createNcPromptCancelClick() {
@@ -2606,6 +2607,9 @@ class IpinspectiondetailController extends IpInspectionController {
             editing: {
                 mode: 'cell',
                 allowUpdating: false
+            },
+            onContentReady: (e) => {
+                e.component.selectRowsByIndexes(0);
             },
             paging: { pageSize: 3 },
             wordWrapEnabled: true,
