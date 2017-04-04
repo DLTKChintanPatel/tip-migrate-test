@@ -55,12 +55,12 @@ public class WOStatusDAO extends BaseDAO {
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD, \n");
             sql.append("    IP.WORK_ORDER \n");
             sql.append("FROM IP_RECORD IP \n");
-            if (serials != null) {
+            if (repairOrderView || serials != null) {
                 sql.append("INNER JOIN IP_TRANSACT T ON (IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
             }
             sql.append("LEFT OUTER JOIN NONCONFORM N ON ( \n");
             sql.append("(N.MOD_LINK_FROM = 'IP' AND N.MOD_LINK_SN = IP.IPSN AND N.BUSINESS_UNIT = IP.BUSINESS_UNIT) ");
-            if (serials != null) {
+            if (repairOrderView || serials != null) {
                 sql.append("OR (N.NCSN = T.CHILD_NCSN AND N.BUSINESS_UNIT = IP.BUSINESS_UNIT)) \n");
             } else {
                 sql.append(")");
