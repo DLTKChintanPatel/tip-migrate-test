@@ -45,8 +45,8 @@ class WostatusController extends ComponentController {
             }, {
                 alignment: "center",
                 dataField: 'sn',
-                caption: 'Serial Number',
-                visible: this.isSerailized
+                caption: 'Serial Number'
+                //visible: this.isSerailized
             }, {
                 alignment: "center",
                 dataField: 'ncsn',
@@ -144,8 +144,8 @@ class WostatusController extends ComponentController {
             }, {
                 alignment: 'center',
                 dataField: 'serialNum',
-                caption: 'Serial Number',
-                visible: this.isSerailized
+                caption: 'Serial Number'
+                //visible: this.isSerailized
             }, {
                 alignment: 'center',
                 dataField: 'operationCode',
@@ -539,13 +539,13 @@ class WostatusController extends ComponentController {
 
             $("#gridContainerInsp").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
             $("#gridContainerInsp").dxDataGrid("instance").columnOption('startedBy', 'visible', !repairOrderView);
-
             $("#gridContainerNC").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
             $("#gridContainerNC").dxDataGrid("instance").columnOption('ncInspector', 'visible', !repairOrderView);
-
             $("#gridContainerTrace").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
-
             $("#gridContainerTestInsp").dxDataGrid("instance").columnOption('workOrder', 'visible', repairOrderView);
+            let showSerialNumColumn = repairOrderView || this.isSerailized;
+            $("#gridContainerInsp").dxDataGrid("instance").columnOption('serialNum', 'visible', showSerialNumColumn);
+            $("#gridContainerNC").dxDataGrid("instance").columnOption('sn', 'visible', showSerialNumColumn);
 
             if (angular.isArray(data.ip) && data.ip.length < 2) {
                 $("#gridContainerInsp").dxDataGrid("instance").option('height', 120);
@@ -562,6 +562,5 @@ class WostatusController extends ComponentController {
         });
     }
 }
-
 
 export default WostatusController;
