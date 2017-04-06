@@ -15,29 +15,29 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "github:TIPTechnologies/bower-devextreme@15.2.9.a",
-    "angular": "github:angular/bower-angular@1.4.8",
-    "angular-animate": "github:angular/bower-angular-animate@1.4.8",
-    "angular-mocks": "npm:angular-mocks@1.4.8",
-    "angular-sanitize": "github:angular/bower-angular-sanitize@1.4.8",
+    "DevExpress": "github:DevExpress/bower-devextreme@16.2.6",
+    "angular": "github:angular/bower-angular@1.6.4",
+    "angular-animate": "github:angular/bower-angular-animate@1.6.4",
+    "angular-mocks": "npm:angular-mocks@1.6.4",
+    "angular-sanitize": "github:angular/bower-angular-sanitize@1.6.4",
     "angular-ui": "github:angular-ui/bootstrap-bower@0.14.3",
-    "angular-ui-router": "github:angular-ui/ui-router@0.2.15",
+    "angular-ui-router": "github:angular-ui/ui-router@0.4.2",
     "babel": "npm:babel-core@5.8.34",
     "babel-runtime": "npm:babel-runtime@5.8.34",
     "base64-js": "npm:base64-js@1.0.4",
-    "bootstrap": "github:twbs/bootstrap@3.3.6",
+    "bootstrap": "github:twbs/bootstrap@3.3.7",
     "capaj/jspm-hot-reloader": "github:capaj/systemjs-hot-reloader@0.3.0",
-    "christopherthielen/ui-router-extras": "github:christopherthielen/ui-router-extras@0.1.0",
+    "christopherthielen/ui-router-extras": "github:christopherthielen/ui-router-extras@0.1.3",
     "clean-css": "npm:clean-css@3.4.8",
     "core-js": "npm:core-js@1.2.6",
     "css": "github:systemjs/plugin-css@0.1.20",
     "font-awesome": "npm:font-awesome@4.5.0",
-    "gsklee/ngStorage": "github:gsklee/ngStorage@0.3.10",
+    "gsklee/ngStorage": "github:gsklee/ngStorage@0.3.11",
     "hlog": "github:hiramsoft/es6-logger@0.0.3",
     "jquery": "github:components/jquery@2.1.4",
     "jquery/globalize": "github:jquery/globalize@0.1.1",
-    "kylewelsby/angular-post-message": "github:kylewelsby/angular-post-message@1.3.1",
-    "lodash": "npm:lodash@3.10.1",
+    "kylewelsby/angular-post-message": "github:kylewelsby/angular-post-message@1.4.1",
+    "lodash": "npm:lodash@4.15.0",
     "moment": "npm:moment@2.10.6",
     "normalize.css": "github:necolas/normalize.css@3.0.3",
     "text": "github:systemjs/plugin-text@0.0.3",
@@ -46,18 +46,11 @@ System.config({
       "css": "github:systemjs/plugin-css@0.1.20",
       "jquery": "github:components/jquery@2.1.4"
     },
-    "github:TIPTechnologies/bower-devextreme@15.2.9.a": {
-      "jquery": "github:components/jquery@2.1.4",
-      "jquery/globalize": "github:jquery/globalize@0.1.1"
+    "github:angular/bower-angular-animate@1.6.4": {
+      "angular": "github:angular/bower-angular@1.6.4"
     },
-    "github:angular-ui/ui-router@0.2.15": {
-      "angular": "github:angular/bower-angular@1.4.8"
-    },
-    "github:angular/bower-angular-animate@1.4.8": {
-      "angular": "github:angular/bower-angular@1.4.8"
-    },
-    "github:angular/bower-angular-sanitize@1.4.8": {
-      "angular": "github:angular/bower-angular@1.4.8"
+    "github:angular/bower-angular-sanitize@1.6.4": {
+      "angular": "github:angular/bower-angular@1.6.4"
     },
     "github:capaj/systemjs-hot-reloader@0.3.0": {
       "lodash.clonedeep": "npm:lodash.clonedeep@3.0.2",
@@ -105,7 +98,7 @@ System.config({
     "github:necolas/normalize.css@3.0.3": {
       "css": "github:systemjs/plugin-css@0.1.20"
     },
-    "github:twbs/bootstrap@3.3.6": {
+    "github:twbs/bootstrap@3.3.7": {
       "jquery": "github:components/jquery@2.1.4"
     },
     "npm:amdefine@1.0.0": {
@@ -193,9 +186,6 @@ System.config({
       "lodash._getnative": "npm:lodash._getnative@3.9.1",
       "lodash.isarguments": "npm:lodash.isarguments@3.0.4",
       "lodash.isarray": "npm:lodash.isarray@3.0.4"
-    },
-    "npm:lodash@3.10.1": {
-      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:moment@2.10.6": {
       "process": "github:jspm/nodelibs-process@0.1.2"

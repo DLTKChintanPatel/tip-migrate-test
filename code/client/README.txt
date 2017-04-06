@@ -1,16 +1,32 @@
-SFS Phase 1
+Suppler Management
 
-Last update 5.13.16 by jpc. 
+Last update 4.6.17 by jpc. 
 
 Web Install steps:
 
-Make sure GIT is installed.  Many of the programs like Java, Tomcat, node, etc. are in the dependencies repository in GIT.
+===============================================================================
+If you have an iFrame or SFS/Handheld environment and want to build add Supplier Management, then use these steps.   
 
-Install Java8 JDK 1.8u60 from the dependencies repository in GIT.  The path is \SOUP\java\1.8\jdk-8u60-windows-x64.exe.  Make sure this is the version of Java that is default on the system.
+Install new version of GIT.  You can find this in U:\RoadToWeb\Tools\git
+Install new vesrion of TortoiseGIT.  You can find this in U:\RoadToWeb\Tools\git
+Install new version of Java - update 121.  You can find this in GIT: dependencies\SOUP\java\1.8\update 121
+Install new version of NetBeans.  Then install plugins.  You can find this in GIT: dependencies\tools\web development\netbeans
+Install new version of Node.  You can find this in GIT: dependencies\tools\web development\node\6.10.1
+Install new version of jspm. Open cmd as administrator and run this command "npm install jspm@0.16.53".
+Update SASS for new Node. Open cmd as administrator and run this command "npm rebuild node-sass".
+Update iframe (SM JavaScript source folder) packages.  Open cmd as administrator and run this command "npm install".
+
+
+===============================================================================
+For a NEW INSTALL, new computer or employee - meaning you don't have any web development setup, please follow these steps:
+
+Make sure GIT is installed. You can find this in U:\RoadToWeb\Tools\git Many of the programs like Java, Tomcat, node, etc. are in the dependencies repository in GIT.
+
+Install Java8 JDK 1.8u121 from the dependencies repository in GIT.  The path is \SOUP\java\1.8\update 121.  Make sure this is the version of Java that is default on the system.
 
 Next set these environment variables:
-	Set JAVA_HOME to the JDK 1.8u60 folder. Ex: C:\Program Files\Java\jdk1.8.0_60
-	Set JRE_HOME to the JRE 1.8u60 folder. Ex: C:\Program Files\Java\jre1.8.0_60
+	Set JAVA_HOME to the JDK 1.8u121 folder. Ex: C:\Program Files\Java\jdk1.8.0_121
+	Set JRE_HOME to the JRE 1.8u121 folder. Ex: C:\Program Files\Java\jre1.8.0_121
 
 Install Tomcat 8
 	Install at C:\tomcat8.  Not program files because of windows security problems. 
@@ -34,9 +50,11 @@ Install Tomcat 8
 		It doesn’t really matter where in the file this block above goes, but as long as it’s inbetween <Context> and </Context>.   
 		
 Install Netbeans 8.
+	You can find this in GIT: dependencies\tools\web development\netbeans
 	Do not select a server like glassfish or tomcat
 	setup a server in Netbeans as the tomcat8 you installed before.  Just point to the folder. 
 	setup administrator  admin/admin.  Allow it to create the account if it doesn't exist. 
+	Then install all plugins.  PMD, FindBugs and ESLint. 
 	
 Fix Netbeans Tomcat setup issue in catalina.bat. 
 	apply these changes to your new bin/catalina.bat.
@@ -57,14 +75,10 @@ Fix Netbeans Tomcat setup issue in catalina.bat.
 	:noJuliManager
 	set JAVA_OPTS=%JAVA_OPTS% %LOGGING_MANAGER%
 	
-Download and install Visual Studio Code for Windows.  
 
-Install cmder mini. http://cmder.net/ unzip into folder c:\tools\cmder\ and create desktop shortcut.  Then set short cut to run as administrator.  When cmder runs then open another terminal, this terminal will be in administrator mode.  If cmder is started, stop it.
+install Node.js LTS windows 64bit msi.  You can find this in GIT: dependencies\tools\web development\node\
 
-install Node.js LTS windows 64bit msi.  
-
-restart cmder.
-Use cmder in administrator mode for the following actions:
+Use windows command prompt (cmd.exe) in Administrator mode.
 
 install chocolately using powershell commands. 
    "@powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))" && SET PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
@@ -76,45 +90,11 @@ Install python2
 Download and install CL.exe (Visual C++ Compiler).  Download the 64bit version.  Link may auto download the arm version.
 https://www.microsoft.com/en-us/download/confirmation.aspx?id=40784
 
-Navigate to the iframe folder.
+Navigate to the iframe (javascript client) folder.
 	
-Install Node and JSPM modules:
-npm install -g jspm
+Install jspm and gulp modules:
+npm install jspm@0.16.53 -g
 jspm registry config github.  tipqa/Tiptech123
-npm install -g gulp
+npm install gulp@3.9.0 -g
 npm install node-sass -g
 npm install
-jspm install
-
-
-=================================================================================================================================	
-OLD install global modules with npm:
-npm install jspm gulp
-npm install -g npm@latest
-npm install -g jspm
-npm install
-	Entered in TIPQA GitHub credientals because of rate limit reached.  tipqa/Tiptech123
-jspm install - g
-npm install gulp -g
-
-
-Bill's Machine 5/5/16:
-npm install jspm gulp
-npm install --save-dev, entered in TIPQA GitHub credientals.
-npm install jspm --save-dev
-jspm doesn't work even after restart of cmder
-npm install -g jspm
-jspm install
-npm install gulp --save-dev
-npm install -g gulp
-gulp works, but I can go to node_modules\ and run gulp.
-
-So consolidated steps are:
-npm install -g jspm
-npm install -g gulp
-npm install --save-dev, entered in TIPQA GitHub credientals. tipqa/Tiptech123
-jspm install
-
-
-
-
