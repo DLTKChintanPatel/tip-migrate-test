@@ -16,6 +16,7 @@ Install new version of jspm. Open cmd as administrator and run this command "npm
 Update SASS for new Node. Open cmd as administrator and run this command "npm rebuild node-sass".
 Update iframe (SM JavaScript source folder) packages.  Open cmd as administrator and run this command "npm install".
 
+After building if node-sass still has an error, uninstall and re-install it.  "npm uninstall node-sass" then "npm install node-sass@ -g".
 
 ===============================================================================
 For a NEW INSTALL, new computer or employee - meaning you don't have any web development setup, please follow these steps:
