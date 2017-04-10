@@ -309,7 +309,8 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("WORK_ORDER", workOrder);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
         Object result = (Number) query.uniqueResult();
-        BigDecimal configCount = new BigDecimal(result.toString());
+//        BigDecimal configCount = new BigDecimal(result.toString());
+        BigDecimal configCount = new BigDecimal(((result == null) ? "0" : result.toString()));
         return configCount;
     }
 

@@ -50,10 +50,7 @@ public class TransactionDAO extends BaseDAO {
         query.setParameter("STEP_ORDER_SUB", stepOrderSub);
 //      BigDecimal quantity = (BigDecimal) query.uniqueResult();
         Object result = (Number)query.uniqueResult();
-        BigDecimal quantity = new BigDecimal(result.toString());
-        if (quantity == null) {
-            quantity = new BigDecimal(0L);
-        }   
+        BigDecimal quantity = new BigDecimal(((result == null) ? "0" : result.toString())); 
         return quantity;
     }
 
@@ -78,10 +75,7 @@ public class TransactionDAO extends BaseDAO {
 
 //        BigDecimal dateCodeQty = (BigDecimal) query.uniqueResult();
         Object result = (Number)query.uniqueResult();
-        BigDecimal dateCodeQty = new BigDecimal(result.toString());
-        if (dateCodeQty == null) {
-            dateCodeQty = new BigDecimal(0L);
-        }
+        BigDecimal dateCodeQty = new BigDecimal(((result == null) ? "0" : result.toString()));
         return dateCodeQty;
     }
 

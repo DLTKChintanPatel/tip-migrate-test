@@ -112,7 +112,7 @@ public class AgingDAO extends BaseDAO {
         
         Number result = (Number) query.uniqueResult();
         
-        return result.longValue();
+        return result.longValue();  //If result is null, then convert to zero?
     }
     
     //TODO lgh - 2/15/2016: This SQL is Oracle specific. Needs to be rewritten in HQL, or some other DB neutral way. 

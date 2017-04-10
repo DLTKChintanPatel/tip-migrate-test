@@ -40,7 +40,9 @@ public class WorkOrderController {
             logger.error("Exception occured during WO Complete verification", e);
             
             StringBuffer sb = new StringBuffer(128);
-            sb.append("This data combination was not found: businessUnit=");
+            sb.append("Error with Work Order Complete check.  Please check the server logs. Error message: ");
+            sb.append(e.getMessage() == null ? "Null Pointer Error" : e.getMessage());
+            sb.append(".  businessUnit=");
             sb.append(req.getBusinessUnit());
             sb.append(", orderNum=");
             sb.append(req.getOrderNum());
