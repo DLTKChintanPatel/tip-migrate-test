@@ -96,7 +96,7 @@ let appModule = angular.module('app', [
 		/**
 		 * For GE, remove the base URL and leave it blank
 		 */
-        restServiceProvider.setBaseUrl('http://localhost:8080/'); 
+        restServiceProvider.setBaseUrl('http://localhost:8080'); 
         restServiceProvider.setApiPath('/TipQAWeb/');
     })
     .config(['$httpProvider', ConfigureHttpProvider])
