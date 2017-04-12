@@ -1,35 +1,28 @@
 'use strict'
 import $log from 'hlog';
 
-const HTTP = new WeakMap();
-const REST = new WeakMap();
-
-class NCSecurityGroupLoginIdService
-{
-	constructor($http, restService){
-		HTTP.set(this, $http);
-		REST.set(this, restService);
-	}
-    
-	saveExistingNonConformance(data){
-		let url = REST.get(this).getUrl() + '/Nonconformances/Update';
-		return HTTP.get(this).put(url, data).then(result => result.data);
-	}
-
-    unlock(data){
-		let url = REST.get(this).getUrl() + '/Nonconformances/Unlock';
-		return HTTP.get(this).put(url,data).then(result => result.data);
+class NCSecurityGroupLoginIdService {
+    constructor(dataService, $q) {
+        this.dataService = dataService;
+        this.$q = $q;
     }
 
-    static dataFactory ($http,restService) {
-    $log.info( 'datafactory');
-    return new NCSecurityGroupLoginIdService($http, restService);
-  }
+    saveExistingNonConformance(data, cleanup) {
+        return this.dataService.nonconformanceUpdate(data, cleanup).then(result => result.data);
+    }
+    unlock(data) {
+        return this.dataService.nonconformanceUnlock(data).then(result => result.data);
+    }
+
+    static dataFactory(dataService, $q) {
+        $log.info('datafactory');
+        return new NCSecurityGroupLoginIdService(dataService, $q);
+    }
 
 }
-NCSecurityGroupLoginIdService.dataFactory.$inject = ['$http', 'restService'];
+NCSecurityGroupLoginIdService.dataFactory.$inject = ['dataService', '$q'];
 
 angular.module('NCSecurityGroupLoginIdService', [])
-		.factory('NCSecurityGroupLoginIdService', NCSecurityGroupLoginIdService.dataFactory);
-		
+        .factory('NCSecurityGroupLoginIdService', NCSecurityGroupLoginIdService.dataFactory);
+
 export default NCSecurityGroupLoginIdService;
