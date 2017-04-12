@@ -1417,7 +1417,6 @@ class IpinspectiondetailController extends IpInspectionController {
         let keepUserOnRow = false;
         let allowUserToContinue = false;
 
-//Refactor
         //JPC 4/12/17 34601 remember the user set the operation status if multi row criteria. 
         let measurementRows = 0;
         let numMeasurementsTaken = 0;
@@ -2170,7 +2169,6 @@ class IpinspectiondetailController extends IpInspectionController {
 		        visibleIndex: 10,
                 cellTemplate: (container, options) => {  //Hide for non complete row  #32371
                     let o = options.data;
-            //REFACTOR
                     //JPC 4/12/17 34601 Only allow display of operation status for a set of conditions with sing/multi row and measurements suppression. 
                     let measurementRows = 0;
                     this.specificCriteriaDTOList.forEach(c => {
