@@ -1515,10 +1515,11 @@ public class InspectionService {
                 if (inspectionSaveCritDTO.isIsSuppressedCriteriaClearing()) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
                     List<IpNumResult> ipNumResultList = inspectionDAO.getIpNumResultByCrit(ipResult.getIpsn(), ipResult.getBusinessUnit(), ipResult.getCritCode(), ipResult.getCritSn(), ipResult.getCritType());
                     for (IpNumResult ipr : ipNumResultList) {
+                        //JPC 4/12/17 34601 Do not clear serials or piece.  This breaks 32414
+//                        ipr.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
+//                        ipr.setPiece(inspectionSaveCritDTO.getPiece());
                         ipr.setAttribute(inspectionSaveCritDTO.getAttribute());
                         ipr.setMeasure(inspectionSaveCritDTO.getMeasure());
-                        ipr.setPiece(inspectionSaveCritDTO.getPiece());
-                        ipr.setSerialNum(inspectionSaveCritDTO.getSerialNumber());
                         ipr.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
                         ipr.setDateModified(currentDBDate);
                         inspectionDAO.saveIpNumResult(ipr);                       
