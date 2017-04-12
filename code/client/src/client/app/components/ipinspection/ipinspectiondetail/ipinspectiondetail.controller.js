@@ -1694,10 +1694,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     row.operationStatus = e.newData.operationStatus;
 
                     if (suppressCriteriaValidation) { //JPC 5/2/16 32409 Clear row data for this kind of operation status. 
-                        if (!row.serialAutoPop) {  //JPC 4/12/17 34601 Only clear serials and piece if they haven't been auto populated.
-                            row.serialNumber = "";
-                            row.piece = "";
-                        }
+                        //JPC 4/12/17 34601 Do not clear serials or piece.  This breaks 32414
+//                        row.serialNumber = "";
+//                        row.piece = "";
                         row.attribute = "";
                         row.measure = "";
                         row.defectCode = "";
@@ -1708,17 +1707,16 @@ class IpinspectiondetailController extends IpInspectionController {
                         row.measurePassQty = qty;
                         this.resultRemarks = "";
                         this.resultsRemarksChanged();
-                        row.isSuppressedCriteriaClearing = true;
+                        row.isSuppressedCriteriaClearing = true;  //Tell the server to loop through each measurement line for this criteria and update the values. 
                     } else {
                         if (oldStatusDidSuppress) {  //JPC 5/2/16 ID#32575 only reset the values if previous operation suppressed.
-                            if (!row.serialAutoPop) {  //JPC 4/12/17 34601 Only rebuild serials and piece if they haven't been auto populated.
-                                if (this.serialList && this.serialList.length === 1) {
-                                    if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
-                                        row.serialNumber = this.serialList[0].serialNum;
-                                    }
-                                    row.piece = "001";
-                                }
-                            }
+                            //JPC 4/12/17 34601 we are not clearing serials, no need to re-set them. 
+//                            if (this.serialList && this.serialList.length === 1) {
+//                                if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+//                                    row.serialNumber = this.serialList[0].serialNum;
+//                                }
+//                                row.piece = "001";
+//                            }
                             row.passQty = 0;
                             row.measurePassQty = 0;
                         }
