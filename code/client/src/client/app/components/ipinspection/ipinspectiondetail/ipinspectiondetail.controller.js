@@ -743,7 +743,7 @@ class IpinspectiondetailController extends IpInspectionController {
                     if (this.validateOperationStatus(row)) {
                         incompleteCrit.push(row.critCode);
                     } else {
-                        let opCode = this.getOperationStatusRecordFromCode(row.operationStatus);
+                        let opCode = this.ipDetailService.getOperationStatusRecordFromCode(row.operationStatus, this.operationStatus);
                         if (opCode && opCode.ipComplete === 'F') {
                             incompleteCrit.push(row.critCode);
                         }
@@ -1257,25 +1257,6 @@ class IpinspectiondetailController extends IpInspectionController {
         return (this.isSerialized && this.data.ipTypeObj.requireSerialMeasurements === 'T')
             && (this.serialList.length == 1 || (this.serialList.length > 1 && row.sampleSize == this.data.lotQty));  //JPC 6/2/16 ID#32728 Mark row to grey serial and piece cells.                    
     }
-    getOperationStatusRecordFromCode(operationStatus) { //JPC 5/2/16 ID#32409
-        //Find operation code record by operation code.
-        let osCode = null;
-        for (let j = 0; j < this.operationStatus.length - 1; j++) {
-            if (this.operationStatus[j].statusCode === operationStatus) {
-                osCode = this.operationStatus[j];
-                break;
-            }
-        }
-        return osCode;
-    }
-    allowCriteriaValidationFromOperationStatus(operationStatus) {  //JPC 5/2/16 ID#32409
-        const osCode = this.getOperationStatusRecordFromCode(operationStatus);
-        let ok = true;
-        if (osCode) {
-            ok = !(osCode.ipComplete === "T" && osCode.suppressCriteriaMeasureIp === "T");
-        }
-        return ok;
-    }
 
     changeRow(rowData) {
         $log.info('changeRow');
@@ -1435,6 +1416,29 @@ class IpinspectiondetailController extends IpInspectionController {
         let showMessageDialog = false;
         let keepUserOnRow = false;
         let allowUserToContinue = false;
+
+//Refactor
+        //JPC 4/12/17 34601 remember the user set the operation status if multi row criteria. 
+        let measurementRows = 0;
+        let numMeasurementsTaken = 0;
+        this.specificCriteriaDTOList.forEach(c => {
+            if ((c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType)) {
+                measurementRows++;
+                if ((c.measurementType === 'A' && (c.attribute || e.newData.attribute)) || (c.measurementType === 'V' && (angular.isNumber(c.measure) || angular.isNumber(e.newData.measure)))) {
+                    numMeasurementsTaken++;
+                }
+            }
+        });
+        let isMultiRow = measurementRows > 1;
+        let noMeasurementsRecorded = numMeasurementsTaken === 0;
+        if (isMultiRow && noMeasurementsRecorded && e.newData.operationStatus) {
+            e.newData.userSelectedOperationStatusOnMultiRow = true;   //For multi row with no measurements, the user can enter in a criteria status.         
+        } else {
+            if (isMultiRow && e.key.userSelectedOperationStatusOnMultiRow && !e.newData.operationStatus) {
+                e.newData.userSelectedOperationStatusOnMultiRow = false;
+            }
+        }
+        
         if (angular.isDefined(e.newData.attribute)) {
             newAttribute = true;
             if (e.newData.attribute.toUpperCase() === 'PASS') {
@@ -1690,8 +1694,10 @@ class IpinspectiondetailController extends IpInspectionController {
                     row.operationStatus = e.newData.operationStatus;
 
                     if (suppressCriteriaValidation) { //JPC 5/2/16 32409 Clear row data for this kind of operation status. 
-                        row.serialNumber = "";
-                        row.piece = "";
+                        if (!row.serialAutoPop) {  //JPC 4/12/17 34601 Only clear serials and piece if they haven't been auto populated.
+                            row.serialNumber = "";
+                            row.piece = "";
+                        }
                         row.attribute = "";
                         row.measure = "";
                         row.defectCode = "";
@@ -1705,11 +1711,13 @@ class IpinspectiondetailController extends IpInspectionController {
                         row.isSuppressedCriteriaClearing = true;
                     } else {
                         if (oldStatusDidSuppress) {  //JPC 5/2/16 ID#32575 only reset the values if previous operation suppressed.
-                            if (this.serialList && this.serialList.length === 1) {
-                                if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
-                                    row.serialNumber = this.serialList[0].serialNum;
+                            if (!row.serialAutoPop) {  //JPC 4/12/17 34601 Only rebuild serials and piece if they haven't been auto populated.
+                                if (this.serialList && this.serialList.length === 1) {
+                                    if (this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+                                        row.serialNumber = this.serialList[0].serialNum;
+                                    }
+                                    row.piece = "001";
                                 }
-                                row.piece = "001";
                             }
                             row.passQty = 0;
                             row.measurePassQty = 0;
@@ -2045,6 +2053,175 @@ class IpinspectiondetailController extends IpInspectionController {
         return gridConfig;
     }
 
+    getIpInspectionDetailsColumns(isSerialized) {     
+ 	return [
+            {
+                allowEditing: false,
+                caption: 'Criteria Code',
+                cssClass: 'readonly',
+                dataField: 'critCode',                
+                width: '70px',
+		        visibleIndex: 0
+            }, {
+                allowEditing: false,
+                caption: 'Description',
+                cssClass: 'readonly',
+                dataField: 'critDesc',
+                width: '141px',
+		        visibleIndex: 1
+            }, {
+                caption: 'Serial Number',
+                dataField: 'serialNumber',
+                //ookup: lookups.serialNumber,
+                width: '143px',
+                visible: isSerialized,
+		        visibleIndex: 2,
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        //container.css('background-color', '#D3D3D3');
+                        container.addClass('readonly'); 
+                    }                       
+                    container[0].innerText = options.data.serialNumber;
+                }                
+            }, {
+                caption: 'Piece',
+                dataField: 'piece',
+                width: '57px',
+		        visibieIndex: 3,
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        container.addClass('readonly'); 
+                    }
+                    container[0].innerText = options.data.piece;
+                }                
+            }, {
+                caption: 'Variable Actual',
+                dataField: 'measure',
+                dataType: 'number',
+                width: '57px',
+		        visibleIndex: 4,
+                cellTemplate: (container, options) => {
+                    if (options.data.measurementType === 'V') {
+                        container.addClass('ge-blue-background');  //Gets overridden every even row.
+                    } else {
+                        container.addClass('readonly'); 
+                    }
+                    container[0].innerText = this.ipDetailService.handleMinimumDecimalPrecision(options.data.measure, options.data.minimumDecimalPrecision);
+                }
+            }, {
+                caption: 'Pass/Fail',
+                dataField: 'attribute',
+                //lookup: lookups.passfail,
+                width: '63px',
+		        visibleIndex: 5,
+                cellTemplate: function (container, options) {
+                    if (options.data.measurementType === 'A') {
+                        //container.css('background-color', '#3693F8');
+                        container.addClass('ge-blue-background');  //Gets overridden every even row.
+                    } else {
+                        container.addClass('readonly'); 
+                        //container.css('background-color', '#D3D3D3');                        
+                    }
+                    container[0].innerText = options.data.attribute;
+                } 
+            }, {
+                allowEditing: false,
+                caption: 'Target',
+                cssClass: 'readonly',
+                dataField: 'target',
+                dataType: 'number',                
+                width: '51px',
+		        visibleIndex: 6,
+                cellTemplate: (container, options) => {
+                    container[0].innerText = this.ipDetailService.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
+                }
+            }, {
+                allowEditing: false,
+                caption: 'Sample Qty',
+                cssClass: 'readonly',
+                dataField: 'sampleSize',
+                width: '57px',
+		        visibleIndex: 7
+            }, {
+                caption: 'Pass Qty',
+                dataField: 'measurePassQty',
+                width: '57px',
+		        visibleIndex: 8,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.measurePassQty;
+                    if (options.data.measurePassQty > 0) {
+                        container.css('background-color', '#01FF33');
+                    }
+                }
+            }, {
+                caption: 'Fail Qty',
+                dataField: 'measureFailQty',
+                width: '57px',
+		        visibleIndex: 9,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.measureFailQty;
+                    if (options.data.measureFailQty > 0) {
+                        container.css('background-color', 'red');
+                    }
+                }
+            }, {
+                caption: 'Status',
+                dataField: 'operationStatus',
+                //lookup: lookups.statusCodes,
+                width: '66px',
+		        visibleIndex: 10,
+                cellTemplate: (container, options) => {  //Hide for non complete row  #32371
+                    let o = options.data;
+            //REFACTOR
+                    //JPC 4/12/17 34601 Only allow display of operation status for a set of conditions with sing/multi row and measurements suppression. 
+                    let measurementRows = 0;
+                    this.specificCriteriaDTOList.forEach(c => {
+                        if ((c.critCode === o.critCode) && (c.critSN === o.critSN) && (c.critType === o.critType)) {
+                            measurementRows++;
+                        }
+                    });
+                    let isMultiRow = measurementRows > 1;
+                    let measurementSuppressed = !this.allowCriteriaValidationFromOperationStatus(o.operationStatus);
+                    let measurementTaken = ((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure)));
+                    let canDisplayCriteriaStatus = 
+                            (!isMultiRow || //Single row always display operationstatus (criteria status) 
+                            (isMultiRow &&  //ON a criteria code with multiple rows (multi serial number and/or multiple measurements per piece required...
+                                (measurementSuppressed             //Display on multi row if criteria suppressed no matter if measurements are taken.
+                                || measurementTaken                //else if a measurement is taken then display operation status on this row.
+                                || o.userSelectedOperationStatusOnMultiRow)));  //else if the user has entered the first status with no measurements, show that unique row. 
+                    if (canDisplayCriteriaStatus) {
+                        container[0].innerText = options.data.operationStatus;
+                    }
+                }
+            }, {
+                caption: 'Defect Code',
+                dataField: 'defectCode',
+                //lookup: lookups.defectCode,
+                width: '66px',
+		        visibleIndex: 11,
+                cellTemplate: (container, options) => {  //Hide for non complete row  #32371
+                    let o = options.data;
+                    if (!this.allowCriteriaValidationFromOperationStatus(options.data.operationStatus) || (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0))) {
+                        container[0].innerText = options.data.defectCode;
+                    }
+                }                
+            }, {
+                allowEditing: false,
+                caption: 'Row Order',
+                cssClass: 'readonly',
+                dataField: 'rowOrder',
+                width: '57px',
+		        visibleIndex: 12
+            }, {
+                allowEditing: false,
+                caption: 'Failed Row',
+                cssClass: 'readonly',                
+                dataField: 'failed',                
+                visible: false
+            }
+        ];
+    }
+
     getGridConfiguration() {
         // The grid's state' is stored when the stateStoring function customSave fires.
         // The getGridLayout function retrieves the most recent saved state (for this user).
@@ -2056,7 +2233,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 dataSource: 'vm.specificCriteriaDTOList',
                 'editing.allowUpdating': 'vm.gridCanEdit'
             },
-            columns: this.ipDetailService.getIpInspectionDetailsColumns(grid.isSerialized),
+            columns: this.getIpInspectionDetailsColumns(grid.isSerialized),
             // customizeColumns is used with this grid because it uses both lookup columns
             // and column reordering/resizing.
             customizeColumns: function (columns) {
@@ -2128,7 +2305,7 @@ class IpinspectiondetailController extends IpInspectionController {
             onEditingStart: (e) => {
                 e.cancel = false;
                 $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
-                let osCode = this.getOperationStatusRecordFromCode(e.key.operationStatus);
+                let osCode = this.ipDetailService.getOperationStatusRecordFromCode(e.key.operationStatus, this.operationStatus);
                 let osCodeIpComplete = false;
                 if (osCode) {
                     osCodeIpComplete = (osCode.ipComplete === 'T') || false;
@@ -2171,10 +2348,26 @@ class IpinspectiondetailController extends IpInspectionController {
                                 }
                             }
                             if (e.column.dataField === 'operationStatus') {//Don't allow edit if the measurement was not taken. #32371 
-                                if ((e.data.measurementType === 'A' && !e.data.attribute) || (e.data.measurementType === 'V' && !angular.isNumber(e.data.measure))) {
+                                //JPC 4/12/17 34601 Only allow editing for a set of conditions with sing/multi row and measurements suppression. 
+                                let measurementRows = 0;
+                                let numMeasurementsTaken = 0;
+                                this.specificCriteriaDTOList.forEach(c => {  //Count the rows for this criteria code and how many have measurements recorded. 
+                                    if ((c.critCode === e.data.critCode) && (c.critSN === e.data.critSN) && (c.critType === e.data.critType)) {
+                                        measurementRows++;
+                                        if ((c.measurementType === 'A' && c.attribute) || (c.measurementType === 'V' && angular.isNumber(c.measure))) {
+                                            numMeasurementsTaken++;
+                                        }
+                                    }
+                                });
+                                let isMultiRow = measurementRows > 1;  //True if there are multiple rows for this criteria. 
+                                let isMeasurementsRecorded = numMeasurementsTaken > 0;  //true if there are any measurements for this Criteria Code.
+                                let noMeasurementTaken = !((e.data.measurementType === 'A' && e.data.attribute) || (e.data.measurementType === 'V' && angular.isNumber(e.data.measure))); //true if this row has a measurement
+                                let doNotAllowOperationStatusEdit = isMultiRow && (isMeasurementsRecorded && noMeasurementTaken);  //Don't allow editing of operation status if multi row some some measurements but this row doesn't have any.
+                                if (doNotAllowOperationStatusEdit) {
                                     e.cancel = true;
                                 }
                             }
+                            
                             if (e.column.dataField === 'defectCode') {//Don't allow edit if the row is not a fail. #32371
                                 if (e.data.measurementType === 'V') {
                                     $("#gridContainer").dxDataGrid('instance').closeEditCell();  //Commit any entered measurement.
@@ -2740,6 +2933,8 @@ class IpinspectiondetailController extends IpInspectionController {
             this.ipDetailService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
         }
     }
-
+    allowCriteriaValidationFromOperationStatus(operationStatus) {
+        return this.ipDetailService.allowCriteriaValidationFromOperationStatus(operationStatus, this.operationStatus)
+    }
 }
 export default IpinspectiondetailController;
