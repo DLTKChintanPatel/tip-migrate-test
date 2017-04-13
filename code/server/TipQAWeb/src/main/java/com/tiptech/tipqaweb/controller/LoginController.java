@@ -71,6 +71,7 @@ public class LoginController {
   //  @Autowired
   //  private SrAgentService srAgentService;
     
+    @Autowired
     private ServletContext context;
     
     public LoginController() {
