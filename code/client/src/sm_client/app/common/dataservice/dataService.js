@@ -869,7 +869,7 @@ class DataService {
     }
 
     getUserFromServer(){
-        return this.doPut('sfs/getUser',{});
+        return this.doPut('sqm/getUser',{});
     }
 
     getSnParameter(params){
