@@ -319,6 +319,7 @@
         <security:intercept-url pattern="/views/styles/**" access="permitAll"/>
         <security:intercept-url pattern="/views/fonts/**" access="permitAll"/>
         <security:intercept-url pattern="/authorize" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>

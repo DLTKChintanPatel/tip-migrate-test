@@ -18,6 +18,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String restrictSupplierSite;
     private boolean activateSupplierBySiteCode;
     private String loginId;
+    private Boolean isSupplier;
     private String lastName;
     private String firstName;
     private Date lastPasswordChangeDate;
@@ -29,7 +30,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private BusinessUnitDTO businessUnitObj;
     private GSetup setupObj;
     private int overageDelayInSeconds;  //mob: added for license
-	private String defaultBU;
+    private String defaultBU;
     private String projectAccess;
     private long loginSessionID;
     
@@ -240,5 +241,13 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setLoginSessionID(long loginSessionID) {
         this.loginSessionID = loginSessionID;
+    }
+    
+    public Boolean getIsSupplier() {
+        return isSupplier;
+    }
+
+    public void setIsSupplier(Boolean isSupplier) {
+        this.isSupplier = isSupplier;
     }
 }

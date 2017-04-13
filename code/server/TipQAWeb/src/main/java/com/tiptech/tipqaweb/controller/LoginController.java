@@ -22,6 +22,7 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
+//import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.security.TipAuthenticationProvider;
 import com.tiptech.tipqaweb.security.TipUser;
@@ -67,7 +68,9 @@ public class LoginController {
     @Autowired
     private UserService userService;
     
-    @Autowired
+  //  @Autowired
+  //  private SrAgentService srAgentService;
+    
     private ServletContext context;
     
     public LoginController() {
@@ -189,6 +192,7 @@ public class LoginController {
     @RequestMapping(value = "/sfs/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO sfsLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
         UserLoginResponseDTO response = null;
+//        srAgentService.startCron(userLoginRequestDTO.getLoginId()); 
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             String username = userLoginRequestDTO.getLoginId();
@@ -228,6 +232,85 @@ public class LoginController {
         logger.info("response: "+ response);
         return response;
    }
+    
+    @RequestMapping(value = "/sqm/login", method = RequestMethod.PUT)
+    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
+        UserLoginResponseDTO response = null;
+        try {
+            UserLoginRequestDTO login = new UserLoginRequestDTO();
+            String username = userLoginRequestDTO.getLoginId();
+            String password = userLoginRequestDTO.getPassword();
+            logger.info("Username: "+ username + ", Sessionid: "+ request.getSession().getId());
+            login.setLoginId(username);
+            login.setPassword(password); 
+            
+            try {
+                login.setRemoteHost(request.getRemoteHost());
+                //Todo: Change appplication id when we finalize it for Supplier Management // Using SFS for now
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM.toString(), context.getRealPath(""));
+            } catch (Exception e) {
+                e.printStackTrace();
+                throw new AuthenticationServiceException(e.getMessage());
+            }
+            if (Objects.nonNull(response) && response.isIsAuthenticated()) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
+                //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, grantedAuths);     
+                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
+                logger.info("Logging in with [{}]", auth.getPrincipal());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            } else { 
+                String message = "An unspecified error occured while logging in.";
+                if (Objects.nonNull(response)) {
+                    message = response.getMessage();
+                }
+                SecurityContextHolder.getContext().setAuthentication(null);
+            }
+        } catch (UsernameNotFoundException e) {
+            System.out.println(userLoginRequestDTO.toString());
+            SecurityContextHolder.getContext().setAuthentication(null);
+            logger.info("Failure in autoLogin", e);
+            return response;
+        }
+        logger.info("response: "+ response);
+        return response;
+   }
+   
+   @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
+    public UserLoginResponseDTO sqmGetUser(HttpServletRequest request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserLoginResponseDTO response = null;
+        logger.info("sessionId :"+request.getSession().getId());
+        logger.info("authentication.getName :"+authentication.getName());
+        UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
+        boolean addTipInfoToAuth = false; 
+        try{
+            SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
+            logger.info("credential:"+ credential); 
+            logger.info("credential attribute:"+ credential.getAttributes().toString()); 
+            logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
+            requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            addTipInfoToAuth = true;
+        }catch(Exception e){
+            logger.info(e.getMessage());
+            requestDTO.setLoginId(authentication.getName());
+        }       
+        try {
+            requestDTO.setRemoteHost(request.getRemoteHost());
+            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString(), context.getRealPath(""));
+            if (addTipInfoToAuth) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
+                authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }            
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new AuthenticationServiceException(e.getMessage());
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/sfs/callback", method = RequestMethod.POST)
     public String sfsCallback(String username, String businessUnit, HttpServletRequest request){
