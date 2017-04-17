@@ -99,7 +99,7 @@ License: You must have a valid license purchased only from themeforest(the above
 				</div>
 				<div class="text-left text-danger">
 					<label style="color: #E13B2B">
-						<div id ="error" class="error"></div>
+						<div id ="login_error" class="error"></div>
 					</label>
 				</div>
 				
@@ -204,18 +204,19 @@ License: You must have a valid license purchased only from themeforest(the above
 					})
 					.then(
 						function success(result) {
+						  console.log('Response ',result);
 						  if(result.messageType == 'INFO'){
 							  window.location.replace("index.spa.html#!/app/wolist");
 						  }else{
-							console.log('result ',result);
-							$("#error").show();
-							$("#error").html("Error: "+result.message);
+								$("#login_error").show();
+								$("#login_error").html("Error: "+result.message);
 						  }
 						} , function failed(result) {
+							console.log('Response ',result);
 							if(result.statusText != 'canceled'){
-								$("#error").show();
+								$("#login_error").show();
 							}
-							$("#error").html("Error: "+result.statusText);
+								$("#login_error").html("Error: "+result.statusText);
 						}
 					);
 				}
