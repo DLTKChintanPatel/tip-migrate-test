@@ -60,4 +60,31 @@ public class LanguageService {
         }
         return response;
     }
+    
+    public boolean setAvailableLanguage(UpdateLanguagePreferanceRequestDTO req) {
+        final String settingType = "7";
+        final String genericName = "GLOBAL_SETTING";
+        final String specificName = "USER_PREFERENCES";
+        String lData = req.getLanguage();
+        String loginId = req.getLoginId();
+        boolean response;
+        response = gUserSettingDAO.updateGUserSettings(loginId, settingType, genericName, specificName, lData);
+            
+        return response;
+    }
+    
+    public GetLanguagePreferanceResponseDTO getAvailableLanguage() throws SQLException {
+        final String settingType = "7";
+        final String genericName = "GLOBAL_SETTING";
+        final String specificName = "USER_PREFERENCES";
+
+        GetLanguagePreferanceResponseDTO response = new GetLanguagePreferanceResponseDTO();
+        GUserSettings gUserSettings = gUserSettingDAO.getGlobalGUserSettings(settingType, genericName, specificName);
+        if (gUserSettings != null) {
+            Clob lData = gUserSettings.getLData();
+            String s = lData.getSubString(1, (int) lData.length());
+            response.setLData(s);
+        }
+        return response;
+    }
 }

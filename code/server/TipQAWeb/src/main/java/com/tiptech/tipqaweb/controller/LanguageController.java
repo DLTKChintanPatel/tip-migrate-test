@@ -37,6 +37,7 @@ public class LanguageController {
     @Autowired
     private LanguageService langService;
     
+    //Get all languages from java.util.Locale
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
     public LanguageResponseDTO getLanguages(){
         List<LanguageListDTO> languageDTO = new ArrayList();
@@ -95,6 +96,36 @@ public class LanguageController {
             response = langService.getLanguage(req);
         } catch (Exception e) {
             System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new GetLanguagePreferanceResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/setAvailableLanguages", method = RequestMethod.PUT)
+    public UpdateLanguagePreferanceResponseDTO setAvailableLanguages(@RequestBody UpdateLanguagePreferanceRequestDTO req){
+        UpdateLanguagePreferanceResponseDTO response  = new UpdateLanguagePreferanceResponseDTO();
+        try {    
+            boolean result = langService.setAvailableLanguage(req);
+            if (result == true) {
+                response.setMessageUpdate("Available languages saved.");
+                response.setIsSuccess("true");
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessageUpdate("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getAvailableLanguages", method = RequestMethod.PUT)
+    public GetLanguagePreferanceResponseDTO getAvailableLanguages(){
+        GetLanguagePreferanceResponseDTO response  = null;
+    try {    
+            response = langService.getAvailableLanguage();
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetLanguagePreferanceResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

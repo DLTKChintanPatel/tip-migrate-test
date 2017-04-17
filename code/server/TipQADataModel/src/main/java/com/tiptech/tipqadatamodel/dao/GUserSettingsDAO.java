@@ -39,6 +39,18 @@ public class GUserSettingsDAO extends BaseDAO{
         return gUserSettings;
     }
     
+    public GUserSettings getGlobalGUserSettings(String settingType, String genericName, String specificName){
+        final String MODULE = "WEB";
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("specificName", specificName));
+        cr.add(Restrictions.eq("settingType", settingType));
+        cr.add(Restrictions.eq("genericName", genericName));
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        return gUserSettings;
+    }
+    
     public boolean updateGUserSettings(String loginId, String settingType, String genericName, String specificName, String ldata){
         String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
@@ -84,5 +96,5 @@ public class GUserSettingsDAO extends BaseDAO{
             int result = query.executeUpdate();
             return result > 0;
         }            
-    }
+    } 
 }
