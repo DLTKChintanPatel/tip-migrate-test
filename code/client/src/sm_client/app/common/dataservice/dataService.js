@@ -174,7 +174,7 @@ class DataService {
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;
-            $("#myLoadPanel").dxLoadPanel("instance").show();
+            // $("#myLoadPanel").dxLoadPanel("instance").show();
         }
     }
     updateReponses(hideLoadPanel) {
@@ -183,7 +183,7 @@ class DataService {
             if (this.xhr < 0)
                 this.xhr = 0;
             if (this.xhr == 0) {
-                $("#myLoadPanel").dxLoadPanel("instance").hide();
+                // $("#myLoadPanel").dxLoadPanel("instance").hide();
             }
         }
     }

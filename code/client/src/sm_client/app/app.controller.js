@@ -12,6 +12,7 @@ class AppController extends ComponentController {
 
     constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout, $element) {
 
+        $('#dropdownAnchor').dropdown();
         super('', dataService, $state, $q, $scope)
         REST.set(this, dataService);
         this.dataService = dataService;
@@ -306,11 +307,11 @@ class AppController extends ComponentController {
                 $("#gridContainerBU").dxDataGrid(this.myConfig);
 
 
-                this.dataService.getBUList({loginId:this.userObj.loginId}).then(result =>{
+                this.dataService.getBUList({loginId:"jmw"}).then(result =>{
                     
                     if(result.data.masterBUList.length > 1){
-                        let userObject = self.dataService.getUser().getUserData();
-                        let defaultBU = userObject.defaultBU;
+                        // let userObject = self.dataService.getUser().getUserData();
+                        let defaultBU = "ORA"//userObject.defaultBU;
                         console.log(typeof(defaultBU));
                         let resultData =[];
                         var temp = result.data.masterBUList;

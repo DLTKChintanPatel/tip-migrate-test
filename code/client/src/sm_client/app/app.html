@@ -1,100 +1,85 @@
 <!--Anything you want to be on every page, place it in this file-->
 
                                 
-<div class="app">
-        <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
-                shadingColor: 'rgba(0,0,0,0.4)',
-                showIndicator: true,
-	            showPane: true,
-	            shading: true
-                }"></div>
-    <div style="background-color:white;">
-    <div class="row" style="1024px">
-        <div class="form-inline" id="staticDataHeader">
-            <div class="col-sm-4" style="padding-left:15px; padding-right:0px;">
-                <img data-ng-src="{{vm.headerBusinessUnitImage}}" alt=""  style="width:300px; height:100px;">
-            </div>
-            <div class="col-sm-8" style="padding:0px;">
-                <div class="row" style="padding-bottom:1.5px;">
-                    <div class="col-sm-12" style="padding-left:0px;">
-                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].WORK_ORDER }}"><div class="fixed-length" style="width:67px">{{vm.vari[0].WORK_ORDER }}</div></label>
-                        <input type="text" class="form-control" id="txtWorkOrderHeader"  readonly style="width:592px;height:30px;margin-left:10px">
-                    </div>
-                </div>
-                <div class="row" style="padding-bottom:1.5px;">
-                    <div class="col-sm-12" style="padding-left:0px;">
-                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length" style="width:74px">{{vm.vari[0].PART_NUMBER }}</div></label>
-                        <input type="text" id="txtPartNumberHeader" class="form-control" readonly   style="width:592px;height:30px;margin-left:3px">
-                    </div>
-                </div>
-                 <div class="row" style="padding-bottom:1.5px">
-                    <div class="col-sm-4" style="padding:0px;">
-                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].ORDER_QTY }}"><div class="fixed-length" style="width:59px">{{vm.vari[0].ORDER_QTY }}</div></label>
-                        <input type="text" id="txtOrderQtyHeader" class="form-control" readonly  style="width:150px;height:30px;margin-left:19px">
-                    </div>
-                     <div class="col-sm-3" style="padding:0px;">
-                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].OPERATION }}"><div class="fixed-length" style="width:58px">{{vm.vari[0].OPERATION }}</div></label>
-                        <input type="text" id="txtOperationHeader" class="form-control" readonly  style="width:110px;height:30px;">
-                    </div>
-                     <div class="col-sm-2" style="padding:0px;">
-                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].STEP }}"><div class="fixed-length" style="width:26px">{{vm.vari[0].STEP }}</div></label>
-                        <input type="text" id="txtStepHeader" class="form-control" readonly  style="width:85px;height:30px;">
-                    </div>
-                    <div class="col-sm-3" style="padding:0px;">
-                        <label for="txtDescription" ng-attr-title="{{vm.vari[0].SUB_STEP }}"><div class="fixed-length" style="width:52px">{{vm.vari[0].SUB_STEP }}</div></label>
-                        <input type="text" id="txtSubStepHeader" class="form-control" readonly style="width:88px;height:30px;">
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-    </div>
-    <div class="row">
-            <div class="col-sm-12" style="padding-left:17px">
-                <div class="col-sm-7" style="padding:5px 1px">
-                    <ul class="nav nav-pills">
-                    <li role="presentation" class="nav-anchor" id="woList">
-                        <a href="#" role="tab" ng-attr-title="{{vm.vari[0].WORKLIST }}" data-toggle="pill" ng-click="vm.setURL('app.wolist')"><div class="fixed-length" style="width:45px">{{vm.vari[0].WORKLIST }}</div></a>
-                    </li>
-                     <li role="presentation" class="nav-anchor disabled" id ="woStatus">
-                        <a href="#" role="tab" data-toggle="!vm.hasSelectedSerials || pill" ng-attr-title="{{vm.vari[0].WO_STATUS }}"
-                        ng-click="!vm.hasSelectedSerials || vm.setURL('app.wostatus')"><div class="fixed-length" style="width:60px">{{vm.vari[0].WO_STATUS }}</div></a>
-                    </li>
-                    <li role="presentation" class="nav-anchor disabled" id="nonconformance">
-                        <a href="#" role="tab" data-toggle="!vm.hasSelectedSerials || pill" ng-attr-title="{{vm.vari[0].NONCONFORMANCE }}"
-                           ng-click="!vm.hasSelectedSerials || vm.setURL('app.nonconformance.nclist')"><div class="fixed-length" style="width:97px">{{vm.vari[0].NONCONFORMANCE }} </div></a>
-                    </li>
-                    <li role="presentation" class="nav-anchor disabled" id="tc">
-                        <a href="#" role="tab" data-toggle="!vm.hasSelectedSerials || pill" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION }}"
-                           ng-click="!vm.hasSelectedSerials || vm.setURL('app.traceableconfiguration.tclist')"><div class="fixed-length" style="width:138px">{{vm.vari[0].TRACEABLE_CONFIGURATION }}</div></a>
-                    </li>
-                    <li role="presentation" class="nav-anchor disabled" id="ipInspection">
-                        <a href="#" role="tab" data-toggle="!vm.hasSelectedSerials || pill" ng-attr-title="{{vm.vari[0].IP_INSPECTION }}"
-                           ng-click="!vm.hasSelectedSerials || vm.setURL('app.ipinspection.ipinspectionlist')"><div class="fixed-length" style="width:70px">{{vm.vari[0].IP_INSPECTION }}</div></a>
-                    </li>
-                </ul>
-
-             </div>
-            
-             <div class="col-sm-5" style="padding:0px">
-                 <ul class="nav nav-pills pull-right">
-                    <li role="presentation" style="padding-top: 7px;">
-                        <label class="fixed-length" for="txtPartNumber" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" style="vertical-align: middle; width:32px;"><div class="fixed-length" style="display: inline;">{{vm.vari[0].WO }}</div></label>
-                        <input type="text" name="example" id="txtworkOrder"  ng-model ="vm.workOrderData" class="form-control" readonly list="exampleList" style="width:338px; height:29px; display: inline;">
-                        <datalist id="exampleList">
-                                <option ng-repeat="mruData in vm.MRUData" value="{{mruData}}">
-                        </datalist>
-                        <!--<input type="text" ng-model ="vm.workOrderData" class="form-control" id="txtworkOrder"  style="width:370px">-->
-                    </li>
-                    <li role="presentation" style="padding-top: 7px;">
-                       <img src="images/refresh.png" alt="" id="refreshImage" class="close-modal inactiveLink" ng-click="vm.getWorkOrderList()" style="width:30px;height:30px; display: inline;">
-                    </li>
-                </ul>
-             </div>
-            </div>
+<div>
         
+    <div class="page-header navbar navbar-fixed-top"> 
+        <!-- BEGIN HEADER INNER -->
+        <div class="page-header-inner">
+        <!-- BEGIN LOGO -->
+            <div class="page-logo">
+                <a ui-sref="dashboard">
+                    <img src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title"><b>TIP</b><i>SQM</i><sup>TM</sup> | MK Aerospace</span>
+
+                </a>
+            </div>
+        <!-- END LOGO -->
+        <!-- BEGIN HEADER SEARCH BOX -->
+        <!-- DOC: Apply "search-form-expanded" right after the "search-form" class to have half expanded search box -->
+        <!--form class="search-form hide" action="#" method="GET">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search..." name="query">
+                <span class="input-group-btn">
+                    <a href="javascript:;" class="btn submit">
+                        <i class="icon-magnifier"></i>
+                    </a>
+                </span>
+            </div>
+        </form-->
+        <!-- END HEADER SEARCH BOX -->
+        <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+            <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+                <span></span>
+            </a>
+        <!-- END RESPONSIVE MENU TOGGLER -->
+        <!-- BEGIN TOP NAVIGATION MENU -->
+            <div class="top-menu">
+                <ul class="nav navbar-nav pull-right">
+                    <!-- BEGIN NOTIFICATION DROPDOWN -->
+                    <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                    <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+                        <div class="header-user-info">John Doe | Nelson Coatings - 29876 | Business Unit 003</div>
+                    </li>
+                    <!-- END NOTIFICATION DROPDOWN -->
+                    <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                    <li class="dropdown dropdown-user" >
+                        <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="true" id="dropdownAnchor">
+                            <i class="icon-settings icon-dark"></i>
+                            <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
+                            <span class="username username-hide-on-mobile"> Nick </span>
+                            <i class="fa fa-angle-down"></i-->
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-default">
+                            <li>
+                                <a href="#"> Access Control </a>
+                            </li>
+                            <li>
+                                <a ui-sref="processcodes"> Process Codes </a>
+                            </li>
+                            <li>
+                                <a ui-sref="communitycodes"> Community Codes </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#"> Settings </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#"> Log Out </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- END TOP NAVIGATION MENU -->
+        </div>
+        <!-- END HEADER INNER -->
     </div>
-   
     <div ui-view></div>
 <!--<div class="row" style="margin-top:180px; height:330px">
     <div class="col-sm-3 col-md-offset-3" >
@@ -104,88 +89,24 @@
         <a href="#"><img src="images/launch_part_replacement.png" ng-click="vm.setSFS(false)" width="200" height="110" /></a>
     </div>
 </div>-->
-<div class="footer-pos">
-    <div class="row" style="margin:0px;">
-        <div class="col-sm-4" style="padding-right: 0px; padding-top: 20px;">
-                <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:60px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>
-            
-                <!--<div class="footer-info fixed-length" style="width:25px;"><a href="#"><img class="img " ng-click="vm.loadSFS()" width="22" height="22" src="images/home.png" tabindex="0" style="outline: none;"></a></div><div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.loginId }}" style="width:35px; border-right: thin solid #0f2438;">{{vm.userObj.loginId}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnit }}" style="width:40px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnit}}</div> <div class="footer-info fixed-length" ng-attr-title="{{vm.userObj.businessUnitDesc }}"  style="width:200px; border-right: thin solid #0f2438;">{{vm.userObj.businessUnitDesc }}</div>-->
-            
-        </div>
-        <div class="col-sm-8" style="margin-top: 8px; padding: 5px 0px 13px;">
-             <!--<input type="button" value ="Serail Numbers" class="btn btn-default" ng-click="" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}" style="padding: 13px 14px;margin:2px 1px;">-->
-             <button type="submit" id="serialNumbers" ng-disabled="vm.hasSerials == false" ng-click="vm.openSelectSerials()" data-target="#selectSerials" class="btn btn-default" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length"> {{vm.vari[0].SERIAL_NUMBERS }}</div></button>
-             <button type="submit"  disabled id="changeLang"  ng-click="vm.changeLANG()" data-target="#selectLang"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_LANGUAGE }}</div></button>
-             <button type="submit" id="changeBU" ng-click="vm.changeBU()" data-target="#selectBU"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].SELECT_BUSINESS_UNIT }}"  style="width:132px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].SELECT_BUSINESS_UNIT }}</div></button>
-             
-             <button type="submit" id="changePWD" ng-click="vm.cleanData()" data-target="#changePassword"  class="btn btn-default"  ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD }}" style="width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].CHANGE_PASSWORD }}</div></button>
-             <button type="submit" id="bLogout" value ="Logout" ng-click="vm.logout()" data-target="#changePassword" class="btn btn-default" ng-attr-title="{{vm.vari[0].LOGOUT }}" style="margin-right: 10px; width:126px; height:38px; font-size: 12px;"><div class="fixed-length">{{vm.vari[0].LOGOUT }}</div></button>
-
-        </div>
-    </div>
-    <div class='row' style="margin:0;">
-      <div ng-cloak id='FooterBlueBar' class='col-md-12 bluebar text-right' style="margin:-1.5px 0 0 -3.5px; height:19.5px;">&#169; TIP Technologies, Inc. - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
-    </div>
-</div>
-
-</div>
-
-<!--License verification message-->
-<div class="modal fade" id="licenseVerificationMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" id="body" ng-attr-title="{{vm.vari[0].THIS_IS_A_VERIFICATION_MESSAGE}}">
-                {{vm.vari[0].THIS_IS_A_VERIFICATION_MESSAGE}} 
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--Change Language Modal-->
-<div class="modal fade" id="selectLang" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;width:325px;">
-        <div class="modal-content " >
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
-                                <!--Injecting Grid Directive-->
-                                <h2><div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE }}" class="fixed-length" style="width:192px">{{vm.vari[0].CHANGE_LANGUAGE }}</div></h2>
-                                <div class="changePWDModal" style="height:100px; overflow:hidden">
-                                    <label for="txtChangeLang" ng-attr-title="{{vm.vari[0].SELECT_LANGUAGE }}"><div class="fixed-length" style="width: 115px;font-size:15px">{{vm.vari[0].SELECT_LANGUAGE }}</div></label>
-                                    <!--<input type="text"  ng-model ="vm.selectedLang" class="form-control" list="languageList" style="width:70px;">
-                                    <datalist id="languageList">
-                                            <option ng-repeat="language in vm.languages">{{language}}</options>
-                                    </datalist>-->
-                                    <select ng-model="vm.selectedLang" class="form-control" ng-options="lang for lang in vm.languages" style="width:290px;"></select>
-                                </div>
-                                <div style="margin-top:10px">
-                                    <button class="btn btn-primary changePWDModal" type="button"
-                                    ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
-                                    <button class="btn btn-default changePWDModal" type="button"
-                                    ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
-                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
+    <div class="page-footer ng-scope">
+        <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. 2017 &copy; TIP Technologies. </div>
+        <div class="scroll-to-top">
+            <i class="icon-arrow-up"></i>
         </div>
     </div>
 </div>
 
 
-
+<!--Modals-->
 
 <!--Change BU Modal-->
+
 <div class="modal fade" id="selectBU" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}"><div class="fixed-length" style="width: 270px;">{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}</div></h5>
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}"><div class="fixed-length" style="width: 270px;">Select Data to change Business Unit</div></h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -196,13 +117,13 @@
                                 <!--Injecting Grid Directive-->
                                 <div style="text-align:left;display:inline-block;margin-left:2%">
                                     <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled
-                                    ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT }}"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT }}</div></button>
+                                    ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT }}"><div class="fixed-length" style="width: 80px;">Set Default</div></button>
                                 </div>
                                 <div style="display:inline-block;margin-left:65%;">
                                     <button class="btn btn-md btn-default" type="button" data-dismiss="modal"  
-                                    ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL }}</div></button>
+                                    ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">Calcel</div></button>
                                     <button id="submitBU" class="btn btn-md btn-default" type="button" disabled
-                                    ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT }}</div></button>
+                                    ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 50px;">Submit</div></button>
                                  </div>
                             </div>
                         </div>
@@ -216,167 +137,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--Success Modal-->
-<div class="modal fade" id="successUpdate" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 170px;width:200px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" id="body">
-                {{vm.vari[0].PASSWORD_SUCCESSFULLY_CHANGED }}
-                <button class="btn btn-primary changePWDModal" style="margin-left:20px" type="button" data-dismiss="modal"
-                    ng-click="vm.successOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-<!--Success Modal-->
-<div class="modal fade" id="successDefaultBU" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 170px;width:200px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" id="body">
-                {{vm.vari[0].SUCCESS_DEFAULT_BU }}
-                <button class="btn btn-primary changePWDModal" style="margin-left:20px" type="button" data-dismiss="modal"
-                    ng-click="vm.successOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-<!--Change Password Modal-->
-<div class="modal fade" id="changePassword" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 170px;width:275px;">
-        <div class="modal-content " >
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
-                                <!--Injecting Grid Directive-->
-                                <h2>{{vm.vari[0].CHANGE_PASSWORD }}</h2>
-                                <div style="margin:auto">
-                                    <label for="txtLoginId" ng-attr-title="{{vm.vari[0].USERNAME }}"><div class="fixed-length" style="width: 110px;">{{vm.vari[0].USERNAME }} : {{vm.userObj.loginId}}</div></label>
-                                </div>
-                                <div class="changePWDModal">
-                                    <label for="txtOldPassword" ng-attr-title="{{vm.vari[0].OLD_PASSWORD }}"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].OLD_PASSWORD }}</div></label>
-                                    <input ng-model ="vm.password" ng-required="true" type="password" class="form-control" id="txtOldPassword"  maxlength="24" style="width:200px">
-                                </div>
-                                <div class="changePWDModal">
-                                    <label for="txtNewPassword" ng-attr-title="{{vm.vari[0].NEW_PASSWORD }}"><div class="fixed-length" style="width: 100px;">{{vm.vari[0].NEW_PASSWORD }}</div></label>
-                                    <input ng-model ="vm.newpassword" ng-required="true" type="password" class="form-control" id="txtNewPassword" maxlength="24" style="width:200px">
-                                </div>
-                                 <div class="changePWDModal">
-                                    <label for="txtConfirmPassword" ng-attr-title="{{vm.vari[0].CONFIRM_PASSWORD }}"><div class="fixed-length" style="width: 120px;">{{vm.vari[0].CONFIRM_PASSWORD }}</div></label>
-                                    <input ng-model ="vm.confirmpassword" ng-required="true" type="password" class="form-control" id="txtConfirmPassword" maxlength="24" style="width:200px">
-                                    <span ng-show="vm.newpassword != vm.confirmpassword"  ng-attr-title="{{vm.vari[0].REQUIRED_MUST_MATCH_NEW_PASSWORD }}" class="help-block">{{vm.vari[0].NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD }}</span>
-                                </div>
-                                <span ng-show="vm.frcPasswordChange == true" style="display:block;color:red">{{vm.vari[0].SUBMIT }}</span>
-                                <span style="display:block;color:red">{{vm.error}}</span>
-                                <button class="btn btn-primary changePWDModal" type="button"
-                                 ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
-                                 <button class="btn btn-default changePWDModal" type="button" ng-disabled="vm.frcPasswordChange == true"
-                                 ng-click="vm.cancelPSW()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </div>
-</div>
-
-<!--Select Work Order Serials Modal-->
-<div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 165px; width: 974px; height: 515px;">
-        <div class="modal-content" style="height: 100%;">
-            <div class="modal-body">
-                 <div>
-                    <div class="col-xs-8 h3" ng-attr-title="{{vm.vari[0].WORK_ORDER_SERIAL_NUMBER_SELECT }}"> <div class="fixed-length" style="width: 626px;">Work Order - Serial Number Select</div></div>
-                    <div class="col-xs-4" style="margin-bottom:0">
-                        <button class="btn btn-default pull-right" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbersSN()" ng-attr-title="{{vm.vari[0].ALL_SERIAL_NUMBERS }}">
-                        <div class="fixed-length" style="width: 130px;">All Serial Numbers</div>
-
-                        </button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class='col-xs-12'>
-                        <hr>
-                    </div>
-                </div>
-                <div class='row' ng-app="test">
-                    <div class='col-xs-12 form-height'>
-                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
-                            <span ng-click="n.Selected = !n.Selected; vm.allSelected = false; vm.clickSNSelectedSN()">
-                                <label ng-class="{'selectedserial': n.Selected }" class="fixed-length trace-span-format clickable">{{n.SerialNumber}}</label>
-                            </span>
-                        </span>
-                    </div>
-                </div>
-                <div class='row'>
-                    <div class='col-xs-6'>
-                    </div>
-                    <div class='col-xs-3'>
-                        <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1" ng-attr-title="{{vm.vari[0].PREVIOUS }}"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].PREVIOUS }}</div></button>
-                        {{vm.currentPage+1}}/{{vm.numberOfPagesSN}}
-                        <button ng-disabled="vm.currentPage >= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1" ng-attr-title="{{vm.vari[0].NEXT }}">
-                            <div class="fixed-length" style="width: 35px;">{{ vm.vari[0].NEXT }}</div>
-                        </button>
-                    </div>
-                    <div class='col-xs-3'>
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]" ng-click="vm.clickCancelSN()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
-                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]" ng-click="vm.clickSubmitSN()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 70px;">{{ vm.vari[0].SUBMIT }}</div></button>
-                    </div>
-                </div>
-            </div> 
-        </div>
-    </div>
-</div>
-<!--Warn Modal-->
-<div class="modal fade" id="warnEmptySerials" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 165px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
-                {{vm.vari[0].SERIAL_SELECT_WARNING }} 
-                <br/><br/>{{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button" ng-click="vm.warningYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES }}</div></button>
-                <button class="btn btn-primary" type="button" ng-click="vm.warningNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-<!--So many work order warning Modal-->
-<div class="modal fade" id="warnWorkOrderRecords" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 165px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SO_MANY_WORK_ORDER_WARNING }}">
-                {{vm.vari[0].SO_MANY_WORK_ORDER_WARNING }}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-attr-title="Ok"><div class="fixed-length" style="width:30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Session timeout / logout message and redirect to home.html -->
-<div class="modal fade" id="loggedoutMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].LOGIN_EXPIRED_RELOGIN }}">
-                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN }}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" ng-click="vm.goHome()">
-                    <div class="fixed-length" style="width:30px;">Ok</div>
-                </button>
             </div>
         </div>
     </div>

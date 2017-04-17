@@ -11,8 +11,24 @@ class GridController{
         this.gridDefaultConfig = {
             allowColumnReordering: true,
             allowColumnResizing: true,
+            columnChooser: {
+                visible: true,
+                enabled: true,
+                height: 180,
+                width: 400,
+                mode: 'select',
+                emptyPanelText: 'A place to hide the columns'
+            },
+            "export": {
+                enabled: true,
+                fileName: "DataFile",
+                allowExportSelectedData: true
+            },
             headerFilter: {
                 visible: true
+            },
+            sorting: {
+                mode: 'multiple'
             },
             rowAlternationEnabled: true,           
             selection: { 
@@ -22,15 +38,6 @@ class GridController{
                 pageSize: 10
             },
             wordWrapEnabled: true
-            // onCellPrepared: (info) => {
-            //         if(typeof info.value != 'undefined'){
-            //             if (info.value == null){
-            //             // info.displayValue = "";
-            //             // info.value = "";
-            //             // info.cellElement.html(" ");
-            //         }
-            //     }              
-            //  }
         };
         return this.gridDefaultConfig;
     }
@@ -112,9 +119,13 @@ export function gridSelectAll(containerName) {
     $log.info('gridSelectAll');
     getGridInstance(containerName).selectAll();
 };
-export function gridSelectRowsByIndexes(containerName) {
+export function gridSelectFirstRow(containerName) {
+    $log.info('gridSelectFirstRow');
+    gridSelectRowsByIndexes(containerName, [0]) ;   
+}
+export function gridSelectRowsByIndexes(containerName, arrayOfIndexes) {
     $log.info('gridSelectRowsByIndexes');
-    getGridInstance(containerName).selectRowsByIndexes([0]);
+    getGridInstance(containerName).selectRowsByIndexes(arrayOfIndexes);
 };
 export function gridPageIndex(containerName, pageNo) {
     $log.info('gridPageIndex');
