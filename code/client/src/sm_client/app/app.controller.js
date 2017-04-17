@@ -306,12 +306,11 @@ class AppController extends ComponentController {
                 this.myConfig = angular.merge({}, gridConfig, customGridConfig);
                 $("#gridContainerBU").dxDataGrid(this.myConfig);
 
-
-                this.dataService.getBUList({loginId:"jmw"}).then(result =>{
+                this.dataService.getBUList({loginId:this.userObj.loginId}).then(result =>{
                     
                     if(result.data.masterBUList.length > 1){
-                        // let userObject = self.dataService.getUser().getUserData();
-                        let defaultBU = "ORA"//userObject.defaultBU;
+                        let userObject = self.dataService.getUser().getUserData();
+                        let defaultBU = userObject.defaultBU;
                         console.log(typeof(defaultBU));
                         let resultData =[];
                         var temp = result.data.masterBUList;
@@ -615,11 +614,11 @@ class AppController extends ComponentController {
         this.logout = () =>{
             let loginId = this.dataService.getUser().getUserData().loginId;
             let businessUnit = this.dataService.getUser().getUserData().businessUnit;
-            //dataService.logout(loginId, businessUnit, false).then(result => {
+            dataService.logout(loginId, businessUnit, false).then(result => {
                     dataService.springLogout().then(result2 => {
-                        window.location.replace("home.html");
+                        window.location.replace("login.html");
                     });
-            //});     
+            });     
             
             // dataService.springLogout().then(result => {
             //     REST.get(this).setMRUToDb().then(mruData1 => {
