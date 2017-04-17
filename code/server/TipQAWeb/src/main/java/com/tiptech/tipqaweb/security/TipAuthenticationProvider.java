@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqaweb.security;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.service.UserService;
@@ -54,7 +55,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         UserLoginResponseDTO response = null;
         try {
             login.setRemoteHost("");
-            response = userService.login(login, false, "SFS",context.getRealPath(""));
+            response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM.toString(),context.getRealPath(""));
         } catch (Exception e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());

@@ -135,16 +135,19 @@ public class UserService {
         }
 
         GSetup gSetup = gSetupDAO.getGSetup();
-        if (isPortal) {
-            acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
-            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
+        acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+        if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
+            //ToDo: validate for password when we implement in web
+//            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
+            if (!"A".equals(acIds.getRStatus())) {    
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
                 businessUnitDAO.setLoginSuccess(loginId, false);
                 return userLoginResponseDTO;
             }
-            if ((acIdSupplierRel == null)
-                    || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber()))) {
+            //In Supplier Management user would be supplier/internal user
+            if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString()) && ((acIdSupplierRel == null)
+                    || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber())))) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
@@ -154,18 +157,18 @@ public class UserService {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
                 return userLoginResponseDTO;
-            }
+            } 
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         } else {
-            if (!appAuthentication.equals("SFS_AUTHENTICATED")) {    //will be called only when SFS Tip Authentication used
-                if(appAuthentication.equals("SFS")){               //will not evaluate password during iframe login
-                   if (!validate(loginId, password, acIds)) {
-                        System.out.println("Validating password");
-                        userLoginResponseDTO.setLoginId(loginId);
-                        userLoginResponseDTO.setMessage("Invalid login id or password");
-                        businessUnitDAO.setLoginSuccess(loginId, false);
-                        return userLoginResponseDTO;
-                    }
+            if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED.toString()) || !appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString())) {    //will be called only when SFS Tip Authentication used
+                if(appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS.toString()) || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())){               //will not evaluate password during iframe login
+//                   if (!validate(loginId, password, acIds)) {
+//                        System.out.println("Validating password"); 
+//                        userLoginResponseDTO.setLoginId(loginId);
+//                        userLoginResponseDTO.setMessage("Invalid login id or password");
+//                        businessUnitDAO.setLoginSuccess(loginId, false);
+//                        return userLoginResponseDTO;
+//                    }
                     if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                         userLoginResponseDTO.setLoginId(loginId);
                         userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
@@ -174,6 +177,11 @@ public class UserService {
                     businessUnitDAO.setLoginSuccess(loginId, true); 
                 }   
             }
+        }
+        if(acIdSupplierRel != null){
+            userLoginResponseDTO.setIsSupplier(true); 
+        }else{
+            userLoginResponseDTO.setIsSupplier(false);
         }
         
         userLoginResponseDTO.setIsAuthenticated(true);
@@ -196,8 +204,8 @@ public class UserService {
         if(appAuthentication.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
         }
-        else{
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFS.toString()); 
+        else {
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString()); 
         }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
@@ -378,7 +386,8 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-        licenseRequestDTO.setModuleId(moduleId);
+//        licenseRequestDTO.setModuleId(moduleId);
+        licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
