@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class LanguageResponseDTO {
+public class LanguageResponseDTO extends BaseDTO{
     
     private List<LanguageListDTO> langList;
 

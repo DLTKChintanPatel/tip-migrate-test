@@ -12,7 +12,8 @@ package com.tiptech.tipqadatamodel.dto;
 public class LanguageListDTO {
     private String language;
     private String langLocale;
-
+    private Boolean isEnabled;
+    
     public String getLanguage() {
         return language;
     }
@@ -28,5 +29,12 @@ public class LanguageListDTO {
     public void setLangLocale(String langLocale) {
         this.langLocale = langLocale;
     }
-    
+
+    public Boolean getIsEnabled() {
+        return isEnabled;
+    }
+
+    public void setIsEnabled(Boolean isEnabled) {
+        this.isEnabled = isEnabled;
+    }
 }
