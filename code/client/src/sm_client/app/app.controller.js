@@ -73,7 +73,14 @@ class AppController extends ComponentController {
         // this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
-
+    
+        this.dropdownSettings = {
+            scrollableHeight: '300px',
+            scrollable: true,
+            enableSearch: true,
+            displayProp: 'language',
+            idProp: 'langLocale'
+        };
 
         this.setInitialData = () =>{
             this.MRUData = this.dataService.getMRU().workorder;
@@ -132,30 +139,65 @@ class AppController extends ComponentController {
                 // this.hasSerials = true;
                 $('#warnEmptySerials').modal('show');
         });
-        // $(document).on('CLOSE_PART_REPLACEMENT', (e) => {
-        //         this.setURL('app.wolist');
-        //         this.isSFS = false;
-        // });
 
-        this.changeLANG =() =>{
+        //Available to Admin only
+        this.enableLanguage =() =>{
+            this.allLanguages = [];
+            this.selectedLanguages = [];
             this.dataService.getLanguageListFromServer().then(result =>{
+                for(var i=0;i<result.data.langList.length;i++){
+                    let language = {
+                        language : result.data.langList[i].language,
+                        langLocale : result.data.langList[i].langLocale
+                    }
+                    this.allLanguages.push(language);
+                    if(result.data.langList[i].isEnabled){
+                        this.selectedLanguages.push(this.allLanguages[i])
+                    }
+                }
+                angular.element("#enableLanguage").modal("show");
+            })
+            
+        }
+
+        //Available to Admin only
+        this.saveEnabledLanguages = () => {
+            let requestDTO = {
+                    "loginId" : this.userObj.loginId,
+                    "language": JSON.stringify(this.selectedLanguages)
+                };
+            console.log(requestDTO);
+            if(this.selectedLanguages.length > 0){
+                this.dataService.enableLanguages(requestDTO).then(result => {
+                    console.log(result.data);
+                    angular.element("#enableLanguage").modal("hide");
+                });
+            }
+        }
+
+        //Available to all users
+        this.changeLANG =() =>{
+            this.languageArray = [];
+            this.languageCodeArray = [];
+            this.selectedLang = "";
+            this.dataService.getEnabledLanguages(this.userObj.loginId).then(result =>{
+                console.log(result.data)
                 this.languageListResponseDTO = result.data.langList;
                 for(var i=0;i<result.data.langList.length;i++){
                     this.languageArray.push(result.data.langList[i].language);
                     this.languageCodeArray.push(result.data.langList[i].langLocale);
+                    if(result.data.langList[i].isEnabled == true){
+                        this.selectedLang = result.data.langList[i].language;
+                    }
                 }
-                // console.log("this.languageArray",this.languageArray);
                 this.languages = this.languageArray;
-
-                // console.log("LANGUAGWE LIST",this.languages);
-                this.selectedLang = this.languageArray[this.languageCodeArray.indexOf(this.dataService.getMRU().language)];
-                // alert(this.selectedLang);
                 console.log(this.selectedLang);
                 angular.element("#selectLang").modal("show");
             })
             
         }
 
+		//Available to all users
         this.submitLANG = () => {
             if(!(typeof (this.selectedLang) == undefined)){
                 let languageLocaleCodeIndex = this.languageArray.indexOf(this.selectedLang);
@@ -178,6 +220,10 @@ class AppController extends ComponentController {
                     super.updateLang();
                 });
             }
+        }
+        
+        this.cancelEnabledLanguages = () =>{
+            angular.element("#enableLanguage").modal("hide");
         }
 
         this.cancelLANG = () =>{

@@ -52,7 +52,8 @@ class WoListController extends ComponentController {
             REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
                 console.log("PREFERED LANGUAGE",result.data);
                     // console.log("LDATA",JSON.parse(resultLang.data.ldata));
-                    let tempLData = JSON.parse(result.data.ldata);
+                    // let tempLData = JSON.parse(result.data.ldata);
+                    let tempLData = null;
                     let langObj = {}
                     let mruObj = {}
                     if(tempLData == null){

@@ -9,10 +9,11 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import Grid from './components/grid/grid';
 import domain from './components/woList/wolist.domain';
-
+import 'angularjs-dropdown-multiselect';
 let appModule = angular.module('app', [
 	'ui.router','ngStorage','ui.bootstrap','grid',
 	Common.name,
+    'angularjs-dropdown-multiselect',
 	Components.name
 ]).factory('domain', domain.factory)
 // .config(function($urlRouterProvider){

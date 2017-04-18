@@ -90,9 +90,11 @@ class DataService {
     updateLanguagePreferanceToDB(language){
 
         this.MRU.language = language
-        let a= JSON.stringify(this.MRU);
-        let MRUObj = {loginId:this.getUser().getUserData().loginId,language: a};
-        return this.doPut('updateLanguagePreferance',MRUObj);
+        let lang= {
+            "language" : language
+        }
+        let requestObj = {loginId:this.getUser().getUserData().loginId,language: JSON.stringify(lang)};
+        return this.doPut('updateLanguagePreferance',requestObj);
     }
 
     getLanguagePreferanceFromDB(loginIdObj){
@@ -109,6 +111,14 @@ class DataService {
     }
     getLanguage(language){
         return this.doPut('iframe/getLangProps',language);
+    }
+
+    enableLanguages(language){
+        return this.doPut('setAvailableLanguages',language);
+    }
+
+    getEnabledLanguages(user){
+        return this.doPut('getLanguagePreferance',{loginId: user});
     }
 
     setMRUToDataService(mruData){
