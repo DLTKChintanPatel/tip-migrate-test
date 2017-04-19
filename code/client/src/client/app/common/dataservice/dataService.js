@@ -185,10 +185,10 @@ class DataService {
         return this.doPut('getOperationCode', qryParms);
     }
     getSupplierFromReceiver(params) {
-        return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
+        return this.doPut('testInspect/getSupplierFromReceiver', params, false);
     }
     getSupplierSiteCodes(params) {
-        return this.doPut('/testInspect/getSupplierSiteCodes', params, false);
+        return this.doPut('testInspect/getSupplierSiteCodes', params, false);
     }
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
@@ -480,7 +480,7 @@ class DataService {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
     saveTestInspect(params) {
-        return this.doPut('/testInspect/saveTestInspect', params, false);
+        return this.doPut('testInspect/saveTestInspect', params, false);
     }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
