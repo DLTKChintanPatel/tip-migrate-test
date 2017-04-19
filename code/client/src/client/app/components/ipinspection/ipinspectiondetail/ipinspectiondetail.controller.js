@@ -1676,9 +1676,15 @@ class IpinspectiondetailController extends IpInspectionController {
                 let suppressCriteriaValidation = !this.allowCriteriaValidationFromOperationStatus(e.newData.operationStatus); //JPC 5/2/16 32409
                 let oldStatusDidSuppress = angular.isDefined(e.oldData.operationStatus) && !this.allowCriteriaValidationFromOperationStatus(e.oldData.operationStatus);  //JPC 5/2/16 ID#32575
                 let qty = 1;
+                let totalPassQty = 1;
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
                     qty = e.key.sampleSize;
+                    totalPassQty = qty;
+                } else {
+                    //JPC 4/12/17 34601 //jmw "The pass qty should equal the value of each row for a crit code. 3 rows, 3 serial numbers, = a pass qty of 3. Cannot guarantee that the sample size is correct but the qty should account for the rows for a bad setup where sample qty = 5 but only a 3 piece serialized, we can only pass  what we have which is 3. fix criteria or add 2 more pieces to work order"
+                    totalPassQty = critList.length;                    
                 }
+
                 //Clear newly added values 
                 if (suppressCriteriaValidation) {
                     if (e.newData.measure) {
@@ -1701,7 +1707,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         row.defectCode = "";
                         row.result = "";
                         row.failQty = 0;
-                        row.passQty = qty;
+                        row.passQty = totalPassQty;
                         row.measureFailQty = 0;
                         row.measurePassQty = qty;
                         this.resultRemarks = "";
