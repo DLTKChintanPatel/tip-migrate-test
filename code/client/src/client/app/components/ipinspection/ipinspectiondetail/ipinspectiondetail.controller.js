@@ -2884,7 +2884,9 @@ class IpinspectiondetailController extends IpInspectionController {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault(); //stops the tab key from moving to the next field
-                this.addTool();
+                if(!this.recordIsViewOnly){
+                    this.addTool();
+                }  
             }
         });
     }

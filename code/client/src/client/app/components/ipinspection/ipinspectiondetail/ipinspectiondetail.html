@@ -117,7 +117,7 @@
                         <div class="row text-right">
                             <div class="col-sm-12">    
                                 <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#ipRecordTools" style="width:87px" 
-                                ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly"ng-hide="vm.isRecordToolsHidden">RecordTools</button>
+                                ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly" ng-hide="vm.isRecordToolsHidden">RecordTools</button>
                             </div>
                         </div>    
                     </div>                    
@@ -413,7 +413,7 @@
                         <h5 class="modal-title text-left">Tool Usage Entry</h5>
                     </div>   
                     <div class="col-sm-7"> 
-                        <button type="button" class="btn-sm" ng-click="vm.deleteTool()">Delete Selected Tools</button>
+                        <button type="button" class="btn-sm" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly">Delete Selected Tools</button>
                         <button type="button" class="btn-sm" data-dismiss="modal" >IP Inspection</button>
                     </div>
                 </div>          
@@ -422,8 +422,8 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label for="txtToolNumber">Tool Number:</label>
-                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated">
-                        <button type="button" class="btn-sm" ng-click="vm.addTool()">Add</button>
+                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
+                        <button type="button" class="btn-sm" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly">Add</button>
                     </div>
                 </div>    
                 <div class="row">
