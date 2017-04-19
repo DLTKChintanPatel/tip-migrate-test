@@ -55,7 +55,7 @@ public class HandHeldAssetManagementController {
     
     
     @RequestMapping(value = "/HandHeldAssetManagement/updateLocations", method = RequestMethod.PUT)
-    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) throws Throwable {
         HandHeldUpdateLocationAndCheckOutResponseDTO response;
         try {
              response = handHeldAssetManagementService.updateLocations(req , request.getRemoteHost(), context.getRealPath(""));
@@ -69,7 +69,7 @@ public class HandHeldAssetManagementController {
     }
     
     @RequestMapping(value = "/HandHeldAssetManagement/checkOutTools", method = RequestMethod.PUT)
-    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
+    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) throws Throwable {
         HandHeldUpdateLocationAndCheckOutResponseDTO response;
         try {
              response = handHeldAssetManagementService.checkOutTools(req , request.getRemoteHost(), context.getRealPath(""));
@@ -83,7 +83,7 @@ public class HandHeldAssetManagementController {
     }
     
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperation", method = RequestMethod.PUT)
-    public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
+    public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) throws Throwable {
         HandHeldToolUsageGetOperationResponseDTO response;
         try {
              response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req , request.getRemoteHost(), context.getRealPath(""));
@@ -112,7 +112,7 @@ public class HandHeldAssetManagementController {
     
     
     @RequestMapping(value = "/HandHeldAssetManagement/getBusinessUnitForCheckIn", method = RequestMethod.PUT)
-    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(@RequestBody HandHeldCheckInToolGetBURequestDTO req, HttpServletRequest request) {
+    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(@RequestBody HandHeldCheckInToolGetBURequestDTO req, HttpServletRequest request) throws Throwable {
         HanHeldCheckInToolGetBUResponseDTO response;
         try {
              response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req , request.getRemoteHost(), context.getRealPath(""));
@@ -140,7 +140,7 @@ public class HandHeldAssetManagementController {
     }
     
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn", method = RequestMethod.PUT)
-    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
+    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) throws Throwable {
         AssetUsageIpSnResponseListDTO response;
         try {
              response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req , request.getRemoteHost(), context.getRealPath(""));
