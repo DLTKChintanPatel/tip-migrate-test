@@ -269,8 +269,10 @@ public class HandHeldAssetManagementService {
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        String parsedWO = parseWorkOrder(req.getWorkOrder(), absoluteContexPath);
+        req.setWorkOrder(parsedWO);
         String businessUnit,loginId;
-        
+         System.out.println("WO--- " +req.getWorkOrder());
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             toolUsageGetOperationResponseObj.setMessage(loginUserObj.getMessage());
             toolUsageGetOperationResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -440,6 +442,8 @@ public class HandHeldAssetManagementService {
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        String parsedWO = parseWorkOrder(req.getWorkOrder(), absoluteContexPath);
+        req.setWorkOrder(parsedWO);
         String businessUnit,loginId;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
@@ -513,7 +517,6 @@ public class HandHeldAssetManagementService {
         return resp;
     }
 
-     
     private HandHeldToolUsageGetOperationResponseDTO getAssetUsageOperations(String workOrder, String businessUnit, long stepOrder){
         HandHeldToolUsageGetOperationResponseDTO  handHeldToolUsageGetOperationResponseObj = new HandHeldToolUsageGetOperationResponseDTO();
         List<GWorkOrderOperationSteps> woOperations = workOrderDAO.getHandheldWOOperationAndStepOrderSub(workOrder, businessUnit, stepOrder);
@@ -536,9 +539,29 @@ public class HandHeldAssetManagementService {
         return handHeldToolUsageGetOperationResponseObj;
     }
     
+    private String parseWorkOrder(String newWorkOrder, String absoluteContexPath) throws Throwable {
+    
+        String prefixValue = getPrefixLength(absoluteContexPath);
+        
+        String parsedWorkOrder = (newWorkOrder).substring(Integer.parseInt(prefixValue));
+        
+        return parsedWorkOrder;
+    }
+    
     private UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
     
         UserLoginResponseDTO loginResponseObj;
+        String prefixValue = getPrefixLength(absoluteContexPath);
+        String originalLoginId = (req.getLoginId()).substring(Integer.parseInt(prefixValue));
+        req.setLoginId(originalLoginId);
+        loginResponseObj = userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath);
+        
+        return loginResponseObj;
+    }
+    
+     private String getPrefixLength(String absoluteContexPath) throws Throwable {
+    
+        
         String propFile;
         String dir = absoluteContexPath+ File.separator+"WEB-INF"+File.separator+"parse"+File.separator;
         File dirObj = new File(dir);
@@ -565,11 +588,7 @@ public class HandHeldAssetManagementService {
         String key = (String) enuKeys.nextElement();
         String value = properties.getProperty(key);
         
-        String originalLoginId = (req.getLoginId()).substring(Integer.parseInt(value));
-        req.setLoginId(originalLoginId);
-        loginResponseObj = userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath);
-        
-        return loginResponseObj;
+        return value;
     }
             
     private Boolean validateLocationCode(LocationCodeRequestDTO req, String locationCode){
