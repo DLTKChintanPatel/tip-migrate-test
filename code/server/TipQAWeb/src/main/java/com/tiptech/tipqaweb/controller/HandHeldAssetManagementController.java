@@ -55,11 +55,11 @@ public class HandHeldAssetManagementController {
     
     
     @RequestMapping(value = "/HandHeldAssetManagement/updateLocations", method = RequestMethod.PUT)
-    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) throws Throwable {
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request){
         HandHeldUpdateLocationAndCheckOutResponseDTO response;
         try {
              response = handHeldAssetManagementService.updateLocations(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable  e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -69,11 +69,11 @@ public class HandHeldAssetManagementController {
     }
     
     @RequestMapping(value = "/HandHeldAssetManagement/checkOutTools", method = RequestMethod.PUT)
-    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) throws Throwable {
+    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request){
         HandHeldUpdateLocationAndCheckOutResponseDTO response;
         try {
              response = handHeldAssetManagementService.checkOutTools(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -83,11 +83,11 @@ public class HandHeldAssetManagementController {
     }
     
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperation", method = RequestMethod.PUT)
-    public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) throws Throwable {
+    public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
         HandHeldToolUsageGetOperationResponseDTO response;
         try {
              response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldToolUsageGetOperationResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -101,7 +101,7 @@ public class HandHeldAssetManagementController {
         HandHeldToolUsageUpdateWOResponseDTO response;
         try {
             response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldToolUsageUpdateWOResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -112,11 +112,11 @@ public class HandHeldAssetManagementController {
     
     
     @RequestMapping(value = "/HandHeldAssetManagement/getBusinessUnitForCheckIn", method = RequestMethod.PUT)
-    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(@RequestBody HandHeldCheckInToolGetBURequestDTO req, HttpServletRequest request) throws Throwable {
+    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(@RequestBody HandHeldCheckInToolGetBURequestDTO req, HttpServletRequest request){
         HanHeldCheckInToolGetBUResponseDTO response;
         try {
              response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HanHeldCheckInToolGetBUResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -130,7 +130,7 @@ public class HandHeldAssetManagementController {
         AssetSaveResponseDTO response = null;
         try {
              response = assetManagementService.checkInAssets(req, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -140,11 +140,11 @@ public class HandHeldAssetManagementController {
     }
     
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn", method = RequestMethod.PUT)
-    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) throws Throwable {
+    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request){
         AssetUsageIpSnResponseListDTO response;
         try {
              response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetUsageIpSnResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -158,7 +158,7 @@ public class HandHeldAssetManagementController {
         AssetSaveResponseDTO response;
         try {
             response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
@@ -176,7 +176,7 @@ public class HandHeldAssetManagementController {
              if(obj != null){
                  response.setIsLogOutSuccess(Boolean.TRUE);
              }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
