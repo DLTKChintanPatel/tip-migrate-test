@@ -12,6 +12,7 @@ Install new vesrion of TortoiseGIT.  You can find this in U:\RoadToWeb\Tools\git
 Install new version of Java - update 121.  You can find this in GIT: dependencies\SOUP\java\1.8\update 121
 Install new version of NetBeans.  Then install plugins.  You can find this in GIT: dependencies\tools\web development\netbeans
 Install new version of Node.  You can find this in GIT: dependencies\tools\web development\node\6.10.1
+After cloining Supplier Management branch run these steps only in the SupplierManagement branch.  Don't run in iframe, SFS, or Handheld Asset Management.
 Install new version of jspm. Open cmd as administrator and run this command "npm install jspm@0.16.53".
 Update SASS for new Node. Open cmd as administrator and run this command "npm rebuild node-sass".
 Update iframe (SM JavaScript source folder) packages.  Open cmd as administrator and run this command "npm install".
