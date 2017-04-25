@@ -371,7 +371,7 @@ public class SnProcService {
                 throw exception;
             }
         }
-
+        snTransCurr.setOperator(aRequest.getLoginId());
         snTransCurr.setLastOperation(aRequest.getOperationCode());
         snTransCurr.setNextOperation(nextOp.getOperationCode());
         snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrder());
