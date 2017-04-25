@@ -132,8 +132,6 @@ public class SnProcDAO extends BaseDAO {
             zNextId = getNext("SN_TRANS_CURR", snTransCurr.getBusinessUnit(), "SNSN");
             snTransCurr.setSnsn(zNextId.getNextId());
             snTransCurr.setRevision(1);
-        } else {
-            snTransCurr.setRevision(snTransCurr.getRevision() + 1);
         }
 
         try {

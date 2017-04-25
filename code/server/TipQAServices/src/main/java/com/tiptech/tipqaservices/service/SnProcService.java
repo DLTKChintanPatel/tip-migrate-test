@@ -381,7 +381,7 @@ public class SnProcService {
         } else {
             snTransCurr.setAccepted("F");
         }
-        if ("0".equals(aRequest.getDefectCode())) {
+        if ("0".equals(aRequest.getDefectCode()) || StringHelper.isNullorEmpty(aRequest.getDefectCode())) {
             snTransCurr.setPassFail("P");
         } else {
             snTransCurr.setPassFail("F");
