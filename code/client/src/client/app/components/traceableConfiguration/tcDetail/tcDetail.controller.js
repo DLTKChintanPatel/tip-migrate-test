@@ -629,7 +629,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     allowUserToEdit(e, businessUnitObject){
-        if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0 && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
+        if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
                     e.cancel = true;                    
         }
     }
