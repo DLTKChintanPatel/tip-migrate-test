@@ -627,6 +627,12 @@ class TcDetailController extends TraceableConfigurationController {
         }
         return !found;
     }
+
+    allowUserToEdit(e, businessUnitObject){
+        if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0 && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
+                    e.cancel = true;                    
+        }
+    }
  
     setDropdowns(e, businessUnitObject){
         $log.info('onEditorPreparing', e);
@@ -637,9 +643,7 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
-                    e.cancel = true;                    
-                }
+                this.allowUserToEdit(e, businessUnitObject);
                 $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "lotCode") {
@@ -649,9 +653,7 @@ class TcDetailController extends TraceableConfigurationController {
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
                 if(!this.noSerial){
-                    if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
-                        e.cancel = true;                    
-                    }
+                    this.allowUserToEdit(e, businessUnitObject);
                 }
                 
                 $log.info('onEditorPreparing:LotCode', e.row.data.lotCodeList);
@@ -663,23 +665,17 @@ class TcDetailController extends TraceableConfigurationController {
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
                 if(!this.noSerial){
-                    if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
-                        e.cancel = true;                    
-                    }
+                    this.allowUserToEdit(e, businessUnitObject);
                 }
                 $log.info('onEditorPreparing:HeatCode', e.row.data.heatCodeList);
             }
             if (e.parentType === 'dataRow' && e.dataField === "llPartNumber") {
                 e.editorOptions.placeholder = e.row.data.llPartNumber;
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0 && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
-                    e.cancel = true;                    
-                }
+                this.allowUserToEdit(e, businessUnitObject);
             }
             if (e.parentType === 'dataRow' && e.dataField === "llRefDesignator") {
                 e.editorOptions.placeholder = e.row.data.llRefDesignator;
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0 && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
-                    e.cancel = true;                    
-                }
+                this.allowUserToEdit(e, businessUnitObject);
             }
         }
         $("#gridContainer").dxDataGrid('instance').selectRows(e.row.key, false);                
@@ -1024,7 +1020,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     (element.traceByLotCode == "T" && element.lotCode === null ) ||
                                     (element.traceByHeatCode == 'T' && element.heatCode === null);
                                 
-                if (element.llComponentBomConfigId === null && this.businessUnitObject.usePickListCreateConfig == 'F' && this.businessUnitObject.referentialTraceability == 'F'){
+                if (element.llComponentBomConfigId === null || (this.businessUnitObject.usePickListCreateConfig == 'F' && this.businessUnitObject.referentialTraceability == 'F')){
                     element.llComponentBomConfigId = 0;
                     $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
                 }
