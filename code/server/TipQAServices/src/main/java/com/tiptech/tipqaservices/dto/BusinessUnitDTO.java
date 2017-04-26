@@ -165,6 +165,7 @@ public class BusinessUnitDTO{
      private String ipCreateOutboundOnInsert;  //34241/34161
      private String ipCreateOutboundOnComplete;  //34241/34161
      private String ipCreateOutboundOnUpdate;  //34241/34161     
+     private String usePickListCreateConfig;
 
     public long getGBusinessUnitPk() {
         return GBusinessUnitPk;
@@ -1329,4 +1330,13 @@ public class BusinessUnitDTO{
     public void setIpCreateOutboundOnUpdate(String ipCreateOutboundOnUpdate) {
         this.ipCreateOutboundOnUpdate = ipCreateOutboundOnUpdate;
     }  
+
+    public String getUsePickListCreateConfig() {
+        return usePickListCreateConfig;
+    }
+
+    public void setUsePickListCreateConfig(String usePickListCreateConfig) {
+        this.usePickListCreateConfig = usePickListCreateConfig;
+    }
+    
 }
