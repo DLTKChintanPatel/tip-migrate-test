@@ -48,7 +48,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         Criteria cr = session.createCriteria(IntSnTransTmp.class);
         cr.add(Restrictions.eq("operation", dfltScrapOpCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if ("T".equals(snUniqueOrSnPn)) {
+        if ("P".equals(snUniqueOrSnPn)) {
                         cr.add(Restrictions.eq("partNumber", partNumber));
         };
         cr.add(Restrictions.eq("serialnum", serialNum));
@@ -61,7 +61,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
             cr.add(Restrictions.eq("lastOperation", dfltScrapOpCode));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("serialnum", serialNum));
-            if ("T".equals(snUniqueOrSnPn)) {
+            if ("P".equals(snUniqueOrSnPn)) {
               cr.add(Restrictions.eq("partNumber", partNumber));
             };
             List<SnTransCurr> snTransCurrList = cr.list();               
@@ -85,7 +85,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         sqlQuery.append("and (n.ncsn = nsm.ncsn)\n");
         sqlQuery.append("and (n.business_unit = nsm.business_unit)\n");
         sqlQuery.append("and (n.nc_status <> 'VD')\n");
-        if ("T".equals(snUniqueOrSnPn)) {
+        if ("P".equals(snUniqueOrSnPn)) {
             sqlQuery.append("and (n.nc_pn = :partNumber)\n");
         };
         sqlQuery.append(")\n");
@@ -104,7 +104,7 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sqlQuery.toString());
         query.setParameter("serialnum", serialnum);
         query.setParameter("businessUnit", businessUnit);
-        if ("T".equals(snUniqueOrSnPn)) {
+        if ("P".equals(snUniqueOrSnPn)) {
             query.setParameter("partNumber", partNumber);
         }
         List<Object[]> result = query.list();
