@@ -637,7 +637,7 @@ class TcDetailController extends TraceableConfigurationController {
                     value: e.value,
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
-                if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T') && (businessUnitObject.usePickListCreateConfig == 'T')) {
+                if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
                     e.cancel = true;                    
                 }
                 $log.info('onEditorPreparing:Serial', e.row.data.serialNumberList);
@@ -649,7 +649,7 @@ class TcDetailController extends TraceableConfigurationController {
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
                 if(!this.noSerial){
-                    if (e.row.data.llComponentBomConfigId) {
+                    if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
                         e.cancel = true;                    
                     }
                 }
@@ -663,7 +663,7 @@ class TcDetailController extends TraceableConfigurationController {
                     onValueChanged: function(ea) { e.setValue(ea.value); }
                 });
                 if(!this.noSerial){
-                    if (e.row.data.llComponentBomConfigId) {
+                    if (e.row.data.llComponentBomConfigId && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
                         e.cancel = true;                    
                     }
                 }
@@ -671,13 +671,13 @@ class TcDetailController extends TraceableConfigurationController {
             }
             if (e.parentType === 'dataRow' && e.dataField === "llPartNumber") {
                 e.editorOptions.placeholder = e.row.data.llPartNumber;
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0 && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
                     e.cancel = true;                    
                 }
             }
             if (e.parentType === 'dataRow' && e.dataField === "llRefDesignator") {
                 e.editorOptions.placeholder = e.row.data.llRefDesignator;
-                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0) {
+                if (e.row.data.llComponentBomConfigId && e.row.data.llComponentBomConfigId > 0 && (businessUnitObject.referentialTraceability == 'T' || businessUnitObject.usePickListCreateConfig == 'T')) {
                     e.cancel = true;                    
                 }
             }
@@ -1024,7 +1024,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     (element.traceByLotCode == "T" && element.lotCode === null ) ||
                                     (element.traceByHeatCode == 'T' && element.heatCode === null);
                                 
-                if (element.llComponentBomConfigId === null || this.businessUnitObject.usePickListCreateConfig == 'F' || this.businessUnitObject.referentialTraceability == 'F'){
+                if (element.llComponentBomConfigId === null && this.businessUnitObject.usePickListCreateConfig == 'F' && this.businessUnitObject.referentialTraceability == 'F'){
                     element.llComponentBomConfigId = 0;
                     $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
                 }
