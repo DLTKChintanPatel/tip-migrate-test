@@ -10,6 +10,7 @@ import $log from 'hlog';
 import Grid from './components/grid/grid';
 import domain from './components/woList/wolist.domain';
 import 'angularjs-dropdown-multiselect';
+
 let appModule = angular.module('app', [
 	'ui.router','ngStorage','ui.bootstrap','grid',
 	Common.name,
@@ -125,6 +126,9 @@ let appModule = angular.module('app', [
         $rootScope.$on('$stateChangeSuccess',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
             $state.previousState = fromState;
+            $log.info('Calling LAYOUT set link');
+            Layout.setAngularJsSidebarMenuActiveLink('match', null, event.currentScope.$state); // activate selected link in the sidebar menu
+            //scroll to top.
         });
         $rootScope.$on('$destroy',deRegistrationCallback);
         

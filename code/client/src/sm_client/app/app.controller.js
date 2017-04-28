@@ -4,9 +4,8 @@ import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import { gridOption } from './components/grid/grid.controller';
 import lodash from 'lodash';
-const REST = new WeakMap();
-//we may still need this stuff in order to handle the close message/etc.
 
+const REST = new WeakMap();  //TODO: rename this to dataservice, like in the other controllers. 
 
 class AppController extends ComponentController {
 
@@ -73,7 +72,7 @@ class AppController extends ComponentController {
         // this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
-    
+        Layout.init();
         this.dropdownSettings = {
             scrollableHeight: '300px',
             scrollable: true,
@@ -96,9 +95,7 @@ class AppController extends ComponentController {
             this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
         }
-
-        
-
+                
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
         //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
         

@@ -59,12 +59,12 @@ del .\product\index.orig.html
 
 REM Copy artifacts to java project and build. 
 REM Delete existing app.*.js from java project
-rem del "..\source\TipQABase\TipQAWeb\src\main\webapp\views\app.*.js"
-rem copy /Y product\app.%dtStamp%.js "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
-rem copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
-rem copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
-rem copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
+del "..\source\TipQABase\TipQAWeb\src\main\webapp\views\app.*.js"
+copy /Y product\app.%dtStamp%.js "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
+copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\views\"
 
-rem cd "..\source\scripts\buildscripts"
-rem call build.bat
-rem cd "..\..\..\iframe"
+cd "..\source\scripts\buildscripts"
+call build.bat
+cd "..\..\..\iframe"
