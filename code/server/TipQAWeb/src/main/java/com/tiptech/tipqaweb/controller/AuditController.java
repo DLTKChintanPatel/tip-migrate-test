@@ -1,0 +1,50 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
+import com.tiptech.tipqaservices.service.AuditService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author Dhaivat
+ */
+
+@RestController(value = "AuditController")
+public class AuditController {
+    
+    
+    final static Logger logger = LogManager.getLogger(AuditController.class);
+    
+    @Autowired
+    private AuditService auditService;
+    
+    public AuditController() {
+    }
+    
+    @RequestMapping(value = "/sqm/getAuditIdentification", method = RequestMethod.PUT)
+    public @ResponseBody AuditIdentificationResponseDTO getAuditIdentification(@RequestBody AuditIdentificationRequestDTO req){
+        AuditIdentificationResponseDTO response = null;
+        try {
+            response = auditService.getAuditIdentification(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+}

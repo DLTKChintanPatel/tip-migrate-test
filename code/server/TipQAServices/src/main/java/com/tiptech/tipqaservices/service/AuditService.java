@@ -1,0 +1,227 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
+import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author Dhaivat
+ */
+
+@Service(value = "AuditService")
+@Scope("singleton")
+public class AuditService {
+    
+    @Autowired
+    private AuditDAO auditDAO;
+    
+    @Autowired
+    private MemoService memoService;
+    
+    public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
+        
+        AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
+        
+        AmRecordAndDescriptionDTO mainRecord = null;
+        Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
+        mainRecord = setDataIntoAuditIdentificationDTO(temp);
+        long objCommentMtsn = (long)mainRecord.getObjCommentMtsn();
+        MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
+        memoRequestDTO.setBusinessUnit(req.getBusinessUnit());
+        memoRequestDTO.setrStatus("A");
+        memoRequestDTO.setMtsn(objCommentMtsn);
+        memoRequestDTO.setModuleType("AM");
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
+        response.setObjCommentText(memoResponse.getText());
+        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
+        response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
+        response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
+        response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
+        response.setPartNumTabVisible("T".equals(amTypeRecord.getShowTabPartNumber()));
+        
+        if(response.getPartGroupTabVisible()){
+            List<AmAuditToPgrpTabDTO> pgrpTabDataList = null;
+            List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(req.getAmSn(), req.getBusinessUnit());
+            pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
+            response.setAmAuditToPgrpTabDTO(pgrpTabDataList);
+        }
+        
+        if(response.getCommCodeTabVisible()){
+            List<AmAuditToCommCodeTabDTO> commCodeTabDataList = null;
+            List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(req.getAmSn(), req.getBusinessUnit());
+            commCodeTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
+            response.setAmAuditToCommCodeTabDTO(commCodeTabDataList);
+        }
+        
+        if(response.getPartNumTabVisible()){
+            List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
+            List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(req.getAmSn(), req.getBusinessUnit());
+            partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
+            response.setAmAuditToPartNumTabDTO(partNumTabDataList);
+        }
+        
+        if(response.getProcCodeTabVisible()){
+            List<AmAuditToProcTabDTO> procCodeTabDataList = null;
+            List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(req.getAmSn(), req.getBusinessUnit());
+            procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
+            response.setAmAuditToProcTabDTO(procCodeTabDataList);
+        }
+        
+        return response;
+    }
+    
+    
+    private List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
+        
+        List<AmAuditToPgrpTabDTO> amAuditToPgrpTabObj = new ArrayList<>();
+        for(Object[] temp : req){
+            AmAuditToPgrpTabDTO tempAmAuditToPgrpObj =  new AmAuditToPgrpTabDTO();
+            tempAmAuditToPgrpObj.setAmsn((long)temp[0]);
+            tempAmAuditToPgrpObj.setPartGroup((String)temp[1]);
+            tempAmAuditToPgrpObj.setBusinessUnit((String)temp[2]);
+            tempAmAuditToPgrpObj.setWhoModified((String)temp[3]);
+            tempAmAuditToPgrpObj.setDateModified((Date)temp[4]);
+            tempAmAuditToPgrpObj.setOrigBusinessUnit((String)temp[6]);
+            tempAmAuditToPgrpObj.setDescription((String)temp[7]);
+            amAuditToPgrpTabObj.add(tempAmAuditToPgrpObj);
+        }
+        
+        return amAuditToPgrpTabObj;
+    }
+    
+    private List<AmAuditToCommCodeTabDTO> loadDataIntoCommCodeTabDTO(List<Object[]> req) {
+        
+        List<AmAuditToCommCodeTabDTO> amAuditToCommCodeTabObj = new ArrayList<>();
+        for (Object[] temp : req) {
+            AmAuditToCommCodeTabDTO tempAmAuditToCommCodeObj = new AmAuditToCommCodeTabDTO();
+            tempAmAuditToCommCodeObj.setAmsn((long) temp[0]);
+            tempAmAuditToCommCodeObj.setCommRefNum((String) temp[1]);
+            tempAmAuditToCommCodeObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToCommCodeObj.setWhoModified((String) temp[3]);
+            tempAmAuditToCommCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToCommCodeObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToCommCodeObj.setDescription((String) temp[7]);
+            amAuditToCommCodeTabObj.add(tempAmAuditToCommCodeObj);
+        }
+        
+        return amAuditToCommCodeTabObj;
+    }
+    
+    private List<AmAuditToPartNumTabDTO> loadDataIntoPartNumTabDTO(List<Object[]> req) {
+        
+        List<AmAuditToPartNumTabDTO> amAuditToPartNumTabObj = new ArrayList<>();
+        for (Object[] temp : req) {
+            AmAuditToPartNumTabDTO tempAmAuditToPartNumObj = new AmAuditToPartNumTabDTO();
+            tempAmAuditToPartNumObj.setAmsn((long) temp[0]);
+            tempAmAuditToPartNumObj.setPartNumber((String) temp[1]);
+            tempAmAuditToPartNumObj.setPartRevision((String) temp[2]);
+            tempAmAuditToPartNumObj.setWhoModified((String) temp[3]);
+            tempAmAuditToPartNumObj.setDateModified((Date) temp[4]);
+            tempAmAuditToPartNumObj.setBusinessUnit((String) temp[5]);
+            tempAmAuditToPartNumObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToPartNumObj.setDescription((String) temp[7]);
+            amAuditToPartNumTabObj.add(tempAmAuditToPartNumObj);
+        }
+        
+        return amAuditToPartNumTabObj;
+    }
+    
+ 
+    private List<AmAuditToProcTabDTO> loadDataIntoProcCodeTabDTO(List<Object[]> req) {
+
+        List<AmAuditToProcTabDTO> amAuditToProcCodeTabObj = new ArrayList<>();
+        for (Object[] temp : req) {
+            AmAuditToProcTabDTO tempAmAuditToProcCodeObj = new AmAuditToProcTabDTO();
+            tempAmAuditToProcCodeObj.setAmsn((long) temp[0]);
+            tempAmAuditToProcCodeObj.setProcessCode((String) temp[1]);
+            tempAmAuditToProcCodeObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToProcCodeObj.setWhoModified((String) temp[3]);
+            tempAmAuditToProcCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToProcCodeObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToProcCodeObj.setDescription((String) temp[7]);
+            amAuditToProcCodeTabObj.add(tempAmAuditToProcCodeObj);
+        }
+
+        return amAuditToProcCodeTabObj;
+    }
+    
+    private AmRecordAndDescriptionDTO setDataIntoAuditIdentificationDTO(Object[] temp){
+
+            AmRecordAndDescriptionDTO amRecordAndDesc =  new AmRecordAndDescriptionDTO();
+            amRecordAndDesc.setAmsn((long)temp[0]);
+            amRecordAndDesc.setAuditType((String)temp[1]);
+            amRecordAndDesc.setScheduledDate((Date)temp[2]);
+            amRecordAndDesc.setDateStarted((Date)temp[3]);
+            amRecordAndDesc.setDateCompleted((Date)temp[4]);
+            amRecordAndDesc.setAuditStatus((String)temp[5]);
+            amRecordAndDesc.setSupplier((String)temp[6]);
+            amRecordAndDesc.setProject((String)temp[7]);
+            amRecordAndDesc.setLocation((String) temp[8]);
+            amRecordAndDesc.setFactoryCode((String) temp[9]);
+            amRecordAndDesc.setProcess((String)temp[10]);
+            amRecordAndDesc.setRStatus((String)temp[11]);
+            amRecordAndDesc.setPassFail((String)temp[12]);
+            amRecordAndDesc.setInspBy((String)temp[13]);
+            amRecordAndDesc.setAuditTypeRev((Long)temp[15]);
+            amRecordAndDesc.setTotalPossible((BigDecimal)temp[16]);
+            amRecordAndDesc.setTotalScore((BigDecimal)temp[17]);
+            amRecordAndDesc.setTotalWeighted((BigDecimal)temp[18]);
+            amRecordAndDesc.setTotalPosWeighted((BigDecimal)temp[19]);
+            amRecordAndDesc.setPcntMaxWeighted((BigDecimal)temp[20]);
+            amRecordAndDesc.setTotalPassed((Long)temp[21]);
+            amRecordAndDesc.setTotalFailed((Long)temp[22]);
+            amRecordAndDesc.setPcntPassed((BigDecimal)temp[23]);
+            amRecordAndDesc.setAssignedTo((String)temp[24]);
+            amRecordAndDesc.setAttachmentGrp((long)temp[25]);
+            amRecordAndDesc.setToBeAudited((String)temp[26]);
+            amRecordAndDesc.setAssigneeNotified((String)temp[27]);
+            amRecordAndDesc.setAuditedNotified((String)temp[28]);
+            amRecordAndDesc.setNextEscDate((Date)temp[29]);
+            amRecordAndDesc.setLastEscLoginid((String)temp[30]);
+            amRecordAndDesc.setBusinessUnit((String)temp[31]);
+            amRecordAndDesc.setStartedBy((String)temp[32]);
+            amRecordAndDesc.setWhoModified((String)temp[33]);
+            amRecordAndDesc.setDateModified((Date)temp[34]);
+            amRecordAndDesc.setAttachmentGrp2((long)temp[35]);
+            amRecordAndDesc.setRevision((long)temp[36]);
+            amRecordAndDesc.setIsTextRevised((String)temp[37]);
+            amRecordAndDesc.setAuditPerformedBy((String)temp[38]);
+            amRecordAndDesc.setProgramCode((String)temp[39]);
+            amRecordAndDesc.setCustomerNumber((String)temp[40]);
+            amRecordAndDesc.setSiteCode((String)temp[41]);
+            amRecordAndDesc.setObjCommentMtsn((Long)temp[42]);
+            amRecordAndDesc.setFracasIdentifier((String)temp[43]);
+            amRecordAndDesc.setEscsn((Long)temp[44]);
+            amRecordAndDesc.setSummary((String)temp[45]);
+            amRecordAndDesc.setScheduleComments((String)temp[46]);
+            amRecordAndDesc.setAuditApproved((String)temp[47]);
+            amRecordAndDesc.setWhoApproved((String)temp[48]);
+            amRecordAndDesc.setDateApproved((Date)temp[49]);
+            amRecordAndDesc.setVName((String)temp[50]);
+            amRecordAndDesc.setContract((String)temp[51]);
+            amRecordAndDesc.setPriorityRating((String)temp[52]);
+        return amRecordAndDesc;
+    
+    }
+}
