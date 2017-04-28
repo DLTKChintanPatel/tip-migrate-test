@@ -18,6 +18,8 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String restrictSupplierSite;
     private boolean activateSupplierBySiteCode;
     private String loginId;
+    private Boolean isAdmin;
+    private Boolean canEnableLanguages;
     private Boolean isSupplier;
     private String lastName;
     private String firstName;
@@ -249,5 +251,21 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setIsSupplier(Boolean isSupplier) {
         this.isSupplier = isSupplier;
+    }
+
+    public Boolean getIsAdmin() {
+        return isAdmin;
+    }
+
+    public void setIsAdmin(Boolean isAdmin) {
+        this.isAdmin = isAdmin;
+    }
+
+    public Boolean getCanEnableLanguages() {
+        return canEnableLanguages;
+    }
+
+    public void setCanEnableLanguages(Boolean canEnableLanguages) {
+        this.canEnableLanguages = canEnableLanguages;
     }
 }

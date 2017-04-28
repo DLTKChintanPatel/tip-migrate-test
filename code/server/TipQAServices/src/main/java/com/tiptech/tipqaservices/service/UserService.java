@@ -178,12 +178,7 @@ public class UserService {
                 }   
             }
         }
-        if(acIdSupplierRel != null){
-            userLoginResponseDTO.setIsSupplier(true); 
-        }else{
-            userLoginResponseDTO.setIsSupplier(false);
-        }
-        
+      
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
@@ -275,11 +270,15 @@ public class UserService {
         //Add the projectAccess parameter to the responseDTO
         userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
         if(acIdSupplierRel != null) {
+            userLoginResponseDTO.setIsSupplier(true); 
             userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
             userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+        }else{
+            userLoginResponseDTO.setIsSupplier(false);
         }
         userLoginResponseDTO.setLoginId(loginId);
-        
+        userLoginResponseDTO.setIsAdmin(this.isAdmin(loginId)); 
+        userLoginResponseDTO.setCanEnableLanguages(this.canEnableLanguages(loginId)); 
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
 
@@ -687,5 +686,12 @@ public class UserService {
        return response;
     }
 
-
+    //ToDo: Who is considered as an admin
+    private Boolean isAdmin(String loginId){
+        return true;
+    }
+    //ToDo: Who can enable Languages?  
+    private Boolean canEnableLanguages(String loginId){
+        return true;
+    }
 }
