@@ -7,13 +7,13 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
-import auditModuleComponent from './auditmodule.component';
-import AuditModuleDomain from './auditmodule.domain';
+import auditProcessingComponent from './auditprocessing.component';
+import AuditProcessingDomain from './auditprocessing.domain';
 
 import attachmentBarModule from '../attachmentBar/attachmentBar';
 
 
-let auditModule = angular.module('app.auditmodule',[
+let auditprocessingModule = angular.module('app.auditprocessing',[
     'attachmentBar',
     'ui.router',
     'ui.bootstrap'
@@ -22,14 +22,14 @@ let auditModule = angular.module('app.auditmodule',[
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditmodule', {
+            .state('app.auditprocessing', {
                 abstract: true,
-                url: '/auditmodule',
-                template: '<auditmodule></auditmodule>'
+                url: '/auditprocessing',
+                template: '<auditprocessing></auditprocessing>'
             });
     })
-    .directive('auditModule', auditModuleComponent)
-    .factory('auditModule', IpInspectionDomain.factory);
+    .directive('auditprocessing', auditProcessingComponent)
+    .factory('auditdomain', IpInspectionDomain.factory);
 
 
-export default auditModule;
+export default auditprocessingModule;

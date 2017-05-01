@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
-class AuditModuleController extends ComponentController{
+class AuditProcessingController extends ComponentController{
 
     constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
         super(name, dataService, $state, $q, $scope);
@@ -14,4 +14,4 @@ class AuditModuleController extends ComponentController{
     }
 }
 
-export default AuditModuleController;
+export default AuditProcessingController;

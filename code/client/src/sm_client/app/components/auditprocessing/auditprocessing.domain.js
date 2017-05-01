@@ -2,19 +2,19 @@
 import $log from 'hlog';
 
 const Audit = new WeakMap();
-class AuditModuleDomain {
+class AuditProcessingDomain {
     constructor(){
         Audit.set(this,{});
     }
 
     dumpToLog(){
-        $log.info('auditModuleDomain ', Audit.get(this));
+        $log.info('auditProcessingDomain ', Audit.get(this));
     }
 
     static factory () {
-        return new AuditModuleDomain();
+        return new AuditProcessingDomain();
     }
 
 }
 
-export default AuditModuleDomain;
+export default AuditProcessingDomain;
