@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
+import java.math.BigDecimal;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -168,6 +170,40 @@ public class AuditDAO {
         
     }
     
-    
+    public CommonCriteriaQueryResponseDTO getCommonCriteriaList(String criticCode, List<String> businessUnits, String critType) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT CRIT_DESC, \n"
+                + " R_STATUS, \n"
+                + " INST_MTSN, \n"
+                + " ATTACHMENT_GRP, \n"
+                + " MIN_SCORE, \n"
+                + " MAX_SCORE, \n"
+                + " WEIGHT, \n"
+                + " PASS_FAIL_REQUIRED \n");
+                if("Specific".equals(critType)){ 
+                    sql.append("FROM AM_COMM_CRIT \n");
+                }  
+                else{ 
+                    sql.append("FROM AM_CRITERIA \n");
+                }
+                sql.append(" WHERE     (CRITIC_CODE = :criticCode) \n"
+                + " AND (BUSINESS_UNIT IN (:businessUnits)) \n"
+                + " AND (R_STATUS = 'A') ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("criticCode", criticCode);
+        query.setParameter("businessUnit", businessUnits);
+        CommonCriteriaQueryResponseDTO  response =  new CommonCriteriaQueryResponseDTO();
+        Object[]  temp = (Object[]) query.uniqueResult();
+        response.setCriticDesc((String)temp[0]);
+        response.setrStatus((String)temp[1]);
+        response.setInstMtsn((long)temp[2]);
+        response.setAttachmentGrp((long)temp[3]);
+        response.setMinScore((BigDecimal)temp[4]);
+        response.setMaxScore((BigDecimal)temp[5]);
+        response.setWeight((BigDecimal)temp[6]);
+        response.setPassFailRequired((String)temp[7]);
+        return response;
+    }
     
 }
