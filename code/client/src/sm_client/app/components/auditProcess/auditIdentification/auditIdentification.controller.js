@@ -9,7 +9,7 @@ class AuditIdentificationController extends AuditProcessController {
         
         $("#auditList").removeClass("active");
         $("#auditIdentification").addClass("active");
-         $("#auditIdentification").addClass("active");
+        $("#auditResults").removeClass("active");
         this.gridContainer = 'gridContainer';
         this.gridConfig = new GridController().getGridDefaultConfig(); 
         this.gridConfig['bindingOptions'] = {       //Set uncommon properties in Grid Config

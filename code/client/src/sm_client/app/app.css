@@ -676,33 +676,33 @@ a {
   margin: 0;
   font-size: 13px; }
 
-.non-conformance-wrapper .tab-pane .sepa_el {
+.audit-process-wrapper .tab-pane .sepa_el {
   border-bottom: 2px solid #DDDDDD; }
 
-.non-conformance-wrapper .tab-pane ul {
+.audit-process-wrapper .tab-pane ul {
   margin: 0;
   padding: 0; }
 
-.non-conformance-wrapper .tab-pane ul li {
+.audit-process-wrapper .tab-pane ul li {
   list-style: none; }
 
-.non-conformance-wrapper .nav-tabs {
+.audit-process-wrapper .nav-tabs {
   border-bottom: 1px solid #4B77BE;
   margin-bottom: 0; }
 
-.non-conformance-wrapper .nav-tabs > li.active > a,
-.non-conformance-wrapper .nav-tabs > li.active > a:focus,
-.non-conformance-wrapper .nav-tabs > li.active > a:hover {
+.audit-process-wrapper .nav-tabs > li.active > a,
+.audit-process-wrapper .nav-tabs > li.active > a:focus,
+.audit-process-wrapper .nav-tabs > li.active > a:hover {
   border-bottom: 4px solid #4B77BE;
   border-left: none;
   border-top: none;
   border-right: none; }
 
-.non-conformance-wrapper .nav-tabs > li > a {
+.audit-process-wrapper .nav-tabs > li > a {
   margin-right: 0;
   padding: 10px 24px; }
 
-.non-conformance-wrapper .nav > li {
+.audit-process-wrapper .nav > li {
   background: #EEE; }
 
 /* http://graphicburger.com/simple-line-icons-webfont/ */
@@ -2203,13 +2203,11 @@ page-footer .page-footer-inner {
   .page-header.navbar .top-menu .navbar-nav > li.dropdown-user .dropdown-toggle:hover {
     background-color: #3f4f62; } }
 
-
 .panel-heading a:after {
-    font-family:'Glyphicons Halflings';
-    content:"\e113";
-    float: right;
-    color: grey;
-}
+  font-family: 'Glyphicons Halflings';
+  content: "\e113";
+  float: right;
+  color: grey; }
+
 .panel-heading a.collapsed:after {
-    content:"\e114";
-}
+  content: "\e114"; }
