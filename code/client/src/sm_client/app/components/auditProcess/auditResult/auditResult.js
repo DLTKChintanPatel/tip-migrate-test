@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 import auditResultService from './auditResult.svc';
 
 let auditResult = angular.module('auditResult', [
-	'ui.router', 'ui.bootstrap'
+	'ui.router','dx','ngSanitize','app.common'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

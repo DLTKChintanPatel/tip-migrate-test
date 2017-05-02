@@ -1,5 +1,4 @@
 import '../../styles/devExTheme.css!';
-
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './woList/woList';
