@@ -1,0 +1,30 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import auditIdentificationComponent from './auditIdentification.component';
+import auditIdentificationService from './auditIdentification.svc';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+
+let auditIdentification = angular.module('auditIdentification', [
+	'ui.router', 'ui.bootstrap','grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.auditprocess.auditidentification', {
+                url: '/auditidentification',
+                params: { data: null },
+                template: '<auditidentification></auditidentification>'
+            });
+    })
+.directive('auditidentification', auditIdentificationComponent)
+.factory('auditIdentificationService',auditIdentificationService.factory);
+
+
+export default auditIdentification;
