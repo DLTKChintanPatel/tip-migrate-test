@@ -22,6 +22,6 @@ let auditResult = angular.module('auditResult', [
             });
     })
 .directive('auditresult', auditResultComponent)
-.factory('auditresultService', auditResultService.factory);
+.factory('auditResultService', auditResultService.factory);
 
 export default auditResult;

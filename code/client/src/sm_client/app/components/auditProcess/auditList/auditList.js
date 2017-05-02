@@ -5,7 +5,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-
+// import GridController from '../../grid/grid.controller';
 import auditListComponent from './auditList.component';
 import auditListService from './auditList.svc';
 

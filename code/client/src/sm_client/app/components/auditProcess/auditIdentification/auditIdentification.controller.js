@@ -7,6 +7,9 @@ class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, $stateParams, $q, $scope) {
         super('auditIdentification', dataService, $state, $stateParams, $q, $scope);
         
+        $("#auditList").removeClass("active");
+        $("#auditIdentification").addClass("active");
+        $("#auditResults").removeClass("active");
         this.gridContainer = 'gridContainer';
         this.gridConfig = new GridController().getGridDefaultConfig(); 
         this.gridConfig['bindingOptions'] = {       //Set uncommon properties in Grid Config
