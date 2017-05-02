@@ -3,12 +3,14 @@ import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './woList/woList';
+import './auditprocess/auditprocess'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 
 export default angular.module('app.components', [
     'app.nonconformance',
+    'app.auditprocess',
     'woList',
     'ui.bootstrap',
     error.name

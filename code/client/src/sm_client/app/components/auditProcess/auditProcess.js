@@ -1,0 +1,37 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import auditProcessComponent from './auditProcess.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+
+import auditList from './auditList/auditList';
+import auditIdentification from './auditIdentification/auditIdentification';
+// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
+// import auditResult from './auditResult/auditResult';
+// import auditProcessDomain from './auditProcess.domain';
+
+let auditProcess = angular.module('app.auditprocess', [
+    'ui.router',
+    'ui.bootstrap',
+    auditList.name,
+    auditIdentification.name,
+    // // tcDetailConfiguration.name,
+    // auditResult.name
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.auditprocess', {
+                url: '/auditprocess',
+                template: '<auditprocess></auditprocess>'
+            });
+    })
+.directive('auditprocess', auditProcessComponent)
+// .factory('auditConfig', auditProcessDomain.factory);
+
+export default auditProcess;
