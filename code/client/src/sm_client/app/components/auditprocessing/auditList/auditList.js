@@ -7,7 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
 import auditListComponent from './auditlist.component';
-import auditListService from './auditList.svc';
+import AuditListService from './auditList.svc';
 import Grid from '../../grid/grid';
 
 let auditListModule = angular.module('auditlist', [
@@ -23,6 +23,6 @@ let auditListModule = angular.module('auditlist', [
             });
     })
     .directive('auditlist', auditListComponent)
-    .factory('auditListService', auditListService.factory);
+    .factory('auditListService', AuditListService.factory);
 
 export default auditListModule;
