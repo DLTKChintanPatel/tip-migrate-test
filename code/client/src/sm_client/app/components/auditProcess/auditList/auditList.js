@@ -7,7 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 
 import auditListComponent from './auditList.component';
-import AuditListService from './auditList.svc';
+import auditListService from './auditList.svc';
 
 let auditListModule = angular.module('auditList', [
 	'ui.router','dx','ngSanitize','app.common'

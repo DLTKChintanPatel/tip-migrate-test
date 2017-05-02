@@ -8,9 +8,10 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
 
 let auditIdentification = angular.module('auditIdentification', [
-	'ui.router', 'ui.bootstrap'
+	'ui.router', 'ui.bootstrap','grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

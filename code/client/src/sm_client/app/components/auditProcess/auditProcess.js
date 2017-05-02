@@ -10,6 +10,7 @@ import * as dx from 'DevExpress';
 
 import auditList from './auditList/auditList';
 import auditIdentification from './auditIdentification/auditIdentification';
+import auditResult from './auditResult/auditResult';
 // // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 // import auditResult from './auditResult/auditResult';
 // import auditProcessDomain from './auditProcess.domain';
@@ -19,6 +20,7 @@ let auditProcess = angular.module('app.auditprocess', [
     'ui.bootstrap',
     auditList.name,
     auditIdentification.name,
+    auditResult.name
     // // tcDetailConfiguration.name,
     // auditResult.name
 ])
