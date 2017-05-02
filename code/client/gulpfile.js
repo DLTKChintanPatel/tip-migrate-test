@@ -95,9 +95,9 @@ gulp.task('styles', ['clean-styles'], function() {
 /* ddd: compiles scss to csss :)
 */
 gulp.task('sass', function () {
-  gulp.src('./src/client/app/sass/**/*.scss')
+  gulp.src('./src/sm_client/app/sass/**/*.scss')
     .pipe(sass().on('error', sass.logError))
-    .pipe(gulp.dest('./src/client/app/css'));
+    .pipe(gulp.dest('./src/sm_client/app/css'));
 });
 
 /**
@@ -498,9 +498,9 @@ function serve(isDev, specRunner) {
 
     PlugIn link: https://www.npmjs.com/package/gulp-sass
     */
-    gulp.src('./src/client/app/sass/**/*.scss')
+    gulp.src('./src/sm_client/app/sass/**/*.scss')
             .pipe(sass().on('error', sass.logError))
-            .pipe(gulp.dest('./src/client/app'));
+            .pipe(gulp.dest('./src/sm_client/app'));
     nodeOptions.nodeArgs = [debugMode + '=5858'];
 
     if (args.verbose) {

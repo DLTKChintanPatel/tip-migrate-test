@@ -676,6 +676,35 @@ a {
   margin: 0;
   font-size: 13px; }
 
+.non-conformance-wrapper .tab-pane .sepa_el {
+  border-bottom: 2px solid #DDDDDD; }
+
+.non-conformance-wrapper .tab-pane ul {
+  margin: 0;
+  padding: 0; }
+
+.non-conformance-wrapper .tab-pane ul li {
+  list-style: none; }
+
+.non-conformance-wrapper .nav-tabs {
+  border-bottom: 1px solid #4B77BE;
+  margin-bottom: 0; }
+
+.non-conformance-wrapper .nav-tabs > li.active > a,
+.non-conformance-wrapper .nav-tabs > li.active > a:focus,
+.non-conformance-wrapper .nav-tabs > li.active > a:hover {
+  border-bottom: 4px solid #4B77BE;
+  border-left: none;
+  border-top: none;
+  border-right: none; }
+
+.non-conformance-wrapper .nav-tabs > li > a {
+  margin-right: 0;
+  padding: 10px 24px; }
+
+.non-conformance-wrapper .nav > li {
+  background: #EEE; }
+
 /* http://graphicburger.com/simple-line-icons-webfont/ */
 @font-face {
   font-family: 'Simple-Line-Icons';
