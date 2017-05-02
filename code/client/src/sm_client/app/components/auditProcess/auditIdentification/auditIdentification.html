@@ -1,15 +1,52 @@
-<div class="container">
-    <div class="row">
-		<div class="col-md-6">
-			<div class="panel panel-default">
-				<div class="panel-heading">
-					<h3 class="panel-title">Part Group List</h3>
-					<span class="pull-right clickable panel-collapsed"><i class="glyphicon glyphicon-chevron-down"></i></span>
-				</div>
-				<div class="panel-body">
-                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid> 
+<div class="container" id="#auditIdentification">
+   <div class="panel-group" id="accordion">
+        <div class="panel panel-default" id="panel1">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-target="#collapseOne" href="#collapseOne">Part Group List</a>
+                </h4>
+            </div>
+            <div id="collapseOne" class="panel-collapse collapse">
+                <div class="panel-body">
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
                 </div>
-			</div>
-		</div>
-	</div>
+            </div>
+        </div>
+        <div class="panel panel-default" id="panel2">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-target="#collapseTwo" href="#collapseTwo" class="collapsed">Process Code List</a>
+                </h4>
+            </div>
+            <div id="collapseTwo" class="panel-collapse collapse">
+                <div class="panel-body">
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" id="panel3">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-target="#collapseThree" href="#collapseThree" class="collapsed">Commodity Code List</a>
+                </h4>
+            </div>
+            <div id="collapseThree" class="panel-collapse collapse">
+                <div class="panel-body">
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" id="panel4">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-target="#collapseThree" href="#collapseThree" class="collapsed">Part Number List</a>
+                </h4>
+            </div>
+            <div id="collapseThree" class="panel-collapse collapse">
+                <div class="panel-body">
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

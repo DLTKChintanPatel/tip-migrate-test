@@ -2173,3 +2173,14 @@ page-footer .page-footer-inner {
     background: none; }
   .page-header.navbar .top-menu .navbar-nav > li.dropdown-user .dropdown-toggle:hover {
     background-color: #3f4f62; } }
+
+
+.panel-heading a:after {
+    font-family:'Glyphicons Halflings';
+    content:"\e113";
+    float: right;
+    color: grey;
+}
+.panel-heading a.collapsed:after {
+    content:"\e114";
+}
