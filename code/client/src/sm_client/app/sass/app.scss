@@ -776,6 +776,43 @@ a {
   background: #EEE;
 }
 
+.header-menu p{
+  margin: 20px 0px  !important;  
+}
+.detail-wrapper {
+  padding: 0px 20px;
+  border: 1px solid #e7ecf1;
+  font-size: 14px;
+  display: block;
+  background: white;
+}
+
+.detail-wrapper.hide {
+  display: none;
+}
+
+.blue-text {
+  color: #4B77BE;
+}
+
+.open-detail {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: transparent;
+  color: #4B77BE;
+  text-align: center;
+  font-size: 18px;
+}
+
+.open-detail i {
+  margin-top: 5px;
+}
+
+.page-title {
+  position: relative;
+}
+
 // Start Simple line icon font ----------------------------------------------
 /* http://graphicburger.com/simple-line-icons-webfont/ */
 @font-face {

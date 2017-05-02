@@ -5,12 +5,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-// import GridController from '../../grid/grid.controller';
+import Grid from '../../grid/grid';
 import auditListComponent from './auditList.component';
 import auditListService from './auditList.svc';
 
 let auditListModule = angular.module('auditList', [
-	'ui.router','dx','ngSanitize','app.common'
+	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

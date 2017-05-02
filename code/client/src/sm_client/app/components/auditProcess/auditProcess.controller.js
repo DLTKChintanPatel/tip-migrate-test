@@ -8,7 +8,7 @@ class AuditProcessController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         // this.traceConfig = traceConfig;
         this.$stateParams = $stateParams;
-    }
+    }   
 }
 
 export default AuditProcessController;
