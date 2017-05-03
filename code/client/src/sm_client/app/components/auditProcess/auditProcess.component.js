@@ -1,15 +1,15 @@
 'use strict';
 import template from './auditProcess.html!text';
-import controller from './auditprocess.controller';
+// import controller from './auditProcess.controller';
 
 let auditProcessComponent = function(){
 	return {
 		template,
-		controller,
+		// controller,
 		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
+		// controllerAs: 'vm',
+		// scope: {},
+		// bindToController: true
 	};
 };
 

@@ -9,7 +9,7 @@ import Grid from '../../grid/grid';
 import auditListComponent from './auditList.component';
 import auditListService from './auditList.svc';
 
-let auditListModule = angular.module('auditList', [
+let auditList = angular.module('auditList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -25,4 +25,4 @@ let auditListModule = angular.module('auditList', [
 .directive('auditlist', auditListComponent)
 .factory('auditListService', auditListService.factory);
 
-export default auditListModule;
+export default auditList;
