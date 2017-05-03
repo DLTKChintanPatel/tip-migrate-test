@@ -127,7 +127,7 @@ let appModule = angular.module('app', [
             event.preventDefault();
             $state.previousState = fromState;
             $log.info('Calling LAYOUT set link');
-            Layout.setAngularJsSidebarMenuActiveLink('match', null, event.currentScope.$state); // activate selected link in the sidebar menu
+            Layout.setAngularJsSidebarMenuActiveLink('match', null, $state); // activate selected link in the sidebar menu
             //scroll to top.
         });
         $rootScope.$on('$destroy',deRegistrationCallback);
