@@ -21,14 +21,13 @@ let auditProcess = angular.module('app.auditprocess', [
     auditList.name,
     auditIdentification.name,
     auditResult.name
-    // // tcDetailConfiguration.name,
-    // auditResult.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.auditprocess', {
+                abstract: true,
                 url: '/auditprocess',
                 template: '<auditprocess></auditprocess>'
             });
