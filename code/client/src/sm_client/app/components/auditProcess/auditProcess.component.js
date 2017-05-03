@@ -5,11 +5,11 @@ import controller from './auditProcessState.controller';
 let auditProcessComponent = function(){
 	return {
 		template,
-		controller,
+		// controller,
 		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
+		// controllerAs: 'vm',
+		// scope: {},
+		// bindToController: true
 	};
 };
 

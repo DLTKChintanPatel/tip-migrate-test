@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-
+// import auditProcessService from './auditProcess.svc';
 import auditList from './auditList/auditList';
 import auditIdentification from './auditIdentification/auditIdentification';
 import auditResult from './auditResult/auditResult';
@@ -33,6 +33,7 @@ let auditProcess = angular.module('app.auditprocess', [
             });
     })
 .directive('auditprocess', auditProcessComponent)
+// .factory('auditProcessService', auditProcessService.factory)
 // .factory('auditConfig', auditProcessDomain.factory);
 
 export default auditProcess;

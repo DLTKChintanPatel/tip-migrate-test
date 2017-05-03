@@ -733,6 +733,9 @@ a {
 .open-detail i {
   margin-top: 5px; }
 
+#headerOpener .glyphicon {
+  pointer-events: all; }
+
 .page-title {
   position: relative; }
 
