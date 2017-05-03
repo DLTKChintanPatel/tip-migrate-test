@@ -676,6 +676,66 @@ a {
   margin: 0;
   font-size: 13px; }
 
+.page-bar {
+  padding: 0px;
+  background-color: #f1f4f7;
+  margin-bottom: 25px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px; }
+
+.page-bar:before, .page-bar:after {
+  content: " ";
+  display: table; }
+
+.page-bar:after {
+  clear: both; }
+
+.page-bar .page-breadcrumb {
+  display: inline-block;
+  float: left;
+  padding: 8px;
+  margin: 0;
+  list-style: none; }
+
+.page-bar .page-breadcrumb > li {
+  display: inline-block; }
+
+.ie8 .page-bar .page-breadcrumb > li {
+  margin-right: 1px; }
+
+.page-bar .page-breadcrumb > li > a,
+.page-bar .page-breadcrumb > li > span {
+  color: #888;
+  font-size: 14px;
+  text-shadow: none; }
+
+.page-bar .page-breadcrumb > li > i {
+  color: #aaa;
+  font-size: 14px;
+  text-shadow: none; }
+
+.page-content-white .page-bar,
+.page-container-bg-solid .page-bar {
+  background-color: #ffffff;
+  position: relative;
+  padding: 0px 20px;
+  margin: -25px -20px 0 -20px; }
+
+.page-content-white .page-bar .page-breadcrumb > li > i.fa-circle,
+.page-container-bg-solid .page-bar .page-breadcrumb > li > i.fa-circle {
+  font-size: 5px;
+  margin: 0 5px;
+  position: relative;
+  top: -3px;
+  opacity: 0.4;
+  filter: alpha(opacity=40); }
+
+.fa-circle:before {
+  content: "\f111"; }
+
 .audit-process-wrapper .tab-pane .sepa_el {
   border-bottom: 2px solid #DDDDDD; }
 
@@ -732,6 +792,9 @@ a {
 
 .open-detail i {
   margin-top: 5px; }
+
+#headerOpener .glyphicon {
+  pointer-events: all; }
 
 .page-title {
   position: relative; }
