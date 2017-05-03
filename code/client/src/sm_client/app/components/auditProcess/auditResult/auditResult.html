@@ -1,1 +1,28 @@
 <p>AuditResult</p>
+<div class="row">
+    <div class="col-sm-12">
+        <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid> 
+    </div>
+</div>
+<div class="row" ui-sortable ng-model="vm.elements">
+    <div class="form-group col-md-12" ng-repeat="element in elements">
+        <div ng-if="element.elementType == 'dropdown'" ng-mouseover="tipVisible=true" ng-mouseleave="tipVisible=false">
+            <div class="row form-inline">
+                <div class="col-md-4">
+                    <span ng-click="isEditable?edit(element):null">
+                        <label ng-if="labels[element.label]">{{labels[element.label]}}</label>
+                        <label ng-hide="labels[element.label]">{{element.label}}</label>
+                    </span>
+                </div>
+                <div class="col-md-8">
+                    <select ng-model="element.data.selection" class="form-control" ng-options="day for day in days" style="width:80%;"></select><span
+                        class="glyphicon glyphicon-remove" ng-click="deleteField(element.id)"></span>
+                    <div class="customTooltip" ng-show="tipVisible && globalHint">
+                        <span class="customTooltipText">{{element.data.tipText}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>

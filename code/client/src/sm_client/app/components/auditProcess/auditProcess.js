@@ -6,6 +6,7 @@ import auditProcessComponent from './auditProcess.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
+import * as jQueryUi from 'jquery-ui';
 import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
 import auditList from './auditList/auditList';
@@ -14,13 +15,15 @@ import auditResult from './auditResult/auditResult';
 // // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 // import auditResult from './auditResult/auditResult';
 // import auditProcessDomain from './auditProcess.domain';
+import 'angular-ui-sortable';
 
 let auditProcess = angular.module('app.auditprocess', [
     'ui.router',
     'ui.bootstrap',
     auditList.name,
     auditIdentification.name,
-    auditResult.name
+    auditResult.name,
+    'ui.sortable',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

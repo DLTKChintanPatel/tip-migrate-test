@@ -7,10 +7,10 @@ class AuditProcessController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         // this.traceConfig = traceConfig;
         // this.$stateParams = $stateParams;
-        // this.openHeader =() =>{
-        //     console.log("asdasd")
-        //     $('.header-menu .detail-wrapper').addClass('.hide');
-        // }
+        this.openHeader =() =>{
+            console.log("asdasd")
+            $('.header-menu .detail-wrapper').addClass('.hide');
+        }
     }   
 }
 
