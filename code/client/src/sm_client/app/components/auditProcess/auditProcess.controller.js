@@ -7,11 +7,13 @@ class AuditProcessController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         // this.traceConfig = traceConfig;
         // this.$stateParams = $stateParams;
+        this.dataService = dataService;
+        this.labels = this.dataService.returnLanguage()[0];
         this.openHeader =() =>{
             console.log("asdasd")
             $('.header-menu .detail-wrapper').addClass('.hide');
         }
-    }   
+    }
 }
 
 export default AuditProcessController;

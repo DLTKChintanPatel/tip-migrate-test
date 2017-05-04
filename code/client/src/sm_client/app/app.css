@@ -22,6 +22,12 @@ body {
 body, h1, h2, h3, h4, h5, h6 {
   font-family: "Open Sans",sans-serif !important; }
 
+.wrap-lablel {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+  overflow: hidden; }
+
 .btn {
   display: inline-block;
   margin-bottom: 0;
