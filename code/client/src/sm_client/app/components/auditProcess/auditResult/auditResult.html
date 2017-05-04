@@ -5,7 +5,7 @@
     </div>
 </div>
 <div class="row" ui-sortable ng-model="vm.elements">
-    <div class="form-group col-md-12" ng-repeat="element in elements">
+    <div class="form-group col-md-12" ng-repeat="element in vm.elements">
         <div ng-if="element.elementType == 'dropdown'" ng-mouseover="tipVisible=true" ng-mouseleave="tipVisible=false">
             <div class="row form-inline">
                 <div class="col-md-4">

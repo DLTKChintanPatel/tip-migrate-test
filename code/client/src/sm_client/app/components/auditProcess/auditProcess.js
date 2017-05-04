@@ -6,7 +6,6 @@ import auditProcessComponent from './auditProcess.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as jQueryUi from 'jquery-ui';
 import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
 import auditList from './auditList/auditList';
