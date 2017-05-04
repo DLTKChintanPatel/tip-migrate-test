@@ -1,0 +1,294 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class AuditListResultDTO {
+    private long amSn;
+    private String auditType;
+    private Date scheduledDate;
+    private Date dateStarted;
+    private Date dateCompleted;
+    private String auditStatus;
+    private String supplier;
+    private String supplierName;
+    private String project;
+    private String location;
+    private String factoryCode;
+    private String passFail;
+    private String inspBy;
+    private String inspByName;
+    private String assignedTo;
+    private String assignedToName;
+    private String toBeAudited;
+    private String toBeAuditedName;
+    private String businessUnit;
+    private String revision;
+    private String auditPerformedBy;
+    private String auditperformedByName;
+    private String programCode;
+    private String customerNumber;
+    private String customerName;
+    private String siteCode;
+    private String summary;
+    private String scheduleComments;
+    private String auditApproved;
+    private String whoApproved;
+    private Date dateApproved;
+
+    public long getAmSn() {
+        return amSn;
+    }
+
+    public void setAmSn(long amSn) {
+        this.amSn = amSn;
+    }
+
+    public String getAuditType() {
+        return auditType;
+    }
+
+    public void setAuditType(String auditType) {
+        this.auditType = auditType;
+    }
+
+    public Date getScheduledDate() {
+        return scheduledDate;
+    }
+
+    public void setScheduledDate(Date scheduledDate) {
+        this.scheduledDate = scheduledDate;
+    }
+
+    public Date getDateStarted() {
+        return dateStarted;
+    }
+
+    public void setDateStarted(Date dateStarted) {
+        this.dateStarted = dateStarted;
+    }
+
+    public Date getDateCompleted() {
+        return dateCompleted;
+    }
+
+    public void setDateCompleted(Date dateCompleted) {
+        this.dateCompleted = dateCompleted;
+    }
+
+    public String getAuditStatus() {
+        return auditStatus;
+    }
+
+    public void setAuditStatus(String auditStatus) {
+        this.auditStatus = auditStatus;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
+    public String getPassFail() {
+        return passFail;
+    }
+
+    public void setPassFail(String passFail) {
+        this.passFail = passFail;
+    }
+
+    public String getInspBy() {
+        return inspBy;
+    }
+
+    public void setInspBy(String inspBy) {
+        this.inspBy = inspBy;
+    }
+
+    public String getInspByName() {
+        return inspByName;
+    }
+
+    public void setInspByName(String inspByName) {
+        this.inspByName = inspByName;
+    }
+
+    public String getAssignedTo() {
+        return assignedTo;
+    }
+
+    public void setAssignedTo(String assignedTo) {
+        this.assignedTo = assignedTo;
+    }
+
+    public String getAssignedToName() {
+        return assignedToName;
+    }
+
+    public void setAssignedToName(String assignedToName) {
+        this.assignedToName = assignedToName;
+    }
+
+    public String getToBeAudited() {
+        return toBeAudited;
+    }
+
+    public void setToBeAudited(String toBeAudited) {
+        this.toBeAudited = toBeAudited;
+    }
+
+    public String getToBeAuditedName() {
+        return toBeAuditedName;
+    }
+
+    public void setToBeAuditedName(String toBeAuditedName) {
+        this.toBeAuditedName = toBeAuditedName;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getRevision() {
+        return revision;
+    }
+
+    public void setRevision(String revision) {
+        this.revision = revision;
+    }
+
+    public String getAuditPerformedBy() {
+        return auditPerformedBy;
+    }
+
+    public void setAuditPerformedBy(String auditPerformedBy) {
+        this.auditPerformedBy = auditPerformedBy;
+    }
+
+    public String getAuditperformedByName() {
+        return auditperformedByName;
+    }
+
+    public void setAuditperformedByName(String auditperformedByName) {
+        this.auditperformedByName = auditperformedByName;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSummary() {
+        return summary;
+    }
+
+    public void setSummary(String summary) {
+        this.summary = summary;
+    }
+
+    public String getScheduleComments() {
+        return scheduleComments;
+    }
+
+    public void setScheduleComments(String scheduleComments) {
+        this.scheduleComments = scheduleComments;
+    }
+
+    public String getAuditApproved() {
+        return auditApproved;
+    }
+
+    public void setAuditApproved(String auditApproved) {
+        this.auditApproved = auditApproved;
+    }
+
+    public String getWhoApproved() {
+        return whoApproved;
+    }
+
+    public void setWhoApproved(String whoApproved) {
+        this.whoApproved = whoApproved;
+    }
+
+    public Date getDateApproved() {
+        return dateApproved;
+    }
+
+    public void setDateApproved(Date dateApproved) {
+        this.dateApproved = dateApproved;
+    }  
+}
