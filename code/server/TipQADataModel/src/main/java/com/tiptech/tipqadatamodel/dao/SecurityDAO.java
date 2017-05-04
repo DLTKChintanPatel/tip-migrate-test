@@ -298,5 +298,37 @@ public class SecurityDAO extends BaseDAO {
         userDMTypesEditList.addAll(temp);//Join lists together.
         return userDMTypesEditList;
     }
+    
+    public List<String> getUserAMTypesView (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userAMTypesViewList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_VIEW");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_VIEW", "ALLOW_DENY_AM_TYPE");
+        temp.removeAll(userAMTypesViewList);//Remove duplicate entries.
+        userAMTypesViewList.addAll(temp);//Join lists together.
+        return userAMTypesViewList;
+    }
+    
+    public List<String> getUserAMTypesCreate (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesCreateList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_CREATE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_CREATE", "ALLOW_DENY_AM_TYPE");
+        temp.removeAll(userNCTypesCreateList);//Remove duplicate entries.
+        userNCTypesCreateList.addAll(temp);//Join lists together.
+        return userNCTypesCreateList;
+    }
+    
+    public List getUserAMTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_EDIT");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_NC_TYPE", "ALLOW_EDIT", "ALLOW_DENY_AM_TYPE");
+        temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
+        userNCTypesEditList.addAll(temp);//Join lists together.
+        return userNCTypesEditList;
+    }
+    
+    public List getUserAMTypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
+        List<String> userNCTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_CLOSE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_NC_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_AM_TYPE");
+        temp.removeAll(userNCTypesCloseList);//Remove duplicate entries.
+        userNCTypesCloseList.addAll(temp);//Join lists together.
+        return userNCTypesCloseList;
+    }
 
 }
