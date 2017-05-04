@@ -1,3 +1,8 @@
+#auditProcess.html
+AUDITS = Audits
+AUDIT_IDENTIFICATION = Audit Identification
+AUDIT_RESULTS = Audit Results
+
 #wostatus.html
 IP_INSPECTION = IP Inspection
 NONCONFORMANCE = Nonconformance

@@ -1,3 +1,8 @@
+#auditProcess.html
+AUDITS = \FR Audits
+AUDIT_IDENTIFICATION = \FR Audit Identification
+AUDIT_RESULTS = \FR Audit Results
+
 #wostatus.html
 IP_INSPECTION = \FR IP Inspection
 NONCONFORMANCE = \FR Nonconformance
