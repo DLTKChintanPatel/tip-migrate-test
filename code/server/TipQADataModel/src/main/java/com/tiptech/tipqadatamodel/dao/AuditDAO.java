@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import java.math.BigDecimal;
@@ -15,6 +16,8 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -204,6 +207,61 @@ public class AuditDAO {
         response.setWeight((BigDecimal)temp[6]);
         response.setPassFailRequired((String)temp[7]);
         return response;
+    }
+    
+    public AmResult getCriteriaByCritSn(long amSn, long critSn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmResult.class);
+        cr.add(Restrictions.eq("amsn", amSn));
+        cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        AmResult amResult = (AmResult) cr.uniqueResult();
+        return amResult;
+    }
+    
+    public Boolean updateAmResult(AmResult amResult){
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(amResult); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public List<String[]> getPassFailCodes(List<String> businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT PF_CODE, PF_CODE_STATUS \n"
+                + " FROM AM_PF_CODES \n"
+                + " WHERE (R_STATUS = 'A') AND (BUSINESS_UNIT IN (:businessUnits)) \n"
+                + " ORDER BY PF_CODE ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        List<String[]> response = query.list();
+        return response;
+    }
+    
+    public List<GOperationStatus> getGOperationStatus(List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperationStatus.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));  
+        cr.add(Restrictions.eq("appliesToAm", "T"));
+        cr.addOrder(Property.forName("statusCode").asc());
+        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        return gOperationStatusList;
     }
     
 }

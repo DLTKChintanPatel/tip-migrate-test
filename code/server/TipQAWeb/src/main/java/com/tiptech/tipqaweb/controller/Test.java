@@ -48,8 +48,8 @@ public class Test extends HandlerInterceptorAdapter {
             while ((line = read.readLine()) != null) {
                 jb.append(line);
             }
-       System.out.println("Interceptorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr "+ request);
-       System.out.println("Interceptorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr "+ jb.toString());
+       System.out.println("Interceptor Request "+ request);
+       System.out.println("Interceptor parameters "+ jb.toString());
        boolean isVadid = true;
         if(!jb.toString().isEmpty()){
             
@@ -67,7 +67,7 @@ public class Test extends HandlerInterceptorAdapter {
                     super.preHandle(request, response, handler);
                 } catch (Exception e) { /*report an error*/ }
                 finally{
-                    System.out.println("Interceptorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr "+ req);
+                    System.out.println("Interceptor "+ req);
                     System.out.println("IsAccessToBu"+ isVadid);
                 }
             }
