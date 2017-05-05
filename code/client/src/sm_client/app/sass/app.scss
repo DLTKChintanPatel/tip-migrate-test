@@ -55,7 +55,12 @@ body, h1, h2, h3, h4, h5, h6 {
 
 
 // Common  -----------------------------------------------------------------------------------------
-
+.wrap-lablel {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+  overflow: hidden;
+}
 .btn {
   display: inline-block;
   margin-bottom: 0;
