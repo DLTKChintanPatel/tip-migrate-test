@@ -1,28 +1,63 @@
-<p>AuditResult</p>
-<div class="row">
-    <div class="col-sm-12">
-        <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid> 
-    </div>
-</div>
-<div class="row" ui-sortable ng-model="vm.elements">
-    <div class="form-group col-md-12" ng-repeat="element in vm.elements">
-        <div ng-if="element.elementType == 'dropdown'" ng-mouseover="tipVisible=true" ng-mouseleave="tipVisible=false">
-            <div class="row form-inline">
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="parentId" class="white-bk">
+        <!--Directive for Drawer goes here-->
+        <div class="row">
+            <div class="col-sm-12">
+                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>
+            </div>
+        </div>
+        <div class="margin-around">
+            <div class="row">
                 <div class="col-md-4">
-                    <span ng-click="isEditable?edit(element):null">
-                        <label ng-if="labels[element.label]">{{labels[element.label]}}</label>
-                        <label ng-hide="labels[element.label]">{{element.label}}</label>
-                    </span>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <p>Criteria</p>
+                            <hr>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements" style="height:30px;  border: 2px solid #ebebe0; ">
+                                <div class="form-group col-md-6" ng-repeat="element in vm.elements">
+                                    <!--Directive for sourtable goes here-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-8">
-                    <select ng-model="element.data.selection" class="form-control" ng-options="day for day in days" style="width:80%;"></select><span
-                        class="glyphicon glyphicon-remove" ng-click="deleteField(element.id)"></span>
-                    <div class="customTooltip" ng-show="tipVisible && globalHint">
-                        <span class="customTooltipText">{{element.data.tipText}}</span>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <p>Result</p>
+                            <hr>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements" style="height:30px;  border: 2px solid #ebebe0; ">
+                                        <div class="form-group col-md-6" ng-repeat="element in vm.elements">
+                                            <!--Directive for sourtable goes here-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements" style="height:30px;  border: 2px solid #ebebe0; ">
+                                        <div class="form-group col-md-6" ng-repeat="element in vm.elements">
+                                            <!--Directive for sourtable goes here-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
 </div>

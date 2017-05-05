@@ -905,6 +905,9 @@ a {
   background: white;
   padding: 10px; }
 
+.margin-around {
+  margin: 50px 0; }
+
 /* http://graphicburger.com/simple-line-icons-webfont/ */
 @font-face {
   font-family: 'Simple-Line-Icons';
@@ -2411,3 +2414,18 @@ page-footer .page-footer-inner {
 
 .panel-heading a.collapsed:after {
   content: "\e114"; }
+
+.tipitem.margin-betn-divs {
+  border: 2px solid #ebebe0;
+  margin: 20px 0;
+  padding: 5px;
+  height: 250px; }
+
+.margin-betn-panels {
+  margin: 15px 0; }
+
+.margin-from-upperlower-divs {
+  margin: 40px 0 50px 0; }
+
+.no-padding {
+  padding: 0 !important; }

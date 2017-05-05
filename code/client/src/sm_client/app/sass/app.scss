@@ -1004,6 +1004,12 @@ a {
    background: white;
    padding: 10px;
  }
+
+.margin-around{
+  margin: 50px 0; 
+}
+
+
 // Start Simple line icon font ----------------------------------------------
 /* http://graphicburger.com/simple-line-icons-webfont/ */
 @font-face {
@@ -2448,4 +2454,30 @@ $screen-md-min: 992px !default;
 }
 .panel-heading a.collapsed:after {
     content:"\e114";
+}
+
+.tipitem.margin-betn-divs{
+  border: 2px solid #ebebe0;  
+  margin: 20px 0; 
+  padding: 5px;
+  height: 250px
+}
+
+.margin-betn-panels{
+  margin: 15px 0;
+
+}
+
+.margin-from-upperlower-divs{
+  margin: 40px 0 50px 0;
+}
+
+.panel-border{
+    
+}
+
+
+
+.no-padding{
+  padding: 0 !important;
 }

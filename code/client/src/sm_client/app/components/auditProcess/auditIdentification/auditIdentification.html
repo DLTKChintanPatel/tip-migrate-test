@@ -1,287 +1,94 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-      <div class="reorder-panel close-panel" ng-class="{'close-panel':showPanel == true}">
-        <a class="reorder-handle" ng-click="showPanel = !showPanel">
-          <i class="close-ico glyphicon glyphicon-chevron-right"></i>
-          <i class="open-ico glyphicon glyphicon-chevron-left"></i>
-        </a>
-        <ul  id="sortable3"  class="connectedSortable">
-            <li class="ui-state-default ui-state-default">
-              <p class="sepa_el"><b>New Group</b></p>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Author</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Bin Location Code</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Commodity Code</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Drawing Number</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Drawing Revision</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Failure Chain</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Factory Code</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Heat Code</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Location Code</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Part Criticality</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Part Number</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Priority</label>
-                  <input class="form-control">
-              </div>
-            </li>
-            <li class="ui-state-default">
-              <div class="form-group">
-                  <label>Program Code</label>
-                  <input class="form-control">
-              </div>
-            </li>
-          </ul>
-      </div>
-
-      <div class="white-bk">
-        <div class="row">
-          <div class="col-md-4">
-            <ul id="sortable1" class="connectedSortable">
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Summary</label>
-                    <textarea class="form-control" rows="8" cols="80"></textarea>
+    <div id="auditIdentificationParentId" class="white-bk">
+        <!--Directive for drawer goes here-->
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="" ng-model="vm.elements">
+                <div class="form-group col-md-4" ng-repeat="element in vm.elements">
+                    <!--Directive for sourtable goes <here-->
+                        <p>Directive Div 1</p>
                 </div>
-              </li>
-              <li class="ui-state-default ui-state-disabled drop-area">
-                <div class="form-group"></div>
-              </li>
-              <li class="ui-state-default ui-state-disabled">
-                <div class="form-group">
-                    <label>
-                      Summary &nbsp;<input type="checkbox" id="required-chk" />&nbsp;
-                      <label for="required-chk" class="required-label">required</label>
-                    </label>
-                    <a href="#" class="close-btn"><i class="glyphicon glyphicon-remove"></i></a>
-                    <input type="text" class="form-control">
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="" ng-model="vm.elements">
+                <div class="form-group col-md-4" ng-repeat="element in vm.elements">
+                    <!--Directive for sourtable goes here-->
+                    <p>Directive Div 2</p>
                 </div>
-              </li>
-              <li class="ui-state-default ui-state-disabled">
-                <p class="sepa_el"><b>Part Details</b></p>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group ui-state-default">
-                    <label>Part Number<sup class="red-color">*</sup></label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Part Revision</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Commodity Code</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Unit of Measure</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>End Use Part / Model Number</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Part Criticality</label>
-                    <input class="form-control">
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-4">
-            <ul id="sortable2" class="connectedSortable">
-              <li class="ui-state-default ui-state-disabled">
-                <p class="sepa_el"><b>Order Numbers</b></p>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Work Order</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Receiver Number</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Receiver Number</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Purchase Order</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Line Number</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Lot</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Inspected</label>
-                    <input class="form-control">
-                </div>
-              </li>
-              <li class="ui-state-default">
-                <div class="form-group">
-                    <label>Nonconforming</label>
-                    <input class="form-control">
-                </div>
-              </li>
-            </ul>
-          </div>
+            </div>
+        
         </div>
-        <div class="row">
-          <div class="col-md-12">
-            <button class="btn btn-primary" type="button" name="button">Save</button>
-          </div>
-        </div>
-      </div>
-<div id="#auditIdentification">
-   <div class="panel-group" id="accordion">
-        <div class="row">
-		    <div class="col-sm-12">
-                <div class="panel panel-default" id="panel1">
-                    <div class="panel-heading">
-                        <h4 class="panel-title">
-                            <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">Part Group List</a>
-                        </h4>
+        <div class="panel-group margin-from-upperlower-divs" id="accordion">
+            <div class="row margin-betn-panels" >
+                <div class="col-sm-12 ">
+                    <div class="panel panel-default panel-border" id="panel1">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">Part Group List</a>
+                            </h4>
+                        </div>
+                        <div id="collapseOne" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <tipgrid gridcontainer="vm.gridContainerForPartGroupList" gridconfig="vm.gridConfigForPartGroupList" results="vm.results"></tipgrid>     
+                            </div>
+                        </div>
                     </div>
-                    <div id="collapseOne" class="panel-collapse collapse">
-                        <div class="panel-body">
-                            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
+                </div>
+            </div>
+            <div class="row margin-betn-panels ">
+                <div class="col-md-12 ">
+                    <div class="panel panel-default panel-border" id="panel2">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseTwo" class="collapsed">Process Code List</a>
+                            </h4>
+                        </div>
+                        <div id="collapseTwo" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <tipgrid gridcontainer="vm.gridContainerForProcessCodeList" gridconfig="vm.gridConfigForProcessCodeList" results="vm.results"></tipgrid>     
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-betn-panels">
+                <div class="col-md-12 ">
+                    <div class="panel panel-default panel-border" id="panel3">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseThree" class="collapsed">Commodity Code List</a>
+                            </h4>
+                        </div>
+                        <div id="collapseThree" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <tipgrid gridcontainer="vm.gridContainerForCommodityCodeList" gridconfig="vm.gridConfigForCommodityCodeList" results="vm.results"></tipgrid>     
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-betn-panels">
+                <div class="col-md-12 ">
+                    <div class="panel panel-default panel-border" id="panel4">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseFour"  class="collapsed">Part Number List</a>
+                            </h4>
+                        </div>
+                        <div id="collapseFour" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <tipgrid gridcontainer="vm.gridContainerForPartNumberList" gridconfig="vm.gridConfigForPartNumberList" results="vm.results"></tipgrid>     
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row">
-		    <div class="col-md-12">
-                <div class="panel panel-default" id="panel2">
-                    <div class="panel-heading">
-                        <h4 class="panel-title">
-                            <a data-toggle="collapse" data-target="#collapseTwo" class="collapsed">Process Code List</a>
-                        </h4>
-                    </div>
-                    <div id="collapseTwo" class="panel-collapse collapse">
-                        <div class="panel-body">
-                            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
-                        </div>
-                    </div>
-                </div>
+        <div class="row" style="margin:10px 0 20px 0;">
+            <div class="col-md-1" style="padding:0">
+                <button class="btn btn-primary btn-md" type="button" name="button">Save</button>
             </div>
-        </div>
-        <div class="row">
-		    <div class="col-md-12">
-                <div class="panel panel-default" id="panel3">
-                    <div class="panel-heading">
-                        <h4 class="panel-title">
-                            <a data-toggle="collapse" data-target="#collapseThree" class="collapsed">Commodity Code List</a>
-                        </h4>
-                    </div>
-                    <div id="collapseThree" class="panel-collapse collapse">
-                        <div class="panel-body">
-                            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-		    <div class="col-md-12">
-                <div class="panel panel-default" id="panel4">
-                    <div class="panel-heading">
-                        <h4 class="panel-title">
-                            <a data-toggle="collapse" data-target="#collapseThree" href="#collapseThree" class="collapsed">Part Number List</a>
-                        </h4>
-                    </div>
-                    <div id="collapseThree" class="panel-collapse collapse">
-                        <div class="panel-body">
-                            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
-                        </div>
-                    </div>
-                </div>
+            <div class="col-md-1" style="padding:0">
+                <button class="btn btn-primary btn-md" type="button" name="button">Save Cofiguration</button>
             </div>
         </div>
     </div>
 </div>
-
-    </div>

@@ -10,62 +10,153 @@ class AuditIdentificationController extends AuditProcessController {
         $("#auditList").removeClass("active");
         $("#auditIdentification").addClass("active");
         $("#auditResults").removeClass("active");
-        this.gridContainer = 'gridContainer';
-        this.gridConfig = new GridController().getGridDefaultConfig(); 
-        this.gridConfig['bindingOptions'] = {       //Set uncommon properties in Grid Config
+
+   
+        this.setProcessCodeListGridAndData();
+        this.setCommodityCodeListGridAndData();
+        this.setPartGroupListGridAndData();
+        this.setPartNumberListGridAndData();
+        
+    }
+
+    setProcessCodeListGridAndData(){
+        this.gridContainerForProcessCodeList = 'gridContainer1';
+        this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForProcessCodeList['bindingOptions'] = {       //Set uncommon properties in Grid Config
                 dataSource: 'vm.results'
         };
-        this.gridConfig['columns'] = [
+        this.gridConfigForProcessCodeList['columns'] = [
                 {
                     alignment: 'center',
-                    dataField: 'sn',
-                    caption: 'Serial Number',
-                    visible: this.isSerailized
+                    dataField: '',
+                    caption: 'Process Code'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncnumber',
-                    caption: 'NC Number'
+                    dataField: '',
+                    caption: 'Description'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncStatus',
-                    caption: 'Status'
+                    dataField: '',
+                    caption: 'Revised By'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncQtyNc',
-                    caption: 'Quantity'
+                    dataField: '',
+                    caption: 'Date Revised'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Business Unit'
                 }, {                    
                     alignment: 'center',
-                    dataField: 'stepOrder',
-                    caption: 'Operation'
-                }, {
-                    alignment: 'center',
-                    dataField: 'operationCode',
-                    caption: 'Operation Code'
-                }, {
-                    alignment: 'center',
-                    dataField: 'subStepOrder',
-                    caption: 'Sub Step Order'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCreat',
-                    dataType: 'string',
-                    caption: 'Date Started'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncInspector',
-                    caption: 'Started By'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCls',
-                    dataType: 'string',
-                    caption: 'Date Completed'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncWhoResp',
-                    caption: 'Assigned To'
+                    dataField: '',
+                    caption: 'Originating Business Unit'
                 }
             ];
+    }
 
+    setCommodityCodeListGridAndData(){
+        this.gridContainerForCommodityCodeList = 'gridContainer2';
+        this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForCommodityCodeList['bindingOptions'] = {       //Set uncommon properties in Grid Config
+                dataSource: 'vm.results'
+        };
+        this.gridConfigForCommodityCodeList['columns'] = [
+                {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Commodity Code'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Description'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Revised By'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Date Revised'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Business Unit'
+                }, {                    
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Originating Business Unit'
+                }
+            ];
+    }
+
+    setPartGroupListGridAndData(){
+        this.gridContainerForPartGroupList = 'gridContainer3';
+        this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForPartGroupList['bindingOptions'] = {       //Set uncommon properties in Grid Config
+                dataSource: 'vm.results'
+        };
+        this.gridConfigForPartGroupList['columns'] = [
+                {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Part Group'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Description'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Revised By'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Date Revised'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Business Unit'
+                }, {                    
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Originating Business Unit'
+                }
+            ];
+    }
+
+    setPartNumberListGridAndData(){
+        this.gridContainerForPartNumberList = 'gridContaine4';
+        this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForPartNumberList['bindingOptions'] = {       //Set uncommon properties in Grid Config
+                dataSource: 'vm.results'
+        };
+        this.gridConfigForPartNumberList['columns'] = [
+                {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Part Number'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Description'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Revised By'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Date Revised'
+                }, {
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Business Unit'
+                }, {                    
+                    alignment: 'center',
+                    dataField: '',
+                    caption: 'Originating Business Unit'
+                }
+            ];
     }
 }
 

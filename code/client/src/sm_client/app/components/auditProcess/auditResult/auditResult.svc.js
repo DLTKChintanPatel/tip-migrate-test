@@ -11,50 +11,28 @@ class AuditResultService
       let columns = [
                 {
                     alignment: 'center',
-                    dataField: 'sn',
-                    caption: 'Serial Number'
+                    dataField: '',
+                    caption: 'Criteria Code'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncnumber',
-                    caption: 'NC Number'
+                    dataField: '',
+                    caption: 'Description'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncStatus',
-                    caption: 'Status'
+                    dataField: '',
+                    caption: 'Pass or Fail'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncQtyNc',
-                    caption: 'Quantity'
+                    dataField: '',
+                    caption: 'CA Required'
                 }, {                    
                     alignment: 'center',
-                    dataField: 'stepOrder',
-                    caption: 'Operation'
+                    dataField: '',
+                    caption: 'Criteria Status'
                 }, {
                     alignment: 'center',
-                    dataField: 'operationCode',
-                    caption: 'Operation Code'
-                }, {
-                    alignment: 'center',
-                    dataField: 'subStepOrder',
-                    caption: 'Sub Step Order'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCreat',
-                    dataType: 'string',
-                    caption: 'Date Started'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncInspector',
-                    caption: 'Started By'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCls',
-                    dataType: 'string',
-                    caption: 'Date Completed'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncWhoResp',
-                    caption: 'Assigned To'
+                    dataField: '',
+                    caption: 'CA Number'
                 }
             ];
           return columns; 

@@ -11,50 +11,28 @@ class AuditListService
       let columns = [
                 {
                     alignment: 'center',
-                    dataField: 'sn',
-                    caption: 'Serial Number'
+                    dataField: '',
+                    caption: 'Audit Type'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncnumber',
-                    caption: 'NC Number'
+                    dataField: '',
+                    caption: 'Sequence Number'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncStatus',
-                    caption: 'Status'
+                    dataField: '',
+                    caption: 'Date Audit Due'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncQtyNc',
-                    caption: 'Quantity'
+                    dataField: '',
+                    caption: 'Date Started'
                 }, {                    
                     alignment: 'center',
-                    dataField: 'stepOrder',
-                    caption: 'Operation'
-                }, {
-                    alignment: 'center',
-                    dataField: 'operationCode',
-                    caption: 'Operation Code'
-                }, {
-                    alignment: 'center',
-                    dataField: 'subStepOrder',
-                    caption: 'Sub Step Order'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCreat',
-                    dataType: 'string',
-                    caption: 'Date Started'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncInspector',
-                    caption: 'Started By'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCls',
-                    dataType: 'string',
+                    dataField: '',
                     caption: 'Date Completed'
                 }, {
                     alignment: 'center',
-                    dataField: 'ncWhoResp',
-                    caption: 'Assigned To'
+                    dataField: '',
+                    caption: 'Audit Status'
                 }
             ];
           return columns; 
