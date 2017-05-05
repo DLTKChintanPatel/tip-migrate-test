@@ -36,7 +36,7 @@ public class AuditController {
     public AuditController() {
     }
     
-    @RequestMapping(value = "/sqm/getAuditIdentification", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/getAuditIdentification", method = RequestMethod.PUT)
     public @ResponseBody AuditIdentificationResponseDTO getAuditIdentification(@RequestBody AuditIdentificationRequestDTO req){
         AuditIdentificationResponseDTO response = null;
         try {
