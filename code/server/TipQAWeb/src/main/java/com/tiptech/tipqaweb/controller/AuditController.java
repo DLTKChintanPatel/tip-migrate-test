@@ -49,7 +49,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/sqm/getAuditList", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/getAuditList", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO getAuditList(@RequestBody AuditListRequestDTO req){
         AuditListResponseDTO response = null;
         try {
