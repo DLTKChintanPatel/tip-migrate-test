@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -14,12 +15,16 @@ import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -38,6 +43,9 @@ public class AuditService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -88,6 +96,37 @@ public class AuditService {
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
         }
         
+        return response;
+    }
+    
+    public AuditListResponseDTO getAuditList(AuditListRequestDTO request){
+        AuditListResponseDTO response = new AuditListResponseDTO();
+//        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(request.getSupplier(), request.getBusinessUnit(), auditTypesToView);
+        //Todo: export license check
+        
+        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
+        
+        //AuditTypes which are available to view and/or edit
+        for(String key: auditTypesToView){
+            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+        
+        //Keep AuditTypes which are available to view only(not available for edit)
+        for(String key: auditTypesToEdit){
+            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+        for(AuditListResultDTO audit : tempList){
+            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
+                audit.setIsAuditViewOnly(Boolean.TRUE); 
+            }else{
+                audit.setIsAuditViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setAuditResponseDTO(tempList); 
         return response;
     }
     

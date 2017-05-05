@@ -31,7 +31,7 @@ public class AuditListResultDTO {
     private String toBeAudited;
     private String toBeAuditedName;
     private String businessUnit;
-    private String revision;
+    private long revision;
     private String auditPerformedBy;
     private String auditperformedByName;
     private String programCode;
@@ -43,7 +43,10 @@ public class AuditListResultDTO {
     private String auditApproved;
     private String whoApproved;
     private Date dateApproved;
-
+    private String contract;
+    private String priorityRating;
+    private Boolean isAuditViewOnly;
+    
     public long getAmSn() {
         return amSn;
     }
@@ -196,11 +199,11 @@ public class AuditListResultDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRevision() {
+    public long getRevision() {
         return revision;
     }
 
-    public void setRevision(String revision) {
+    public void setRevision(long revision) {
         this.revision = revision;
     }
 
@@ -291,4 +294,28 @@ public class AuditListResultDTO {
     public void setDateApproved(Date dateApproved) {
         this.dateApproved = dateApproved;
     }  
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public Boolean getIsAuditViewOnly() {
+        return isAuditViewOnly;
+    }
+
+    public void setIsAuditViewOnly(Boolean isAuditViewOnly) {
+        this.isAuditViewOnly = isAuditViewOnly;
+    }
 }

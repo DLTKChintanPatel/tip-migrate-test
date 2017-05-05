@@ -547,10 +547,9 @@ public class UserService {
         List userDMTypesView = securityDAO.getUserDMTypesView(businessUnit, businessUnitList, securityGroupList);
         List userDMTypesCreate = securityDAO.getUserDMTypesCreate(businessUnit, businessUnitList, securityGroupList);
         List userDMTypesEdit = securityDAO.getUserDMTypesEdit(businessUnit, businessUnitList, securityGroupList);
-        List userAMTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
-        List userAMTypesCreate = securityDAO.getUserNCTypesCreate(businessUnit, businessUnitList, securityGroupList);
-        List userAMTypesEdit = securityDAO.getUserNCTypesEdit(businessUnit, businessUnitList, securityGroupList);
-        List userAMTypesClose = securityDAO.getUserNCTypesClose(businessUnit, businessUnitList, securityGroupList);
+        List userAMTypesView = securityDAO.getUserAMTypesView(businessUnit, businessUnitList, securityGroupList);
+        List userAMTypesCreate = securityDAO.getUserAMTypesCreate(businessUnit, businessUnitList, securityGroupList);
+        List userAMTypesEdit = securityDAO.getUserAMTypesEdit(businessUnit, businessUnitList, securityGroupList);
         
         Map<String, List<String>> allowDenyMap = new HashMap<String, List<String>>();
         allowDenyMap.put("NCTypesView", userNCTypesView);
@@ -564,10 +563,9 @@ public class UserService {
         allowDenyMap.put("DMTypesView", userDMTypesView);
         allowDenyMap.put("DMTypesCreate", userDMTypesCreate);
         allowDenyMap.put("DMTypesEdit", userDMTypesEdit);
-        allowDenyMap.put("AMTypesView", userNCTypesView);
-        allowDenyMap.put("AMTypesCreate", userNCTypesCreate);
-        allowDenyMap.put("AMTypesEdit", userNCTypesEdit);
-        allowDenyMap.put("AMTypesClose", userNCTypesClose);
+        allowDenyMap.put("AMTypesView", userAMTypesView);
+        allowDenyMap.put("AMTypesCreate", userAMTypesCreate);
+        allowDenyMap.put("AMTypesEdit", userAMTypesEdit);
         return allowDenyMap;
     }
     

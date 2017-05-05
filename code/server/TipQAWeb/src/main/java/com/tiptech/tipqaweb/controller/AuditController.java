@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.service.AuditService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,6 +42,20 @@ public class AuditController {
         try {
             response = auditService.getAuditIdentification(req);
         } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sqm/getAuditList", method = RequestMethod.PUT)
+    public @ResponseBody AuditListResponseDTO getAuditList(@RequestBody AuditListRequestDTO req){
+        AuditListResponseDTO response = null;
+        try {
+            response = auditService.getAuditList(req);
+        } catch (Exception e) {
+            response = new AuditListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

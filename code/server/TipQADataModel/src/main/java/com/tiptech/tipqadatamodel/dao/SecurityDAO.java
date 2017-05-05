@@ -322,13 +322,5 @@ public class SecurityDAO extends BaseDAO {
         userNCTypesEditList.addAll(temp);//Join lists together.
         return userNCTypesEditList;
     }
-    
-    public List getUserAMTypesClose (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
-        List<String> userNCTypesCloseList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_CLOSE");
-        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_NC_TYPE", "ALLOW_CLOSE", "ALLOW_DENY_AM_TYPE");
-        temp.removeAll(userNCTypesCloseList);//Remove duplicate entries.
-        userNCTypesCloseList.addAll(temp);//Join lists together.
-        return userNCTypesCloseList;
-    }
-
+  
 }

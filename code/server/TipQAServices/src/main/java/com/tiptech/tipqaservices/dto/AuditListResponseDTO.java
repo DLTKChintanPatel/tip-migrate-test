@@ -5,21 +5,24 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class AuditListResponseDTO {
+public class AuditListResponseDTO extends BaseDTO{
     
-    List<AuditListResponseDTO> auditResponseDTO;
+    List<AuditListResultDTO> auditResponseDTO;
 
-    public List<AuditListResponseDTO> getAuditResponseDTO() {
+    public List<AuditListResultDTO> getAuditResponseDTO() {
         return auditResponseDTO;
     }
 
-    public void setAuditResponseDTO(List<AuditListResponseDTO> auditResponseDTO) {
+    public void setAuditResponseDTO(List<AuditListResultDTO> auditResponseDTO) {
         this.auditResponseDTO = auditResponseDTO;
     }
+
 }
