@@ -1,0 +1,62 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
+import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
+import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveLayoutResponseDTO;
+import java.sql.Clob;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.security.web.context.SaveContextOnUpdateOrErrorResponseWrapper;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Service(value = "UiLayoutService")
+@Scope("singleton")
+public class UiLayoutService {
+    
+    @Autowired
+    private UiLayoutDAO uiLayoutDAO;
+        
+     public LoadLayoutResponseDTO loadUILayout(LoadLayoutRequestDTO request) throws Exception{
+        
+        String loginId = request.getLoginId();
+        String screenName =  request.getScreenName();
+        String typeCode =  request.getTypeCode();
+        String businessUnit =  request.getBusinessUnit();
+        
+        LoadLayoutResponseDTO response = new LoadLayoutResponseDTO();
+        Object[] temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, businessUnit);// change Object to hibernate name
+        Clob layoutClobObject = null; // Get the data from the temp
+        String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+        response.setLayoutObject(layoutString);
+        return response;
+     
+     }
+     
+     public SaveLayoutResponseDTO saveUILayout(SaveLayoutRequestDTO request) throws Exception{
+        Boolean isUpdateSuccess = false;
+        SaveLayoutResponseDTO  response = new  SaveLayoutResponseDTO();
+        String loginId = request.getLoginId();
+        String screenName =  request.getScreenName();
+        String typeCode = request.getTypeCode();
+        String businessUnit =  request.getBusinessUnit();
+        String layoutObject =  request.getLayoutObject();
+        isUpdateSuccess = uiLayoutDAO.saveOrUpdateUILayout(loginId, screenName, typeCode, businessUnit, layoutObject);
+        if(!isUpdateSuccess){
+            response.setMessage("Transaction failed to updated the UI Layout Object");
+        }
+        response.setIsSuccess(isUpdateSuccess);
+        return response;
+    }     
+     
+}
