@@ -94,7 +94,7 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper ng-scope"> 
+        <div class="page-sidebar-wrapper ng-scope " id="asd"> 
             <div class="page-sidebar navbar-collapse ng-scope collapse">
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
@@ -202,16 +202,19 @@
         </div>
         <!-- END SIDEBAR -->
         <!-- BEGIN CONTENT -->
-        <div class="page-content-wrapper">
-            <div class="page-content gray">
-                <!-- BEGIN ACTUAL CONTENT -->
-                <div ui-view > HELLO WORLD </div>
-                <!-- END ACTUAL CONTENT -->
+        <div style="overflow-y:scroll;max-height: 958px">
+            <div class="page-content-wrapper" >
+                <div class="page-content gray">
+                    <!-- BEGIN ACTUAL CONTENT -->
+                    <div ui-view > HELLO WORLD </div>
+                    <!-- END ACTUAL CONTENT -->
+                </div>
             </div>
+            <!-- END CONTENT -->
         </div>
-        <!-- END CONTENT -->
     </div>
-    <div class="page-footer ng-scope">
+    
+    <div class="page-footer navbar-fixed-bottom ng-scope" >
         <div class="page-footer-inner text-center" style="width:100%">Trademark and Copyright information. 2017 &copy; TIP Technologies. </div>
         <div class="scroll-to-top">
             <i class="icon-arrow-up"></i>
