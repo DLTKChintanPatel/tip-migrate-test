@@ -902,6 +902,8 @@ class DataService {
         return this.doPut('partReplacement/updateRrecordToChangePart',params);
     }
 
+    // AdminUI server calls
+
     loadUILayout(params){
          return this.doPut('uiLayout/loadLayout', params);
     }
@@ -910,6 +912,7 @@ class DataService {
          return this.doPut('uiLayout/saveLayout', params);
     }
 
+    // Audit process server calls
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
