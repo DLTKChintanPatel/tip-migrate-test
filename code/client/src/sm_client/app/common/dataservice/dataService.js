@@ -901,6 +901,16 @@ class DataService {
     updateRecordToChangePart(params){
         return this.doPut('partReplacement/updateRrecordToChangePart',params);
     }
+
+    loadUILayout(params){
+         return this.doPut('uiLayout/loadLayout', params);
+    }
+
+    saveUILayout(params){
+         return this.doPut('uiLayout/saveLayout', params);
+    }
+
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
