@@ -19,8 +19,17 @@ class AuditListController extends AuditProcessController {
     activate() {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
+        this.results = this.auditListService.getAuditListData()
+        .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.results = data.auditResponseDTO;
+                $log.info('RESULTS: ', this.results);
+            });
         this.gridConfig['bindingOptions'] = {       
-                // dataSource: 'vm.results'
+                dataSource: 'vm.results'
             };
             
         this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns();

@@ -6,32 +6,41 @@ class AuditListService
   constructor (dataService) {
       this.dataService = dataService;
   }
+  
+  getAuditListData(){
+      let userData = this.dataService.getUser().getUserData();
+      let request = {
+          "supplier" : userData.restrictSupplier,
+          "businessUnit" : userData.businessUnit
+      }
+      return this.dataService.getAuditList(request).then(result => result.data);
+  }
 
   getAuditListGridColumns(){
       let columns = [
                 {
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'auditType',
                     caption: 'Audit Type'
                 }, {
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'amSn',
                     caption: 'Sequence Number'
                 }, {
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'scheduledDate',
                     caption: 'Date Audit Due'
                 }, {
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'dateStarted',
                     caption: 'Date Started'
                 }, {                    
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'dateCompleted',
                     caption: 'Date Completed'
                 }, {
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'auditStatus',
                     caption: 'Audit Status'
                 }
             ];
