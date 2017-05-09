@@ -1251,13 +1251,16 @@ $screen-md-min: 992px !default;
 
 @media (min-width: $screen-md-min) {  /* 992px */
 	/* Page Header Fixed */
-	#asd {
-	
+	#stickySidebar {
 			position: fixed;
-		
     }
 }
 
+.inner-scroll 
+{
+  overflow-y:scroll;
+  height:calc(100vh - 8vh);
+}
 
 .navbar-fixed-bottom {
     position: static; 

@@ -918,6 +918,10 @@ class DataService {
     }
 
 
+
+
+    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
