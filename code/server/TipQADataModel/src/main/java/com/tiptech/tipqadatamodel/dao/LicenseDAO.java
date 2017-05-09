@@ -79,7 +79,7 @@ public class LicenseDAO extends BaseDAO {
         }
   
     }
-    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, String absoluteContextPath) throws Exception {
+    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
         GSetup gSetup = gSetupDAO.getGSetup();
@@ -88,7 +88,7 @@ public class LicenseDAO extends BaseDAO {
         } 
         
         //For 7.7.x
-        if (qaVersion.compareTo(TipQALicenseInfo.TIPQA_VERSION_78) < 0) {
+        if (!isVersionAbove77) {
             licenseInfo = new TipQALicenseInfo(licenseInString,
                     qaVersion,
                     gSetup.getCompanyId(),
