@@ -25,6 +25,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -54,14 +55,17 @@ public class AuditService {
         AmRecordAndDescriptionDTO mainRecord = null;
         Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
+        response.setAmRecord(mainRecord);
         long objCommentMtsn = (long)mainRecord.getObjCommentMtsn();
         MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
         memoRequestDTO.setBusinessUnit(req.getBusinessUnit());
         memoRequestDTO.setrStatus("A");
         memoRequestDTO.setMtsn(objCommentMtsn);
         memoRequestDTO.setModuleType("AM");
-        MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
-        response.setObjCommentText(memoResponse.getText());
+        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
+            MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
+            response.setObjCommentText(memoResponse.getText());
+        }
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -136,7 +140,7 @@ public class AuditService {
         List<AmAuditToPgrpTabDTO> amAuditToPgrpTabObj = new ArrayList<>();
         for(Object[] temp : req){
             AmAuditToPgrpTabDTO tempAmAuditToPgrpObj =  new AmAuditToPgrpTabDTO();
-            tempAmAuditToPgrpObj.setAmsn((long)temp[0]);
+            tempAmAuditToPgrpObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
             tempAmAuditToPgrpObj.setPartGroup((String)temp[1]);
             tempAmAuditToPgrpObj.setBusinessUnit((String)temp[2]);
             tempAmAuditToPgrpObj.setWhoModified((String)temp[3]);
@@ -154,7 +158,7 @@ public class AuditService {
         List<AmAuditToCommCodeTabDTO> amAuditToCommCodeTabObj = new ArrayList<>();
         for (Object[] temp : req) {
             AmAuditToCommCodeTabDTO tempAmAuditToCommCodeObj = new AmAuditToCommCodeTabDTO();
-            tempAmAuditToCommCodeObj.setAmsn((long) temp[0]);
+            tempAmAuditToCommCodeObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
             tempAmAuditToCommCodeObj.setCommRefNum((String) temp[1]);
             tempAmAuditToCommCodeObj.setBusinessUnit((String) temp[2]);
             tempAmAuditToCommCodeObj.setWhoModified((String) temp[3]);
@@ -172,7 +176,7 @@ public class AuditService {
         List<AmAuditToPartNumTabDTO> amAuditToPartNumTabObj = new ArrayList<>();
         for (Object[] temp : req) {
             AmAuditToPartNumTabDTO tempAmAuditToPartNumObj = new AmAuditToPartNumTabDTO();
-            tempAmAuditToPartNumObj.setAmsn((long) temp[0]);
+            tempAmAuditToPartNumObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
             tempAmAuditToPartNumObj.setPartNumber((String) temp[1]);
             tempAmAuditToPartNumObj.setPartRevision((String) temp[2]);
             tempAmAuditToPartNumObj.setWhoModified((String) temp[3]);
@@ -192,7 +196,7 @@ public class AuditService {
         List<AmAuditToProcTabDTO> amAuditToProcCodeTabObj = new ArrayList<>();
         for (Object[] temp : req) {
             AmAuditToProcTabDTO tempAmAuditToProcCodeObj = new AmAuditToProcTabDTO();
-            tempAmAuditToProcCodeObj.setAmsn((long) temp[0]);
+            tempAmAuditToProcCodeObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
             tempAmAuditToProcCodeObj.setProcessCode((String) temp[1]);
             tempAmAuditToProcCodeObj.setBusinessUnit((String) temp[2]);
             tempAmAuditToProcCodeObj.setWhoModified((String) temp[3]);
@@ -208,7 +212,7 @@ public class AuditService {
     private AmRecordAndDescriptionDTO setDataIntoAuditIdentificationDTO(Object[] temp){
 
             AmRecordAndDescriptionDTO amRecordAndDesc =  new AmRecordAndDescriptionDTO();
-            amRecordAndDesc.setAmsn((long)temp[0]);
+            amRecordAndDesc.setAmsn(((BigDecimal)temp[0]).longValueExact());
             amRecordAndDesc.setAuditType((String)temp[1]);
             amRecordAndDesc.setScheduledDate((Date)temp[2]);
             amRecordAndDesc.setDateStarted((Date)temp[3]);
@@ -222,17 +226,17 @@ public class AuditService {
             amRecordAndDesc.setRStatus((String)temp[11]);
             amRecordAndDesc.setPassFail((String)temp[12]);
             amRecordAndDesc.setInspBy((String)temp[13]);
-            amRecordAndDesc.setAuditTypeRev((Long)temp[15]);
+            amRecordAndDesc.setAuditTypeRev((temp[15] != null)?((BigDecimal)temp[15]).longValueExact() : null);
             amRecordAndDesc.setTotalPossible((BigDecimal)temp[16]);
             amRecordAndDesc.setTotalScore((BigDecimal)temp[17]);
             amRecordAndDesc.setTotalWeighted((BigDecimal)temp[18]);
             amRecordAndDesc.setTotalPosWeighted((BigDecimal)temp[19]);
             amRecordAndDesc.setPcntMaxWeighted((BigDecimal)temp[20]);
-            amRecordAndDesc.setTotalPassed((Long)temp[21]);
-            amRecordAndDesc.setTotalFailed((Long)temp[22]);
+            amRecordAndDesc.setTotalPassed((temp[21] != null)?((BigDecimal)temp[21]).longValueExact() : null);
+            amRecordAndDesc.setTotalFailed((temp[22] != null)?((BigDecimal)temp[22]).longValueExact() : null);
             amRecordAndDesc.setPcntPassed((BigDecimal)temp[23]);
             amRecordAndDesc.setAssignedTo((String)temp[24]);
-            amRecordAndDesc.setAttachmentGrp((long)temp[25]);
+            amRecordAndDesc.setAttachmentGrp((temp[25] != null)?((BigDecimal)temp[25]).longValueExact() : null);
             amRecordAndDesc.setToBeAudited((String)temp[26]);
             amRecordAndDesc.setAssigneeNotified((String)temp[27]);
             amRecordAndDesc.setAuditedNotified((String)temp[28]);
@@ -242,24 +246,24 @@ public class AuditService {
             amRecordAndDesc.setStartedBy((String)temp[32]);
             amRecordAndDesc.setWhoModified((String)temp[33]);
             amRecordAndDesc.setDateModified((Date)temp[34]);
-            amRecordAndDesc.setAttachmentGrp2((long)temp[35]);
-            amRecordAndDesc.setRevision((long)temp[36]);
+            amRecordAndDesc.setAttachmentGrp2((temp[35] != null)?((BigDecimal)temp[35]).longValueExact() : null);
+            amRecordAndDesc.setRevision((temp[36] != null)?((BigDecimal)temp[36]).longValueExact() : null);
             amRecordAndDesc.setIsTextRevised((String)temp[37]);
             amRecordAndDesc.setAuditPerformedBy((String)temp[38]);
             amRecordAndDesc.setProgramCode((String)temp[39]);
             amRecordAndDesc.setCustomerNumber((String)temp[40]);
             amRecordAndDesc.setSiteCode((String)temp[41]);
-            amRecordAndDesc.setObjCommentMtsn((Long)temp[42]);
+            amRecordAndDesc.setObjCommentMtsn((temp[42] != null)?((BigDecimal)temp[42]).longValueExact() : null);
             amRecordAndDesc.setFracasIdentifier((String)temp[43]);
-            amRecordAndDesc.setEscsn((Long)temp[44]);
+            amRecordAndDesc.setEscsn((temp[44] != null)?((BigDecimal)temp[44]).longValueExact() : null);
             amRecordAndDesc.setSummary((String)temp[45]);
             amRecordAndDesc.setScheduleComments((String)temp[46]);
             amRecordAndDesc.setAuditApproved((String)temp[47]);
             amRecordAndDesc.setWhoApproved((String)temp[48]);
             amRecordAndDesc.setDateApproved((Date)temp[49]);
-            amRecordAndDesc.setVName((String)temp[50]);
-            amRecordAndDesc.setContract((String)temp[51]);
-            amRecordAndDesc.setPriorityRating((String)temp[52]);
+            amRecordAndDesc.setVName((String)temp[51]);
+            amRecordAndDesc.setContract((String)temp[52]);
+            amRecordAndDesc.setPriorityRating((String)temp[53]);
         return amRecordAndDesc;
     
     }

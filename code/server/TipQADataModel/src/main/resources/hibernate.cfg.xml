@@ -107,5 +107,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtToolCriticality.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtLocation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GTransactionAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmType.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmMemoHist.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

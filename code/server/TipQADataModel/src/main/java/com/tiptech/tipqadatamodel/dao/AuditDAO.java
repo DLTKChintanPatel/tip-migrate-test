@@ -12,10 +12,8 @@ import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -24,7 +22,6 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -101,7 +98,7 @@ public class AuditDAO {
         sql.append("SELECT AM_AUDIT_TO_COMM.* , G_COMM_CODE.COMM_DESC \n"
                 + "  FROM AM_AUDIT_TO_COMM LEFT JOIN G_COMM_CODE ON \n"
                 + "AM_AUDIT_TO_COMM.COMM_REF_NUM = G_COMM_CODE.COMM_REF_NUM\n"
-                + " WHERE AM_AUDIT_TO_PROC.AMSN = :amSn AND AM_AUDIT_TO_PROC.BUSINESS_UNIT = :businessUnit AND G_COMM_CODE.ORIG_BUSINESS_UNIT = :businessUnit   ");
+                + " WHERE AM_AUDIT_TO_COMM.AMSN = :amSn AND AM_AUDIT_TO_COMM.ORIG_BUSINESS_UNIT = :businessUnit AND G_COMM_CODE.BUSINESS_UNIT = :businessUnit   ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("amSn", amSn);
@@ -115,7 +112,7 @@ public class AuditDAO {
         sql.append("SELECT AM_AUDIT_TO_PGRP.*, G_PART_GROUP.PART_GROUP_DESC \n"
                 + "  FROM AM_AUDIT_TO_PGRP LEFT JOIN G_PART_GROUP ON \n"
                 + "AM_AUDIT_TO_PGRP.PART_GROUP = G_PART_GROUP.PART_GROUP\n"
-                + " WHERE AM_AUDIT_TO_PGRP.AMSN = :amSn AND AM_AUDIT_TO_PGRP.BUSINESS_UNIT = :businessUnit AND G_PART_GROUP.BUSINESS_UNIT = :businessUnit");
+                + " WHERE AM_AUDIT_TO_PGRP.AMSN = :amSn AND AM_AUDIT_TO_PGRP.ORIG_BUSINESS_UNIT = :businessUnit AND G_PART_GROUP.BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("amSn", amSn);
@@ -126,11 +123,11 @@ public class AuditDAO {
     
     public List<Object[]> getAmAuditToProcTab(long amSn, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT AM_AUDIT_TO_PROC.*, G_PROCESS_CODE.PROCESS_DESC \n"
-                + "  FROM AM_AUDIT_TO_PROC LEFT JOIN G_PROCESS_CODE ON \n"
-                + "AM_AUDIT_TO_PROC.PROCESS_CODE = G_PROCESS_CODE.PROCESS_CODE\n"
+        sql.append("SELECT AM_AUDIT_TO_PROC.*, G_PROCESS_CODES.PROCESS_DESC \n"
+                + "  FROM AM_AUDIT_TO_PROC LEFT JOIN G_PROCESS_CODES ON \n"
+                + "AM_AUDIT_TO_PROC.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE\n"
                 + " WHERE AM_AUDIT_TO_PROC.AMSN = :amSn\n"
-                + " AND AM_AUDIT_TO_PROC.BUSINESS_UNIT = :businessUnit AND G_PROCESS_CODE.ORIG_BUSINESS_UNIT = :businessUnit  ");
+                + " AND AM_AUDIT_TO_PROC.ORIG_BUSINESS_UNIT = :businessUnit AND G_PROCESS_CODES.BUSINESS_UNIT = :businessUnit  ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("amSn", amSn);
@@ -160,7 +157,7 @@ public class AuditDAO {
     public List<AuditListResultDTO> getAuditList(String supplier, String businessUnit, List<String> auditTypes) {
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, AM_RECORD.DATE_APPROVED, \n" +
+        sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n" +
                 "         G_VENDOR.V_NAME,\n" +
                 "         G_CUSTOMER.CUSTOMER_NAME,\n" +
                 "         G_CONTRACT.CONTRACT,\n" +
@@ -230,14 +227,15 @@ public class AuditDAO {
             audit.setAuditApproved((String)item[22]);
             audit.setWhoApproved((String)item[23]);
             audit.setDateApproved((Date)item[24]);
-            audit.setSupplierName((String)item[25]);
-            audit.setCustomerName((String)item[26]);
-            audit.setContract((String)item[27]);
-            audit.setPriorityRating((String)item[28]);
-            audit.setAssignedToName((String)item[29]);
-            audit.setAuditperformedByName((String)item[30]);
-            audit.setToBeAuditedName((String)item[31]);
-            audit.setInspByName((String)item[32]);
+            audit.setAuditTypeRev(((Number)item[25]).longValue()); 
+            audit.setSupplierName((String)item[26]);
+            audit.setCustomerName((String)item[27]);
+            audit.setContract((String)item[28]);
+            audit.setPriorityRating((String)item[29]);
+            audit.setAssignedToName((String)item[30]);
+            audit.setAuditperformedByName((String)item[31]);
+            audit.setToBeAuditedName((String)item[32]);
+            audit.setInspByName((String)item[33]);
             response.add(audit);
         }
         return response;

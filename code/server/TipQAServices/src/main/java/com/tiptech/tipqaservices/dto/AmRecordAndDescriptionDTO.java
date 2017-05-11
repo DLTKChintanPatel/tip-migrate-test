@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -16,8 +20,14 @@ public class AmRecordAndDescriptionDTO {
     private long amRecordPk;
     private long amsn;
     private String auditType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date scheduledDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateStarted;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompleted;
     private String auditStatus;
     private String supplier;
@@ -42,11 +52,15 @@ public class AmRecordAndDescriptionDTO {
     private String toBeAudited;
     private String assigneeNotified;
     private String auditedNotified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String businessUnit;
     private String startedBy;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private long attachmentGrp2;
     private long revision;
@@ -62,6 +76,8 @@ public class AmRecordAndDescriptionDTO {
     private String scheduleComments;
     private String auditApproved;
     private String whoApproved;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateApproved;
     private String VName;
     private String contract;

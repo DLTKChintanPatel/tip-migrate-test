@@ -45,6 +45,7 @@ public class AuditListResultDTO {
     private String auditPerformedBy;
     private String auditperformedByName;
     private String programCode;
+    private long auditTypeRev;
     private String customerNumber;
     private String customerName;
     private String siteCode;
@@ -129,6 +130,14 @@ public class AuditListResultDTO {
 
     public void setProject(String project) {
         this.project = project;
+    }
+
+    public long getAuditTypeRev() {
+        return auditTypeRev;
+    }
+
+    public void setAuditTypeRev(long auditTypeRev) {
+        this.auditTypeRev = auditTypeRev;
     }
 
     public String getLocation() {
