@@ -15,7 +15,7 @@ import java.math.BigDecimal;
 public class CriteriaDetailsResponseDTO {
     
     private AmResult amResult;
-    private String criticDesc;
+    private String critDesc;
     private long instMtsn;
     private long attachmentGrp;
     private BigDecimal minScore;
@@ -33,12 +33,12 @@ public class CriteriaDetailsResponseDTO {
         this.amResult = amResult;
     }
 
-    public String getCriticDesc() {
-        return criticDesc;
+    public String getCritDesc() {
+        return critDesc;
     }
 
-    public void setCriticDesc(String criticDesc) {
-        this.criticDesc = criticDesc;
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
     }
 
     public long getInstMtsn() {

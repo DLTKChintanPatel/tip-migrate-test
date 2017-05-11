@@ -9,7 +9,11 @@ import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.service.AuditService;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +60,20 @@ public class AuditController {
             response = auditService.getAuditList(req);
         } catch (Exception e) {
             response = new AuditListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAuditResult", method = RequestMethod.PUT)
+    public @ResponseBody SavedCriteriaListResponseDTO getAuditResult(@RequestBody SavedCriteriaListRequestDTO req){
+        SavedCriteriaListResponseDTO response = null;
+        try {
+            response = auditService.getCriteria(req);
+        } catch (Exception e) {
+            response = new SavedCriteriaListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

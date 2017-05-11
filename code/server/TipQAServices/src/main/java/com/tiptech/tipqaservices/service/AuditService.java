@@ -5,9 +5,16 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -19,6 +26,13 @@ import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
+import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -41,6 +55,9 @@ public class AuditService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
     private MemoService memoService;
@@ -267,4 +284,88 @@ public class AuditService {
         return amRecordAndDesc;
     
     }
+    
+    private List<PassFailCodesDTO> getPassFailCodes(List<String> businessUnits){
+        
+        List<PassFailCodesDTO> response = auditDAO.getPassFailCodes(businessUnits);
+        
+        return response;
+    }    
+    
+    private List<AmResult> getSavedCriteria(long amsn, List<String> businessUnits){
+        List<AmResult> amResultList = auditDAO.getSavedCriteriaList(amsn, businessUnits);
+        return amResultList;
+    }
+    
+    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(String critCode, List<String> businessUnits, String critType){
+        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critCode, businessUnits, critType);
+        return amResultList;
+    }
+     
+    private CriteriaRowOrderResponseDTO getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
+        CriteriaRowOrderResponseDTO critRowOrder = auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
+        return critRowOrder;
+    }
+    
+    private AmResult getAmResultRecord(UpdateCriteriaRequestDTO request){
+        AmResult amResult = auditDAO.getCriteriaByCritSn (request.getAmsn(), request.getCritSn(), request.getBusinessUnit());
+        return amResult;
+    }
+    
+    private Boolean updateCriteria(UpdateCriteriaRequestDTO request)  {
+        AmResult amResult = this.getAmResultRecord(request);
+        amResult.setPfCode(request.getPassFailCode());
+        amResult.setOperationStatus(request.getOperationStatus());
+        Boolean isSuccess = auditDAO.updateAmResult(amResult);
+        return isSuccess;
+    }
+    
+    public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request){
+        
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(gBusinessUnit.getParentBu());
+        
+        List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
+        
+        List<AmResult> amResultList = this.getSavedCriteria(request.getAmsn(), businessUnits);
+        for(AmResult amResult : amResultList){
+            CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
+            criteriaDetail.setAmResult(amResult);
+            
+            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritCode(), businessUnits, amResult.getCritType());
+            PropertyHelper.copyProperties(commonCrit, criteriaDetail);
+            
+            if(!amResult.getCritType().equals("Specific")){
+                CriteriaRowOrderResponseDTO criteriaRowOrder =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
+                PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetail);
+            }
+            
+            criteriaList.add(criteriaDetail);
+        }
+        //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn
+        
+        List<PassFailCodesDTO> pfCodes = this.getPassFailCodes(businessUnits);
+        List<GOperationStatus> gOperationStatus = auditDAO.getGOperationStatus(businessUnits);
+        List<String> operationStatus = new ArrayList<>();
+        for(int i=0; i<gOperationStatus.size(); i++){
+            operationStatus.add(gOperationStatus.get(i).getStatusCode());
+        }
+        List<GSkillsToEmp> gSkillsToEmp = auditDAO.getGSkillToEmp(request.getLoginId(), request.getBusinessUnit());
+        List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
+        for(GSkillsToEmp skill: gSkillsToEmp){
+            GSkillsToEmpDTO gSkillDto = new GSkillsToEmpDTO();
+            PropertyHelper.copyProperties(skill, gSkillDto);
+            empSkillList.add(gSkillDto);
+        }
+        SavedCriteriaListResponseDTO response = new SavedCriteriaListResponseDTO();
+        response.setCriteriaDetailsResponseListDTO(criteriaList); 
+        response.setPassFailCodesListDTO(pfCodes);
+        response.setgOperationStatusList(operationStatus);
+        response.setEmployeeSkills(empSkillList); 
+        return response;
+    }
+            
 }

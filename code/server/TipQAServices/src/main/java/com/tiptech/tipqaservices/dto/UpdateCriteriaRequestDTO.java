@@ -12,8 +12,8 @@ package com.tiptech.tipqaservices.dto;
 public class UpdateCriteriaRequestDTO {
     
     private long amsn;
-    private long criticSn;
-    private String criticCode;
+    private long critSn;
+    private String critCode;
     private String passFailCode;
     private String operationStatus;
     private String businessUnit;
@@ -26,20 +26,20 @@ public class UpdateCriteriaRequestDTO {
         this.amsn = amsn;
     }
 
-    public long getCriticSn() {
-        return criticSn;
+    public long getCritSn() {
+        return critSn;
     }
 
-    public void setCriticSn(long criticSn) {
-        this.criticSn = criticSn;
+    public void setCritSn(long critSn) {
+        this.critSn = critSn;
     }
 
-    public String getCriticCode() {
-        return criticCode;
+    public String getCritCode() {
+        return critCode;
     }
 
-    public void setCriticCode(String criticCode) {
-        this.criticCode = criticCode;
+    public void setCritCode(String critCode) {
+        this.critCode = critCode;
     }
 
     public String getPassFailCode() {

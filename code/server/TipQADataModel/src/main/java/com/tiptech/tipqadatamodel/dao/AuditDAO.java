@@ -5,11 +5,15 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -241,7 +245,7 @@ public class AuditDAO {
         return response;
     }
     
-    public List<AmResult> getSavedCriteriaList(String amSn, List<String> businessUnits){
+    public List<AmResult> getSavedCriteriaList(long amSn, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmResult.class);
         cr.add(Restrictions.eq("amsn", amSn));
@@ -251,7 +255,7 @@ public class AuditDAO {
         
     }
     
-    public CommonCriteriaQueryResponseDTO getCommonCriteriaList(String criticCode, List<String> businessUnits, String critType) {
+    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(String critCode, List<String> businessUnits, String critType) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CRIT_DESC, \n"
                 + " R_STATUS, \n"
@@ -261,29 +265,31 @@ public class AuditDAO {
                 + " MAX_SCORE, \n"
                 + " WEIGHT, \n"
                 + " PASS_FAIL_REQUIRED \n");
-                if("Specific".equals(critType)){ 
+                if(!critType.equals("Specific")){ 
                     sql.append("FROM AM_COMM_CRIT \n");
                 }  
                 else{ 
                     sql.append("FROM AM_CRITERIA \n");
                 }
-                sql.append(" WHERE     (CRITIC_CODE = :criticCode) \n"
+                sql.append(" WHERE     (CRIT_CODE = :critCode) \n"
                 + " AND (BUSINESS_UNIT IN (:businessUnits)) \n"
                 + " AND (R_STATUS = 'A') ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("criticCode", criticCode);
-        query.setParameter("businessUnit", businessUnits);
+        query.setParameter("critCode", critCode);
+        query.setParameterList("businessUnits", businessUnits);
         CommonCriteriaQueryResponseDTO  response =  new CommonCriteriaQueryResponseDTO();
         Object[]  temp = (Object[]) query.uniqueResult();
-        response.setCriticDesc((String)temp[0]);
-        response.setrStatus((String)temp[1]);
-        response.setInstMtsn((long)temp[2]);
-        response.setAttachmentGrp((long)temp[3]);
-        response.setMinScore((BigDecimal)temp[4]);
-        response.setMaxScore((BigDecimal)temp[5]);
-        response.setWeight((BigDecimal)temp[6]);
-        response.setPassFailRequired((String)temp[7]);
+        if(temp != null) {
+            response.setCritDesc((String)temp[0]);
+            response.setrStatus((String)temp[1]);
+            response.setInstMtsn((temp[2] != null)?((BigDecimal)temp[2]).longValueExact() : null);
+            response.setAttachmentGrp((temp[3] != null)?((BigDecimal)temp[3]).longValueExact() : null);
+            response.setMinScore((BigDecimal)temp[4]);
+            response.setMaxScore((BigDecimal)temp[5]);
+            response.setWeight((BigDecimal)temp[6]);
+            response.setPassFailRequired((String)temp[7]);
+        }
         return response;
     }
     
@@ -319,16 +325,46 @@ public class AuditDAO {
         return isSuccess;
     }
     
-    public List<String[]> getPassFailCodes(List<String> businessUnit){
+    public Boolean updateAmRecord(AmRecord amRecord){
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(amRecord); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public List<PassFailCodesDTO> getPassFailCodes(List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT PF_CODE, PF_CODE_STATUS \n"
                 + " FROM AM_PF_CODES \n"
-                + " WHERE (R_STATUS = 'A') AND (BUSINESS_UNIT IN (:businessUnits)) \n"
+                + " WHERE (R_STATUS = :rStatus) AND (BUSINESS_UNIT IN (:businessUnits)) \n"
                 + " ORDER BY PF_CODE ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        List<String[]> response = query.list();
+        query.setParameter("rStatus", "A");
+        query.setParameterList("businessUnits", businessUnits);
+        List<Object[]> queryResult = query.list();
+        List<PassFailCodesDTO> response = new ArrayList<>();
+        for(Object listItem[]: queryResult){
+            PassFailCodesDTO pfCode = new PassFailCodesDTO();
+            pfCode.setPfCode((String)listItem[0]);
+            pfCode.setPfCodeStaus((String)listItem[1]); 
+            response.add(pfCode);
+        }
         return response;
     }
     
@@ -342,4 +378,73 @@ public class AuditDAO {
         return gOperationStatusList;
     }
     
+    public CriteriaRowOrderResponseDTO getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT    \n" +
+                "         AM_PROCESS_TO_CRIT.PROCESS_CODE,\n" +
+                "         AM_PROCESS_TO_CRIT.CRIT_CODE_ORDER AS MyOrder\n" +
+                "    FROM AM_PROCESS_TO_CRIT\n" +
+                "         RIGHT JOIN AM_AUDIT_TO_PROC\n" +
+                "             ON     (AM_PROCESS_TO_CRIT.PROCESS_CODE =\n" +
+                "                         AM_AUDIT_TO_PROC.PROCESS_CODE)\n" +
+                "                AND (AM_AUDIT_TO_PROC.BUSINESS_UNIT IN (:businessUnits))\n" +
+                "         RIGHT JOIN AM_COMM_CRIT\n" +
+                "             ON     (AM_PROCESS_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE)\n" +
+                "                AND (AM_COMM_CRIT.BUSINESS_UNIT IN (:businessUnits))\n" +
+                "   WHERE  (AM_COMM_CRIT.CRIT_CODE = :critCode)\n" +
+                "         AND (AM_AUDIT_TO_PROC.AMSN = :amsn)\n" +
+                "         AND (AM_COMM_CRIT.BUSINESS_UNIT IN (:businessUnits))\n" +
+                "ORDER BY MyOrder");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("critCode", critCode);
+        query.setParameter("amsn", amsn);
+        query.setParameterList("businessUnits", businessUnits);
+        CriteriaRowOrderResponseDTO response = new CriteriaRowOrderResponseDTO();
+        Object[]  temp = (Object[]) query.uniqueResult();
+        if(temp != null) {
+            response.setProcessCode((String)temp[0]);
+            response.setRowOrder((temp[1] != null)?((BigDecimal)temp[1]).longValueExact() : null);
+        }
+        return response;
+    }
+    
+    public AmResult getAmRecord(String amSn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmRecord.class);
+        cr.add(Restrictions.eq("amsn", amSn));
+	cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        AmResult result = (AmResult) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<String> getPartsByAudit(String amSn, String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT PART_NUMBER\n" +
+                    "        FROM AM_AUDIT_TO_PN\n" +
+                    " WHERE AMSN = :amsn AND BUSINESS_UNIT = :businessUnit");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("amsn", amSn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        List<String> response = new ArrayList<>();
+        if(queryResponse != null)  {
+            for(Object listItem : queryResponse) {
+                response.add((String) listItem);
+            }
+        }
+        return response;
+    }
+    
+    public List<GSkillsToEmp> getGSkillToEmp(String loginId, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSkillsToEmp.class);
+	cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GSkillsToEmp> result= (List) cr.list();
+        return result;
+    }
 }

@@ -14,6 +14,7 @@ public class SavedCriteriaListRequestDTO {
     private long amsn;
     private String businessUnit;
     private String amTypeCode;
+    private String loginId;
 
     public long getAmsn() {
         return amsn;
@@ -37,5 +38,13 @@ public class SavedCriteriaListRequestDTO {
 
     public void setAmTypeCode(String amTypeCode) {
         this.amTypeCode = amTypeCode;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 }
