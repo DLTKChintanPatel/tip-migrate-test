@@ -19,7 +19,9 @@ let auditIdentification = angular.module('auditIdentification', [
         $stateProvider
             .state('app.auditprocess.auditidentification', {
                 url: '/auditidentification',
-                params: { data: null },
+                params: { 
+                    auditDTO : null
+                },
                 template: '<auditidentification></auditidentification>'
             });
     })

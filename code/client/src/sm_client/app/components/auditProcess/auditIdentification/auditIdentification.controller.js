@@ -10,8 +10,11 @@ class AuditIdentificationController extends AuditProcessController {
         $("#auditList").removeClass("active");
         $("#auditIdentification").addClass("active");
         $("#auditResults").removeClass("active");
-
-   
+        this.auditParams = $state.params.auditDTO;
+        console.log('toStateData', this.auditParams);
+        this.auditIdentificationData = "";
+        this.auditIdentificationService = auditIdentificationService;
+        this.loadAuditIdentificationData(this.auditParams);
         this.setProcessCodeListGridAndData();
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
@@ -19,39 +22,36 @@ class AuditIdentificationController extends AuditProcessController {
         
     }
 
+    loadAuditIdentificationData(auditParams) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "amSn" : auditParams.amSn,
+            "auditTypeRev" : auditParams.auditTypeRev,
+            "loginId" : userData.loginId,
+            "businessUnit" : auditParams.businessUnit,
+            "auditTypeCode" : auditParams.auditType
+        }
+        this.auditIdentificationService.getAuditIdentificationData(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.auditIdentificationData = data;
+                this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
+                this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
+                this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
+                this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
+            });
+    }
     setProcessCodeListGridAndData(){
         this.gridContainerForProcessCodeList = 'gridContainer1';
-        this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
+
         this.gridConfigForProcessCodeList['bindingOptions'] = {       //Set uncommon properties in Grid Config
                 dataSource: 'vm.results'
         };
-        this.gridConfigForProcessCodeList['columns'] = [
-                {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Process Code'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Description'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Revised By'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Date Revised'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Business Unit'
-                }, {                    
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Originating Business Unit'
-                }
-            ];
+        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns();
     }
 
     setCommodityCodeListGridAndData(){
@@ -60,33 +60,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridConfigForCommodityCodeList['bindingOptions'] = {       //Set uncommon properties in Grid Config
                 dataSource: 'vm.results'
         };
-        this.gridConfigForCommodityCodeList['columns'] = [
-                {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Commodity Code'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Description'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Revised By'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Date Revised'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Business Unit'
-                }, {                    
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Originating Business Unit'
-                }
-            ];
+        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns();
     }
 
     setPartGroupListGridAndData(){
@@ -95,33 +69,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridConfigForPartGroupList['bindingOptions'] = {       //Set uncommon properties in Grid Config
                 dataSource: 'vm.results'
         };
-        this.gridConfigForPartGroupList['columns'] = [
-                {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Part Group'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Description'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Revised By'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Date Revised'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Business Unit'
-                }, {                    
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Originating Business Unit'
-                }
-            ];
+        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns();
     }
 
     setPartNumberListGridAndData(){
@@ -130,33 +78,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridConfigForPartNumberList['bindingOptions'] = {       //Set uncommon properties in Grid Config
                 dataSource: 'vm.results'
         };
-        this.gridConfigForPartNumberList['columns'] = [
-                {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Part Number'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Description'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Revised By'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Date Revised'
-                }, {
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Business Unit'
-                }, {                    
-                    alignment: 'center',
-                    dataField: '',
-                    caption: 'Originating Business Unit'
-                }
-            ];
+        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns();
     }
 }
 
