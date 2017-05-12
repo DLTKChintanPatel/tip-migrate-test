@@ -7,11 +7,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import TipQaUi from '../tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 
-let adminUiDrawerModule = angular.module('admindrawer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable'
+let adminUiDrawerModule = angular.module('adminuidrawer', [
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable','tipqauicomponent'
 ])
-.directive('adminuidrawer', adminUiComponent);
+.directive('tipadminuidrawer', adminUiComponent);
 
 export default adminUiDrawerModule;

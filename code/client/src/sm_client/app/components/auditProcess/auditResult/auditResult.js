@@ -9,9 +9,12 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import auditResultService from './auditResult.svc';
 import 'angular-ui-sortable';
+import Grid from '../../grid/grid';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let auditResult = angular.module('auditResult', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable'
+	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

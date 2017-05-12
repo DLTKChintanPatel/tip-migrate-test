@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
+import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, $stateParams, $q, $scope) {
@@ -13,108 +14,124 @@ class AuditResultController extends AuditProcessController {
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
         this.gridConfig = null;
+        this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         this.activate();
+        this.test = "Dhaivat"
         this.days = ['0000', '0001', '0011', '0100', '0101', '0111', '1000'];
-        
+        // this.loadUILayout();
         this.elements = [
-       
-       {
-            "id": 1,
-            "elementType": "text",
-            "label": "Lot code",
-            "data":
+
             {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        },
-        {
-            "id": 2,
-            "elementType": "text",
-            "label": "Lot code 2",
-            "data":
+                "id": 1,
+                "elementType": "input",
+                "displayLabelID":"Lot Code",
+                "isVisible":"true",
+                "isReadOnly":"false",
+                "isDisabled":"false",
+                "isRequired":"false",
+                "isAdminEditable":"false",
+                "isHalfColumn":"",
+                "bindValue":this.test,
+                "dropdownSelection":"",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            },
+            
             {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        },
-        {
-            "id": 3,
-            "elementType": "text",
-            "label": "Lot code 3",
-            "data":
-            {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        }
+                "id": 2,
+                "elementType": "input",
+                "displayLabelID":"Lot Code",
+                "isVisible":"true",
+                "isReadOnly":"false",
+                "isDisabled":"false",
+                "isRequired":"false",
+                "isAdminEditable":"false",
+                "isHalfColumn":"",
+                "bindValue":this.test,
+                "dropdownSelection":"",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            },
+    //    {
+    //         "id": 1,
+    //         "elementType": "text",
+    //         "label": "Lot code",
+    //         "data":
+    //         {
+    //             "inputText": "",
+    //             "tipVisible": false,
+    //             "tipText": "This is tip for textbox"
+    //         }
+    //     },
+    //     {
+    //         "id": 2,
+    //         "elementType": "text",
+    //         "label": "Lot code 2",
+    //         "data":
+    //         {
+    //             "inputText": "",
+    //             "tipVisible": false,
+    //             "tipText": "This is tip for textbox"
+    //         }
+    //     },
+    //     {
+    //         "id": 3,
+    //         "elementType": "text",
+    //         "label": "Lot code 3",
+    //         "data":
+    //         {
+    //             "inputText": "",
+    //             "tipVisible": false,
+    //             "tipText": "This is tip for textbox"
+    //         }
+    //     }
         ];
 
         this.elements2 = [
        
-       {
-            "id": 1,
-            "elementType": "text",
-            "label": "Lot code 3",
-            "data":
-            {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        },
-        {
-            "id": 2,
-            "elementType": "text",
-            "label": "Lot code 4",
-            "data":
-            {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        }
+      
         ];
 
         this.elements3 = [
        
-       {
-            "id": 1,
-            "elementType": "text",
-            "label": "Lot code 5",
-            "data":
-            {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        },
-        {
-            "id": 2,
-            "elementType": "text",
-            "label": "Lot code 6",
-            "data":
-            {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        },
-        {
-            "id": 3,
-            "elementType": "text",
-            "label": "Lot code 6",
-            "data":
-            {
-                "inputText": "",
-                "tipVisible": false,
-                "tipText": "This is tip for textbox"
-            }
-        }
+    //    {
+    //         "id": 1,
+    //         "elementType": "text",
+    //         "label": "Lot code 5",
+    //         "data":
+    //         {
+    //             "inputText": "",
+    //             "tipVisible": false,
+    //             "tipText": "This is tip for textbox"
+    //         }
+    //     },
+    //     {
+    //         "id": 2,
+    //         "elementType": "text",
+    //         "label": "Lot code 6",
+    //         "data":
+    //         {
+    //             "inputText": "",
+    //             "tipVisible": false,
+    //             "tipText": "This is tip for textbox"
+    //         }
+    //     },
+    //     {
+    //         "id": 3,
+    //         "elementType": "text",
+    //         "label": "Lot code 6",
+    //         "data":
+    //         {
+    //             "inputText": "",
+    //             "tipVisible": false,
+    //             "tipText": "This is tip for textbox"
+    //         }
+    //     }
         ];
         var self=this;
         this.sortableObptions={
@@ -161,6 +178,44 @@ class AuditResultController extends AuditProcessController {
         };
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
     }
+
+    loadUILayout(){
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : "auditResult",
+            typeCode: "Default",
+            businessUnit: this.userData.businessUnit
+        }
+        this.auditResultService.loadUILayout(params).then(result =>{
+            if(result){
+                this.uiLayoutObj = result.layout;
+            }
+            else{
+                this.uiLayoutObj = this.auditResultService.loadDeafaultUiLayoutObj();
+                console.log("this.uiLayoutObj", this.uiLayoutObj);
+            }
+        });
+
+    }
+
+    saveUILayout(){
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : "auditResult",
+            typeCode: "Default",
+            businessUnit: this.userData.businessUnit,
+            layoutObject: this.uiLayoutObj
+        }
+        this.auditResultService.saveUILayout(params).then(result =>{
+            if(result.message){
+                // TODO: Don't know display model or not
+            }
+        });
+
+    }
+        
+
+    
 }
 
 export default AuditResultController;
