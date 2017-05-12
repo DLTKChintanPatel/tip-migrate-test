@@ -18,7 +18,6 @@ let auditList = angular.module('auditList', [
         $stateProvider
             .state('app.auditprocess.auditlist', {
                 url: '/auditlist',
-                params: { data: null },
                 template: '<auditlist></auditlist>'
             });
     })

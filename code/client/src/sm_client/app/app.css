@@ -5,6 +5,9 @@ body {
   margin: 0 !important;
   font-size: 14px; }
 
+a {
+  cursor: pointer !important; }
+
 @font-face {
   font-family: 'Open Sans';
   font-weight: 400;
@@ -866,10 +869,6 @@ a {
   border: 1px solid #DDD;
   padding: 5px 10px; }
 
-.reorder-panel .form-group input,
-.reorder-panel .form-group textarea {
-  display: none; }
-
 .drop-area {
   border: 2px dashed #acb5c3;
   background: #e9edef;
@@ -1104,7 +1103,28 @@ page-footer .page-footer-inner {
   .page-header-fixed .navbar-fixed-top {
     position: static; }
   .page-header-fixed .page-content {
-    margin-top: 20px; } }
+    margin-top: 20px; }
+  .sidebar-fixed-top {
+    position: static;
+    right: 0;
+    left: 0;
+    margin-top: 40px; } }
+
+@media (min-width: 992px) {
+  /* 992px */
+  /* Page Header Fixed */
+  #stickySidebar {
+    position: fixed; } }
+
+.inner-scroll {
+  overflow-y: scroll;
+  height: calc(100vh - 8vh); }
+
+.navbar-fixed-bottom {
+  position: static;
+  bottom: 0;
+  height: 35px;
+  background-color: #364150 !important; }
 
 .clearfix {
   *zoom: 1; }
