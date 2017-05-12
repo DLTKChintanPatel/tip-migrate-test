@@ -5,19 +5,23 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class SavedCriteriaListResponseDTO {
+public class SavedCriteriaListResponseDTO extends BaseDTO{
     
     private List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO;
     private List<PassFailCodesDTO> passFailCodesListDTO;
-    private List<GOperationStatus> gOperationStatusList;
-
+    private List<String> gOperationStatusList;
+    private List<GSkillsToEmpDTO> employeeSkills;
+    private AmRecordAndDescriptionDTO auditRecord;
+    
     public List<CriteriaDetailsResponseDTO> getCriteriaDetailsResponseListDTO() {
         return criteriaDetailsResponseListDTO;
     }
@@ -34,11 +38,27 @@ public class SavedCriteriaListResponseDTO {
         this.passFailCodesListDTO = passFailCodesListDTO;
     }
 
-    public List<GOperationStatus> getgOperationStatusList() {
+    public List<String> getgOperationStatusList() {
         return gOperationStatusList;
     }
 
-    public void setgOperationStatusList(List<GOperationStatus> gOperationStatusList) {
+    public void setgOperationStatusList(List<String> gOperationStatusList) {
         this.gOperationStatusList = gOperationStatusList;
+    }
+
+    public List<GSkillsToEmpDTO> getEmployeeSkills() {
+        return employeeSkills;
+    }
+
+    public void setEmployeeSkills(List<GSkillsToEmpDTO> employeeSkills) {
+        this.employeeSkills = employeeSkills;
+    }
+
+    public AmRecordAndDescriptionDTO getAuditRecord() {
+        return auditRecord;
+    }
+
+    public void setAuditRecord(AmRecordAndDescriptionDTO auditRecord) {
+        this.auditRecord = auditRecord;
     }
 }

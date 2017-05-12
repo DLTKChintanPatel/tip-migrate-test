@@ -3,16 +3,11 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
-/**
- *
- * @author Dhaivat
- */
 public class CriteriaRowOrderResponseDTO {
-    
     private String processCode;
-    private String rowOrder;
+    private long rowOrder;
 
     public String getProcessCode() {
         return processCode;
@@ -22,11 +17,11 @@ public class CriteriaRowOrderResponseDTO {
         this.processCode = processCode;
     }
 
-    public String getRowOrder() {
+    public long getRowOrder() {
         return rowOrder;
     }
 
-    public void setRowOrder(String rowOrder) {
+    public void setRowOrder(long rowOrder) {
         this.rowOrder = rowOrder;
     } 
 }

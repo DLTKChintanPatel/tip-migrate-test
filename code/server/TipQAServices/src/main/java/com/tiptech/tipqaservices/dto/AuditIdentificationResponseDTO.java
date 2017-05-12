@@ -6,8 +6,6 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -16,7 +14,7 @@ import java.util.List;
  */
 public class AuditIdentificationResponseDTO extends BaseDTO{
     
-     private AmRecordAndDescriptionDTO amIdentificationList;
+     private AmRecordAndDescriptionDTO amRecord;
      private Boolean partGroupTabVisible;
      private Boolean commCodeTabVisible;
      private Boolean procCodeTabVisible;
@@ -27,12 +25,12 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
      private List< AmAuditToProcTabDTO > amAuditToProcTabDTO;
      private List< AmAuditToPartNumTabDTO> amAuditToPartNumTabDTO;
 
-    public AmRecordAndDescriptionDTO getAmIdentificationList() {
-        return amIdentificationList;
+    public AmRecordAndDescriptionDTO getAmRecord() {
+        return amRecord;
     }
 
-    public void setAmIdentificationList(AmRecordAndDescriptionDTO amIdentificationList) {
-        this.amIdentificationList = amIdentificationList;
+    public void setAmRecord(AmRecordAndDescriptionDTO amRecord) {
+        this.amRecord = amRecord;
     }
 
     public Boolean getPartGroupTabVisible() {

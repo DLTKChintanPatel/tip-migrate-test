@@ -13,7 +13,7 @@ import java.math.BigDecimal;
  */
 public class CommonCriteriaQueryResponseDTO {
     
-    private String criticDesc;
+    private String critDesc;
     private String rStatus;
     private long instMtsn;
     private long attachmentGrp;
@@ -22,12 +22,12 @@ public class CommonCriteriaQueryResponseDTO {
     private BigDecimal weight;
     private String passFailRequired;
 
-    public String getCriticDesc() {
-        return criticDesc;
+    public String getCritDesc() {
+        return critDesc;
     }
 
-    public void setCriticDesc(String criticDesc) {
-        this.criticDesc = criticDesc;
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
     }
 
     public String getrStatus() {
