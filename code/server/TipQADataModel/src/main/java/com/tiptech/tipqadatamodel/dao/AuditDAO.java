@@ -409,17 +409,17 @@ public class AuditDAO {
         return response;
     }
     
-    public AmResult getAmRecord(String amSn, String businessUnit){
+    public AmRecord getAmRecord(long amSn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmRecord.class);
         cr.add(Restrictions.eq("amsn", amSn));
 	cr.add(Restrictions.eq("rStatus", "A"));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AmResult result = (AmResult) cr.uniqueResult();
+        AmRecord result = (AmRecord) cr.uniqueResult();
         return result;
     }
     
-    public List<String> getPartsByAudit(String amSn, String businessUnit){
+    public List<String> getPartsByAudit(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT PART_NUMBER\n" +
                     "        FROM AM_AUDIT_TO_PN\n" +
@@ -439,6 +439,7 @@ public class AuditDAO {
     }
     
     public List<GSkillsToEmp> getGSkillToEmp(String loginId, String businessUnit){
+        
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSkillsToEmp.class);
 	cr.add(Restrictions.eq("loginid", loginId));

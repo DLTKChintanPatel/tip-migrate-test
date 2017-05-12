@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -28,8 +29,10 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
+import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
@@ -353,6 +356,10 @@ public class AuditService {
         for(int i=0; i<gOperationStatus.size(); i++){
             operationStatus.add(gOperationStatus.get(i).getStatusCode());
         }
+
+        Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmsn(), request.getBusinessUnit());
+        AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
+
         List<GSkillsToEmp> gSkillsToEmp = auditDAO.getGSkillToEmp(request.getLoginId(), request.getBusinessUnit());
         List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
         for(GSkillsToEmp skill: gSkillsToEmp){
@@ -365,6 +372,16 @@ public class AuditService {
         response.setPassFailCodesListDTO(pfCodes);
         response.setgOperationStatusList(operationStatus);
         response.setEmployeeSkills(empSkillList); 
+        response.setAuditRecord(amRecord); 
+        return response;
+    }
+    
+    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request){
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBussinessUnit());
+        //Todo : Check for update in memotext?
+        
+        AuditSaveResponseDTO response = new AuditSaveResponseDTO();
+        response.setIsSuccess(auditDAO.updateAmRecord(amRecord));
         return response;
     }
             
