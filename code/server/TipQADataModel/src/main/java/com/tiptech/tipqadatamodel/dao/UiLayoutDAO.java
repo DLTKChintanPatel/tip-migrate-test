@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,44 +23,38 @@ public class UiLayoutDAO extends BaseDAO{
     
      public Object[] loadUILayout(String loginId, String screenName, String typeCode, String businessUnit){
         
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GUserSettings.class);
+        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GUiLayout.class);
 //        cr.add(Restrictions.eq("loginid", loginId));
-//        cr.add(Restrictions.eq("module", MODULE));
-////        cr.add(Restrictions.eq("version", VERSION));
-//        cr.add(Restrictions.eq("specificName", specificName));
-//        cr.add(Restrictions.eq("settingType", settingType));
-//        cr.add(Restrictions.eq("genericName", genericName));
-//        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+//        cr.add(Restrictions.eq("screenName", screenName));
+////        cr.add(Restrictions.eq("typeCode", typeCode));
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
         return null;
     }
      
      public Boolean saveOrUpdateUILayout(String loginId, String screenName, String typeCode, String businessUnit, String layoutObject){
         
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GUserSettings.class);
+        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GUiLayout.class);
 //        cr.add(Restrictions.eq("loginid", loginId));
-//        cr.add(Restrictions.eq("module", MODULE));
-////        cr.add(Restrictions.eq("version", VERSION));
-//        cr.add(Restrictions.eq("specificName", specificName));
-//        cr.add(Restrictions.eq("settingType", settingType));
-//        cr.add(Restrictions.eq("genericName", genericName));
-//        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
-//        if (gUserSettings == null) {
-//            gUserSettings = new GUserSettings();
-//            gUserSettings.setLoginid(loginId);
-//            gUserSettings.setModule(MODULE);
-//            gUserSettings.setSettingType(settingType);
-//            gUserSettings.setGenericName(genericName);
-//            gUserSettings.setSpecificName(specificName);
-//         //   gUserSettings.setVersion(VERSION);
+//        cr.add(Restrictions.eq("screenName", screenName));
+//        cr.add(Restrictions.eq("typeCode", typeCode));
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
+//        if (gUILayout == null) {
+//            gUILayout = new GUiLayout();
+//            gUILayout.setLoginid(loginId);
+//            gUILayout.setScreenName(screenName);
+//            gUILayout.setTypeCode(typeCode);
+//            gUILayout.setBusinessUnit(businessUnit);
 //            // rjw: saving as hibernate, we need to convert to clob
-////                Clob clob = new SerialClob(ldata.toCharArray());
-////                gUserSettings.setLData(clob);
-//            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+////                Clob clob = new SerialClob(layoutObject.toCharArray());
+////                gUILayout.setLayout(clob);
+//            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(layoutObject);
 //
-//            gUserSettings.setLData(clob);
-//            session.save(gUserSettings);
+//            gUILayout.setLayout(clob);
+//            session.save(gUILayout);
 //            return true;
 //        } else {
 //            // rjw: not sure why, but during update the version is being updated from 3 to 4, 
@@ -68,14 +63,14 @@ public class UiLayoutDAO extends BaseDAO{
 //            //   session.update(gUserSettings);
 //
 //            StringBuilder sql = new StringBuilder(2048);
-//            sql.append("UPDATE G_USER_SETTINGS ");
-//            sql.append("SET L_DATA = :ldata ");
-//            sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+//            sql.append("UPDATE G_UI_LAYOUT ");
+//            sql.append("SET LAYOUT = :layoutObject ");
+//            sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");   Need to change here
 //            SQLQuery query = session.createSQLQuery(sql.toString());
 //            query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
 //            // rjw: doing update via execute, needed to treat as string or 
 //            //  the L_DATA was getting corrupted.
-//            query.setParameter("ldata", ldata);
+//            query.setParameter("layout", layoutObject);
 //            int result = query.executeUpdate();
             return true;
         }            

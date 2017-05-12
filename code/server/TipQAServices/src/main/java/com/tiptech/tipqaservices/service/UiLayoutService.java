@@ -28,7 +28,6 @@ public class UiLayoutService {
     private UiLayoutDAO uiLayoutDAO;
         
      public LoadLayoutResponseDTO loadUILayout(LoadLayoutRequestDTO request) throws Exception{
-        
         String loginId = request.getLoginId();
         String screenName =  request.getScreenName();
         String typeCode =  request.getTypeCode();
