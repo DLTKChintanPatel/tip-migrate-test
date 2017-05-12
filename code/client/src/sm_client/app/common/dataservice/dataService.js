@@ -904,11 +904,11 @@ class DataService {
 
     // AdminUI server calls
 
-    loadUILayout(params){
+    loadAdminUiDrawerObj(params){
          return this.doPut('uiLayout/loadLayout', params);
     }
 
-    saveUILayout(params){
+    saveAdminUiDrawerObj(params){
          return this.doPut('uiLayout/saveLayout', params);
     }
 

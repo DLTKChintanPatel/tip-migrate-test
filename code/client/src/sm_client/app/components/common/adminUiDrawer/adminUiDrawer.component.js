@@ -16,8 +16,9 @@ let adminUiComponent = function(){
 		restrict: 'E',
 		controllerAs: 'vm',
 		scope: {
-            'sortableOptions': '=',
-            'elementsArray':"="
+            'sortableObptions': '=',
+            'elementsArray':"=",
+            'isVisible':"="
         },
 		bindToController: true
 	};

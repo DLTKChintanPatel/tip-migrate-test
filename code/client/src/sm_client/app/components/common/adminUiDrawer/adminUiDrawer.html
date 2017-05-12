@@ -1,14 +1,13 @@
-<div class="reorder-panel close-panel" ng-class="{'close-panel':showPanel == true}">
-    <a class="reorder-handle" ng-click="showPanel = !showPanel">
-          <i class="close-ico glyphicon glyphicon-chevron-right"></i>
-          <i class="open-ico glyphicon glyphicon-chevron-left"></i>
-        </a>
-    <ul id="sortable3" class="connectedSortable" ui-sortable ="vm.sortableOptions" ng-model="vm.elemetsArray">
-        <li class="ui-state-default ui-state-default">
-            <p class="sepa_el"><b>New Group</b></p>
-        </li>
-        <li class="ui-state-default" ng-repeat="element in elementsArray">
-            <!--Directive here for the "tipqaui" directive-->
-        </li>
-    </ul>
-</div>
+
+    <div class="reorder-panel close-panel" ng-class="{'close-panel':showPanel == true}" style="z-index:1000">
+        <a class="reorder-handle" ng-click="showPanel = !showPanel">
+            <i class="close-ico glyphicon glyphicon-chevron-right"></i>
+            <i class="open-ico glyphicon glyphicon-chevron-left"></i>
+            </a>
+        <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elementsArray" style="padding:10px" ng-show="vm.isVisible">
+            <div class="form-group col-md-12" ng-repeat="element in vm.elementsArray">
+                <tipqaui element="element"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+    </div>

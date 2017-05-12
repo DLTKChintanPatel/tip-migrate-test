@@ -1,70 +1,67 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div id="parentId" class="white-bk">
-        <!--Directive for Drawer goes here-->
-        <div class="row">
-            <div class="col-sm-12">
-                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.auditCriteriaGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
-            </div>
-        </div>
-        <div class="margin-around">
+    <div id="parentId">
+        
+        <div  class="white-bk">
             <div class="row">
-                <div class="col-md-4">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <p>Criteria</p>
-                            <hr>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements" style="height:30px;  border: 2px solid #ebebe0; ">
-                                <div class="form-group col-md-6" ng-repeat="element in vm.elements">
-                                    <!--Directive for sourtable goes here-->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.auditCriteriaGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
                 </div>
-                <div class="col-md-8">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <p>Result</p>
-                            <hr>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements" style="height:30px;  border: 2px solid #ebebe0; ">
-                                        <div class="form-group col-md-6" ng-repeat="element in vm.elements">
-                                            <!--Directive for sourtable goes here-->
-                                        </div>
-                                    </div>
-                                </div>
+            </div>
+            <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.elements" is-visible="true"></tipadminuidrawer>
+            <div class="">
+                <div class="row">
+                    <div class="col-md-12">
+                        <p>Criteria</p>
+                        <hr>
+                    </div>  
+                </div>     
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements2" style="height:30px;  border: 2px solid #ebebe0; ">
+                            <div class="form-group col-md-4" ng-repeat="element in vm.elements2">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element"></tipqaui>
                             </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements" style="height:30px;  border: 2px solid #ebebe0; ">
-                                        <div class="form-group col-md-6" ng-repeat="element in vm.elements">
-                                            <!--Directive for sourtable goes here-->
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <div style="clear: both;"></div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row" style="margin:10px 0 20px 0;">
-            <div class="col-md-1" style="padding:0">
-                <button class="btn btn-primary btn-md" type="button" name="button">Save</button>
+            <div class="">
+                <div class="row">
+                    <div class="col-md-12">
+                        <p>Results</p>
+                        <hr>
+                    </div>  
+                </div>     
+                <div class="row">
+                    <div class="col-md-6 col-sm-6">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements3" style="height:30px;  border: 2px solid #ebebe0; ">
+                            <div class="form-group col-sm-12" ng-repeat="element in vm.elements3">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements3" style="height:30px;  border: 2px solid #ebebe0; ">
+                            <div class="form-group col-sm-12" ng-repeat="element in vm.elements3">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-md-1" style="padding:0">
-                <button class="btn btn-primary btn-md" type="button" name="button">Save Cofiguration</button>
+            <div class="row" style="margin:10px 0 20px 0;">
+                <div class="col-md-1" style="padding:0">
+                    <button class="btn btn-primary btn-md" type="button" name="button">Save</button>
+                </div>
+                <div class="col-md-1" style="padding:0">
+                    <button class="btn btn-primary btn-md" type="button" name="button">Save Cofiguration</button>
+                </div>
             </div>
         </div>
     </div>
