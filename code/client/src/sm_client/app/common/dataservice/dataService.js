@@ -921,6 +921,9 @@ class DataService {
         return this.doPut('audit/getAuditIdentification', params);
     }
 
+    getAuditCriteria(params){
+        return this.doPut('audit/getAuditResult', params);
+    }
 
     
 

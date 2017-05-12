@@ -7,6 +7,7 @@ $dropdown-open-toggle: #3f4f62;
 $setting-icon-color: #c6cfda;
 $dropdownbox-shadow: rgba(102,102,102,.1);
 $dropdownbox-border-color: #eee;
+$tipweb-bg-clr: #3693F8;
 
 body{
   display: block;
@@ -2521,4 +2522,11 @@ $screen-md-min: 992px !default;
 
 .no-padding{
   padding: 0 !important;
+}
+
+//DevExpressGrid css
+.tip-blue-background{
+    background-color: $tipweb-bg-clr !important;
+    border-bottom: 1px solid $tipweb-bg-clr !important;
+    border-top: 1px solid $tipweb-bg-clr !important;    
 }

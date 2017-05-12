@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, $stateParams, $q, $scope) {
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditResult', dataService, $state, $stateParams, $q, $scope);
 
         $("#auditIdentification").removeClass("active");
@@ -16,7 +16,18 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig = null;
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
-        this.activate();
+        var self = this;
+        this.domain = auditprocessdomain;
+        this.gridCanEdit = true;
+        this.userData = this.dataService.getUser().getUserData();
+        this.activate(self);
+        this.params = this.domain.getAuditIdetificationParams();
+        this.loadCriteria(this.params);
+        this.operationStatus = [{
+            "statusCode" : "Tip"
+        },{
+            "statusCode" : "Tech"
+        }]
         this.test = "Dhaivat"
         // this.loadUILayout();
         this.elements = [
@@ -169,13 +180,33 @@ class AuditResultController extends AuditProcessController {
 
     }   
     
-    activate() {
+    activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['bindingOptions'] = {
-            // dataSource: 'vm.results'
-        };
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
+        this.gridConfig['editing'] =  {
+                mode: 'cell',
+                allowUpdating: 'vm.gridcanedit'    
+        }
+        this.gridConfig['customizeColumns'] = (columns) =>  {
+                $.each(columns, function (index, col) {
+                    if (col.dataField === 'amResult.pfCode') {
+                        col.lookup = {
+                            dataSource: self.auditCriteriaAndDetails.passFailCodesListDTO,
+                            valueExpr: 'pfCode',
+                            displayExpr: 'pfCode'
+                        }
+                    }
+                    if (col.dataField === 'amResult.operationStatus') {
+                        col.lookup = {
+                            dataSource: self.auditCriteriaAndDetails.gOperationStatusList,
+                            valueExpr: 'statusCode',
+                            displayExpr: 'statusCode'
+                        }
+                    }
+                });
+            }
+        
     }
 
     loadUILayout(){
@@ -215,6 +246,24 @@ class AuditResultController extends AuditProcessController {
         
 
     
+
+    loadCriteria(params) {
+        let request = {
+            "amSn" : params.amSn,
+            "loginId" : this.userData.loginId,
+            "businessUnit" : params.businessUnit,
+            "auditTypeCode" : params.auditType
+        }
+        this.auditResultService.getCriteria(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.auditCriteriaAndDetails = data;
+                this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
+            });
+    }
 }
 
 export default AuditResultController;
