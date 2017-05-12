@@ -20,6 +20,78 @@ class AuditIdentificationController extends AuditProcessController {
         this.setPartGroupListGridAndData();
         this.setPartNumberListGridAndData();
         
+        this.test = "Dhaivat"
+        // this.loadUILayout();
+        this.elements = [
+            {
+                "id": 1,
+                "elementType": "input",
+                "displayLabelID":"Lot Code",
+                "isVisible":true,
+                "isReadOnly":false,
+                "isDisabled":false,
+                "isRequired":false,
+                "isAdminEditable":false,
+                "isHalfColumn":"",
+                "bindValue":this.test,
+                "dropdownSelection":"",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            },
+            {
+                "id": 2,
+                "elementType": "input",
+                "displayLabelID":"Lot Code",
+                "isVisible":"true",
+                "isReadOnly":"false",
+                "isDisabled":"false",
+                "isRequired":"false",
+                "isAdminEditable":"false",
+                "isHalfColumn":"",
+                "bindValue":this.test,
+                "dropdownSelection":"",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            },
+        ];
+
+        this.elements2 = [];
+        this.elements3 = [];
+        var self=this;
+        this.sortableObptions={
+            connectWith: '#auditIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: function (e, ui) {
+                var logEntry = self.elements.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                console.log('After: ' + logEntry);
+            }
+        }
+        this.sortableObptions2={
+            connectWith: '#auditIdentificationParentId .tipitem',
+            'ui-floating': true,
+             stop: function (e, ui) {
+                var logEntry2 = self.elements2.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                console.log('After: ' + logEntry2);
+            }
+        }
+        this.sortableObptions3={
+            connectWith: '#auditIdentificationParentId .tipitem',
+            'ui-floating': true,
+             stop: function (e, ui) {
+                var logEntry3 = self.elements3.map(function (i) {
+                    return i.id;
+                }).join(', ');
+                console.log('After: ' + logEntry3);
+            }
+        }
     }
 
     loadAuditIdentificationData(auditParams) {

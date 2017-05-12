@@ -9,9 +9,11 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let auditIdentification = angular.module('auditIdentification', [
-	'ui.router', 'ui.bootstrap','grid'
+	'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -14,15 +14,13 @@ import auditResult from './auditResult/auditResult';
 // // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 // import auditResult from './auditResult/auditResult';
 // import auditProcessDomain from './auditProcess.domain';
-import 'angular-ui-sortable';
 
 let auditProcess = angular.module('app.auditprocess', [
     'ui.router',
     'ui.bootstrap',
     auditList.name,
     auditIdentification.name,
-    auditResult.name,
-    'ui.sortable',
+    auditResult.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

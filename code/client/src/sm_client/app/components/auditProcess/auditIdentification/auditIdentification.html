@@ -1,18 +1,21 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="auditIdentificationParentId" class="white-bk">
         <!--Directive for drawer goes here-->
+        <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.elements" is-visible="true"></tipadminuidrawer>
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="" ng-model="vm.elements">
-                <div class="form-group col-md-4" ng-repeat="element in vm.elements">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableObptions2" ng-model="vm.elements2">
+                <div class="form-group col-md-4" ng-repeat="element in vm.elements2">
                     <!--Directive for sourtable goes <here-->
-                        <p>Directive Div 1</p>
+                    <tipqaui element="element"></tipqaui>
                 </div>
+                <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="" ng-model="vm.elements">
-                <div class="form-group col-md-4" ng-repeat="element in vm.elements">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableObptions3" ng-model="vm.elements3">
+                <div class="form-group col-md-4" ng-repeat="element in vm.elements3">
                     <!--Directive for sourtable goes here-->
-                    <p>Directive Div 2</p>
+                    <tipqaui element="element"></tipqaui>
                 </div>
+                <div style="clear: both;"></div>
             </div>
         
         </div>

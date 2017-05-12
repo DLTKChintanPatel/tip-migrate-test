@@ -904,15 +904,15 @@ class DataService {
 
     // AdminUI server calls
 
-    loadAdminUiDrawerObj(params){
+    loadUILayout(params){
          return this.doPut('uiLayout/loadLayout', params);
     }
 
-    saveAdminUiDrawerObj(params){
+    saveUILayout(params){
          return this.doPut('uiLayout/saveLayout', params);
     }
 
-    // Audit Management server calls
+    // Audit process server calls
     getAuditList(params){
         return this.doPut('audit/getAuditList', params);
     }
@@ -921,6 +921,8 @@ class DataService {
         return this.doPut('audit/getAuditIdentification', params);
     }
 
+
+    
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
