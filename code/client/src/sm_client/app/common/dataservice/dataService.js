@@ -920,6 +920,10 @@ class DataService {
     getAuditIdentificationData(params){
         return this.doPut('audit/getAuditIdentification', params);
     }
+
+    getAuditCriteria(params){
+        return this.doPut('audit/getAuditResult', params);
+    }
     
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -13,7 +13,7 @@ import auditIdentification from './auditIdentification/auditIdentification';
 import auditResult from './auditResult/auditResult';
 // // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 // import auditResult from './auditResult/auditResult';
-// import auditProcessDomain from './auditProcess.domain';
+import auditProcessDomain from './auditProcess.domain';
 import 'angular-ui-sortable';
 
 let auditProcess = angular.module('app.auditprocess', [
@@ -36,6 +36,5 @@ let auditProcess = angular.module('app.auditprocess', [
     })
 .directive('auditprocess', auditProcessComponent)
 // .factory('auditProcessService', auditProcessService.factory)
-// .factory('auditConfig', auditProcessDomain.factory);
-
+.factory('auditprocessdomain', auditProcessDomain.factory);
 export default auditProcess;

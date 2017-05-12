@@ -4,7 +4,7 @@ import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 
 class AuditIdentificationController extends AuditProcessController {
-    constructor(auditIdentificationService, dataService, $state, $stateParams, $q, $scope) {
+    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditIdentification', dataService, $state, $stateParams, $q, $scope);
         
         $("#auditList").removeClass("active");
@@ -13,8 +13,11 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditParams = $state.params.auditDTO;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
+        var self = this;
+        this.domain = auditprocessdomain;
+        // console.log("Domain ", this.domain.getAuditIdetificationParams());
         this.auditIdentificationService = auditIdentificationService;
-        this.loadAuditIdentificationData(this.auditParams);
+        this.loadAuditIdentificationData(this.auditParams?this.auditParams:this.domain.getAuditIdetificationParams());
         this.setProcessCodeListGridAndData();
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
@@ -47,37 +50,24 @@ class AuditIdentificationController extends AuditProcessController {
     setProcessCodeListGridAndData(){
         this.gridContainerForProcessCodeList = 'gridContainer1';
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
-
-        this.gridConfigForProcessCodeList['bindingOptions'] = {       //Set uncommon properties in Grid Config
-                dataSource: 'vm.results'
-        };
         this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns();
     }
 
     setCommodityCodeListGridAndData(){
         this.gridContainerForCommodityCodeList = 'gridContainer2';
         this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig(); 
-        this.gridConfigForCommodityCodeList['bindingOptions'] = {       //Set uncommon properties in Grid Config
-                dataSource: 'vm.results'
-        };
         this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns();
     }
 
     setPartGroupListGridAndData(){
         this.gridContainerForPartGroupList = 'gridContainer3';
         this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig(); 
-        this.gridConfigForPartGroupList['bindingOptions'] = {       //Set uncommon properties in Grid Config
-                dataSource: 'vm.results'
-        };
         this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns();
     }
 
     setPartNumberListGridAndData(){
         this.gridContainerForPartNumberList = 'gridContaine4';
         this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig(); 
-        this.gridConfigForPartNumberList['bindingOptions'] = {       //Set uncommon properties in Grid Config
-                dataSource: 'vm.results'
-        };
         this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns();
     }
 }

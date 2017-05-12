@@ -7,31 +7,72 @@ class AuditResultService
       this.dataService = dataService;
   }
 
+  getCriteria(request) {
+    return this.dataService.getAuditCriteria(request).then(result => result.data);
+  }
+
   getAuditResultGridColumns(){
       let columns = [
                 {
+                    allowEditing: false,
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'amResult.critCode',
                     caption: 'Criteria Code'
                 }, {
+                    allowEditing: false,
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'critDesc',
                     caption: 'Description'
                 }, {
+                    allowEditing: false,
                     alignment: 'center',
-                    dataField: '',
-                    caption: 'Pass or Fail'
+                    dataField: 'minScore',
+                    caption: 'Minimum'
+                }, {
+                    allowEditing: false,
+                    alignment: 'center',
+                    dataField: 'maxScore',
+                    caption: 'Maximum'
+                }, {
+                    allowEditing: false,
+                    alignment: 'center',
+                    dataField: 'weight',
+                    caption: 'Weight'
+                }, {
+                    allowEditing: false,
+                    alignment: 'center',
+                    dataField: 'Score',
+                    caption: 'Score'
+                }, {
+                    allowEditing: false,
+                    alignment: 'center',
+                    dataField: 'Weighted Score',
+                    caption: 'Weighted Score'
                 }, {
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'amResult.pfCode',
+                    caption: 'Pass or Fail',
+                    cellTemplate: function (container, options) {
+                        container.addClass('tip-blue-background');
+                        container[0].innerText = options.data.amResult.pfCode? options.data.amResult.pfCode : "";
+                    } 
+                }, {
+                    allowEditing: false,
+                    alignment: 'center',
+                    dataField: 'amResult.caRequired',
                     caption: 'CA Required'
-                }, {                    
+                }, {                
                     alignment: 'center',
-                    dataField: '',
-                    caption: 'Criteria Status'
+                    dataField: 'amResult.operationStatus',
+                    caption: 'Criteria Status',
+                    cellTemplate: function (container, options) {
+                        container.addClass('tip-blue-background');
+                        container[0].innerText = options.data.amResult.operationStatus? options.data.amResult.operationStatus : "";
+                    } 
                 }, {
+                    allowEditing: false,
                     alignment: 'center',
-                    dataField: '',
+                    dataField: 'amResult.caNumber',
                     caption: 'CA Number'
                 }
             ];

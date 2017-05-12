@@ -5,7 +5,9 @@ const AP = new WeakMap();
 class AuditProcessDomain {
     constructor(){
         AP.set(this,{});
-
+        this.auditResults = [];
+        this.auditIdentificationTabParams = "";
+        this.auditResultsTabParams = "";
     }
 
     dumpToLog(){
@@ -16,6 +18,31 @@ class AuditProcessDomain {
         */
         $log.info('apDomain ',AP.get(this));
     }
+
+    setAuditList(auditList) {
+        this.auditResults = auditList;
+    } 
+
+    getAuditList(){
+        return this.auditResults;
+    }
+
+    setAuditIdetificationParams(params) {
+        this.auditIdentificationTabParams = params;
+    } 
+
+    getAuditIdetificationParams(){
+        return this.auditIdentificationTabParams;
+    }
+
+    setAuditResultsParams(params) {
+        AP.set(this, params);
+    } 
+
+    getAuditResultsParams(){
+        return AP.get(this);
+    }
+
     static factory () {
         return new AuditProcessDomain();
     }

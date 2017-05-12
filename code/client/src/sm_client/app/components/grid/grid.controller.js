@@ -19,6 +19,9 @@ class GridController{
                 mode: 'select',
                 emptyPanelText: 'A place to hide the columns'
             },
+            bindingOptions: {
+                dataSource: 'vm.results'
+            },
             "export": {
                 enabled: true,
                 fileName: "DataFile",
