@@ -31,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
@@ -82,10 +83,11 @@ public class AuditService {
         memoRequestDTO.setrStatus("A");
         memoRequestDTO.setMtsn(objCommentMtsn);
         memoRequestDTO.setModuleType("AM");
-        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
-            MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
-            response.setObjCommentText(memoResponse.getText());
-        }
+        //Commenting these line for Dhaivat to fix since it's throwing class cast exceptions
+//        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
+//            MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
+//            response.setObjCommentText(memoResponse.getText());
+//        }
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -333,7 +335,7 @@ public class AuditService {
         
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
         
-        List<AmResult> amResultList = this.getSavedCriteria(request.getAmsn(), businessUnits);
+        List<AmResult> amResultList = this.getSavedCriteria(request.getAmSn(), businessUnits);
         for(AmResult amResult : amResultList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
@@ -352,12 +354,15 @@ public class AuditService {
         
         List<PassFailCodesDTO> pfCodes = this.getPassFailCodes(businessUnits);
         List<GOperationStatus> gOperationStatus = auditDAO.getGOperationStatus(businessUnits);
-        List<String> operationStatus = new ArrayList<>();
+        List<GOperationStatusDTO> operationStatus = new ArrayList<>();
         for(int i=0; i<gOperationStatus.size(); i++){
-            operationStatus.add(gOperationStatus.get(i).getStatusCode());
+            GOperationStatusDTO statusCodeObj = new GOperationStatusDTO();
+            statusCodeObj.setStatusCode(gOperationStatus.get(i).getStatusCode());
+            statusCodeObj.setStatusCodeDesc(gOperationStatus.get(i).getStatusCodeDesc());
+            operationStatus.add(statusCodeObj);
         }
 
-        Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmsn(), request.getBusinessUnit());
+        Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
 
         List<GSkillsToEmp> gSkillsToEmp = auditDAO.getGSkillToEmp(request.getLoginId(), request.getBusinessUnit());
@@ -377,7 +382,7 @@ public class AuditService {
     }
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request){
-        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBussinessUnit());
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBussinessUnit());
         //Todo : Check for update in memotext?
         
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();

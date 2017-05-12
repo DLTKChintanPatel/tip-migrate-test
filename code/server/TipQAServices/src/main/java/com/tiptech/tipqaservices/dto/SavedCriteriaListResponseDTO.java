@@ -8,7 +8,9 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -18,7 +20,7 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
     
     private List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO;
     private List<PassFailCodesDTO> passFailCodesListDTO;
-    private List<String> gOperationStatusList;
+    private List<GOperationStatusDTO> gOperationStatusList;
     private List<GSkillsToEmpDTO> employeeSkills;
     private AmRecordAndDescriptionDTO auditRecord;
     
@@ -38,11 +40,11 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
         this.passFailCodesListDTO = passFailCodesListDTO;
     }
 
-    public List<String> getgOperationStatusList() {
+    public List<GOperationStatusDTO> getgOperationStatusList() {
         return gOperationStatusList;
     }
 
-    public void setgOperationStatusList(List<String> gOperationStatusList) {
+    public void setgOperationStatusList(List<GOperationStatusDTO> gOperationStatusList) {
         this.gOperationStatusList = gOperationStatusList;
     }
 
