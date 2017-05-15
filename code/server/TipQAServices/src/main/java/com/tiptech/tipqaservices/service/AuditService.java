@@ -67,6 +67,9 @@ public class AuditService {
     private MemoService memoService;
     
     @Autowired
+    private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
     private UserInfo userInfo;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
@@ -132,8 +135,22 @@ public class AuditService {
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
         List<AuditListResultDTO> tempList = auditDAO.getAuditList(request.getSupplier(), request.getBusinessUnit(), auditTypesToView);
-        //Todo: export license check
-        
+        List<AuditListResultDTO> resultList = new ArrayList<>();
+        for(AuditListResultDTO audit: tempList){
+            boolean isAllowedToView = true;
+            List<String> partNumbers = new ArrayList<>();
+            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+            if(partNumbers.size()>0){
+                for(String partNumber: partNumbers){
+                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
+                        isAllowedToView = false;
+                    }
+                }
+            }
+            if(isAllowedToView){
+                resultList.add(audit);
+            }
+        }
         HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
         
         //AuditTypes which are available to view and/or edit
@@ -145,14 +162,14 @@ public class AuditService {
         for(String key: auditTypesToEdit){
             auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
         }
-        for(AuditListResultDTO audit : tempList){
+        for(AuditListResultDTO audit : resultList){
             if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
                 audit.setIsAuditViewOnly(Boolean.TRUE); 
             }else{
                 audit.setIsAuditViewOnly(Boolean.FALSE);
             }
         }
-        response.setAuditResponseDTO(tempList); 
+        response.setAuditResponseDTO(resultList); 
         return response;
     }
     
