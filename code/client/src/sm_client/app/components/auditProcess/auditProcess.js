@@ -21,8 +21,7 @@ let auditProcess = angular.module('app.auditprocess', [
     'ui.bootstrap',
     auditList.name,
     auditIdentification.name,
-    auditResult.name,
-    'ui.sortable',
+    auditResult.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -25,7 +25,6 @@ class AuditResultController extends AuditProcessController {
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
         this.loadCriteria(this.params);
         this.test = "Dhaivat"
-        this.days = ['0000', '0001', '0011', '0100', '0101', '0111', '1000'];
         // this.loadUILayout();
         this.elements = [
 
@@ -33,11 +32,11 @@ class AuditResultController extends AuditProcessController {
                 "id": 1,
                 "elementType": "input",
                 "displayLabelID":"Lot Code",
-                "isVisible":"true",
-                "isReadOnly":"false",
-                "isDisabled":"false",
-                "isRequired":"false",
-                "isAdminEditable":"false",
+                "isVisible":true,
+                "isReadOnly":false,
+                "isDisabled":false,
+                "isRequired":false,
+                "isAdminEditable":false,
                 "isHalfColumn":"",
                 "bindValue":this.test,
                 "dropdownSelection":"",

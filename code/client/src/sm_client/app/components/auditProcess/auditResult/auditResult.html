@@ -44,13 +44,60 @@
                             <div style="clear: both;"></div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-sm-6">
-                        <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elements3" style="height:30px;  border: 2px solid #ebebe0; ">
-                            <div class="form-group col-sm-12" ng-repeat="element in vm.elements3">
-                                <!--Directive for sourtable goes here-->
-                                <tipqaui element="element"></tipqaui>
+                    <div class="col-md-6 col-sm-6 " >
+                        <!--Directive for sourtable goes here-->
+                        <div class="panel-group" id="accordion">
+                            <div class="row" >
+                                <div class="col-sm-12 ">
+                                    <div class="panel panel-default panel-border" id="panel1">
+                                        <div class="panel-heading">
+                                            <h4 class="panel-title">
+                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>Audit Score Totals</b></a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapseOne" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                    <div class="row audit-result-accordian-internal-margin" >
+                                                        <div class="col-md-12 col-sm-12" >
+                                                            <label>Total Possible Score</label>
+                                                            <input type="text" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row audit-result-accordian-internal-margin">
+                                                        <div class="col-md-12 col-sm-12" style="">
+                                                            <label>Total Possible Weighted Average Score</label>
+                                                            <input type="text" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row audit-result-accordian-internal-margin">
+                                                        <div class="col-md-12 col-sm-12" style="">
+                                                            <label>Total Weighted Score</label>
+                                                            <input type="text" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row audit-result-accordian-internal-margin">
+                                                        <div class="col-md-12 col-sm-12" style="">
+                                                            <label>% of Max Weighted Score</label>
+                                                            <input type="text" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row audit-result-accordian-internal-margin">
+                                                        <div class="col-md-12 col-sm-12" style="">
+                                                            <label>Total Passed</label>
+                                                            <input type="text" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row audit-result-accordian-internal-margin">
+                                                        <div class="col-md-12 col-sm-12" style="">
+                                                            <label>Total Failed</label>
+                                                            <input type="text" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div style="clear: both;"></div>
                         </div>
                     </div>
                 </div>
