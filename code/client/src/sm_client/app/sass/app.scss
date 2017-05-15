@@ -8,6 +8,9 @@ $setting-icon-color: #c6cfda;
 $dropdownbox-shadow: rgba(102,102,102,.1);
 $dropdownbox-border-color: #eee;
 $tipweb-bg-clr: #3693F8;
+$tipweb-bg-clr-gray: lightgray;
+$tipweb-normal-clr:#ffffff;
+$tipweb-normal-bg-clr:#305496;
 
 body{
   display: block;
@@ -2514,10 +2517,20 @@ $screen-md-min: 992px !default;
     
 }
 
-
-
 .no-padding{
   padding: 0 !important;
+}
+
+//auditResult.html
+auditresult .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: $tipweb-bg-clr-gray;
+    border-bottom: 1px solid $tipweb-bg-clr-gray;
+    border-top: 1px solid $tipweb-bg-clr-gray;
+}
+
+auditresult .dx-selection td[role=gridcell].readonly {
+    color: $tipweb-normal-clr;
+    background-color: $tipweb-normal-bg-clr;
 }
 
 //DevExpressGrid css

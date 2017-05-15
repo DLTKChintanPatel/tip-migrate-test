@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+
 class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditList', dataService, $state, $stateParams, $q, $scope);
@@ -16,7 +18,7 @@ class AuditListController extends AuditProcessController {
         this.fromState = $stateParams.fromState;
         var self = this;
         this.domain = auditprocessdomain;
-        this.activate();
+        this.activate(self);
         if(this.domain.getAuditList().length > 0){
             this.auditListGridData = this.domain.getAuditList();
         }else{
@@ -48,13 +50,32 @@ class AuditListController extends AuditProcessController {
         }
     }
 
-    activate() {
+    activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
        
         this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns();
         this.gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick');
             this.navigateBasedOnStatus(e.data, this.fromState);
+        }       
+        this.gridConfig['onInitialized'] = (e) =>{
+            if(self.domain.getAuditListState() != ""){
+                e.component.state(self.domain.getAuditListState());
+            }
+        }
+        this.gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady');
+            var dataGrid = getGridInstance(this.gridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                self.domain.setAuditIdetificationParams(e.component.getSelectedRowsData(0)[0]);
+            }
+        }
+        this.gridConfig['selectedRowKeys'] = [1];
+        this.gridConfig['onDisposing'] = (e) =>{
+            self.domain.setAuditListState(e.component.state());
         }
     }
 

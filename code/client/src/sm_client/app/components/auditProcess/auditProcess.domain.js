@@ -6,6 +6,7 @@ class AuditProcessDomain {
     constructor(){
         AP.set(this,{});
         this.auditResults = [];
+        this.auditListGridState = "";
         this.auditIdentificationTabParams = "";
         this.auditResultsTabParams = "";
     }
@@ -25,6 +26,14 @@ class AuditProcessDomain {
 
     getAuditList(){
         return this.auditResults;
+    }
+
+    setAuditListState(state) {
+        this.auditListGridState = state;
+    } 
+
+    getAuditListState(){
+        return this.auditListGridState;
     }
 
     setAuditIdetificationParams(params) {

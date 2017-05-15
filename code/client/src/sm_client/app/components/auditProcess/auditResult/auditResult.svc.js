@@ -15,36 +15,43 @@ class AuditResultService
       let columns = [
                 {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.critCode',
                     caption: 'Criteria Code'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'critDesc',
                     caption: 'Description'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'minScore',
                     caption: 'Minimum'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'maxScore',
                     caption: 'Maximum'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'weight',
                     caption: 'Weight'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'Score',
                     caption: 'Score'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'Weighted Score',
                     caption: 'Weighted Score'
@@ -58,19 +65,17 @@ class AuditResultService
                     } 
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.caRequired',
                     caption: 'CA Required'
                 }, {                
                     alignment: 'center',
                     dataField: 'amResult.operationStatus',
-                    caption: 'Criteria Status',
-                    cellTemplate: function (container, options) {
-                        container.addClass('tip-blue-background');
-                        container[0].innerText = options.data.amResult.operationStatus? options.data.amResult.operationStatus : "";
-                    } 
+                    caption: 'Criteria Status'
                 }, {
                     allowEditing: false,
+                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.caNumber',
                     caption: 'CA Number'
