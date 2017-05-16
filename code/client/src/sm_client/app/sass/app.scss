@@ -2530,3 +2530,14 @@ $screen-md-min: 992px !default;
     border-bottom: 1px solid $tipweb-bg-clr !important;
     border-top: 1px solid $tipweb-bg-clr !important;    
 }
+
+.div-display-inline{
+  display: inline;
+}
+
+.fixed-footer-button{
+  margin: 10px 0 20px 0;
+  position: fixed;
+  bottom: 3%;
+  right: 3%
+}
