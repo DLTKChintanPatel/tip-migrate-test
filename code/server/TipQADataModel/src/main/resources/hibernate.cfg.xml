@@ -111,5 +111,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmRecord.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GUiLayout.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
