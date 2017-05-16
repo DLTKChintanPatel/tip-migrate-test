@@ -842,5 +842,5 @@
   <table-filter match-name="NC_DETAIL_POP9"/>
   <table-filter match-name="GT_TOOL_CRITICALITY"/>
   <table-filter match-name="G_TRANSACTION_AUDIT"/>
-  <table-filter match-name="G_UI_LAYOUT"/>
+  <!--<table-filter match-name="G_UI_LAYOUT"/>-->
 </hibernate-reverse-engineering>

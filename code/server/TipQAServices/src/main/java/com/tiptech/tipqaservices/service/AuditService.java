@@ -399,22 +399,18 @@ public class AuditService {
         return response;
     }
     
-    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request){
+    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBussinessUnit());
         //Todo : Check for update in memotext?
         long inspMtsn = 0;
+        boolean isSuccess =  false;
         if(!StringHelper.isNullorEmpty(request.getAuditRemarksText())){
-            MemoRequestDTO tempMemoTextObj = new MemoRequestDTO();
-            tempMemoTextObj.setBusinessUnit(request.getBussinessUnit());
-            tempMemoTextObj.setModuleType("AM");
-            tempMemoTextObj.setMtsn(request.getInspMtsn());
-            tempMemoTextObj.setrStatus("A");
-            MemoResponseDTO memoResponse =  memoService.getMemoText(tempMemoTextObj, request.getBussinessUnit());
-            inspMtsn = memoResponse.getMtsn();
+            inspMtsn =  memoService.saveMemo("AM", request.getBussinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
-        response.setIsSuccess(auditDAO.updateAmRecord(amRecord));
+        isSuccess = auditDAO.updateAmRecord(amRecord);
+        response.setIsSuccess(isSuccess);
         return response;
     }
             
