@@ -11,17 +11,17 @@ package com.tiptech.tipqaservices.dto;
  */
 public class SavedCriteriaListRequestDTO {
     
-    private long amsn;
+    private long amSn;
     private String businessUnit;
-    private String amTypeCode;
+    private String auditTypeCode;
     private String loginId;
 
-    public long getAmsn() {
-        return amsn;
+    public long getAmSn() {
+        return amSn;
     }
 
-    public void setAmsn(long amsn) {
-        this.amsn = amsn;
+    public void setAmSn(long amSn) {
+        this.amSn = amSn;
     }
 
     public String getBusinessUnit() {
@@ -32,12 +32,12 @@ public class SavedCriteriaListRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getAmTypeCode() {
-        return amTypeCode;
+    public String getAuditTypeCode() {
+        return auditTypeCode;
     }
 
-    public void setAmTypeCode(String amTypeCode) {
-        this.amTypeCode = amTypeCode;
+    public void setAuditTypeCode(String auditTypeCode) {
+        this.auditTypeCode = auditTypeCode;
     }
 
     public String getLoginId() {

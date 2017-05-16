@@ -13,7 +13,7 @@ public class SaveAuditRequestDTO {
     
     private String supplier;
     private String bussinessUnit;
-    private long amsn;
+    private long amSn;
     private long auditRemarksMtsn;
     private long auditRemarksAttachMtsn;
 
@@ -33,12 +33,12 @@ public class SaveAuditRequestDTO {
         this.bussinessUnit = bussinessUnit;
     }
 
-    public long getAmsn() {
-        return amsn;
+    public long getAmSn() {
+        return amSn;
     }
 
-    public void setAmsn(long amsn) {
-        this.amsn = amsn;
+    public void setAmSn(long amSn) {
+        this.amSn = amSn;
     }
 
     public long getAuditRemarksMtsn() {
