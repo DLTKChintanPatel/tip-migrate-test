@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
@@ -60,6 +61,9 @@ public class AuditService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private UserDAO userDao;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -383,7 +387,7 @@ public class AuditService {
         Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
 
-        List<GSkillsToEmp> gSkillsToEmp = auditDAO.getGSkillToEmp(request.getLoginId(), request.getBusinessUnit());
+        List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());
         List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
         for(GSkillsToEmp skill: gSkillsToEmp){
             GSkillsToEmpDTO gSkillDto = new GSkillsToEmpDTO();
