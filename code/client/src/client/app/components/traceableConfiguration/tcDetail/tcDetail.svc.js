@@ -60,9 +60,9 @@ class TcDetailService
         return this.dataService.checkTcLlDups(qryParms).then(result => result.data);            
   }
 
-  checkPartNumber(qryParms){
-      $log.info('checkPartNumber()', qryParms);
-        return this.dataService.checkPartNumber(qryParms).then(result => result.data);            
+  checkLowerLevelRowInputs(qryParms){
+      $log.info('checkLowerLevelRowInputs()', qryParms);
+        return this.dataService.checkLowerLevelRowInputs(qryParms).then(result => result.data);            
   }
   validateLowerLevel(qryParms){
       $log.info('validateLowerLevel()', qryParms)

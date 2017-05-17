@@ -781,7 +781,7 @@ class TcDetailController extends TraceableConfigurationController {
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
         $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
-        let rtn = this.tcDetailService.checkPartNumber(qryParms)
+        let rtn = this.tcDetailService.checkLowerLevelRowInputs(qryParms)
             .then( data => {
                return data;
             });

@@ -196,8 +196,8 @@ class DataService {
     checkTcLlDups(qryParms) {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
     }
-    checkPartNumber(qryParms) {
-        return this.doPut('traceableConfiguration/validatePartNumber ', qryParms);
+    checkLowerLevelRowInputs(qryParms) {
+        return this.doPut('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
     }
     validateLowerLevel(qryParms) {
         return this.doPut('traceableConfiguration/validateLowerLevel', qryParms);
