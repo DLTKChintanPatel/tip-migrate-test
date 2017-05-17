@@ -397,7 +397,7 @@ public class DeviceApprovalDAO {
                 queryRi.setParameter("BEGINNING_SN", serialNumber);
                 queryRi.setParameter("PART_NUMBER", partNumber);
                 queryRi.setParameter("BUSINESS_UNIT", businessUnit);
-                Object[] ri  = (Object[])query.uniqueResult();
+                Object[] ri  = (Object[])queryRi.uniqueResult();
                 if (ri != null) {
                     isException = (closeDate.compareTo((Date)ri[1]) < 0);
                 }

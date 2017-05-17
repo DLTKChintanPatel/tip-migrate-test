@@ -185,12 +185,9 @@ public class TestInspectSaveService {
         snProcDTO.setOperator(requestDTO.getLoginId());
         snProcDTO.setLoginId(requestDTO.getLoginId());
         snProcDTO.setSnPopupType(requestDTO.getSnPopupType());
-        snProcDTO.setCustomPopupRevision(requestDTO.getCustomPopupRevision());       
-        if (requestDTO.getSelectedSerials() == null) {
-            snProcDTO.setDateCodeQuantity(Long.valueOf(1));
-        } else {
-            snProcDTO.setDateCodeQuantity(Long.valueOf(requestDTO.getSelectedSerials().size()));
-        }
+        snProcDTO.setCustomPopupRevision(requestDTO.getCustomPopupRevision());
+		//InspectionQty maps to DateCodeQuantity.  InspectionQty is set by the client correctly for serialized an non serialized test inspections.  If for some reason the qty is null then use 1 because some quantity was inspected, not zero qty.
+        snProcDTO.setDateCodeQuantity(requestDTO.getInspectionQty() != null ? requestDTO.getInspectionQty() : BigDecimal.ONE);  
 
         if (!isNull(requestDTO.getSelectedSerials())) {
             requestDTO.getSelectedSerials().stream().forEach((serialNum) -> {
