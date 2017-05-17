@@ -102,13 +102,28 @@
                     </div>
                 </div>
             </div>
-            <div class="row" style="margin:10px 0 20px 0;">
-                <div class="col-md-1" style="padding:0">
+            <div class="fixed-footer-button">
+                <div class="div-display-inline"> 
                     <button class="btn btn-primary btn-md" type="button" name="button">Save</button>
                 </div>
-                <div class="col-md-1" style="padding:0">
-                    <button class="btn btn-primary btn-md" type="button" name="button">Save Cofiguration</button>
+                <div class="div-display-inline" style="margin-left:15px">
+                    <button class="btn btn-primary btn-md" type="button" name="button">Save Configuration</button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
