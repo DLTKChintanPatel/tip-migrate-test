@@ -2,7 +2,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class PartNumberValidationResponseDTO extends BaseDTO {
+public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
     boolean isValid;
     String businesUnit;
