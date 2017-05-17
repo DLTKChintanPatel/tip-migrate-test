@@ -48,7 +48,8 @@ public class AuditController {
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new AuditIdentificationResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
     }
