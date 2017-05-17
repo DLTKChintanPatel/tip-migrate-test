@@ -773,12 +773,14 @@ class TcDetailController extends TraceableConfigurationController {
         this.showTCRemoveButton = !data || (data && (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0));
     }
     
-    validatePartNumber(partNumber){
+    validateLowerLevelRowInputs(partNumber, serialNumber, lotCode){
         let qryParms = {};
         qryParms.partNumber = partNumber;
+        qryParms.serialNumber = serialNumber;
+        qryParms.lotCode = lotCode;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
-        $log.warn('validatePartNumber:qryParms', qryParms);
+        $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
         let rtn = this.tcDetailService.checkPartNumber(qryParms)
             .then( data => {
                return data;
@@ -807,13 +809,13 @@ class TcDetailController extends TraceableConfigurationController {
                 e.oldData.isModified = true;
             }
          }
-         if (e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== ""){
+         if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") || (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "") ) {
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
              if(!e.oldData.isInserted){
                  e.oldData.isModified = true;
              }
-             this.validatePartNumber(e.newData.llPartNumber)
+             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode)
                 .then(data => {
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
