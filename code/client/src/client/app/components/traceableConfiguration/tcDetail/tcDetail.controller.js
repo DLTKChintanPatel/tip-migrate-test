@@ -550,9 +550,9 @@ class TcDetailController extends TraceableConfigurationController {
             let qryParms = {lowerConfigurationList: rows};
             qryParms = this.mergeWithCommonData(qryParms);
             this.tcDetailService.validateLowerLevel(qryParms).then(result =>{  
-                if (result.partNumberValidationResponseDTO && result.partNumberValidationResponseDTO.isValid == false) {
+                if (result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false) {
                     cont = false;
-                    this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + result.llPartNumber;
+                    this.warningMessage =  result.lowerLevelRowValidationResponseDTO.message;
                     //$("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
                     angular.element('#warningMess').modal('show'); 
                 } else {
@@ -824,7 +824,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                     else {
                         e.cancel = true;
-                        this.warningMessage = "Please enter a valid Part Number before continuing. Invalid Part Number:" + e.newData.llPartNumber;
+                        this.warningMessage = data.message;
                         this.successCheck = "F";
                         angular.element('#warningMess').modal('show');                 
                         $("#gridContainer").dxDataGrid('instance').selectRows(e.oldData.id, false);
