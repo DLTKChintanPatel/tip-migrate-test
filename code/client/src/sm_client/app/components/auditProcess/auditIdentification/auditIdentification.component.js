@@ -2,7 +2,6 @@
 
 import template from './auditIdentification.html!text';
 import controller from './auditIdentification.controller';
-import './auditIdentification.css!';
 
 let auditIdentificationComponent = function(){
 	return {

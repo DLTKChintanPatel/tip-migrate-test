@@ -2453,5 +2453,13 @@ page-footer .page-footer-inner {
 .margin-from-upperlower-divs {
   margin: 40px 0 50px 0; }
 
+.audit-result-accordian-internal-margin {
+  margin: 15px 0px; }
+
 .no-padding {
   padding: 0 !important; }
+
+.tip-blue-background {
+  background-color: #3693F8 !important;
+  border-bottom: 1px solid #3693F8 !important;
+  border-top: 1px solid #3693F8 !important; }

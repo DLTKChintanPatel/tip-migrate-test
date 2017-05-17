@@ -3,16 +3,22 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class AuditProcessController extends ComponentController{
-      constructor(name, dataService, $state, $stateParams, $q, $scope){
+    constructor(name, dataService, auditprocessdomain, $state, $stateParams, $q, $scope){
         super(name, dataService, $state, $q, $scope);
-        // this.traceConfig = traceConfig;
+        this.domain = auditprocessdomain;        
         // this.$stateParams = $stateParams;
-        this.dataService = dataService;
         // this.labels = this.dataService.returnLanguage()[0];
-        this.openHeader =() =>{
-            console.log("asdasd")
-            $('.header-menu .detail-wrapper').addClass('.hide');
-        }
+        this.dataService = dataService;            
+    }
+    //Set the header information using jQuery. 
+    setHeaderInfo(auditType, auditStatus, amSn, businessUnit) {
+        $("#headerAuditType").text(auditType);
+        $("#headerStatus").text(auditStatus);
+        $("#headerSequence").text(amSn);
+        $("#headerBusinessUnit").text(businessUnit);
+    }
+    navigateToIdentification(params) {
+        this.$state.go('app.auditprocess.auditidentification', params);
     }
 }
 

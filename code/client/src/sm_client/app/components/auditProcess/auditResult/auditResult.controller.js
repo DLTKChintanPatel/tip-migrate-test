@@ -6,7 +6,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('auditResult', dataService, $state, $stateParams, $q, $scope);
+        super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
 
         $("#auditIdentification").removeClass("active");
         $("#auditList").removeClass("active");
@@ -17,7 +17,7 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         var self = this;
-        this.domain = auditprocessdomain;
+        //this.domain = auditprocessdomain;
         this.gridCanEdit = true;
         this.userData = this.dataService.getUser().getUserData();
         this.activate(self);

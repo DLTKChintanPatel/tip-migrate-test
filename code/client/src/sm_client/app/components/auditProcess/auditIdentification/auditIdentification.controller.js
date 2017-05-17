@@ -5,19 +5,22 @@ import GridController from '../../grid/grid.controller';
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('auditIdentification', dataService, $state, $stateParams, $q, $scope);
+        super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
         
         $("#auditList").removeClass("active");
         $("#auditIdentification").addClass("active");
         $("#auditResults").removeClass("active");
-        this.auditParams = $state.params.auditDTO;
+        this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
-        var self = this;
-        this.domain = auditprocessdomain;
-        // console.log("Domain ", this.domain.getAuditIdetificationParams());
         this.auditIdentificationService = auditIdentificationService;
-        this.loadAuditIdentificationData(this.auditParams?this.auditParams:this.domain.getAuditIdetificationParams());
+
+        if (this.auditParams) {
+            this.loadAuditIdentificationData(this.auditParams);
+            this.domain.setAuditIdentificationParams(this.auditParams);
+        } else {
+            this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
+        }
         this.setProcessCodeListGridAndData();
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();

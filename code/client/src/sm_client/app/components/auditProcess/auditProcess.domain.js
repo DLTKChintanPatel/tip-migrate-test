@@ -27,11 +27,11 @@ class AuditProcessDomain {
         return this.auditResults;
     }
 
-    setAuditIdetificationParams(params) {
+    setAuditIdentificationParams(params) {
         this.auditIdentificationTabParams = params;
     } 
 
-    getAuditIdetificationParams(){
+    getAuditIdentificationParams(){
         return this.auditIdentificationTabParams;
     }
 
