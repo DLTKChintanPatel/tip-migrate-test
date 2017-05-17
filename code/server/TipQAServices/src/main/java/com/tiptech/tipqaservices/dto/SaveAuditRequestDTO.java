@@ -14,8 +14,9 @@ public class SaveAuditRequestDTO {
     private String supplier;
     private String bussinessUnit;
     private long amSn;
-    private long auditRemarksMtsn;
-    private long auditRemarksAttachMtsn;
+    private long inspMtsn;
+    private String auditRemarksText;
+    private long attachmentGrp;
 
     public String getSupplier() {
         return supplier;
@@ -41,20 +42,27 @@ public class SaveAuditRequestDTO {
         this.amSn = amSn;
     }
 
-    public long getAuditRemarksMtsn() {
-        return auditRemarksMtsn;
+    public long getInspMtsn() {
+        return inspMtsn;
     }
 
-    public void setAuditRemarksMtsn(long auditRemarksMtsn) {
-        this.auditRemarksMtsn = auditRemarksMtsn;
+    public void setInspMtsn(long inspMtsn) {
+        this.inspMtsn = inspMtsn;
     }
 
-    public long getAuditRemarksAttachMtsn() {
-        return auditRemarksAttachMtsn;
+    public String getAuditRemarksText() {
+        return auditRemarksText;
     }
 
-    public void setAuditRemarksAttachMtsn(long auditRemarksAttachMtsn) {
-        this.auditRemarksAttachMtsn = auditRemarksAttachMtsn;
+    public void setAuditRemarksText(String auditRemarksText) {
+        this.auditRemarksText = auditRemarksText;
     }
 
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
 }

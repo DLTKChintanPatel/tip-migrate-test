@@ -304,8 +304,8 @@ public class AuditDAO {
     }
     
     public Boolean updateAmResult(AmResult amResult){
-        Session session = sessionFactory.getCurrentSession();
         Transaction tx = null;
+        Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
@@ -325,9 +325,9 @@ public class AuditDAO {
         return isSuccess;
     }
     
-    public Boolean updateAmRecord(AmRecord amRecord){
-        Session session = sessionFactory.getCurrentSession();
+    public Boolean updateAmRecord(AmRecord amRecord) throws Exception{
         Transaction tx = null;
+        Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
@@ -413,7 +413,7 @@ public class AuditDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmRecord.class);
         cr.add(Restrictions.eq("amsn", amSn));
-	cr.add(Restrictions.eq("rStatus", "A"));
+	cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         AmRecord result = (AmRecord) cr.uniqueResult();
         return result;

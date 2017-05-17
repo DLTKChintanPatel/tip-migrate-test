@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
@@ -91,10 +92,10 @@ public class AuditService {
         memoRequestDTO.setMtsn(objCommentMtsn);
         memoRequestDTO.setModuleType("AM");
         //Commenting these line for Dhaivat to fix since it's throwing class cast exceptions
-//        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
-//            MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
-//            response.setObjCommentText(memoResponse.getText());
-//        }
+        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
+            MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
+            response.setObjCommentText(memoResponse.getText());
+        }
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -402,12 +403,18 @@ public class AuditService {
         return response;
     }
     
-    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request){
+    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBussinessUnit());
         //Todo : Check for update in memotext?
-        
+        long inspMtsn = 0;
+        boolean isSuccess =  false;
+        if(!StringHelper.isNullorEmpty(request.getAuditRemarksText())){
+            inspMtsn =  memoService.saveMemo("AM", request.getBussinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
+            amRecord.setInspMtsn(inspMtsn);
+        };
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
-        response.setIsSuccess(auditDAO.updateAmRecord(amRecord));
+        isSuccess = auditDAO.updateAmRecord(amRecord);
+        response.setIsSuccess(isSuccess);
         return response;
     }
             

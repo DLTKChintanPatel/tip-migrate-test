@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
+import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
@@ -28,15 +29,14 @@ public class UiLayoutService {
     private UiLayoutDAO uiLayoutDAO;
         
      public LoadLayoutResponseDTO loadUILayout(LoadLayoutRequestDTO request) throws Exception{
-        
         String loginId = request.getLoginId();
         String screenName =  request.getScreenName();
         String typeCode =  request.getTypeCode();
         String businessUnit =  request.getBusinessUnit();
         
         LoadLayoutResponseDTO response = new LoadLayoutResponseDTO();
-        Object[] temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, businessUnit);// change Object to hibernate name
-        Clob layoutClobObject = null; // Get the data from the temp
+        GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, businessUnit);// change Object to hibernate name
+        Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
         String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
         response.setLayoutObject(layoutString);
         return response;
