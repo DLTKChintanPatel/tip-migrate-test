@@ -166,8 +166,9 @@ public class TraceableConfigurationController {
     //Check part numbers and duplicate SN/PN for groups of lower levels.
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevel", method = RequestMethod.PUT)
     public ValidateLowerLevelResponseDTO validateLowerLevel(@RequestBody ValidateLowerLevelRequestDTO requestDTO) throws Exception {
+        ValidateLowerLevelResponseDTO responseDTO = null;
         try {
-            ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+            responseDTO = new ValidateLowerLevelResponseDTO();
             responseDTO.setLlCheckRows(new ArrayList());
             boolean done = false;
             
@@ -200,6 +201,15 @@ public class TraceableConfigurationController {
                     responseDTO.getLlCheckRows().add(llCheckRow);
                 }
                 if (!done) {
+                    
+                    ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+                    if (!serialNumberValidationResult.isIsSuccessful()) {
+                        done = true;
+                        responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        responseDTO.setMessage(serialNumberValidationResult.getMessage());
+                    }
+                }
+                if (!done) {
                     ResultAndMessage lotValidationResult = validationService.validateLotCode(lowerRec.getLotCode(), lowerRec.getLlPartNumber(), lowerRec.getTraceByLotCode(), requestDTO.getBusinessUnit());
                     if (!lotValidationResult.isIsSuccessful()) {
                         done = true;
@@ -216,13 +226,12 @@ public class TraceableConfigurationController {
                     }
                 }
             }
-            return responseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+            responseDTO = new ValidateLowerLevelResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
-            return responseDTO;
         }
+        return responseDTO;
     }    
 
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)

@@ -112,27 +112,29 @@ public class ReceivingDAO extends BaseDAO {
      }
     
     /**
+     * This method retrieves the RISN and Part Revision from the RI_RECORD table and returns a collection of
+     * RiRecord objects.The Join is between RI_RECORD and RI_SERIAL tables using the given Part, Serial and BU data.
      * 
      * @param aPartNumber
      * @param aSerialNumber
      * @param aBusinessUnit
-     * @return 
+     * @return Collection of RiRecords
      */
-    public Collection<RiRecord> getPartRevAndRISN(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
+    public Collection<RiRecord> getPartRevAndRISNFromRiRecord(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
 
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT RI_RECORD.RISN, RI_RECORD.PART_REVISION ");
         sql.append(" FROM RI_RECORD, RI_SERIAL ");
         sql.append(" WHERE RI_RECORD.RECEIVER_NUM = RI_SERIAL.RECEIVER_NUM ");
-	sql.append("  AND RI_SERIAL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT ");
+		sql.append("  AND RI_SERIAL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT ");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT =:BU ");
-	sql.append("  AND RI_SERIAL.RI_SERIAL_SN = :SERIAL_NUMBER ");
+		sql.append("  AND RI_SERIAL.RI_SERIAL_SN = :SERIAL_NUMBER ");
         sql.append("  AND RI_SERIAL.PART_NUMBER = :PART_NUMBER ");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("SERIAL_NUMBER", aSerialNumber);
-	query.setParameter("PART_NUMBER", aPartNumber);
+		query.setParameter("PART_NUMBER", aPartNumber);
         query.setParameter("BU", aBusinessUnit);
         
         Collection<RiRecord> riRecords = new ArrayList<>();

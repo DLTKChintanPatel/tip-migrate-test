@@ -14,10 +14,10 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
-import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
+import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -136,7 +137,7 @@ public class ValidationService {
     private SnSetupDAO snSetUpDAO;
 
     @Autowired
-    private TraceableConfigurationListDAO traceableConfigurationListDAO;
+    private SnProcDAO snProcDAO;
     
     @Autowired
     private WorkCenterDAO workCenterDAO;
@@ -1002,9 +1003,9 @@ public class ValidationService {
                 }
             }
             if (serialNumber != null && !serialNumber.isEmpty()) {
-                isSerialNumberValid = traceableConfigurationListDAO.isSerialNumberInGSerialAssign(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
+                isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
                 if(!isSerialNumberValid) {
-                    Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISN(partNumber, serialNumber, businessUnit);
+                    Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
                     if(riRecords != null && riRecords.size() > 0) {
                         isSerialNumberValid = true;
                     }
@@ -1043,5 +1044,138 @@ public class ValidationService {
             throw ex;
         }
         return responseDTO;
+    }
+    
+    /**
+     * This method validates the lower level serial number using the serial number, part number and BU data provided.
+     * @param lowerLevelConfigRecord
+     * @param businessUnit
+     * @param masterBusinessUnit
+     * @return an ResultAndMessage Object
+     */
+    public ResultAndMessage validateLLSerialNumber(
+            LowerConfigurationDTO lowerLevelConfigRecord, 
+            String businessUnit, 
+            String masterBusinessUnit) {
+
+        String partNumber = lowerLevelConfigRecord.getLlPartNumber();
+        String serialNumber = lowerLevelConfigRecord.getLlSerialNumber();
+
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        SnSetup snSetup = snSetUpDAO.getSnSetup(businessUnit);
+        ValidationType snSetUpLowerSerialValidationType = ValidationType.fromString(snSetup.getCnfgLSnValidate());
+        String SnUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
+
+        boolean isTraceBySerial = "T".equals(lowerLevelConfigRecord.getTraceBySerialNumber());
+
+        GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
+        boolean isLowerPartExternallyManaged = "T".equals(gItemMaster.getExternallyManaged());
+
+        if (!(isLowerPartExternallyManaged && "T".equals(snSetup.getAllowSuppressExtParts()))) {
+            if (isTraceBySerial || !isNull(serialNumber)) {
+                boolean gSerialAssignHasRecords = false;
+                
+                if (!snSetUpLowerSerialValidationType.equals(ValidationType.Off)) {
+                    if (!(isNull(serialNumber) && (snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow)))) {
+                        gSerialAssignHasRecords = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, SnUniqueOrSnPn);
+                    }
+                }
+                if (!gSerialAssignHasRecords) {
+                    resultPair.setIsSuccessful(false);
+
+                    if ("F".equals(snSetup.getUseSnFromRi())) {
+                        if ((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
+                            if ("S".equals(SnUniqueOrSnPn)) {
+                                resultPair.setMessage(String.format(REQUIRED, "Serial Number"));
+                            } else {
+                                resultPair.setMessage(String.format(REQUIRED, "Serial Number / Part Number Combination"));
+                            }
+                        } else {
+                            if (snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
+                                if ("S".equals(SnUniqueOrSnPn)) {
+                                    resultPair.setMessage(String.format(NOT_FOUND_CONT, "Serial Number", serialNumber));
+                                } else {
+                                    StringBuilder message = new StringBuilder(100);
+                                    message.append(serialNumber);
+                                    message.append(" / ");
+                                    message.append(partNumber);
+                                    resultPair.setMessage(String.format(NOT_FOUND_CONT, "Serial Number / Part Number Combination", message));
+                                }
+                            }
+                        }
+                    } else {
+                        Collection<RiRecord> queryResult = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
+
+                        if (queryResult != null && queryResult.isEmpty()) {
+                            if ((snSetUpLowerSerialValidationType.equals(ValidationType.NullAllow) || snSetUpLowerSerialValidationType.equals(ValidationType.Validation))) {
+                                if ("S".equals(SnUniqueOrSnPn)) {
+                                    resultPair.setMessage(String.format(REQUIRED, "Serial Number"));
+                                } else {
+                                    resultPair.setMessage(String.format(REQUIRED, "Serial Number / Part Number Combination"));
+                                }
+                            } else {
+                                if (snSetUpLowerSerialValidationType.equals(ValidationType.Lookup)) {
+                                    if ("S".equals(SnUniqueOrSnPn)) {
+                                        resultPair.setMessage(String.format(NOT_FOUND_CONT, "Serial Number", serialNumber));
+                                    } else {
+                                        StringBuilder message = new StringBuilder(100);
+                                        message.append(serialNumber);
+                                        message.append(" / ");
+                                        message.append(partNumber);
+                                        resultPair.setMessage(String.format(NOT_FOUND_CONT, "Serial Number / Part Number Combination", message));
+                                    }
+                                }
+                            }
+                        } else {
+                            resultPair.setIsSuccessful(true);
+                            /**
+                             * Based on a discussion Jeff, ignoring - updating
+                             * the model client logic since this is only a
+                             * validation RiRecord riRecord =
+                             * queryResult.iterator().next(); Lower_Level_RISN =
+                             * riRecord.getRisn(); Lower_Level_Part_Rev =
+                             * riRecord.getPartRevision();
+                             */
+                        }
+                    }
+                }
+            }
+        }
+        /**
+         * Based on a discussion Jeff, ignoring - updating the model client
+         * logic since this is only a validation if (resultPair.isSuccessful &&
+         * !(Lower_Level_RISN > 0)) { if
+         * ("R".equals(snSetup.getLowerRevFromBomRecv())) { PartRev =
+         * snProcDAO.getPartRevFromGWorkOrder(aLlPartNumber, aLlSerialNumber,
+         * aBusinessUnit); if (!isNull(PartRev)) { Lower_Level_Part_Rev =
+         * PartRev;
+         *
+         * }
+         * }
+         * /**
+         * Commenting this block because this logic was supposed to happen only
+         * when refresh part rev button is clicked - this is not available in
+         * WEB.
+         *
+         * if ("T".equals(snSetup.getLowerRevFromBomRecv())) { PartRev =
+         * LowerLevelDAO.LLPNREV_FROMBOM(aUlPartNumber, aUlPartRev,
+         * aLlPartNumber, aBusinessUnit); if (!isNull(PartRev)) {
+         * Lower_Level_Part_Rev = PartRev; } }
+         *
+         * }
+         */
+        /**
+         * TODO : Do we need to do this ?? if (resultPair.isSuccessful) {
+         * private static final String SERIAL_PART_HIERARCHY_EXISTS = "Serial
+         * number / part number combination already appears in the configuration
+         * hierarchy of which %s / %s is a part.";
+         *
+         * if (LowerLevelDAO.IsConfigAncestor(aUlSerialNumber, aUlPartNumber,
+         * aLlSerialNumber, aLlPartNumber) { resultPair.isSuccessful = false;
+         * resultPair.message = String.format(SERIAL_PART_HIERARCHY_EXISTS,
+         * aUlSerialNumber, aUlPartNumber); } }
+         */
+        return resultPair;
     }
 }

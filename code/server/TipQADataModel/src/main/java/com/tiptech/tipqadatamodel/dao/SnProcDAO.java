@@ -6,9 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
@@ -30,10 +28,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -261,22 +256,35 @@ public class SnProcDAO extends BaseDAO {
         return response;        
     }
     
-    public Boolean gSerialAssignExists(String serialNum, String partNumber, 
-                String businessUnit, String snUniqueOrSnPn) {
+    /**
+     * This method validates if the provided serial number value is valid by checking the G_SERIAL_ASSIGN table.
+     * It also uses the SnUniqueOrSnPn flag to perform a check using part number if the flag has a value of P.
+     * @param serialNum
+     * @param partNumber
+     * @param businessUnit
+     * @param snSetUpSnUniqueOrSnPn
+     * @return True or False
+     */
+    public boolean gSerialAssignExists(
+            String serialNum, 
+            String partNumber, 
+            String businessUnit,
+            String snSetUpSnUniqueOrSnPn) {
+        
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT g_serial_assign_pk FROM G_SERIAL_ASSIGN ");
-        sql.append("WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        if (!Objects.equals("S", snUniqueOrSnPn)) {
-            sql.append("AND PART_NUMBER = :PART_NUMBER");
+        sql.append(" SELECT G_SERIAL_ASSIGN_PK FROM G_SERIAL_ASSIGN ");
+        sql.append(" WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT = :BUSINESS_UNIT ");
+        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
+            sql.append(" AND PART_NUMBER = :PART_NUMBER");
         }
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("SERIALNUM", serialNum);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        if (!Objects.equals("S", snUniqueOrSnPn)) {
+        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
             query.setParameter("PART_NUMBER", partNumber);
         }
-        BigDecimal pk  = (BigDecimal) query.uniqueResult();
+        Object pk  = (Number) query.uniqueResult();
         return (pk != null);
     }
     
@@ -451,5 +459,36 @@ public class SnProcDAO extends BaseDAO {
     public long getNextFailureSn(String businessUnit){
         ZNextId zNextId = getNext("SN_TRANS_HIST", businessUnit, "FAILURE_SN");
         return zNextId.getNextId();
+    }
+    
+    /**
+     * This method retrieves the part revision from G_WORK_ORDERS table for the given Serial number,
+     * part number and Business unit. The query looks into G_SERIAL_ASSIGN table for the given SN, PN and BU
+     * to look get the WORK_ORDER value to match in G_WORK_ORDERS table.
+     * @param partNumber
+     * @param serialNumber
+     * @param businessUnit
+     * @return Part Revision String.
+     */
+    public String getPartRevFromGWorkOrder(String partNumber, String serialNumber, String businessUnit){ 
+        StringBuilder sql = new StringBuilder(300);
+
+        sql.append(" select PART_REVISION ");
+        sql.append(" from G_WORK_ORDERS ");
+        sql.append(" where BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" and WORK_ORDER IN (select WORK_ORDER ");
+        sql.append(" from G_SERIAL_ASSIGN ");
+        sql.append(" where SERIALNUM = :SERIAL_NUMBER ");
+        sql.append(" and PART_NUMBER = :PART_NUMBER ");
+        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("SERIAL_NUMBER", serialNumber);
+        query.setParameter("PART_NUMBER", partNumber);
+
+        return (String) query.uniqueResult();
     }
 }

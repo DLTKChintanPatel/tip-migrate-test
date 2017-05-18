@@ -4,7 +4,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.Level;
@@ -132,39 +131,5 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return flagValue;
         
     }
-    
-    /**
-     * This method validates if the provided serial number value is valid by checking the G_SERIAL_ASSIGN table.
-     * It also uses the SnUniqueOrSnPn flag to perform a check using part number if the flag has a value of P.
-     * @param serialNumber
-     * @param partNumber
-     * @param businessUnit
-     * @param snSetUpSnUniqueOrSnPn
-     * @return True or False
-     */
-    public boolean isSerialNumberInGSerialAssign(String serialNumber, String partNumber, String businessUnit, String snSetUpSnUniqueOrSnPn) {
-        StringBuilder sql = new StringBuilder(300);
-        
-        sql.append(" SELECT COUNT(*) FROM G_SERIAL_ASSIGN ");
-        sql.append(" WHERE SERIALNUM = :SN ");
-        sql.append(" AND BUSINESS_UNIT = :BU ");
-        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
-           sql.append(" AND PART_NUMBER = :PN ");
-        }
-        
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("SN", serialNumber);
-        query.setParameter("BU", businessUnit);
-        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
-            query.setParameter("PN", partNumber);
-        }
-        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
-        
-        Object result = (Number)query.uniqueResult();
-        BigDecimal count = new BigDecimal(result.toString());
-        
-        return (count.intValue() > 0);
-    }
-    
+  
 }
