@@ -71,11 +71,11 @@ public class ReceivingDAO extends BaseDAO {
         /**
          * The below query fits the current logic to validate for traceable part code
          */
-        sql.append("select count(*) ");
-        sql.append("from RI_RECORD ");
-        sql.append("where RI_RECORD.LOT_CODE = :LOT_CODE ");
-	sql.append("  and RI_RECORD.PART_NUMBER = :PART_NUMBER ");
+        sql.append(" select count(*) ");
+        sql.append(" from RI_RECORD ");
+        sql.append("  where RI_RECORD.PART_NUMBER = :PART_NUMBER ");
         sql.append("  and RI_RECORD.BUSINESS_UNIT =:BU ");
+        sql.append("  and (RISN in (SELECT RISN from RI_DATE_CODE where BUSINESS_UNIT = :BU and LOT_CODE = :LOT_CODE)) ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("LOT_CODE", lotCode);
@@ -91,10 +91,9 @@ public class ReceivingDAO extends BaseDAO {
              * The below query fits the older logic to validate for traceable part code
              */
             sql = new StringBuilder(512);
-            sql.append("select count(*) ");
-            sql.append("from RI_RECORD ");
-            sql.append("where RI_RECORD.LOT_CODE = :LOT_CODE ");
-            sql.append("  and RI_RECORD.PART_NUMBER = :PART_NUMBER ");
+            sql.append(" select count(*) ");
+            sql.append(" from RI_RECORD ");
+            sql.append("  where RI_RECORD.PART_NUMBER = :PART_NUMBER ");
             sql.append("  and RI_RECORD.BUSINESS_UNIT =:BU ");
             sql.append("  and (RECEIVER_NUM in (Select RECEIVER_NUM from RI_TRANSACT where BUSINESS_UNIT = :BU and LOT_CODE = :LOT_CODE)) ");
             session = sessionFactory.getCurrentSession();
