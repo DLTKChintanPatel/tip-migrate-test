@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.GtTransUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -60,6 +61,7 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -1001,6 +1003,12 @@ public class ValidationService {
             }
             if (serialNumber != null && !serialNumber.isEmpty()) {
                 isSerialNumberValid = traceableConfigurationListDAO.isSerialNumberInGSerialAssign(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
+                if(!isSerialNumberValid) {
+                    Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISN(partNumber, serialNumber, businessUnit);
+                    if(riRecords != null && riRecords.size() > 0) {
+                        isSerialNumberValid = true;
+                    }
+                }
             }
             
             StringBuilder warningMessage = new StringBuilder(300);
