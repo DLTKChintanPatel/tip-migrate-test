@@ -14,7 +14,6 @@ class AuditIdentificationController extends AuditProcessController {
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
         this.auditIdentificationService = auditIdentificationService;
-
         if (this.auditParams) {
             this.loadAuditIdentificationData(this.auditParams);
             this.domain.setAuditIdentificationParams(this.auditParams);

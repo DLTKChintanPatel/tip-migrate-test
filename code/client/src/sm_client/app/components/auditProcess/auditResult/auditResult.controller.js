@@ -21,7 +21,7 @@ class AuditResultController extends AuditProcessController {
         //this.domain = auditprocessdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.activate(self);
-        this.params = this.domain.getAuditIdetificationParams();
+        this.params = this.domain.getAuditIdentificationParams();
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
         this.loadCriteria(this.params);
         this.test = "Dhaivat"

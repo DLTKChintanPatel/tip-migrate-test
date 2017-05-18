@@ -8,9 +8,9 @@ class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
         
-        // $("#auditIdentification").removeClass("active");
-        // $("#auditList").addClass("active");
-        // $("#auditResults").removeClass("active");
+        $("#auditIdentification").removeClass("active");
+        $("#auditList").addClass("active");
+        $("#auditResults").removeClass("active");
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
         this.gridConfig = null;
@@ -23,15 +23,6 @@ class AuditListController extends AuditProcessController {
             this.auditListGridData = this.domain.getAuditList();
         }else{
             this.loadAuditList();
-        }
-    }
-    activate() {
-        super.activate();
-        this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-       
-        this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns();
-        this.gridConfig['onRowClick'] = (e) => {
-            this.navigateBasedOnStatus(e.data);
         }
     }
     navigateBasedOnStatus(rowData) {
@@ -59,7 +50,7 @@ class AuditListController extends AuditProcessController {
         this.navigateToIdentification(params);
         //this.$state.go('app.auditprocess.auditidentification', params);
     }
-    }
+    
 
     activate(self) {
         super.activate();
@@ -81,7 +72,7 @@ class AuditListController extends AuditProcessController {
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
-                self.domain.setAuditIdetificationParams(e.component.getSelectedRowsData(0)[0]);
+                self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
             }
         }
         this.gridConfig['selectedRowKeys'] = [1];

@@ -36,7 +36,7 @@ class AuditProcessDomain {
         return this.auditListGridState;
     }
 
-    setAuditIdetificationParams(params) {
+    setAuditIdentificationParams(params) {
         this.auditIdentificationTabParams = params;
     } 
 
