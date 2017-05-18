@@ -773,10 +773,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.showTCRemoveButton = !data || (data && (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0));
     }
     
-    validateLowerLevelRowInputs(partNumber, serialNumber){
+    validateLowerLevelRowInputs(partNumber){
         let qryParms = {};
         qryParms.partNumber = partNumber;
-        qryParms.serialNumber = serialNumber;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
         $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
@@ -808,13 +807,13 @@ class TcDetailController extends TraceableConfigurationController {
                 e.oldData.isModified = true;
             }
          }
-         if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "")) {
+         if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "")) {
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
              if(!e.oldData.isInserted){
                  e.oldData.isModified = true;
              }
-             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber)
+             this.validateLowerLevelRowInputs(e.newData.llPartNumber)
                 .then(data => {
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
