@@ -898,11 +898,12 @@ public class ValidationService {
                 && (isNull(lotCode)) && ((!snSetUpLotCodeValidationType.equals(ValidationType.Off))
                 || (!snSetUpLotCodeValidationType.equals(ValidationType.NullAllow)))));
         if (lotCodeValidationResult.isIsSuccessful()
-                && lotCode != null
-                && (!snSetUpLotCodeValidationType.equals(ValidationType.Off))) {
-            lotCodeValidationResult = validateTraceableCode(lotCode, snSetUpLotCodeValidationType, businessUnit);
-            if (lotCodeValidationResult.isIsSuccessful()) {
-                lotCodeValidationResult = validateTraceablePart(lotCode, partNumber, snSetUpLotCodeValidationType, businessUnit);
+                && lotCode != null) {
+               if ((!snSetUpLotCodeValidationType.equals(ValidationType.Off))) {
+                lotCodeValidationResult = validateTraceableCode(lotCode, snSetUpLotCodeValidationType, businessUnit);
+                if (lotCodeValidationResult.isIsSuccessful()) {
+                    lotCodeValidationResult = validateTraceablePart(lotCode, partNumber, snSetUpLotCodeValidationType, businessUnit);
+                }
             }
 
         } else {
