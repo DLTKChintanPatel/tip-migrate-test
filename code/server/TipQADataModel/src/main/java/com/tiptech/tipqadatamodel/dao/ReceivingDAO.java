@@ -5,7 +5,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -107,4 +111,44 @@ public class ReceivingDAO extends BaseDAO {
         return isTraceablePartValid;
      }
     
+    /**
+     * 
+     * @param aPartNumber
+     * @param aSerialNumber
+     * @param aBusinessUnit
+     * @return 
+     */
+    public Collection<RiRecord> getPartRevAndRISN(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
+
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT RI_RECORD.RISN, RI_RECORD.PART_REVISION ");
+        sql.append(" FROM RI_RECORD, RI_SERIAL ");
+        sql.append(" WHERE RI_RECORD.RECEIVER_NUM = RI_SERIAL.RECEIVER_NUM ");
+	sql.append("  AND RI_SERIAL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT ");
+        sql.append("  AND RI_RECORD.BUSINESS_UNIT =:BU ");
+	sql.append("  AND RI_SERIAL.RI_SERIAL_SN = :SERIAL_NUMBER ");
+        sql.append("  AND RI_SERIAL.PART_NUMBER = :PART_NUMBER ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SERIAL_NUMBER", aSerialNumber);
+	query.setParameter("PART_NUMBER", aPartNumber);
+        query.setParameter("BU", aBusinessUnit);
+        
+        Collection<RiRecord> riRecords = new ArrayList<>();
+        List<Object[]> queryResult = query.list();
+        if (queryResult != null) {
+            int queryResultSize = queryResult.size();
+            RiRecord riRecord = null;
+            for (int i=0; i < queryResultSize; i++) {
+                Object[] queryObject = queryResult.get(i);
+                Number risn = (Number)queryObject[0];
+                riRecord.setRisn(((risn != null) ? Long.parseLong(risn.toString()) : 0L));
+                riRecord.setPartRevision((String)(queryObject[1]));
+                
+                riRecords.add(riRecord);
+            }
+        }
+        return riRecords;
+    }
 }
