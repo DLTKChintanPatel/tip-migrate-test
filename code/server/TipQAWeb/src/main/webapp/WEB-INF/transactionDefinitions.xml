@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application id="root">
+    <nonconformance id="nc">
+            <ncProcess>false</ncProcess>
+            <ncSave>false</ncSave>
+            <ncReassign>false</ncReassign>
+    </nonconformance>
+    <auditmanagement id="audit">
+            <auditCriteriaSave>false</auditCriteriaSave>
+            <auditSave>false</auditSave>
+            <auditReassign>false</auditReassign>
+    </auditmanagement>
+</application>

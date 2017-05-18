@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
@@ -40,6 +42,9 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import java.math.BigDecimal;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -73,6 +78,9 @@ public class AuditService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    TransactionManagementService transectionManagementService;
     
     @Autowired
     private UserInfo userInfo;
@@ -339,12 +347,18 @@ public class AuditService {
         return amResult;
     }
     
-    private Boolean updateCriteria(UpdateCriteriaRequestDTO request)  {
+    public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, SQLException  {
+        AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         AmResult amResult = this.getAmResultRecord(request);
         amResult.setPfCode(request.getPassFailCode());
         amResult.setOperationStatus(request.getOperationStatus());
         Boolean isSuccess = auditDAO.updateAmResult(amResult);
-        return isSuccess;
+        response.setIsSuccess(isSuccess); 
+        if(isSuccess){
+            transectionManagementService = transectionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+        }
+        return response;
     }
     
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request){
@@ -403,7 +417,7 @@ public class AuditService {
         return response;
     }
     
-    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request) throws Exception{
+    public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBussinessUnit());
         //Todo : Check for update in memotext?
         long inspMtsn = 0;
@@ -414,6 +428,11 @@ public class AuditService {
         };
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         isSuccess = auditDAO.updateAmRecord(amRecord);
+        
+        if(isSuccess){
+            transectionManagementService = transectionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
+        }
         response.setIsSuccess(isSuccess);
         return response;
     }

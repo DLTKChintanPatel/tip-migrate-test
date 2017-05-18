@@ -7,6 +7,12 @@ public final class EnumTypes {
         ERROR
     };
     
+    public static enum AM_TRANSACTION_TYPE {
+        auditSave,
+        auditCriteriaSave,
+        auditReassign
+    };
+    
     //mob 11/1/2016 #32049
     public static enum ASSET_TRANSACTION_TYPE {
         NONE,

@@ -13,7 +13,9 @@ import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.service.AuditService;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,11 +83,25 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/save", method = RequestMethod.PUT)
-    public @ResponseBody AuditSaveResponseDTO saveAuditRecord(@RequestBody SaveAuditRequestDTO req){
+     @RequestMapping(value = "/audit/updateCriteria", method = RequestMethod.PUT)
+    public @ResponseBody AuditSaveResponseDTO updateCriteria(@RequestBody UpdateCriteriaRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
         try {
-            response = auditService.saveAudit(req);
+            response = auditService.updateCriteria(req, request.getRemoteHost());
+        } catch (Exception e) {
+            response = new AuditSaveResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/save", method = RequestMethod.PUT)
+    public @ResponseBody AuditSaveResponseDTO saveAuditRecord(@RequestBody SaveAuditRequestDTO req, HttpServletRequest request){
+        AuditSaveResponseDTO response = null;
+        try {
+            response = auditService.saveAudit(req, request.getRemoteHost());
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             System.out.println(req.toString());
