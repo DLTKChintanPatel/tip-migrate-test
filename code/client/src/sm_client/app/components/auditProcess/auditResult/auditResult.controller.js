@@ -24,120 +24,166 @@ class AuditResultController extends AuditProcessController {
         this.params = this.domain.getAuditIdentificationParams();
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
         this.loadCriteria(this.params);
-        this.test = "Dhaivat"
+        this.instructionText = "Describe Instruction";
+        this.placeholderText = "Placeholder Text";
         // this.loadUILayout();
+
         this.elements = [
 
-            {
-                "id": 1,
-                "elementType": "input",
-                "displayLabelID":"Lot Code",
-                "isVisible":true,
-                "isReadOnly":false,
-                "isDisabled":false,
-                "isRequired":false,
-                "isAdminEditable":false,
-                "isHalfColumn":"",
-                "bindValue":this.test,
-                "dropdownSelection":"",
-                "radioOptions":"",
-                "attachmentSettings":"",
-                "attachmentSaveEvent":"",
-                "buttonEvent":""
-            },
             
-            {
-                "id": 2,
-                "elementType": "input",
-                "displayLabelID":"Lot Code",
-                "isVisible":"true",
-                "isReadOnly":"false",
-                "isDisabled":"false",
-                "isRequired":"false",
-                "isAdminEditable":"false",
-                "isHalfColumn":"",
-                "bindValue":this.test,
-                "dropdownSelection":"",
-                "radioOptions":"",
-                "attachmentSettings":"",
-                "attachmentSaveEvent":"",
-                "buttonEvent":""
-            },
-    //    {
-    //         "id": 1,
-    //         "elementType": "text",
-    //         "label": "Lot code",
-    //         "data":
-    //         {
-    //             "inputText": "",
-    //             "tipVisible": false,
-    //             "tipText": "This is tip for textbox"
-    //         }
-    //     },
-    //     {
-    //         "id": 2,
-    //         "elementType": "text",
-    //         "label": "Lot code 2",
-    //         "data":
-    //         {
-    //             "inputText": "",
-    //             "tipVisible": false,
-    //             "tipText": "This is tip for textbox"
-    //         }
-    //     },
-    //     {
-    //         "id": 3,
-    //         "elementType": "text",
-    //         "label": "Lot code 3",
-    //         "data":
-    //         {
-    //             "inputText": "",
-    //             "tipVisible": false,
-    //             "tipText": "This is tip for textbox"
-    //         }
-    //     }
         ];
 
         this.elements2 = [
-       
+            {
+                "id": 1,
+                "elementType": "textarea",
+                "displayLabelID": "Instruction",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.instructionText,
+                "dropdownSelection":"",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            }, {
+                "id": 2,
+                "elementType": "textarea",
+                "displayLabelID": "Result",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.instructionText,
+                "dropdownSelection":"",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            }, {
+                "id": 3,
+                "elementType": "input",
+                "displayLabelID": "Revision",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isDisabled": true,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.placeholderText,
+                "dropdownSelection": "",
+                "radioOptions": "",
+                "attachmentSettings": "",
+                "attachmentSaveEvent": "",
+                "buttonEvent":""
+            }, {
+                "id": 4,
+                "elementType": "input",
+                "displayLabelID":"Lot Code",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": "",
+                "bindValue": this.test,
+                "dropdownSelection": "",
+                "radioOptions": "",
+                "attachmentSettings": "",
+                "attachmentSaveEvent": "",
+                "buttonEvent": ""
+            }
       
         ];
 
         this.elements3 = [
-       
-    //    {
-    //         "id": 1,
-    //         "elementType": "text",
-    //         "label": "Lot code 5",
-    //         "data":
-    //         {
-    //             "inputText": "",
-    //             "tipVisible": false,
-    //             "tipText": "This is tip for textbox"
-    //         }
-    //     },
-    //     {
-    //         "id": 2,
-    //         "elementType": "text",
-    //         "label": "Lot code 6",
-    //         "data":
-    //         {
-    //             "inputText": "",
-    //             "tipVisible": false,
-    //             "tipText": "This is tip for textbox"
-    //         }
-    //     },
-    //     {
-    //         "id": 3,
-    //         "elementType": "text",
-    //         "label": "Lot code 6",
-    //         "data":
-    //         {
-    //             "inputText": "",
-    //             "tipVisible": false,
-    //             "tipText": "This is tip for textbox"
-    //         }
-    //     }
+            {
+                "id": 5,
+                "elementType": "textarea",
+                "displayLabelID": "Auditor's Remarks",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.instructionText,
+                "dropdownSelection": "",
+                "radioOptions":"",
+                "attachmentSettings":"",
+                "attachmentSaveEvent":"",
+                "buttonEvent":""
+            }, {
+                "id": 6,
+                "elementType": "input",
+                "displayLabelID": "Pass or Fail",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.placeholderText,
+                "dropdownSelection": "",
+                "radioOptions": "",
+                "attachmentSettings": "",
+                "attachmentSaveEvent": "",
+                "buttonEvent":""
+            }, {
+                "id": 7,
+                "elementType": "input",
+                "displayLabelID": "% Quantity Passed",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.placeholderText,
+                "dropdownSelection": "",
+                "radioOptions": "",
+                "attachmentSettings": "",
+                "attachmentSaveEvent": "",
+                "buttonEvent":""
+            }, {
+                "id": 8,
+                "elementType": "input",
+                "displayLabelID": "Date Completed",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.placeholderText,
+                "dropdownSelection": "",
+                "radioOptions": "",
+                "attachmentSettings": "",
+                "attachmentSaveEvent": "",
+                "buttonEvent":""
+            }, {
+                "id": 9,
+                "elementType": "input",
+                "displayLabelID": "Revised By",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isDisabled": false,
+                "isRequired": false,
+                "isAdminEditable": false,
+                "isHalfColumn": false,
+                "bindValue": this.placeholderText,
+                "dropdownSelection": "",
+                "radioOptions": "",
+                "attachmentSettings": "",
+                "attachmentSaveEvent": "",
+                "buttonEvent":""
+            }
         ];
         var self=this;
         this.sortableObptions={

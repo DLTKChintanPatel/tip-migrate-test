@@ -64,11 +64,14 @@ class AuditResultService
                         container[0].innerText = options.data.amResult.pfCode? options.data.amResult.pfCode : "";
                     } 
                 }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.caRequired',
-                    caption: 'CA Required'
+                    caption: 'CA Required',
+                    dataType: 'boolean',
+                    calculateCellValue: function (data) {
+                        let cellvalue = (data.amResult.caRequired == 'T')? true: false;
+                        return cellvalue;
+                    }
                 }, {                
                     alignment: 'center',
                     dataField: 'amResult.operationStatus',

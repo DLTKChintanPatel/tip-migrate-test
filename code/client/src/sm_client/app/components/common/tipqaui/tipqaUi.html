@@ -1,5 +1,5 @@
 <div ng-if="vm.element.elementType == 'input'" ng-show="vm.element.isVisible">
-	<div class="row form-inline">
+	<div class="row">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
             <input type="text" ng-model="vm.element.bindValue" class="form-control" ng-readonly="vm.element.isReadOnly" />
@@ -7,10 +7,10 @@
 	</div>	
 </div>
 <div ng-if="vm.element.elementType == 'textarea'" ng-show="vm.element.isVisible">
-	<div class="row form-inline">
+	<div class="row">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
-            <textarea ng-model="vm.element.bindValue" class="form-control" rows="7" cols="22" ng-readonly="vm.element.isReadOnly" ></textarea>
+            <textarea ng-model="vm.element.bindValue" class="form-control" style="height:107px" ng-readonly="vm.element.isReadOnly" ></textarea>
         </div>
 	</div>	
 </div>
@@ -49,6 +49,7 @@
 <div ng-if="vm.element.elementType == 'attachmentbar'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
+			<label>{{vm.element.displayLabelID}}</label>
             <attachmentbar class="dropup" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
         </div>
 	</div>	
