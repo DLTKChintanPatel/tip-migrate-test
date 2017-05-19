@@ -51,8 +51,8 @@ public class TraceableConfigurationApplyChangesRequestDTO extends BaseDTO {
         return ulsn;
     }
 
-    public void setUsln(long usln) {
-        this.ulsn = usln;
+    public void setUlsn(long ulsn) {
+        this.ulsn = ulsn;
     }
 
     public BigDecimal getUlRev() {
