@@ -1026,11 +1026,11 @@ public class ValidationService {
 
             isLotCodeValid = validateLotCode(lotCode, partNumber, traceByLotCode, businessUnit);
             
-            String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
+            /*String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
             if((!("P".equals(invokeTraceControlFlag))) &&
                !("M".equals(invokeTraceControlFlag))) {
                 isPartNumberValid = isSerialNumberValid = isLotCodeValid = true;
-            }
+            }*/
             
             StringBuilder warningMessage = new StringBuilder(300);
             if (!(isPartNumberValid && isSerialNumberValid && isLotCodeValid)) {
