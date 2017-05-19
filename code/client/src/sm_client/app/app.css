@@ -22,6 +22,13 @@ a {
   src: url("../fonts/Open-Sans-italic/Open-Sans-italic.eot");
   src: url("../fonts/Open-Sans-italic/Open-Sans-italic.eot?#iefix") format("embedded-opentype"), local("Open Sans Italic"), local("Open-Sans-italic"), url("../fonts/Open-Sans-italic/Open-Sans-italic.woff2") format("woff2"), url("../fonts/Open-Sans-italic/Open-Sans-italic.woff") format("woff"), url("../fonts/Open-Sans-italic/Open-Sans-italic.ttf") format("truetype"), url("../fonts/Open-Sans-italic/Open-Sans-italic.svg#OpenSans") format("svg"); }
 
+@font-face {
+  font-family: 'Open Sans';
+  font-weight: 300;
+  font-style: normal;
+  src: url("../fonts/Open-Sans-300/Open-Sans-300.eot");
+  src: url("../fonts/Open-Sans-300/Open-Sans-300.eot?#iefix") format("embedded-opentype"), local("Open Sans Light"), local("Open-Sans-300"), url("../fonts/Open-Sans-300/Open-Sans-300.woff2") format("woff2"), url("../fonts/Open-Sans-300/Open-Sans-300.woff") format("woff"), url("../fonts/Open-Sans-300/Open-Sans-300.ttf") format("truetype"), url("../fonts/Open-Sans-300/Open-Sans-300.svg#OpenSans") format("svg"); }
+
 body, h1, h2, h3, h4, h5, h6 {
   font-family: "Open Sans",sans-serif !important; }
 
@@ -806,7 +813,9 @@ a {
   pointer-events: all; }
 
 .page-title {
-  position: relative; }
+  position: relative;
+  margin-top: 5px;
+  margin-bottom: 10px; }
 
 #tab_identification {
   position: relative; }
@@ -2445,7 +2454,7 @@ page-footer .page-footer-inner {
   border: 2px solid #ebebe0;
   margin: 20px 0;
   padding: 5px;
-  height: 250px; }
+  min-height: 250px; }
 
 .margin-betn-panels {
   margin: 15px 0; }
@@ -2459,7 +2468,25 @@ page-footer .page-footer-inner {
 .no-padding {
   padding: 0 !important; }
 
+auditresult .dx-datagrid-rowsview td[role=gridcell].readonly {
+  background-color: lightgray;
+  border-bottom: 1px solid lightgray;
+  border-top: 1px solid lightgray; }
+
+auditresult .dx-selection td[role=gridcell].readonly {
+  color: #ffffff;
+  background-color: #305496; }
+
 .tip-blue-background {
   background-color: #3693F8 !important;
   border-bottom: 1px solid #3693F8 !important;
   border-top: 1px solid #3693F8 !important; }
+
+.div-display-inline {
+  display: inline; }
+
+.fixed-footer-button {
+  margin: 10px 0 20px 0;
+  position: fixed;
+  bottom: 3%;
+  right: 3%; }

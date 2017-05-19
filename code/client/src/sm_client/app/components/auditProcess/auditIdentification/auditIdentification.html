@@ -1,24 +1,20 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="auditIdentificationParentId" class="white-bk">
-        <!--Directive for drawer goes here-->
-        <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.elements" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" is-visible="true"></tipadminuidrawer>
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableObptions2" ng-model="vm.elements2">
-                <div class="form-group col-md-4" ng-repeat="element in vm.elements2">
-                    <!--Directive for sourtable goes <here-->
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableObptions3" ng-model="vm.elements3">
-                <div class="form-group col-md-4" ng-repeat="element in vm.elements3">
-                    <!--Directive for sourtable goes here-->
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.standardView">
                     <tipqaui element="element"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-        
-        </div>
+        </div>     
         <div class="panel-group margin-from-upperlower-divs" id="accordion">
             <div class="row margin-betn-panels" >
                 <div class="col-sm-12 ">
@@ -73,7 +69,7 @@
                     <div class="panel panel-default panel-border" id="panel4">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseFour"  class="collapsed">Part Number List</a>
+                                <a data-toggle="collapse" data-target="#collapseFour" class="collapsed">Part Number List</a>
                             </h4>
                         </div>
                         <div id="collapseFour" class="panel-collapse collapse">
@@ -86,9 +82,9 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button">Save</button>
-            </div>
+           <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSave()">Save</button>
+            </div>           
             <div class="div-display-inline" style="margin-left:15px">
                 <button class="btn btn-primary btn-md" type="button" name="button">Save Configuration</button>
             </div>
