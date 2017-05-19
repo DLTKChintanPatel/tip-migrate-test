@@ -218,6 +218,11 @@ public class LowerConfigurationDTO {
     public void setTotalQuantity(BigDecimal totalQuantity) {
         this.totalQuantity = totalQuantity;
     }
+
+    @Override
+    public String toString() {
+        return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber + ", lotCode=" + lotCode + ", heatCode=" + heatCode + ", llQuantity=" + llQuantity + ", llPartNumber=" + llPartNumber + ", partDesc=" + partDesc + ", llRefDesignator=" + llRefDesignator + ", llDesignRevision=" + llDesignRevision + ", llCustMtsn=" + llCustMtsn + ", attachmentGrp=" + attachmentGrp + ", llOrder=" + llOrder + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByHeatCode=" + traceByHeatCode + ", llUlsn=" + llUlsn + ", llsn=" + llsn + ", ulRev=" + ulRev + ", llcustText=" + llcustText + ", isTextRevised=" + isTextRevised + ", llComponentBomConfigId=" + llComponentBomConfigId + ", isDeleted=" + isDeleted + ", isModified=" + isModified + ", isInserted=" + isInserted + ", totalQuantity=" + totalQuantity + '}';
+    }
       
 
 }

@@ -981,14 +981,14 @@ public class ValidationService {
         try {
             boolean isPartNumberValid = true;
             boolean isSerialNumberValid = true;
-            boolean isLotCodeValid = true;
+            boolean isLotCodeValid;
             
             StringBuilder debugMessage = new StringBuilder(300);
-            debugMessage.append("Received the inputs : \n PartNumber = " +partNumber);
-            debugMessage.append("\n serialNumber = " +serialNumber);
-            debugMessage.append("\n lotCode = " +lotCode);
-            debugMessage.append("\n businessUnit = " +businessUnit);
-            debugMessage.append("\n masterBusinessUnit = " +masterBusinessUnit);
+            debugMessage.append("Received the inputs : \n PartNumber = ").append(partNumber);
+            debugMessage.append("\n serialNumber = ").append(serialNumber);
+            debugMessage.append("\n lotCode = ").append(lotCode);
+            debugMessage.append("\n businessUnit = ").append(businessUnit);
+            debugMessage.append("\n masterBusinessUnit = ").append(masterBusinessUnit);
             logger.debug(debugMessage.toString());
             
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
@@ -996,7 +996,13 @@ public class ValidationService {
             String traceByLotCode = gItemMaster != null ? gItemMaster.getTraceByLotCode() : "";
             SnSetup snSetup = snSetUpDAO.getSnSetup(businessUnit);    
             ValidationType snSetUpPartNumberValidationType = ValidationType.fromString(snSetup.getPnValidate());
-
+            
+            debugMessage = new StringBuilder(300);
+            debugMessage.append(" traceBySerialNumber = ").append(traceBySerialNumber);
+            debugMessage.append("\n traceByLotCode = ").append(traceByLotCode);
+            debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
+            logger.debug(debugMessage.toString());
+            
             if (!(ValidationType.Off.equals(snSetUpPartNumberValidationType))) {
                 if (partNumber != null && !partNumber.isEmpty()) {
                     if (gItemMaster == null) {
@@ -1017,16 +1023,12 @@ public class ValidationService {
             } else if ("T".equals(traceBySerialNumber)) {
                   isSerialNumberValid = false;      
             }
-            
-            /** else if(!("T".equals(gItemMaster.getTraceBySerialNumber()))) {
-                isSerialNumberValid = true;
-            } */
-            
+
             isLotCodeValid = validateLotCode(lotCode, partNumber, traceByLotCode, businessUnit);
             
             String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
-            if(!("P".equals(invokeTraceControlFlag)) ||
-               ("M".equals(invokeTraceControlFlag))) {
+            if((!"P".equals(invokeTraceControlFlag)) ||
+               (!("M".equals(invokeTraceControlFlag)))) {
                 isPartNumberValid = isSerialNumberValid = isLotCodeValid = true;
             }
             
@@ -1084,6 +1086,13 @@ public class ValidationService {
         String partNumber = lowerLevelConfigRecord.getLlPartNumber();
         String serialNumber = lowerLevelConfigRecord.getLlSerialNumber();
 
+        StringBuilder debugMessage = new StringBuilder(300);
+        debugMessage.append("Received the inputs :");
+        debugMessage.append("\n businessUnit = ").append(businessUnit);
+        debugMessage.append("\n masterBusinessUnit = ").append(masterBusinessUnit);
+        debugMessage.append("\n LowerConfigurationDTO = ").append(lowerLevelConfigRecord);
+        logger.debug(debugMessage.toString());
+            
         ResultAndMessage resultPair = new ResultAndMessage();
 
         SnSetup snSetup = snSetUpDAO.getSnSetup(businessUnit);
@@ -1152,53 +1161,11 @@ public class ValidationService {
                             }
                         } else {
                             resultPair.setIsSuccessful(true);
-                            /**
-                             * Based on a discussion Jeff, ignoring - updating
-                             * the model client logic since this is only a
-                             * validation RiRecord riRecord =
-                             * queryResult.iterator().next(); Lower_Level_RISN =
-                             * riRecord.getRisn(); Lower_Level_Part_Rev =
-                             * riRecord.getPartRevision();
-                             */
                         }
                     }
                 }
             }
         }
-        /**
-         * Based on a discussion Jeff, ignoring - updating the model client
-         * logic since this is only a validation if (resultPair.isSuccessful &&
-         * !(Lower_Level_RISN > 0)) { if
-         * ("R".equals(snSetup.getLowerRevFromBomRecv())) { PartRev =
-         * snProcDAO.getPartRevFromGWorkOrder(aLlPartNumber, aLlSerialNumber,
-         * aBusinessUnit); if (!isNull(PartRev)) { Lower_Level_Part_Rev =
-         * PartRev;
-         *
-         * }
-         * }
-         * /**
-         * Commenting this block because this logic was supposed to happen only
-         * when refresh part rev button is clicked - this is not available in
-         * WEB.
-         *
-         * if ("T".equals(snSetup.getLowerRevFromBomRecv())) { PartRev =
-         * LowerLevelDAO.LLPNREV_FROMBOM(aUlPartNumber, aUlPartRev,
-         * aLlPartNumber, aBusinessUnit); if (!isNull(PartRev)) {
-         * Lower_Level_Part_Rev = PartRev; } }
-         *
-         * }
-         */
-        /**
-         * TODO : Do we need to do this ?? if (resultPair.isSuccessful) {
-         * private static final String SERIAL_PART_HIERARCHY_EXISTS = "Serial
-         * number / part number combination already appears in the configuration
-         * hierarchy of which %s / %s is a part.";
-         *
-         * if (LowerLevelDAO.IsConfigAncestor(aUlSerialNumber, aUlPartNumber,
-         * aLlSerialNumber, aLlPartNumber) { resultPair.isSuccessful = false;
-         * resultPair.message = String.format(SERIAL_PART_HIERARCHY_EXISTS,
-         * aUlSerialNumber, aUlPartNumber); } }
-         */
         if(!resultPair.isIsSuccessful()) {
             String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
             if(!("P".equals(invokeTraceControlFlag)) ||
