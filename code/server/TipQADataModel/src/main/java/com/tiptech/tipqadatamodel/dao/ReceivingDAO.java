@@ -144,6 +144,7 @@ public class ReceivingDAO extends BaseDAO {
             for (int i=0; i < queryResultSize; i++) {
                 Object[] queryObject = queryResult.get(i);
                 Number risn = (Number)queryObject[0];
+                riRecord = new RiRecord();
                 riRecord.setRisn(((risn != null) ? Long.parseLong(risn.toString()) : 0L));
                 riRecord.setPartRevision((String)(queryObject[1]));
                 
