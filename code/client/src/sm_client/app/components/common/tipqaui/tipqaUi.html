@@ -48,11 +48,24 @@
 </div>
 <div ng-if="vm.element.elementType == 'attachmentbar'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
-		<div class="col-sm-12">
+		<div class="col-sm-12" style="height:58px;">
 			<label>{{vm.element.displayLabelID}}</label>
-            <attachmentbar class="dropup" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
+            <attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
         </div>
 	</div>	
+</div>
+<div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea'" ng-show="vm.element.isVisible">
+	<div class="row" >
+		<div class="col-sm-12">
+			<label>{{vm.element.displayLabelID}}</label>
+			<textarea ng-model="vm.element.bindValue" class="form-control"  style="height:83px;" ng-readonly="vm.element.isReadOnly" ></textarea>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-sm-12" style="height:24px;">
+			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
+		</div>
+	</div>
 </div>
 <div ng-if="vm.element.elementType == 'group'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
