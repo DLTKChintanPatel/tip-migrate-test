@@ -809,7 +809,9 @@ class TcDetailController extends TraceableConfigurationController {
                 e.oldData.isModified = true;
             }
          }
-         if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "")) {
+         if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || 
+                (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") ||
+                (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "")) {
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
              $log.info('rowUpdating:$stateParams', this.$stateParams);
              if(!e.oldData.isInserted){
