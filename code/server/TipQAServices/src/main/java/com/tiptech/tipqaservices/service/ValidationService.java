@@ -105,12 +105,8 @@ public class ValidationService {
     private static final String VALIDATE_PASSWORD_REQUIRED = "A password is required for the requesting employee.";
     private static final String VALIDATE_PASSWORD = "The provided password is not correct for the requesting employee.";
     private static final String VALID_VALUE = "Please enter a valid %s before continuing.";
-    private static final String NOT_FOUND_CONT = "The %s, %s, could not be found. Do you wish to continue?";
     private static final String NO_RI_MATCH = "The %s entered does not match the %s in the Receiving Inspection record for the entered Part Number.";
-    private static final String NO_RI_MATCH_CONT = "The %s entered does not match the %s in the Receiving Inspection record for the entered Part Number.  Do you wish to continue?";
-
-    //private static final String TOOL_UNAVAILAIBLE = "Tool %s has been %s already. Please select another Tool.";
-
+    
 
     @Autowired
     private ItemDAO itemDAO;
@@ -989,6 +985,12 @@ public class ValidationService {
             
             StringBuilder debugMessage = new StringBuilder(300);
             debugMessage.append("Received the inputs : \n PartNumber = " +partNumber);
+            debugMessage.append("\n serialNumber = " +serialNumber);
+            debugMessage.append("\n lotCode = " +lotCode);
+            debugMessage.append("\n businessUnit = " +businessUnit);
+            debugMessage.append("\n masterBusinessUnit = " +masterBusinessUnit);
+            logger.debug(debugMessage.toString());
+            
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
             String traceBySerialNumber = gItemMaster != null ? gItemMaster.getTraceBySerialNumber() : "";
             String traceByLotCode = gItemMaster != null ? gItemMaster.getTraceByLotCode() : "";
