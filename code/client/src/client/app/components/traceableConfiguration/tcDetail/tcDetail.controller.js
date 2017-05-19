@@ -804,6 +804,7 @@ class TcDetailController extends TraceableConfigurationController {
             }
          }
          if (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== ""){
+             
              e.newData.lotCode = angular.uppercase(e.newData.lotCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
@@ -812,8 +813,13 @@ class TcDetailController extends TraceableConfigurationController {
          if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || 
              (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") ||
              (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "")) {
-             
-             if (!angular.isDefined(e.newData.llPartNumber) && angular.isDefined(e.oldData.llPartNumber)) {
+            if (e.newData.llSerialNumber === undefined) {
+                e.newData.llSerialNumber = e.oldData.llSerialNumber;
+             }
+             if (e.newData.lotCode === undefined) {
+                 e.newData.lotCode = e.oldData.lotCode;
+             }
+             if (e.newData.llPartNumber === undefined) {
                  e.newData.llPartNumber = e.oldData.llPartNumber;
              }
              e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
