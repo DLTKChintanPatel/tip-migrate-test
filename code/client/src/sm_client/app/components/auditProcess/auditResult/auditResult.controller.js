@@ -18,7 +18,6 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         var self = this;
-        //this.domain = auditprocessdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.activate(self);
         this.params = this.domain.getAuditIdentificationParams();
@@ -28,169 +27,112 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         // this.loadUILayout();
 
-        this.elements = [
+        //Component template
+        // {
+        //     id: 1,
+        //     elementType: "attachmentbarWithTextarea",
+        //     displayLabelID: "Instruction",
+        //     isVisible: true,
+        //     isReadOnly: true,
+        //     isDisabled: false,
+        //     isRequired: false,
+        //     isAdminEditable: false,
+        //     isHalfColumn: false,
+        //     bindValue: this.instructionText,
+        //     dropdownSelection: "",
+        //     radioOptions: "",
+        //     attachmentSettings: "",
+        //     attachmentSaveEvent: "",
+        //     buttonEvent: ""
+        // }
+        this.adminDrawerElements = [
 
-            
+
         ];
 
-        this.elements2 = [
+        this.criteriaSectionElements = [
             {
-                "id": 1,
-                "elementType": "textarea",
-                "displayLabelID": "Instruction",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.instructionText,
-                "dropdownSelection":"",
-                "radioOptions":"",
-                "attachmentSettings":"",
-                "attachmentSaveEvent":"",
-                "buttonEvent":""
+                id: 1,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "Instruction",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.instructionText,
+                attachmentSettings: "",
+                attachmentSaveEvent: ""
             }, {
-                "id": 2,
-                "elementType": "textarea",
-                "displayLabelID": "Result",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.instructionText,
-                "dropdownSelection":"",
-                "radioOptions":"",
-                "attachmentSettings":"",
-                "attachmentSaveEvent":"",
-                "buttonEvent":""
+                id: 2,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "Result",
+                isVisible: true,
+                bindValue: this.instructionText,
+                attachmentSettings: "",
+                attachmentSaveEvent: ""
             }, {
-                "id": 3,
-                "elementType": "input",
-                "displayLabelID": "Revision",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isDisabled": true,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.placeholderText,
-                "dropdownSelection": "",
-                "radioOptions": "",
-                "attachmentSettings": "",
-                "attachmentSaveEvent": "",
-                "buttonEvent":""
+                id: 3,
+                elementType: "input",
+                displayLabelID: "Revision",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.placeholderText
             }, {
-                "id": 4,
-                "elementType": "input",
-                "displayLabelID":"Lot Code",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": "",
-                "bindValue": this.test,
-                "dropdownSelection": "",
-                "radioOptions": "",
-                "attachmentSettings": "",
-                "attachmentSaveEvent": "",
-                "buttonEvent": ""
+                id: 4,
+                elementType: "input",
+                displayLabelID:"Lot Code",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.test
             }
       
         ];
 
-        this.elements3 = [
+        this.resultSectionElements = [
             {
-                "id": 5,
-                "elementType": "textarea",
-                "displayLabelID": "Auditor's Remarks",
-                "isVisible": true,
-                "isReadOnly": false,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.instructionText,
-                "dropdownSelection": "",
-                "radioOptions":"",
-                "attachmentSettings":"",
-                "attachmentSaveEvent":"",
-                "buttonEvent":""
+                id: 5, 
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "Auditor's Remarks",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.instructionText,
+                attachmentSettings: "",
+                attachmentSaveEvent: ""
             }, {
-                "id": 6,
-                "elementType": "input",
-                "displayLabelID": "Pass or Fail",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.placeholderText,
-                "dropdownSelection": "",
-                "radioOptions": "",
-                "attachmentSettings": "",
-                "attachmentSaveEvent": "",
-                "buttonEvent":""
+                id: 6,
+                elementType: "input",
+                displayLabelID: "Pass or Fail",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.placeholderText
             }, {
-                "id": 7,
-                "elementType": "input",
-                "displayLabelID": "% Quantity Passed",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.placeholderText,
-                "dropdownSelection": "",
-                "radioOptions": "",
-                "attachmentSettings": "",
-                "attachmentSaveEvent": "",
-                "buttonEvent":""
+                id: 7,
+                elementType: "input",
+                displayLabelID: "% Quantity Passed",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.placeholderText
             }, {
-                "id": 8,
-                "elementType": "input",
-                "displayLabelID": "Date Completed",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.placeholderText,
-                "dropdownSelection": "",
-                "radioOptions": "",
-                "attachmentSettings": "",
-                "attachmentSaveEvent": "",
-                "buttonEvent":""
+                id: 8,
+                elementType: "input",
+                displayLabelID: "Date Completed",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.placeholderText
             }, {
-                "id": 9,
-                "elementType": "input",
-                "displayLabelID": "Revised By",
-                "isVisible": true,
-                "isReadOnly": true,
-                "isDisabled": false,
-                "isRequired": false,
-                "isAdminEditable": false,
-                "isHalfColumn": false,
-                "bindValue": this.placeholderText,
-                "dropdownSelection": "",
-                "radioOptions": "",
-                "attachmentSettings": "",
-                "attachmentSaveEvent": "",
-                "buttonEvent":""
+                id: 9,
+                elementType: "input",
+                displayLabelID: "Revised By",
+                isVisible: true,
+                isReadOnly: true,
+                bindValue: this.placeholderText
             }
         ];
+
         var self=this;
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
             stop: function (e, ui) {
-                var logEntry = self.elements.map(function (i) {
+                var logEntry = self.adminDrawerElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry);
@@ -200,7 +142,7 @@ class AuditResultController extends AuditProcessController {
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
              stop: function (e, ui) {
-                var logEntry2 = self.elements2.map(function (i) {
+                var logEntry2 = self.criteriaSectionElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry2);
@@ -210,7 +152,7 @@ class AuditResultController extends AuditProcessController {
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
              stop: function (e, ui) {
-                var logEntry3 = self.elements3.map(function (i) {
+                var logEntry3 = self.resultSectionElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry3);

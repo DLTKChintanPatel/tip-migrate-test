@@ -7,7 +7,7 @@
                     <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.auditCriteriaGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
                 </div>
             </div>
-            <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.elements" is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" is-visible="true"></tipadminuidrawer>
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
@@ -17,8 +17,8 @@
                 </div>     
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="tipitem" ui-sortable="vm.sortableObptions2" ng-model="vm.elements2" style="padding: 10px; border: 2px solid #ebebe0; ">
-                            <div class="form-group col-md-4" ng-repeat="element in vm.elements2">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions2" ng-model="vm.criteriaSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
+                            <div class="form-group col-md-4" ng-repeat="element in vm.criteriaSectionElements">
                                 <!--Directive for sourtable goes here-->
                                 <tipqaui element="element"></tipqaui>
                             </div>
@@ -36,8 +36,8 @@
                 </div>     
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
-                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.elements3" style="padding: 10px; border: 2px solid #ebebe0; ">
-                            <div class="form-group col-sm-12" ng-repeat="element in vm.elements3">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.resultSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
+                            <div class="form-group col-sm-12" ng-repeat="element in vm.resultSectionElements">
                                 <!--Directive for sourtable goes here-->
                                 <tipqaui element="element"></tipqaui>
                             </div>
