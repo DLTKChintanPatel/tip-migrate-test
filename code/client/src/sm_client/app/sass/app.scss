@@ -57,6 +57,21 @@ a{
        url('../fonts/Open-Sans-italic/Open-Sans-italic.ttf') format('truetype'),
        url('../fonts/Open-Sans-italic/Open-Sans-italic.svg#OpenSans') format('svg');
 }
+
+@font-face {
+  font-family: 'Open Sans';
+  font-weight: 300;
+  font-style: normal;
+  src: url('../fonts/Open-Sans-300/Open-Sans-300.eot');
+  src: url('../fonts/Open-Sans-300/Open-Sans-300.eot?#iefix') format('embedded-opentype'),
+       local('Open Sans Light'),
+       local('Open-Sans-300'),
+       url('../fonts/Open-Sans-300/Open-Sans-300.woff2') format('woff2'),
+       url('../fonts/Open-Sans-300/Open-Sans-300.woff') format('woff'),
+       url('../fonts/Open-Sans-300/Open-Sans-300.ttf') format('truetype'),
+       url('../fonts/Open-Sans-300/Open-Sans-300.svg#OpenSans') format('svg');
+}
+
 body, h1, h2, h3, h4, h5, h6 {
     font-family: "Open Sans",sans-serif !important;
 }
@@ -882,6 +897,8 @@ a {
 
 .page-title {
   position: relative;
+  margin-top: 5px;
+  margin-bottom: 10px;
 }
 
 //-----AuditResult.html-----------------------------
@@ -2501,7 +2518,7 @@ $screen-md-min: 992px !default;
   border: 2px solid #ebebe0;  
   margin: 20px 0; 
   padding: 5px;
-  height: 250px
+  min-height: 250px
 }
 
 .margin-betn-panels{

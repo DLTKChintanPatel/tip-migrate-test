@@ -9,16 +9,16 @@
         </li>
     </ul>
 </div>
-<i class="fa fa-search-plus"></i>
-<p class="page-title">{{vm.vari[0].AUDIT_TYPE}}: AUDIT TYPE
+<span class="page-title"><i class="fa fa-search-plus"></i></span>
+<h3 class="page-title">{{vm.vari[0].AUDIT_TYPE}}: AUDIT TYPE
     <span id="headerAuditType" class="blue-text"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
-        <span>{{vm.vari[0].STATUS}}:Status: <span id="headerStatus" class="blue-text"></span></span><br>
-        <span>{{vm.vari[0].SEQUENCE_NUMBER}}:Sequence Number: <span id="headerSequence" class="blue-text"></span></span><br>
-        <span>{{vm.vari[0].BUSINESS_UNIT}}:Business Unit: <span id="headerBusinessUnit" class="blue-text"></span></span><br>
+        <p>{{vm.vari[0].STATUS}}:Status: <span id="headerStatus" class="blue-text"></span></p>
+        <p>{{vm.vari[0].SEQUENCE_NUMBER}}:Sequence Number: <span id="headerSequence" class="blue-text"></span></p>
+        <p>{{vm.vari[0].BUSINESS_UNIT}}:Business Unit: <span id="headerBusinessUnit" class="blue-text"></span></p>
     </div>
-</p>
+</h3>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="auditList" role="presentation" class="active">

@@ -2,7 +2,7 @@
 	<div class="row">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
-            <input type="text" ng-model="vm.element.bindValue" class="form-control" ng-readonly="vm.element.isReadOnly" />
+            <input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly" />
         </div>
 	</div>	
 </div>
@@ -10,7 +10,7 @@
 	<div class="row">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
-            <textarea ng-model="vm.element.bindValue" class="form-control" style="height:107px" ng-readonly="vm.element.isReadOnly" ></textarea>
+            <textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" style="height:107px" ng-readonly="vm.element.isReadOnly" ></textarea>
         </div>
 	</div>	
 </div>
