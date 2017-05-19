@@ -1195,6 +1195,14 @@ public class ValidationService {
          * resultPair.message = String.format(SERIAL_PART_HIERARCHY_EXISTS,
          * aUlSerialNumber, aUlPartNumber); } }
          */
+        if(!resultPair.isIsSuccessful()) {
+            String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
+            if(!("P".equals(invokeTraceControlFlag)) ||
+               ("M".equals(invokeTraceControlFlag))) {
+                resultPair.setIsSuccessful(true);
+                resultPair.setMessage("");
+            }
+        }
         return resultPair;
     }
 }
