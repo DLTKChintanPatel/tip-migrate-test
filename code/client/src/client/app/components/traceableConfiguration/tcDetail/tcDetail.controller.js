@@ -773,10 +773,11 @@ class TcDetailController extends TraceableConfigurationController {
         this.showTCRemoveButton = !data || (data && (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0));
     }
     
-    validateLowerLevelRowInputs(partNumber, serialNumber){
+    validateLowerLevelRowInputs(partNumber, serialNumber, lotCode){
         let qryParms = {};
         qryParms.partNumber = partNumber;
         qryParms.serialNumber = serialNumber;
+        qryParms.lotCode = lotCode;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
         $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
@@ -814,7 +815,7 @@ class TcDetailController extends TraceableConfigurationController {
              if(!e.oldData.isInserted){
                  e.oldData.isModified = true;
              }
-             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber)
+             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode)
                 .then(data => {
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
