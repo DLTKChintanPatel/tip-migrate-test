@@ -135,13 +135,12 @@ public class TraceableConfigurationController {
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         LowerLevelRowValidationResponseDTO responseDTO = null;
         try {
-            responseDTO = validationService.validateNonBlankLowerLevelRowInputs(
+            responseDTO = validationService.validateLowerLevelRowInputs(
                     requestDTO.getPartNumber(),
                     requestDTO.getSerialNumber(),
+                    requestDTO.getLotCode(),
                     requestDTO.getBusinessUnit(), 
                     requestDTO.getMasterBusinessUnit());
-            
-            
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new LowerLevelRowValidationResponseDTO();
@@ -177,8 +176,9 @@ public class TraceableConfigurationController {
                 
                 if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                    //Part Number validation.
-                   LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateNonBlankLowerLevelRowInputs(
-                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()); 
+                   LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(
+                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()); 
+                   
                    done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
                    if (done) {
                        responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
@@ -201,7 +201,6 @@ public class TraceableConfigurationController {
                     responseDTO.getLlCheckRows().add(llCheckRow);
                 }
                 if (!done) {
-                    
                     ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
                     if (!serialNumberValidationResult.isIsSuccessful()) {
                         done = true;
@@ -209,14 +208,14 @@ public class TraceableConfigurationController {
                         responseDTO.setMessage(serialNumberValidationResult.getMessage());
                     }
                 }
-                if (!done) {
+                /*if (!done) {
                     ResultAndMessage lotValidationResult = validationService.validateLotCode(lowerRec.getLotCode(), lowerRec.getLlPartNumber(), lowerRec.getTraceByLotCode(), requestDTO.getBusinessUnit());
                     if (!lotValidationResult.isIsSuccessful()) {
                         done = true;
                         responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         responseDTO.setMessage(lotValidationResult.getMessage());
                     }
-                }
+                }*/
                 if (!done) {
                     List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
                     if (results.size() > 0) {

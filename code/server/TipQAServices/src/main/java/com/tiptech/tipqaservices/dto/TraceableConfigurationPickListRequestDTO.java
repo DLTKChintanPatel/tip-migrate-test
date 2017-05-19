@@ -6,7 +6,7 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private String workOrder;
     private String partNumber;
     private String serialNumber;
-    
+    private String lotCode;
     private String componentBomConfigID;
 
     public String getWorkOrder() {
@@ -31,6 +31,14 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
 
     public String getSerialNumber() {
         return serialNumber;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
     }
 
     public String getComponentBomConfigID() {
