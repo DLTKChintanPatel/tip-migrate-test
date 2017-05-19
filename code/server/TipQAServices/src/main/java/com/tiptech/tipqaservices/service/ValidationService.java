@@ -930,7 +930,7 @@ public class ValidationService {
                     traceableCodeValidationResult.message = String.format(VALID_VALUE, "Lot Code");
                     break;
                 case Lookup:
-                    traceableCodeValidationResult.message = String.format(NOT_FOUND_CONT, "Lot Code", lotCode);
+                    traceableCodeValidationResult.message = String.format(NOT_FOUND, "Lot Code", lotCode);
                     break;
                 default:
                     break;
@@ -954,11 +954,9 @@ public class ValidationService {
             traceablePartValidationResult.setIsSuccessful(false);
             switch (snSetUpLotCodeValidationType) {
                 case Validation:
-                    traceablePartValidationResult.message = String.format(NO_RI_MATCH, "Lot Code", lotCode);
-                    break;
                 case Lookup:
-                    traceablePartValidationResult.message = String.format(NO_RI_MATCH_CONT, "Lot Code", lotCode);
-                    break;
+                    traceablePartValidationResult.message = String.format(NO_RI_MATCH, "Lot Code", lotCode);
+                break;
                 default:
                     break;
             }
