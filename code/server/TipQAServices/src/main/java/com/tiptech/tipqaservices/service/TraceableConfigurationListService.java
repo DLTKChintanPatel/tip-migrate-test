@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -370,8 +371,8 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setComponentRev(1);
                         newSnLowerLevel.setQaConfirmed("F");
                         newSnLowerLevel.setCustomerReportable("F");
-                        BeanUtils.copyProperties(newSnLowerLevel, requestDTO);
-                        BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
+                        PropertyHelper.copyProperties(requestDTO, newSnLowerLevel);
+                        PropertyHelper.copyProperties(lowerConfigurationDTO, newSnLowerLevel);
                         
                         if(isNull(lowerConfigurationDTO.isIsTextRevised())){
                             throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));

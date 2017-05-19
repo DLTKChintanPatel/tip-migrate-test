@@ -970,9 +970,11 @@ public class ValidationService {
      * This method validates the non-blank (Not null and not empty) values provided for the partNumber, and serial number inputs.
      * @param partNumber
      * @param serialNumber
+     * @param lotCode
      * @param businessUnit
      * @param masterBusinessUnit
      * @return 
+     * @throws java.lang.Exception 
      */
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(
             String partNumber, 
@@ -987,6 +989,8 @@ public class ValidationService {
             boolean isSerialNumberValid = true;
             boolean isLotCodeValid = true;
             
+            StringBuilder debugMessage = new StringBuilder(300);
+            debugMessage.append("Received the inputs : \n PartNumber = " +partNumber);
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
             String traceBySerialNumber = gItemMaster != null ? gItemMaster.getTraceBySerialNumber() : "";
             String traceByLotCode = gItemMaster != null ? gItemMaster.getTraceByLotCode() : "";
@@ -1089,7 +1093,7 @@ public class ValidationService {
         boolean isTraceBySerial = "T".equals(lowerLevelConfigRecord.getTraceBySerialNumber());
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
-        boolean isLowerPartExternallyManaged = "T".equals(gItemMaster.getExternallyManaged());
+        boolean isLowerPartExternallyManaged = ((gItemMaster != null) && ("T".equals(gItemMaster.getExternallyManaged())));
 
         if (!(isLowerPartExternallyManaged && "T".equals(snSetup.getAllowSuppressExtParts()))) {
             if (isTraceBySerial || !isNull(serialNumber)) {
