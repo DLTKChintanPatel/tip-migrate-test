@@ -6,15 +6,26 @@ import GridController from '../../grid/grid.controller';
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
-
-        //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
-        $("#auditList").removeClass("active");
-        $("#auditIdentification").addClass("active");
-        $("#auditResults").removeClass("active");
+         
+        this.setActiveTabs();
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
-        this.auditIdentificationService = auditIdentificationService;
+        this.auditIdentificationService = auditIdentificationService; 
+
+        this.activate();     
+    }
+    /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
+    setActiveTabs(){
+        $("#auditList").removeClass("active");
+        $("#auditIdentification").addClass("active");
+        $("#auditResults").removeClass("active");
+    }
+    activate() {
+        super.activate();
+        this.initAttachmentBars();
+        this.initUISortingOptions();
+
         if (this.auditParams) {
             this.loadAuditIdentificationData(this.auditParams);
             this.domain.setAuditIdentificationParams(this.auditParams);
@@ -24,10 +35,40 @@ class AuditIdentificationController extends AuditProcessController {
         this.setProcessCodeListGridAndData();
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
-        this.setPartNumberListGridAndData();
-        this.test = "test Data!";
-        // this.loadUILayout();
-
+        this.setPartNumberListGridAndData();          
+    }
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
+        }
+        if (eventType === "unloadHandler") {
+            if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
+                this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+            }
+        }
+        return doLogout;
+    }    
+    initAttachmentBars(){
+        this.standardAuditObjectiveAttachSettings = {
+            isViewOnly: true,
+            moduleType: "AM",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };  
+        this.setupAttachBars(this.standardAuditObjectiveAttachSettings);      
+    }
+    initUISortingOptions(){
         this.sortableOptionsAdminDrawer={
             connectWith: '#auditIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -59,7 +100,6 @@ class AuditIdentificationController extends AuditProcessController {
             }
         }
     }
-
     defineUiFields() {
         this.adminDrawerView = [
             {
@@ -183,12 +223,14 @@ class AuditIdentificationController extends AuditProcessController {
             },             
             {
                 id: 2,
-                elementType: "textarea",
-                displayLabelID: "STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "Standard Audit Objective", //STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData,
                 bindValue: "objCommentText",
+                attachmentSettings: this.standardAuditObjectiveAttachSettings,
+                attachmentSaveEvent: "" //no saving at this time but the method would be: vm.saveResultAttachments(attachmentGrp)
             },
             {
                 id: 3,
@@ -247,7 +289,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 9,
                 elementType: "input",
-                displayLabelID: "ASSIGNED_TO",
+                displayLabelID: "Assigned To", //"ASSIGNED_TO",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -357,7 +399,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 21,
                 elementType: "input",
-                displayLabelID: "AUDIT_STATUS", //Audit Status",
+                displayLabelID: "Audit Status", //  "AUDIT_STATUS",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -392,7 +434,6 @@ class AuditIdentificationController extends AuditProcessController {
             }, 
         ];
     }
-
     loadAuditIdentificationData(auditParams) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
@@ -408,14 +449,19 @@ class AuditIdentificationController extends AuditProcessController {
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 } else {
-                    this.auditIdentificationData = data;
-                    this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
-                    this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
-                    this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
-                    this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
-                    this.defineUiFields();
+                    this.bindDataToScreen(data);
                 }
             });
+    }
+    /* bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
+    bindDataToScreen(data){
+        this.auditIdentificationData = data;
+        this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
+        this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
+        this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
+        this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
+        this.defineUiFields();
+        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;    
     }
     setProcessCodeListGridAndData(){
         this.gridContainerForProcessCodeList = 'gridContainer1';

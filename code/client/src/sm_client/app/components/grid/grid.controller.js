@@ -16,7 +16,7 @@ class GridController{
                 enabled: true,
                 height: 180,
                 width: 400,
-                mode: 'select',
+                mode: 'dragAndDrop',
                 emptyPanelText: 'A place to hide the columns'
             },
             bindingOptions: {

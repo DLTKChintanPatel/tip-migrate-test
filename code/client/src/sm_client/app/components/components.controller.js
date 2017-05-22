@@ -217,18 +217,18 @@ class ComponentController {
         
         removeEventListener("message", this.messageHandler);
         removeEventListener("beforeunload", this.beforeunloadHandler);
-        removeEventListener("unload", this.unloadHandler);
+        //removeEventListener("unload", this.unloadHandler);
         
         if (add) {
             if (window.addEventListener) {
                 window.addEventListener("message", this.messageHandler, false);
                 window.addEventListener("beforeunload", this.beforeunloadHandler, false);
-                window.addEventListener("unload", this.unloadHandler, false);  //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
+                //window.addEventListener("unload", this.unloadHandler, false);  //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             }
             else {
                 attachEvent("onmessage", this.messageHandler);
-                attachEvent("onunload", this.unloadHandler);
                 attachEvent("onbeforeunload", this.beforeunloadHandler);
+                //attachEvent("onunload", this.unloadHandler);
             }
         }
     }
