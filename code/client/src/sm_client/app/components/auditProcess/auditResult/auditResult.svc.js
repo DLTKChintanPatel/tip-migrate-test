@@ -11,6 +11,10 @@ class AuditResultService
     return this.dataService.getAuditCriteria(request).then(result => result.data);
   }
 
+  getMemoText(request) {
+    return this.dataService.getAmMemoText(request).then(result => result.data);
+  }
+
   getAuditResultGridColumns(){
       let columns = [
                 {

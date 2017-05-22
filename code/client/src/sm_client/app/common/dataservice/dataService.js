@@ -924,6 +924,10 @@ class DataService {
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }
+    
+    getAmMemoText(params){
+        return this.doPut('audit/memotext', params);
+    }
 
     
 
