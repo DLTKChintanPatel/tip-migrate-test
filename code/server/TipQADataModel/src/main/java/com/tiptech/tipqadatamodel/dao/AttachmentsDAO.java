@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmCritAttach;
+import com.tiptech.tipqadatamodel.domain.AmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.IpCritAttach;
 import com.tiptech.tipqadatamodel.domain.IpGrpToAttach;
@@ -53,6 +55,8 @@ public class AttachmentsDAO {
     public AttachmentsDAO() {
         attachTableMap.put("IP_GRP_TO_ATTACH", IpGrpToAttach.class);
         attachTableMap.put("IP_CRIT_ATTACH", IpCritAttach.class);
+        attachTableMap.put("AM_GRP_TO_ATTACH", AmGrpToAttach.class);
+        attachTableMap.put("AM_CRIT_ATTACH", AmCritAttach.class);
     }
 
     private long getNextId(String tableName, String businessUnit, String fieldName) {
