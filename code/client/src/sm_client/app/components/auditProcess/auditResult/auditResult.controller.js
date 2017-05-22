@@ -3,8 +3,7 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { getGridInstance } from '../../grid/grid.controller';
-
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
@@ -25,6 +24,8 @@ class AuditResultController extends AuditProcessController {
         this.loadCriteria(this.params);
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
+        this.uiDataSource = {
+        };
         // this.loadUILayout();
 
         //Component template
@@ -46,7 +47,7 @@ class AuditResultController extends AuditProcessController {
         //     buttonEvent: ""
         // }
         this.adminDrawerElements = [
-
+            
 
         ];
 
@@ -57,7 +58,8 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "Instruction",
                 isVisible: true,
                 isReadOnly: true,
-                bindValue: this.instructionText,
+                dataSource: this.uiDataSource,
+                bindValue: "instructionText",
                 attachmentSettings: "",
                 attachmentSaveEvent: ""
             }, {
@@ -65,7 +67,8 @@ class AuditResultController extends AuditProcessController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "Result",
                 isVisible: true,
-                bindValue: this.instructionText,
+                dataSource: this.uiDataSource,
+                bindValue: "resultText",
                 attachmentSettings: "",
                 attachmentSaveEvent: ""
             }, {
@@ -73,15 +76,17 @@ class AuditResultController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "Revision",
                 isVisible: true,
-                isReadOnly: true,
-                bindValue: this.placeholderText
+                isReadOnly: false,
+                dataSource: this.uiDataSource,
+                bindValue: "critRev"
             }, {
                 id: 4,
                 elementType: "input",
-                displayLabelID:"Lot Code",
+                displayLabelID:"Date Revised",
                 isVisible: true,
-                isReadOnly: true,
-                bindValue: this.test
+                isReadOnly: false,
+                dataSource: this.uiDataSource,
+                bindValue: "revisionDate"
             }
       
         ];
@@ -92,8 +97,8 @@ class AuditResultController extends AuditProcessController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "Auditor's Remarks",
                 isVisible: true,
-                isReadOnly: true,
-                bindValue: this.instructionText,
+                dataSource: this.uiDataSource,
+                bindValue: "auditorsRemarks",
                 attachmentSettings: "",
                 attachmentSaveEvent: ""
             }, {
@@ -102,32 +107,35 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "Pass or Fail",
                 isVisible: true,
                 isReadOnly: true,
-                bindValue: this.placeholderText
+                dataSource: this.uiDataSource,
+                bindValue: "passFail",
             }, {
                 id: 7,
                 elementType: "input",
                 displayLabelID: "% Quantity Passed",
                 isVisible: true,
                 isReadOnly: true,
-                bindValue: this.placeholderText
+                dataSource: this.uiDataSource,
+                bindValue: "qtyPassedPercent",
             }, {
                 id: 8,
                 elementType: "input",
                 displayLabelID: "Date Completed",
                 isVisible: true,
                 isReadOnly: true,
-                bindValue: this.placeholderText
+                dataSource: this.uiDataSource,
+                bindValue: "dateAuditCompleted",
             }, {
                 id: 9,
                 elementType: "input",
                 displayLabelID: "Revised By",
                 isVisible: true,
                 isReadOnly: true,
-                bindValue: this.placeholderText
+                dataSource: this.uiDataSource,
+                bindValue: "revisedBy",
             }
         ];
 
-        var self=this;
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
@@ -193,9 +201,21 @@ class AuditResultController extends AuditProcessController {
                     }
                 });
             }
+        // this.gridConfig['selectedRowKeys'] = [1];
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady');
-    }
+            // var dataGrid = getGridInstance(this.gridContainer);
+            // var keys = dataGrid.getSelectedRowKeys();
+            // if(keys.length == 0){
+            //     e.component.selectRowsByIndexes(0);
+            // }
+        }
+        this.gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged');
+            // if(e.selectedRowsData.length > 0){
+                this.updateCriteriaSection(e.selectedRowsData[0]);
+            // }
+        }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
         }
@@ -272,8 +292,74 @@ class AuditResultController extends AuditProcessController {
                 }
                 this.auditCriteriaAndDetails = data;
                 this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
+                this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
             });
     }
+
+    updateCriteriaSection(rowData){
+        this.uiDataSource.critRev = rowData.amResult.critRev;
+        this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
+        this.uiDataSource.instMtsn = rowData.instMtsn;
+        this.getCriteriaSectionMemoText(rowData);
+        this.uiDataSource.resultMtsn = rowData.amResult.resultMtsn;
+    }
+
+    updateResultSection(auditRecord){
+        let auditorRemarksMemoReqDto = {
+                mtsn: auditRecord.inspMtsn,
+                businessUnit: auditRecord.businessUnit
+        };
+        if (auditorRemarksMemoReqDto.mtsn != null && auditorRemarksMemoReqDto.mtsn != 0) {
+            this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
+                .then(data => {
+                    this.uiDataSource.auditorsRemarks = data.text;
+                });
+        } else {
+            this.uiDataSource.auditorsRemarks = '';
+        }
+
+        this.uiDataSource.passFail = auditRecord.passFail;
+        this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
+        this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
+        this.uiDataSource.revisedBy = auditRecord.whoModified;
+        this.uiDataSource.totalPossible = auditRecord.totalPossible;
+        this.uiDataSource.totalScore = auditRecord.totalScore;
+        this.uiDataSource.totalPosWeighted = auditRecord.totalPosWeighted;
+        this.uiDataSource.totalWeighted = auditRecord.totalWeighted;
+        this.uiDataSource.pcntMaxWeighted = auditRecord.pcntMaxWeighted;
+        this.uiDataSource.totalPassed = auditRecord.totalPassed;
+        this.uiDataSource.totalFailed = auditRecord.totalFailed;
+    }
+
+    getCriteriaSectionMemoText(rowData) {
+        let instMemoReqDto = {
+                mtsn: rowData.instMtsn,
+                businessUnit: rowData.amResult.businessUnit
+        };
+        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
+            this.auditResultService.getMemoText(instMemoReqDto)
+                .then(data => {
+                    this.uiDataSource.instructionText = data.text;
+                });
+        } else {
+            this.uiDataSource.instructionText = '';
+        }
+
+        let resultMemoReqDto = {
+                mtsn: rowData.amResult.resultMtsn,
+                businessUnit: rowData.amResult.businessUnit
+        };
+        if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
+            this.auditResultService.getMemoText(resultMemoReqDto)
+                .then(data => {
+                    this.uiDataSource.resultText = data.text;
+                });
+        } else {
+            this.uiDataSource.resultText = '';
+        }
+
+    }
+
 }
 
 export default AuditResultController;
