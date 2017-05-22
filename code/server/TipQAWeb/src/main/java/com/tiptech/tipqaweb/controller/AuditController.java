@@ -10,6 +10,8 @@ import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
@@ -112,4 +114,17 @@ public class AuditController {
         return response;
     }
     
+    @RequestMapping(value = "/audit/memotext", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getAuditMemoText(@RequestBody MemoRequestDTO req){
+        MemoResponseDTO response = null;
+        try {
+            response = auditService.getMemoText(req);
+        } catch (Exception e) {
+            response = new MemoResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
 }

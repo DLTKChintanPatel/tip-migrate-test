@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -96,14 +97,9 @@ public class AuditService {
         long objCommentMtsn = (long)mainRecord.getObjCommentMtsn();
         MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
         memoRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        memoRequestDTO.setrStatus("A");
         memoRequestDTO.setMtsn(objCommentMtsn);
-        memoRequestDTO.setModuleType("AM");
-        //Commenting these line for Dhaivat to fix since it's throwing class cast exceptions
-        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
-            MemoResponseDTO memoResponse = memoService.getMemoText(memoRequestDTO, req.getBusinessUnit(), false); 
-            response.setObjCommentText(memoResponse.getText());
-        }
+        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
+        response.setObjCommentText(memoResponse.getText());
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -139,6 +135,17 @@ public class AuditService {
         }
         
         return response;
+    }
+    
+    public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
+        memoRequestDTO.setrStatus("A");
+        memoRequestDTO.setModuleType("AM");
+        MemoResponseDTO memoResponse = new MemoResponseDTO();
+        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
+            memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
+            memoResponse.setText(memoResponse.getText());
+        }
+        return memoResponse;
     }
     
     public AuditListResponseDTO getAuditList(AuditListRequestDTO request){
@@ -278,6 +285,7 @@ public class AuditService {
             amRecordAndDesc.setRStatus((String)temp[11]);
             amRecordAndDesc.setPassFail((String)temp[12]);
             amRecordAndDesc.setInspBy((String)temp[13]);
+            amRecordAndDesc.setInspMtsn((temp[14] != null)?((BigDecimal)temp[14]).longValueExact() : null);
             amRecordAndDesc.setAuditTypeRev((temp[15] != null)?((BigDecimal)temp[15]).longValueExact() : null);
             amRecordAndDesc.setTotalPossible((BigDecimal)temp[16]);
             amRecordAndDesc.setTotalScore((BigDecimal)temp[17]);
@@ -299,9 +307,16 @@ public class AuditService {
             amRecordAndDesc.setWhoModified((String)temp[33]);
             amRecordAndDesc.setDateModified((Date)temp[34]);
             amRecordAndDesc.setAttachmentGrp2((temp[35] != null)?((BigDecimal)temp[35]).longValueExact() : null);
-            amRecordAndDesc.setRevision((temp[36] != null)?((BigDecimal)temp[36]).longValueExact() : null);
-            amRecordAndDesc.setIsTextRevised((String)temp[37]);
-            amRecordAndDesc.setAuditPerformedBy((String)temp[38]);
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                amRecordAndDesc.setRevision((temp[36] != null)?((BigDecimal)temp[36]).longValueExact() : null);
+                amRecordAndDesc.setIsTextRevised((String)temp[37]);
+                amRecordAndDesc.setAuditPerformedBy((String)temp[38]);
+            }else{
+                //MSSQL db has different column order than oracle db
+                amRecordAndDesc.setAuditPerformedBy((String)temp[36]);
+                amRecordAndDesc.setRevision((temp[37] != null)?((BigDecimal)temp[37]).longValueExact() : null);
+                amRecordAndDesc.setIsTextRevised((String)temp[38]);
+            }
             amRecordAndDesc.setProgramCode((String)temp[39]);
             amRecordAndDesc.setCustomerNumber((String)temp[40]);
             amRecordAndDesc.setSiteCode((String)temp[41]);

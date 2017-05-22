@@ -38,6 +38,7 @@ public class AmRecordAndDescriptionDTO {
     private String RStatus;
     private String passFail;
     private String inspBy;
+    private Long inspMtsn;
     private Long auditTypeRev;
     private BigDecimal totalPossible;
     private BigDecimal totalScore;
@@ -201,6 +202,14 @@ public class AmRecordAndDescriptionDTO {
 
     public void setInspBy(String inspBy) {
         this.inspBy = inspBy;
+    }
+
+    public Long getInspMtsn() {
+        return inspMtsn;
+    }
+
+    public void setInspMtsn(Long inspMtsn) {
+        this.inspMtsn = inspMtsn;
     }
 
     public Long getAuditTypeRev() {

@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -165,13 +166,19 @@ public class AuditDAO {
                 "         G_VENDOR.V_NAME,\n" +
                 "         G_CUSTOMER.CUSTOMER_NAME,\n" +
                 "         G_CONTRACT.CONTRACT,\n" +
-                "         G_CONTRACT.PRIORITY_RATING,\n" +
-                "         AC_IDS1.FIRSTNAME || ' ' || AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n" +
-                "         AC_IDS2.FIRSTNAME || ' ' || AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n" +
-                "         AC_IDS3.FIRSTNAME || ' ' || AC_IDS3.LASTNAME\n" +
-                "             AS TO_BE_AUDITED_FULLNAME,\n" +
-                "         AC_IDS4.FIRSTNAME || ' ' || AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n" +
-                "    FROM AM_RECORD\n" +
+                "         G_CONTRACT.PRIORITY_RATING,\n");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                sql.append("  AC_IDS1.FIRSTNAME || ' ' || AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n" +
+                    "         AC_IDS2.FIRSTNAME || ' ' || AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n" +
+                    "         AC_IDS3.FIRSTNAME || ' ' || AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n"+
+                    "         AC_IDS4.FIRSTNAME || ' ' || AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
+                }else{
+                sql.append("  AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n" +
+                    "         AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n" +
+                    "         AC_IDS3.FIRSTNAME + ' ' + AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n"+
+                    "         AC_IDS4.FIRSTNAME + ' ' + AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
+                } 
+                sql.append("    FROM AM_RECORD\n" +
                 "         LEFT JOIN G_VENDOR\n" +
                 "             ON     (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
                 "                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
