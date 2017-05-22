@@ -18,7 +18,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
-            <select ng-model="vm.element.bindValue" class="form-control" ng-options="temp for temp in {{vm.element.dropdownselection}}" ng-disabled="vm.element.isDisabled" ></select>
+            <select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in {{vm.element.dropdownselection}}" ng-disabled="vm.element.isDisabled" ></select>
         </div>
 	</div>	
 </div>
@@ -26,7 +26,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" >
             <label>{{vm.element.displayLabelID}}</label>
-            <input type="text" ng-model="vm.element.bindValue" class="form-control" ng-readonly="vm.element.isReadOnly" />
+            <input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly" />
         </div>
 	</div>	
 </div>
@@ -34,7 +34,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
-            <img data-ng-src="{{vm.element.bindValue}}" alt=""  style="width:300px; height:100px;">
+            <img data-ng-src="{{vm.element.dataSource[vm.element.bindValue]}}" alt=""  style="width:300px; height:100px;">
         </div>
 	</div>	
 </div>
@@ -42,7 +42,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
             <label>{{vm.element.displayLabelID}}</label>
-            <input type="radio" ng-model="vm.element.bindValue" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value" />{{temp.label}}
+            <input type="radio" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value" />{{temp.label}}
         </div>
 	</div>	
 </div>
@@ -85,7 +85,7 @@
 <div ng-if="vm.element.elementType == 'date'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-            <input type="date" ng-model="vm.element.bindValue" class="form-control" ng-readonly="vm.element.isReadOnly"/>
+            <input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
         </div>
 	</div>	
 </div>
