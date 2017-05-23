@@ -929,7 +929,13 @@ class DataService {
         return this.doPut('audit/memotext', params);
     }
 
+    saveAuditCriteriaRow(params){
+        return this.doPut('audit/updateCriteria', params);
+    }
     
+    saveAuditRecord(params){
+        return this.doPut('audit/save', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -15,6 +15,13 @@ class AuditResultService
     return this.dataService.getAmMemoText(request).then(result => result.data);
   }
 
+  saveCriteriaRow(request) {
+    return this.dataService.saveAuditCriteriaRow(request).then(result => result.data);
+  }
+  
+  saveAuditRecord(request) {
+    return this.dataService.saveAuditRecord(request).then(result => result.data);
+  }
   getAuditResultGridColumns(){
       let columns = [
                 {
