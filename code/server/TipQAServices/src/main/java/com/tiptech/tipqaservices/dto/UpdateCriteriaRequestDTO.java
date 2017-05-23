@@ -16,8 +16,11 @@ public class UpdateCriteriaRequestDTO {
     private String critCode;
     private String passFailCode;
     private String operationStatus;
+    private String caRequired;
     private String businessUnit;
-
+    private long resultMtsn;
+    private String resultMemoText;
+            
     public long getAmsn() {
         return amsn;
     }
@@ -56,6 +59,30 @@ public class UpdateCriteriaRequestDTO {
 
     public void setOperationStatus(String operationStatus) {
         this.operationStatus = operationStatus;
+    }
+
+    public String getCaRequired() {
+        return caRequired;
+    }
+
+    public void setCaRequired(String caRequired) {
+        this.caRequired = caRequired;
+    }
+
+    public long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setResultMtsn(long resultMtsn) {
+        this.resultMtsn = resultMtsn;
+    }
+
+    public String getResultMemoText() {
+        return resultMemoText;
+    }
+
+    public void setResultMemoText(String resultMemoText) {
+        this.resultMemoText = resultMemoText;
     }
 
     public String getBusinessUnit() {

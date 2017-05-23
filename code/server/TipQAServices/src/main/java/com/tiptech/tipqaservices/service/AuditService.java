@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.util.BeanUtil;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -52,6 +53,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -364,7 +366,15 @@ public class AuditService {
     
     public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, SQLException  {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
+        long resultMtsn = 0;
+    
         AmResult amResult = this.getAmResultRecord(request);
+
+        if(!StringHelper.isNullorEmpty(request.getResultMemoText())){
+            resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
+            amResult.setResultMtsn(resultMtsn);
+        };
+        amResult.setCaRequired(request.getCaRequired()); 
         amResult.setPfCode(request.getPassFailCode());
         amResult.setOperationStatus(request.getOperationStatus());
         Boolean isSuccess = auditDAO.updateAmResult(amResult);
@@ -441,6 +451,9 @@ public class AuditService {
             inspMtsn =  memoService.saveMemo("AM", request.getBussinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
+        if(request.getAttachmentGrp() != 0){
+           amRecord.setAttachmentGrp(inspMtsn);
+        }
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         isSuccess = auditDAO.updateAmRecord(amRecord);
         
