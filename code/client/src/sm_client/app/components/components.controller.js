@@ -273,5 +273,5 @@ class ComponentController {
         }
         return this.lookUpMap;
     }
-    
+} 
 export default ComponentController;
