@@ -26,6 +26,7 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {
         };
+
         // this.loadUILayout();
 
         //Component template
@@ -136,6 +137,8 @@ class AuditResultController extends AuditProcessController {
             }
         ];
 
+        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
+
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
@@ -218,6 +221,7 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
+            self.test.isReadOnly = false;
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);

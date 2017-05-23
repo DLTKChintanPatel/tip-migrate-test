@@ -12,8 +12,8 @@ class AuditIdentificationController extends AuditProcessController {
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
         this.auditIdentificationService = auditIdentificationService; 
-        this.userData = this.dataService.getUser().getUserData();        
-        this.activate();     
+        this.userData = this.dataService.getUser().getUserData();  
+        this.lookUp ={};        this.activate();     
     }
     /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
     setActiveTabs(){
@@ -521,6 +521,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.loadUILayout(data.amRecord.auditType)
+        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;    
     }
     setProcessCodeListGridAndData(){
