@@ -26,6 +26,7 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {
         };
+
         // this.loadUILayout();
         this.isInactive = true;
         this.resultAttachSettings = {
@@ -175,10 +176,12 @@ class AuditResultController extends AuditProcessController {
             }
         ];
 
-        this.lookup = {};
-        for (var i = 0, len = this.criteriaSectionElements.length; i < len; i++) {
-            this.lookup[this.criteriaSectionElements[i].id] = this.criteriaSectionElements[i];
-        }
+        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
+
+  //      this.lookup = {};
+  //     for (var i = 0, len = this.criteriaSectionElements.length; i < len; i++) {
+  //          this.lookup[this.criteriaSectionElements[i].id] = this.criteriaSectionElements[i];
+  //      }
 
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
@@ -265,6 +268,7 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
+            self.test.isReadOnly = false;
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);

@@ -262,7 +262,27 @@ class ComponentController {
     activate() {
         this.removeOrAddListeners(true);
     }
-    
+
+    createAndLoadLookUpMap(primary, secondary, adminUi){
+        this.lookUpMap = {};
+        this.tempLayoutArray  = [primary, secondary, adminUi] ;
+        for(let temp in this.tempLayoutArray){
+            for  (let  i  =  0,  len  =  temp.length;  i  <  len;  i++) {
+                this.lookUpMap[temp[i].id] = temp[i];
+            } 
+		}
+	}
+    /*
+    * loadUILayout and saveUILayout load and save non-grid tipqaUI html field components - critical, standard, and adminDrawer for a particular screen, type, and BU.
+    * If these two methods get more complex than 1 line each please refactor into their own service.
+    */
+    loadUILayout(params) {
+        return this.dataService.loadUILayout(params).then(result => result.data);
+    } 
+
+    saveUILayout(params) {
+        return this.dataService.saveUILayout(params).then(result => result.data);
+    }    
 }
 
 export default ComponentController;

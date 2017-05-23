@@ -12,8 +12,8 @@ class AuditIdentificationController extends AuditProcessController {
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
         this.auditIdentificationService = auditIdentificationService; 
-
-        this.activate();     
+        this.userData = this.dataService.getUser().getUserData();  
+        this.lookUp ={};        this.activate();     
     }
     /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
     setActiveTabs(){
@@ -68,6 +68,7 @@ class AuditIdentificationController extends AuditProcessController {
         };  
         this.setupAttachBars(this.standardAuditObjectiveAttachSettings);      
     }
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(){
         this.sortableOptionsAdminDrawer={
             connectWith: '#auditIdentificationParentId .tipitem',
@@ -76,7 +77,7 @@ class AuditIdentificationController extends AuditProcessController {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
-                console.log('After: ' + logEntry);
+               // console.log('After: ' + logEntry);
             }
         }
         this.sortableOptionsCriticalView={
@@ -86,7 +87,7 @@ class AuditIdentificationController extends AuditProcessController {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
-                console.log('After: ' + logEntry);
+              //  console.log('After: ' + logEntry);
             }
         }
         this.sortableOptionsStandardView={
@@ -96,11 +97,70 @@ class AuditIdentificationController extends AuditProcessController {
                 var logEntry = this.standardView.map(function (i) {
                     return i.id;
                 }).join(', ');
-                console.log('After: ' + logEntry);
+              //  console.log('After: ' + logEntry);
             }
         }
     }
-    defineUiFields() {
+    /** loadUILayout will attempt to load any custom layout from the server and apply it to the 3 ui areas.  If no result is found on the server then
+     * the layout is set to the default layout.       * 
+     */
+    loadUILayout(auditType){
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: auditType,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.criticalView) {
+                        this.criticalView = uiLayoutObj.criticalView;
+                    }
+                    if(uiLayoutObj.standardView) {
+                        this.standardView = uiLayoutObj.standardView;
+                    }
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+auditType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+        });
+    }
+    /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
+    saveUILayout(auditType){
+        let uiLayout = {criticalView: this.criticalView, standardView: this.standardView, adminDrawerView: this.adminDrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: auditType,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMess = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }    
+    saveConfiguration() {
+        this.saveUILayout(this.auditIdentificationData.amRecord.auditType);
+    }
+    defaultUiFields() {
         this.adminDrawerView = [
             {
                 id: 25,
@@ -109,7 +169,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
-                bindValue: "approvedBy",
+                bindValue: "whoApproved",
             },
             {
                 id: 26,
@@ -118,7 +178,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
-                bindValue: "approvedBy",
+                bindValue: "assignedToName",
             },
             {
                 id: 27,
@@ -145,7 +205,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
-                bindValue: "auditPerformedBy",
+                bindValue: "auditPerformedByName",
             },
             {
                 id: 30,
@@ -154,7 +214,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
-                bindValue: "inspBy",
+                bindValue: "completedByName",
             },
             {
                 id: 31,
@@ -383,7 +443,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "Date Revised",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: true, 
                 dataSource: this.auditIdentificationData.amRecord,
                 bindValue: "dateModified",
             },
@@ -453,14 +513,15 @@ class AuditIdentificationController extends AuditProcessController {
                 }
             });
     }
-    /* bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
+    /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data){
         this.auditIdentificationData = data;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
         this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
-        this.defineUiFields();
+        this.loadUILayout(data.amRecord.auditType)
+        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;    
     }
     setProcessCodeListGridAndData(){
@@ -488,8 +549,11 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     clickSave(){
-        $log.info('criticalview:',this.criticalView);
+        //phase 2 implementation. 
     }
+    clickHideWarning() {
+        angular.element('#warningMess').modal('hide');
+    }    
 }
 
 export default AuditIdentificationController;
