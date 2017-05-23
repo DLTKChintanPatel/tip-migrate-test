@@ -1,7 +1,7 @@
 <div ng-if="vm.element.elementType == 'input'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly" />
         </div>
 	</div>	
@@ -9,7 +9,7 @@
 <div ng-if="vm.element.elementType == 'textarea'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" style="height:107px" ng-readonly="vm.element.isReadOnly" ></textarea>
         </div>
 	</div>	
@@ -17,7 +17,7 @@
 <div ng-if="vm.element.elementType == 'dropdown'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in {{vm.element.dropdownselection}}" ng-disabled="vm.element.isDisabled" ></select>
         </div>
 	</div>	
@@ -25,7 +25,7 @@
 <div ng-if="vm.element.elementType == 'checkbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" >
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" 
 				ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-true-value="'T'" ng-false-value="'F'" />
         </div>
@@ -34,7 +34,7 @@
 <div ng-if="vm.element.elementType == 'image'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <img data-ng-src="{{vm.element.dataSource[vm.element.bindValue]}}" alt=""  style="width:300px; height:100px;">
         </div>
 	</div>	
@@ -42,7 +42,7 @@
 <div ng-if="vm.element.elementType == 'radiogroup'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <input type="radio" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value" />{{temp.label}}
         </div>
 	</div>	
@@ -50,7 +50,7 @@
 <div ng-if="vm.element.elementType == 'attachmentbar'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" style="height:58px;">
-			<label>{{vm.element.displayLabelID}}</label>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
         </div>
 	</div>	
@@ -58,7 +58,7 @@
 <div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea'" ng-show="vm.element.isVisible">
 	<div class="row" >
 		<div class="col-sm-12">
-			<label>{{vm.element.displayLabelID}}</label>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
 			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  style="height:83px;" ng-readonly="vm.element.isReadOnly" ></textarea>
 		</div>
 	</div>
@@ -71,7 +71,7 @@
 <div ng-if="vm.element.elementType == 'group'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-            <label>{{vm.element.displayLabelID}}</label>
+            <label>{{vm.lang[vm.element.displayLabelID]}}</label>
             <hr>    
         </div>
 	</div>	
@@ -79,7 +79,7 @@
 <div ng-if="vm.element.elementType == 'button'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-            <button type="button" class="btn btn-primary btn-md" ng-disabled="vm.element.isDisabled" ng-click="vm.element.buttonEvent">{{vm.element.displayLabelID}}</button>
+            <button type="button" class="btn btn-primary btn-md" ng-disabled="vm.element.isDisabled" ng-click="vm.element.buttonEvent">{{vm.lang[vm.element.displayLabelID]}}</button>
         </div>
 	</div>	
 </div>

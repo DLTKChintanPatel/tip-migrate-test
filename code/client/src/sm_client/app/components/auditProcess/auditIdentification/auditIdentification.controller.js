@@ -165,7 +165,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 25,
                 elementType: "input",
-                displayLabelID: "Approved By",
+                displayLabelID: "APPROVED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -174,7 +174,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 26,
                 elementType: "input",
-                displayLabelID: "Assigned to Name",
+                displayLabelID: "ASSIGNED_TO_NAME",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -183,7 +183,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 27,
                 elementType: "checkbox",
-                displayLabelID: "Audit Approved",
+                displayLabelID: "AUDIT_APPROVED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -192,7 +192,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 28,
                 elementType: "input",
-                displayLabelID: "Audit Performed By",
+                displayLabelID: "AUDIT_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -201,7 +201,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 29,
                 elementType: "input",
-                displayLabelID: "Audit Performed by Name",
+                displayLabelID: "AUDIT_PERFORMED_BY_NAME",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -210,7 +210,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 30,
                 elementType: "input",
-                displayLabelID: "Complete by Name",
+                displayLabelID: "COMPLETED_BY_NAME",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -219,7 +219,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 31,
                 elementType: "input",
-                displayLabelID: "Completed By",
+                displayLabelID: "COMPLETED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -228,7 +228,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 32,
                 elementType: "input",
-                displayLabelID: "Customer Name",
+                displayLabelID: "CUSTOMER_NAME",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -237,7 +237,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 33,
                 elementType: "input",
-                displayLabelID: "Date Approved",
+                displayLabelID: "DATE_APPROVED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -246,7 +246,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 34,
                 elementType: "input",
-                displayLabelID: "Pass or Fail",
+                displayLabelID: "PASS_OR_FAIL",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -255,7 +255,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 35,
                 elementType: "textarea",
-                displayLabelID: "Schedule Comments",
+                displayLabelID: "SCHEDULE_COMMENTS",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -264,7 +264,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 36,
                 elementType: "input",
-                displayLabelID: "Type Revision",
+                displayLabelID: "TYPE_REVISION",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -275,7 +275,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 1,
                 elementType: "textarea",
-                displayLabelID: "Summary",
+                displayLabelID: "AUDIT_SUMMARY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -284,7 +284,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
-                displayLabelID: "Standard Audit Objective", //STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
+                displayLabelID: "STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData,
@@ -295,7 +295,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 3,
                 elementType: "input",
-                displayLabelID: "Supplier Name",
+                displayLabelID: "SUPPLIER_NAME", //Supplier Name",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -304,7 +304,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 4,
                 elementType: "input",
-                displayLabelID: "Supplier",
+                displayLabelID: "SUPPLIER", 
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -313,7 +313,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 5,
                 elementType: "input",
-                displayLabelID: "Site Code",
+                displayLabelID: "SITE_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -322,7 +322,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 6,
                 elementType: "input",
-                displayLabelID: "Date Audit Due",
+                displayLabelID: "DATE_AUDIT_DUE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -331,7 +331,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 7,
                 elementType: "input",
-                displayLabelID: "To Be Audited",
+                displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -340,7 +340,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 8,
                 elementType: "input",
-                displayLabelID: "Date Completed",
+                displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -349,7 +349,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 9,
                 elementType: "input",
-                displayLabelID: "Assigned To", //"ASSIGNED_TO",
+                displayLabelID: "ASSIGNED_TO", 
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -360,7 +360,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 10,
                 elementType: "input",
-                displayLabelID: "Location Code",
+                displayLabelID: "LOCATION_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -369,7 +369,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 11,
                 elementType: "input",
-                displayLabelID: "Factory Code",
+                displayLabelID: "FACTORY_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -378,7 +378,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 12,
                 elementType: "input",
-                displayLabelID: "Program Code",
+                displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -387,7 +387,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 13,
                 elementType: "input",
-                displayLabelID: "Date Started",
+                displayLabelID: "DATE_STARTED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -396,7 +396,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 14,
                 elementType: "input",
-                displayLabelID: "Started By",
+                displayLabelID: "STARTED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -405,7 +405,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 15,
                 elementType: "input",
-                displayLabelID: "Project",
+                displayLabelID: "PROJECT",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -414,7 +414,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 16,
                 elementType: "input",
-                displayLabelID: "FRACAS Identifier",
+                displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -423,7 +423,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 17,
                 elementType: "input",
-                displayLabelID: "Revision",
+                displayLabelID: "REVISION",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -432,7 +432,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 18,
                 elementType: "input",
-                displayLabelID: "Revised By",
+                displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -441,7 +441,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 19,
                 elementType: "input",
-                displayLabelID: "Date Revised",
+                displayLabelID: "DATE_REVISED",
                 isVisible: true,
                 isReadOnly: true, 
                 dataSource: this.auditIdentificationData.amRecord,
@@ -450,7 +450,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 20,
                 elementType: "input",
-                displayLabelID: "Customer",
+                displayLabelID: "CUSTOMER",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -459,7 +459,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 21,
                 elementType: "input",
-                displayLabelID: "Audit Status", //  "AUDIT_STATUS",
+                displayLabelID: "AUDIT_STATUS", 
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -468,7 +468,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 22,
                 elementType: "input",
-                displayLabelID: "Audit Type",
+                displayLabelID: "AUDIT_TYPE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -477,7 +477,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 23,
                 elementType: "input",
-                displayLabelID: "Business unit",
+                displayLabelID: "BUSINESS_UNIT",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -486,7 +486,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 24,
                 elementType: "input",
-                displayLabelID: "Sequence Number",
+                displayLabelID: "SEQUENCE_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.auditIdentificationData.amRecord,
@@ -527,25 +527,25 @@ class AuditIdentificationController extends AuditProcessController {
     setProcessCodeListGridAndData(){
         this.gridContainerForProcessCodeList = 'gridContainer1';
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
-        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns();
+        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(this.vari[0]);
     }
 
     setCommodityCodeListGridAndData(){
         this.gridContainerForCommodityCodeList = 'gridContainer2';
         this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig(); 
-        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns();
+        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(this.vari[0]);
     }
 
     setPartGroupListGridAndData(){
         this.gridContainerForPartGroupList = 'gridContainer3';
         this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig(); 
-        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns();
+        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(this.vari[0]);
     }
 
     setPartNumberListGridAndData(){
         this.gridContainerForPartNumberList = 'gridContaine4';
         this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig(); 
-        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns();
+        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(this.vari[0]);
     }
 
     clickSave(){

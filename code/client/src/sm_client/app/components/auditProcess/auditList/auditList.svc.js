@@ -15,173 +15,173 @@ class AuditListService {
         return this.dataService.getAuditList(request).then(result => result.data);
     }
 
-    getAuditListGridColumns() {
+    getAuditListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'auditType',
-                caption: 'Audit Type'
+                caption: lang.AUDIT_TYPE //'Audit Type'
             }, 
             {
                 alignment: 'center',
                 dataField: 'amSn',
-                caption: 'Sequence Number'
+                caption: lang.SEQUENCE_NUMBER //'Sequence Number'
             }, 
             {
                 alignment: 'center',
                 dataField: 'scheduledDate',
-                caption: 'Date Audit Due'
+                caption: lang.DATE_AUDIT_DUE // 'Date Audit Due'
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateStarted',
-                caption: 'Date Started'
+                caption: lang.DATE_STARTED //'Date Started'
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                caption: 'Date Completed'
+                caption: lang.DATE_COMPLETED
             }, 
             {
                 alignment: 'center',
                 dataField: 'auditStatus',
-                caption: 'Audit Status'
+                caption: lang.AUDIT_STATUS
             },
             {
                 alignment: 'center',
                 dataField: 'supplier',
-                caption: 'Supplier',
+                caption: lang.SUPPLIER,
             },
             {
                 alignment: 'center',
                 dataField: 'supplierName',
-                caption: 'Supplier Name',
+                caption: lang.SUPPLIER_NAME,
             },
             {
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption: 'Site Code',
+                caption: lang.SITE_CODE,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption: 'Project',
+                caption: lang.PROJECT,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption: 'Location Code',
+                caption: lang.LOCATION_CODE,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'passFail',
-                caption: 'Pass or Fail',
+                caption: lang.PASS_OR_FAIL,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'inspBy',
-                caption: 'Completed By',
+                caption: lang.COMPLETED_BY,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'inspByName',
-                caption: 'Completed By Name',
+                caption: lang.COMPLETED_BY_NAME,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'assignedTo',
-                caption: 'Assigned To',
+                caption: lang.ASSIGNED_TO,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'assignedToName',
-                caption: 'Assigned To Name',
+                caption: lang.ASSIGNED_TO_NAME,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'auditTypeRev',
-                caption: 'Type Revision',
+                caption: lang.TYPE_REVISION,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'toBeAudited',
-                caption: 'To Be Audited',
+                caption: lang.TO_BE_AUDITED,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'toBeAuditedName',
-                caption: 'To Be Audited Name',
+                caption: lang.TO_BE_AUDITED_NAME,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption: 'Customer',
+                caption: lang.CUSTOMER,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'customerName',
-                caption: 'Customer Name',
+                caption: lang.CUSTOMER_NAME,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'auditPerformedBy',
-                caption: 'Audit Performed By',
+                caption: lang.AUDIT_PERFORMED_BY,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'auditperformedByName',
-                caption: 'Audit Performed By Name',
+                caption: lang.AUDIT_PERFORMED_BY_NAME,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'summary',
-                caption: 'Summary',
+                caption: lang.SUMMARY,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'scheduleComments',
-                caption: 'Schedule Comments',
+                caption: lang.SCHEDULE_COMMENTS,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'auditApproved',
-                caption: 'Audit Approved',
+                caption: this.AUDIT_APPROVED,
                 visible: false,
                 dataType: 'boolean'                
             },
             {
                 alignment: 'center',
                 dataField: 'whoApproved',
-                caption: 'Approved By',
+                caption: lang.APPROVED_BY,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'dateApproved',
-                caption: 'Date Approved',
+                caption: lang.DATE_APPROVED,
                 visible: false,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit',
+                caption: lang.BUSINESS_UNIT,
                 visible: false,
             },
         ];

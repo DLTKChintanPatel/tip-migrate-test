@@ -11,125 +11,125 @@ class AuditIdentificationService
         return this.dataService.getAuditIdentificationData(request).then(result => result.data);
     }
 
-    getProcessCodeListGridColumns() {
+    getProcessCodeListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'processCode',
-                caption: 'Process Code'
+                caption: lang.PROCESS_CODE
             }, {
                 alignment: 'center',
                 dataField: 'description',
-                caption: 'Description'
+                caption: lang.PROCESS_CODE_DESCRIPTION
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: 'Revised By'
+                caption: lang.REVISED_BY
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: 'Date Revised'
+                caption: lang.DATE_REVISED
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }, {                    
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
     }
 
-    getCommodityCodeListGridColumns() {
+    getCommodityCodeListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption: 'Commodity Code'
+                caption: lang.COMMODITY_CODE 
             }, {
                 alignment: 'center',
                 dataField: 'description',
-                caption: 'Description'
+                caption: lang.COMMODITY_CODE_DESCRIPTION
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: 'Revised By'
+                caption: lang.REVISED_BY
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: 'Date Revised'
+                caption: lang.DATE_REVISED
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }, {                    
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
     }
 
-    getPartGroupListGridColumns() {
+    getPartGroupListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'partGroup',
-                caption: 'Part Group'
+                caption: lang.PART_GROUP 
             }, {
                 alignment: 'center',
                 dataField: 'description',
-                caption: 'Description'
+                caption: lang.PART_GROUP_DESCRIPTION 
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: 'Revised By'
+                caption: lang.REVISED_BY
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: 'Date Revised'
+                caption: lang.DATE_REVISED
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }, {                    
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
     }
 
-    getPartNumberListGridColumns() {
+    getPartNumberListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: 'Part Number'
+                caption: lang.PART_NUMBER 
             }, {
                 alignment: 'center',
                 dataField: 'description',
-                caption: 'Description'
+                caption: lang.PART_NUMBER_DESCRIPTION 
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: 'Revised By'
+                caption: lang.REVISED_BY
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption: 'Date Revised'
+                caption: lang.DATE_REVISED
             }, {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             }, {                    
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                caption: 'Originating Business Unit'
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;

@@ -18,6 +18,7 @@ let adminUiComponent = function(){
 		scope: {
             'sortableObptions': '=',
             'elementsArray':"=",
+			'lang':"=",
             'isVisible':"="
         },
 		bindToController: true

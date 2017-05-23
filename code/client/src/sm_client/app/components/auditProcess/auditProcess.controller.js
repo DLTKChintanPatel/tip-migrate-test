@@ -8,7 +8,13 @@ class AuditProcessController extends ComponentController{
         this.domain = auditprocessdomain;        
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
-        this.dataService = dataService;            
+        this.dataService = dataService;   
+        this.vari = this.dataService.returnLanguage();        
+        
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });          
+                          
     }
     //Set the header information using jQuery. 
     setHeaderInfo(auditType, auditStatus, amSn, businessUnit) {

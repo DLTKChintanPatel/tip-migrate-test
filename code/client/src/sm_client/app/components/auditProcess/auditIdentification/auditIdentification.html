@@ -1,16 +1,16 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="auditIdentificationParentId" class="white-bk">
-        <tipadminuidrawer sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element"></tipqaui>
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element"></tipqaui>
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
@@ -21,7 +21,7 @@
                     <div class="panel panel-default panel-border" id="panel1">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">Part Group List</a>
+                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vm.vari[0].PART_GROUP_LIST}}</a>
                             </h4>
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse">
@@ -37,7 +37,7 @@
                     <div class="panel panel-default panel-border" id="panel2">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseTwo" class="collapsed">Process Code List</a>
+                                <a data-toggle="collapse" data-target="#collapseTwo" class="collapsed">{{vm.vari[0].PROCESS_CODE_LIST}}</a>
                             </h4>
                         </div>
                         <div id="collapseTwo" class="panel-collapse collapse">
@@ -53,7 +53,7 @@
                     <div class="panel panel-default panel-border" id="panel3">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseThree" class="collapsed">Commodity Code List</a>
+                                <a data-toggle="collapse" data-target="#collapseThree" class="collapsed">{{vm.vari[0].COMMODITY_CODE_LIST}}</a>
                             </h4>
                         </div>
                         <div id="collapseThree" class="panel-collapse collapse">
@@ -69,7 +69,7 @@
                     <div class="panel panel-default panel-border" id="panel4">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseFour" class="collapsed">Part Number List</a>
+                                <a data-toggle="collapse" data-target="#collapseFour" class="collapsed">{{vm.vari[0].PART_NUMBER_LIST}}</a>
                             </h4>
                         </div>
                         <div id="collapseFour" class="panel-collapse collapse">
@@ -86,7 +86,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSave()">Save</button>
             </div>           -->
             <div class="div-display-inline" style="margin-left:15px">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">Save Configuration</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
     </div>

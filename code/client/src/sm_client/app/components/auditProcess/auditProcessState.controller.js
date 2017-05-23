@@ -11,12 +11,8 @@ class AuditProcessStateController extends AuditProcessController{
         this.scope = $scope;
         this.activate();
     }   
-    activate() {
-        this.scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });         
+    activate() {      
         super.activate();        
-        this.vari = this.dataService.returnLanguage();        
     }    
 }
 
