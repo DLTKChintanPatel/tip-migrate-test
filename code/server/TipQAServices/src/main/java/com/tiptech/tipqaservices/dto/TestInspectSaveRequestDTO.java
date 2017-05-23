@@ -10,6 +10,7 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private String loginId;
     private Long ncsn;
     private String workCenter;
+    private String itemMasterPartRev;
     private List<SpecInstructionsDTO> specialInstructions;
     private SnDefectPopupDTO snDefectPopupDTO;
     private BigDecimal inspectionQty;
@@ -151,4 +152,13 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     public void setCustomPopupRevision(Long customPopupRevision) {
         this.customPopupRevision = customPopupRevision;
     } 
+
+    public String getItemMasterPartRev() {
+        return itemMasterPartRev;
+    }
+
+    public void setItemMasterPartRev(String itemMasterPartRev) {
+        this.itemMasterPartRev = itemMasterPartRev;
+    }
+    
 }

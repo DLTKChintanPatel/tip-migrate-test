@@ -575,7 +575,8 @@ public class SnProcService {
         try{
             SnTransHist snTransHist = new SnTransHist();
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
-            snTransHist.setOperation(snTransCurr.getLastOperation());
+            snTransHist.setOperation(aRequest.getOperationCode());
+            snTransHist.setOpcodeRevision(aRequest.getOpCodeRevision());
             snTransHist.setDefectnum(aRequest.getDefectCode());
             snTransHist.setDefectQty(aRequest.getDefectQty());
             snTransHist.setRetestInsp(aRequest.getReinspect() != null && aRequest.getReinspect() ? "T" : "F");
@@ -584,7 +585,7 @@ public class SnProcService {
             snTransHist.setFailureSn(aRequest.getFailureSn());
             snTransHist.setFailureGrouping(aRequest.getFailureGrouping());
             snTransHist.setFailureParent(aRequest.getFailureParent());
-            snTransHist.setInspectPartRevision(aRequest.getPartRevision());
+            snTransHist.setInspectPartRevision(aRequest.getInspectionPartRev());
             snTransHist.setSnPopupType(aRequest.getSnPopupType());
             snTransHist.setCustomPopRevision(aRequest.getCustomPopupRevision());
             snTransHist.setComponent(aRequest.getComponentPart());
@@ -596,6 +597,11 @@ public class SnProcService {
             snTransHist.setDesignate(aRequest.getDesignate());
             snTransHist.setCompvend(aRequest.getCompVend());
             snTransHist.setSiteCode(aRequest.getSiteCode());
+            snTransHist.setPartRev(aRequest.getPartRevision());
+            snTransHist.setNextOperation(snTransCurr.getNextOperation());
+            snTransHist.setNextOperationStepOrder(snTransCurr.getNextOperationStepOrder());
+            snTransHist.setNextOperationStepOrderSub(snTransCurr.getNextOperationStepOrderSub());
+            snTransHist.setLineQty(0L); //TODO : Buy off Quantity NC was not developed for GE. Hence defaulting it to Zero.
             if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
                 snTransHist.setOpControlInspection(aRequest.getOpControlInspection());
             }

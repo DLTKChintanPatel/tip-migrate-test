@@ -26,7 +26,6 @@ import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -94,10 +93,8 @@ public class TestInspectSaveService {
         SnProcResponseDTO procResponse;
 
         for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
-            if (requestDTO.isIsPass() == false) {
-                snProcDTO.setDefectCode(component.getDefectCode());
-                snProcDTO.setDefectQty(component.getDefectQty());
-            }
+            snProcDTO.setDefectCode(component.getDefectCode());
+            snProcDTO.setDefectQty(component.getDefectQty());
             snProcDTO.setComponentPart(component.getPartNumber());
             snProcDTO.setDesignate(component.getRefDesignator());
             snProcDTO.setCompVend(component.getSupplier());
@@ -106,8 +103,8 @@ public class TestInspectSaveService {
             snProcDTO.setDateCode(component.getDateCode());
             snProcDTO.setLotCode(component.getLotCode());
             snProcDTO.setTraceCode(component.getTraceCode());
-            snProcDTO.setOperator(component.getOperatorResponsible());           
-            
+            snProcDTO.setOperator(component.getOperatorResponsible());
+
             procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
             if (procResponse.isIsSuccess()) {
                 saveProcDetails(requestDTO, procResponse);
@@ -181,7 +178,8 @@ public class TestInspectSaveService {
         snProcDTO.setWhoModified(requestDTO.getLoginId());
         snProcDTO.setWorkCenter(requestDTO.getWorkCenter());
         snProcDTO.setPartNumber(requestDTO.getPartNumber());
-        snProcDTO.setPartRevision(requestDTO.getInspectionPartRev());
+        snProcDTO.setPartRevision(requestDTO.getItemMasterPartRev());
+        snProcDTO.setInspectionPartRev(requestDTO.getInspectionPartRev());
         snProcDTO.setOperator(requestDTO.getLoginId());
         snProcDTO.setLoginId(requestDTO.getLoginId());
         snProcDTO.setSnPopupType(requestDTO.getSnPopupType());

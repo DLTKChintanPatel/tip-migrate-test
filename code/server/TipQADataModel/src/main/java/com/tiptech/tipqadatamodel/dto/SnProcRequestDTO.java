@@ -58,6 +58,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private String snPopupType;
     private Long customPopupRevision;
     private String opControlInspection;
+    private String inspectionPartRev;
     
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList(); 
@@ -438,6 +439,14 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setOpControlInspection(String opControlInspection) {
         this.opControlInspection = opControlInspection;
+    }
+
+    public String getInspectionPartRev() {
+        return inspectionPartRev;
+    }
+
+    public void setInspectionPartRev(String inspectionPartRev) {
+        this.inspectionPartRev = inspectionPartRev;
     }
     
 }
