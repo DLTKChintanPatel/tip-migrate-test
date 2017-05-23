@@ -26,7 +26,8 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" >
             <label>{{vm.element.displayLabelID}}</label>
-            <input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly" />
+            <input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" 
+				ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-true-value="'T'" ng-false-value="'F'" />
         </div>
 	</div>	
 </div>

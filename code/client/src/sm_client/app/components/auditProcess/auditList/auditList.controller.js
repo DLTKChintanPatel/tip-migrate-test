@@ -79,7 +79,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['selectedRowKeys'] = [1];
         this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
-        }
+        }     
     }
 
     loadAuditList() {
