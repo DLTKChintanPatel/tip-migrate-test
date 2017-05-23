@@ -2,7 +2,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
