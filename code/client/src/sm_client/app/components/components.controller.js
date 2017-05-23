@@ -268,7 +268,7 @@ class ComponentController {
         this.tempLayoutArray  = [primary, secondary, adminUi] ;
         for(let temp in this.tempLayoutArray){
             for  (let  i  =  0,  len  =  temp.length;  i  <  len;  i++) {
-                this.lookup[temp[i].id] = temp[i];
+                this.lookUpMap[temp[i].id] = temp[i];
             } 
         }
         return this.lookUpMap;
