@@ -12,7 +12,7 @@ class AuditIdentificationController extends AuditProcessController {
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
         this.auditIdentificationService = auditIdentificationService; 
-
+        this.lookUp ={};
         this.activate();     
     }
     /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
@@ -461,6 +461,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.defineUiFields();
+        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;    
     }
     setProcessCodeListGridAndData(){

@@ -27,7 +27,6 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource = {
         };
 
-        this.test = {isReadOnly:true};
         // this.loadUILayout();
 
         //Component template
@@ -59,7 +58,7 @@ class AuditResultController extends AuditProcessController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "Instruction",
                 isVisible: true,
-                isReadOnly: this.test,
+                isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "instructionText",
                 attachmentSettings: "",
@@ -137,6 +136,8 @@ class AuditResultController extends AuditProcessController {
                 bindValue: "revisedBy",
             }
         ];
+
+        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
 
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
