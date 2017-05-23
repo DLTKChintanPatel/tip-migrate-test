@@ -39,6 +39,7 @@ import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
+import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
@@ -467,5 +468,31 @@ public class AuditService {
         response.setIsSuccess(isSuccess);
         return response;
     }
-            
+    
+    public AuditSaveResponseDTO reassignAudit(ReassignAuditRequestDTO request, String remoteHost) throws Exception{
+        AuditSaveResponseDTO response = new AuditSaveResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(gBusinessUnit.getParentBu());
+        
+        Boolean isSuccess = false;
+        String sqeLoginId = null;
+        //ToDo: Commenting below line until we complete pending legacy issue to add SQE login id associated to supplier
+        //sqeLoginId = auditDAO.getLoginIdOrApprovalGroupForAuditReassign(request.getSupplier(), businessUnits, request.getSiteCode(), request.getActivateSupplierBySiteCode());
+        
+        if(sqeLoginId != null){
+            isSuccess = true;
+        }
+        if(isSuccess){
+            transectionManagementService = transectionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
+        }
+        
+        //Setting up response to True by hardcoding until legacy issue completes
+        isSuccess = true;
+        //
+        response.setIsSuccess(isSuccess);
+        return response;
+    }        
 }
