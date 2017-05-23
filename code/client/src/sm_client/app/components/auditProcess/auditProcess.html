@@ -1,22 +1,22 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.wolist">{{vm.vari[0].HOME}} Home</a>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.auditprocess.auditlist">{{vm.vari[0].AUDIT_MANAGEMENT}} Audit Management</a>
+            <a ui-sref="app.auditprocess.auditlist">{{vm.vari[0].AUDIT_MANAGEMENT}}</a>
         </li>
     </ul>
 </div>
 <span class="page-title"><i class="fa fa-search-plus"></i></span>
-<h3 class="page-title">{{vm.vari[0].AUDIT_TYPE}} Audit Type
+<h3 class="page-title">{{vm.vari[0].AUDIT_TYPE}}
     <span id="headerAuditType" class="blue-text"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
-        <p>{{vm.vari[0].STATUS}}Status: <span id="headerStatus" class="blue-text"></span></p>
-        <p>{{vm.vari[0].SEQUENCE_NUMBER}}Sequence Number: <span id="headerSequence" class="blue-text"></span></p>
-        <p>{{vm.vari[0].BUSINESS_UNIT}}Business Unit: <span id="headerBusinessUnit" class="blue-text"></span></p>
+        <p>{{vm.vari[0].AUDIT_STATUS}} <span id="headerStatus" class="blue-text"></span></p>
+        <p>{{vm.vari[0].SEQUENCE_NUMBER}} <span id="headerSequence" class="blue-text"></span></p>
+        <p>{{vm.vari[0].BUSINESS_UNIT}} <span id="headerBusinessUnit" class="blue-text"></span></p>
     </div>
 </h3>
 <div class="audit-process-wrapper">
@@ -24,19 +24,19 @@
         <li id="auditList" role="presentation" class="active">
             <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.auditprocess.auditlist"
                 aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].AUDITS}} Audits
+                    {{vm.vari[0].AUDITS}}
                 </a>
         </li>
         <li id="auditIdentification" role="presentation">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" style="width:180px;" ui-sref="app.auditprocess.auditidentification"
                 aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].AUDIT_IDENTIFICATION}} Audit Identification
+                    {{vm.vari[0].AUDIT_IDENTIFICATION}}
                 </a>
         </li>
         <li id="auditResults" role="presentation">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.auditprocess.auditresult"
                 aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].AUDIT_RESULTS}} Audit Results
+                    {{vm.vari[0].AUDIT_RESULTS}}
                 </a>
         </li>
     </ul>
