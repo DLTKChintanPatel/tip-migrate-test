@@ -331,6 +331,9 @@ public class AuditService {
             amRecordAndDesc.setVName((String)temp[51]);
             amRecordAndDesc.setContract((String)temp[52]);
             amRecordAndDesc.setPriorityRating((String)temp[53]);
+            amRecordAndDesc.setAssignedToName((String)temp[54]);
+            amRecordAndDesc.setCompletedByName((String)temp[55]);
+            amRecordAndDesc.setAuditPerformedByName((String)temp[56]);
         return amRecordAndDesc;
     
     }
