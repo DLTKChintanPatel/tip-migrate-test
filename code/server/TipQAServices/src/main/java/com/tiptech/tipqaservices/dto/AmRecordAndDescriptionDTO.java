@@ -83,6 +83,9 @@ public class AmRecordAndDescriptionDTO {
     private String VName;
     private String contract;
     private String priorityRating;
+    private String assignedToName;
+    private String completedByName;
+    private String auditPerformedByName;
 
     public long getAmRecordPk() {
         return amRecordPk;
@@ -514,6 +517,30 @@ public class AmRecordAndDescriptionDTO {
 
     public void setObjCommentMtsn(Long objCommentMtsn) {
         this.objCommentMtsn = objCommentMtsn;
+    }
+
+    public String getAssignedToName() {
+        return assignedToName;
+    }
+
+    public void setAssignedToName(String assignedToName) {
+        this.assignedToName = assignedToName;
+    }
+
+    public String getCompletedByName() {
+        return completedByName;
+    }
+
+    public void setCompletedByName(String completedByName) {
+        this.completedByName = completedByName;
+    }
+
+    public String getAuditPerformedByName() {
+        return auditPerformedByName;
+    }
+
+    public void setAuditPerformedByName(String auditPerformedByName) {
+        this.auditPerformedByName = auditPerformedByName;
     }
     
     

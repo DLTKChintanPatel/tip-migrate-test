@@ -45,18 +45,26 @@ public class AuditDAO {
     
     public Object[] getAuditIdentification(long amSn, String businessUnit){
 
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT AM_RECORD.*,\n" +
+        String addOp = "+";  //TODO refactor these to consts or enum. 
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            addOp = "||";
+        }
+        
+        String sql = 
+            "SELECT AM_RECORD.*,\n" +
             " G_VENDOR.V_NAME,\n" +
             " G_CONTRACT.CONTRACT,\n" +
-            " G_CONTRACT.PRIORITY_RATING\n" +
+            " G_CONTRACT.PRIORITY_RATING,\n "+
+            " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.ASSIGNED_TO) AS ASSIGNED_TO_NAME, \n"+
+            " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.INSP_BY) AS COMPLETED_BY_NAME, \n"+
+            " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.AUDIT_PERFORMED_BY) AS AUDIT_PERFORMED_BY_NAME \n"+
             " FROM AM_RECORD, G_VENDOR, G_CONTRACT\n" +
             " WHERE (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER(+))\n" +
             "   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT(+))\n" +
             "   AND (AM_RECORD.PROJECT = G_CONTRACT.PROJECT(+))\n" +
             "   AND (AM_RECORD.BUSINESS_UNIT = G_CONTRACT.BUSINESS_UNIT(+))\n" +
             "   AND (AM_RECORD.AMSN = :amSn)\n" +
-            "   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit)");
+            "   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit) \n";
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("amSn", amSn);
@@ -411,7 +419,7 @@ public class AuditDAO {
         Object[]  temp = (Object[]) query.uniqueResult();
         if(temp != null) {
             response.setProcessCode((String)temp[0]);
-            response.setRowOrder((temp[1] != null)?((BigDecimal)temp[1]).longValueExact() : null);
+            response.setRowOrder((temp[1] != null)?((BigDecimal)temp[1]).longValueExact() : 0);
         }
         return response;
     }
