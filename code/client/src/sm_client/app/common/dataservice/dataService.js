@@ -936,7 +936,10 @@ class DataService {
     saveAuditRecord(params){
         return this.doPut('audit/save', params);
     }
-
+    
+    reassignAudit(params){
+        return this.doPut('audit/reassign', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

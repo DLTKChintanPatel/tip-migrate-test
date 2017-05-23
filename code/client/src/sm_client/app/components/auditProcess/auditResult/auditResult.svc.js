@@ -22,6 +22,11 @@ class AuditResultService
   saveAuditRecord(request) {
     return this.dataService.saveAuditRecord(request).then(result => result.data);
   }
+
+  reassignAudit(request) {
+    return this.dataService.reassignAudit(request).then(result => result.data);
+  }
+  
   getAuditResultGridColumns(){
       let columns = [
                 {
