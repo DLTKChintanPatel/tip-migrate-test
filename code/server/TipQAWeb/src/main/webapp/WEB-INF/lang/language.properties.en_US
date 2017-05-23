@@ -1,7 +1,70 @@
-#auditProcess.html
+#common
+HOME = Home
+BUSINESS_UNIT = Business Unit
+ORIGINATING_BUSINESS_UNIT = Originating Business Unit
+SAVE_CONFIGURATION = Save Configuration
+
+#Audit
+#auditProcess
 AUDITS = Audits
 AUDIT_IDENTIFICATION = Audit Identification
 AUDIT_RESULTS = Audit Results
+AUDIT_MANAGEMENT = Audit Management
+AUDIT_TYPE = Audit Type
+AUDIT_STATUS = Status
+SEQUENCE_NUMBER = Sequence Number
+
+#auditList.html
+DATE_AUDIT_DUE = Date Audit Due
+DATE_STARTED = Date Started
+
+
+#auditIdentification.html
+AUDIT_SUMMARY = Summary
+STANDARD_AUDIT_OBJECTIVE = Standard Audit Objective
+SUPPLIER_NAME = Supplier Name
+SUPPLIER = Supplier
+SITE_CODE = Site Code
+DATE_AUDIT_DUE = Date Audit Due
+TO_BE_AUDITED = To Be Audited
+TO_BE_AUDITED_NAME = To Be Audited Name
+DATE_COMPLETED = Date Completed
+ASSIGNED_TO = Assigned To
+ASSIGNED_TO_NAME = Assigned to Name
+LOCATION_CODE = Location Code
+FACTORY_CODE = Factory Code
+PROGRAM_CODE = Program Code
+DATE_STARTED = Date Started
+STARTED_BY = Started By
+PROJECT = Project
+FRACAS_IDENTIFIER = FRACAS Identifier
+REVISION = Revision
+REVISED_BY = Revised By
+DATE_REVISED = Date Revised
+CUSTOMER = Customer
+CUSTOMER_NAME = Customer Name
+APPROVED_BY = Approved By
+AUDIT_APPROVED = Audit Approved
+AUDIT_PERFORMED_BY = Audit Performed By
+AUDIT_PERFORMED_BY_NAME = Audit Performed by Name
+COMPLETED_BY_NAME = Completed by Name
+COMPLETED_BY = Completed By
+DATE_APPROVED = Date Approved
+PASS_OR_FAIL = Pass or Fail
+SCHEDULE_COMMENTS = Schedule Comments
+TYPE_REVISION = Type Revision
+PART_GROUP_LIST = Part Group List
+PROCESS_CODE_LIST = Process Code List
+COMMODITY_CODE_LIST = Commodity Code List
+PART_NUMBER_LIST = Part Number List
+PROCESS_CODE = Process Code
+PROCESS_CODE_DESCRIPTION = Description
+COMMODITY_CODE = Commodity Code
+COMMODITY_CODE_DESCRIPTION = Description
+PART_GROUP = Part Group
+PART_GROUP_DESCRIPTION = Description
+PART_NUMBER_DESCRIPTION = Description
+
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
