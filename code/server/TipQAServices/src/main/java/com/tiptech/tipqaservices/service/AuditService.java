@@ -443,12 +443,12 @@ public class AuditService {
     }
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
-        AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBussinessUnit());
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
         //Todo : Check for update in memotext?
         long inspMtsn = 0;
         boolean isSuccess =  false;
         if(!StringHelper.isNullorEmpty(request.getAuditRemarksText())){
-            inspMtsn =  memoService.saveMemo("AM", request.getBussinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
+            inspMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
         if(request.getAttachmentGrp() != 0){
