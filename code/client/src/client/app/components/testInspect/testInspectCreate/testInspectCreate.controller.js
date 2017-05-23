@@ -664,7 +664,8 @@ class TestInspectCreateController extends TestInspectController {
             resultsMemo: this.dataObject.resultRemarks,
             inspectionQty: this.inspQty,
             snPopupType: this.dataObject.operation.snPopupType,
-            customPopupRevision: customPopupRevision
+            customPopupRevision: customPopupRevision,
+            itemMasterPartRev:this.dataObject.itemMasterPartRev
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
