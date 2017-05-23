@@ -2490,3 +2490,29 @@ auditresult .dx-selection td[role=gridcell].readonly {
   position: fixed;
   bottom: 3%;
   right: 3%; }
+
+tipqaui .dropdown-menu {
+  min-width: 300px;
+  padding: 10px; }
+
+tipqaui .well-sm {
+  padding: 5px; }
+
+tipqaui .well-sm {
+  padding: 5px; }
+
+tipqaui .slimAttachmentBar .well-sm {
+  padding: 0px; }
+
+tipadminuidrawer .white-bg {
+  background-color: white; }
+
+tipadminuidrawer .show-on-top {
+  z-index: 1000; }
+
+tipadminuidrawer .admin-drawer-container {
+  max-height: 100%;
+  overflow: auto; }
+
+textarea {
+  resize: none; }
