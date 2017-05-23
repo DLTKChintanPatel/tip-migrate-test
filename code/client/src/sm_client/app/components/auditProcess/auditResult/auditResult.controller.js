@@ -28,6 +28,40 @@ class AuditResultController extends AuditProcessController {
         };
 
         // this.loadUILayout();
+        this.isInactive = true;
+        this.resultAttachSettings = {
+            isViewOnly: true,
+            moduleType: "AM",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.instructionAttachSettings = {
+            isViewOnly: false,
+            moduleType: "AM",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.auditorsRemarksAttachSettings = {
+            isViewOnly: false,
+            moduleType: "AM",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
 
         //Component template
         // {
@@ -47,6 +81,7 @@ class AuditResultController extends AuditProcessController {
         //     attachmentSaveEvent: "",
         //     buttonEvent: ""
         // }
+        
         this.adminDrawerElements = [
             
 
@@ -61,23 +96,24 @@ class AuditResultController extends AuditProcessController {
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "instructionText",
-                attachmentSettings: "",
+                attachmentSettings: this.instructionAttachSettings,
                 attachmentSaveEvent: ""
             }, {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "Result",
                 isVisible: true,
+                isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "resultText",
-                attachmentSettings: "",
+                attachmentSettings: this.resultAttachSettings,
                 attachmentSaveEvent: ""
             }, {
                 id: 3,
                 elementType: "input",
                 displayLabelID: "Revision",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "critRev"
             }, {
@@ -85,13 +121,16 @@ class AuditResultController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID:"Date Revised",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "revisionDate"
             }
       
         ];
-
+        
+        // this.remarksAttachmentEvent = function(attachmentGrp) { 
+        //   this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
+        // };
         this.resultSectionElements = [
             {
                 id: 5, 
@@ -100,7 +139,7 @@ class AuditResultController extends AuditProcessController {
                 isVisible: true,
                 dataSource: this.uiDataSource,
                 bindValue: "auditorsRemarks",
-                attachmentSettings: "",
+                attachmentSettings: this.auditorsRemarksAttachSettings,
                 attachmentSaveEvent: ""
             }, {
                 id: 6,
@@ -139,6 +178,11 @@ class AuditResultController extends AuditProcessController {
 
         this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
 
+  //      this.lookup = {};
+  //     for (var i = 0, len = this.criteriaSectionElements.length; i < len; i++) {
+  //          this.lookup[this.criteriaSectionElements[i].id] = this.criteriaSectionElements[i];
+  //      }
+
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
@@ -169,12 +213,15 @@ class AuditResultController extends AuditProcessController {
                 console.log('After: ' + logEntry3);
             }
         }
-
-        
-
-
     }   
-    
+   
+    setAttachmentBars() {
+        $log.info('setAttachmentBars');
+        this.setupAttachBars(this.resultAttachSettings);
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.auditorsRemarksAttachSettings);
+    }
+
     activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
@@ -241,9 +288,51 @@ class AuditResultController extends AuditProcessController {
                 }
             } 
         }
+
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
+            this.saveCriteriaRow(e.data.amResult, e.key.amResult);
         }
+        this.gridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+            if(e.isEditing && e.isSelected){
+                this.lookup[2].isReadOnly = false;
+                this.resultAttachSettings.isViewOnly = false;
+            }else{
+                this.lookup[2].isReadOnly = true;
+                this.resultAttachSettings.isViewOnly = true;
+            }
+        }
+    }
+
+    saveCriteriaRow(modifiedData, rowData){
+        let params = {
+            amsn : rowData.amsn,
+            critSn : rowData.critSn,
+            critCode : rowData.critCode,
+            passFailCode : modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
+            operationStatus : modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
+            caRequired: rowData.caRequired,
+            resultMtsn: rowData.resultMtsn,
+            resultMemoText : this.resultText==this.uiDataSource.resultText? '':this.uiDataSource.resultText,
+            businessUnit : rowData.businessUnit
+        }
+        if(modifiedData.caRequired != undefined){
+            if(modifiedData.caRequired == true){
+                params.caRequired = 'T';
+            }else{
+                params.caRequired = 'F';
+            }
+        }else{
+             params.caRequired = rowData.caRequired
+        }
+        this.auditResultService.saveCriteriaRow(params)
+                .then(data => {
+                    if(data.message){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                });
     }
 
     loadUILayout(){
@@ -263,6 +352,26 @@ class AuditResultController extends AuditProcessController {
             }
         });
 
+    }
+
+    clickSave(){
+       
+        if(this.auditorsRemarksText != this.uiDataSource.auditorsRemarks){
+            let params = {
+                supplier : this.userData.loginId ,
+                businessUnit : this.userData.businessUnit,
+                amSn : this.uiDataSource.amsn,
+                inspMtsn : this.uiDataSource.inspMtsn,
+                auditRemarksText : this.uiDataSource.auditorsRemarks,
+                attachmentGrp : 0
+            }
+            this.auditResultService.saveAuditRecord(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+         }
     }
 
     saveUILayout(){
@@ -297,6 +406,7 @@ class AuditResultController extends AuditProcessController {
                 this.auditCriteriaAndDetails = data;
                 this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
                 this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
+                this.setAttachmentBars();
             });
     }
 
@@ -304,6 +414,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.critRev = rowData.amResult.critRev;
         this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
         this.uiDataSource.instMtsn = rowData.instMtsn;
+        this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
         this.getCriteriaSectionMemoText(rowData);
         this.uiDataSource.resultMtsn = rowData.amResult.resultMtsn;
     }
@@ -317,11 +429,16 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
                 .then(data => {
                     this.uiDataSource.auditorsRemarks = data.text;
+                    this.auditorsRemarksText = JSON.stringify(this.uiDataSource.auditorsRemarks);
                 });
         } else {
             this.uiDataSource.auditorsRemarks = '';
+            this.auditorsRemarksText = '';
         }
-
+        this.auditorsRemarksAttachSettings.attachmentGrp = auditRecord.attachmentGrp;
+        this.uiDataSource.amsn = auditRecord.amsn;
+        this.uiDataSource.inspMtsn = auditRecord.inspMtsn;
+        this.uiDataSource.auditType = auditRecord.auditType;
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
@@ -357,9 +474,11 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(resultMemoReqDto)
                 .then(data => {
                     this.uiDataSource.resultText = data.text;
+                    this.resultText = JSON.stringify(this.uiDataSource.resultText);
                 });
         } else {
             this.uiDataSource.resultText = '';
+            this.resultText = '';
         }
 
     }
