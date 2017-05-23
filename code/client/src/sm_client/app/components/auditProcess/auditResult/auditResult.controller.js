@@ -27,7 +27,40 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource = {
         };
         // this.loadUILayout();
-
+        this.isInactive = true;
+        this.resultAttachSettings = {
+            isViewOnly: false,
+            moduleType: "AM",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.instructionAttachSettings = {
+            isViewOnly: false,
+            moduleType: "AM",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.auditorsRemarksAttachSettings = {
+            isViewOnly: false,
+            moduleType: "AM",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
         //Component template
         // {
         //     id: 1,
@@ -46,6 +79,7 @@ class AuditResultController extends AuditProcessController {
         //     attachmentSaveEvent: "",
         //     buttonEvent: ""
         // }
+        
         this.adminDrawerElements = [
             
 
@@ -60,23 +94,24 @@ class AuditResultController extends AuditProcessController {
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "instructionText",
-                attachmentSettings: "",
+                attachmentSettings: this.instructionAttachSettings,
                 attachmentSaveEvent: ""
             }, {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "Result",
                 isVisible: true,
+ //               isReadOnly: this.isInactive,
                 dataSource: this.uiDataSource,
                 bindValue: "resultText",
-                attachmentSettings: "",
+                attachmentSettings: this.resultAttachSettings,
                 attachmentSaveEvent: ""
             }, {
                 id: 3,
                 elementType: "input",
                 displayLabelID: "Revision",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "critRev"
             }, {
@@ -84,7 +119,7 @@ class AuditResultController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID:"Date Revised",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSource: this.uiDataSource,
                 bindValue: "revisionDate"
             }
@@ -99,7 +134,7 @@ class AuditResultController extends AuditProcessController {
                 isVisible: true,
                 dataSource: this.uiDataSource,
                 bindValue: "auditorsRemarks",
-                attachmentSettings: "",
+                attachmentSettings: this.auditorsRemarksAttachSettings,
                 attachmentSaveEvent: ""
             }, {
                 id: 6,
@@ -166,12 +201,15 @@ class AuditResultController extends AuditProcessController {
                 console.log('After: ' + logEntry3);
             }
         }
-
-        
-
-
     }   
     
+    setAttachmentBars() {
+        $log.info('setAttachmentBars');
+        this.setupAttachBars(this.resultAttachSettings);
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars(this.auditorsRemarksAttachSettings);
+    }
+
     activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
@@ -293,13 +331,17 @@ class AuditResultController extends AuditProcessController {
                 this.auditCriteriaAndDetails = data;
                 this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
                 this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
+                this.setAttachmentBars();
             });
     }
 
     updateCriteriaSection(rowData){
+ //       this.isInactive = false;
         this.uiDataSource.critRev = rowData.amResult.critRev;
         this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
         this.uiDataSource.instMtsn = rowData.instMtsn;
+        this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
         this.getCriteriaSectionMemoText(rowData);
         this.uiDataSource.resultMtsn = rowData.amResult.resultMtsn;
     }
@@ -317,7 +359,7 @@ class AuditResultController extends AuditProcessController {
         } else {
             this.uiDataSource.auditorsRemarks = '';
         }
-
+        this.auditorsRemarksAttachSettings.attachmentGrp = auditRecord.attachmentGrp;
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
