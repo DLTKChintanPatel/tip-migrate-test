@@ -26,6 +26,8 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {
         };
+
+        this.test = {isReadOnly:true};
         // this.loadUILayout();
 
         //Component template
@@ -57,7 +59,7 @@ class AuditResultController extends AuditProcessController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "Instruction",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.test,
                 dataSource: this.uiDataSource,
                 bindValue: "instructionText",
                 attachmentSettings: "",
@@ -218,6 +220,7 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
+            self.test.isReadOnly = false;
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
