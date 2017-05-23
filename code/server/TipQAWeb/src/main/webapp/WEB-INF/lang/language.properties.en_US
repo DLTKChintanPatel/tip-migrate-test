@@ -1,7 +1,28 @@
-#auditProcess.html
+#global
+HOME = Home
+BUSINESS_UNIT = Business Unit
+SAVE_CONFIGURATION = Save Configuration
+
+#auditProcess
 AUDITS = Audits
 AUDIT_IDENTIFICATION = Audit Identification
 AUDIT_RESULTS = Audit Results
+AUDIT_MANAGEMENT = Audit Management
+AUDIT_TYPE = Audit Type
+AUDIT_STATUS = Status
+SEQUENCE_NUMBER = Sequence Number
+
+#auditList.html
+
+
+#auditIdentification.html
+SUMMARY = Summary
+PART_GROUP_LIST = Part Group List
+PROCESS_CODE_LIST = Process Code List
+COMMODITY_CODE_LIST = Commodity Code List
+PART_NUMBER_LIST = Part Number List
+
+
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
