@@ -7,7 +7,7 @@
                     <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.auditCriteriaGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
                 </div>
             </div>
-            <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
@@ -20,7 +20,7 @@
                         <div class="tipitem" ui-sortable="vm.sortableObptions2" ng-model="vm.criteriaSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
                             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criteriaSectionElements">
                                 <!--Directive for sourtable goes here-->
-                                <tipqaui element="element"></tipqaui>
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div>
                         </div>
@@ -39,7 +39,7 @@
                         <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.resultSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
                             <div class="form-group col-xs-12" ng-repeat="element in vm.resultSectionElements">
                                 <!--Directive for sourtable goes here-->
-                                <tipqaui element="element"></tipqaui>
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div>
                         </div>

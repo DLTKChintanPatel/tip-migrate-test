@@ -91,7 +91,7 @@ class AuditResultController extends AuditProcessController {
             {
                 id: 1,
                 elementType: "attachmentbarWithTextarea",
-                displayLabelID: "Instruction",
+                displayLabelID: "INSTRUCTION",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -101,7 +101,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
-                displayLabelID: "Result",
+                displayLabelID: "RESULT",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -111,7 +111,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 3,
                 elementType: "input",
-                displayLabelID: "Revision",
+                displayLabelID: "REVISION",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -119,7 +119,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 4,
                 elementType: "input",
-                displayLabelID:"Date Revised",
+                displayLabelID: "DATE_REVISED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -135,7 +135,7 @@ class AuditResultController extends AuditProcessController {
             {
                 id: 5, 
                 elementType: "attachmentbarWithTextarea",
-                displayLabelID: "Auditor's Remarks",
+                displayLabelID: "AUDITORS_REMARKS",
                 isVisible: true,
                 dataSource: this.uiDataSource,
                 bindValue: "auditorsRemarks",
@@ -144,7 +144,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 6,
                 elementType: "input",
-                displayLabelID: "Pass or Fail",
+                displayLabelID: "PASS_OR_FAIL",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -152,7 +152,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 7,
                 elementType: "input",
-                displayLabelID: "% Quantity Passed",
+                displayLabelID: "PERCENT_QUANTITY_PASSED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -160,7 +160,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 8,
                 elementType: "input",
-                displayLabelID: "Date Completed",
+                displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
@@ -168,7 +168,7 @@ class AuditResultController extends AuditProcessController {
             }, {
                 id: 9,
                 elementType: "input",
-                displayLabelID: "Revised By",
+                displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 dataSource: this.uiDataSource,
