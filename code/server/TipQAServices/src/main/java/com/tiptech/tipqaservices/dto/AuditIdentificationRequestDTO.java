@@ -16,7 +16,8 @@ public class AuditIdentificationRequestDTO {
     String loginId;
     String businessUnit;
     String auditTypeCode;
-
+    boolean lockRecord;
+    
     public long getAmSn() {
         return amSn;
     }
@@ -55,6 +56,14 @@ public class AuditIdentificationRequestDTO {
 
     public void setAuditTypeCode(String auditTypeCode) {
         this.auditTypeCode = auditTypeCode;
+    }
+
+    public boolean isLockRecord() {
+        return lockRecord;
+    }
+
+    public void setLockRecord(boolean lockRecord) {
+        this.lockRecord = lockRecord;
     }
 	
 }

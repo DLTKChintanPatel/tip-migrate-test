@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
@@ -12,12 +13,16 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.service.AuditService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,6 +46,9 @@ public class AuditController {
     
     @Autowired
     private AuditService auditService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
     
     public AuditController() {
     }
@@ -141,5 +149,31 @@ public class AuditController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/audit/lock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO lockAudit(@RequestBody AuditIdentificationRequestDTO aRequest) {
+        try {
+            return recordLockingService.lockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/audit/unlock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody AuditIdentificationRequestDTO aRequest) {
+        try {
+            return recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
     }
 }

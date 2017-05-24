@@ -15,7 +15,8 @@ public class SavedCriteriaListRequestDTO {
     private String businessUnit;
     private String auditTypeCode;
     private String loginId;
-
+    private boolean lockRecord;
+            
     public long getAmSn() {
         return amSn;
     }
@@ -47,4 +48,13 @@ public class SavedCriteriaListRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public boolean isLockRecord() {
+        return lockRecord;
+    }
+
+    public void setLockRecord(boolean lockRecord) {
+        this.lockRecord = lockRecord;
+    }
+    
 }

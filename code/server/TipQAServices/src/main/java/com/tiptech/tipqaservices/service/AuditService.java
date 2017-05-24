@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.util.BeanUtil;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -16,7 +15,6 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
@@ -41,21 +39,19 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import java.math.BigDecimal;
-import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -92,6 +88,9 @@ public class AuditService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -139,6 +138,14 @@ public class AuditService {
             List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(req.getAmSn(), req.getBusinessUnit());
             procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
+        }
+        //Do not lock if audit is readonly
+        if(req.isLockRecord()){
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                response.setMessage(lockResponse.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
         
         return response;
@@ -398,7 +405,7 @@ public class AuditService {
         return response;
     }
     
-    public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request){
+    public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
         
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
 
@@ -451,6 +458,15 @@ public class AuditService {
         response.setgOperationStatusList(operationStatus);
         response.setEmployeeSkills(empSkillList); 
         response.setAuditRecord(amRecord); 
+        
+         //Do not lock if audit is readonly
+        if(request.isLockRecord()){
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getAmSn(), "AM", request.getLoginId(), request.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                response.setMessage(lockResponse.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
         return response;
     }
     
