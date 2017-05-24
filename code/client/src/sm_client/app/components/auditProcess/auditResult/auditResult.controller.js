@@ -21,6 +21,7 @@ class AuditResultController extends AuditProcessController {
         this.activate(self);
         this.params = this.domain.getAuditIdentificationParams();
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
+        this.isRecordViewOnly = this.params.isAuditViewOnly? false : true;
         this.loadCriteria(this.params);
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
@@ -404,7 +405,7 @@ class AuditResultController extends AuditProcessController {
                 angular.element('#warningMess').modal('show');
             }else{
                 this.warningMessage = "Audit has been reassigned back to SQE.";
-                 angular.element('#warningMess').modal('show');
+                angular.element('#warningMess').modal('show');
             }
         });
     }
@@ -414,13 +415,17 @@ class AuditResultController extends AuditProcessController {
             "amSn" : params.amSn,
             "loginId" : this.userData.loginId,
             "businessUnit" : params.businessUnit,
-            "auditTypeCode" : params.auditType
+            "auditTypeCode" : params.auditType,
+            "lockRecord" : this.isRecordViewOnly
         }
         this.auditResultService.getCriteria(request)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
+                if (data.message && data.messageType == 'ERROR') {
                     this.$state.go('error', { data: data.message });                    
+                }else if(data.message && data.messageType == 'INFO'){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
                 }
                 this.auditCriteriaAndDetails = data;
                 this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
@@ -500,6 +505,52 @@ class AuditResultController extends AuditProcessController {
             this.uiDataSource.resultText = '';
             this.resultText = '';
         }
+
+    }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            if (super.getGoingToState() != "app.auditprocess.auditidentification") {
+                this.unlockAudit();
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
+                this.resultAttachSettings.viewingDoc = false;
+                this.instructionAttachSettings.viewingDoc = false;
+                this.auditorsRemarksAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.unlockAudit();
+            }
+            
+        }
+        return doLogout;
+    }  
+
+    lockAudit() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "amSn": this.uiDataSource.amsn
+        }
+        this.auditResultService.lockAudit(params);
+    }
+
+    unlockAudit() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "amSn": this.uiDataSource.amsn
+        }
+        this.auditResultService.unlockAudit(params);
 
     }
 

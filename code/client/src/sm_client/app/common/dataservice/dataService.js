@@ -912,7 +912,7 @@ class DataService {
          return this.doPut('uiLayout/saveLayout', params);
     }
 
-    // Audit process server calls
+    // Audit Management server calls
     getAuditList(params){
         return this.doPut('audit/getAuditList', params);
     }
@@ -940,6 +940,15 @@ class DataService {
     reassignAudit(params){
         return this.doPut('audit/reassign', params);
     }
+
+    lockAudit(params){
+        return this.doPut('audit/lock', params);
+    }
+
+    unlockAudit(params){
+        return this.doPut('audit/unlock', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
