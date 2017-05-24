@@ -102,6 +102,8 @@ class AuditResultController extends AuditProcessController {
 
     activate(self) {
         super.activate();
+        this.isFirstLoad = true;
+        //self.inEditing = false;
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
         this.gridConfig['editing'] =  {
@@ -131,24 +133,37 @@ class AuditResultController extends AuditProcessController {
             }
         // this.gridConfig['selectedRowKeys'] = [1];
         this.gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady');
+            $log.info('onContentReady', e);
             // var dataGrid = getGridInstance(this.gridContainer);
             // var keys = dataGrid.getSelectedRowKeys();
             // if(keys.length == 0){
             //     e.component.selectRowsByIndexes(0);
             // }
+            if(self.isFirstLoad == true){
+                e.component.selectRowsByIndexes(0);
+            }
         }
         this.gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged');
+            $log.info('onSelectionChanged', e);
             // if(e.selectedRowsData.length > 0){
-                this.updateCriteriaSection(e.selectedRowsData[0]);
+                // if(self.inEditing == false ){
+                    this.updateCriteriaSection(e.selectedRowsData[0]);
+                // }
+                // if(e.component.)
             // }
         }
         this.gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick');
+            $log.info('onRowClick', e);
+            // if(self.currentRowKey){
+            //     e.component.selectRowsByIndexes(e.component.getRowIndexByKey(self.currentRowKey));
+            // }
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            //self.inEditing = true;
+            //self.currentRowKey = e.key;
+            e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
+            // this.updateCriteriaSection(e.selectedRowsData[0]);
             self.warningMessage = "";
             let rowData = e.data;
             if (rowData.amResult.skillLevel) {
@@ -163,25 +178,34 @@ class AuditResultController extends AuditProcessController {
                         e.cancel = true;                  
                     }
                 }
-            } 
+            }
+            self.isFirstLoad = false 
         }
-
+        this.gridConfig['onRowValidating'] = (e) =>{
+             $log.info('onRowValidating', e);
+             
+        }
+        this.gridConfig['onRowUpdating'] = (e) =>{
+             $log.info('onRowUpdating', e);
+              //self.inEditing = false;
+        }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             this.saveCriteriaRow(e.data.amResult, e.key.amResult);
+            self.isFirstLoad = false
         }
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
-            if(e.isEditing && e.isSelected && this.lookup){
+            if (e.isEditing && e.isSelected && this.lookup) {
                 this.lookup[2].isReadOnly = false;
                 this.resultAttachSettings.isViewOnly = false;
-            }else{
-                if(this.lookup){
-                this.lookup[2].isReadOnly = true;
-                this.resultAttachSettings.isViewOnly = true;
+            } else {
+                if (this.lookup) {
+                    this.lookup[2].isReadOnly = true;
+                    this.resultAttachSettings.isViewOnly = true;
+                } 
             }
         }
-    }
     }
 
     defaultUiFields() {
