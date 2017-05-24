@@ -6,7 +6,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
+import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -19,6 +21,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -318,14 +321,17 @@ public class AuditDAO {
         return amResult;
     }
     
-    public Boolean updateAmResult(AmResult amResult){
+    public Boolean updateAmResult(AmResult amResult) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
+            AmResultHist amResultHist = new AmResultHist();
+            BeanUtils.copyProperties(amResultHist, amResult);
             session.saveOrUpdate(amResult); 
+            session.save(amResultHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
@@ -347,7 +353,10 @@ public class AuditDAO {
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
+            AmRecordHist amRecordHist = new AmRecordHist();
+            BeanUtils.copyProperties(amRecordHist, amRecord);
             session.saveOrUpdate(amRecord); 
+            session.save(amRecordHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;

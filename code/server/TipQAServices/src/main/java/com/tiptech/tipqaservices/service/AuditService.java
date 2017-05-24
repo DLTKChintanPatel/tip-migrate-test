@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -78,6 +79,9 @@ public class AuditService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -367,7 +371,7 @@ public class AuditService {
         return amResult;
     }
     
-    public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, SQLException  {
+    public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, Exception  {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         long resultMtsn = 0;
     
@@ -380,6 +384,10 @@ public class AuditService {
         amResult.setCaRequired(request.getCaRequired()); 
         amResult.setPfCode(request.getPassFailCode());
         amResult.setOperationStatus(request.getOperationStatus());
+        amResult.setRevision(amResult.getRevision() + 1);
+        amResult.setWhoModified(userInfo.getLoginId());
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        amResult.setRevisionDate(currentDBDate);
         Boolean isSuccess = auditDAO.updateAmResult(amResult);
         response.setIsSuccess(isSuccess); 
         if(isSuccess){
@@ -447,9 +455,9 @@ public class AuditService {
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
-        //Todo : Check for update in memotext?
+        //Todo : Check for update in memotext? and other fields. 
         long inspMtsn = 0;
-        boolean isSuccess =  false;
+        boolean isSuccess = false;
         if(!StringHelper.isNullorEmpty(request.getAuditRemarksText())){
             inspMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
@@ -457,6 +465,12 @@ public class AuditService {
         if(request.getAttachmentGrp() != 0){
            amRecord.setAttachmentGrp(inspMtsn);
         }
+        
+        amRecord.setRevision(amRecord.getRevision() + 1);        
+        amRecord.setWhoModified(userInfo.getLoginId());
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        amRecord.setDateModified(currentDBDate);
+        
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         isSuccess = auditDAO.updateAmRecord(amRecord);
         
