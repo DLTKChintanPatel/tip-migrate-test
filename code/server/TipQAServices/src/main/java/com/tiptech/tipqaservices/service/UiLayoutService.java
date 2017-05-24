@@ -36,9 +36,11 @@ public class UiLayoutService {
         
         LoadLayoutResponseDTO response = new LoadLayoutResponseDTO();
         GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, businessUnit);// change Object to hibernate name
-        Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
-        String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
-        response.setLayoutObject(layoutString);
+        if(temp !=null){
+            Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
+            String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+            response.setLayoutObject(layoutString);
+        }
         return response;
      
      }

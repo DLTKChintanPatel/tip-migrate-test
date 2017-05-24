@@ -51,7 +51,7 @@ public class Test extends HandlerInterceptorAdapter {
        System.out.println("Interceptor Request "+ request);
        System.out.println("Interceptor parameters "+ jb.toString());
        boolean isVadid = true;
-        if(!jb.toString().isEmpty()){
+        if(!jb.toString().isEmpty() && !request.getRequestURI().contains("downloadAttachment")){
             
             ValidateRequestDTO req = null;
             ObjectMapper mapper = new ObjectMapper();
