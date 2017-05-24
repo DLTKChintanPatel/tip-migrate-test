@@ -11,19 +11,19 @@ package com.tiptech.tipqaservices.dto;
  */
 public class SaveAuditRequestDTO {
     
-    private String supplier;
+    private String loginId;
     private String businessUnit;
     private long amSn;
     private long inspMtsn;
     private String auditRemarksText;
     private long attachmentGrp;
 
-    public String getSupplier() {
-        return supplier;
+    public String getLoginId() {
+        return loginId;
     }
 
-    public void setSupplier(String supplier) {
-        this.supplier = supplier;
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 
     public String getBusinessUnit() {
