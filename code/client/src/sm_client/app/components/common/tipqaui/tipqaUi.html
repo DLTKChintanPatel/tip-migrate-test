@@ -35,7 +35,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
             <label>{{vm.lang[vm.element.displayLabelID]}}</label>
-            <img data-ng-src="{{vm.element.dataSource[vm.element.bindValue]}}" alt=""  style="width:300px; height:100px;">
+            <img data-ng-src="{{vm.element.dataSource[vm.element.bindValue]}}" alt="" style="width:300px; height:100px;">
         </div>
 	</div>	
 </div>
@@ -51,7 +51,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" style="height:58px;">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-            <attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
+            <attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isDisabled"></attachmentbar>
         </div>
 	</div>	
 </div>
@@ -64,7 +64,7 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-12" style="height:24px;">
-			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent" ng-disabled="vm.element.isDisabled"></attachmentbar>
+			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isDisabled"></attachmentbar>
 		</div>
 	</div>
 </div>

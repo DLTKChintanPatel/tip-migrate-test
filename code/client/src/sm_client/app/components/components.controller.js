@@ -263,6 +263,7 @@ class ComponentController {
         this.removeOrAddListeners(true);
     }
 
+    /** createAndLoadLookUpMap allows lookup by "id" of UI Layout element so properties can be directly modified. For example the isReadOnly property. */
     createAndLoadLookUpMap(primary, secondary, adminUi){
         this.lookUpMap = {};
         this.tempLayoutArray  = [primary, secondary, adminUi] ;
@@ -273,10 +274,28 @@ class ComponentController {
 		}
         return this.lookUpMap;
 	}
+
     /*
     * loadUILayout and saveUILayout load and save non-grid tipqaUI html field components - critical, standard, and adminDrawer for a particular screen, type, and BU.
-    * If these two methods get more complex than 1 line each please refactor into their own service.
+    * If these two methods get more complex than a few lines, please refactor into their own service.
     */
+    /** getViewElementWithoutDataSources removes object references from the view array so these object instances are not stored on the server. */
+    getViewWithoutDataSources(view) {
+        let viewWithoutDataSources = [];
+        if (view && angular.isArray(view)) {
+            for (let i = 0; i < view.length; i++) {  //must maintain order
+                viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
+            };
+        }
+        return viewWithoutDataSources
+    }
+    /** getViewElementWithoutDataSources removes object references from a view array element. */
+    getViewElementWithoutDataSources(element) {
+        //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ...elementWithoutDataSources } = element;
+        return elementWithoutDataSources;
+    }   
+
     loadUILayout(params) {
         return this.dataService.loadUILayout(params).then(result => result.data);
     } 
@@ -284,6 +303,57 @@ class ComponentController {
     saveUILayout(params) {
         return this.dataService.saveUILayout(params).then(result => result.data);
     }    
+
+    /** assignUILayoutDataSources takes the ui layout data stored from the server and re-attaches data source objects
+     * by using the name properties.  
+     */
+    assignUILayoutDataSources(view) {
+        if (view && angular.isArray(view)) {
+            view.forEach(element => {
+                if (element.dataSourceName) {
+                    this.assignUILayoutDataBindSource(element);
+                }
+                if (element.attachmentSettingsName) {
+                    this.assignUILayoutAttachmentBarSettings(element);
+                }
+                if (element.attachmentSaveEventName) {
+                    element.attachmentSaveEvent = (attachmentGrp) => {this[element.attachmentSaveEventName](attachmentGrp)};
+                }
+            });
+        }
+    }   
+    /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue. 
+     * This allows the "data" of the field to be seen and edited (bound).
+     */
+    assignUILayoutDataBindSource(element) {
+        let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
+        if(dataSource) {
+            element.dataSource = dataSource;
+        } else {
+            $log.warn('assignUILayoutDataBindSource has missing dataSource. ',element);
+        }
+    }
+    assignUILayoutAttachmentBarSettings(element) {
+        let attachmentSettings = this.getMultiPartObjectFromThis(element.attachmentSettingsName);
+        if(attachmentSettings) {
+            element.attachmentSettings = attachmentSettings;
+        } else {
+            $log.warn('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ',element);
+        }
+    }
+    /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
+    getMultiPartObjectFromThis(referenceString) {
+        let obj = this;
+        if (referenceString) {
+            let names = referenceString.split(".");
+            names.forEach(name => {
+                obj = obj[name];
+            });
+        } else {
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "'+referenceString+'"');
+        }
+        return obj;
+    }
 }
 
 export default ComponentController;

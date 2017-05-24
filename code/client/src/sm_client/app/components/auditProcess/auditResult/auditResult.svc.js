@@ -27,6 +27,14 @@ class AuditResultService
     return this.dataService.reassignAudit(request).then(result => result.data);
   }
   
+  lockAudit(request) {
+    return this.dataService.lockAudit(request).then(result => result.data);
+  }
+
+  unlockAudit(request) {
+    return this.dataService.unlockAudit(request).then(result => result.data);
+  }
+
   getAuditResultGridColumns(){
       let columns = [
                 {
