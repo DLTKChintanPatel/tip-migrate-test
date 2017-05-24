@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.util.BeanUtil;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -31,6 +32,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -38,6 +40,7 @@ import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
+import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
@@ -52,6 +55,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -76,6 +80,9 @@ public class AuditService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -365,11 +372,23 @@ public class AuditService {
         return amResult;
     }
     
-    public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, SQLException  {
+    public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, Exception  {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
+        long resultMtsn = 0;
+    
         AmResult amResult = this.getAmResultRecord(request);
+
+        if(!StringHelper.isNullorEmpty(request.getResultMemoText())){
+            resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
+            amResult.setResultMtsn(resultMtsn);
+        };
+        amResult.setCaRequired(request.getCaRequired()); 
         amResult.setPfCode(request.getPassFailCode());
         amResult.setOperationStatus(request.getOperationStatus());
+        amResult.setRevision(amResult.getRevision() + 1);
+        amResult.setWhoModified(userInfo.getLoginId());
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        amResult.setRevisionDate(currentDBDate);
         Boolean isSuccess = auditDAO.updateAmResult(amResult);
         response.setIsSuccess(isSuccess); 
         if(isSuccess){
@@ -436,14 +455,23 @@ public class AuditService {
     }
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
-        AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBussinessUnit());
-        //Todo : Check for update in memotext?
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
+        //Todo : Check for update in memotext? and other fields. 
         long inspMtsn = 0;
-        boolean isSuccess =  false;
+        boolean isSuccess = false;
         if(!StringHelper.isNullorEmpty(request.getAuditRemarksText())){
-            inspMtsn =  memoService.saveMemo("AM", request.getBussinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
+            inspMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
+        if(request.getAttachmentGrp() != 0){
+           amRecord.setAttachmentGrp(inspMtsn);
+        }
+        
+        amRecord.setRevision(amRecord.getRevision() + 1);        
+        amRecord.setWhoModified(userInfo.getLoginId());
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        amRecord.setDateModified(currentDBDate);
+        
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         isSuccess = auditDAO.updateAmRecord(amRecord);
         
@@ -454,5 +482,31 @@ public class AuditService {
         response.setIsSuccess(isSuccess);
         return response;
     }
-            
+    
+    public AuditSaveResponseDTO reassignAudit(ReassignAuditRequestDTO request, String remoteHost) throws Exception{
+        AuditSaveResponseDTO response = new AuditSaveResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        businessUnits.add(gBusinessUnit.getParentBu());
+        
+        Boolean isSuccess = false;
+        String sqeLoginId = null;
+        //ToDo: Commenting below line until we complete pending legacy issue to add SQE login id associated to supplier
+        //sqeLoginId = auditDAO.getLoginIdOrApprovalGroupForAuditReassign(request.getSupplier(), businessUnits, request.getSiteCode(), request.getActivateSupplierBySiteCode());
+        
+        if(sqeLoginId != null){
+            isSuccess = true;
+        }
+        if(isSuccess){
+            transectionManagementService = transectionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
+        }
+        
+        //Setting up response to True by hardcoding until legacy issue completes
+        isSuccess = true;
+        //
+        response.setIsSuccess(isSuccess);
+        return response;
+    }        
 }

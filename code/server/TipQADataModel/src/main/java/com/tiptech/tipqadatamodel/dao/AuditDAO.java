@@ -6,7 +6,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
+import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -19,6 +21,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -318,14 +321,17 @@ public class AuditDAO {
         return amResult;
     }
     
-    public Boolean updateAmResult(AmResult amResult){
+    public Boolean updateAmResult(AmResult amResult) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
+            AmResultHist amResultHist = new AmResultHist();
+            BeanUtils.copyProperties(amResultHist, amResult);
             session.saveOrUpdate(amResult); 
+            session.save(amResultHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
@@ -347,7 +353,10 @@ public class AuditDAO {
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
+            AmRecordHist amRecordHist = new AmRecordHist();
+            BeanUtils.copyProperties(amRecordHist, amRecord);
             session.saveOrUpdate(amRecord); 
+            session.save(amRecordHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
@@ -462,5 +471,29 @@ public class AuditDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<GSkillsToEmp> result= (List) cr.list();
         return result;
+    }
+    
+    public String getLoginIdOrApprovalGroupForAuditReassign(String supplier, List<String> businessUnits, String siteCode, String activateSupplierbySiteCode){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT QE_LOGIN\n" +
+                    "    FROM G_VENDOR_SITES\n" +
+                    "   WHERE  (G_VENDOR_SITES.V_NUMBER = :supplier)\n" +
+                    "         AND (G_VENDOR_SITES.R_STATUS = 'A')\n" +
+                    "         AND (G_VENDOR_SITES.BUSINESS_UNIT IN (:businessUnits))\n");
+        if(activateSupplierbySiteCode.equals("T")){
+            sql.append(" AND G_VENDOR_SITES.SITE_CODE = :siteCode");
+        }
+                    
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        query.setParameterList("businessUnits", businessUnits);
+        if(activateSupplierbySiteCode.equals("T")){
+            query.setParameter("siteCode", siteCode);
+        }
+        Object queryResponse = query.uniqueResult();
+        String sqeLoginId = new String();
+        sqeLoginId = (String)queryResponse;
+        return sqeLoginId;
     }
 }

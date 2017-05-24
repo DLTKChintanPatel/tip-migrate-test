@@ -15,7 +15,8 @@ public class ReassignAuditRequestDTO {
     private String businessUnit;
     private long amsn;
     private String siteCode;
-
+    private boolean activateSupplierBySiteCode;
+    
     public String getSupplier() {
         return supplier;
     }
@@ -46,5 +47,13 @@ public class ReassignAuditRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public boolean getActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
     }
 }

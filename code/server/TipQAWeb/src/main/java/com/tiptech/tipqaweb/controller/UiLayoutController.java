@@ -34,7 +34,10 @@ public class UiLayoutController {
     public LoadLayoutResponseDTO loadLayout(@RequestBody LoadLayoutRequestDTO request) {
         LoadLayoutResponseDTO response  = null;
         try {
-            response = uiLayoutService.loadUILayout(request);   
+            response = uiLayoutService.loadUILayout(request);
+            if(response.getLayoutObject() == null){
+                response.setMessage("No layout found in database."); 
+            }
         } catch (Exception e) {   
             logger.error(e.getMessage(), e);
             response = new LoadLayoutResponseDTO();

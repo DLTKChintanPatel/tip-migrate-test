@@ -12,7 +12,7 @@ package com.tiptech.tipqaservices.dto;
 public class SaveAuditRequestDTO {
     
     private String supplier;
-    private String bussinessUnit;
+    private String businessUnit;
     private long amSn;
     private long inspMtsn;
     private String auditRemarksText;
@@ -26,12 +26,12 @@ public class SaveAuditRequestDTO {
         this.supplier = supplier;
     }
 
-    public String getBussinessUnit() {
-        return bussinessUnit;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setBussinessUnit(String bussinessUnit) {
-        this.bussinessUnit = bussinessUnit;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public long getAmSn() {
