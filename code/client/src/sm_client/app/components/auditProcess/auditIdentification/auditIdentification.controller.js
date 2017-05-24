@@ -6,17 +6,17 @@ import GridController from '../../grid/grid.controller';
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
-         
+
         this.setActiveTabs();
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
-        this.auditIdentificationService = auditIdentificationService; 
-        this.userData = this.dataService.getUser().getUserData();  
-        this.lookUp ={};        this.activate();     
+        this.auditIdentificationService = auditIdentificationService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.lookUp = {}; this.activate();
     }
     /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
-    setActiveTabs(){
+    setActiveTabs() {
         $("#auditList").removeClass("active");
         $("#auditIdentification").addClass("active");
         $("#auditResults").removeClass("active");
@@ -35,9 +35,9 @@ class AuditIdentificationController extends AuditProcessController {
         this.setProcessCodeListGridAndData();
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
-        this.setPartNumberListGridAndData();          
+        this.setPartNumberListGridAndData();
     }
-    cleanup(eventType) {  
+    cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (eventType === "messageHandler") {
@@ -53,8 +53,8 @@ class AuditIdentificationController extends AuditProcessController {
             }
         }
         return doLogout;
-    }    
-    initAttachmentBars(){
+    }
+    initAttachmentBars() {
         this.standardAuditObjectiveAttachSettings = {
             isViewOnly: true,
             moduleType: "AM",
@@ -65,98 +65,111 @@ class AuditIdentificationController extends AuditProcessController {
             businessUnit: "",
             attachmentGrp: 0,
             viewingDoc: false
-        };  
-        this.setupAttachBars(this.standardAuditObjectiveAttachSettings);      
+        };
+        this.setupAttachBars(this.standardAuditObjectiveAttachSettings);
     }
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions(){
-        this.sortableOptionsAdminDrawer={
+    initUISortingOptions() {
+        this.sortableOptionsAdminDrawer = {
             connectWith: '#auditIdentificationParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
-               // console.log('After: ' + logEntry);
+                // console.log('After: ' + logEntry);
             }
         }
-        this.sortableOptionsCriticalView={
+        this.sortableOptionsCriticalView = {
             connectWith: '#auditIdentificationParentId .tipitem',
             'ui-floating': true,
-             stop: (e, ui) => {
+            stop: (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
-              //  console.log('After: ' + logEntry);
+                //  console.log('After: ' + logEntry);
             }
         }
-        this.sortableOptionsStandardView={
+        this.sortableOptionsStandardView = {
             connectWith: '#auditIdentificationParentId .tipitem',
             'ui-floating': true,
-             stop: (e, ui) => {
+            stop: (e, ui) => {
                 var logEntry = this.standardView.map(function (i) {
                     return i.id;
                 }).join(', ');
-              //  console.log('After: ' + logEntry);
+                //  console.log('After: ' + logEntry);
             }
         }
     }
     /** loadUILayout will attempt to load any custom layout from the server and apply it to the 3 ui areas.  If no result is found on the server then
-     * the layout is set to the default layout.       * 
+     * the layout is set to the default layout.        
      */
-    loadUILayout(auditType){
+    loadUILayout(auditType) {
         let params = {
-            loginId : this.userData.loginId,
-            screenName : this.name,
+            loginId: this.userData.loginId,
+            screenName: this.name,
             typeCode: auditType,
             businessUnit: this.userData.businessUnit
         }
-        super.loadUILayout(params).then(result =>{
-            if(result && angular.isString(result.layoutObject)){
+        super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if(uiLayoutObj) {
+                if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    if(uiLayoutObj.criticalView) {
+                    if (uiLayoutObj.criticalView) {
                         this.criticalView = uiLayoutObj.criticalView;
                     }
-                    if(uiLayoutObj.standardView) {
+                    if (uiLayoutObj.standardView) {
                         this.standardView = uiLayoutObj.standardView;
                     }
-                    if(uiLayoutObj.adminDrawerView) {
+                    if (uiLayoutObj.adminDrawerView) {
                         this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
-                    this.defaultUiFields();                
+                    this.defaultUiFields();
                 }
             }
-            else{
+            else {
                 this.defaultUiFields();
-                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+auditType);
+                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
+            this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
         });
     }
+    assingViewDataSources(criticalView, standardView, adminDrawerView) {
+        this.assignUILayoutDataSources(criticalView);
+        this.assignUILayoutDataSources(standardView);
+        this.assignUILayoutDataSources(adminDrawerView);
+    }
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
-    saveUILayout(auditType){
-        let uiLayout = {criticalView: this.criticalView, standardView: this.standardView, adminDrawerView: this.adminDrawerView};
+    saveUILayout(auditType) {
+        //remove dataSource so the object is not saved in the json string in the database.
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        //Create the layout object for persistence.
+        let uiLayout = { criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView };
+        //Convert layout object to a string.
         let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         let params = {
-            loginId : this.userData.loginId,
-            screenName : this.name,
+            loginId: this.userData.loginId,
+            screenName: this.name,
             typeCode: auditType,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }
         $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
-            if(result.message){
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
                 this.warningMess = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
                 angular.element('#warningMess').modal('show');
             }
         });
-    }    
+    }
+
     saveConfiguration() {
         this.saveUILayout(this.auditIdentificationData.amRecord.auditType);
     }
@@ -168,7 +181,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "APPROVED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "whoApproved",
             },
             {
@@ -177,7 +190,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "ASSIGNED_TO_NAME",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedToName",
             },
             {
@@ -186,7 +199,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "AUDIT_APPROVED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditApproved",
             },
             {
@@ -195,7 +208,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "AUDIT_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditPerformedBy",
             },
             {
@@ -204,7 +217,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "AUDIT_PERFORMED_BY_NAME",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditPerformedByName",
             },
             {
@@ -213,7 +226,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "COMPLETED_BY_NAME",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "completedByName",
             },
             {
@@ -222,7 +235,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "COMPLETED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "inspBy",
             },
             {
@@ -231,7 +244,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "CUSTOMER_NAME",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "customerNumber",
             },
             {
@@ -240,7 +253,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "DATE_APPROVED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "dateApproved",
             },
             {
@@ -249,7 +262,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "PASS_OR_FAIL",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "passFail",
             },
             {
@@ -258,7 +271,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "SCHEDULE_COMMENTS",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "scheduleComments",
             },
             {
@@ -267,7 +280,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "TYPE_REVISION",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditTypeRev",
             },                        
         ];
@@ -278,19 +291,19 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "AUDIT_SUMMARY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "summary",
-            },             
+            },
             {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData,
+                dataSourceName: "auditIdentificationData",
                 bindValue: "objCommentText",
-                attachmentSettings: this.standardAuditObjectiveAttachSettings,
-                attachmentSaveEvent: "" //no saving at this time but the method would be: vm.saveResultAttachments(attachmentGrp)
+                attachmentSettingsName: "standardAuditObjectiveAttachSettings",
+                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
             },
             {
                 id: 3,
@@ -298,63 +311,63 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "SUPPLIER_NAME", //Supplier Name",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "vname",
             },
             {
                 id: 4,
                 elementType: "input",
-                displayLabelID: "SUPPLIER", 
+                displayLabelID: "SUPPLIER",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "supplier",
-            }, 
+            },
             {
                 id: 5,
                 elementType: "input",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "siteCode",
-            },  
+            },
             {
                 id: 6,
                 elementType: "input",
                 displayLabelID: "DATE_AUDIT_DUE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "scheduledDate",
-            },   
+            },
             {
                 id: 7,
                 elementType: "input",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "toBeAudited",
-            },                          
+            },
             {
                 id: 8,
                 elementType: "input",
                 displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "dateCompleted",
-            },   
+            },
             {
                 id: 9,
                 elementType: "input",
-                displayLabelID: "ASSIGNED_TO", 
+                displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedTo",
-            },                       
+            },
         ];
         this.standardView = [
             {
@@ -363,7 +376,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "LOCATION_CODE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "location",
             },   
             {
@@ -372,7 +385,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "factoryCode",
             },   
             {
@@ -381,7 +394,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "programCode",
             },   
             {
@@ -390,7 +403,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "DATE_STARTED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "dateStarted",
             },  
             {
@@ -399,7 +412,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "STARTED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "startedBy",
             }, 
             {
@@ -408,7 +421,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "PROJECT",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "project",
             },
             {
@@ -417,7 +430,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "fracasIdentifier",
             },  
             {
@@ -426,7 +439,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "REVISION",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "revision",
             }, 
             {
@@ -435,7 +448,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "whoModified",
             }, 
             {
@@ -444,7 +457,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "DATE_REVISED",
                 isVisible: true,
                 isReadOnly: true, 
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "dateModified",
             },
             {
@@ -453,7 +466,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "CUSTOMER",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "customerNumber",
             },   
             {
@@ -462,7 +475,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "AUDIT_STATUS", 
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditStatus",
             }, 
             {
@@ -471,7 +484,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "AUDIT_TYPE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditType",
             },
             {
@@ -480,7 +493,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "BUSINESS_UNIT",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "businessUnit",
             },     
             {
@@ -489,7 +502,7 @@ class AuditIdentificationController extends AuditProcessController {
                 displayLabelID: "SEQUENCE_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.auditIdentificationData.amRecord,
+                dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "amsn",  
             }, 
         ];
@@ -507,53 +520,54 @@ class AuditIdentificationController extends AuditProcessController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    this.$state.go('error', { data: data.message });
                 } else {
                     this.bindDataToScreen(data);
                 }
             });
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
-    bindDataToScreen(data){
+    bindDataToScreen(data) {
         this.auditIdentificationData = data;
+        this.amRecord = data.amRecord;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
         this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.loadUILayout(data.amRecord.auditType)
         this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
-        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;    
+        this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
     }
-    setProcessCodeListGridAndData(){
+    setProcessCodeListGridAndData() {
         this.gridContainerForProcessCodeList = 'gridContainer1';
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
         this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(this.vari[0]);
     }
 
-    setCommodityCodeListGridAndData(){
+    setCommodityCodeListGridAndData() {
         this.gridContainerForCommodityCodeList = 'gridContainer2';
-        this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig();
         this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(this.vari[0]);
     }
 
-    setPartGroupListGridAndData(){
+    setPartGroupListGridAndData() {
         this.gridContainerForPartGroupList = 'gridContainer3';
-        this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig();
         this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(this.vari[0]);
     }
 
-    setPartNumberListGridAndData(){
+    setPartNumberListGridAndData() {
         this.gridContainerForPartNumberList = 'gridContaine4';
-        this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig(); 
+        this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig();
         this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(this.vari[0]);
     }
 
-    clickSave(){
+    clickSave() {
         //phase 2 implementation. 
     }
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
-    }    
+    }
 }
 
 export default AuditIdentificationController;
