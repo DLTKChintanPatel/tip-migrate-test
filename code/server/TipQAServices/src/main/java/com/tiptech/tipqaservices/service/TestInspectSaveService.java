@@ -309,7 +309,12 @@ public class TestInspectSaveService {
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
                 if(!requestDTO.getRetestInsp() && requestDTO.isIsPass()){
-                    gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(requestDTO.getInspectionQty() != null ? requestDTO.getInspectionQty() : BigDecimal.ZERO));
+                    BigDecimal qtyInspected = ((requestDTO.getInspectionQty() != null) ? requestDTO.getInspectionQty() : BigDecimal.ZERO);
+                    if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
+                        gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
+                    } else {
+                        gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+                    }
                     updatedStep = true;
                 }
                 String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, gWorkOrders.getOrderQty());
@@ -327,13 +332,28 @@ public class TestInspectSaveService {
     
     private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) {
         String response = "S";
-        if(("T".equals(operationStep.getOpControlManufacturing()) && operationStep.getQtyMfg().compareTo(orderQty) == 0) && "F".equals(operationStep.getOpControlInspection())){
-            response = "C";
+        
+        BigDecimal qtyAcceptedAndQtyScrappedCount;
+        if (operationStep.getQtyAccepted() == null) {
+            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyScrap();
+        } else if (operationStep.getQtyScrap() == null){
+            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted();
+        } else {
+            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted().add(operationStep.getQtyScrap());
         }
-        else if("F".equals(operationStep.getOpControlManufacturing()) && operationStep.getQtyAccepted().add(operationStep.getQtyScrap()).compareTo(orderQty) == 0 && "T".equals(operationStep.getOpControlInspection())){
+        
+        if(("T".equals(operationStep.getOpControlManufacturing()) && 
+                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) && 
+                "F".equals(operationStep.getOpControlInspection()))) {
             response = "C";
-        }
-        else if("T".equals(operationStep.getOpControlManufacturing()) && operationStep.getQtyMfg().compareTo(orderQty) == 0 && "T".equals(operationStep.getOpControlInspection()) && operationStep.getQtyAccepted().add(operationStep.getQtyScrap()).compareTo(orderQty) == 0){
+        } else if("F".equals(operationStep.getOpControlManufacturing()) && 
+                (orderQty != null && qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0) && 
+                "T".equals(operationStep.getOpControlInspection())){
+            response = "C";
+        } else if("T".equals(operationStep.getOpControlManufacturing()) && 
+                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) &&
+                "T".equals(operationStep.getOpControlInspection()) && 
+               (qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0)){
             response = "C";
         }
         return response;
