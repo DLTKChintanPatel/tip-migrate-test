@@ -317,7 +317,7 @@ class ComponentController {
                     this.assignUILayoutAttachmentBarSettings(element);
                 }
                 if (element.attachmentSaveEventName) {
-                    element.attachmentSaveEvent = this[element.attachmentSaveEventName];
+                    element.attachmentSaveEvent = (attachmentGrp) => {this[element.attachmentSaveEventName](attachmentGrp)};
                 }
             });
         }

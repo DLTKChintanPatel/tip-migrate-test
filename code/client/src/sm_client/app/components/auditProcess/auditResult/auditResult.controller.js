@@ -27,7 +27,7 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {
         };
-        // this.loadUILayout();
+
         this.resultAttachSettings = {
             isViewOnly: true,
             moduleType: "AM",
@@ -166,7 +166,6 @@ class AuditResultController extends AuditProcessController {
                 }
             } 
         }
-
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             this.saveCriteriaRow(e.data.amResult, e.key.amResult);
@@ -178,11 +177,11 @@ class AuditResultController extends AuditProcessController {
                 this.resultAttachSettings.isViewOnly = false;
             }else{
                 if(this.lookup){
-                this.lookup[2].isReadOnly = true;
-                this.resultAttachSettings.isViewOnly = true;
+                    this.lookup[2].isReadOnly = true;
+                    this.resultAttachSettings.isViewOnly = true;
+                }
             }
         }
-    }
     }
 
     defaultUiFields() {
@@ -197,27 +196,27 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "INSTRUCTION",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "instructionText",
-                attachmentSettings: this.instructionAttachSettings,
-                attachmentSaveEvent: ""
+                attachmentSettingsName: "instructionAttachSettings",
+                attachmentSaveEventName: ""
             }, {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "RESULT",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "resultText",
-                attachmentSettings: this.resultAttachSettings,
-                attachmentSaveEvent: ""
+                attachmentSettingsName: "resultAttachSettings",
+                attachmentSaveEventName: "saveResultAttachments"
             }, {
                 id: 3,
                 elementType: "input",
                 displayLabelID: "REVISION",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "critRev"
             }, {
                 id: 4,
@@ -225,10 +224,9 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "DATE_REVISED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "revisionDate"
-            }
-      
+            }      
         ];
 
         this.resultSectionElements = [
@@ -237,17 +235,17 @@ class AuditResultController extends AuditProcessController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "AUDITORS_REMARKS",
                 isVisible: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "auditorsRemarks",
-                attachmentSettings: this.auditorsRemarksAttachSettings,
-                attachmentSaveEvent: ""
+                attachmentSettingsName: "auditorsRemarksAttachSettings",
+                attachmentSaveEventName: "saveAuditorRemarksAttachments"
             }, {
                 id: 6,
                 elementType: "input",
                 displayLabelID: "PASS_OR_FAIL",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "passFail",
             }, {
                 id: 7,
@@ -255,7 +253,7 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "PERCENT_QUANTITY_PASSED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "qtyPassedPercent",
             }, {
                 id: 8,
@@ -263,7 +261,7 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "dateAuditCompleted",
             }, {
                 id: 9,
@@ -271,7 +269,7 @@ class AuditResultController extends AuditProcessController {
                 displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSource: this.uiDataSource,
+                dataSourceName: "uiDataSource",
                 bindValue: "revisedBy",
             }
         ];
@@ -293,6 +291,7 @@ class AuditResultController extends AuditProcessController {
             caRequired: rowData.caRequired,
             resultMtsn: rowData.resultMtsn,
             resultMemoText : this.resultText==this.uiDataSource.resultText? '':this.uiDataSource.resultText,
+            resultAttachmentGrp: this.resultAttachSettings.attachmentGrp,
             businessUnit : rowData.businessUnit
         }
         if(modifiedData.caRequired != undefined){
@@ -345,9 +344,25 @@ class AuditResultController extends AuditProcessController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
+            this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);            
         });
     }
-
+    assingViewDataSources(criticalView, standardView, adminDrawerView) {
+        this.assignUILayoutDataSources(criticalView);
+        this.assignUILayoutDataSources(standardView);
+        this.assignUILayoutDataSources(adminDrawerView);
+    }
+    saveResultAttachments(attachmentGrp) {
+        this.resultAttachSettings.attachmentGrp = attachmentGrp;
+        //Mark criteria row as updated so it saves.
+        //Get editing row and update a value?
+        this.auditCriteriaGridData[1].attachmentUpdated = true;
+    }
+    saveAuditorRemarksAttachments(attachmentGrp) {
+        this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
+        //Save the audit record.
+        this.clickSave();
+    }
     clickSave(){
         if(this.auditorsRemarksText != this.uiDataSource.auditorsRemarks){
             let params = {
@@ -356,7 +371,7 @@ class AuditResultController extends AuditProcessController {
                 amSn : this.uiDataSource.amsn,
                 inspMtsn : this.uiDataSource.inspMtsn,
                 auditRemarksText : this.uiDataSource.auditorsRemarks,
-                attachmentGrp : 0
+                attachmentGrp : this.auditorsRemarksAttachSettings.attachmentGrp
             }
             this.auditResultService.saveAuditRecord(params).then(data =>{
                 if(data.message){
@@ -368,7 +383,12 @@ class AuditResultController extends AuditProcessController {
     }
 
     saveUILayout(auditType){
-        let uiLayout = {criticalView: this.criteriaSectionElements, standardView: this.resultSectionElements, adminDrawerView: this.adminDrawerElements};
+        //remove dataSource so the object is not saved in the json string in the database.
+        let criticalView = this.getViewWithoutDataSources(this.criteriaSectionElements);
+        let standardView = this.getViewWithoutDataSources(this.resultSectionElements);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerElements);
+
+        let uiLayout = {criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView};
         let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         let params = {
             loginId : this.userData.loginId,
@@ -551,7 +571,6 @@ class AuditResultController extends AuditProcessController {
             "amSn": this.uiDataSource.amsn
         }
         this.auditResultService.unlockAudit(params);
-
     }
 
 }
