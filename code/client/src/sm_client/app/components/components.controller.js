@@ -267,9 +267,9 @@ class ComponentController {
     createAndLoadLookUpMap(primary, secondary, adminUi){
         this.lookUpMap = {};
         this.tempLayoutArray  = [primary, secondary, adminUi] ;
-        for(let temp in this.tempLayoutArray){
-            for  (let  i  =  0,  len  =  temp.length;  i  <  len;  i++) {
-                this.lookUpMap[temp[i].id] = temp[i];
+        for(let j = 0 ; j < this.tempLayoutArray.length; j++){
+            for  (let  i  =  0, temp = this.tempLayoutArray[j], len  =  temp.length;  i  <  len;  i++) {
+                this.lookUpMap[ temp[i].id] =  temp[i];
             } 
 		}
         return this.lookUpMap;

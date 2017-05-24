@@ -136,6 +136,7 @@ class AuditIdentificationController extends AuditProcessController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
+            this.lookUp = super.createAndLoadLookUpMap(this.criticalView, this.standardView, this.adminDrawerView);
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
         });
     }
@@ -535,7 +536,6 @@ class AuditIdentificationController extends AuditProcessController {
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.loadUILayout(data.amRecord.auditType)
-        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
     }
     setProcessCodeListGridAndData() {
