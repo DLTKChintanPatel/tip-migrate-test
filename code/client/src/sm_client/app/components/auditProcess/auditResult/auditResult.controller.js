@@ -26,9 +26,7 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {
         };
-
         // this.loadUILayout();
-        this.isInactive = true;
         this.resultAttachSettings = {
             isViewOnly: true,
             moduleType: "AM",
@@ -62,126 +60,6 @@ class AuditResultController extends AuditProcessController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-
-        //Component template
-        // {
-        //     id: 1,
-        //     elementType: "attachmentbarWithTextarea",
-        //     displayLabelID: "Instruction",
-        //     isVisible: true,
-        //     isReadOnly: true,
-        //     isDisabled: false,
-        //     isRequired: false,
-        //     isAdminEditable: false,
-        //     isHalfColumn: false,
-        //     bindValue: this.instructionText,
-        //     dropdownSelection: "",
-        //     radioOptions: "",
-        //     attachmentSettings: "",
-        //     attachmentSaveEvent: "",
-        //     buttonEvent: ""
-        // }
-        
-        this.adminDrawerElements = [
-            
-
-        ];
-
-        this.criteriaSectionElements = [
-            {
-                id: 1,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "INSTRUCTION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "instructionText",
-                attachmentSettings: this.instructionAttachSettings,
-                attachmentSaveEvent: ""
-            }, {
-                id: 2,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "RESULT",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "resultText",
-                attachmentSettings: this.resultAttachSettings,
-                attachmentSaveEvent: ""
-            }, {
-                id: 3,
-                elementType: "input",
-                displayLabelID: "REVISION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "critRev"
-            }, {
-                id: 4,
-                elementType: "input",
-                displayLabelID: "DATE_REVISED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "revisionDate"
-            }
-      
-        ];
-        
-        // this.remarksAttachmentEvent = function(attachmentGrp) { 
-        //   this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
-        // };
-        this.resultSectionElements = [
-            {
-                id: 5, 
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "AUDITORS_REMARKS",
-                isVisible: true,
-                dataSource: this.uiDataSource,
-                bindValue: "auditorsRemarks",
-                attachmentSettings: this.auditorsRemarksAttachSettings,
-                attachmentSaveEvent: ""
-            }, {
-                id: 6,
-                elementType: "input",
-                displayLabelID: "PASS_OR_FAIL",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "passFail",
-            }, {
-                id: 7,
-                elementType: "input",
-                displayLabelID: "PERCENT_QUANTITY_PASSED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "qtyPassedPercent",
-            }, {
-                id: 8,
-                elementType: "input",
-                displayLabelID: "DATE_COMPLETED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "dateAuditCompleted",
-            }, {
-                id: 9,
-                elementType: "input",
-                displayLabelID: "REVISED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSource: this.uiDataSource,
-                bindValue: "revisedBy",
-            }
-        ];
-
-        this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
-
-  //      this.lookup = {};
-  //     for (var i = 0, len = this.criteriaSectionElements.length; i < len; i++) {
-  //          this.lookup[this.criteriaSectionElements[i].id] = this.criteriaSectionElements[i];
-  //      }
 
         this.sortableObptions={
             connectWith: '#parentId .tipitem',
@@ -268,7 +146,6 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
-            self.test.isReadOnly = false;
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
@@ -295,13 +172,113 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
-            if(e.isEditing && e.isSelected){
+            if(e.isEditing && e.isSelected && this.lookup){
                 this.lookup[2].isReadOnly = false;
                 this.resultAttachSettings.isViewOnly = false;
             }else{
+                if(this.lookup){
                 this.lookup[2].isReadOnly = true;
                 this.resultAttachSettings.isViewOnly = true;
             }
+        }
+    }
+    }
+
+    defaultUiFields() {
+        this.adminDrawerElements = [
+
+        ];
+
+        this.criteriaSectionElements = [
+            {
+                id: 1,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "INSTRUCTION",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "instructionText",
+                attachmentSettings: this.instructionAttachSettings,
+                attachmentSaveEvent: ""
+            }, {
+                id: 2,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "RESULT",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "resultText",
+                attachmentSettings: this.resultAttachSettings,
+                attachmentSaveEvent: ""
+            }, {
+                id: 3,
+                elementType: "input",
+                displayLabelID: "REVISION",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "critRev"
+            }, {
+                id: 4,
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "revisionDate"
+            }
+      
+        ];
+
+        this.resultSectionElements = [
+            {
+                id: 5, 
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "AUDITORS_REMARKS",
+                isVisible: true,
+                dataSource: this.uiDataSource,
+                bindValue: "auditorsRemarks",
+                attachmentSettings: this.auditorsRemarksAttachSettings,
+                attachmentSaveEvent: ""
+            }, {
+                id: 6,
+                elementType: "input",
+                displayLabelID: "PASS_OR_FAIL",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "passFail",
+            }, {
+                id: 7,
+                elementType: "input",
+                displayLabelID: "PERCENT_QUANTITY_PASSED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "qtyPassedPercent",
+            }, {
+                id: 8,
+                elementType: "input",
+                displayLabelID: "DATE_COMPLETED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "dateAuditCompleted",
+            }, {
+                id: 9,
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSource: this.uiDataSource,
+                bindValue: "revisedBy",
+            }
+        ];
+
+        // this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
+        this.lookup = {}
+        for (var i = 0, len = this.criteriaSectionElements.length; i < len; i++) {
+            this.lookup[this.criteriaSectionElements[i].id] = this.criteriaSectionElements[i];
         }
     }
 
@@ -335,27 +312,42 @@ class AuditResultController extends AuditProcessController {
                 });
     }
 
-    loadUILayout(){
+    loadUILayout(auditType){
         let params = {
             loginId : this.userData.loginId,
-            screenName : "auditResult",
-            typeCode: "Default",
+            screenName : 'auditResult',
+            typeCode: auditType,
             businessUnit: this.userData.businessUnit
         }
-        this.auditResultService.loadUILayout(params).then(result =>{
-            if(result){
-                this.uiLayoutObj = result.layout;
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.criticalView) {
+                        this.criteriaSectionElements = uiLayoutObj.criticalView;
+                    }
+                    if(uiLayoutObj.standardView) {
+                        this.resultSectionElements = uiLayoutObj.standardView;
+                    }
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerElements = uiLayoutObj.adminDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
             }
             else{
-                this.uiLayoutObj = this.auditResultService.loadDeafaultUiLayoutObj();
-                console.log("this.uiLayoutObj", this.uiLayoutObj);
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+auditType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
             }
         });
-
     }
 
     clickSave(){
-       
         if(this.auditorsRemarksText != this.uiDataSource.auditorsRemarks){
             let params = {
                 supplier : this.userData.loginId ,
@@ -374,22 +366,49 @@ class AuditResultController extends AuditProcessController {
          }
     }
 
-    saveUILayout(){
+    saveUILayout(auditType){
+        let uiLayout = {criticalView: this.criteriaSectionElements, standardView: this.resultSectionElements, adminDrawerView: this.adminDrawerElements};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         let params = {
             loginId : this.userData.loginId,
-            screenName : "auditResult",
-            typeCode: "Default",
+            screenName : this.name,
+            typeCode: auditType,
             businessUnit: this.userData.businessUnit,
-            layoutObject: this.uiLayoutObj
+            layoutObject: uiLayoutString
         }
-        this.auditResultService.saveUILayout(params).then(result =>{
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
             if(result.message){
-                // TODO: Don't know display model or not
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
             }
         });
+    }    
 
+    saveConfiguration() {
+        this.saveUILayout(this.uiDataSource.auditType);
     }
         
+    reassignAudit(){
+        let params = {
+            supplier : this.userData.loginId,
+            businessUnit : this.userData.businessUnit,
+            amsn: this.uiDataSource.amsn,
+            siteCode: this.userData.defaultSiteCode,
+            activateSupplierBySiteCode: this.userData.activateSupplierBySiteCode
+        }
+        $log.info("UI Layout save obj:", params);
+        this.auditResultService.reassignAudit(params).then(data =>{
+            if(data.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + data.message;
+                angular.element('#warningMess').modal('show');
+            }else{
+                this.warningMessage = "Audit has been reassigned back to SQE.";
+                 angular.element('#warningMess').modal('show');
+            }
+        });
+    }
+
     loadCriteria(params) {
         let request = {
             "amSn" : params.amSn,
@@ -405,6 +424,7 @@ class AuditResultController extends AuditProcessController {
                 }
                 this.auditCriteriaAndDetails = data;
                 this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
+                this.loadUILayout(data.auditRecord.auditType)
                 this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                 this.setAttachmentBars();
             });

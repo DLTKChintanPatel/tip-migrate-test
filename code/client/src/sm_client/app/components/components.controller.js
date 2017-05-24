@@ -271,6 +271,7 @@ class ComponentController {
                 this.lookUpMap[temp[i].id] = temp[i];
             } 
 		}
+        return this.lookUpMap;
 	}
     /*
     * loadUILayout and saveUILayout load and save non-grid tipqaUI html field components - critical, standard, and adminDrawer for a particular screen, type, and BU.
