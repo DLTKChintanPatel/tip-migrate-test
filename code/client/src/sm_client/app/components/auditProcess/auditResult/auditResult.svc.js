@@ -23,12 +23,12 @@ class AuditResultService
     return this.dataService.saveAuditRecord(request).then(result => result.data);
   }
 
+  saveAuditRecordAndCleanup(request, cleanup) {
+    return this.dataService.saveAuditRecord(request, cleanup);
+  }
+
   reassignAudit(request) {
     return this.dataService.reassignAudit(request).then(result => result.data);
-  }
-  
-  lockAudit(request) {
-    return this.dataService.lockAudit(request).then(result => result.data);
   }
 
   unlockAudit(request) {

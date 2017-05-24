@@ -13,6 +13,8 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditIdentificationData = "";
         this.auditIdentificationService = auditIdentificationService;
         this.userData = this.dataService.getUser().getUserData();
+        this.params = this.domain.getAuditIdentificationParams();
+        this.isAuditReadOnly = this.params.isAuditViewOnly? true : false;
         this.lookUp = {}; this.activate();
     }
     /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
@@ -43,6 +45,14 @@ class AuditIdentificationController extends AuditProcessController {
         if (eventType === "messageHandler") {
             super.cleanup();
         }
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            if (super.getGoingToState() != "app.auditprocess.auditresult") {
+                this.unlockAudit();
+            }
+            doLogout = false;
+        }
         if (eventType === "unloadHandler") {
             if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
                 this.standardAuditObjectiveAttachSettings.viewingDoc = false;
@@ -50,6 +60,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
             else {
                 super.cleanup();
+                this.unlockAudit(true);
             }
         }
         return doLogout;
@@ -515,7 +526,8 @@ class AuditIdentificationController extends AuditProcessController {
             auditTypeRev: auditParams.auditTypeRev,
             loginId: userData.loginId,
             businessUnit: auditParams.businessUnit,
-            auditTypeCode: auditParams.auditType
+            auditTypeCode: auditParams.auditType,
+            lockRecord: !this.isAuditReadOnly
         }
         this.auditIdentificationService.getAuditIdentificationData(request)
             .then(data => {
@@ -531,6 +543,7 @@ class AuditIdentificationController extends AuditProcessController {
     bindDataToScreen(data) {
         this.auditIdentificationData = data;
         this.amRecord = data.amRecord;
+        this.amsn = data.amRecord.amsn;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
         this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
@@ -567,6 +580,15 @@ class AuditIdentificationController extends AuditProcessController {
     }
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
+    }
+
+    unlockAudit(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "amSn": this.amsn
+        }
+        this.dataService.unlockAudit(params, cleanup);
     }
 }
 

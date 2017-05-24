@@ -184,7 +184,7 @@ class DataService {
     updateRequests(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr++;
-            // $("#myLoadPanel").dxLoadPanel("instance").show();
+            $("#myLoadPanel").dxLoadPanel("instance").show();
         }
     }
     updateReponses(hideLoadPanel) {
@@ -193,7 +193,7 @@ class DataService {
             if (this.xhr < 0)
                 this.xhr = 0;
             if (this.xhr == 0) {
-                // $("#myLoadPanel").dxLoadPanel("instance").hide();
+                $("#myLoadPanel").dxLoadPanel("instance").hide();
             }
         }
     }
@@ -212,6 +212,9 @@ class DataService {
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json'
+            },
+            xhrFields: {
+                withCredentials: true
             },
             data: queryJson,
             success: () => {
@@ -933,8 +936,12 @@ class DataService {
         return this.doPut('audit/updateCriteria', params);
     }
     
-    saveAuditRecord(params){
-        return this.doPut('audit/save', params);
+    saveAuditRecord(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('audit/cleanup', params);
+        } else {
+            return this.doPut('audit/save', params);
+        }
     }
     
     reassignAudit(params){
@@ -945,8 +952,12 @@ class DataService {
         return this.doPut('audit/lock', params);
     }
 
-    unlockAudit(params){
-        return this.doPut('audit/unlock', params);
+    unlockAudit(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('audit/unlock', params);
+        } else {
+            return this.doPut('audit/unlock', params);
+        }
     }
 
     static factory($q, $http, restService) {

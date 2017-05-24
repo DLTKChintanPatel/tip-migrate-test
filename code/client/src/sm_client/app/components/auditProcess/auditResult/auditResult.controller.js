@@ -21,7 +21,7 @@ class AuditResultController extends AuditProcessController {
         this.activate(self);
         this.params = this.domain.getAuditIdentificationParams();
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
-        this.isRecordViewOnly = this.params.isAuditViewOnly? false : true;
+        this.isRecordViewOnly = this.params.isAuditViewOnly? true : false;
         this.loadCriteria(this.params);
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
@@ -348,22 +348,29 @@ class AuditResultController extends AuditProcessController {
         });
     }
 
-    clickSave(){
+    saveAudit(cleanup){
+        let params = {
+            loginId : this.userData.loginId ,
+            businessUnit : this.userData.businessUnit,
+            amSn : this.uiDataSource.amsn,
+            inspMtsn : this.uiDataSource.inspMtsn,
+            auditRemarksText : '',
+            attachmentGrp : 0
+        }
         if(this.auditorsRemarksText != this.uiDataSource.auditorsRemarks){
-            let params = {
-                supplier : this.userData.loginId ,
-                businessUnit : this.userData.businessUnit,
-                amSn : this.uiDataSource.amsn,
-                inspMtsn : this.uiDataSource.inspMtsn,
-                auditRemarksText : this.uiDataSource.auditorsRemarks,
-                attachmentGrp : 0
+            params.auditRemarksText = this.uiDataSource.auditorsRemarks;
+            if(cleanup){
+                 this.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+            }else{
+                 this.auditResultService.saveAuditRecord(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                });
             }
-            this.auditResultService.saveAuditRecord(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-            });
+         }else{
+             this.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
          }
     }
 
@@ -416,7 +423,7 @@ class AuditResultController extends AuditProcessController {
             "loginId" : this.userData.loginId,
             "businessUnit" : params.businessUnit,
             "auditTypeCode" : params.auditType,
-            "lockRecord" : this.isRecordViewOnly
+            "lockRecord" : !this.isRecordViewOnly
         }
         this.auditResultService.getCriteria(request)
             .then(data => {
@@ -454,7 +461,7 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
                 .then(data => {
                     this.uiDataSource.auditorsRemarks = data.text;
-                    this.auditorsRemarksText = JSON.stringify(this.uiDataSource.auditorsRemarks);
+                    this.auditorsRemarksText = data.text;
                 });
         } else {
             this.uiDataSource.auditorsRemarks = '';
@@ -515,7 +522,7 @@ class AuditResultController extends AuditProcessController {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             if (super.getGoingToState() != "app.auditprocess.auditidentification") {
-                this.unlockAudit();
+                this.saveAudit();
             }
             doLogout = false;
         }
@@ -528,21 +535,12 @@ class AuditResultController extends AuditProcessController {
             }
             else {
                 super.cleanup();
-                this.unlockAudit();
+                this.saveAudit(true);
             }
             
         }
         return doLogout;
     }  
-
-    lockAudit() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "amSn": this.uiDataSource.amsn
-        }
-        this.auditResultService.lockAudit(params);
-    }
 
     unlockAudit() {
         let params = {
@@ -551,7 +549,6 @@ class AuditResultController extends AuditProcessController {
             "amSn": this.uiDataSource.amsn
         }
         this.auditResultService.unlockAudit(params);
-
     }
 
 }
