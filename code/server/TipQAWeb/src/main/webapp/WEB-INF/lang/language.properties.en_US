@@ -69,9 +69,16 @@ INSTRUCTION = Instruction
 RESULT = Result
 AUDITORS_REMARKS = Auditor's Remarks
 PERCENT_QUANTITY_PASSED = % Quantity Passed
-
-
-
+CRITERIA = Criteria
+AUDIT_SCORE_TOTALS = Audit Score Totals
+TOTAL_POSSIBLE_SCORE = Total Possible Score
+TOTAL_SCORE = Total Score
+TOTAL_POSSIBLE_WEIGHTED_AVERAGE_SCORE = Total Possible Weighted Average Score
+TOTAL_WEIGHTED_SCORE = Total Weighted Score
+PERCENT_OF_MAX_WEIGHTED_SCORE = % of Max Weighted Score
+TOTAL_PASSED = Total Passed
+TOTAL_FAILED = Total Failed
+REASSIGN_AUDIT = Reassign Audit
 
 #wostatus.html
 IP_INSPECTION = IP Inspection

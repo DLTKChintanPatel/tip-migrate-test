@@ -381,7 +381,11 @@ public class AuditService {
         if(!StringHelper.isNullorEmpty(request.getResultMemoText())){
             resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
             amResult.setResultMtsn(resultMtsn);
+            //TODO: Update the is_text_revised field. 
         };
+        if(request.getResultAttachmentGrp() != 0){
+           amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
+        }        
         amResult.setCaRequired(request.getCaRequired()); 
         amResult.setPfCode(request.getPassFailCode());
         amResult.setOperationStatus(request.getOperationStatus());
@@ -464,7 +468,7 @@ public class AuditService {
             amRecord.setInspMtsn(inspMtsn);
         };
         if(request.getAttachmentGrp() != 0){
-           amRecord.setAttachmentGrp(inspMtsn);
+           amRecord.setAttachmentGrp(request.getAttachmentGrp());
         }
         
         amRecord.setRevision(amRecord.getRevision() + 1);        

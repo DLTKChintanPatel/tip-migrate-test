@@ -20,6 +20,7 @@ public class UpdateCriteriaRequestDTO {
     private String businessUnit;
     private long resultMtsn;
     private String resultMemoText;
+    private long resultAttachmentGrp;
             
     public long getAmsn() {
         return amsn;
@@ -92,5 +93,12 @@ public class UpdateCriteriaRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
+    public long getResultAttachmentGrp() {
+        return resultAttachmentGrp;
+    }
+
+    public void setResultAttachmentGrp(long resultAttachmentGrp) {
+        this.resultAttachmentGrp = resultAttachmentGrp;
+    }
 }
