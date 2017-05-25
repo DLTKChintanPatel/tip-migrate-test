@@ -61,13 +61,16 @@ public class AuditDAO {
             " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.ASSIGNED_TO) AS ASSIGNED_TO_NAME, \n"+
             " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.INSP_BY) AS COMPLETED_BY_NAME, \n"+
             " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.AUDIT_PERFORMED_BY) AS AUDIT_PERFORMED_BY_NAME \n"+
-            " FROM AM_RECORD, G_VENDOR, G_CONTRACT\n" +
-            " WHERE (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER(+))\n" +
-            "   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT(+))\n" +
-            "   AND (AM_RECORD.PROJECT = G_CONTRACT.PROJECT(+))\n" +
-            "   AND (AM_RECORD.BUSINESS_UNIT = G_CONTRACT.BUSINESS_UNIT(+))\n" +
-            "   AND (AM_RECORD.AMSN = :amSn)\n" +
-            "   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit) \n";
+            " FROM AM_RECORD\n" +
+            " LEFT JOIN G_VENDOR ON\n" +
+            "  (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
+            "   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT)\n" +
+            "  LEFT JOIN G_CONTRACT ON\n" +
+            "   (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n" +
+            "   AND (AM_RECORD.BUSINESS_UNIT = G_CONTRACT.BUSINESS_UNIT)\n" +
+            "WHERE\n" +
+            "   (AM_RECORD.AMSN = :amSn)\n" +
+            "   AND (AM_RECORD.BUSINESS_UNIT = :businessUnit)";
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("amSn", amSn);
