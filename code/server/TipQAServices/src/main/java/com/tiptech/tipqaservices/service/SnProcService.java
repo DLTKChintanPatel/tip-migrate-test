@@ -601,6 +601,10 @@ public class SnProcService {
             snTransHist.setNextOperation(snTransCurr.getNextOperation());
             snTransHist.setNextOperationStepOrder(snTransCurr.getNextOperationStepOrder());
             snTransHist.setNextOperationStepOrderSub(snTransCurr.getNextOperationStepOrderSub());
+            /**
+             * The revision has to be always 1 since this is a new insertion into SN_TRANS_HIST table.
+             */
+            snTransHist.setRevision(1L);
             snTransHist.setLineQty(0L); //TODO : Buy off Quantity NC was not developed for GE. Hence defaulting it to Zero.
             if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
                 snTransHist.setOpControlInspection(aRequest.getOpControlInspection());
