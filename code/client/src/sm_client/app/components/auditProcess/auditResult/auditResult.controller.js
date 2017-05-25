@@ -40,9 +40,9 @@ class AuditResultController extends AuditProcessController {
             viewingDoc: false
         };
         this.instructionAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: true,
             moduleType: "AM",
-            canInsertAttachment: true,
+            canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
@@ -104,7 +104,6 @@ class AuditResultController extends AuditProcessController {
     activate(self) {
         super.activate();
         this.isFirstLoad = true;
-        //self.inEditing = false;
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
         this.gridConfig['editing'] =  {
@@ -132,39 +131,22 @@ class AuditResultController extends AuditProcessController {
                     }
                 });
             }
-        // this.gridConfig['selectedRowKeys'] = [1];
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-            // var dataGrid = getGridInstance(this.gridContainer);
-            // var keys = dataGrid.getSelectedRowKeys();
-            // if(keys.length == 0){
-            //     e.component.selectRowsByIndexes(0);
-            // }
             if(self.isFirstLoad == true){
                 e.component.selectRowsByIndexes(0);
-        }
+            }
         }
         this.gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            // if(e.selectedRowsData.length > 0){
-                // if(self.inEditing == false ){
-                this.updateCriteriaSection(e.selectedRowsData[0]);
-            // }
-                // if(e.component.)
-            // }
+            this.updateCriteriaSection(e.selectedRowsData[0]);
         }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            // if(self.currentRowKey){
-            //     e.component.selectRowsByIndexes(e.component.getRowIndexByKey(self.currentRowKey));
-            // }
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
-            //self.inEditing = true;
-            //self.currentRowKey = e.key;
             e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
-            // this.updateCriteriaSection(e.selectedRowsData[0]);
             self.warningMessage = "";
             let rowData = e.data;
             if (rowData.amResult.skillLevel) {
@@ -182,14 +164,6 @@ class AuditResultController extends AuditProcessController {
             } 
             self.isFirstLoad = false 
         }
-        this.gridConfig['onRowValidating'] = (e) =>{
-             $log.info('onRowValidating', e);
-
-        }
-        this.gridConfig['onRowUpdating'] = (e) =>{
-             $log.info('onRowUpdating', e);
-              //self.inEditing = false;
-        }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             this.saveCriteriaRow(e.data.amResult, e.key.amResult);
@@ -197,12 +171,12 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
-            if(e.isEditing && e.isSelected && this.lookup){
-                this.lookup[2].isReadOnly = false;
+            if(e.isEditing && e.isSelected && this.lookUpUIElementById){
+                this.lookUpUIElementById[2].isReadOnly = false;
                 this.resultAttachSettings.isViewOnly = false;
             }else{
-                if(this.lookup){
-                this.lookup[2].isReadOnly = true;
+                if(this.lookUpUIElementById){
+                this.lookUpUIElementById[2].isReadOnly = true;
                 this.resultAttachSettings.isViewOnly = true;
             }
         }
@@ -299,11 +273,6 @@ class AuditResultController extends AuditProcessController {
             }
         ];
 
-        // this.lookUp = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
-        this.lookup = {}
-        for (var i = 0, len = this.criteriaSectionElements.length; i < len; i++) {
-            this.lookup[this.criteriaSectionElements[i].id] = this.criteriaSectionElements[i];
-        }
     }
 
     saveCriteriaRow(modifiedData, rowData){
@@ -316,7 +285,7 @@ class AuditResultController extends AuditProcessController {
             caRequired: rowData.caRequired,
             resultMtsn: rowData.resultMtsn,
             resultMemoText : this.resultText==this.uiDataSource.resultText? '':this.uiDataSource.resultText,
-            resultAttachmentGrp: this.resultAttachSettings.attachmentGrp,
+            resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
             businessUnit : rowData.businessUnit
         }
         if(modifiedData.caRequired != undefined){
@@ -333,6 +302,9 @@ class AuditResultController extends AuditProcessController {
                     if(data.message){
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
+                    }else{
+                        this.resultText = this.uiDataSource.resultText;
+                        this.uiDataSource.attachmentUpdated = false;
                     }
                 });
     }
@@ -369,7 +341,12 @@ class AuditResultController extends AuditProcessController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);            
+            this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);            
+            if(this.isRecordViewOnly){
+                this.lookUpUIElementById[5].isReadOnly = true;
+                this.auditorsRemarksAttachSettings.isViewOnly = true;
+            }
         });
     }
     assingViewDataSources(criticalView, standardView, adminDrawerView) {
@@ -381,7 +358,7 @@ class AuditResultController extends AuditProcessController {
         this.resultAttachSettings.attachmentGrp = attachmentGrp;
         //Mark criteria row as updated so it saves.
         //Get editing row and update a value?
-        this.auditCriteriaGridData[1].attachmentUpdated = true;
+        this.uiDataSource.attachmentUpdated = true;
     }
     saveAuditorRemarksAttachments(attachmentGrp) {
         this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
@@ -464,11 +441,11 @@ class AuditResultController extends AuditProcessController {
 
     loadCriteria(params) {
         let request = {
-            "amSn" : params.amSn,
-            "loginId" : this.userData.loginId,
-            "businessUnit" : params.businessUnit,
-            "auditTypeCode" : params.auditType,
-            "lockRecord" : !this.isRecordViewOnly
+            amSn : params.amSn,
+            loginId : this.userData.loginId,
+            businessUnit : params.businessUnit,
+            auditTypeCode : params.auditType,
+            lockRecord : !this.isRecordViewOnly
         }
         this.auditResultService.getCriteria(request)
             .then(data => {
@@ -478,6 +455,11 @@ class AuditResultController extends AuditProcessController {
                 }else if(data.message && data.messageType == 'INFO'){
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
+
+                    /*Make read only screen when record is locked*/
+                    this.isRecordViewOnly = true;
+                    this.gridCanEdit = false;
+                    
                 }
                 this.auditCriteriaAndDetails = data;
                 this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
@@ -551,7 +533,7 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(resultMemoReqDto)
                 .then(data => {
                     this.uiDataSource.resultText = data.text;
-                    this.resultText = JSON.stringify(this.uiDataSource.resultText);
+                    this.resultText = data.text;
                 });
         } else {
             this.uiDataSource.resultText = '';

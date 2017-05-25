@@ -532,9 +532,16 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditIdentificationService.getAuditIdentificationData(request)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
+                if (data.message && data.messageType == 'ERROR') {
                     this.$state.go('error', { data: data.message });
-                } else {
+                } else if(data.message && data.messageType == 'INFO'){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+
+                    /*Make read only screen when record is locked*/
+                    this.isRecordViewOnly = true;
+                    this.bindDataToScreen(data);
+                }else {
                     this.bindDataToScreen(data);
                 }
             });
