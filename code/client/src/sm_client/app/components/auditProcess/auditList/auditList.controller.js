@@ -58,6 +58,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
        
         this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(this.vari[0]);
+        this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
             this.navigateBasedOnStatus(e.data, this.fromState);

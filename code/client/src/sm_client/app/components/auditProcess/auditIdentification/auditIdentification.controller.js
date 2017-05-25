@@ -16,6 +16,10 @@ class AuditIdentificationController extends AuditProcessController {
         this.params = this.domain.getAuditIdentificationParams();
         this.isAuditReadOnly = this.params.isAuditViewOnly? true : false;
         this.lookUp = {}; this.activate();
+        // if(this.dataService.getUser().getUserData().isAdmin == true){
+        //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
+        //     $("tipadminuidrawer").removeAttr("ui-sortable");
+        // }
     }
     /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
     setActiveTabs() {
