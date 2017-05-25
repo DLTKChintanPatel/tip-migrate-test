@@ -426,12 +426,14 @@ public class TraceableConfigurationListService {
             response.setUlRev(newSnUpperLevel.getUlRev());
             response.setUlConfigMTSN(newSnUpperLevel.getUlConfigMtsn());
             response.setWhoModified(newSnUpperLevel.getWhoModified());
+            response.setUlAttachmentGrp(newSnUpperLevel.getAttachmentGrp());
         } else {
             response.setSuccess("T");
             response.setUlRev(requestDTO.getUlRev());
             response.setUlConfigMTSN(requestDTO.getUlConfigMTSN());
             response.setWhoModified(requestDTO.getWhoModified());
-            response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());                        
+            response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());      
+            response.setUlAttachmentGrp(requestDTO.getAttachmentGrp());
         }
         return response;
     }

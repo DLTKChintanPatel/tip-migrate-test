@@ -10,6 +10,7 @@ public class TraceableConfigurationApplyChangesResponseDTO extends BaseDTO {
     private String errorMessage;
     private BigDecimal ulRev;
     private long ulConfigMtsn;
+    private long ulAttachmentGrp;
     private String whoModified;
     private List<LowerConfigurationDTO> lowerConfigurationList;
 
@@ -59,6 +60,22 @@ public class TraceableConfigurationApplyChangesResponseDTO extends BaseDTO {
 
     public void setLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationList) {
         this.lowerConfigurationList = lowerConfigurationList;
+    }
+
+    public long getUlConfigMtsn() {
+        return ulConfigMtsn;
+    }
+
+    public void setUlConfigMtsn(long ulConfigMtsn) {
+        this.ulConfigMtsn = ulConfigMtsn;
+    }
+
+    public long getUlAttachmentGrp() {
+        return ulAttachmentGrp;
+    }
+
+    public void setUlAttachmentGrp(long ulAttachmentGrp) {
+        this.ulAttachmentGrp = ulAttachmentGrp;
     }
 
 }
