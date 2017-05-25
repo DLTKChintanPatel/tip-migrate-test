@@ -44,9 +44,11 @@ import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -388,7 +390,7 @@ public class AuditService {
         if(!StringHelper.isNullorEmpty(request.getResultMemoText())){
             resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
             amResult.setResultMtsn(resultMtsn);
-            //TODO: Update the is_text_revised field. 
+            amResult.setIsTextRevised("T");
         };
         if(request.getResultAttachmentGrp() != 0){
            amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
@@ -434,7 +436,8 @@ public class AuditService {
             
             criteriaList.add(criteriaDetail);
         }
-        //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn
+        //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn.
+        criteriaList = sortCriteria(criteriaList);
         
         List<PassFailCodesDTO> pfCodes = this.getPassFailCodes(businessUnits);
         List<GOperationStatus> gOperationStatus = auditDAO.getGOperationStatus(businessUnits);
@@ -528,5 +531,30 @@ public class AuditService {
         //
         response.setIsSuccess(isSuccess);
         return response;
-    }        
+    }     
+
+    private List<CriteriaDetailsResponseDTO> sortCriteria(List<CriteriaDetailsResponseDTO> criteriaList) {
+        Collections.sort(criteriaList, new Comparator() {
+                @Override
+                public int compare(Object o1, Object o2) {
+                    CriteriaDetailsResponseDTO c1 = (CriteriaDetailsResponseDTO)o1;
+                    CriteriaDetailsResponseDTO c2 = (CriteriaDetailsResponseDTO)o2;
+                    int value1 = c1.getAmResult().getCritGroupOrder().compareTo(c2.getAmResult().getCritGroupOrder());
+                    if (value1 == 0) {
+                        int value2 = c1.getAmResult().getCritCodeOrder().compareTo(c2.getAmResult().getCritCodeOrder());
+                        if (value2 == 0) {
+                            int value3 = c1.getAmResult().getCritCode().compareTo(c2.getAmResult().getCritCode());
+                            if (value3 == 0) {
+                                return (new Long(c1.getAmResult().getCritSn()).compareTo(new Long(c2.getAmResult().getCritSn())));
+                            } else
+                                return value3;                
+                        } else
+                            return value2;
+                    }
+                    return value1;
+                }
+            });
+        return criteriaList;
+    }
+  
 }

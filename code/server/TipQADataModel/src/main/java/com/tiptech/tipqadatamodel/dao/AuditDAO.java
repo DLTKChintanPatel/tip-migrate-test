@@ -404,7 +404,7 @@ public class AuditDAO {
     
     public CriteriaRowOrderResponseDTO getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT    \n" +
+        sql.append("SELECT DISTINCT   \n" +
                 "         AM_PROCESS_TO_CRIT.PROCESS_CODE,\n" +
                 "         AM_PROCESS_TO_CRIT.CRIT_CODE_ORDER AS MyOrder\n" +
                 "    FROM AM_PROCESS_TO_CRIT\n" +
