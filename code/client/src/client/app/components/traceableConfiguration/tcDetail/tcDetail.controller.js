@@ -511,6 +511,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.rowWasDeleted = false;
                 this.data.ulRev = result.ulRev;
                 this.data.ulConfigMtsn = result.ulConfigMtsn;
+                this.data.attachmentGrp = result.ulAttachmentGrp;
                 this.data.lowerConfigurationList = result.lowerConfigurationList;
                 this.lowerConfigurationList = result.lowerConfigurationList;
                 if(isConfigComplete && result.success === 'T'){  //Set flags for completed configuration.
