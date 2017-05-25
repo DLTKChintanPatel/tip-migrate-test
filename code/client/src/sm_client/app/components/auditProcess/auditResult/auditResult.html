@@ -11,7 +11,7 @@
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>Criteria</p>
+                        <p>{{vm.vari[0].CRITERIA}}</p>
                         <hr>
                     </div>  
                 </div>     
@@ -30,7 +30,7 @@
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>Results</p>
+                        <p>{{vm.vari[0].RESULTS}}</p>
                         <hr>
                     </div>  
                 </div>     
@@ -52,50 +52,50 @@
                                     <div class="panel panel-default panel-border" id="panel1">
                                         <div class="panel-heading">
                                             <h4 class="panel-title">
-                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>Audit Score Totals</b></a>
+                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>{{vm.vari[0].AUDIT_SCORE_TOTALS}}</b></a>
                                             </h4>
                                         </div>
                                         <div id="collapseOne" class="panel-collapse collapse">
                                             <div class="panel-body">
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label>Total Possible Score</label>
+                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label>Total Score</label>
+                                                            <label>{{vm.vari[0].TOTAL_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>Total Possible Weighted Average Score</label>
+                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_AVERAGE_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>Total Weighted Score</label>
+                                                            <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>% of Max Weighted Score</label>
+                                                            <label>{{vm.vari[0].PERCENT_OF_MAX_WEIGHTED_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.pcntMaxWeighted" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>Total Passed</label>
+                                                            <label>{{vm.vari[0].TOTAL_PASSED}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label>Total Failed</label>
+                                                            <label>{{vm.vari[0].TOTAL_FAILED}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control"/>
                                                         </div>
                                                     </div>
@@ -110,13 +110,13 @@
             </div>
             <div class="fixed-footer-button">
                 <div class="div-display-inline"> 
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAudit()">Save</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">Save Configuration</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAudit()">Reassign Audit</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAudit()">{{vm.vari[0].REASSIGN_AUDIT}}</button>
                 </div>
             </div>
         </div>
@@ -132,7 +132,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
