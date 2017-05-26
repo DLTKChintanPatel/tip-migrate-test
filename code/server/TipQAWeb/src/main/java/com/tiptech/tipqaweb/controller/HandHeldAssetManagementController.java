@@ -169,7 +169,9 @@ public class HandHeldAssetManagementController {
         HandHeldLogOutResponseDTO response = new HandHeldLogOutResponseDTO();
         try {
             UserLoginResponseDTO obj;
-             obj = handHeldAssetManagementService.logout(req.getLoginId(), req.getBusinessUnit(), request.getRemoteHost(), context.getRealPath(""));
+             obj = handHeldAssetManagementService.logout(
+                     handHeldAssetManagementService.getStrippedLoginId(req.getLoginId(), context.getRealPath("")), 
+                     req.getBusinessUnit(), request.getRemoteHost(), context.getRealPath(""));
              if(obj != null){
                  response.setIsLogOutSuccess(Boolean.TRUE);
              }

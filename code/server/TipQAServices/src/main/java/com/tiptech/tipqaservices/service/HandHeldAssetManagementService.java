@@ -284,7 +284,7 @@ public class HandHeldAssetManagementService {
         loginId = loginUserObj.getLoginId();
         
         toolUsageGetOperationResponseObj = getAssetUsageOperations(req.getWorkOrder(), businessUnit, req.getStepOrder());
-        toolUsageGetOperationResponseObj.setLoginId(loginId);
+        toolUsageGetOperationResponseObj.setLoginId(req.getLoginId());
         toolUsageGetOperationResponseObj.setBusinessUnit(businessUnit);
         
         return toolUsageGetOperationResponseObj;
@@ -579,7 +579,7 @@ public class HandHeldAssetManagementService {
         }
     }
     
-    private String getStrippedLoginId(String loginIdSentFromClient, String absoluteContextPath) throws IOException {
+    public String getStrippedLoginId(String loginIdSentFromClient, String absoluteContextPath) throws IOException {
         String strippedLoginId = loginIdSentFromClient;
         loadParseProperties(absoluteContextPath);
         if(parseProperties != null && parseProperties.containsKey("LOGIN_ID_PREFIX_TO_SKIP")) {
@@ -618,7 +618,7 @@ public class HandHeldAssetManagementService {
         UserLoginResponseDTO res = new UserLoginResponseDTO();
         UserLoginRequestDTO loginObj = new UserLoginRequestDTO();
         loginObj.setBusinessUnit(businessUnit);
-        loginObj.setLoginId(getStrippedLoginId(loginId, absoluteContexPath));
+        loginObj.setLoginId(loginId);
         userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString());
         return res;
     }
