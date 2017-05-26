@@ -6,7 +6,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
@@ -21,11 +20,9 @@ import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.service.AssetManagementService;
 import com.tiptech.tipqaservices.service.HandHeldAssetManagementService;
-import static com.tiptech.tipqaweb.controller.AssetManagementController.logger;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
