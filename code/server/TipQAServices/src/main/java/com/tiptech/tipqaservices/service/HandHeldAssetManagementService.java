@@ -323,6 +323,7 @@ public class HandHeldAssetManagementService {
                 toolUsageReqObjTemp.setWhoModified(req.getWhoModified());
                 toolUsageReqObjTemp.setLoginid(req.getLoginId());
                 toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
+                toolUsageReqObjTemp.setLocationCode(assetResponseObj.getLocationCode());
                 toolUsageInfoReqObj.add(toolUsageReqObjTemp);
             }
             assetUsageSaveRequestList.setAssetUsages(toolUsageInfoReqObj);
@@ -392,6 +393,7 @@ public class HandHeldAssetManagementService {
                     toolUsageReqObjTemp.setStepOrder(req.getStepOrder());
                     toolUsageReqObjTemp.setStepOrderSub(req.getStepOrderSub());
                     toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
+                    toolUsageReqObjTemp.setLocationCode(assetSaveResponseObj.getLocationCode());
                     
                     toolUsageInfoReqObj.add(toolUsageReqObjTemp);
                 }

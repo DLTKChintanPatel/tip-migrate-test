@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AssetSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
@@ -126,7 +127,22 @@ public class HandHeldAssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkInAssets(req, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), request.getRemoteHost(), context.getRealPath(""));
+            if(req != null && req.getSaveRequests() != null && !req.getSaveRequests().isEmpty()) {
+                int noOfSaveRequests = req.getSaveRequests().size();
+                String strippedLoginId = null;
+                for(int i=0; i<noOfSaveRequests; i++) {
+                    AssetSaveRequestDTO assetSaveReq = req.getSaveRequests().get(i);
+                    if(strippedLoginId == null) {
+                        strippedLoginId = handHeldAssetManagementService.getStrippedLoginId(assetSaveReq.getLoginId(), context.getRealPath(""));
+                    }
+                    assetSaveReq.setLoginId(strippedLoginId);
+                }
+            }
+            response = assetManagementService.checkInAssets(
+                    req,
+                    EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(),
+                    request.getRemoteHost(),
+                    context.getRealPath(""));
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();

@@ -151,6 +151,7 @@ public class AssetManagementService {
                 resp.setToolCriticalityCode(tool.getToolCriticalityCode());
                 resp.setPriority(tool.getPriority());
                 resp.setStockRoomLocation(tool.getLocation());
+                resp.setLocationCode(tool.getLocationCode());
             }
 
         }
