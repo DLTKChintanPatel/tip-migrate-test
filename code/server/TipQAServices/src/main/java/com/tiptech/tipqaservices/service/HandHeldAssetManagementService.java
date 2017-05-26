@@ -359,6 +359,7 @@ public class HandHeldAssetManagementService {
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         GWorkOrders gworkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
         try {
+            AssetResponseDTO assetResponseObj = null;
             for(int i=0;i<req.getCritCodeList().size();i++){
                 for(String toolNum : req.getToolNumbers()){
                     if(i == 0){
@@ -369,7 +370,7 @@ public class HandHeldAssetManagementService {
                         assetRequestObj.setTransactionType(EnumTypes.ASSET_TRANSACTION_TYPE.NONE);
                         assetRequestObj.setBusinessUnit(req.getBusinessUnit());
                         assetRequestObj.setIsFromHandHeld(true);
-                        AssetResponseDTO assetResponseObj;
+                        
                         assetResponseObj = assetManagementService.getAsset(assetRequestObj);
                         if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                             assetSaveResponseObj.setMessage(assetResponseObj.getMessage());
@@ -393,7 +394,7 @@ public class HandHeldAssetManagementService {
                     toolUsageReqObjTemp.setStepOrder(req.getStepOrder());
                     toolUsageReqObjTemp.setStepOrderSub(req.getStepOrderSub());
                     toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
-                    toolUsageReqObjTemp.setLocationCode(assetSaveResponseObj.getLocationCode());
+                    toolUsageReqObjTemp.setLocationCode(assetResponseObj != null ? assetResponseObj.getLocationCode(): "");
                     
                     toolUsageInfoReqObj.add(toolUsageReqObjTemp);
                 }
