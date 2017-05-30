@@ -533,7 +533,6 @@ public class DeviceApprovalService {
                         nonconform.getNcDateCls());
                 if (result.length() > 0) {
                     sbMsg.append(getExcept(indentLevel, "UNACCEPTABLE NC DISPOSITION"));
-//                    sbMsg.append(getIndent(indentLevel)).append(result);
                     foundException = true;
                 }
             }
