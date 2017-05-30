@@ -5,7 +5,7 @@ import java.util.List;
 public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO {
 
     private String lockULConfgCmnt;
-    private String ;
+    private String lowerConfigDel;
     private String substWorkOrder;
     private String allowChangeNontraceFields;
     private String allowLowerConfigInsert;
