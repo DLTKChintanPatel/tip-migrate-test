@@ -234,7 +234,7 @@ public class LoginController {
         return response;
    }
     
-    @RequestMapping(value = "/sqm/login", method = RequestMethod.PUT)
+    @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
         UserLoginResponseDTO response = null;
         try {

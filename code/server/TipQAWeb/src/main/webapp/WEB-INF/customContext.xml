@@ -312,14 +312,15 @@
         
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
-        <security:intercept-url pattern="/views/home.html" access="permitAll"/>
-        <security:intercept-url pattern="/views/login.html" access="permitAll"/>
-        <security:intercept-url pattern="/views/scripts/**" access="permitAll"/>
-        <security:intercept-url pattern="/views/images/**" access="permitAll"/>
-        <security:intercept-url pattern="/views/styles/**" access="permitAll"/>
-        <security:intercept-url pattern="/views/fonts/**" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/home.html" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/login.html" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/scripts/**" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/images/**" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/styles/**" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/fonts/**" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/assets/**" access="permitAll"/>
         <security:intercept-url pattern="/authorize" access="permitAll"/>
-        <security:intercept-url pattern="/sqm/login" access="permitAll"/>
+        <security:intercept-url pattern="/sm/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
