@@ -136,6 +136,8 @@ public class HandHeldAssetManagementController {
                         strippedLoginId = handHeldAssetManagementService.getStrippedLoginId(assetSaveReq.getLoginId(), context.getRealPath(""));
                     }
                     assetSaveReq.setLoginId(strippedLoginId);
+                    assetSaveReq.setRequestingEmployee(strippedLoginId);
+                    //assetSaveReq.setRequestingEmployee(handHeldAssetManagementService.getStrippedLoginId(assetSaveReq.getRequestingEmployee(), context.getRealPath("")));
                 }
             }
             response = assetManagementService.checkInAssets(
