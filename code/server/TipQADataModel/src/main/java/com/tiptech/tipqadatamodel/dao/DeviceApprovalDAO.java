@@ -399,7 +399,7 @@ public class DeviceApprovalDAO {
                 queryRi.setParameter("BUSINESS_UNIT", businessUnit);
                 Object[] ri  = (Object[])queryRi.uniqueResult();
                 if (ri != null) {
-                    isException = (closeDate.compareTo((Date)ri[1]) < 0);
+                    isException = (closeDate.compareTo((Date)ri[0]) < 0);
                 }
             }
             if (isException) {
