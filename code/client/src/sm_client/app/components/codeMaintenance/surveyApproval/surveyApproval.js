@@ -25,7 +25,7 @@ let surveyApproval = angular.module('surveyapproval', [
                 template: '<surveyapproval></surveyapproval>'
             });
     })
-.directive('surveyApproval', surveyApprovalComponent)
+.directive('surveyapproval', surveyApprovalComponent)
 .factory('surveyApprovalService', surveyApprovalService.factory);
 
 export default surveyApproval;

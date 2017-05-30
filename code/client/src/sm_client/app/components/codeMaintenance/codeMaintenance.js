@@ -8,11 +8,21 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
+import capabilityCode from './capabilityCode/capabilityCode';
+import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
+import supplierStatus from './supplierStatus/supplierStatus';
+import supplierType from './supplierType/supplierType';
+import surveyApproval from './surveyApproval/surveyApproval';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
         'ui.router',
-        'ui.bootstrap'
+        'ui.bootstrap',
+        capabilityCode.name,
+        qualitativeIndicator.name,
+        supplierStatus.name,
+        supplierType.name,
+        surveyApproval.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

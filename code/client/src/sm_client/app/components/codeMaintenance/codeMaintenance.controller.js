@@ -3,10 +3,10 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class CodeMaintenanceController extends ComponentController {
-    constructor(name, dataService, $state, $q, $scope) {
+    constructor(name, dataService, codemaintenancedomain, $state, $stateParams, $q, $scope) {
         super(name, dataService, $state, $q, $scope);
 
-        $log.info('NonConformanceController Constructor for[', name, ']');
+        $log.info('Code maintenance Constructor for[', name, ']');
 
 	}
 }

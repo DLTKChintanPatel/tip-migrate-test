@@ -25,7 +25,7 @@ let capabilityCode = angular.module('capabilitycode', [
                 template: '<capabilitycode></capabilitycode>'
             });
     })
-.directive('capabilityCode', capabilityCodeComponent)
+.directive('capabilitycode', capabilityCodeComponent)
 .factory('capabilityCodeService', capabilityCodeService.factory);
 
 export default capabilityCode;

@@ -25,7 +25,7 @@ let supplierStatus = angular.module('supplierstatus', [
                 template: '<supplierstatus></supplierstatus>'
             });
     })
-.directive('supplierStatus', supplierStatusComponent)
+.directive('supplierstatus', supplierStatusComponent)
 .factory('supplierStatusService', supplierStatusService.factory);
 
 export default supplierStatus;

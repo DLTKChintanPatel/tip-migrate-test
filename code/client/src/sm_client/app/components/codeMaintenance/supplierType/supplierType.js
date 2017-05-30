@@ -25,7 +25,7 @@ let supplierType = angular.module('suppliertype', [
                 template: '<suppliertype></suppliertype>'
             });
     })
-.directive('supplierType', supplierTypeComponent)
+.directive('suppliertype', supplierTypeComponent)
 .factory('supplierTypeService', supplierTypeService.factory);
 
 export default supplierType;

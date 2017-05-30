@@ -3,6 +3,8 @@ import angular from 'angular';
 import './nonconformance/nonconformance';
 import './woList/woList';
 import './auditprocess/auditprocess'
+import './supplierCategory/supplierCategory'
+import './codeMaintenance/codeMaintenance'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -11,6 +13,8 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.auditprocess',
     'woList',
+    "app.suppliercategory",
+    'app.codemaintenance',
     'ui.bootstrap',
     error.name
     ])
