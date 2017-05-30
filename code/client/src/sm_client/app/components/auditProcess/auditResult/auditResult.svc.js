@@ -93,7 +93,7 @@ class AuditResultService
                     caption: 'CA Required',
                     dataType: 'boolean',
                     calculateCellValue: function (data) {
-                        let cellvalue = (data.amResult.caRequired == 'T')? true: false;
+                        let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true)? true: false;
                         return cellvalue;
                     }
                 }, {                
