@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
@@ -33,11 +34,13 @@ public class ConfigurationService {
     @Autowired
     private SupplierProcessCapabilityDAO processCapabilityDAO;
     
-    public List<SrPCodeStatus> getCapabilities(CodeRequestDTO request){
+    public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request){
+        CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
         List<SrPCodeStatus> capabilities = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits);
-        return capabilities;
+        responseDTO.setCapabilityCodes(capabilities);
+        return responseDTO;
     }
 
     public CodeUpdateResponseDTO createCapabilityCode(CodeCreateRequestDTO request){
@@ -66,7 +69,7 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO updateCapabilityCode(CodeUpdateRequestDTO request){
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getBusinessUnit(), businessUnits);
+        SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getCode(), businessUnits);
         
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = getChildBusinessUnitsList(request.getBusinessUnit());

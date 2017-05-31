@@ -6,11 +6,14 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.CodeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
+import com.tiptech.tipqaservices.service.ConfigurationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,18 +30,60 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ConfigurationController")
 public class ConfigurationController {
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
-
-    @Autowired
-
     
-    @RequestMapping(value = "/configuration/supplierType/list", method = RequestMethod.PUT)
-    public SupplierTypeListingResponseDTO getSupplierTypeList(@RequestBody CodeRequestDTO req) {
-        SupplierTypeListingResponseDTO response;
+    @Autowired
+    ConfigurationService configurationService;
+    
+    @RequestMapping(value = "/configuration/capability/list", method = RequestMethod.PUT)
+    public CapabilityCodesListResponseDTO getCapabilityCodeList(@RequestBody CodeRequestDTO req) {
+        CapabilityCodesListResponseDTO response;
         try {
-            response = null;
+            response = configurationService.getCapabilities(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new SupplierTypeListingResponseDTO();
+            response = new CapabilityCodesListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/capability/create", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO createCapabilityCode(@RequestBody CodeCreateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.createCapabilityCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/supplierType/update", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO updateCapabilityCode(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.updateCapabilityCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/capability/delete", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO deleteCapabilityCodeList(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.updateCapabilityCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
