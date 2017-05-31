@@ -236,7 +236,7 @@ public class TraceableConfigurationController {
         return responseDTO;
     }
 
-    @RequestMapping(value = "/traceableConfiguration/validateLowerLevelLotHeatData", method = RequestMethod.PUT)
+    @RequestMapping(value = "/traceableConfiguration/populateLowerLevelLotHeatData", method = RequestMethod.PUT)
     public TraceableConfigurationLotHeatCodeResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
         TraceableConfigurationLotHeatCodeResponseDTO responseDTO = null;
         try {
