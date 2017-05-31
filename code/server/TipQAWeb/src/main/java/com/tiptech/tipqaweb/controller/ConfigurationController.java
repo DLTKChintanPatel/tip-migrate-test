@@ -90,11 +90,26 @@ public class ConfigurationController {
         return response;
     }
     
-     @RequestMapping(value = "/configuration/supplierType/create", method = RequestMethod.PUT)
+     @RequestMapping(value = "/configuration/supplierType/list", method = RequestMethod.PUT)
+    public SupplierTypeListingResponseDTO getSupplierTypeList(@RequestBody CodeRequestDTO req) {
+        SupplierTypeListingResponseDTO response;
+        try {
+            response = null;
+            response = configurationService.getSupplierTypes(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SupplierTypeListingResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+	@RequestMapping(value = "/configuration/supplierType/create", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO createSupplierType(@RequestBody CodeCreateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = null;
+            response = configurationService.createSupplierType(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
@@ -108,7 +123,7 @@ public class ConfigurationController {
     public CodeUpdateResponseDTO updateSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = null;
+            response = configurationService.updateSupplierType(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
@@ -122,7 +137,7 @@ public class ConfigurationController {
     public CodeUpdateResponseDTO deleteSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = null;
+            response = configurationService.updateSupplierType(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
