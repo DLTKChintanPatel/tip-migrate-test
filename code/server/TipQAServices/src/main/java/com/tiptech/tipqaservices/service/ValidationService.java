@@ -1215,7 +1215,7 @@ public class ValidationService {
             responseDTO.setBusinessUnit(requestDTO.getBusinessUnit());
             responseDTO.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
             if(("T".equals(aPartRecord.getItemMake())) || ("F".equals(aPartRecord.getItemMake()) && "F".equals(aPartRecord.getItemBuy()))){
-                logger.error("Manufacture");
+                logger.error("The Part Number is the Manufacture Part");
                 List<GSerialAssign> aWorkOrderRecord = snProcDAO.getGWorkOrder(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
                 
                 if(aWorkOrderRecord.isEmpty()){
@@ -1241,10 +1241,10 @@ public class ValidationService {
                 }
             }
             if ("T".equals(aPartRecord.getItemBuy()) || ("F".equals(aPartRecord.getItemMake()) && "F".equals(aPartRecord.getItemBuy()))){
-                logger.error("Purchase");
+                logger.error("The Part Number is the Purchase Part");
                 responseDTO.setIsPurchasePart(true);
                 List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit()); 
-                if(receiverResponse.size() != 0 || receiverResponse != null){
+                if(receiverResponse.size() != 0){
                     receiverResponse = sortReceiver(receiverResponse);
                     lotCodes.add(receiverResponse.get(receiverResponse.size()-1).getReceiverNumber());
                     responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size()-1).getHeatCode());  
@@ -1261,7 +1261,7 @@ public class ValidationService {
                 SnTransCurr heatCodeResponse = snProcDAO.getHeatCodeFromSnTranCurr(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());   
                 if(heatCodeResponse.getHeatCode() == null && !responseDTO.isIsPurchasePart()){   
                    List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
-                    if(receiverResponse.size() != 0 || receiverResponse != null){
+                    if(receiverResponse.size() != 0){
                     receiverResponse = sortReceiver(receiverResponse);
                      responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size()-1).getHeatCode());                   
                     }
