@@ -320,7 +320,7 @@ public class HandHeldAssetManagementService {
                 toolUsageReqObjTemp.setStepOrder(req.getStepOrder());
                 toolUsageReqObjTemp.setStepOrderSub(req.getStepOrderSub());
                 toolUsageReqObjTemp.setBusinessUnit(req.getBusinessUnit());
-                toolUsageReqObjTemp.setWhoModified(req.getWhoModified());
+                toolUsageReqObjTemp.setWhoModified(req.getLoginId());
                 toolUsageReqObjTemp.setLoginid(req.getLoginId());
                 toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
                 toolUsageReqObjTemp.setLocationCode(assetResponseObj.getLocationCode());
@@ -390,7 +390,7 @@ public class HandHeldAssetManagementService {
                     toolUsageReqObjTemp.setCritType(req.getCritTypeList().get(i));
                     toolUsageReqObjTemp.setCritSn(req.getCritSnList().get(i));
                     toolUsageReqObjTemp.setOperation(req.getOperation());
-                    toolUsageReqObjTemp.setWhoModified(req.getWhoModified());
+                    toolUsageReqObjTemp.setWhoModified(req.getLoginId());
                     toolUsageReqObjTemp.setStepOrder(req.getStepOrder());
                     toolUsageReqObjTemp.setStepOrderSub(req.getStepOrderSub());
                     toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
