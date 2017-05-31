@@ -49,16 +49,16 @@ public class ConfigurationService {
         Boolean isAlreadyExist = processCapabilityDAO.isCapabilityCodeExists(businessUnitList);
         SrPCodeStatus capabilityCode = new SrPCodeStatus();
         if(!isAlreadyExist){
-        capabilityCode.setStatusCode(request.getCode()); 
-        capabilityCode.setStatusDesc(request.getDescription());
-        capabilityCode.setRStatus("A"); 
-        capabilityCode.setBusinessUnit(request.getBusinessUnit());
+            capabilityCode.setStatusCode(request.getCode()); 
+            capabilityCode.setStatusDesc(request.getDescription());
+            capabilityCode.setRStatus("A"); 
+            capabilityCode.setBusinessUnit(request.getBusinessUnit());
         }else{
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage("Duplicate capability code already exists in the database.");
             return response;
         }
-        boolean capabilities = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
+        boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
         return response;
     }
@@ -74,9 +74,9 @@ public class ConfigurationService {
                 capabilityCode.setStatusDesc(request.getDescription());
             } 
         }
-        boolean capabilities = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
+        boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        response.setIsSuccess(capabilities);
+        response.setIsSuccess(isSuccess);
         return response;
     }
     
@@ -109,8 +109,7 @@ public class ConfigurationService {
         }
         return businessUnitList;
     }   
-}
-    
+
     public SupplierTypeListingResponseDTO getSupplierTypes(CodeRequestDTO request){
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
@@ -127,11 +126,22 @@ public class ConfigurationService {
     
     public CodeUpdateResponseDTO createSupplierType(CodeCreateRequestDTO request){
         SrVendorType srVendorType =  new SrVendorType();
-        srVendorType.setBusinessUnit(request.getBusinessUnit());
-        srVendorType.setRStatus("A");
-        srVendorType.setVendorType(request.getCode());
-        srVendorType.setVendorTypeDesc(request.getDescription());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
+        
+        Boolean isAlreadyExist = processCapabilityDAO.isSupplierTypeExists(businessUnitList);
+        
+        if(!isAlreadyExist){
+            srVendorType.setBusinessUnit(request.getBusinessUnit());
+            srVendorType.setRStatus("A");
+            srVendorType.setVendorType(request.getCode());
+            srVendorType.setVendorTypeDesc(request.getDescription());
+        }
+        else{
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Duplicate capability code already exists in the database.");
+            return response;
+        }
         boolean isSuccess = processCapabilityDAO.createOrUpdateSupplierType(srVendorType);
         if(isSuccess){
             response.setIsSuccess(isSuccess);

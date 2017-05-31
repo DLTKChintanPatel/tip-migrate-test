@@ -6,7 +6,10 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
+import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,13 +32,55 @@ public class ConfigurationController {
 
     
     @RequestMapping(value = "/configuration/supplierType/list", method = RequestMethod.PUT)
-    public SupplierTypeListingResponseDTO updateLocations(@RequestBody CodeRequestDTO req) {
+    public SupplierTypeListingResponseDTO getSupplierTypeList(@RequestBody CodeRequestDTO req) {
         SupplierTypeListingResponseDTO response;
         try {
             response = null;
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SupplierTypeListingResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+     @RequestMapping(value = "/configuration/supplierType/create", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO createSupplierType(@RequestBody CodeCreateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = null;
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+     @RequestMapping(value = "/configuration/supplierType/update", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO updateSupplierType(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = null;
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+     @RequestMapping(value = "/configuration/supplierType/delete", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO deleteSupplierType(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = null;
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
