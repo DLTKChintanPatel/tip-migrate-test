@@ -5,14 +5,19 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
+import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -74,5 +79,53 @@ public class SupplierProcessCapabilityDAO {
         }
         
         return processCapability;
-    }    
+    }
+
+    public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrPCodeStatus> capabilityCodes = cr.list();
+        return capabilityCodes;
+    }
+    
+    public boolean isCapabilityCodeExists(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrPCodeStatus> capabilityCodes = cr.list();
+        return capabilityCodes.size()>0? true : false;
+    }
+    
+    public SrPCodeStatus getCapabilityCode(String statusCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        cr.add(Restrictions.eq("statusCode", statusCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        SrPCodeStatus capabilityCodes = (SrPCodeStatus) cr.uniqueResult();
+        return capabilityCodes;
+    }
+    
+    public Boolean createOrUpdateCapabilityCode(SrPCodeStatus srPCodeStatus){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(srPCodeStatus); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
 }

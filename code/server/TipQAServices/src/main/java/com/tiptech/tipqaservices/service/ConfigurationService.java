@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
@@ -40,13 +41,24 @@ public class ConfigurationService {
     }
 
     public CodeUpdateResponseDTO createCapabilityCode(CodeCreateRequestDTO request){
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        
+        /*Check for existing codes in child as well as parent businessUnit.*/
+        List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
+        
+        Boolean isAlreadyExist = processCapabilityDAO.isCapabilityCodeExists(businessUnitList);
         SrPCodeStatus capabilityCode = new SrPCodeStatus();
+        if(!isAlreadyExist){
         capabilityCode.setStatusCode(request.getCode()); 
         capabilityCode.setStatusDesc(request.getDescription());
         capabilityCode.setRStatus("A"); 
         capabilityCode.setBusinessUnit(request.getBusinessUnit());
-        boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
-        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        }else{
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Duplicate capability code already exists in the database.");
+            return response;
+        }
+        boolean capabilities = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
         return response;
     }
@@ -78,6 +90,26 @@ public class ConfigurationService {
         
         return businessUnitsList;
     }
+    
+    public List<String> getChildBusinessUnitsList(String businessUnit){    
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        List<String> businessUnitList = new ArrayList<>();
+        if(gBusinessUnit.getParentBu() != null){
+            if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu())==0){
+                List<GBusinessUnit> childBusinessUnits = businessUnitDAO.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+                for (GBusinessUnit bu : childBusinessUnits){
+                    businessUnitList.add(bu.getBusinessUnit());
+                }  
+            } else {
+                businessUnitList.add(gBusinessUnit.getBusinessUnit());
+                businessUnitList.add(gBusinessUnit.getParentBu());
+            }
+        } else {
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());            
+        }
+        return businessUnitList;
+    }   
+}
     
     public SupplierTypeListingResponseDTO getSupplierTypes(CodeRequestDTO request){
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
