@@ -291,4 +291,9 @@ public class RecordToolUsageRequestDTO {
         this.requestingEmployee = requestingEmployee;
     }
 
+    @Override
+    public String toString() {
+        return "RecordToolUsageRequestDTO{" + "toolNum=" + toolNum + ", gtUsageSn=" + gtUsageSn + ", dateUsed=" + dateUsed + ", module=" + module + ", loginid=" + loginid + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", moduleSn=" + moduleSn + ", workOrder=" + workOrder + ", receiverNum=" + receiverNum + ", critCode=" + critCode + ", critType=" + critType + ", critSn=" + critSn + ", partNumber=" + partNumber + ", operation=" + operation + ", whoModified=" + whoModified + ", locationCode=" + locationCode + ", factoryCode=" + factoryCode + ", project=" + project + ", programCode=" + programCode + ", workCenter=" + workCenter + ", contract=" + contract + ", deptNumber=" + deptNumber + ", stepOrder=" + stepOrder + ", stepOrderSub=" + stepOrderSub + ", gtCalibrationInfo=" + gtCalibrationInfo + ", PMInfo=" + PMInfo + ", isMasterUpdated=" + isMasterUpdated + ", requiresRevUpdate=" + requiresRevUpdate + ", transactionType=" + transactionType + ", requestingEmployee=" + requestingEmployee + '}';
+    }
+
 }

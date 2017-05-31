@@ -294,6 +294,7 @@ public class HandHeldAssetManagementService {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
+        logger.debug("Request received to update Usage WO is : "+req);
         req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         GWorkOrders gworkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
@@ -585,11 +586,12 @@ public class HandHeldAssetManagementService {
     public String getStrippedLoginId(String loginIdSentFromClient, String absoluteContextPath) throws IOException {
         String strippedLoginId = loginIdSentFromClient;
         loadParseProperties(absoluteContextPath);
+        logger.debug("Parse properties available are : "+parseProperties != null ? parseProperties.toString():"null");
         if(parseProperties != null && parseProperties.containsKey("LOGIN_ID_PREFIX_TO_SKIP")) {
             int loginIdPrefixToSkip = Integer.parseInt(parseProperties.getProperty("LOGIN_ID_PREFIX_TO_SKIP"));
             strippedLoginId = loginIdSentFromClient.substring(loginIdPrefixToSkip);
         }
-        
+        logger.debug("Stripped login ID is : "+strippedLoginId);
         return strippedLoginId;
     }
     

@@ -15,7 +15,6 @@ import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -106,7 +105,7 @@ public class ToolUsageService {
     
     private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
-        
+        logger.debug("Tool usage to be recorded is : "+req);
         if (!isNull(req.getModuleSn())) {
             gtMasterUsage.setModuleSn(req.getModuleSn());
         }
