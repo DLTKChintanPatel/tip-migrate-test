@@ -4,9 +4,9 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
-    boolean isValid;
+   public boolean isValid;
     String businesUnit;
-    String traceBySerialNumber;
+    public String traceBySerialNumber;
     String traceByLotCode;
     String traceByHeatCode;
     String partDesc;

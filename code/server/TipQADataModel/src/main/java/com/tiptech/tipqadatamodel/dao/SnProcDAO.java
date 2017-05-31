@@ -491,4 +491,28 @@ public class SnProcDAO extends BaseDAO {
 
         return (String) query.uniqueResult();
     }
+    
+    public List<GSerialAssign> getGWorkOrder(String partNumber, String serialNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("serialnum", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        List<GSerialAssign>  gSerialAssign = cr.list();
+        return gSerialAssign;
+    }
+    public SnTransCurr getHeatCodeFromSnTranCurr(String partNumber, String serialNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnTransCurr.class);
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("serialnum", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        SnTransCurr  snTransCurr = (SnTransCurr) cr.uniqueResult();
+        return snTransCurr;
+    }
+    
 }
