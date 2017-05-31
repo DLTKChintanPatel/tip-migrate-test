@@ -12,6 +12,7 @@ public class CodeUpdateRequestDTO {
     private boolean isDescriptionChanged;
     private String businessUnit;
     private boolean doDeleteCode;
+    private String loginId;
     
     public String getCode() {
         return code;
@@ -52,4 +53,13 @@ public class CodeUpdateRequestDTO {
     public void setDoDeleteCode(boolean doDeleteCode) {
         this.doDeleteCode = doDeleteCode;
     }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+    
 }

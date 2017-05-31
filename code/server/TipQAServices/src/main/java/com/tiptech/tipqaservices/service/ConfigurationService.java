@@ -10,10 +10,12 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
+import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,9 +45,9 @@ public class ConfigurationService {
         capabilityCode.setStatusDesc(request.getDescription());
         capabilityCode.setRStatus("A"); 
         capabilityCode.setBusinessUnit(request.getBusinessUnit());
-        boolean capabilities = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
+        boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        response.setIsSuccess(capabilities);
+        response.setIsSuccess(isSuccess);
         return response;
     }
     
@@ -76,4 +78,59 @@ public class ConfigurationService {
         
         return businessUnitsList;
     }
+    
+    public SupplierTypeListingResponseDTO getSupplierTypes(CodeRequestDTO request){
+        SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
+        List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        tempSrVendorTypeList = processCapabilityDAO.getSupplierTypesList(businessUnits);
+        if(tempSrVendorTypeList.isEmpty()){
+            supplierTypeResponse.setMessage("No records found");
+        }
+        else{
+            supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
+        }
+        return supplierTypeResponse;
+    }
+    
+    public CodeUpdateResponseDTO createSupplierType(CodeCreateRequestDTO request){
+        SrVendorType srVendorType =  new SrVendorType();
+        srVendorType.setBusinessUnit(request.getBusinessUnit());
+        srVendorType.setRStatus("A");
+        srVendorType.setVendorType(request.getCode());
+        srVendorType.setVendorTypeDesc(request.getDescription());
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        boolean isSuccess = processCapabilityDAO.createOrUpdateSupplierType(srVendorType);
+        if(isSuccess){
+            response.setIsSuccess(isSuccess);
+        }
+        else{
+            response.setMessage("Update was unsuccessful");
+        }
+        return response;
+    }
+    
+    public CodeUpdateResponseDTO updateSupplierType(CodeUpdateRequestDTO request){
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        SrVendorType srVendorTypeObj = processCapabilityDAO.getSupplierType(request.getBusinessUnit(), businessUnits);
+        
+        if(request.isDoDeleteCode()){
+            srVendorTypeObj.setRStatus("I");
+        }else{
+            if(request.isIsDescriptionChanged()){
+                srVendorTypeObj.setVendorTypeDesc(request.getDescription());
+            } 
+        }
+        boolean isSuccess = processCapabilityDAO.createOrUpdateSupplierType(srVendorTypeObj);
+        if(isSuccess){
+            response.setIsSuccess(isSuccess);
+        }
+        else{
+            response.setMessage("Update was unsuccessful");
+        }
+        return response;
+    }
+    
+    
 }

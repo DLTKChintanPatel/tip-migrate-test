@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 public class CodeDeleteRequestDTO {
     private String code;
+    private String loginId;
     private String businessUnit;
 
     public String getCode() {
@@ -16,6 +17,14 @@ public class CodeDeleteRequestDTO {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 
     public String getBusinessUnit() {
