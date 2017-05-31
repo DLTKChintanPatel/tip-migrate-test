@@ -64,6 +64,12 @@ class TcDetailService
       $log.info('checkLowerLevelRowInputs()', qryParms);
         return this.dataService.checkLowerLevelRowInputs(qryParms).then(result => result.data);            
   }
+
+  checkLowerLevelLotHeatData(qryParms){
+      $log.info('checkLowerLevelLotHeatData()', qryParms);
+        return this.dataService.checkLowerLevelLotHeatData(qryParms).then(result => result.data);            
+  }
+  
   validateLowerLevel(qryParms){
       $log.info('validateLowerLevel()', qryParms)
       return this.dataService.validateLowerLevel(qryParms).then(result => result.data);
