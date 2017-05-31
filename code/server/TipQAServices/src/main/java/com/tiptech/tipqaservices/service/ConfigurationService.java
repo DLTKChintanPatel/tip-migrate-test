@@ -38,7 +38,8 @@ public class ConfigurationService {
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
     
-    public List<SrPCodeStatus> getCapabilities(CodeRequestDTO request){
+    public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request){
+        CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
         List<SrPCodeStatus> capabilities = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits);
