@@ -574,11 +574,15 @@ public class HandHeldAssetManagementService {
             }
 
             File file = new File(propFile);
+            logger.debug("Parse properties path is : "+propFile);
             parseProperties = new Properties();
             if (file.exists() && file.canRead()) {
+                
                 try (FileInputStream fileInput = new FileInputStream(file)) {
                     parseProperties.load(fileInput);
                 }
+            } else {
+                logger.debug("We DO NOT have the permission to read the parse property file OR it does NOT exist");
             }
         }
     }
