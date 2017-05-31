@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
@@ -32,6 +33,9 @@ public class ConfigurationService {
     
     @Autowired
     private SupplierProcessCapabilityDAO processCapabilityDAO;
+    
+    @Autowired
+    private SupplierTypeDAO supplierTypeDAO;
     
     public List<SrPCodeStatus> getCapabilities(CodeRequestDTO request){
         List<SrPCodeStatus> capabilities = new ArrayList<>();
@@ -114,7 +118,7 @@ public class ConfigurationService {
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        tempSrVendorTypeList = processCapabilityDAO.getSupplierTypesList(businessUnits);
+        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits);
         if(tempSrVendorTypeList.isEmpty()){
             supplierTypeResponse.setMessage("No records found");
         }
@@ -129,7 +133,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
         
-        Boolean isAlreadyExist = processCapabilityDAO.isSupplierTypeExists(businessUnitList);
+        Boolean isAlreadyExist = supplierTypeDAO.isSupplierTypeExists(businessUnitList);
         
         if(!isAlreadyExist){
             srVendorType.setBusinessUnit(request.getBusinessUnit());
@@ -142,7 +146,7 @@ public class ConfigurationService {
             response.setMessage("Duplicate capability code already exists in the database.");
             return response;
         }
-        boolean isSuccess = processCapabilityDAO.createOrUpdateSupplierType(srVendorType);
+        boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if(isSuccess){
             response.setIsSuccess(isSuccess);
         }
@@ -155,7 +159,7 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO updateSupplierType(CodeUpdateRequestDTO request){
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        SrVendorType srVendorTypeObj = processCapabilityDAO.getSupplierType(request.getBusinessUnit(), businessUnits);
+        SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), businessUnits);
         
         if(request.isDoDeleteCode()){
             srVendorTypeObj.setRStatus("I");
@@ -164,7 +168,7 @@ public class ConfigurationService {
                 srVendorTypeObj.setVendorTypeDesc(request.getDescription());
             } 
         }
-        boolean isSuccess = processCapabilityDAO.createOrUpdateSupplierType(srVendorTypeObj);
+        boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorTypeObj);
         if(isSuccess){
             response.setIsSuccess(isSuccess);
         }

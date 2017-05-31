@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
+import com.tiptech.tipqaservices.service.ConfigurationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,13 +30,13 @@ public class ConfigurationController {
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
 
     @Autowired
-
+    ConfigurationService configurationService;
     
     @RequestMapping(value = "/configuration/supplierType/list", method = RequestMethod.PUT)
     public SupplierTypeListingResponseDTO getSupplierTypeList(@RequestBody CodeRequestDTO req) {
         SupplierTypeListingResponseDTO response;
         try {
-            response = null;
+            response = configurationService.getSupplierTypes(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SupplierTypeListingResponseDTO();
@@ -49,7 +50,7 @@ public class ConfigurationController {
     public CodeUpdateResponseDTO createSupplierType(@RequestBody CodeCreateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = null;
+            response = configurationService.createSupplierType(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
@@ -63,7 +64,7 @@ public class ConfigurationController {
     public CodeUpdateResponseDTO updateSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = null;
+            response = configurationService.updateSupplierType(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
@@ -77,7 +78,7 @@ public class ConfigurationController {
     public CodeUpdateResponseDTO deleteSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = null;
+            response = configurationService.updateSupplierType(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
