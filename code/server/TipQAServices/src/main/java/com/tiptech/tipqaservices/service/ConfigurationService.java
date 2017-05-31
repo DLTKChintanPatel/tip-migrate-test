@@ -69,17 +69,27 @@ public class ConfigurationService {
     
     public CodeUpdateResponseDTO updateCapabilityCode(CodeUpdateRequestDTO request){
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getBusinessUnit(), businessUnits);
         
+        /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
+        List<String> childBusinessUnits = getChildBusinessUnitsList(request.getBusinessUnit());
+                
         if(request.isDoDeleteCode()){
-            capabilityCode.setRStatus("I");
+            if(!processCapabilityDAO.isCapabilityCodeUsed(request.getCode(), childBusinessUnits)){
+                capabilityCode.setRStatus("I");
+            }else{
+                response.setIsSuccess(false);
+                response.setMessage("Capability code is being used. You can not delete it.");
+                return response;
+            }
         }else{
             if(request.isIsDescriptionChanged()){
                 capabilityCode.setStatusDesc(request.getDescription());
             } 
         }
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
-        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        /*Todo: On completion of db update, set revised by and date modifed fields into the database*/
         response.setIsSuccess(isSuccess);
         return response;
     }
@@ -95,6 +105,7 @@ public class ConfigurationService {
         return businessUnitsList;
     }
     
+   /* If current BU is MBU then check code usage in MBU as well as CBU, else just check in CBU*/
     public List<String> getChildBusinessUnitsList(String businessUnit){    
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnitList = new ArrayList<>();
