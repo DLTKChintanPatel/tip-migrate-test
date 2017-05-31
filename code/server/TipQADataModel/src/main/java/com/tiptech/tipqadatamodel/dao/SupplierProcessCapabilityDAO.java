@@ -90,6 +90,14 @@ public class SupplierProcessCapabilityDAO {
         return capabilityCodes;
     }
     
+    public boolean isCapabilityCodeExists(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPCodeStatus.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrPCodeStatus> capabilityCodes = cr.list();
+        return capabilityCodes.size()>0? true : false;
+    }
+    
     public SrPCodeStatus getCapabilityCode(String statusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);

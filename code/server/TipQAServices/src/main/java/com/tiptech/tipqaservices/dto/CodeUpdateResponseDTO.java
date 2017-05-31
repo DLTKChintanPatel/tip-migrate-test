@@ -6,8 +6,10 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class CodeUpdateResponseDTO {
+
+public class CodeUpdateResponseDTO extends BaseDTO{
     private boolean isSuccess;
 
     public boolean isIsSuccess() {
