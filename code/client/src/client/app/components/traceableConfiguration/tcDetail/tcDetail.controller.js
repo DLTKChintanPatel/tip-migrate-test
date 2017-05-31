@@ -926,8 +926,10 @@ class TcDetailController extends TraceableConfigurationController {
                                 e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
                                 e.row.oldData.heatCode = data.heatCode;
                                 e.row.oldData.lotCodeList = [];
+                                if (data.lotCode){
                                 data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
                                 data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                }
                             } else {
                                 this.warningMessage = data.message;
                                 angular.element('#warningMess').modal('show');
@@ -959,8 +961,10 @@ class TcDetailController extends TraceableConfigurationController {
                                 e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
                                 e.oldData.heatCode = data.heatCode;
                                 e.oldData.lotCodeList = [];
+                                if (data.lotCode){
                                 data.lotCode[0] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
                                 data.lotCode[1] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                }
                             } else {
                                 this.warningMessage = data.message;
                                 angular.element('#warningMess').modal('show');
