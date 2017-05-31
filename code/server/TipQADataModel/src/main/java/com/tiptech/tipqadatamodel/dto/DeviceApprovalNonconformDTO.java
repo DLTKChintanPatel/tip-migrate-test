@@ -191,4 +191,11 @@ public class DeviceApprovalNonconformDTO {
         this.autoAllocateSnAtWcl = autoAllocateSnAtWcl;
     }
 
+    @Override
+    public String toString() {
+        return "DeviceApprovalNonconformDTO{" + "ncsn=" + ncsn + ", ncPn=" + ncPn + ", ncnumber=" + ncnumber + ", ncStatus=" + ncStatus + ", ncType=" + ncType + ", ncTypeRev=" + ncTypeRev + ", ncWhoResp=" + ncWhoResp + ", ncDateCls=" + ncDateCls + ", operationCode=" + operationCode + ", businessUnit=" + businessUnit + ", workOrder=" + workOrder + ", stepOrder=" + stepOrder + ", stepOrderSub=" + stepOrderSub + ", ncOpenNotUnique=" + ncOpenNotUnique + ", autoAllocateSnAtWcl=" + autoAllocateSnAtWcl + '}';
+    }
+    
+    
+
 }

@@ -491,33 +491,35 @@ public class DeviceApprovalService {
         if (isNull(snUpperLevel)){
             throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
         }
+        logger.debug("Received the SN Upper Level Object to check for open Non conformances : " + snUpperLevel);
         List<String> resultList = new ArrayList();
         StringBuilder sbMsg = new StringBuilder(200);
-//        Boolean snUniquePartSerial = snSetup.getSnUniqueOrSnPn().equalsIgnoreCase("P");
-        Boolean serialAllocAtWcl;
-        Boolean autoAllocateSnAtWcl;
-        Boolean foundException;
+        boolean serialAllocAtWcl, autoAllocateSnAtWcl, doNotAutoAllocateSnAtWcl, checkOpenNc, foundException;
         String result;
 
         // Similar to where we call:  TSnReports.FillNcSerialData
         List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, snUniquePartSerial, showAllNcViewConfig);
         for (DeviceApprovalNonconformDTO nonconform : nonconformList){
+            logger.debug("Processing Non conformance : " + nonconform);
+            
             sbMsg.setLength(0);
             serialAllocAtWcl = false;
             foundException = false;
             result = "";
-            autoAllocateSnAtWcl = nonconform.getAutoAllocateSnAtWcl().equalsIgnoreCase("F");
-
-            if (autoAllocateSnAtWcl && nonconform.getNcStatus().equalsIgnoreCase("WCL")) {
+            autoAllocateSnAtWcl = nonconform.getAutoAllocateSnAtWcl().equalsIgnoreCase("T");
+            doNotAutoAllocateSnAtWcl = !autoAllocateSnAtWcl;
+            
+            if (doNotAutoAllocateSnAtWcl && nonconform.getNcStatus().equalsIgnoreCase("WCL")) {
                 serialAllocAtWcl = deviceApprovalDAO.getNcClsAllocated(
                         nonconform.getNcsn(),
                         nonconform.getBusinessUnit(),
                         snUpperLevel.getUlSerialNumber());
             }
-
-            if (autoAllocateSnAtWcl || (!autoAllocateSnAtWcl && !serialAllocAtWcl && !nonconform.getNcStatus().equalsIgnoreCase("CLS"))) {
+            checkOpenNc = (autoAllocateSnAtWcl || (doNotAutoAllocateSnAtWcl && !serialAllocAtWcl));
+            
+            if (checkOpenNc && !nonconform.getNcStatus().equalsIgnoreCase("CLS")) {
                 sbMsg.append(getExcept(indentLevel, "OPEN NONCONFORMANCE"));
-                if (!autoAllocateSnAtWcl && !serialAllocAtWcl) {
+                if (doNotAutoAllocateSnAtWcl && !serialAllocAtWcl) {
                     sbMsg.append(" - ")
                          .append("SERIAL NUMBER ")
                          .append(denull(snUpperLevel.getUlSerialNumber()))
@@ -531,9 +533,9 @@ public class DeviceApprovalService {
                         snUpperLevel.getUlSerialNumber(),
                         snUpperLevel.getUlPartNumber(),
                         nonconform.getNcDateCls());
+                logger.debug("Result after checking for NC disposition information is :" +result);
                 if (result.length() > 0) {
                     sbMsg.append(getExcept(indentLevel, "UNACCEPTABLE NC DISPOSITION"));
-//                    sbMsg.append(getIndent(indentLevel)).append(result);
                     foundException = true;
                 }
             }

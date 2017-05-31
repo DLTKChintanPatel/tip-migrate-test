@@ -324,7 +324,7 @@ public class DeviceApprovalDAO {
         return query.list();        
     }
     
-    public Boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber) {
+    public boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         boolean response = false;
@@ -371,10 +371,11 @@ public class DeviceApprovalDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("SN", serialNumber);
         query.setParameter("MRP_DIS_CODE", "A");
-
+        
+        boolean isException = false;
+            
         Object[] o  = (Object[])query.uniqueResult();
         if (o != null) {
-            boolean isException = true;
             String deviceHistoryCheck = (String)o[2];
             if (deviceHistoryCheck.equalsIgnoreCase("T")) {
                 sb.setLength(0);
@@ -398,8 +399,9 @@ public class DeviceApprovalDAO {
                 queryRi.setParameter("PART_NUMBER", partNumber);
                 queryRi.setParameter("BUSINESS_UNIT", businessUnit);
                 Object[] ri  = (Object[])queryRi.uniqueResult();
-                if (ri != null) {
-                    isException = (closeDate.compareTo((Date)ri[1]) < 0);
+                if (ri != null && ri.length == 1 && ri[0] != null) {
+                    Date riDateCompleted = ((Date)ri[0]);
+                    isException = ((closeDate.compareTo(riDateCompleted)) > 0); //NC Close Date is after RI Date Completed - Exception
                 }
             }
             if (isException) {
