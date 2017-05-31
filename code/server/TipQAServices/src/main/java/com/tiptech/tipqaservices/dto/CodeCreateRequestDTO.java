@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 public class CodeCreateRequestDTO {
     private String code;
+    private String loginId;
     private String description;
     private String businessUnit;
 
@@ -18,6 +19,14 @@ public class CodeCreateRequestDTO {
         this.code = code;
     }
 
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+    
     public String getDescription() {
         return description;
     }
