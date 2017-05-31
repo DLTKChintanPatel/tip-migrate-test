@@ -324,7 +324,7 @@ public class DeviceApprovalDAO {
         return query.list();        
     }
     
-    public Boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber) {
+    public boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         boolean response = false;
