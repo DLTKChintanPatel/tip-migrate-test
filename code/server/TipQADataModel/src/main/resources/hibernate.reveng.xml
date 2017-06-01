@@ -846,4 +846,5 @@
   <table-filter match-name="SR_P_CODE_STATUS"/>
   <table-filter match-name="SR_P_CODES"/>
   <table-filter match-name="SR_VENDOR_TYPE"/>
+  <table-filter match-name="SR_QIC_CODES"/>
 </hibernate-reverse-engineering>

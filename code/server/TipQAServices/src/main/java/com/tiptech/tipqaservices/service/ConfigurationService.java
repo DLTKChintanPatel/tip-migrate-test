@@ -10,11 +10,13 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalClassDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.domain.GAppClass;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
@@ -22,6 +24,7 @@ import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICCodeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import java.sql.SQLException;
@@ -52,6 +55,9 @@ public class ConfigurationService {
     
     @Autowired
     private GVendorSurveyDAO gVendorSurveyDAO;
+    
+    @Autowired
+    private SrQICCodesDAO srQICCodesDAO;
     
     public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request){
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
@@ -283,6 +289,81 @@ public class ConfigurationService {
             } 
         }
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
+        if(isSuccess){
+            response.setIsSuccess(isSuccess);
+        }
+        else{
+            response.setMessage("Update was unsuccessful");
+        }
+        return response;
+    }
+    
+    
+    public SrQICCodeListingResponseDTO getSrQICCodeList(CodeRequestDTO request){
+        SrQICCodeListingResponseDTO srQICCodeListResponse = new SrQICCodeListingResponseDTO();
+        List<SrQICCodes> tempSrQICCodesList = new ArrayList<>();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits);
+        if(tempSrQICCodesList.isEmpty()){
+            srQICCodeListResponse.setMessage("No records found");
+        }
+        else{
+            srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
+        }
+        return srQICCodeListResponse;
+    }
+    
+    public CodeUpdateResponseDTO createSrQICCode(CodeCreateRequestDTO request) throws SQLException{
+        SrQICCodes srQICCodes =  new SrQICCodes();
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
+        
+        Boolean isAlreadyExist = srQICCodesDAO.isSrQICCodeExists(businessUnitList, request.getCode());
+        
+        if(!isAlreadyExist){
+            srQICCodes.setBusinessUnit(request.getBusinessUnit());
+            srQICCodes.setrStatus("A");
+            srQICCodes.setQicCode(request.getCode());
+            srQICCodes.setQicDesc(request.getDescription());
+            srQICCodes.setRevisedBy(request.getLoginId());
+        }
+        else{
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Duplicate capability code already exists in the database.");
+            return response;
+        }
+        boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCodes);
+        if(isSuccess){
+            response.setIsSuccess(isSuccess);
+        }
+        else{
+            response.setMessage("Update was unsuccessful");
+        }
+        return response;
+    }
+    
+    public CodeUpdateResponseDTO updateSrQICCode(CodeUpdateRequestDTO request) throws SQLException{
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), businessUnits);
+        
+        /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
+        List<String> childBusinessUnits = getChildBusinessUnitsList(request.getBusinessUnit());
+        
+        if(request.isDoDeleteCode()){
+            if(!gVendorSurveyDAO.isSurveyApprovalClassUsed(request.getCode(), childBusinessUnits)){
+                srQICCode.setrStatus("I");
+            }else{
+                response.setIsSuccess(false);
+                response.setMessage("Capability code is being used. You can not delete it.");
+                return response;
+            }
+        }else{
+            if(request.isIsDescriptionChanged()){
+                srQICCode.setQicDesc(request.getDescription());
+            } 
+        }
+        boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCode);
         if(isSuccess){
             response.setIsSuccess(isSuccess);
         }
