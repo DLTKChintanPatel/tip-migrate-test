@@ -14,9 +14,6 @@ public class SupplierStatusCreateRequestDTO {
      private String statusCode;
      private String statusDesc;
      private String supplierStatus;
-     private String revisedBy;
-     private Date dateRevised;
-     private String RStatus;
      private String businessUnit;
      private String appliesToSupplier;
      private String appliesToPart;
@@ -52,30 +49,6 @@ public class SupplierStatusCreateRequestDTO {
 
     public void setSupplierStatus(String supplierStatus) {
         this.supplierStatus = supplierStatus;
-    }
-
-    public String getRevisedBy() {
-        return revisedBy;
-    }
-
-    public void setRevisedBy(String revisedBy) {
-        this.revisedBy = revisedBy;
-    }
-
-    public Date getDateRevised() {
-        return dateRevised;
-    }
-
-    public void setDateRevised(Date dateRevised) {
-        this.dateRevised = dateRevised;
-    }
-
-    public String getRStatus() {
-        return RStatus;
-    }
-
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
     }
 
     public String getBusinessUnit() {

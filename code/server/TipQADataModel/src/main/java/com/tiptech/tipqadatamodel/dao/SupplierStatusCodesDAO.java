@@ -30,17 +30,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     public boolean isSupplierStatusCodeExists(String supplierStatusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("statusCode", supplierStatusCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrValidStatus> supplierStatusCodes = cr.list();
-        return supplierStatusCodes.size()>0? true : false;
-    }
-    
-    public boolean isSupplierStatusCodeUsed(String supplierStatusCode, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("status", supplierStatusCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("supplierStatus", supplierStatusCode));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrValidStatus> supplierStatusCodes = cr.list();
         return supplierStatusCodes.size()>0? true : false;

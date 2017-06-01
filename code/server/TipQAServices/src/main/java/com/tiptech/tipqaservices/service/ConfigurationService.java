@@ -247,15 +247,6 @@ public class ConfigurationService {
         return response;
     }
     
-    public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request){
-        SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
-        List<SrValidStatus> supplierStatus = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits);
-        responseDTO.setSupplierStatusCodes(supplierStatus);
-        return responseDTO;
-    }
-
     public SurveyApprovalListingResponseDTO getSurveyApprovalClasses(CodeRequestDTO request){
         SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
         List<GAppClass> tempGAppClassList = new ArrayList<>();
@@ -329,6 +320,16 @@ public class ConfigurationService {
         }
         return response;
     }
+    
+     public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request){
+        SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
+        List<SrValidStatus> supplierStatus = new ArrayList<>();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits);
+        responseDTO.setSupplierStatusCodes(supplierStatus);
+        return responseDTO;
+    }
+
     public CodeUpdateResponseDTO createSupplierStatusCode(SupplierStatusCreateRequestDTO request) throws SQLException{
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         
@@ -373,7 +374,8 @@ public class ConfigurationService {
         if(request.isIsCodeDeleting()){
             if(supplierPartDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty() && 
                receivingCommodityDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty() &&
-               auditDAO.getAmType(request.getSupplierStatus(), childBusinessUnits).isEmpty()){
+               auditDAO.getAmType(request.getSupplierStatus(), childBusinessUnits).isEmpty() &&
+               gVendorDAO.isSupplierStatusUsed(request.getSupplierStatus(), childBusinessUnits)){
                 
                 statusCode.setRStatus("I");
                 
