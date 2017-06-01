@@ -843,7 +843,4 @@
   <table-filter match-name="GT_TOOL_CRITICALITY"/>
   <table-filter match-name="G_TRANSACTION_AUDIT"/>
   <table-filter match-name="G_UI_LAYOUT"/>
-  <table-filter match-name="SR_P_CODE_STATUS"/>
-  <table-filter match-name="SR_P_CODES"/>
-  <table-filter match-name="SR_VENDOR_TYPE"/>
 </hibernate-reverse-engineering>

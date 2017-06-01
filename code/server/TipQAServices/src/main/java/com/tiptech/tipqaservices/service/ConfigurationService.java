@@ -6,20 +6,32 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingCommodityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierCommodityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPartDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CodeCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCodesListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -38,6 +50,21 @@ public class ConfigurationService {
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
     
+    @Autowired
+    private SupplierStatusCodesDAO supplierStatusCodesDAO;
+    
+    @Autowired
+    DateUtils dateUtils;
+    
+    @Autowired
+    SupplierPartDAO supplierPartDAO;
+    
+    @Autowired
+    ReceivingCommodityDAO receivingCommodityDAO;
+    
+    @Autowired
+    AuditDAO auditDAO;
+    
     public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request){
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
         List<SrPCodeStatus> capabilities = new ArrayList<>();
@@ -50,8 +77,9 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO createCapabilityCode(CodeCreateRequestDTO request){
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         
-        /*Check for existing codes in child as well as parent businessUnit.*/
-        List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
+        /*If current BU is MBU then check code usage in MBU as well as all CBU. 
+          If current BU is CBU then check code usage in CBU and its MBU*/
+        List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         Boolean isAlreadyExist = processCapabilityDAO.isCapabilityCodeExists(request.getCode(), businessUnitList);
         SrPCodeStatus capabilityCode = new SrPCodeStatus();
@@ -75,8 +103,10 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getCode(), businessUnits);
         
-        /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
-        List<String> childBusinessUnits = getChildBusinessUnitsList(request.getBusinessUnit());
+        
+        /* If current BU is MBU then check code usage in MBU as well as all CBU. 
+        If current BU is CBU then check code usage in CBU and its MBU*/
+        List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
                 
         if(request.isDoDeleteCode()){
             if(!processCapabilityDAO.isCapabilityCodeUsed(request.getCode(), childBusinessUnits)){
@@ -108,8 +138,8 @@ public class ConfigurationService {
         return businessUnitsList;
     }
     
-   /* If current BU is MBU then check code usage in MBU as well as CBU, else just check in CBU*/
-    public List<String> getChildBusinessUnitsList(String businessUnit){    
+    /* If current BU is MBU then return MBU as well as all CBU. If current BU is CBU then return CBU and its MBU*/
+    public List<String> getChildrenOrParentBusinessUnits(String businessUnit){    
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<String> businessUnitList = new ArrayList<>();
         if(gBusinessUnit.getParentBu() != null){
@@ -145,7 +175,9 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO createSupplierType(CodeCreateRequestDTO request){
         SrVendorType srVendorType =  new SrVendorType();
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
+        /*If current BU is MBU then check code usage in MBU as well as all CBU. 
+          If current BU is CBU then check code usage in CBU and its MBU*/
+        List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         Boolean isAlreadyExist = supplierTypeDAO.isSupplierTypeExists(businessUnitList, request.getCode());
         
@@ -192,5 +224,86 @@ public class ConfigurationService {
         return response;
     }
     
+    public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request){
+        SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
+        List<SrValidStatus> supplierStatus = new ArrayList<>();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits);
+        responseDTO.setSupplierStatusCodes(supplierStatus);
+        return responseDTO;
+    }
+
+    public CodeUpdateResponseDTO createSupplierStatusCode(SupplierStatusCreateRequestDTO request) throws SQLException{
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        
+        /*If current BU is MBU then check code usage in MBU as well as all CBU. 
+          If current BU is CBU then check code usage in CBU and its MBU*/
+        List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        Boolean isAlreadyExist = supplierStatusCodesDAO.isSupplierStatusCodeExists(request.getSupplierStatus(), businessUnitList);
+        SrValidStatus supplierStatusCode = new SrValidStatus();
+        if(!isAlreadyExist){
+            supplierStatusCode.setStatusCode(request.getStatusCode());
+            supplierStatusCode.setSupplierStatus(request.getSupplierStatus()); 
+            supplierStatusCode.setStatusDesc(request.getStatusDesc());
+            supplierStatusCode.setRStatus("A"); 
+            supplierStatusCode.setTipDefault("F");
+            supplierStatusCode.setRevisedBy(request.getLoginId());
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            supplierStatusCode.setDateRevised(currentDBDate); 
+            supplierStatusCode.setAppliesToSupplier(request.getAppliesToSupplier());
+            supplierStatusCode.setAppliesToPart(request.getAppliesToPart());
+            supplierStatusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+            supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
+        }else{
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Duplicate supplier status code already exists in the database.");
+            return response;
+        }
+        boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
     
+    public CodeUpdateResponseDTO updateSupplierStatusCode(SupplierStatusCodeUpdateRequestDTO request) throws SQLException{
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        SrValidStatus statusCode = supplierStatusCodesDAO.getSupplierStatusCode(request.getSupplierStatus(), businessUnits);
+        
+        /*If current BU is MBU then check code usage in MBU as well as all CBU. 
+          If current BU is CBU then check code usage in CBU and its MBU*/
+        List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+                
+        if(request.isIsCodeDeleting()){
+            if(supplierPartDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty() && 
+               receivingCommodityDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty() &&
+               auditDAO.getAmType(request.getSupplierStatus(), childBusinessUnits).isEmpty()){
+                
+                statusCode.setRStatus("I");
+                
+            }else{
+                response.setIsSuccess(false);
+                response.setMessage("Capability code is being used. You can not delete it.");
+                return response;
+            }
+        }else{
+            if(request.isIsDescriptionUpdating()){
+                statusCode.setStatusDesc(request.getStatusDesc());
+            } 
+            if(request.isIsAppliesToSupplierUpdating()){
+                statusCode.setAppliesToSupplier(request.getAppliesToSupplier());
+            } 
+            if(request.isIsAppliesToPartUpdating()){
+                statusCode.setAppliesToPart(request.getAppliesToPart());
+            } 
+            if(request.isIsAppliesToCommodityUpdating()){
+                statusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+            } 
+            statusCode.setRevisedBy(request.getLoginId());
+            statusCode.setDateRevised(dateUtils.getCurrentDBDate()); 
+        }
+        boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(statusCode);
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
 }

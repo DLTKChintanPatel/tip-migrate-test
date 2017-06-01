@@ -1,13 +1,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -72,5 +75,14 @@ public class SupplierPartDAO {
         }
         
         return responseList;
+    }
+    
+    public List<SrPartNumberStatus> getSupplierPartNumberStatus(String supplierStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPartNumberStatus.class);
+        cr.add(Restrictions.eq("supplierStatus", supplierStatus));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<SrPartNumberStatus> partNumberStatus = cr.list();
+        return partNumberStatus;
     }
 }    
