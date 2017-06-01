@@ -90,7 +90,7 @@ public class ConfigurationController {
         return response;
     }
     
-     @RequestMapping(value = "/configuration/supplierType/list", method = RequestMethod.PUT)
+    @RequestMapping(value = "/configuration/supplierType/list", method = RequestMethod.PUT)
     public SupplierTypeListingResponseDTO getSupplierTypeList(@RequestBody CodeRequestDTO req) {
         SupplierTypeListingResponseDTO response;
         try {
@@ -105,7 +105,7 @@ public class ConfigurationController {
         return response;
     }
 
-	@RequestMapping(value = "/configuration/supplierType/create", method = RequestMethod.PUT)
+    @RequestMapping(value = "/configuration/supplierType/create", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO createSupplierType(@RequestBody CodeCreateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
@@ -119,7 +119,7 @@ public class ConfigurationController {
         return response;
     }
     
-     @RequestMapping(value = "/configuration/supplierType/update", method = RequestMethod.PUT)
+    @RequestMapping(value = "/configuration/supplierType/update", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO updateSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
@@ -133,7 +133,7 @@ public class ConfigurationController {
         return response;
     }
     
-     @RequestMapping(value = "/configuration/supplierType/delete", method = RequestMethod.PUT)
+    @RequestMapping(value = "/configuration/supplierType/delete", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO deleteSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
