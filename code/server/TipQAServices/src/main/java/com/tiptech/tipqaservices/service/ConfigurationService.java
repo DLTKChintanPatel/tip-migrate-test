@@ -147,7 +147,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
         
-        Boolean isAlreadyExist = supplierTypeDAO.isSupplierTypeExists(businessUnitList);
+        Boolean isAlreadyExist = supplierTypeDAO.isSupplierTypeExists(businessUnitList, request.getCode());
         
         if(!isAlreadyExist){
             srVendorType.setBusinessUnit(request.getBusinessUnit());

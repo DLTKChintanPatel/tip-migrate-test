@@ -36,9 +36,10 @@ public class SupplierTypeDAO {
         return (List<SrVendorType>) cr.list();
     }
         
-    public boolean isSupplierTypeExists(List<String> businessUnitList) {
+    public boolean isSupplierTypeExists(List<String> businessUnitList, String supplierType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorType.class);
+        cr.add(Restrictions.eq("vendorType", supplierType));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrVendorType> supplierTypes = cr.list();
         return supplierTypes.size() > 0 ? true : false;
