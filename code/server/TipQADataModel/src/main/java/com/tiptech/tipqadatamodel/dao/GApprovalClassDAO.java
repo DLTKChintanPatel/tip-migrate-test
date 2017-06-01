@@ -1,0 +1,78 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GAppClass;
+import java.sql.SQLException;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Repository(value = "GApprovalClassDAO")
+@Transactional
+public class GApprovalClassDAO extends BaseDAO{
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAppClass.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        return (List<GAppClass>) cr.list();
+    }
+        
+    public boolean isSurveyApprovalClassExists(List<String> businessUnitList, String approvalClass) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAppClass.class);
+        cr.add(Restrictions.eq("appClass", approvalClass));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<GAppClass> supplierTypes = cr.list();
+        return supplierTypes.size() > 0;
+    }
+    
+    public GAppClass getSurveyApprovalClass(String approvalClass, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAppClass.class);
+        cr.add(Restrictions.eq("appClass", approvalClass));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        GAppClass surveyApprovalClasses = (GAppClass) cr.uniqueResult();
+        return surveyApprovalClasses;
+    }
+    
+    public Boolean createOrUpdateSurveyApprovalClass(GAppClass gAppClass) throws SQLException{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        gAppClass.setDateRevised(dateUtils.getCurrentDBDate());
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(gAppClass); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+}

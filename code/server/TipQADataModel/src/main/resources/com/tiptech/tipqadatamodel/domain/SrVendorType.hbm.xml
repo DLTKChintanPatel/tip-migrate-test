@@ -29,5 +29,11 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY" />
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED"/>
+    </property>
   </class>
 </hibernate-mapping>

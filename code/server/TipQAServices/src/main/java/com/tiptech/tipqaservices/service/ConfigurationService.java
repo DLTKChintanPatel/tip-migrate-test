@@ -9,11 +9,14 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingCommodityDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierCommodityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalClassDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
+import com.tiptech.tipqadatamodel.domain.GAppClass;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -29,6 +32,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
+import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -49,6 +53,15 @@ public class ConfigurationService {
     
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
+    
+    @Autowired
+    private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private GApprovalClassDAO gApprovalClassDAO;
+    
+    @Autowired
+    private GVendorSurveyDAO gVendorSurveyDAO;
     
     @Autowired
     private SupplierStatusCodesDAO supplierStatusCodesDAO;
@@ -172,7 +185,7 @@ public class ConfigurationService {
         return supplierTypeResponse;
     }
     
-    public CodeUpdateResponseDTO createSupplierType(CodeCreateRequestDTO request){
+    public CodeUpdateResponseDTO createSupplierType(CodeCreateRequestDTO request) throws SQLException{
         SrVendorType srVendorType =  new SrVendorType();
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         /*If current BU is MBU then check code usage in MBU as well as all CBU. 
@@ -186,6 +199,7 @@ public class ConfigurationService {
             srVendorType.setRStatus("A");
             srVendorType.setVendorType(request.getCode());
             srVendorType.setVendorTypeDesc(request.getDescription());
+            srVendorType.setRevisedBy(request.getLoginId());
         }
         else{
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -202,13 +216,22 @@ public class ConfigurationService {
         return response;
     }
     
-    public CodeUpdateResponseDTO updateSupplierType(CodeUpdateRequestDTO request){
+    public CodeUpdateResponseDTO updateSupplierType(CodeUpdateRequestDTO request) throws SQLException{
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), businessUnits);
         
+        /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
+        List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
         if(request.isDoDeleteCode()){
+            if(!gVendorDAO.isSupplierTypeUsed(request.getCode(), childBusinessUnits)){
             srVendorTypeObj.setRStatus("I");
+        }else{
+                response.setIsSuccess(false);
+                response.setMessage("Capability code is being used. You can not delete it.");
+                return response;
+            }
         }else{
             if(request.isIsDescriptionChanged()){
                 srVendorTypeObj.setVendorTypeDesc(request.getDescription());
@@ -233,6 +256,79 @@ public class ConfigurationService {
         return responseDTO;
     }
 
+    public SurveyApprovalListingResponseDTO getSurveyApprovalClasses(CodeRequestDTO request){
+        SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
+        List<GAppClass> tempGAppClassList = new ArrayList<>();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits);
+        if(tempGAppClassList.isEmpty()){
+            surveyApprovalResponse.setMessage("No records found");
+        }
+        else{
+            surveyApprovalResponse.setgAppClass(tempGAppClassList);
+        }
+        return surveyApprovalResponse;
+    }
+    
+    public CodeUpdateResponseDTO createSurveyApprovalClass(CodeCreateRequestDTO request) throws SQLException{
+        GAppClass gAppClass =  new GAppClass();
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        Boolean isAlreadyExist = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnitList, request.getCode());
+        
+        if(!isAlreadyExist){
+            gAppClass.setBusinessUnit(request.getBusinessUnit());
+            gAppClass.setRStatus("A");
+            gAppClass.setAppClass(request.getCode());
+            gAppClass.setAppDescription(request.getDescription());
+            gAppClass.setRevisedBy(request.getLoginId());
+        }
+        else{
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Duplicate capability code already exists in the database.");
+            return response;
+        }
+        boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
+        if(isSuccess){
+            response.setIsSuccess(isSuccess);
+        }
+        else{
+            response.setMessage("Update was unsuccessful");
+        }
+        return response;
+    }
+    
+    public CodeUpdateResponseDTO updateSurveyApprovalClass(CodeUpdateRequestDTO request) throws SQLException{
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), businessUnits);
+        
+        /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
+        List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        if(request.isDoDeleteCode()){
+            if(!gVendorSurveyDAO.isSurveyApprovalClassUsed(request.getCode(), childBusinessUnits)){
+                gAppClass.setRStatus("I");
+            }else{
+                response.setIsSuccess(false);
+                response.setMessage("Capability code is being used. You can not delete it.");
+                return response;
+            }
+        }else{
+            if(request.isIsDescriptionChanged()){
+                gAppClass.setAppDescription(request.getDescription());
+            } 
+        }
+        boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
+        if(isSuccess){
+            response.setIsSuccess(isSuccess);
+        }
+        else{
+            response.setMessage("Update was unsuccessful");
+        }
+        return response;
+    }
     public CodeUpdateResponseDTO createSupplierStatusCode(SupplierStatusCreateRequestDTO request) throws SQLException{
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         

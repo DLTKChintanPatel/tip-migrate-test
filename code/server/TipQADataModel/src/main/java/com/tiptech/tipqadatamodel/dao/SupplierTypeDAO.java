@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorType;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -23,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "SupplierTypeDAO")
 @Transactional
-public class SupplierTypeDAO {
+public class SupplierTypeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -54,9 +55,10 @@ public class SupplierTypeDAO {
         return capabilityCodes;
     }
     
-    public Boolean createOrUpdateSupplierType(SrVendorType srVendorType){
+    public Boolean createOrUpdateSupplierType(SrVendorType srVendorType) throws SQLException{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        srVendorType.setDateRevised(dateUtils.getCurrentDBDate());
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
