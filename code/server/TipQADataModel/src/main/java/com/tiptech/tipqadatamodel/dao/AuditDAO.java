@@ -89,6 +89,17 @@ public class AuditDAO {
         return amTypeRecord; 
     }
     
+    public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmType.class);
+        cr.add(Restrictions.disjunction()
+                .add(Restrictions.eq("VLowRating", supplierStatus))
+                .add(Restrictions.eq("VHiRating", supplierStatus))); 
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<AmType> amTypeRecord = cr.list();
+        return amTypeRecord; 
+    }
     public List<Object[]> getAmAuditToPartNumTab(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT AMSN,\n"

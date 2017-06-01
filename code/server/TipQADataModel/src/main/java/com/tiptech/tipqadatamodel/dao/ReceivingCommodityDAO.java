@@ -3,9 +3,11 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,5 +38,14 @@ public class ReceivingCommodityDAO extends BaseDAO {
         catch (Exception e){
             throw e;
         }
+    }
+    
+    public List<SrCommodityStatus> getSupplierPartNumberStatus(String supplierStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrCommodityStatus.class);
+        cr.add(Restrictions.eq("supplierStatus", supplierStatus));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<SrCommodityStatus> commodityStatus = cr.list();
+        return commodityStatus;
     }
 }
