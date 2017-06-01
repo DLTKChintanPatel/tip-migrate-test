@@ -107,4 +107,9 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
         this.transactionType = transactionType;
     }
 
+    @Override
+    public String toString() {
+        return "AssetSaveRequestDTO{" + "locationCode=" + locationCode + ", toolNum=" + toolNum + ", requestingEmployee=" + requestingEmployee + ", gtStatusCode=" + gtStatusCode + ", toolCriticality=" + toolCriticality + ", priority=" + priority + ", stockRoomLocation=" + stockRoomLocation + ", checkInComment=" + checkInComment + ", loginId=" + loginId + ", transactionType=" + transactionType + '}';
+    }
+
 }

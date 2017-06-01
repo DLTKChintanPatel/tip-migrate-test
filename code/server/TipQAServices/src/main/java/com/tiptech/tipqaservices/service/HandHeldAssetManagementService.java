@@ -24,7 +24,7 @@ import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
-import com.tiptech.tipqaservices.dto.HanHeldCheckInToolGetBUResponseDTO;
+import com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBUResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBURequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationResponseDTO;
@@ -290,12 +290,18 @@ public class HandHeldAssetManagementService {
         return toolUsageGetOperationResponseObj;
      }
      
-     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Exception {
+     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
         logger.debug("Request received to update Usage WO is : "+req);
-        req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
+        
+        UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
+        loginRequestObj.setLoginId(req.getLoginId());
+        loginRequestObj.setRemoteHost(remoteHost);
+        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath);
+
+        req.setLoginId(loginUserObj.getLoginId());
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         GWorkOrders gworkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
         try{
@@ -328,8 +334,7 @@ public class HandHeldAssetManagementService {
                 toolUsageInfoReqObj.add(toolUsageReqObjTemp);
             }
             assetUsageSaveRequestList.setAssetUsages(toolUsageInfoReqObj);
-            AssetSaveResponseDTO assetSaveResponseObj = null;
-            assetSaveResponseObj = assetManagementService.updateAssetUsageWOs(assetUsageSaveRequestList);
+            AssetSaveResponseDTO assetSaveResponseObj = assetManagementService.updateAssetUsageWOs(assetUsageSaveRequestList);
             if(assetSaveResponseObj.getIsAssetUpdated()){
                 GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
                 gTransactionAuditObj.setLoginId(req.getLoginId());
@@ -352,11 +357,18 @@ public class HandHeldAssetManagementService {
         return toolUsageUpdateWO;
      }
      
-     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception {
+     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
-        req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
+        logger.debug("Request received to update Usage IP is : "+req);
+        
+        UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
+        loginRequestObj.setLoginId(req.getLoginId());
+        loginRequestObj.setRemoteHost(remoteHost);
+        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath);
+        
+        req.setLoginId(loginUserObj.getLoginId());
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         GWorkOrders gworkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
         try {
@@ -421,10 +433,10 @@ public class HandHeldAssetManagementService {
      }
      
      
-    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
+    public HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
-        HanHeldCheckInToolGetBUResponseDTO getBuRequestObj = new HanHeldCheckInToolGetBUResponseDTO();
+        HandHeldCheckInToolGetBUResponseDTO getBuRequestObj = new HandHeldCheckInToolGetBUResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
@@ -550,7 +562,7 @@ public class HandHeldAssetManagementService {
         return handHeldToolUsageGetOperationResponseObj;
     }
     
-    private UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
+    public UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
         req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
         return (userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath));
     }

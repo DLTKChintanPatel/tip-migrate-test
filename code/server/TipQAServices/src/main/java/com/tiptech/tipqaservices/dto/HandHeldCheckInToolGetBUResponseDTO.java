@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  *
  * @author Dhaivat
  */
-public class HanHeldCheckInToolGetBUResponseDTO extends BaseDTO{
+public class HandHeldCheckInToolGetBUResponseDTO extends BaseDTO{
     private String businessUnit;
     private String loginId;
 
