@@ -53,7 +53,7 @@ public class ConfigurationService {
         /*Check for existing codes in child as well as parent businessUnit.*/
         List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
         
-        Boolean isAlreadyExist = processCapabilityDAO.isCapabilityCodeExists(businessUnitList);
+        Boolean isAlreadyExist = processCapabilityDAO.isCapabilityCodeExists(request.getCode(), businessUnitList);
         SrPCodeStatus capabilityCode = new SrPCodeStatus();
         if(!isAlreadyExist){
             capabilityCode.setStatusCode(request.getCode()); 

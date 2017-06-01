@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "ConfigurationController")
 public class ConfigurationController {
-    final static Logger logger = LogManager.getLogger(HandHeldAssetManagementController.class);
+    final static Logger logger = LogManager.getLogger(ConfigurationController.class);
     
     @Autowired
     ConfigurationService configurationService;
@@ -62,7 +62,7 @@ public class ConfigurationController {
         return response;
     }
     
-    @RequestMapping(value = "/configuration/supplierType/update", method = RequestMethod.PUT)
+    @RequestMapping(value = "/configuration/capability/update", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO updateCapabilityCode(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
