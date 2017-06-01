@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -37,6 +38,9 @@ public class ConfigurationService {
     
     @Autowired
     private SupplierTypeDAO supplierTypeDAO;
+    
+    @Autowired
+    private GVendorDAO gVendorDAO;
     
     public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request){
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
@@ -175,8 +179,17 @@ public class ConfigurationService {
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), businessUnits);
         
+        /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
+        List<String> childBusinessUnits = getChildBusinessUnitsList(request.getBusinessUnit());
+        
         if(request.isDoDeleteCode()){
-            srVendorTypeObj.setRStatus("I");
+            if(!gVendorDAO.isSupplierTypeUsed(request.getCode(), childBusinessUnits)){
+                srVendorTypeObj.setRStatus("I");
+            }else{
+                response.setIsSuccess(false);
+                response.setMessage("Capability code is being used. You can not delete it.");
+                return response;
+            }
         }else{
             if(request.isIsDescriptionChanged()){
                 srVendorTypeObj.setVendorTypeDesc(request.getDescription());
