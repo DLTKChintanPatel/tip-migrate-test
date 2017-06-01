@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
+
+
 
 
 /**
@@ -14,6 +17,8 @@ public class GAppClass  implements java.io.Serializable {
      private String businessUnit;
      private String appDescription;
      private String RStatus;
+     private String revisedBy;
+     private Date dateRevised;
 
     public GAppClass() {
     }
@@ -25,12 +30,14 @@ public class GAppClass  implements java.io.Serializable {
         this.businessUnit = businessUnit;
         this.RStatus = RStatus;
     }
-    public GAppClass(long GAppClassPk, String appClass, String businessUnit, String appDescription, String RStatus) {
+    public GAppClass(long GAppClassPk, String appClass, String businessUnit, String appDescription, String RStatus, String revisedBy, Date dateRevised) {
        this.GAppClassPk = GAppClassPk;
        this.appClass = appClass;
        this.businessUnit = businessUnit;
        this.appDescription = appDescription;
        this.RStatus = RStatus;
+       this.revisedBy = revisedBy;
+       this.dateRevised = dateRevised;
     }
    
     public long getGAppClassPk() {
@@ -69,9 +76,21 @@ public class GAppClass  implements java.io.Serializable {
         this.RStatus = RStatus;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
 
 

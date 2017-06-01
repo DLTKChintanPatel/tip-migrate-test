@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
+import com.tiptech.tipqaservices.dto.SurveyApprovalListingResponseDTO;
 import com.tiptech.tipqaservices.service.ConfigurationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -138,6 +139,62 @@ public class ConfigurationController {
         CodeUpdateResponseDTO response;
         try {
             response = configurationService.updateSupplierType(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/surveyApproval/list", method = RequestMethod.PUT)
+    public SurveyApprovalListingResponseDTO getSurveyApprovalList(@RequestBody CodeRequestDTO req) {
+        SurveyApprovalListingResponseDTO response;
+        try {
+            response = configurationService.getSurveyApprovalClasses(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SurveyApprovalListingResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/configuration/surveyApproval/create", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO createSurveyApprovalClass(@RequestBody CodeCreateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.createSurveyApprovalClass(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/surveyApproval/update", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO updateSurveyApproval(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.updateSurveyApprovalClass(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/surveyApproval/delete", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO deleteSurveyApproval(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.updateSurveyApprovalClass(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();

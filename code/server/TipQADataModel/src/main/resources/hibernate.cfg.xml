@@ -119,5 +119,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrPCodes.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendor.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GAppClass.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSurvey.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
