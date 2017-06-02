@@ -774,14 +774,14 @@ class TcDetailController extends TraceableConfigurationController {
         this.showTCRemoveButton = !data || (data && (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0));
     }
     
-    validateLowerLevelRowInputs(partNumber, serialNumber, lotCode){
+    validateLowerLevelRowInputs(partNumber, serialNumber, lotCode, isAutoPopulated){
         let qryParms = {};
         qryParms.partNumber = partNumber;
         qryParms.serialNumber = serialNumber;
         qryParms.lotCode = lotCode;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
-        qryParms.LotCodeValidation = true;
+        qryParms.validateLotCode = !isAutoPopulated;
         $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
         let rtn = this.tcDetailService.checkLowerLevelRowInputs(qryParms)
             .then( data => {
@@ -796,7 +796,6 @@ class TcDetailController extends TraceableConfigurationController {
         qryParms.serialNumber = llSerialNumber;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
-        qryParms.LotCodeValidation = true;
         $log.warn('populateLowerLevelLotHeatData:qryParms', qryParms);
         let rtn = this.tcDetailService.checkLowerLevelLotHeatData(qryParms)
             .then(data => {
@@ -844,7 +843,7 @@ class TcDetailController extends TraceableConfigurationController {
              if (!e.oldData.isInserted) {
                  e.oldData.isModified = true;
              }
-             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode)
+             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode, e.oldData.isAutoPopulated)
                 .then(data => {
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
@@ -919,21 +918,26 @@ class TcDetailController extends TraceableConfigurationController {
                     e.cancel = true;
                 }
                 if ((e.row.data.llPartNumber && e.row.data.llSerialNumber && e.dataField != "llSerialNumber" && e.dataField != "llPartNumber") && (!e.row.data.lotCode || !e.row.data.heatCode)) {
-
                     this.populateLowerLevelLotHeatData(e.row.data.llPartNumber, e.row.data.llSerialNumber)
-                        .then(data => {
-                            if (!data.message) {
+                        .then(data => {                         
+                            if (data.lotCode && e.row.oldData){
                                 e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
+                                e.row.oldData.isAutoPopulated = true;
+                            }
+                            if(data.heatCode && e.row.oldData){
                                 e.row.oldData.heatCode = data.heatCode;
+                            }
+                            if(data.lotCode && e.row.oldData){
                                 e.row.oldData.lotCodeList = [];
                                 if (data.lotCode){
-                                data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
-                                data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                    data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
+                                    data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
                                 }
-                            } else {
-                                this.warningMessage = data.message;
-                                angular.element('#warningMess').modal('show');
                             }
+                            if(data.message){                     
+                            this.warningMessage = data.message;
+                            angular.element('#warningMess').modal('show');
+                            }                           
                         });
                 }
             },
@@ -947,6 +951,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
                 if (e.newData.lotCode == null) {
                     e.newData.lotCode = e.oldData.lotCode;
+                    e.newData.isAutoPopulated = true;
                 }
                 if (e.newData.llPartNumber == null) {
                     e.newData.llPartNumber = e.oldData.llPartNumber;
@@ -957,19 +962,23 @@ class TcDetailController extends TraceableConfigurationController {
                 if ((e.newData.llPartNumber && e.newData.llSerialNumber) && (!e.newData.lotCode || !e.newData.heatCode)) {
                     this.populateLowerLevelLotHeatData(e.newData.llPartNumber, e.newData.llSerialNumber)
                         .then(data => {
-                            if (!data.message) {
+                          if (data.lotCode && e.oldData){
                                 e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
+                          }
+                         if(data.heatCode && e.oldData){
                                 e.oldData.heatCode = data.heatCode;
+                         }
+                         if(data.lotCode && e.oldData){
                                 e.oldData.lotCodeList = [];
                                 if (data.lotCode){
                                 data.lotCode[0] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
                                 data.lotCode[1] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
                                 }
-                            } else {
-                                this.warningMessage = data.message;
-                                angular.element('#warningMess').modal('show');
-                            }
-
+                         }
+                         if(data.message){
+                            this.warningMessage = data.message;
+                            angular.element('#warningMess').modal('show');
+                         }
                         });
                 }
             },
