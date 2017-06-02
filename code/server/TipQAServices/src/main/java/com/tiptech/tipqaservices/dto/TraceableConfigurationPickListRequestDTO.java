@@ -8,7 +8,17 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private String serialNumber;
     private String lotCode;
     private String componentBomConfigID;
+    private boolean validateLotCode;
 
+    public boolean isValidateLotCode() {
+        return validateLotCode;
+    }
+
+    public void setValidateLotCode(boolean validateLotCode) {
+        this.validateLotCode = validateLotCode;
+    }
+
+ 
     public String getWorkOrder() {
         return workOrder;
     }

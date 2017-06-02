@@ -13,6 +13,15 @@ public class TraceableConfigurationLotHeatCodeResponseDTO extends BaseDTO {
     private String heatCode;
     private boolean isManufacturePart;
     private boolean isPurchasePart;
+    private boolean validateLotCode;
+
+    public boolean isValidateLotCode() {
+        return validateLotCode;
+    }
+
+    public void setValidateLotCode(boolean validateLotCode) {
+        this.validateLotCode = validateLotCode;
+    }
 
     public boolean isIsManufacturePart() {
         return isManufacturePart;

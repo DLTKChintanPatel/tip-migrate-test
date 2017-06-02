@@ -143,7 +143,7 @@ public class TraceableConfigurationController {
                     requestDTO.getLotCode(),
                     requestDTO.getBusinessUnit(), 
                     requestDTO.getMasterBusinessUnit(),
-                    true);
+                    requestDTO.isValidateLotCode());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new LowerLevelRowValidationResponseDTO();
@@ -180,7 +180,7 @@ public class TraceableConfigurationController {
                 if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                    //Part Number validation.
                    LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(
-                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), true); 
+                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), lowerRec.isValidateLotCode()); 
                    
                    done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
                    if (done) {

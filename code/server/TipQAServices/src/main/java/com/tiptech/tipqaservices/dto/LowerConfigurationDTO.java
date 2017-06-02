@@ -28,6 +28,16 @@ public class LowerConfigurationDTO {
     private boolean isModified;
     private boolean isInserted;
     private BigDecimal totalQuantity;
+    private boolean validateLotCode;
+
+    public boolean isValidateLotCode() {
+        return validateLotCode;
+    }
+
+    public void setValidateLotCode(boolean validateLotCode) {
+        this.validateLotCode = validateLotCode;
+    }
+    
 
     public String getLlSerialNumber() {
         return llSerialNumber;
