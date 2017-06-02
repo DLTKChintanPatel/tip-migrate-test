@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
@@ -76,35 +77,48 @@ public class SecurityDAO extends BaseDAO {
         return securityGroups;
     }
 
-    public Map getMenuAccess(List securityGroupList, String businessUnit) {
+    /**
+     * getMenuAccess retrieves all menu item access settings for all menu items in the
+     * passed in business unit and list of security groups.  
+     * The output will not contain any menu item access that is not Edit "E" or View "V".
+     * The output only contains menu items for Forms "F" and tabs "T" (form and tab-level security)
+     * 
+     * @param securityGroupList
+     * @param businessUnit
+     * @return MenuAccessDataDTO raw menu item access settings. 
+     */
+    public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit) {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID ");
         sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
         sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
         sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sb.append("AND MA.SECURITY_GROUP IN ( :SECURITYGROUP ) ");
+        sb.append("AND MA.SECURITY_GROUP IN (:SECURITYGROUP ) ");
         sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
-        sb.append("AND MA.MODULE_TYPE = 'PS' ");
-        sb.append("AND (MA.ACCESS_TYPE in ('E', 'V')) ");
-
+        sb.append("AND MNU.MENU_TYPE in ('T','F') ");
+        sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
+        sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("SECURITYGROUP", securityGroupList);
         List menuAccessList = query.list();
+        MenuAccessDataDTO menuAccessDataDTO = new MenuAccessDataDTO();
+        List<MenuItemDTO> menuItemList = new ArrayList();
 
-        Map menuAccessMap = new HashMap(40);
         for (Object o : menuAccessList) {
-            MenuItemDTO menuItemDTO = new MenuItemDTO();
             Object j[] = (Object[]) o;
+            MenuItemDTO menuItemDTO = new MenuItemDTO();
             menuItemDTO.setAccessType((String) j[0]);
             menuItemDTO.setMenuItem((String) j[1]);
-            menuItemDTO.setModuleType((String) j[2]);
-            BigDecimal bd = ((BigDecimal) j[3]);
+            menuItemDTO.setModuleType((String) j[2]); 
+            BigDecimal bd = ((BigDecimal) j[3]);  
             menuItemDTO.setParentMenuId(bd.longValue());
-            menuAccessMap.put(menuItemDTO.getMenuItem(), menuItemDTO);
+            menuItemList.add(menuItemDTO);
         }
-        return menuAccessMap;
+        menuAccessDataDTO.setMenuItem(menuItemList);
+        return menuAccessDataDTO;
     }
 
     public AcIdSupplierRel getAcidSupplierRel(String loginId, String businessUnit) {
