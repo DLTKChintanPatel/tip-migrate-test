@@ -30,7 +30,10 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     public boolean isSupplierStatusCodeExists(String supplierStatusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("supplierStatus", supplierStatusCode));
+        /*In past, we allowed codes to be saved in lowercase. 
+        So ignore the case while checking for existing record. 
+        These applies only to supplier status code.*/
+        cr.add(Restrictions.eq("supplierStatus", supplierStatusCode).ignoreCase());
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrValidStatus> supplierStatusCodes = cr.list();
         return supplierStatusCodes.size()>0? true : false;

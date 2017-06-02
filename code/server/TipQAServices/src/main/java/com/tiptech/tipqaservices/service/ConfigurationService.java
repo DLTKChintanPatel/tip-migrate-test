@@ -457,7 +457,7 @@ public class ConfigurationService {
             if(supplierPartDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty() && 
                receivingCommodityDAO.getSupplierPartNumberStatus(request.getSupplierStatus(), childBusinessUnits).isEmpty() &&
                auditDAO.getAmType(request.getSupplierStatus(), childBusinessUnits).isEmpty() &&
-               gVendorDAO.isSupplierStatusUsed(request.getSupplierStatus(), childBusinessUnits)){
+               !gVendorDAO.isSupplierStatusUsed(request.getSupplierStatus(), childBusinessUnits)){
                 
                 statusCode.setRStatus("I");
                 
@@ -479,9 +479,9 @@ public class ConfigurationService {
             if(request.isIsAppliesToCommodityUpdating()){
                 statusCode.setAppliesToCommodity(request.getAppliesToCommodity());
             } 
-            statusCode.setRevisedBy(request.getLoginId());
-            statusCode.setDateRevised(dateUtils.getCurrentDBDate()); 
         }
+        statusCode.setRevisedBy(request.getLoginId());
+        statusCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(statusCode);
         response.setIsSuccess(isSuccess);
         return response;

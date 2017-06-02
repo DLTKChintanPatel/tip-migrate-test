@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.CodeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICCodeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
@@ -236,10 +237,10 @@ public class ConfigurationController {
     }
     
     @RequestMapping(value = "/configuration/supplierStatus/update", method = RequestMethod.PUT)
-    public CodeUpdateResponseDTO updateSupplierStatusCode(@RequestBody CodeUpdateRequestDTO req) {
+    public CodeUpdateResponseDTO updateSupplierStatusCode(@RequestBody SupplierStatusCodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = configurationService.updateCapabilityCode(req);
+            response = configurationService.updateSupplierStatusCode(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
@@ -250,10 +251,10 @@ public class ConfigurationController {
     }
     
     @RequestMapping(value = "/configuration/supplierStatus/delete", method = RequestMethod.PUT)
-    public CodeUpdateResponseDTO deleteSupplierStatusCodeList(@RequestBody CodeUpdateRequestDTO req) {
+    public CodeUpdateResponseDTO deleteSupplierStatusCodeList(@RequestBody SupplierStatusCodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
         try {
-            response = configurationService.updateCapabilityCode(req);
+            response = configurationService.updateSupplierStatusCode(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();
@@ -273,7 +274,7 @@ public class ConfigurationController {
             response = new SrQICCodeListingResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
+}
         return response;
     }
 
