@@ -345,7 +345,7 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO createSrQICCode(CodeCreateRequestDTO request) throws SQLException{
         SrQICCodes srQICCodes =  new SrQICCodes();
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnitList = getChildBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         Boolean isAlreadyExist = srQICCodesDAO.isSrQICCodeExists(businessUnitList, request.getCode());
         
@@ -377,7 +377,7 @@ public class ConfigurationService {
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), businessUnits);
         
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
-        List<String> childBusinessUnits = getChildBusinessUnitsList(request.getBusinessUnit());
+        List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         if(request.isDoDeleteCode()){
             if(!gVendorSurveyDAO.isSurveyApprovalClassUsed(request.getCode(), childBusinessUnits)){
