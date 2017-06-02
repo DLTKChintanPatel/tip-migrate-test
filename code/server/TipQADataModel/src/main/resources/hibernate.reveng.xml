@@ -843,4 +843,5 @@
   <table-filter match-name="GT_TOOL_CRITICALITY"/>
   <table-filter match-name="G_TRANSACTION_AUDIT"/>
   <table-filter match-name="G_UI_LAYOUT"/>
+  <table-filter match-name="SR_QIC_CODES"/>
 </hibernate-reverse-engineering>

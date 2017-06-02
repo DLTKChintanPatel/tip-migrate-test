@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICCodeListingResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierTypeListingResponseDTO;
@@ -254,6 +255,62 @@ public class ConfigurationController {
         CodeUpdateResponseDTO response;
         try {
             response = configurationService.updateSupplierStatusCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/qicCodes/list", method = RequestMethod.PUT)
+    public SrQICCodeListingResponseDTO getSrQICCodesList(@RequestBody CodeRequestDTO req) {
+        SrQICCodeListingResponseDTO response;
+        try {
+            response = configurationService.getSrQICCodeList(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SrQICCodeListingResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+}
+        return response;
+    }
+
+    @RequestMapping(value = "/configuration/qicCodes/create", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO createSrQICCode(@RequestBody CodeCreateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.createSrQICCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/qicCodes/update", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO updateSrQICCode(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.updateSrQICCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/qicCodes/delete", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO deleteSrQICCode(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.updateSrQICCode(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CodeUpdateResponseDTO();

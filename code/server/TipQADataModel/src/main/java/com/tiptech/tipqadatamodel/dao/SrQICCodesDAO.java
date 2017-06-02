@@ -1,0 +1,78 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import java.sql.SQLException;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Repository(value = "SrQICCodesDAO")
+@Transactional
+public class SrQICCodesDAO extends BaseDAO{
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQICCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        return (List<SrQICCodes>) cr.list();
+    }
+        
+    public boolean isSrQICCodeExists(List<String> businessUnitList, String qicCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQICCodes.class);
+        cr.add(Restrictions.eq("qicCode", qicCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrQICCodes> srQICCodeList = cr.list();
+        return srQICCodeList.size() > 0;
+    }
+    
+    public SrQICCodes getSrQICCode(String qicCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQICCodes.class);
+        cr.add(Restrictions.eq("qicCode", qicCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        SrQICCodes srQICCode = (SrQICCodes) cr.uniqueResult();
+        return srQICCode;
+    }
+    
+    public Boolean createOrUpdateSrQICCode(SrQICCodes srQICCode) throws SQLException{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        srQICCode.setDateRevised(dateUtils.getCurrentDBDate());
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(srQICCode); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+}
