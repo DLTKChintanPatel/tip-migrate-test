@@ -166,7 +166,8 @@ public class ReceivingDAO extends BaseDAO {
                         "  R.RECEIVER_NUM    = T.RECEIVER_NUM\n" +
                         "AND R.BUSINESS_UNIT = T.BUSINESS_UNIT\n" +
                         "AND R.PART_NUMBER   = :partNumber\n" +
-                        "AND R.BUSINESS_UNIT   = :businessUnit\n" + 
+                        "AND R.BUSINESS_UNIT   = :businessUnit\n" +
+                        "AND R.DATE_COMPLETED IS NOT NULL \n" +
                         "AND T.BEGINNING_SN  = :serialNumber");
 
         Session session = sessionFactory.getCurrentSession();
