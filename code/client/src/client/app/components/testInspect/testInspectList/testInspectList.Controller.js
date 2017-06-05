@@ -13,6 +13,7 @@ class TestInspectListController extends TestInspectController {
         this.selectedPartNumber = null;
         this.selectedDescription = null;
         this.userHasSkillLevel = false;
+        this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
         this.gridConfiguration = this.getGridConfiguration();
