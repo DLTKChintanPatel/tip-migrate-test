@@ -1237,6 +1237,7 @@ public class ValidationService {
                     }
                     responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);                   
                     responseDTO.setMessage(message.toString());
+                    return responseDTO;
                 }else{
                     GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aWorkOrderRecord.get(0).getWorkOrder(), aWorkOrderRecord.get(0).getBusinessUnit());
                     if (gWorkOrder != null) {
@@ -1245,7 +1246,7 @@ public class ValidationService {
                             lotCodes.add(aWorkOrderRecord.get(0).getWorkOrder());                            
                         }else{
                         responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);                   
-                        responseDTO.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");                       
+                        responseDTO.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
                         }
                     }                               
                 }
@@ -1282,8 +1283,12 @@ public class ValidationService {
                     }
                 }
                 if(responseDTO.getHeatCode()== null){
-                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);                   
-                    responseDTO.setMessage("Unable to find the heat code information for the provided part number and serial number combination.");               
+                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    if(responseDTO.getMessage() != null){
+                    responseDTO.setMessage("Unable to find Lot code and Heat code information for the provided part number and serial number combination.");
+                    }else{
+                    responseDTO.setMessage("Unable to find the heat code information for the provided part number and serial number combination.");
+                    }
                 }      
           }              
     }
