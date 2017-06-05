@@ -91,7 +91,7 @@ activate(){
                     this.disabledMessage = "Part on hold";
                 }
 
-                if (!data.testInspectList || data.testInspectList.length === 0) {
+                if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
                     this.navToTestInspectDetail(data, false);
                 }
 
