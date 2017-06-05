@@ -97,6 +97,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
+        sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
         
         Session session = sessionFactory.getCurrentSession();
