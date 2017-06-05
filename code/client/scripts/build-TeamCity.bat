@@ -8,6 +8,8 @@ REM Make backups of files that need to change for production build.
 copy /Y .\src\sm_client\app\app.js .\src\sm_client\app\app.bak.js
 copy /Y .\src\sm_client\login.html .\src\sm_client\login.bak.html
 copy /Y .\src\sm_client\home.html .\src\sm_client\home.bak.html
+copy /Y .\src\sm_client\app\app.css .\src\sm_client\app\app.bak.css
+
 REM To make a production build, references to localhost need to be removed. 
 powershell -command "& {(Get-Content .\src\sm_client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\sm_client\app\app.js}"
 powershell -command "& {(Get-Content .\src\sm_client\login.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/sqm/login''', 'ajax(''/TipQAWeb/sqm/login'''} | Set-Content .\src\sm_client\login.html}"
@@ -15,13 +17,17 @@ powershell -command "& {(Get-Content .\src\sm_client\home.html)  | ForEach-Objec
 REM sed -i "s#restServiceProvider.setBaseUrl('http://localhost:8080');#restServiceProvider.setBaseUrl('');#" .\src\sm_client\app\app.js
 REM Build!
 del /Q .\product\*
+
 echo %time%
 call node-sass --output-style compressed ./src/sm_client/app/sass/app.scss > ./src/sm_client/app/app.css
 call jspm bundle-sfx src/sm_client/bootstrap product/app.js --skip-source-maps
 call gulp js
 echo %time%
+
 REM Copy artifacts to product folder.
 copy /Y .\src\sm_client\app\app.css .\product\styles\
+copy /Y .\src\sm_client\app\app.bak.css .\src\sm_client\app\app.css
+del .\src\sm_client\app\app.bak.css
 copy /Y .\src\sm_client\login.html .\product\
 copy /Y .\src\sm_client\home.html .\product\
 REM Restore backed up files for development building by dev.
@@ -48,7 +54,7 @@ if "%HOUR:~0,1%" == " " (SET dtStamp=%dtStamp9%) else (SET dtStamp=%dtStamp24%)
 ECHO %dtStamp%
 
 REM Rename app.min.js
-ren .\product\app.min.js app.%dtStamp%.js
+ren ".\product\app.min.js" "app.%dtStamp%.js"
 
 REM Copy index.spa.html from source to iframe/product folder
 copy /Y ..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\index.spa.html .\product\index.orig.html
