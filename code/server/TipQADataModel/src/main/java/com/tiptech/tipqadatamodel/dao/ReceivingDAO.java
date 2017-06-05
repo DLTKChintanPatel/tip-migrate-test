@@ -156,6 +156,7 @@ public class ReceivingDAO extends BaseDAO {
         return riRecords;
     }
     public List<ReceiverQueryResponseDTO> getPartSerialFromRiRecord(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
+        List<ReceiverQueryResponseDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         boolean isTraceablePartValid = false;
           sql = new StringBuilder(512);
@@ -176,7 +177,6 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameter("partNumber", aPartNumber);
         query.setParameter("businessUnit", aBusinessUnit);
             
-        List<ReceiverQueryResponseDTO> response = new ArrayList<>();
         List<Object[]> queryResult = query.list();
         for(int i=0; i<queryResult.size(); i++){
             ReceiverQueryResponseDTO listItem = new ReceiverQueryResponseDTO();

@@ -1255,10 +1255,10 @@ public class ValidationService {
                 logger.error("The Part Number is the Purchase Part");
                 responseDTO.setIsPurchasePart(true);
                 List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit()); 
-                if(receiverResponse.size() != 0){
-                    receiverResponse = sortReceiver(receiverResponse);
-                    lotCodes.add(receiverResponse.get(receiverResponse.size()-1).getReceiverNumber());
-                    responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size()-1).getHeatCode());  
+                    if(receiverResponse.size() != 0){
+                        receiverResponse = sortReceiver(receiverResponse);
+                        lotCodes.add(receiverResponse.get(receiverResponse.size()-1).getReceiverNumber());
+                        responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size()-1).getHeatCode());  
                 }
                 else{
                     responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);                   
@@ -1270,12 +1270,12 @@ public class ValidationService {
             }
             if(validationResponse.isIsValid()){             
                 SnTransCurr heatCodeResponse = snProcDAO.getHeatCodeFromSnTranCurr(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());   
-                if(heatCodeResponse.getHeatCode() == null && !responseDTO.isIsPurchasePart()){   
+                if(heatCodeResponse == null && !responseDTO.isIsPurchasePart()){   
                    List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(),requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
-                    if(receiverResponse.size() != 0){
-                    receiverResponse = sortReceiver(receiverResponse);
-                     responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size()-1).getHeatCode());                   
-                    }
+                        if(receiverResponse.size() != 0){
+                        receiverResponse = sortReceiver(receiverResponse);
+                        responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size()-1).getHeatCode());                   
+                        }
                 }
                 else{
                     if(responseDTO.getHeatCode() == null && heatCodeResponse.getHeatCode() != null){
