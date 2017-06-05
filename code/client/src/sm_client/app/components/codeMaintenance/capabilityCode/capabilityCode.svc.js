@@ -3,34 +3,52 @@ import $log from 'hlog';
 
 class CapabilityCodeService
 {
-  constructor (dataService) {
-      this.dataService = dataService;
-  }
+    constructor (dataService) {
+        this.dataService = dataService;
+    }
 
-  getCapabilityCodeGridColumns() {
+    getCapabilities(request){
+        return this.dataService.getCapabilities(request).then(result => result.data);
+    }   
+
+    createCapability(request){
+        return this.dataService.createCapability(request).then(result => result.data);
+    }
+
+    updateCapability(request){
+        return this.dataService.updateCapability(request).then(result => result.data);
+    }
+
+    deleteCapability(request){
+        return this.dataService.deleteCapability(request).then(result => result.data);
+    }
+
+    getCapabilityCodeGridColumns() {
         let columns = [
             {
+                allowEditing: false,
                 alignment: 'center',
-                dataField: 'auditType',
+                dataField: 'statusCode',
                 caption: 'Capability Code'
             }, 
             {
                 alignment: 'center',
-                dataField: 'amSn',
+                dataField: 'statusDesc',
                 caption: 'Description'
             }, 
             {
+                allowEditing: false,
                 alignment: 'center',
-                dataField: 'scheduledDate',
+                dataField: 'businessUnit',
                 caption: 'Business Unit'
             }
         ];
         return columns;
     }
 
-  static factory (dataService) {
-    return new CapabilityCodeService(dataService);
-  }
+    static factory (dataService) {
+        return new CapabilityCodeService(dataService);
+    }
 }
 
 CapabilityCodeService.factory.$inject = ['dataService'];

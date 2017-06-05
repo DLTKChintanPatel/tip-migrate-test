@@ -960,6 +960,23 @@ class DataService {
         }
     }
 
+    //Code Maintenance server calls
+    getCapabilities(params){
+        return this.doPut('configuration/capability/list', params);
+    }
+
+    createCapability(params){
+        return this.doPut('configuration/capability/create', params);
+    }
+
+    updateCapability(params){
+        return this.doPut('configuration/capability/update', params);
+    }
+    deleteCapability(params){
+        return this.doPut('configuration/capability/delete', params);
+    }
+
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
