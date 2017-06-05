@@ -108,27 +108,26 @@ public class DeviceApprovalDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         StringBuilder sql = new StringBuilder(1000);
-        String baseSql;
         List<Object[]> resultList = null;
         List<DeviceApprovalNonconformDTO> responseList = new ArrayList(0);
 
-        sql.append("SELECT ncsn, operation_code, step_order, step_order_sub, ");
-        sql.append("nc_type, nc_type_rev, work_order, nc_date_cls, nc_pn, ");
-        sql.append("ncnumber, nc_status, nc_who_resp, business_unit, ");
-        sql.append("(select AUTO_ALLOCATE_SN_AT_WCL from NC_TYPE_HIST nth ");
+        sql.append(" SELECT ncsn, operation_code, step_order, step_order_sub, ");
+        sql.append(" nc_type, nc_type_rev, work_order, nc_date_cls, nc_pn, ");
+        sql.append(" ncnumber, nc_status, nc_who_resp, business_unit, ");
+        sql.append(" (select AUTO_ALLOCATE_SN_AT_WCL from NC_TYPE_HIST nth ");
         sql.append("  where nth.TYPE_CODE = n.NC_TYPE ");
         sql.append("  and nth.TYPE_REV = n.NC_TYPE_REV ");
         sql.append("  and nth.BUSINESS_UNIT = n.BUSINESS_UNIT) as AUTO_ALLOCATE_SN_AT_WCL ");
-        sql.append("from nonconform n ");
-        sql.append("where (business_unit = :BUSINESS_UNIT) ");
-        sql.append("and (nc_status <> :NC_STATUS) ");
-        baseSql = sql.toString(); // save this for reuse later if we need it
+        sql.append(" from nonconform n ");
+        sql.append(" where (business_unit = :BUSINESS_UNIT) ");
+        sql.append(" and (nc_status <> :NC_STATUS) ");
+        String baseSql = sql.toString(); // save this for reuse later if we need it
 
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
             if (snUniquePartSerial) {
-                sql.append("and (nc_pn = :NC_PN) ");
+                sql.append(" and (nc_pn = :NC_PN) ");
             }
-            sql.append("and (ncsn in (select ncsn from nc_serial_master nsm ");
+            sql.append(" and (ncsn in (select ncsn from nc_serial_master nsm ");
             sql.append("  where (nsm.sn = :SN) ");
             sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
@@ -153,11 +152,11 @@ public class DeviceApprovalDAO {
         if ((resultList == null || resultList.isEmpty()) && (!nullOrEmpty(snUpperLevel.getWorkOrder()))) {
             sql.setLength(0);
             sql.append(baseSql);
-            sql.append("and nc_pn = :NC_PN ");
-            sql.append("and work_order = :WORK_ORDER ");
+            sql.append(" and nc_pn = :NC_PN ");
+            sql.append(" and work_order = :WORK_ORDER ");
             if (!showAllNcViewConfig) {
-                sql.append("and exists (select order_qty from g_work_orders");
-                sql.append("where work_order = n.work_order and business_unit = n.business_unit and order_qty = 1)");                
+                sql.append(" and exists (select order_qty from g_work_orders ");
+                sql.append(" where work_order = n.work_order and business_unit = n.business_unit and order_qty = 1) ");                
             }
             query = session.createSQLQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
