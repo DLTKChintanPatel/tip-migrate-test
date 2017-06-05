@@ -45,9 +45,20 @@ class CapabilityCodeController extends CodeMaintenanceController {
             if (e.parentType == 'dataRow' && e.dataField == 'statusDesc') {
                 e.editorOptions.maxLength = 50;
             }
+            if (e.parentType == 'dataRow' && e.dataField == 'statusCode') {
+                e.editorOptions.maxLength = 6;
+                e.editorElement.addClass("uppercase"); 
+            }
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("statusCode", "allowEditing", false);
+            e.data.businessUnit = 'ORA'
+            if(e.data.businessUnit != this.userData.businessUnit){
+                this.warningMessage = 'You are not authorized to edit this Capability code.';
+                angular.element('#warningMess').modal('show');
+                e.cancel = true; 
+            }
         }
         gridConfig['onRowUpdated'] = (e) => {
             this.saveRow(e.key);
@@ -55,22 +66,38 @@ class CapabilityCodeController extends CodeMaintenanceController {
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowUpdated', e);
-            let defer = $.Deferred();
-            this.deleteRow(e.data, defer);
-            e.cancel = defer.promise();
+            if(e.data.businessUnit != this.userData.businessUnit){
+                e.cancel = true; 
+                this.warningMessage = 'You are not authorized to edit this Capability code.';
+                angular.element('#warningMess').modal('show');
+            }else{
+                let defer = $.Deferred();
+                this.deleteRow(e.data, defer);
+                e.cancel = defer.promise();
+            }
         }
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.data.businessUnit = this.userData.businessUnit;
             e.component.columnOption("statusCode", "allowEditing", true);
-            e.component.columnOption("statusDesc", "allowEditing", true);
         }
-        gridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
-            e.component.columnOption("statusCode", "allowEditing", false);
-            e.component.columnOption("statusDesc", "allowEditing", false);
+         gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            if (e.data.statusCode || e.data.statusCode === "" && e.data.statusCode !== ""){
+                e.data.statusCode = angular.uppercase(e.data.statusCode);
+            }
+            if(e.data.statusCode){
+                let defer = $.Deferred();
+                this.insertRow(e.data, defer);
+                e.cancel = defer.promise();
+            }else{
+                this.warningMessage = 'Capability code can not be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;
+            }
         }
 
         return gridConfig;   
@@ -124,6 +151,24 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 if (data.message) {  
                     this.warningMessage = data.message;
                     // angular.element('#warningMess').modal('show');
+                    defer.reject(this.warningMessage);  
+                }else{
+                    defer.resolve();
+                }
+        });;
+    }
+
+    insertRow(row, defer){
+        let params = {
+            code : row.statusCode,
+            description : row.statusDesc,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }
+        this.capabilityCodeService.createCapability(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {  
+                    this.warningMessage = data.message;
                     defer.reject(this.warningMessage);  
                 }else{
                     defer.resolve();
