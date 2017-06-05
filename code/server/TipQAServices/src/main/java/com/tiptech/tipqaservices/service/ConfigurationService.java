@@ -117,7 +117,7 @@ public class ConfigurationService {
         return response;
     }
     
-    public CodeUpdateResponseDTO updateCapabilityCode(CodeUpdateRequestDTO request){
+    public CodeUpdateResponseDTO updateCapabilityCode(CodeUpdateRequestDTO request) throws SQLException{
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getCode(), businessUnits);
@@ -140,8 +140,9 @@ public class ConfigurationService {
                 capabilityCode.setStatusDesc(request.getDescription());
             } 
         }
+        capabilityCode.setRevisedBy(request.getLoginId());
+        capabilityCode.setDateRevised(dateUtils.getCurrentDBDate()); 
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
-        /*Todo: On completion of db update, set revised by and date modifed fields into the database*/
         response.setIsSuccess(isSuccess);
         return response;
     }

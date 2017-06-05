@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
+import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -30,6 +32,7 @@ import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
+import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -259,8 +262,6 @@ public class UserService {
             businessUnitList.add(gBusinessUnit.getBusinessUnit());            
         }
         
-        Map menuAccessMap = securityDAO.getMenuAccess(securityGroupList, businessUnitName);
-
         //---------------------------------------
         // These are needed for the ReceivingCorrectiveActionService.
         userLoginResponseDTO.setBusinessUnit(gBusinessUnit.getBusinessUnit());
@@ -285,6 +286,8 @@ public class UserService {
         // ---------------------------------------
         // Adding menu security
         //userLoginResponseDTO.setSecurityGroupMap(consolidatedSecurityGroupMap);
+        MenuAccessDataDTO menuData = securityDAO.getMenuAccess(securityGroupList, businessUnitName);
+        Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
         // ---------------------------------------
@@ -699,5 +702,31 @@ public class UserService {
     //ToDo: Who can enable Languages?  
     private Boolean canEnableLanguages(String loginId){
         return true;
+    }
+    
+    /**
+     * Consolidate all the menu item access levels for all of the security groups.
+     * The best access for any given security group is used for the menu item.
+     * For example if ufrmAmAudit has view only access "V" in the VIEWONLY security group, 
+     * but "E" edit access in SUPERUSER, then the Edit "E" access will be 
+     * granted to the user for the ufrmAmAudit menu item.
+     * 
+     * @param menuAccessDataDTO
+     * @return Map
+     */
+    private Map getConsolidatedBestMenuItemAccessMap(MenuAccessDataDTO menuAccessDataDTO) {
+        Map result = new HashMap(200);
+        for(MenuItemDTO newMenuItem : menuAccessDataDTO.getMenuItem()) {
+            if (result.containsKey(newMenuItem.getMenuItem())) {
+                MenuItemDTO currentMenuItem = (MenuItemDTO) result.get(newMenuItem.getMenuItem());
+                AccessPrivilege currentAP = AccessPrivilege.fromString(currentMenuItem.getAccessType());
+                AccessPrivilege newAP = AccessPrivilege.fromString(newMenuItem.getAccessType());
+                AccessPrivilege bestAP = AccessPrivilege.getBestAccess(currentAP, newAP);
+                currentMenuItem.setAccessType(bestAP.toString());
+            } else {                
+                result.put(newMenuItem.getMenuItem(), newMenuItem);
+            }
+        }
+        return result;
     }
 }
