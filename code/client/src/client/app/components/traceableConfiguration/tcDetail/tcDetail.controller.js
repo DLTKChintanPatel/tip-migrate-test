@@ -774,19 +774,34 @@ class TcDetailController extends TraceableConfigurationController {
         this.showTCRemoveButton = !data || (data && (data.llComponentBomConfigId == null || data.llComponentBomConfigId == 0));
     }
     
-    validateLowerLevelRowInputs(partNumber, serialNumber, lotCode){
+    validateLowerLevelRowInputs(partNumber, serialNumber, lotCode, isAutoPopulated){
         let qryParms = {};
         qryParms.partNumber = partNumber;
         qryParms.serialNumber = serialNumber;
         qryParms.lotCode = lotCode;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
+        qryParms.validateLotCode = isAutoPopulated;
         $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
         let rtn = this.tcDetailService.checkLowerLevelRowInputs(qryParms)
             .then( data => {
                return data;
             });
        return rtn;
+    }
+
+     populateLowerLevelLotHeatData(llPartNumber, llSerialNumber) {
+        let qryParms = {};
+        qryParms.partNumber = llPartNumber;
+        qryParms.serialNumber = llSerialNumber;
+        qryParms.businessUnit = this.$stateParams.data.businessUnit;
+        qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
+        $log.warn('populateLowerLevelLotHeatData:qryParms', qryParms);
+        let rtn = this.tcDetailService.checkLowerLevelLotHeatData(qryParms)
+            .then(data => {
+                return data;
+            });
+        return rtn;
     }
     
     rowUpdating(e){
@@ -809,6 +824,17 @@ class TcDetailController extends TraceableConfigurationController {
              e.newData.lotCode = angular.uppercase(e.newData.lotCode);
              if(!e.oldData.isInserted){
                 e.oldData.isModified = true;
+                e.oldData.validateLotCode = true; 
+            }
+         }
+         if(!e.newData.lotCode){
+             e.oldData.validateLotCode = false;
+         }
+         if(angular.isArray(e.oldData.lotCodeList)){
+            if(e.oldData.lotCodeList.length > 1){
+                if(e.oldData.lotCodeList[0].lotCode == e.newData.lotCode || e.oldData.lotCodeList[1].lotCode == e.newData.lotCode){
+                    e.oldData.validateLotCode = false;
+                }
             }
          }
          if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || 
@@ -828,7 +854,7 @@ class TcDetailController extends TraceableConfigurationController {
              if (!e.oldData.isInserted) {
                  e.oldData.isModified = true;
              }
-             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode)
+             this.validateLowerLevelRowInputs(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode, e.oldData.validateLotCode)
                 .then(data => {
                     if (data.isValid){
                         e.oldData.traceBySerialNumber = data.traceBySerialNumber;
@@ -889,15 +915,88 @@ class TcDetailController extends TraceableConfigurationController {
             },
             onSelectionChanged: (e) => {
                 this.rowSelectionChanged(e);
+                this.warningMessageTrigger = true;
             },
             onEditorPreparing: (e) => {
                 this.setDropdowns(e, this.businessUnitObject);
+                if(angular.isArray(e.row.data.lotCodeList)){
+                    if (e.dataField === 'lotCode' && e.row.data.lotCodeList.length > 1) {
+                        e.editorElement.dxSelectBox({
+                            dataSource: e.row.data.lotCodeList,
+                            value: e.value,
+                            valueExpr: 'lotCode',
+                            displayExpr: 'lotCode',
+                            onValueChanged: function (ea) { e.setValue(ea.value); }
+                        });
+                        e.cancel = true;
+                    }
+                }
+                if ((e.row.data.llPartNumber && e.row.data.llSerialNumber && e.dataField != "llSerialNumber" && e.dataField != "llPartNumber") &&(e.row.isSelected == true) && (!e.row.data.lotCode || !e.row.data.heatCode) &&( this.businessUnitObject.usePickListCreateConfig != 'T')) {
+                    this.populateLowerLevelLotHeatData(e.row.data.llPartNumber, e.row.data.llSerialNumber)
+                        .then(data => {                         
+                            if (data.lotCode && e.row.oldData){
+                                e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
+                                e.row.oldData.isAutoPopulated = true;
+                            }
+                            if(data.heatCode && e.row.oldData){
+                                e.row.oldData.heatCode = data.heatCode;
+                            }
+                            if(data.lotCode && e.row.oldData){
+                                e.row.oldData.lotCodeList = [];
+                                if (data.lotCode){
+                                    data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
+                                    data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                }
+                            }
+                            if(data.message && this.warningMessageTrigger){                     
+                            this.warningMessage = data.message;
+                            angular.element('#warningMess').modal('show');
+                            this.warningMessageTrigger = false;
+                            }                           
+                        });
+                }
             },
             onInitNewRow: (e) => {
                 this.setNewRowValues(e);
             },
             onRowUpdating: (e) =>{
                 this.rowUpdating(e);
+                if (e.newData.llSerialNumber == null) {
+                    e.newData.llSerialNumber = e.oldData.llSerialNumber;
+                }
+                if (e.newData.lotCode == null) {
+                    e.newData.lotCode = e.oldData.lotCode;
+                    e.newData.isAutoPopulated = false;
+                }
+                if (e.newData.llPartNumber == null) {
+                    e.newData.llPartNumber = e.oldData.llPartNumber;
+                }
+                if (e.newData.heatCode == null) {
+                    e.newData.heatCode = e.oldData.heatCode;
+                }
+                if ((e.newData.llPartNumber && e.newData.llSerialNumber)  && (!e.newData.lotCode || !e.newData.heatCode) && (this.businessUnitObject.usePickListCreateConfig != 'T')) {
+                    this.populateLowerLevelLotHeatData(e.newData.llPartNumber, e.newData.llSerialNumber)
+                        .then(data => {
+                          if (data.lotCode && e.oldData){
+                                e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
+                          }
+                         if(data.heatCode && e.oldData){
+                                e.oldData.heatCode = data.heatCode;
+                         }
+                         if(data.lotCode && e.oldData){
+                                e.oldData.lotCodeList = [];
+                                if (data.lotCode){
+                                data.lotCode[0] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
+                                data.lotCode[1] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                }
+                         }
+                         if(data.message && this.warningMessageTrigger){
+                            this.warningMessage = data.message;
+                            angular.element('#warningMess').modal('show');
+                            this.warningMessageTrigger = false;
+                         }
+                        });
+                }
             },
             onRowUpdated: (e) => {
                 if (!this.skipRowValidation) {

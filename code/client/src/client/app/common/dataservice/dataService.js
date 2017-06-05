@@ -199,6 +199,9 @@ class DataService {
     checkLowerLevelRowInputs(qryParms) {
         return this.doPut('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
     }
+    checkLowerLevelLotHeatData(qryParms) {
+        return this.doPut('traceableConfiguration/populateLowerLevelLotHeatData ', qryParms);
+    }
     validateLowerLevel(qryParms) {
         return this.doPut('traceableConfiguration/validateLowerLevel', qryParms);
     }
