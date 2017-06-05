@@ -2601,8 +2601,13 @@ tipadminuidrawer .admin-drawer-container{
     overflow:auto;
 }
 
+//Common for all states
 textarea {
   resize: none;
+}
+
+.uppercase input{
+   text-transform: uppercase;
 }
 
 
