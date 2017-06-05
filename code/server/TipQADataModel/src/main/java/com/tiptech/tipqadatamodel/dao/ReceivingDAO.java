@@ -6,9 +6,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -153,4 +155,38 @@ public class ReceivingDAO extends BaseDAO {
         }
         return riRecords;
     }
+    public List<ReceiverQueryResponseDTO> getPartSerialFromRiRecord(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
+        List<ReceiverQueryResponseDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        boolean isTraceablePartValid = false;
+          sql = new StringBuilder(512);
+            sql.append("SELECT R.RECEIVER_NUM, R.PART_NUMBER, T.BEGINNING_SN, R.DATE_COMPLETED, T.HEAT_CODE FROM\n" +
+                        "  RI_RECORD R,\n" +
+                        "  RI_TRANSACT T\n" +
+                        "WHERE\n" +
+                        "  R.RECEIVER_NUM    = T.RECEIVER_NUM\n" +
+                        "AND R.BUSINESS_UNIT = T.BUSINESS_UNIT\n" +
+                        "AND R.PART_NUMBER   = :partNumber\n" +
+                        "AND R.BUSINESS_UNIT   = :businessUnit\n" +
+                        "AND R.DATE_COMPLETED IS NOT NULL \n" +
+                        "AND T.BEGINNING_SN  = :serialNumber");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("serialNumber", aSerialNumber);
+        query.setParameter("partNumber", aPartNumber);
+        query.setParameter("businessUnit", aBusinessUnit);
+            
+        List<Object[]> queryResult = query.list();
+        for(int i=0; i<queryResult.size(); i++){
+            ReceiverQueryResponseDTO listItem = new ReceiverQueryResponseDTO();
+            listItem.setReceiverNumber((String)queryResult.get(i)[0]);
+            listItem.setPartNumber((String)queryResult.get(i)[1]);
+            listItem.setSerialNumber((String)queryResult.get(i)[2]);
+            listItem.setDateCompleted((Date)queryResult.get(i)[3]);
+            listItem.setHeatCode(queryResult.get(i)[4] == null? null : (String)queryResult.get(i)[4]);
+            response.add(listItem);
+        }
+        return response;
+    }   
 }

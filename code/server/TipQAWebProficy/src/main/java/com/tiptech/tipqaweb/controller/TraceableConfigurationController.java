@@ -18,6 +18,8 @@ import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
@@ -140,7 +142,8 @@ public class TraceableConfigurationController {
                     requestDTO.getSerialNumber(),
                     requestDTO.getLotCode(),
                     requestDTO.getBusinessUnit(), 
-                    requestDTO.getMasterBusinessUnit());
+                    requestDTO.getMasterBusinessUnit(),
+                    requestDTO.isValidateLotCode());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new LowerLevelRowValidationResponseDTO();
@@ -177,7 +180,7 @@ public class TraceableConfigurationController {
                 if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                    //Part Number validation.
                    LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(
-                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()); 
+                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), lowerRec.isValidateLotCode()); 
                    
                    done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
                    if (done) {
@@ -231,7 +234,21 @@ public class TraceableConfigurationController {
             responseDTO.setMessage("Service failed due to unexpected exception.");
         }
         return responseDTO;
-    }    
+    }
+
+    @RequestMapping(value = "/traceableConfiguration/populateLowerLevelLotHeatData", method = RequestMethod.PUT)
+    public TraceableConfigurationLotHeatCodeResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
+        TraceableConfigurationLotHeatCodeResponseDTO responseDTO = null;
+        try {
+            responseDTO = validationService.autoPopulateLotAndHeatCode(requestDTO);
+            return responseDTO;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new TraceableConfigurationLotHeatCodeResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+            return responseDTO;
+        }
+    }
 
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO) throws Exception {
