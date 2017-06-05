@@ -919,15 +919,17 @@ class TcDetailController extends TraceableConfigurationController {
             },
             onEditorPreparing: (e) => {
                 this.setDropdowns(e, this.businessUnitObject);
-                if (e.dataField === 'lotCode' && e.row.data.lotCodeList.length > 1) {
-                    e.editorElement.dxSelectBox({
-                        dataSource: e.row.data.lotCodeList,
-                        value: e.value,
-                        valueExpr: 'lotCode',
-                        displayExpr: 'lotCode',
-                        onValueChanged: function (ea) { e.setValue(ea.value); }
-                    });
-                    e.cancel = true;
+                if(angular.isArray(e.row.data.lotCodeList)){
+                    if (e.dataField === 'lotCode' && e.row.data.lotCodeList.length > 1) {
+                        e.editorElement.dxSelectBox({
+                            dataSource: e.row.data.lotCodeList,
+                            value: e.value,
+                            valueExpr: 'lotCode',
+                            displayExpr: 'lotCode',
+                            onValueChanged: function (ea) { e.setValue(ea.value); }
+                        });
+                        e.cancel = true;
+                    }
                 }
                 if ((e.row.data.llPartNumber && e.row.data.llSerialNumber && e.dataField != "llSerialNumber" && e.dataField != "llPartNumber") &&(e.row.isSelected == true) && (!e.row.data.lotCode || !e.row.data.heatCode) &&( this.businessUnitObject.usePickListCreateConfig != 'T')) {
                     this.populateLowerLevelLotHeatData(e.row.data.llPartNumber, e.row.data.llSerialNumber)
