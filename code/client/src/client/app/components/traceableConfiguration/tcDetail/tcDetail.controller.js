@@ -830,9 +830,11 @@ class TcDetailController extends TraceableConfigurationController {
          if(!e.newData.lotCode){
              e.oldData.validateLotCode = false;
          }
-         if(e.oldData.lotCodeList.length > 0){
-            if(e.oldData.lotCodeList[0].lotCode == e.newData.lotCode || e.oldData.lotCodeList[1].lotCode == e.newData.lotCode){
-                e.oldData.validateLotCode = false;
+         if(angular.isArray(e.oldData.lotCodeList)){
+            if(e.oldData.lotCodeList.length > 1){
+                if(e.oldData.lotCodeList[0].lotCode == e.newData.lotCode || e.oldData.lotCodeList[1].lotCode == e.newData.lotCode){
+                    e.oldData.validateLotCode = false;
+                }
             }
          }
          if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || 
