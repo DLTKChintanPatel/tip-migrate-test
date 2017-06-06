@@ -93,7 +93,7 @@ public class ConfigurationService {
         return responseDTO;
     }
 
-    public CodeUpdateResponseDTO createCapabilityCode(CodeCreateRequestDTO request){
+    public CodeUpdateResponseDTO createCapabilityCode(CodeCreateRequestDTO request) throws SQLException{
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         
         /*If current BU is MBU then check code usage in MBU as well as all CBU. 
@@ -107,6 +107,8 @@ public class ConfigurationService {
             capabilityCode.setStatusDesc(request.getDescription());
             capabilityCode.setRStatus("A"); 
             capabilityCode.setBusinessUnit(request.getBusinessUnit());
+            capabilityCode.setRevisedBy(request.getLoginId()); 
+            capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
         }else{
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage("Duplicate capability code already exists in the database.");
