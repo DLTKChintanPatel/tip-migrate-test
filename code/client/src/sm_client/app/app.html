@@ -90,11 +90,22 @@
                                     <li class="dropdown-submenu pull-left">
                                         <a href="#">Code Maintenance</a>
                                         <ul class="dropdown-menu">
-                                            <li><a ui-sref="app.codemaintenance.capabilitycode">Capability Code</a></li>
-                                            <li><a ui-sref="app.codemaintenance.qualitativeindicator">Qualitative Indicator</a></li>
-                                            <li><a ui-sref="app.codemaintenance.suppliertype">Supplier Type</a></li>
-                                            <li><a ui-sref="app.codemaintenance.supplierstatus">Supplier Status</a></li>
-                                            <li><a ui-sref="app.codemaintenance.surveyapproval">Supplier Approval Class</a></li>
+                                            <!--<li><a ng-show="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType != 'N'" ui-sref="app.codemaintenance.capabilitycode">Capability Code</a></li>-->
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
+                                            </li>
                                         </ul>
                                     </li>
                                     <li class="dropdown-submenu pull-left">
@@ -169,7 +180,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a ui-sref="app.codemaintenance.capabilitycode">
+                        <a ui-sref="inspection">
                             <i class="fa fa-search"></i>
                             <span class="title">Source Inspection</span>
                             <!--<span class="arrow"></span>-->
