@@ -7,22 +7,37 @@ class SupplierApprovalService
       this.dataService = dataService;
   }
 
+  getSurveyApprovalClass(request) {
+      return this.dataService.getSurveyApprovalClass(request).then(result => result.data);
+  }
+
+  createSurveyApprovalClass(request) {
+      return this.dataService.createSurveyApprovalClass(request).then(result => result.data);
+  }
+
+  updateSurveyApprovalClass(request) {
+      return this.dataService.updateSurveyApprovalClass(request).then(result => result.data);
+  }
+
+  deleteSurveyApprovalClass(request) {
+      return this.dataService.deleteSurveyApprovalClass(request).then(result => result.data);
+  }
 
   getSurveyApprovalGridColumns() {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'auditType',
+                dataField: 'appClass',
                 caption: 'Survey Approval Class'
             }, 
             {
                 alignment: 'center',
-                dataField: 'amSn',
+                dataField: 'appDescription',
                 caption: 'Description'
             }, 
             {
                 alignment: 'center',
-                dataField: 'scheduledDate',
+                dataField: 'businessUnit',
                 caption: 'Business Unit'
             }
         ];

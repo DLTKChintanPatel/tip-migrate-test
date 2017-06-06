@@ -7,22 +7,39 @@ class SupplierTypeService
       this.dataService = dataService;
   }
 
-  
+  getSupplierType(request) {
+      return this.dataService.getSupplierType(request).then(result => result.data);
+  }
+
+  createSupplierType(request) {
+      return this.dataService.createSupplierType(request).then(result => result.data);
+  }
+
+  updateSupplierType(request) {
+      return this.dataService.updateSupplierType(request).then(result => result.data);
+  }
+
+  deleteSupplierType(request) {
+      return this.dataService.deleteSupplierType(request).then(result => result.data);
+  }
+
   getSupplierTypeGridColumns() {
         let columns = [
             {
+                allowEditing: false,
                 alignment: 'center',
-                dataField: 'auditType',
+                dataField: 'vendorType',
                 caption: 'Supplier Type'
             }, 
             {
                 alignment: 'center',
-                dataField: 'amSn',
+                dataField: 'vendorTypeDesc',
                 caption: 'Description'
             }, 
             {
+                allowEditing: false,
                 alignment: 'center',
-                dataField: 'scheduledDate',
+                dataField: 'businessUnit',
                 caption: 'Business Unit'
             }
         ];
