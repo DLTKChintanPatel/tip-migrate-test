@@ -17,7 +17,16 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
         //     $("tipadminuidrawer").removeAttr("ui-sortable");
         // }
-        this.gridCanEdit = true;
+        /*Based on menu item access set following flag*/
+        if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "E"){
+            this.gridCanEdit = true;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
+            this.gridCanEdit = false;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "N"){
+            this.gridCanEdit = false;
+            this.warningMessage = "You are not authorized to access QIC Codes";
+            this.$state.go('error', { data: this.warningMessage });            
+        }
 
         this.loadQICCodeList();
     }
@@ -74,6 +83,18 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
             $log.info('onRowInserted', e);
             e.component.columnOption("qicCode", "allowEditing", false);
             e.component.columnOption("qicDesc", "allowEditing", false);
+        }
+
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            var dataGrid = getGridInstance(this.gridContainer);
+            var selectedRows = dataGrid.getSelectedRowsData();
+            let selectedRow = selectedRows[0];
+            let selectedRowIndex = this.qICCodesListGridData.indexOf(selectedRow);
+            if(selectedRowIndex != -1){
+                this.qICCodesListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+                this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
+            }
         }
 
         return gridConfig;   
@@ -134,6 +155,23 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         });;
     }
    
+    insertRow(row, defer){
+        let params = {
+            code : row.qicCode,
+            description : row.qicDesc,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }
+        this.qualitativeIndicatorService.createQICCode(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {  
+                    this.warningMessage = data.message;
+                    defer.reject(this.warningMessage);  
+                }else{
+                    defer.resolve();
+                }
+        });;
+    }
    
 }
 

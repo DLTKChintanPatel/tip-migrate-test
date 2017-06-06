@@ -18,8 +18,16 @@ class SurveyApprovalController extends CodeMaintenanceController {
         //     $("tipadminuidrawer").removeAttr("ui-sortable");
         // }
 
-        /*TODO: Based on menu item access set following flag*/
-        this.gridCanEdit = true;
+        /*Based on menu item access set following flag*/
+        if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "E"){
+            this.gridCanEdit = true;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
+            this.gridCanEdit = false;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "N"){
+            this.gridCanEdit = false;
+            this.warningMessage = "You are not authorized to access Supplier Approval Codes";
+            this.$state.go('error', { data: this.warningMessage });            
+        }
 
         this.loadSurveyApprovalClassList();
     }
@@ -77,6 +85,17 @@ class SurveyApprovalController extends CodeMaintenanceController {
             e.component.columnOption("appClass", "allowEditing", false);
             e.component.columnOption("appDescription", "allowEditing", false);
         }
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            var dataGrid = getGridInstance(this.gridContainer);
+            var selectedRows = dataGrid.getSelectedRowsData();
+            let selectedRow = selectedRows[0];
+            let selectedRowIndex = this.surveyApprovalClassListGridData.indexOf(selectedRow);
+            if(selectedRowIndex != -1){
+                this.surveyApprovalClassListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+                this.surveyApprovalClassListGridData.splice(this.surveyApprovalClassListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
+            }
+        }
 
         return gridConfig;   
     }
@@ -129,6 +148,24 @@ class SurveyApprovalController extends CodeMaintenanceController {
                 if (data.message) {  
                     this.warningMessage = data.message;
                     // angular.element('#warningMess').modal('show');
+                    defer.reject(this.warningMessage);  
+                }else{
+                    defer.resolve();
+                }
+        });;
+    }
+
+    insertRow(row, defer){
+        let params = {
+            code : row.appClass,
+            description : row.appDescription,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }
+        this.surveyApprovalService.createSurveyApprovalClass(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {  
+                    this.warningMessage = data.message;
                     defer.reject(this.warningMessage);  
                 }else{
                     defer.resolve();

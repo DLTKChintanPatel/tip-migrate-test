@@ -17,7 +17,17 @@ class SupplierStatusController extends CodeMaintenanceController {
         //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
         //     $("tipadminuidrawer").removeAttr("ui-sortable");
         // }
-        this.gridCanEdit = true;
+
+        /*Based on menu item access set following flag*/
+        if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "E"){
+            this.gridCanEdit = true;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
+            this.gridCanEdit = false;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "N"){
+            this.gridCanEdit = false;
+            this.warningMessage = "You are not authorized to access Supplier Status Codes";
+            this.$state.go('error', { data: this.warningMessage });            
+        }
 
         this.loadSupplierStatusList();
     }
@@ -75,7 +85,17 @@ class SupplierStatusController extends CodeMaintenanceController {
             e.component.columnOption("supplierStatus", "allowEditing", false);
             e.component.columnOption("statusDesc", "allowEditing", false);
         }
-
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            var dataGrid = getGridInstance(this.gridContainer);
+            var selectedRows = dataGrid.getSelectedRowsData();
+            let selectedRow = selectedRows[0];
+            let selectedRowIndex = this.supplierStatusListGridData.indexOf(selectedRow);
+            if(selectedRowIndex != -1){
+                this.supplierStatusListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+                this.supplierStatusListGridData.splice(this.supplierStatusListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
+            }
+        }
         return gridConfig;   
     }
 
@@ -133,6 +153,28 @@ class SupplierStatusController extends CodeMaintenanceController {
                 if (data.message) {  
                     this.warningMessage = data.message;
                     // angular.element('#warningMess').modal('show');
+                    defer.reject(this.warningMessage);  
+                }else{
+                    defer.resolve();
+                }
+        });;
+    }
+
+    insertRow(row, defer){
+        let params = {
+            statusCode : row.statusCode,
+            supplierStatus: row.supplierStatus,
+            statusDesc : row.statusDesc,
+            appliesToSupplier : row.appliesToSupplier,
+            appliesToPart : row.appliesToPart,
+            appliesToCommodity : row.appliesToCommodity,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }
+        this.supplierStatusService.createSupplierStatus(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {  
+                    this.warningMessage = data.message;
                     defer.reject(this.warningMessage);  
                 }else{
                     defer.resolve();
