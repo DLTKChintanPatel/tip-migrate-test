@@ -212,7 +212,7 @@ public class ConfigurationService {
         }
         else{
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate capability code already exists in the database.");
+            response.setMessage("Duplicate Supplier Type already exists in the database.");
             return response;
         }
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
@@ -229,6 +229,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), businessUnits);
+        srVendorTypeObj.setRevisedBy(request.getLoginId());
         
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -238,7 +239,7 @@ public class ConfigurationService {
                 srVendorTypeObj.setRStatus("I");
             }else{
                 response.setIsSuccess(false);
-                response.setMessage("Capability code is being used. You can not delete it.");
+                response.setMessage("Supplier Type is being used. You can not delete it.");
                 return response;
             }
         }else{
@@ -286,7 +287,7 @@ public class ConfigurationService {
         }
         else{
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate capability code already exists in the database.");
+            response.setMessage("Duplicate suervey approval class code already exists in the database.");
             return response;
         }
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
@@ -303,7 +304,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), businessUnits);
-        
+        gAppClass.setRevisedBy(request.getLoginId());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
@@ -312,7 +313,7 @@ public class ConfigurationService {
                 gAppClass.setRStatus("I");
             }else{
                 response.setIsSuccess(false);
-                response.setMessage("Capability code is being used. You can not delete it.");
+                response.setMessage("Survey Approval Class code is being used. You can not delete it.");
                 return response;
             }
         }else{
@@ -361,7 +362,7 @@ public class ConfigurationService {
         }
         else{
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate capability code already exists in the database.");
+            response.setMessage("Duplicate QIC Code already exists in the database.");
             return response;
         }
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCodes);
@@ -378,7 +379,7 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), businessUnits);
-        
+        srQICCode.setRevisedBy(request.getLoginId());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
@@ -387,7 +388,7 @@ public class ConfigurationService {
                 srQICCode.setrStatus("I");
             }else{
                 response.setIsSuccess(false);
-                response.setMessage("Capability code is being used. You can not delete it.");
+                response.setMessage("QIC code is being used. You can not delete it.");
                 return response;
             }
         }else{
@@ -466,7 +467,7 @@ public class ConfigurationService {
                 
             }else{
                 response.setIsSuccess(false);
-                response.setMessage("Capability code is being used. You can not delete it.");
+                response.setMessage("Supplier Status code is being used. You can not delete it.");
                 return response;
             }
         }else{

@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
