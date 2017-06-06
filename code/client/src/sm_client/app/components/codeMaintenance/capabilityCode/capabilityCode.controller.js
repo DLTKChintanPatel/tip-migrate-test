@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CapabilityCodeController extends CodeMaintenanceController {
     constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -13,8 +14,12 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();
 
-        /*TODO: Based on menu item access set following flag*/
-        this.gridCanEdit = true;
+        /*Based on menu item access set following flag*/
+        if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "E"){
+            this.gridCanEdit = true;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
+            this.gridCanEdit = false;
+        }
 
         this.loadCapabilityList();
     }
@@ -53,7 +58,6 @@ class CapabilityCodeController extends CodeMaintenanceController {
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
             e.component.columnOption("statusCode", "allowEditing", false);
-            e.data.businessUnit = 'ORA'
             if(e.data.businessUnit != this.userData.businessUnit){
                 this.warningMessage = 'You are not authorized to edit this Capability code.';
                 angular.element('#warningMess').modal('show');
@@ -100,6 +104,17 @@ class CapabilityCodeController extends CodeMaintenanceController {
             }
         }
 
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            var dataGrid = getGridInstance(this.gridContainer);
+            var selectedRows = dataGrid.getSelectedRowsData();
+            let selectedRow = selectedRows[0];
+            let selectedRowIndex = this.capabilityListGridData.indexOf(selectedRow);
+            if(selectedRowIndex != -1){
+                this.capabilityListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+                this.capabilityListGridData.splice(this.capabilityListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
+            }
+        }
         return gridConfig;   
     }
 
@@ -175,7 +190,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 }
         });;
     }
-   
+
 }
 
 export default CapabilityCodeController;
