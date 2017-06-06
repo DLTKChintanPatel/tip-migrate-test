@@ -19,6 +19,10 @@ class CapabilityCodeController extends CodeMaintenanceController {
             this.gridCanEdit = true;
         } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
             this.gridCanEdit = false;
+        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "N"){
+            this.gridCanEdit = false;
+            this.warningMessage = "You are not authorized to access Capability Codes";
+            this.$state.go('error', { data: this.warningMessage });            
         }
 
         this.loadCapabilityList();
