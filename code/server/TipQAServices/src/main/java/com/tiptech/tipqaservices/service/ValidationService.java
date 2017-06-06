@@ -1267,7 +1267,7 @@ public class ValidationService {
             if (!lotCodes.isEmpty()) {
                 responseDTO.setLotCode(lotCodes);
             }
-            if ("T".equals(aPartRecord.getTraceByLotCode())) {
+            if ("T".equals(aPartRecord.getTraceByHeatCode())) {
                 SnTransCurr heatCodeResponse = snProcDAO.getHeatCodeFromSnTranCurr(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
                 if (heatCodeResponse == null && !responseDTO.isIsPurchasePart()) {
                     List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
