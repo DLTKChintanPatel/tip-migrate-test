@@ -69,6 +69,18 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj={};
+        this.waitForUserData = () =>{
+            if(typeof(this.dataService.getUser()) == 'object'){
+                //variable exists, do what you want
+                this.userData = this.dataService.getUser().getUserData();
+                $scope.$apply();
+            }
+            else{
+                //If userData does not returned from the server try again
+                setTimeout(this.waitForUserData, 1000);
+            }
+        }
+        this.waitForUserData();
         // this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
