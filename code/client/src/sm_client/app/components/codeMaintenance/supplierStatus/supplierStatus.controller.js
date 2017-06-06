@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SupplierStatusController extends CodeMaintenanceController {
     constructor(supplierStatusService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -44,6 +45,29 @@ class SupplierStatusController extends CodeMaintenanceController {
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
         }
+        gridConfig['customizeColumns'] = (columns) =>  {
+                $.each(columns, function (index, col) {
+                    console.log("col.dataFiel",col.dataField);
+                    if (col.dataField === 'statusCode') {
+                        col.lookup = {
+                            dataSource: [
+                                { key: 'U', value: 'U' },
+                                { key: 'D', value: 'D' },
+                                { key: 'A', value: 'A' },
+                                { key: '', value: '' }],
+                            valueExpr: 'key',
+                            displayExpr: 'value'
+                        }
+                    }
+                    // if (col.dataField === 'amResult.operationStatus') {
+                    //     col.lookup = {
+                    //         dataSource: self.auditCriteriaAndDetails.gOperationStatusList,
+                    //         valueExpr: 'statusCode',
+                    //         displayExpr: 'statusCode'
+                    //     }
+                    // }
+                });
+        }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
         }
@@ -56,34 +80,63 @@ class SupplierStatusController extends CodeMaintenanceController {
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
             if (e.parentType == 'dataRow' && e.dataField == 'statusDesc') {
-                e.editorOptions.maxLength = 50;
+                e.editorOptions.maxLength = 30;
+            }
+            if (e.parentType == 'dataRow' && e.dataField == 'supplierStatus') {
+                e.editorOptions.maxLength = 3;
+                e.editorElement.addClass("uppercase"); 
             }
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("supplierStatus", "allowEditing", false);
+            if(e.data.businessUnit != this.userData.businessUnit){
+                this.warningMessage = 'You are not authorized to edit this Supplier status code.';
+                angular.element('#warningMess').modal('show');
+                e.cancel = true; 
+            }
         }
         gridConfig['onRowUpdated'] = (e) => {
             this.saveRow(e.key);
             $log.info('onRowUpdated', e);
         }
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
-            let defer = $.Deferred();
-            this.deleteRow(e.data, defer);
-            e.cancel = defer.promise();
+            $log.info('onRowRemoving', e);
+           if(e.data.businessUnit != this.userData.businessUnit){
+                e.cancel = true; 
+                this.warningMessage = 'You are not authorized to delete this Supplier status code.';
+                angular.element('#warningMess').modal('show');
+            }else{
+                let defer = $.Deferred();
+                this.deleteRow(e.data, defer);
+                e.cancel = defer.promise();
+            }
         }
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.data.businessUnit = this.userData.businessUnit;
+            e.component.columnOption("statusCode", "allowEditing", true);
             e.component.columnOption("supplierStatus", "allowEditing", true);
             e.component.columnOption("statusDesc", "allowEditing", true);
         }
-        gridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
-            e.component.columnOption("supplierStatus", "allowEditing", false);
-            e.component.columnOption("statusDesc", "allowEditing", false);
+
+        gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            if (e.data.supplierStatus || e.data.supplierStatus === "" && e.data.supplierStatus !== ""){
+                e.data.supplierStatus = angular.uppercase(e.data.supplierStatus);
+            }
+            if(e.data.supplierStatus){
+                let defer = $.Deferred();
+                this.insertRow(e.data, defer);
+                e.cancel = defer.promise();
+            }else{
+                this.warningMessage = 'Supplier Status code can not be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;
+            }
         }
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -120,6 +173,7 @@ class SupplierStatusController extends CodeMaintenanceController {
         let params = {
             supplierStatus : row.supplierStatus,
             statusDesc : row.statusDesc,
+            statusCode: row.statusCode,
             isDescriptionUpdating : true, 
             isAppliesToSupplierUpdating:true,
             isAppliesToPartUpdating: true,

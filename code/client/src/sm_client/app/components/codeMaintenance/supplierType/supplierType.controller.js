@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SupplierTypeController extends CodeMaintenanceController {
     constructor(supplierTypeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -59,9 +60,19 @@ class SupplierTypeController extends CodeMaintenanceController {
             if (e.parentType == 'dataRow' && e.dataField == 'vendorTypeDesc') {
                 e.editorOptions.maxLength = 50;
             }
+            if (e.parentType == 'dataRow' && e.dataField == 'vendorType') {
+                e.editorOptions.maxLength = 25;
+                e.editorElement.addClass("uppercase"); 
+            }
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("vendorType", "allowEditing", false);
+            if(e.data.businessUnit != this.userData.businessUnit){
+                this.warningMessage = 'You are not authorized to edit this Supplier type code.';
+                angular.element('#warningMess').modal('show');
+                e.cancel = true; 
+            }
         }
         gridConfig['onRowUpdated'] = (e) => {
             this.saveRow(e.key);
@@ -69,22 +80,39 @@ class SupplierTypeController extends CodeMaintenanceController {
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowUpdated', e);
-            let defer = $.Deferred();
-            this.deleteRow(e.data, defer);
-            e.cancel = defer.promise();
+            if(e.data.businessUnit != this.userData.businessUnit){
+                e.cancel = true; 
+                this.warningMessage = 'You are not authorized to delete this Supplier type code.';
+                angular.element('#warningMess').modal('show');
+            }else{
+                let defer = $.Deferred();
+                this.deleteRow(e.data, defer);
+                e.cancel = defer.promise();
+            }
         }
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.data.businessUnit = this.userData.businessUnit;
             e.component.columnOption("vendorType", "allowEditing", true);
             e.component.columnOption("vendorTypeDesc", "allowEditing", true);
         }
-        gridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
-            e.component.columnOption("vendorType", "allowEditing", false);
-            e.component.columnOption("vendorTypeDesc", "allowEditing", false);
+        gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
+                e.data.vendorType = angular.uppercase(e.data.vendorType);
+            }
+            if(e.data.vendorType){
+                let defer = $.Deferred();
+                this.insertRow(e.data, defer);
+                e.cancel = defer.promise();
+            }else{
+                this.warningMessage = 'Supplier Type code can not be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;
+            }
         }
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);

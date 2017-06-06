@@ -76,7 +76,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
             $log.info('onRowUpdated', e);
             if(e.data.businessUnit != this.userData.businessUnit){
                 e.cancel = true; 
-                this.warningMessage = 'You are not authorized to edit this Capability code.';
+                this.warningMessage = 'You are not authorized to delete this Capability code.';
                 angular.element('#warningMess').modal('show');
             }else{
                 let defer = $.Deferred();

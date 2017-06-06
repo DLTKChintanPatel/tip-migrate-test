@@ -26,6 +26,7 @@ class SupplierApprovalService
   getSurveyApprovalGridColumns() {
         let columns = [
             {
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'appClass',
                 caption: 'Survey Approval Class'
@@ -36,6 +37,7 @@ class SupplierApprovalService
                 caption: 'Description'
             }, 
             {
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: 'Business Unit'

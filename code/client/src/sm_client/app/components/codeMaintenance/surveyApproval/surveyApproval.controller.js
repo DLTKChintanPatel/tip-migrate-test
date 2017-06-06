@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SurveyApprovalController extends CodeMaintenanceController {
     constructor(surveyApprovalService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -56,11 +57,22 @@ class SurveyApprovalController extends CodeMaintenanceController {
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
             if (e.parentType == 'dataRow' && e.dataField == 'appDescription') {
-                e.editorOptions.maxLength = 50;
+                e.editorOptions.maxLength = 30;
             }
+            if (e.parentType == 'dataRow' && e.dataField == 'appClass') {
+                e.editorOptions.maxLength = 10;
+                e.editorElement.addClass("uppercase"); 
+            }
+            
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("appClass", "allowEditing", false);
+            if(e.data.businessUnit != this.userData.businessUnit){
+                this.warningMessage = 'You are not authorized to edit this Survey Aprroval class code.';
+                angular.element('#warningMess').modal('show');
+                e.cancel = true; 
+            }
         }
         gridConfig['onRowUpdated'] = (e) => {
             this.saveRow(e.key);
@@ -68,22 +80,39 @@ class SurveyApprovalController extends CodeMaintenanceController {
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowUpdated', e);
-            let defer = $.Deferred();
-            this.deleteRow(e.data, defer);
-            e.cancel = defer.promise();
+            if(e.data.businessUnit != this.userData.businessUnit){
+                e.cancel = true; 
+                this.warningMessage = 'You are not authorized to delete this Survey Approval class code.';
+                angular.element('#warningMess').modal('show');
+            }else{
+                let defer = $.Deferred();
+                this.deleteRow(e.data, defer);
+                e.cancel = defer.promise();
+            }
         }
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.data.businessUnit = this.userData.businessUnit;
             e.component.columnOption("appClass", "allowEditing", true);
             e.component.columnOption("appDescription", "allowEditing", true);
         }
-        gridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
-            e.component.columnOption("appClass", "allowEditing", false);
-            e.component.columnOption("appDescription", "allowEditing", false);
+        gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            if (e.data.appClass || e.data.appClass === "" && e.data.appClass !== ""){
+                e.data.appClass = angular.uppercase(e.data.appClass);
+            }
+            if(e.data.appClass){
+                let defer = $.Deferred();
+                this.insertRow(e.data, defer);
+                e.cancel = defer.promise();
+            }else{
+                this.warningMessage = 'Survey Approval Class code can not be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;
+            }
         }
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);

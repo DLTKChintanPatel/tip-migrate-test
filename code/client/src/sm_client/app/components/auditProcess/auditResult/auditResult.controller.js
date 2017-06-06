@@ -129,7 +129,7 @@ class AuditResultController extends AuditProcessController {
                         }
                     }
                 });
-            }
+        }
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             if(self.isFirstLoad == true){

@@ -26,11 +26,17 @@ class SupplierStatusService
   getSupplierStatusGridColumns() {
         let columns = [
             {
+                allowEditing: false,
                 alignment: 'center',
-                dataField: 'auditType',
-                caption: 'MRP Status'
+                dataField: 'statusCode',
+                caption: 'MRP Status',
+                cellTemplate: function (container, options) {
+                        container.addClass('tip-blue-background');
+                        container[0].innerText = options.data.statusCode? options.data.statusCode : '';
+                } 
             }, 
             {
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'supplierStatus',
                 caption: 'Status'

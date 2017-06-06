@@ -26,6 +26,7 @@ class QualitativeIndicatorService
   getQualitativeIndicatorGridColumns() {
         let columns = [
             {
+              allowEditing: false,
               alignment: 'center',
               dataField: 'qicCode',
               caption: 'Qualitative Code'
@@ -36,6 +37,7 @@ class QualitativeIndicatorService
               caption: 'Description'
             },
             {
+              allowEditing: false,
               alignment: 'center',
               dataField: 'businessUnit',
               caption: 'Business Unit'
