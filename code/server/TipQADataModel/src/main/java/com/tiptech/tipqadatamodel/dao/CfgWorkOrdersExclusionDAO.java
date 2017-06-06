@@ -16,10 +16,10 @@ public class CfgWorkOrdersExclusionDAO extends BaseDAO{
    
        public List<WorkOrdersExclusionResponseDTO> getWorkOrderExclued(String aWorkOrderType, String aBusinessUnit, String aHostOrganization) {
         StringBuilder sql = new StringBuilder(512);
-          sql = new StringBuilder(512);
-            sql.append("SELECT  WORK_ORDER_TYPE, BUSINESS_UNIT, HOST_ORGANIZATION  FROM\n" +
+        
+        sql.append("SELECT  WORK_ORDER_TYPE, BUSINESS_UNIT, HOST_ORGANIZATION FROM \n" +
                         "  CFG_WORK_ORDERS_EXCLUSION \n" +
-                        " WHERE\n" +                 
+                        " WHERE \n" +                 
                         " WORK_ORDER_TYPE   = :workOrderType\n" +
                         " AND BUSINESS_UNIT   = :businessUnit\n" + 
                         " AND HOST_ORGANIZATION  = :hostOrganization");
