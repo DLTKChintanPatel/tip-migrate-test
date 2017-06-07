@@ -40,9 +40,9 @@ del .\src\sm_client\login.bak.html
 copy /Y .\src\sm_client\home.bak.html .\src\sm_client\home.html
 del .\src\sm_client\home.bak.html
 REM Tag app.js artifact with build info. 
-FOR /F %%a in ('git rev-parse head') do set githash=%%a
+set clientHash=%~2
 copy /Y .\product\app.min.js .\product\temp.js
-echo /* Build Date: %date% %time% scm hash: %githash% */ > .\product\app.min.js
+echo /* Build Date: %date% %time% scm hash: %clientHash% */ > .\product\app.min.js
 type .\product\temp.js >> .\product\app.min.js
 del .\product\temp.js
 
