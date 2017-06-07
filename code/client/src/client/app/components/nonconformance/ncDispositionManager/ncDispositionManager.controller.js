@@ -82,7 +82,7 @@ class NcDispositionManagerController extends NonConformanceController {
         };
 
         this.$state = $state;
-        this.isNcClosureButtonVisible =  false;
+        this.isNcClosureButtonVisible = false;
         this.ncDispositionManagerService = NCDispositionManagerService;
         this.gridConfiguration = null;
         this.gridConfigurationAuditTrail = null;
@@ -103,13 +103,13 @@ class NcDispositionManagerController extends NonConformanceController {
         this.fromIP = $stateParams.linkFromIP;
         this.fromState = $stateParams.fromState;  //If fromState is null then it DispMan will nav back to ncList.
 
-        if($state.previousState.name == 'app.nonconformance.ncclosure'){
+        if ($state.previousState.name == 'app.nonconformance.ncclosure') {
             this.recordIsViewOnly = true;
             this.isNcClosureButtonVisible = true;
         }
         if ($state.params.nonconformanceListDto) {
             this.ncParam = $stateParams.nonconformanceListDto;
-            $log.info("this.ncParams",this.ncParam);
+            $log.info("this.ncParams", this.ncParam);
             this.ncnumber = this.ncParam.ncnumber || '';
             this.ncStatus = this.ncParam.ncStatus;
             this.ncsn = this.ncParam.ncsn || 0;
@@ -157,7 +157,7 @@ class NcDispositionManagerController extends NonConformanceController {
                 }
             });
         }
-        
+
         if (!this.ncParam && !this.ncData) {
             $log.error("ncList and ncData are missing from the state params. Can't load page");
             this.navigateToList();
@@ -227,11 +227,11 @@ class NcDispositionManagerController extends NonConformanceController {
         return doLogout;
     }
 
-    clickHideError(){
+    clickHideError() {
         angular.element('#errorMess').modal('hide');
     }
 
-    navigateBackToNcClosure(){
+    navigateBackToNcClosure() {
         this.navigateToClosure(this.$state.params.nonconformanceListDto, null);
     }
 
@@ -338,6 +338,8 @@ class NcDispositionManagerController extends NonConformanceController {
 
     getDefectCodes() {
         const ncRequestDTO = {
+            "typeCode": this.ncData.ncType,
+            "useDefToTypRel": this.ncData.ncTypeObject.useDefToTypRel,
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId
         };
@@ -550,7 +552,7 @@ class NcDispositionManagerController extends NonConformanceController {
             height: 350,
             selection: { mode: 'single' },
             onSelectionChanged: this.onSelectionChanged,
-            onEditingStart: (e) =>{
+            onEditingStart: (e) => {
                 this.editingStart(e);
             },
             onCellPrepared: this.onCellPrepared,
@@ -575,7 +577,7 @@ class NcDispositionManagerController extends NonConformanceController {
     updateMemoFields(data) {
         this.ncDescriptionMemoIsReadOnly = data.ncLine.length != 1 || this.recordIsViewOnly;
         this.ncDescriptionAttachSettings.isViewOnly = this.ncDescriptionMemoIsReadOnly;
-        this.actionNeededMemoIsReadOnly = 
+        this.actionNeededMemoIsReadOnly =
             this.recordIsViewOnly ||
             (data.ncLine.length == 1) ||
             (data.taskCode == "A" && data.actionCompleteBool) ||
@@ -855,7 +857,7 @@ class NcDispositionManagerController extends NonConformanceController {
     saveButtonClick() {
         $log.info('saveButtonClick');
         if (this.recordIsViewOnly) {  //no need to save or lock if in view only mode.
-            this.navBack();    
+            this.navBack();
         } else {
             if ((this.isRowUpdated)
                 || (this.originalActionNeededMemo !== this.actionNeededMemo)

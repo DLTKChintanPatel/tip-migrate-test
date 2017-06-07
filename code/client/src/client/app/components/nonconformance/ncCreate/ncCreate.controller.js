@@ -758,6 +758,10 @@ class NcCreateController extends NonConformanceController {
 
     getDefectCodes() {
         const ncRequestDTO = {
+            "typeCode":this.ncData.ncType,
+            "useDefToTypRel":this.ncData.ncTypeObject.useDefToTypRel,
+            "defectLocation":this.defectLocation.defectLocation,
+            "useDefectLocRel":this.ncData.ncTypeObject.useDefectLocRel,
             "businessUnit": this.businessUnit,
             "loginId": this.ncData.loginId
         };
