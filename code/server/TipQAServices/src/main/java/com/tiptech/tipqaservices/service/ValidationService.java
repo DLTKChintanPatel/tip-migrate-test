@@ -51,7 +51,6 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrdersExclusionResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
@@ -69,8 +68,6 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -329,22 +326,6 @@ public class ValidationService {
 
     }
 
-    public ResultAndMessage validateDefectCode(String moduleType, String value, String aBusinessUnit, ValidationType aValidationType) {
-        ResultAndMessage resultPair = new ResultAndMessage();
-
-        if (commonValidate(value, aValidationType)) {
-            resultPair.isSuccessful = true;
-        } else {
-            GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getDefectCode()));
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "defect code", value);
-            }
-        }
-
-        return resultPair;
-    }
-    
     public ResultAndMessage validateToolNumber(String aToolNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
@@ -1324,7 +1305,7 @@ public class ValidationService {
         
         ResultAndMessage resultAndMessage = new ResultAndMessage();
         
-        List<GWorkOrders> gWorkOrderRecords = null;
+        List<String> gWorkOrderRecords = null;
         List<String> lotCodes = new ArrayList<>();
         
         responseDTO.setIsManufacturePart(isManufacturedPart);
@@ -1359,7 +1340,7 @@ public class ValidationService {
                 
                 gWorkOrderRecords = workOrderDAO.getFilteredWorkOrderRecordsForManufacturedPart(workOrderListFromGSerialAssign, businessUnit);
                 if (gWorkOrderRecords != null && gWorkOrderRecords.size() == 1) {
-                    lotCodes.add(gWorkOrderRecords.get(0).getWorkOrder());
+                    lotCodes.add(gWorkOrderRecords.get(0));
                 }
             }
         }
@@ -1372,6 +1353,8 @@ public class ValidationService {
             } else {
                 resultAndMessage.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
             }
+        } else {
+            responseDTO.setLotCode(lotCodes);
         }
         return resultAndMessage;
 

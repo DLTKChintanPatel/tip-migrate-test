@@ -8,13 +8,13 @@ import java.util.List;
 public class TestInspectListResponseDTO extends BaseDTO{
 
     private Boolean partIsOnHold;
-    private Boolean userHasSkillLevel;
+    private boolean userHasSkillLevel;
     private String partNumber;
     private String partDescription;
     private List<TestInspectDTO> testInspectList;
 
     
-    public TestInspectListResponseDTO(Boolean partIsOnHold, Boolean userHasSkillLevel, String partNumber, String partDescription, List<TestInspectDTO> testInspectList){
+    public TestInspectListResponseDTO(Boolean partIsOnHold, boolean userHasSkillLevel, String partNumber, String partDescription, List<TestInspectDTO> testInspectList){
         this.partIsOnHold = partIsOnHold;
         this.userHasSkillLevel = userHasSkillLevel;
         this.partNumber = partNumber;
@@ -34,11 +34,11 @@ public class TestInspectListResponseDTO extends BaseDTO{
         this.partIsOnHold = partIsOnHold;
     }
 
-    public Boolean getUserHasSkillLevel() {
+    public boolean getUserHasSkillLevel() {
         return userHasSkillLevel;
     }
 
-    public void setUserHasSkillLevel(Boolean userHasSkillLevel) {
+    public void setUserHasSkillLevel(boolean userHasSkillLevel) {
         this.userHasSkillLevel = userHasSkillLevel;
     }
 

@@ -14,7 +14,6 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.sql.JoinType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,24 +29,6 @@ public class DefectCodesDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GDefectCodes> getDefectCodes(String moduleType, String aBusinessUnit, String aParentBusinessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(aBusinessUnit);
-        businessUnitList.add(aParentBusinessUnit);
-        Criteria cr = session.createCriteria(GDefectCodes.class);
-        
-        if ("NC".equals(moduleType)) {
-            cr.add(Restrictions.eq("appliesToNc", "T"));
-        }
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        return (List<GDefectCodes>) cr.list();
-    }
-   
     public GDefectCodes getDefectCode(String moduleType, String defectCode, String businessUnit, String masterBusinessUnit) { 
         Session session = sessionFactory.getCurrentSession();
 
@@ -95,6 +76,62 @@ public class DefectCodesDAO {
         
         return response;
     }
+    
+    /**
+     *
+     * @param typeCode
+     * @param defectLocation
+     * @param useDefToTypRel
+     * @param useDefLocRel
+     * @param aBusinessUnit
+     * @param aParentBusinessUnit
+     * @return
+     */
+    public List<GDefectCodes> getDefectCodesNC(
+            String typeCode,
+            String defectLocation,
+            String useDefToTypRel,
+            String useDefLocRel,
+            String aBusinessUnit,
+            String aParentBusinessUnit) {
 
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT * FROM G_DEFECT_CODES \n");
+        sql.append("WHERE BUSINESS_UNIT in (:businessUnitList) and APPLIES_TO_NC = 'T'\n");
+        if ("T".equals(useDefToTypRel)) {
+            sql.append(" AND DEFECT_CODE IN (  \n");
+            sql.append("     SELECT DEFECT_CODE   \n");
+            sql.append("     FROM NC_TYP_DEF_CD_REL   \n");
+            sql.append("     WHERE NC_TYPE = :typeCode \n");
+            sql.append("     AND BUSINESS_UNIT in (:businessUnitList))  \n");
+        }
+        if ("T".equals(useDefLocRel)) {
+            sql.append(" AND DEFECT_CODE IN (  \n");
+            sql.append("     SELECT DEFECT_CODE   \n");
+            sql.append("     FROM G_DEFECT_LOC_REL   \n");
+            sql.append("     WHERE DEFECT_LOCATION = :defectLocation \n");
+            sql.append("     AND BUSINESS_UNIT in (:businessUnitList))  \n");
+        }
 
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(aBusinessUnit);
+        businessUnitList.add(aParentBusinessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        if ("T".equals(useDefToTypRel)) {
+            query.setParameter("typeCode", typeCode);
+        }
+        if ("T".equals(useDefLocRel)) {
+            query.setParameter("defectLocation", defectLocation);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<GDefectCodes> response = new ArrayList();
+        for (Object[] row : queryResponse) {
+            response.add(new GDefectCodes(row));
+        }
+
+        return response;
+    }
 }

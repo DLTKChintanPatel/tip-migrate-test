@@ -192,7 +192,7 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
-    public @ResponseBody List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
+    public @ResponseBody List<DefectCodeResponseDTO> getDefectCodes(@RequestBody NcTypeRequestDTO aRequest) {
         try {
             return nonconformanceService.getNcDefectCodes(aRequest);
         } catch (Exception e) {
