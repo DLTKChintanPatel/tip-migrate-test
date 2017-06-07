@@ -27,7 +27,6 @@ public class ReceivingDAO extends BaseDAO {
     private SessionFactory sessionFactory;
     
     public boolean validateTraceableCode(String lotCode, String businessUnit) {
-        boolean isTraceableCodeValid = false;
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -44,7 +43,7 @@ public class ReceivingDAO extends BaseDAO {
 
         Object result = (Number)query.uniqueResult();
         BigDecimal count = new BigDecimal(result.toString());
-        isTraceableCodeValid = (count.intValue() > 0);
+        boolean isTraceableCodeValid = (count.intValue() > 0);
 
         if (!isTraceableCodeValid) {
             /**
@@ -67,7 +66,6 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     public boolean validateTraceablePart(String lotCode, String partNumber, String businessUnit) {
-        boolean isTraceablePartValid = false;
 
         StringBuilder sql = new StringBuilder(512);
         /**
@@ -86,7 +84,7 @@ public class ReceivingDAO extends BaseDAO {
         
         Object result = (Number)query.uniqueResult();
         BigDecimal count = new BigDecimal(result.toString());
-        isTraceablePartValid = (count.intValue() > 0);
+        boolean isTraceablePartValid = (count.intValue() > 0);
         
         if (!isTraceablePartValid) {
             /**
@@ -142,7 +140,7 @@ public class ReceivingDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         if (queryResult != null) {
             int queryResultSize = queryResult.size();
-            RiRecord riRecord = null;
+            RiRecord riRecord;
             for (int i=0; i < queryResultSize; i++) {
                 Object[] queryObject = queryResult.get(i);
                 Number risn = (Number)queryObject[0];
@@ -155,38 +153,57 @@ public class ReceivingDAO extends BaseDAO {
         }
         return riRecords;
     }
-    public List<ReceiverQueryResponseDTO> getPartSerialFromRiRecord(String aPartNumber, String aSerialNumber, String aBusinessUnit) {
-        List<ReceiverQueryResponseDTO> response = new ArrayList<>();
-        StringBuilder sql = new StringBuilder(512);
-        boolean isTraceablePartValid = false;
-          sql = new StringBuilder(512);
-            sql.append("SELECT R.RECEIVER_NUM, R.PART_NUMBER, T.BEGINNING_SN, R.DATE_COMPLETED, T.HEAT_CODE FROM\n" +
-                        "  RI_RECORD R,\n" +
-                        "  RI_TRANSACT T\n" +
-                        "WHERE\n" +
-                        "  R.RECEIVER_NUM    = T.RECEIVER_NUM\n" +
-                        "AND R.BUSINESS_UNIT = T.BUSINESS_UNIT\n" +
-                        "AND R.PART_NUMBER   = :partNumber\n" +
-                        "AND R.BUSINESS_UNIT   = :businessUnit\n" +
-                        "AND R.DATE_COMPLETED IS NOT NULL \n" +
-                        "AND T.BEGINNING_SN  = :serialNumber");
+    
+    /**
+     * TODO --Anand
+     * @param aPartNumber
+     * @param aSerialNumber
+     * @param aBusinessUnit
+     * @return 
+     */
+    public ReceiverQueryResponseDTO getMostRecentlyCompletedReceiptInformation(String partNumber, String serialNumber, String businessUnit) {
+               
+        String sql =" SELECT R.RECEIVER_NUM, R.PART_NUMBER, R.DATE_COMPLETED, "
+                    + " T.BEGINNING_SN, T.HEAT_CODE  FROM RI_RECORD R "
+                    + "	INNER JOIN ( "
+                    + "		SELECT RECEIVER_NUM, MAX(DATE_COMPLETED) AS  MOST_RECENT_COMPLETED_RECEIPT "
+                    + "		FROM RI_RECORD "
+                    + "		WHERE DATE_COMPLETED IS NOT NULL AND "
+                    + "			PART_NUMBER = :PART_NUMBER AND "
+                    + "			BUSINESS_UNIT = :BUSINESS_UNIT "
+                    + "		GROUP BY RECEIVER_NUM "
+                    + "				) R1 "
+                    + "		ON R.RECEIVER_NUM = R1.RECEIVER_NUM AND "
+                    + "		R.DATE_COMPLETED = R1.MOST_RECENT_COMPLETED_RECEIPT "
+                    + "	INNER JOIN RI_TRANSACT T "
+                    + "         ON R.RECEIVER_NUM = T.RECEIVER_NUM "
+                    + "         AND R.BUSINESS_UNIT = T.BUSINESS_UNIT "
+                    + "         AND R.PART_NUMBER = :PART_NUMBER "
+                    + "		AND R.BUSINESS_UNIT = :BUSINESS_UNIT "
+                    + "         AND R.DATE_COMPLETED IS NOT NULL "
+                    + "		AND T.BEGINNING_SN = :SERIAL_NUMBER ";
+//TODO --Anand and Jeff review the query
 
+//RI_TRANSACT_SN, BU  -- RI TRANSACT
+// RISN and BU or RECEIVER NUM and BU in RI_RECORD
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("serialNumber", aSerialNumber);
-        query.setParameter("partNumber", aPartNumber);
-        query.setParameter("businessUnit", aBusinessUnit);
-            
-        List<Object[]> queryResult = query.list();
-        for(int i=0; i<queryResult.size(); i++){
-            ReceiverQueryResponseDTO listItem = new ReceiverQueryResponseDTO();
-            listItem.setReceiverNumber((String)queryResult.get(i)[0]);
-            listItem.setPartNumber((String)queryResult.get(i)[1]);
-            listItem.setSerialNumber((String)queryResult.get(i)[2]);
-            listItem.setDateCompleted((Date)queryResult.get(i)[3]);
-            listItem.setHeatCode(queryResult.get(i)[4] == null? null : (String)queryResult.get(i)[4]);
-            response.add(listItem);
+        query.setParameter("SERIAL_NUMBER", serialNumber);
+        query.setParameter("PART_NUMBER", partNumber);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        Object[] queryResult = (Object[])query.uniqueResult();
+        
+        ReceiverQueryResponseDTO receiverQueryResponseDTO = null;
+        if (queryResult != null && queryResult.length == 5) {
+            receiverQueryResponseDTO = new ReceiverQueryResponseDTO();
+            receiverQueryResponseDTO.setReceiverNumber((String) queryResult[0]);
+            receiverQueryResponseDTO.setPartNumber((String) queryResult[1]);
+            receiverQueryResponseDTO.setDateCompleted((Date) queryResult[2]);
+            receiverQueryResponseDTO.setSerialNumber((String) queryResult[3]);
+            receiverQueryResponseDTO.setHeatCode(queryResult[4] == null ? null : (String) queryResult[4]);
         }
-        return response;
+        
+        return receiverQueryResponseDTO;
     }   
 }

@@ -211,14 +211,6 @@ public class TraceableConfigurationController {
                         responseDTO.setMessage(serialNumberValidationResult.getMessage());
                     }
                 }
-                /*if (!done) {
-                    ResultAndMessage lotValidationResult = validationService.validateLotCode(lowerRec.getLotCode(), lowerRec.getLlPartNumber(), lowerRec.getTraceByLotCode(), requestDTO.getBusinessUnit());
-                    if (!lotValidationResult.isIsSuccessful()) {
-                        done = true;
-                        responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        responseDTO.setMessage(lotValidationResult.getMessage());
-                    }
-                }*/
                 if (!done) {
                     List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
                     if (results.size() > 0) {
@@ -237,17 +229,17 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/traceableConfiguration/populateLowerLevelLotHeatData", method = RequestMethod.PUT)
-    public TraceableConfigurationLotHeatCodeResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
-        TraceableConfigurationLotHeatCodeResponseDTO responseDTO = null;
+    public TraceableConfigurationLotHeatCodeResponseDTO autoPopulateLowerLevelLotHeatData(@RequestBody TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
+        TraceableConfigurationLotHeatCodeResponseDTO responseDTO;
         try {
             responseDTO = validationService.autoPopulateLotAndHeatCode(requestDTO);
-            return responseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new TraceableConfigurationLotHeatCodeResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
-            return responseDTO;
         }
+        return responseDTO;
+
     }
 
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)

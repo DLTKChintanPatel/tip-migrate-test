@@ -396,14 +396,24 @@ public class SnProcDAO extends BaseDAO {
     }
        
     public GSerialAssign getGSerialAssign(SnProcRequestDTO aRequest, String serialnum) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSerialAssign.class);
-        cr.add(Restrictions.eq("serialnum", serialnum));
-        cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));
-        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
-        GSerialAssign result = (GSerialAssign) cr.uniqueResult();
-        return result;
+        List<GSerialAssign> results = getGSerialAssignRecordsForPartSerialAndBUCombination(aRequest.getPartNumber(), serialnum, aRequest.getBusinessUnit());
+        assert(results != null && results.size() == 1) : "Unique GSerialAssign record is what is expected here.";
+        return ((GSerialAssign)results.get(0));
     }
+    
+        
+    public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination(String partNumber, String serialNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("serialnum", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        List<GSerialAssign> gSerialAssign = cr.list();
+        return gSerialAssign;
+    }
+
     
     public void saveGSerialAssign(GSerialAssign gSerialAssign) throws Exception {
         Session session = sessionFactory.getCurrentSession();
@@ -492,17 +502,14 @@ public class SnProcDAO extends BaseDAO {
         return (String) query.uniqueResult();
     }
     
-    public List<GSerialAssign> getGWorkOrder(String partNumber, String serialNumber, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(GSerialAssign.class);
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("serialnum", serialNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-
-        List<GSerialAssign>  gSerialAssign = cr.list();
-        return gSerialAssign;
-    }
+    /**
+     * TODO --Anand
+     * @param partNumber
+     * @param serialNumber
+     * @param businessUnit
+     * @return 
+     */
     public SnTransCurr getHeatCodeFromSnTranCurr(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 

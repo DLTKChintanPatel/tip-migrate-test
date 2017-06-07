@@ -101,152 +101,9 @@ public class GItemMaster  implements java.io.Serializable {
      private Long allowDupLlForQty;//Added for issue 31427.
 
     public GItemMaster() {
+        super();
     }
 
-	
-    public GItemMaster(long GItemMasterPk, String partNumber, String RStatus, String businessUnit, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String itemMake, String itemBuy, String inspRequired, String riPlanningRequired, String appliesToFracas, String traceByHeatCode, String traceByTraceCode, String autoGenSerialNumber, String serialNumberUniqueness, String itemCfeGfe, String proprietary, Long classKDefectLimit, String traceByUid, String traceByWorkOrder, String configurationRequired, Long excessiveReworkLimit, Long excessiveDeliddingLimit, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String shelfLifeTimeSensitive, String timeControlledItem, String softwareRequired, String hazmatControlled, String partIsOnHold, String itemType, String softwareType, String lineReplaceableUnit, String mslLevel, String released, String cotsItem, String promptCustSnInfo, String manageByAssetNumber, String customerReportable, String externallyManaged, String allowQtyGreaterThanOne, String allowSnSpecialChars, String allowDupLlForAQty, Long allowDupLlForQty) {
-        this.GItemMasterPk = GItemMasterPk;
-        this.partNumber = partNumber;
-        this.RStatus = RStatus;
-        this.businessUnit = businessUnit;
-        this.traceBySerialNumber = traceBySerialNumber;
-        this.traceByLotCode = traceByLotCode;
-        this.traceByDateCode = traceByDateCode;
-        this.traceByReceiverNumber = traceByReceiverNumber;
-        this.itemMake = itemMake;
-        this.itemBuy = itemBuy;
-        this.inspRequired = inspRequired;
-        this.riPlanningRequired = riPlanningRequired;
-        this.appliesToFracas = appliesToFracas;
-        this.traceByHeatCode = traceByHeatCode;
-        this.traceByTraceCode = traceByTraceCode;
-        this.autoGenSerialNumber = autoGenSerialNumber;
-        this.serialNumberUniqueness = serialNumberUniqueness;
-        this.itemCfeGfe = itemCfeGfe;
-        this.proprietary = proprietary;
-        this.classKDefectLimit = classKDefectLimit;
-        this.traceByUid = traceByUid;
-        this.traceByWorkOrder = traceByWorkOrder;
-        this.configurationRequired = configurationRequired;
-        this.excessiveReworkLimit = excessiveReworkLimit;
-        this.excessiveDeliddingLimit = excessiveDeliddingLimit;
-        this.prvntWoCloseOpenIp = prvntWoCloseOpenIp;
-        this.prvntWoCloseOpenNc = prvntWoCloseOpenNc;
-        this.prvntWoCloseMissingConfig = prvntWoCloseMissingConfig;
-        this.prvntWoCloseIncompConfig = prvntWoCloseIncompConfig;
-        this.prvntWoCloseDeviceConfig = prvntWoCloseDeviceConfig;
-        this.prvntWoCloseRoutedQty = prvntWoCloseRoutedQty;
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-        this.timeControlledItem = timeControlledItem;
-        this.softwareRequired = softwareRequired;
-        this.hazmatControlled = hazmatControlled;
-        this.partIsOnHold = partIsOnHold;
-        this.itemType = itemType;
-        this.softwareType = softwareType;
-        this.lineReplaceableUnit = lineReplaceableUnit;
-        this.mslLevel = mslLevel;
-        this.released = released;
-        this.cotsItem = cotsItem;
-        this.promptCustSnInfo = promptCustSnInfo;
-        this.manageByAssetNumber = manageByAssetNumber;
-        this.customerReportable = customerReportable;
-        this.externallyManaged = externallyManaged;
-        this.allowQtyGreaterThanOne = allowQtyGreaterThanOne;
-        this.allowSnSpecialChars = allowSnSpecialChars;
-        this.allowDupLlForAQty = allowDupLlForAQty;  //mob 7/15/16 #32909
-        this.allowDupLlForQty = allowDupLlForQty;  //mob 7/15/16 #32909
-    }
-    public GItemMaster(long GItemMasterPk, String partNumber, String partDesc, String commRefNum, String partDesc2, BigDecimal partStdCost, String classCode, String invCode, String partBuyer, String partPlanner, String RStatus, String prodGroup, String routeCodeSn, Long shelfLife, String patternNumber, String tariffCode, String partGroup, String primaryLocation, String factoryCode, String partRevision, String businessUnit, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String whoModified, Date dateModified, String unitOfMeasure, String modelNumber, String itemMake, String itemBuy, String inspRequired, String riPlanningRequired, String designAuthority, String appliesToFracas, String traceByHeatCode, String traceByTraceCode, String autoGenSerialNumber, String startingSerialNumber, String lastSerialNumberUsed, String serialNumberUniqueness, String partFamily, String partCriticalityCode, String itemCfeGfe, String proprietary, Long classKDefectLimit, String countryCode, String traceByUid, String drawingNumber, String traceByWorkOrder, String configurationRequired, Long excessiveReworkLimit, Long excessiveDeliddingLimit, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String endingSerialNumber, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String hazmatControlled, String msdsNumber, String nationalStockNumber, String partIsOnHold, String itemType, String softwareType, String hostMrpType, String hostOrganization, Date hostLastImportDate, String lineReplaceableUnit, String mslLevel, String productSubgroup, String released, String cotsItem, String promptCustSnInfo, String manageByAssetNumber, String customerReportable, String externallyManaged, String allowQtyGreaterThanOne, Long routeNumber, Long routingSequenceId, String allowSnSpecialChars, String allowDupLlForAQty, Long allowDupLlForQty) {
-       this.GItemMasterPk = GItemMasterPk;
-       this.partNumber = partNumber;
-       this.partDesc = partDesc;
-       this.commRefNum = commRefNum;
-       this.partDesc2 = partDesc2;
-       this.partStdCost = partStdCost;
-       this.classCode = classCode;
-       this.invCode = invCode;
-       this.partBuyer = partBuyer;
-       this.partPlanner = partPlanner;
-       this.RStatus = RStatus;
-       this.prodGroup = prodGroup;
-       this.routeCodeSn = routeCodeSn;
-       this.shelfLife = shelfLife;
-       this.patternNumber = patternNumber;
-       this.tariffCode = tariffCode;
-       this.partGroup = partGroup;
-       this.primaryLocation = primaryLocation;
-       this.factoryCode = factoryCode;
-       this.partRevision = partRevision;
-       this.businessUnit = businessUnit;
-       this.traceBySerialNumber = traceBySerialNumber;
-       this.traceByLotCode = traceByLotCode;
-       this.traceByDateCode = traceByDateCode;
-       this.traceByReceiverNumber = traceByReceiverNumber;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.unitOfMeasure = unitOfMeasure;
-       this.modelNumber = modelNumber;
-       this.itemMake = itemMake;
-       this.itemBuy = itemBuy;
-       this.inspRequired = inspRequired;
-       this.riPlanningRequired = riPlanningRequired;
-       this.designAuthority = designAuthority;
-       this.appliesToFracas = appliesToFracas;
-       this.traceByHeatCode = traceByHeatCode;
-       this.traceByTraceCode = traceByTraceCode;
-       this.autoGenSerialNumber = autoGenSerialNumber;
-       this.startingSerialNumber = startingSerialNumber;
-       this.lastSerialNumberUsed = lastSerialNumberUsed;
-       this.serialNumberUniqueness = serialNumberUniqueness;
-       this.partFamily = partFamily;
-       this.partCriticalityCode = partCriticalityCode;
-       this.itemCfeGfe = itemCfeGfe;
-       this.proprietary = proprietary;
-       this.classKDefectLimit = classKDefectLimit;
-       this.countryCode = countryCode;
-       this.traceByUid = traceByUid;
-       this.drawingNumber = drawingNumber;
-       this.traceByWorkOrder = traceByWorkOrder;
-       this.configurationRequired = configurationRequired;
-       this.excessiveReworkLimit = excessiveReworkLimit;
-       this.excessiveDeliddingLimit = excessiveDeliddingLimit;
-       this.prvntWoCloseOpenIp = prvntWoCloseOpenIp;
-       this.prvntWoCloseOpenNc = prvntWoCloseOpenNc;
-       this.prvntWoCloseMissingConfig = prvntWoCloseMissingConfig;
-       this.prvntWoCloseIncompConfig = prvntWoCloseIncompConfig;
-       this.prvntWoCloseDeviceConfig = prvntWoCloseDeviceConfig;
-       this.prvntWoCloseRoutedQty = prvntWoCloseRoutedQty;
-       this.endingSerialNumber = endingSerialNumber;
-       this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-       this.lifeCycleDuration = lifeCycleDuration;
-       this.timeControlledItem = timeControlledItem;
-       this.softwareRequired = softwareRequired;
-       this.hazmatControlled = hazmatControlled;
-       this.msdsNumber = msdsNumber;
-       this.nationalStockNumber = nationalStockNumber;
-       this.partIsOnHold = partIsOnHold;
-       this.itemType = itemType;
-       this.softwareType = softwareType;
-       this.hostMrpType = hostMrpType;
-       this.hostOrganization = hostOrganization;
-       this.hostLastImportDate = hostLastImportDate;
-       this.lineReplaceableUnit = lineReplaceableUnit;
-       this.mslLevel = mslLevel;
-       this.productSubgroup = productSubgroup;
-       this.released = released;
-       this.cotsItem = cotsItem;
-       this.promptCustSnInfo = promptCustSnInfo;
-       this.manageByAssetNumber = manageByAssetNumber;
-       this.customerReportable = customerReportable;
-       this.externallyManaged = externallyManaged;
-       this.allowQtyGreaterThanOne = allowQtyGreaterThanOne;
-       this.routeNumber = routeNumber;
-       this.routingSequenceId = routingSequenceId;
-       this.allowSnSpecialChars = allowSnSpecialChars;
-       this.allowDupLlForAQty = allowDupLlForAQty;
-       this.allowDupLlForQty = allowDupLlForQty;
-    }
-   
     public long getGItemMasterPk() {
         return this.GItemMasterPk;
     }
@@ -866,9 +723,10 @@ public class GItemMaster  implements java.io.Serializable {
         this.allowDupLlForQty = allowDupLlForQty;
     }
 
-
-
-
+    @Override
+    public String toString() {
+        return "GItemMaster{" + "GItemMasterPk=" + GItemMasterPk + ", partNumber=" + partNumber + ", partDesc=" + partDesc + ", commRefNum=" + commRefNum + ", partDesc2=" + partDesc2 + ", partStdCost=" + partStdCost + ", classCode=" + classCode + ", invCode=" + invCode + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", RStatus=" + RStatus + ", prodGroup=" + prodGroup + ", routeCodeSn=" + routeCodeSn + ", shelfLife=" + shelfLife + ", patternNumber=" + patternNumber + ", tariffCode=" + tariffCode + ", partGroup=" + partGroup + ", primaryLocation=" + primaryLocation + ", factoryCode=" + factoryCode + ", partRevision=" + partRevision + ", businessUnit=" + businessUnit + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByDateCode=" + traceByDateCode + ", traceByReceiverNumber=" + traceByReceiverNumber + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", unitOfMeasure=" + unitOfMeasure + ", modelNumber=" + modelNumber + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", designAuthority=" + designAuthority + ", appliesToFracas=" + appliesToFracas + ", traceByHeatCode=" + traceByHeatCode + ", traceByTraceCode=" + traceByTraceCode + ", autoGenSerialNumber=" + autoGenSerialNumber + ", startingSerialNumber=" + startingSerialNumber + ", lastSerialNumberUsed=" + lastSerialNumberUsed + ", serialNumberUniqueness=" + serialNumberUniqueness + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", itemCfeGfe=" + itemCfeGfe + ", proprietary=" + proprietary + ", classKDefectLimit=" + classKDefectLimit + ", countryCode=" + countryCode + ", traceByUid=" + traceByUid + ", drawingNumber=" + drawingNumber + ", traceByWorkOrder=" + traceByWorkOrder + ", configurationRequired=" + configurationRequired + ", excessiveReworkLimit=" + excessiveReworkLimit + ", excessiveDeliddingLimit=" + excessiveDeliddingLimit + ", prvntWoCloseOpenIp=" + prvntWoCloseOpenIp + ", prvntWoCloseOpenNc=" + prvntWoCloseOpenNc + ", prvntWoCloseMissingConfig=" + prvntWoCloseMissingConfig + ", prvntWoCloseIncompConfig=" + prvntWoCloseIncompConfig + ", prvntWoCloseDeviceConfig=" + prvntWoCloseDeviceConfig + ", prvntWoCloseRoutedQty=" + prvntWoCloseRoutedQty + ", endingSerialNumber=" + endingSerialNumber + ", shelfLifeTimeSensitive=" + shelfLifeTimeSensitive + ", lifeCycleDuration=" + lifeCycleDuration + ", timeControlledItem=" + timeControlledItem + ", softwareRequired=" + softwareRequired + ", hazmatControlled=" + hazmatControlled + ", msdsNumber=" + msdsNumber + ", nationalStockNumber=" + nationalStockNumber + ", partIsOnHold=" + partIsOnHold + ", itemType=" + itemType + ", softwareType=" + softwareType + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", lineReplaceableUnit=" + lineReplaceableUnit + ", mslLevel=" + mslLevel + ", productSubgroup=" + productSubgroup + ", released=" + released + ", cotsItem=" + cotsItem + ", promptCustSnInfo=" + promptCustSnInfo + ", manageByAssetNumber=" + manageByAssetNumber + ", customerReportable=" + customerReportable + ", externallyManaged=" + externallyManaged + ", allowQtyGreaterThanOne=" + allowQtyGreaterThanOne + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", allowSnSpecialChars=" + allowSnSpecialChars + ", allowDupLlForAQty=" + allowDupLlForAQty + ", allowDupLlForQty=" + allowDupLlForQty + '}';
+    }
 }
 
 

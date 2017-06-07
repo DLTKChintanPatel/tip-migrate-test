@@ -6,7 +6,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CfgWorkOrdersExclusionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -153,9 +152,6 @@ public class ValidationService {
     @Autowired
     private WorkOrderDAO workOrderDAO;
     
-    @Autowired
-    private CfgWorkOrdersExclusionDAO cfgWorkOrdersExclusionDAO;
-
     @Autowired
     private UserService userService;
     
@@ -895,18 +891,17 @@ public class ValidationService {
      * @param partNumber
      * @param traceByLotCode
      * @param businessUnit
-     * @param validateLotCode
      * @return - if validation is successful, the flag in the return object is set to True else false. When validation
      * fails, the return object contains the error message to be displayed.
      */
-    public boolean validateLotCode(String lotCode, String partNumber, String traceByLotCode, String businessUnit, boolean validateLotCode) {
+    private boolean validateLotCode(String lotCode, String partNumber, String traceByLotCode, String businessUnit) {
         ResultAndMessage lotCodeValidationResult = new ResultAndMessage();
 
         SnSetup snSetup = snSetUpDAO.getSnSetup(businessUnit);
         ValidationType snSetUpLotCodeValidationType = ValidationType.fromString(snSetup.getLotCodeValidate());
         boolean isTraceByLotCode = "T".equals(traceByLotCode);
 
-        if (isTraceByLotCode && !snSetUpLotCodeValidationType.equals(ValidationType.Off) && validateLotCode) {
+        if (isTraceByLotCode && !snSetUpLotCodeValidationType.equals(ValidationType.Off)) {
             
             if (isNull(lotCode) && !snSetUpLotCodeValidationType.equals(ValidationType.NullAllow)) {
                 lotCodeValidationResult.setMessage(String.format(REQUIRED, "Lot Code"));
@@ -979,7 +974,7 @@ public class ValidationService {
      * @param lotCode
      * @param businessUnit
      * @param masterBusinessUnit
-     * @param validateLotCode
+     * @param isValidateLotCode
      * @return 
      * @throws java.lang.Exception 
      */
@@ -989,13 +984,13 @@ public class ValidationService {
             String lotCode,
             String businessUnit, 
             String masterBusinessUnit,
-            boolean validateLotCode) throws Exception {
+            boolean isValidateLotCode) throws Exception {
         
         LowerLevelRowValidationResponseDTO responseDTO =  null;
         try {
             boolean isPartNumberValid = true;
             boolean isSerialNumberValid = true;
-            boolean isLotCodeValid;
+            boolean isLotCodeValid = !isValidateLotCode;
             
             StringBuilder debugMessage = new StringBuilder(300);
             debugMessage.append("Received the inputs : \n PartNumber = ").append(partNumber);
@@ -1038,7 +1033,9 @@ public class ValidationService {
                   isSerialNumberValid = false;      
             }
 
-            isLotCodeValid = validateLotCode(lotCode, partNumber, traceByLotCode, businessUnit, validateLotCode);
+            if (isValidateLotCode) {
+                isLotCodeValid = validateLotCode(lotCode, partNumber, traceByLotCode, businessUnit);
+            }
             
             /*String invokeTraceControlFlag = snSetup.getInvokeTraceControl();
             if((!("P".equals(invokeTraceControlFlag))) &&
@@ -1191,103 +1188,193 @@ public class ValidationService {
         return resultPair;
     }
     
-    public List<ReceiverQueryResponseDTO> sortReceiver(List<ReceiverQueryResponseDTO> receiverResponse){
-        Collections.sort(receiverResponse, new Comparator<ReceiverQueryResponseDTO>() {
-                        public int compare(ReceiverQueryResponseDTO o1, ReceiverQueryResponseDTO o2) {
-                            return o1.getDateCompleted().compareTo(o2.getDateCompleted());
-                        }
-                    });
-        return receiverResponse;
-    }
-    
-        /**
-     * This method populate the lotCode and heatCode.
+    /**
+     * TODO -- Anand explain the logic This method populate the lotCode and
+     * heatCode.
+     *
      * @param requestDTO
-     * @return 
-     * @throws java.lang.Exception 
+     * @return
+     * @throws java.lang.Exception
      */
     public TraceableConfigurationLotHeatCodeResponseDTO autoPopulateLotAndHeatCode(TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
+
+        String partNumber = requestDTO.getPartNumber();
+        String serialNumber = requestDTO.getSerialNumber();
+        String lotCodeInReqDTO = requestDTO.getLotCode();
+        String heatCodeInReqDTO = requestDTO.getHeatCode();
+        String businessUnit = requestDTO.getBusinessUnit();
+        String masterBusinessUnit = requestDTO.getMasterBusinessUnit();
+        
+        /**
+         * Initialize the response object.
+         */
         TraceableConfigurationLotHeatCodeResponseDTO responseDTO = new TraceableConfigurationLotHeatCodeResponseDTO();
-        LowerLevelRowValidationResponseDTO validationResponse;
-        validationResponse = validateLowerLevelRowInputs(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), null, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), false);
+        responseDTO.setSerialNumber(serialNumber);
+        responseDTO.setPartNumber(partNumber);
+        responseDTO.setBusinessUnit(businessUnit);
+        responseDTO.setMasterBusinessUnit(masterBusinessUnit);
 
+        /**
+         * Validate the part and serial numbers first
+         */
+        LowerLevelRowValidationResponseDTO validationResponse = validateLowerLevelRowInputs(
+                partNumber, serialNumber, lotCodeInReqDTO, businessUnit, masterBusinessUnit, false);
+
+        //TODO -- Anand ? Why are u ignoring validation response if it fails ??
         if (validationResponse.isIsValid()) {
-            List<String> lotCodes = new ArrayList<>();
-            GItemMaster aPartRecord = itemDAO.getItemMaster(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-            responseDTO.setSerialNumber(requestDTO.getSerialNumber());
-            responseDTO.setPartNumber(requestDTO.getPartNumber());
-            responseDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-            responseDTO.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
-            if (("T".equals(aPartRecord.getItemMake())) || ("F".equals(aPartRecord.getItemMake()) && "F".equals(aPartRecord.getItemBuy()))) {
-                logger.debug("The Part Number :" + requestDTO.getPartNumber() + " is a manufactured part.");
-                responseDTO.setIsManufacturePart(true);
-                List<GSerialAssign> aWorkOrderRecord = snProcDAO.getGWorkOrder(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
 
-                if (aWorkOrderRecord.isEmpty()) {
-                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    responseDTO.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
-                } else if (aWorkOrderRecord.size() > 1) {
-                    StringBuilder message = new StringBuilder(512);
-                    message.append("There are more than one work orders for the given manufactured part and serial number combination. The work order numbers are :");
-                    for (int i = 0; i < aWorkOrderRecord.size(); i++) {
-                        message.append(aWorkOrderRecord.get(i).getWorkOrder());
-                        if (i != aWorkOrderRecord.size()) {
-                            message.append(", ");
-                        }
-                    }
-                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    responseDTO.setMessage(message.toString());
-                    return responseDTO;
-                } else {
-                    GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aWorkOrderRecord.get(0).getWorkOrder(), aWorkOrderRecord.get(0).getBusinessUnit());
-                    if (gWorkOrder != null) {
-                        List<WorkOrdersExclusionResponseDTO> excludedWorkOrder = cfgWorkOrdersExclusionDAO.getWorkOrderExclued(gWorkOrder.getWorkOrderType(), gWorkOrder.getBusinessUnit(), gWorkOrder.getHostOrganization());
-                        if (excludedWorkOrder.isEmpty()) {
-                            lotCodes.add(aWorkOrderRecord.get(0).getWorkOrder());
-                        } else {
-                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                            responseDTO.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
-                        }
-                    }
-                }
-            }
-            if ("T".equals(aPartRecord.getItemBuy()) || ("F".equals(aPartRecord.getItemMake()) && "F".equals(aPartRecord.getItemBuy()))) {
-                logger.debug("The Part Number :" + requestDTO.getPartNumber() + " is a purchased part.");
-                responseDTO.setIsPurchasePart(true);
-                List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
-                if (!receiverResponse.isEmpty()) {
-                    receiverResponse = sortReceiver(receiverResponse);
-                    lotCodes.add(receiverResponse.get(receiverResponse.size() - 1).getReceiverNumber());
-                    responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size() - 1).getHeatCode());
-                } else {
-                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    responseDTO.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
-                }
-            }
-            if (!lotCodes.isEmpty()) {
-                responseDTO.setLotCode(lotCodes);
-            }
-            if ("T".equals(aPartRecord.getTraceByHeatCode())) {
-                SnTransCurr heatCodeResponse = snProcDAO.getHeatCodeFromSnTranCurr(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
-                if (heatCodeResponse == null && !responseDTO.isIsPurchasePart()) {
-                    List<ReceiverQueryResponseDTO> receiverResponse = receivingDAO.getPartSerialFromRiRecord(requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getBusinessUnit());
-                    if (!receiverResponse.isEmpty()) {
-                        receiverResponse = sortReceiver(receiverResponse);
-                        responseDTO.setHeatCode(receiverResponse.get(receiverResponse.size() - 1).getHeatCode());
-                    }
-                } else if (responseDTO.getHeatCode() == null && heatCodeResponse != null && heatCodeResponse.getHeatCode() != null) {
-                        responseDTO.setHeatCode(heatCodeResponse.getHeatCode());
-                }
+            GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
+            assert (gItemMaster != null) : "ItemMaster cannot be null since the validation of lower level inputs have passed";
+            logger.debug("GItemMaster information is :" + gItemMaster);
+
+            boolean isTracedByLotCode = ((("T".equals(gItemMaster.getTraceByLotCode()))));
+            boolean isTracedByHeatCode = ((("T".equals(gItemMaster.getTraceByHeatCode()))));
+            ReceiverQueryResponseDTO mostRecentlyCompletedReceipt = null;
+            
+            String informationMessage = "";
+
+            /**
+             * Only attempt to auto-populate heat code if the item master has
+             * the trace by heat code flag turned ON and the heat code in the
+             * request object is NULL.
+             */
+            if (isTracedByHeatCode && heatCodeInReqDTO == null) {
+                
+                autoPopulateHeatCodeInformationInResponseDTO(partNumber, serialNumber, businessUnit, mostRecentlyCompletedReceipt, responseDTO);
                 if (responseDTO.getHeatCode() == null) {
-                    responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                    if (responseDTO.getMessage() != null) {
-                        responseDTO.setMessage("Unable to find Lot code and Heat code information for the provided part number and serial number combination.");
-                    } else {
-                        responseDTO.setMessage("Unable to find the heat code information for the provided part number and serial number combination.");
-                    }
+                    informationMessage = "Unable to find the heat code information for the provided part number and serial number combination.";
+                }
+            }
+            
+            /**
+             * Only attempt to auto-populate if the item master has the trace by
+             * lot code flag turned ON and the request object does not have lot
+             * code populated.
+             */
+            if (isTracedByLotCode && lotCodeInReqDTO == null) {
+                
+                ResultAndMessage resultAndMessage = autoPopulateLotCodeInformationInResponseDTO(
+                        partNumber, serialNumber, businessUnit,
+                        ((("T".equals(gItemMaster.getItemBuy())))),
+                        ((("T".equals(gItemMaster.getItemMake())))),
+                        mostRecentlyCompletedReceipt, responseDTO);
+                if (!resultAndMessage.isSuccessful) {
+                    informationMessage += resultAndMessage.getMessage();
+                }
+            }
+
+            if (informationMessage.length() > 0) {
+                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                responseDTO.setMessage(informationMessage);
+            }
+        } else {
+            //Do Nothing. Validation failed. Just return an empty object.
+        }
+        return responseDTO;
+    }
+    
+    /**
+     * TODO -- Anand
+     * @param partNumber
+     * @param serialNumber
+     * @param businessUnit
+     * @param mostRecentlyCompletedReceipt
+     * @param responseDTO
+     */
+    private void autoPopulateHeatCodeInformationInResponseDTO(
+            String partNumber, 
+            String serialNumber, 
+            String businessUnit, 
+            ReceiverQueryResponseDTO mostRecentlyCompletedReceipt,
+            TraceableConfigurationLotHeatCodeResponseDTO responseDTO) {
+        
+        
+        SnTransCurr snTransCurrRecord = snProcDAO.getHeatCodeFromSnTranCurr(partNumber, serialNumber, businessUnit);
+        if (snTransCurrRecord != null && snTransCurrRecord.getHeatCode() != null) {
+            responseDTO.setHeatCode(snTransCurrRecord.getHeatCode());
+        } else {
+            if (mostRecentlyCompletedReceipt == null) {
+                mostRecentlyCompletedReceipt = receivingDAO.getMostRecentlyCompletedReceiptInformation(partNumber, serialNumber, businessUnit);
+            }
+            if (mostRecentlyCompletedReceipt != null && mostRecentlyCompletedReceipt.getHeatCode() != null) {
+                responseDTO.setHeatCode(mostRecentlyCompletedReceipt.getHeatCode());
+            }
+        }
+      
+    }
+    
+    /**
+     * 
+     * @param partNumber
+     * @param serialNumber
+     * @param businessUnit
+     * @param isPurchasedPart
+     * @param isManufacturedPart
+     * @param mostRecentlyCompletedReceipt
+     * @param responseDTO
+     * @return 
+     */
+    private ResultAndMessage autoPopulateLotCodeInformationInResponseDTO(
+            String partNumber,
+            String serialNumber,
+            String businessUnit,
+            boolean isPurchasedPart,
+            boolean isManufacturedPart,
+            ReceiverQueryResponseDTO mostRecentlyCompletedReceipt,
+            TraceableConfigurationLotHeatCodeResponseDTO responseDTO) {
+        
+        ResultAndMessage resultAndMessage = new ResultAndMessage();
+        
+        List<GWorkOrders> gWorkOrderRecords = null;
+        List<String> lotCodes = new ArrayList<>();
+        
+        responseDTO.setIsManufacturePart(isManufacturedPart);
+        responseDTO.setIsPurchasePart(isPurchasedPart);
+
+        /**
+         * Handles the case when it is a purchased part and also when both the
+         * manufactured and purchased part flags are OFF
+         */
+        if (isPurchasedPart || (!isManufacturedPart)) {
+            if (mostRecentlyCompletedReceipt == null) {
+                mostRecentlyCompletedReceipt = receivingDAO.getMostRecentlyCompletedReceiptInformation(partNumber, serialNumber, businessUnit);
+            }
+            if (mostRecentlyCompletedReceipt != null) {
+                lotCodes.add(mostRecentlyCompletedReceipt.getReceiverNumber());
+            }
+        }
+
+        /**
+         * Handles the case when it is a manufactured part and also when both
+         * the manufactured and purchased part flags are OFF
+         */
+        if (isManufacturedPart || (!isPurchasedPart)) {
+            
+            List<GSerialAssign> gSerialAssignRecords = snProcDAO.getGSerialAssignRecordsForPartSerialAndBUCombination(partNumber, serialNumber, businessUnit);
+            
+            if (gSerialAssignRecords != null && !gSerialAssignRecords.isEmpty()) {
+                List<String> workOrderListFromGSerialAssign = new ArrayList<>();
+                for (GSerialAssign gSerialAssignRec : gSerialAssignRecords) {
+                    workOrderListFromGSerialAssign.add(gSerialAssignRec.getWorkOrder());
+                }
+                
+                gWorkOrderRecords = workOrderDAO.getFilteredWorkOrderRecordsForManufacturedPart(workOrderListFromGSerialAssign, businessUnit);
+                if (gWorkOrderRecords != null && gWorkOrderRecords.size() == 1) {
+                    lotCodes.add(gWorkOrderRecords.get(0).getWorkOrder());
                 }
             }
         }
-        return responseDTO;
+        if (lotCodes.isEmpty()) {
+            resultAndMessage.setIsSuccessful(false);
+            if (gWorkOrderRecords != null && gWorkOrderRecords.size() > 1) {
+
+                resultAndMessage.setMessage("There are more than one work orders for the given manufactured part and serial number combination. The work order numbers are : "
+                        + gWorkOrderRecords.toString() + ".");
+            } else {
+                resultAndMessage.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
+            }
+        }
+        return resultAndMessage;
+
     }
 }

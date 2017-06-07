@@ -13,7 +13,6 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -23,9 +22,6 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -557,5 +553,31 @@ public class WorkOrderDAO extends BaseDAO {
        
         }
         return response;      
+    }
+    
+
+    /**
+     * TODO -- Anand
+     * @param workOrderList
+     * @param businessUnit
+     * @return 
+     */
+    public List<GWorkOrders> getFilteredWorkOrderRecordsForManufacturedPart(List<String> workOrderList, String businessUnit) {
+        String sql = " SELECT * FROM G_WORK_ORDERS GWO " +
+                " WHERE GWO.WORK_ORDER IN (:WORK_ORDER_LIST) " +
+                " AND GWO.BUSINESS_UNIT = :BUSINESS_UNIT " +
+                " AND NOT EXISTS "
+                + " ( SELECT * FROM CFG_WORK_ORDERS_EXCLUSION CWOE WHERE "
+                    + " CWOE.WORK_ORDER_TYPE = GWO.WORK_ORDER_TYPE AND "
+                    + " CWOE.HOST_ORGANIZATION = GWO.HOST_ORGANIZATION AND "
+                    + " CWOE.BUSINESS_UNIT = GWO.BUSINESS_UNIT"
+                + " ) ";
+     
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameterList("WORK_ORDER_LIST", workOrderList);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        List<GWorkOrders> workOrderRecords = query.list();
+        return workOrderRecords;
     }
 }
