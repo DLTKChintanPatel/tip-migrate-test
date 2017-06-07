@@ -178,9 +178,9 @@ class SupplierStatusController extends CodeMaintenanceController {
             isAppliesToSupplierUpdating:true,
             isAppliesToPartUpdating: true,
             isAppliesToCommodityUpdating: true,
-            appliesToPart: row.appliesToPart,
-            appliesToSupplier: row.appliesToSupplier,
-            appliesToCommodity: row.appliesToCommodity,
+            appliesToPart: row.appliesToPart == true || row.appliesToPart == "T"? "T":"F",
+            appliesToSupplier: row.appliesToSupplier == true || row.appliesToSupplier == "T"? "T":"F",
+            appliesToCommodity: row.appliesToCommodity == true || row.appliesToCommodity == "T"? "T":"F",
             loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
@@ -219,9 +219,9 @@ class SupplierStatusController extends CodeMaintenanceController {
             statusCode : row.statusCode,
             supplierStatus: row.supplierStatus,
             statusDesc : row.statusDesc,
-            appliesToSupplier : row.appliesToSupplier,
-            appliesToPart : row.appliesToPart,
-            appliesToCommodity : row.appliesToCommodity,
+            appliesToPart: row.appliesToPart == true? "T":"F",
+            appliesToSupplier: row.appliesToSupplier == true? "T":"F",
+            appliesToCommodity: row.appliesToCommodity == true? "T":"F",
             loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }

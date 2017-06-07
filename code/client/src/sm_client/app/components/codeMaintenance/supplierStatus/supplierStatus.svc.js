@@ -49,17 +49,32 @@ class SupplierStatusService
             {
                 alignment: 'center',
                 dataField: 'appliesToSupplier',
-                caption: 'Applies To Supplier'
+                caption: 'Applies To Supplier',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                        let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true)? true: false;
+                        return cellvalue;
+                }
             }, 
             {
                 alignment: 'center',
                 dataField: 'appliesToPart',
-                caption: 'Applies To Part'
+                caption: 'Applies To Part',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                        let cellvalue = (data.appliesToPart == 'T' || data.appliesToPart == true)? true: false;
+                        return cellvalue;
+                }
             }, 
             {
                 alignment: 'center',
                 dataField: 'appliesToCommodity',
-                caption: 'Applies To Commodity'
+                caption: 'Applies To Commodity',
+                dataType: 'boolean',
+                    calculateCellValue: function (data) {
+                        let cellvalue = (data.appliesToCommodity == 'T' || data.appliesToCommodity == true)? true: false;
+                        return cellvalue;
+                }
             }
         ];
         return columns;
