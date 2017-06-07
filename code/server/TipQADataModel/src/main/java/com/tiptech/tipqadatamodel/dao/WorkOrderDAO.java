@@ -557,7 +557,7 @@ public class WorkOrderDAO extends BaseDAO {
     
 
     /**
-     * TODO -- Anand
+     * This method fetches the list of Work Order Operations.
      * @param workOrderList
      * @param businessUnit
      * @return 
