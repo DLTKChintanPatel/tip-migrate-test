@@ -62,9 +62,6 @@ public class UserService {
     private SecurityDAO securityDAO;
     
     @Autowired
-    private LicenseDAO licenseDAO;
-
-    @Autowired
     private UserDAO userDAO;
     
     @Autowired
@@ -509,21 +506,16 @@ public class UserService {
 
     public boolean validate(String user, String password, AcIds acIds) {
         boolean isValid = false;
-
-//        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-//        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
-        final String hashedPassword = getHash(user, password);
-
+        final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
         if (hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
         }
-
         return isValid;
     }
 
-    private String getHash(String user, String password) {
+    private String getHash(String string1, String string2) {
         ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+        final String hashedPassword = passwordEncoder.encodePassword(string1 + string2, "").toUpperCase();
         return hashedPassword;
     }    
     
@@ -561,8 +553,8 @@ public class UserService {
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
-        final String hashedPassword = getHash(loginId, newpassword);
-
+        final String newPasswordSalt = userDAO.getPasswordSalt();
+        final String hashedPassword = getHash(newPasswordSalt, newpassword);
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         
         String strPwErrorMessage = null;
@@ -635,7 +627,7 @@ public class UserService {
             }
         }
         if (strPwErrorMessage == null) {
-                final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+                final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt);
                 if (result) {
                     userChangePasswordResponseDTO.setIsSuccess(true);
                     userChangePasswordResponseDTO.setMessage("SUCCESS");
@@ -677,6 +669,5 @@ public class UserService {
        response.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());   
        return response;
     }
-
 
 }

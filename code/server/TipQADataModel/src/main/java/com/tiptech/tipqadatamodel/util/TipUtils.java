@@ -1,0 +1,46 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.util;
+
+import java.io.File;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+public final class TipUtils {
+    
+    final static Logger logger = LogManager.getLogger(TipUtils.class);
+    
+    public final static String CHILKAT_UNLOCKBUNDLE_CODE = "TPTECH.CB11017_G9CLhYpy315f";
+    
+    public static void loadDependentLibs(String absoluteContextPath) {
+        boolean isOSUnixBased = true;
+        try {
+            absoluteContextPath = (absoluteContextPath == null ? "" : absoluteContextPath);
+            String osName = System.getProperty("os.name");
+            if (osName != null) {
+                osName = osName.toLowerCase();
+                if (osName.contains("win")) {
+                    isOSUnixBased = false;
+                }
+            }
+            StringBuffer libPathBuff = new StringBuffer(50)
+                    .append(absoluteContextPath)
+                    .append(File.separator).append("WEB-INF").append(File.separator);
+            if (!isOSUnixBased) {
+                libPathBuff.append("dll").append(File.separator).append("chilkat.dll");
+            } else {
+                libPathBuff.append("so").append(File.separator).append("libchilkat.so");
+            }
+            logger.debug("3P runtime lib path is : " + libPathBuff);
+            System.load(libPathBuff.toString());
+        } catch (UnsatisfiedLinkError e) {
+            System.err.println("Native code library failed to load.\n" + e);
+            System.exit(-1);
+        }
+
+    }
+
+}
