@@ -94,7 +94,7 @@ $(document)
             function success(result) {
               console.log('result ',result);
               if(result.messageType == 'INFO'){
-                  window.location.replace("index.spa.html#/app/wolist");
+                  window.location.replace("index.spa.html#!/app/wolist");
               }else{
                 $("#error").html("Error: "+result.message);
                   // alert('Login failed. Reason: '+result.message); // Error!
