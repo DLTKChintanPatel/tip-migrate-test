@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPQAWeb</shortName>
     <fullName>TIPQA SFS</fullName>
-    <version>10.0.0-SFS.02</version>
+    <version>10.0.0-SFS.03</version>
     <splashImage>sfs_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
