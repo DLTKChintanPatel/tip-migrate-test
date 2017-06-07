@@ -1170,7 +1170,7 @@ public class ValidationService {
     }
     
     /**
-     * TODO -- Anand explain the logic This method populate the lotCode and
+     * This method populate the lotCode and Heat Code using the serial number, part number and BU data provided.
      * heatCode.
      *
      * @param requestDTO
@@ -1201,7 +1201,6 @@ public class ValidationService {
         LowerLevelRowValidationResponseDTO validationResponse = validateLowerLevelRowInputs(
                 partNumber, serialNumber, lotCodeInReqDTO, businessUnit, masterBusinessUnit, false);
 
-        //TODO -- Anand ? Why are u ignoring validation response if it fails ??
         if (validationResponse.isIsValid()) {
 
             GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
@@ -1228,7 +1227,7 @@ public class ValidationService {
             }
             
             /**
-             * Only attempt to auto-populate if the item master has the trace by
+             * Only attempt to auto-populate lot code if the item master has the trace by
              * lot code flag turned ON and the request object does not have lot
              * code populated.
              */
@@ -1255,7 +1254,7 @@ public class ValidationService {
     }
     
     /**
-     * TODO -- Anand
+     * This method populate the Heat Code using the serial number, part number and BU data provided
      * @param partNumber
      * @param serialNumber
      * @param businessUnit
@@ -1285,7 +1284,7 @@ public class ValidationService {
     }
     
     /**
-     * 
+     * This method populate the lotCode using the serial number, part number and BU data provided
      * @param partNumber
      * @param serialNumber
      * @param businessUnit
