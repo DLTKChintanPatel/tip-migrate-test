@@ -1306,7 +1306,7 @@ public class ValidationService {
         
         ResultAndMessage resultAndMessage = new ResultAndMessage();
         
-        List<GWorkOrders> gWorkOrderRecords = null;
+        List<String> gWorkOrderRecords = null;
         List<String> lotCodes = new ArrayList<>();
         
         responseDTO.setIsManufacturePart(isManufacturedPart);
@@ -1341,7 +1341,7 @@ public class ValidationService {
                 
                 gWorkOrderRecords = workOrderDAO.getFilteredWorkOrderRecordsForManufacturedPart(workOrderListFromGSerialAssign, businessUnit);
                 if (gWorkOrderRecords != null && gWorkOrderRecords.size() == 1) {
-                    lotCodes.add(gWorkOrderRecords.get(0).getWorkOrder());
+                    lotCodes.add(gWorkOrderRecords.get(0));
                 }
             }
         }
@@ -1354,6 +1354,8 @@ public class ValidationService {
             } else {
                 resultAndMessage.setMessage("Unable to find the lot code information for the provided part number and serial number combination.");
             }
+        } else {
+            responseDTO.setLotCode(lotCodes);
         }
         return resultAndMessage;
 

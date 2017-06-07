@@ -562,8 +562,8 @@ public class WorkOrderDAO extends BaseDAO {
      * @param businessUnit
      * @return 
      */
-    public List<GWorkOrders> getFilteredWorkOrderRecordsForManufacturedPart(List<String> workOrderList, String businessUnit) {
-        String sql = " SELECT * FROM G_WORK_ORDERS GWO " +
+    public List<String> getFilteredWorkOrderRecordsForManufacturedPart(List<String> workOrderList, String businessUnit) {
+        String sql = " SELECT WORK_ORDER FROM G_WORK_ORDERS GWO " +
                 " WHERE GWO.WORK_ORDER IN (:WORK_ORDER_LIST) " +
                 " AND GWO.BUSINESS_UNIT = :BUSINESS_UNIT " +
                 " AND NOT EXISTS "
@@ -577,7 +577,7 @@ public class WorkOrderDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql);
         query.setParameterList("WORK_ORDER_LIST", workOrderList);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        List<GWorkOrders> workOrderRecords = query.list();
-        return workOrderRecords;
+        List<String> workOrders = query.list();
+        return workOrders;
     }
 }
