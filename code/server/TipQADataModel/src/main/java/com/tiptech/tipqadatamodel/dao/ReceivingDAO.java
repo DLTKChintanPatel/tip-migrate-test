@@ -155,10 +155,7 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     /**
-     * TODO --Anand
-     * @param aPartNumber
-     * @param aSerialNumber
-     * @param aBusinessUnit
+     * This method fetches the list of Recently Completed Receiver number Operations.
      * @return 
      */
     public ReceiverQueryResponseDTO getMostRecentlyCompletedReceiptInformation(String partNumber, String serialNumber, String businessUnit) {             
@@ -200,9 +197,8 @@ public class ReceivingDAO extends BaseDAO {
             "    ) " +
             "  )";
         
-//TODO --Anand and Jeff review the query
-//Jeff: Previous query returned multiple rows, which is incorrect.  This query returns one for each pn/sn combination.
-        
+//This query returns one for each pn/sn combination.
+
 //RI_TRANSACT_SN, BU  -- RI TRANSACT
 // RISN and BU or RECEIVER NUM and BU in RI_RECORD
         
