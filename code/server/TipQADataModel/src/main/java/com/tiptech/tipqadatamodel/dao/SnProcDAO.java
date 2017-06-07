@@ -504,7 +504,7 @@ public class SnProcDAO extends BaseDAO {
     
 
     /**
-     * This method fetches the list of Work Order Operations.
+     * This method fetches the list of Heat Code Operations.
      * @param partNumber
      * @param serialNumber
      * @param businessUnit
