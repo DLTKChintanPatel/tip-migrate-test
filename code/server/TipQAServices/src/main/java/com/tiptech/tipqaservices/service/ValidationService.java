@@ -51,7 +51,6 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrdersExclusionResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
@@ -69,8 +68,6 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -329,22 +326,6 @@ public class ValidationService {
 
     }
 
-    public ResultAndMessage validateDefectCode(String moduleType, String value, String aBusinessUnit, ValidationType aValidationType) {
-        ResultAndMessage resultPair = new ResultAndMessage();
-
-        if (commonValidate(value, aValidationType)) {
-            resultPair.isSuccessful = true;
-        } else {
-            GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getDefectCode()));
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "defect code", value);
-            }
-        }
-
-        return resultPair;
-    }
-    
     public ResultAndMessage validateToolNumber(String aToolNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 

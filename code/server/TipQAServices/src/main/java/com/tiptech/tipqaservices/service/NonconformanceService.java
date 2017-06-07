@@ -1495,24 +1495,28 @@ public class NonconformanceService {
         return ncTypeDAO.getNcType(aRequest.getTypeCode(), aRequest.getTypeRev(), aRequest.getBusinessUnit());
     }
 
-    public List<DefectCodeResponseDTO> getNcDefectCodes(SimpleCodeRequestDTO aRequest) {
-        if (isNull(aRequest)){
-            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, SimpleCodeRequestDTO.class));
+    public List<DefectCodeResponseDTO> getNcDefectCodes(NcTypeRequestDTO aRequest) {
+        if (isNull(aRequest)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NcTypeRequestDTO.class));
         }
 
+        String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+        List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesNC(
+                aRequest.getTypeCode(), 
+                aRequest.getUseDefToTypRel(),
+                aRequest.getDefectLocation(),
+                aRequest.getUseDefectLocRel(),
+                aRequest.getBusinessUnit(), 
+                parentBusinessUnit);
+
         List<DefectCodeResponseDTO> response = new ArrayList();
+        for (GDefectCodes defectCode : defectCodes) {
+            DefectCodeResponseDTO dto = new DefectCodeResponseDTO();
+            BeanUtils.copyProperties(defectCode, dto, PropertyHelper.getNullPropertyNames(defectCode));
+            response.add(dto);
+        }
 
-       String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
-
-       List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodes("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
-
-       for (GDefectCodes defectCode: defectCodes) {
-           DefectCodeResponseDTO dto = new DefectCodeResponseDTO();
-           BeanUtils.copyProperties(defectCode, dto, PropertyHelper.getNullPropertyNames(defectCode));
-           response.add(dto);
-       }
-
-       return response;
+        return response;
     }
 
     public List<DispositionCodeResponseDTO> getNcDispositionCodes(SimpleCodeRequestDTO aRequest) {
