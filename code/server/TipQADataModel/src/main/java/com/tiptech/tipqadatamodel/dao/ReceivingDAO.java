@@ -161,29 +161,48 @@ public class ReceivingDAO extends BaseDAO {
      * @param aBusinessUnit
      * @return 
      */
-    public ReceiverQueryResponseDTO getMostRecentlyCompletedReceiptInformation(String partNumber, String serialNumber, String businessUnit) {
-               
-        String sql =" SELECT R.RECEIVER_NUM, R.PART_NUMBER, R.DATE_COMPLETED, "
-                    + " T.BEGINNING_SN, T.HEAT_CODE  FROM RI_RECORD R "
-                    + "	INNER JOIN ( "
-                    + "		SELECT RECEIVER_NUM, MAX(DATE_COMPLETED) AS  MOST_RECENT_COMPLETED_RECEIPT "
-                    + "		FROM RI_RECORD "
-                    + "		WHERE DATE_COMPLETED IS NOT NULL AND "
-                    + "			PART_NUMBER = :PART_NUMBER AND "
-                    + "			BUSINESS_UNIT = :BUSINESS_UNIT "
-                    + "		GROUP BY RECEIVER_NUM "
-                    + "				) R1 "
-                    + "		ON R.RECEIVER_NUM = R1.RECEIVER_NUM AND "
-                    + "		R.DATE_COMPLETED = R1.MOST_RECENT_COMPLETED_RECEIPT "
-                    + "	INNER JOIN RI_TRANSACT T "
-                    + "         ON R.RECEIVER_NUM = T.RECEIVER_NUM "
-                    + "         AND R.BUSINESS_UNIT = T.BUSINESS_UNIT "
-                    + "         AND R.PART_NUMBER = :PART_NUMBER "
-                    + "		AND R.BUSINESS_UNIT = :BUSINESS_UNIT "
-                    + "         AND R.DATE_COMPLETED IS NOT NULL "
-                    + "		AND T.BEGINNING_SN = :SERIAL_NUMBER ";
+    public ReceiverQueryResponseDTO getMostRecentlyCompletedReceiptInformation(String partNumber, String serialNumber, String businessUnit) {             
+       
+        String sql = 
+            "SELECT R.RECEIVER_NUM, "+
+            "  R.PART_NUMBER, " +
+            "  R.DATE_COMPLETED, " +
+            "  (SELECT BEGINNING_SN " +
+            "  FROM RI_TRANSACT T " +
+            "  WHERE T.RECEIVER_NUM = R.RECEIVER_NUM " +
+            "  AND T.BUSINESS_UNIT  = R.BUSINESS_UNIT " +
+            "  AND T.BEGINNING_SN   = :SERIAL_NUMBER " +
+            "  ) AS BEGINNING_SN, " +
+            "  (SELECT HEAT_CODE " +
+            "  FROM RI_TRANSACT T " +
+            "  WHERE T.RECEIVER_NUM = R.RECEIVER_NUM " +
+            "  AND T.BUSINESS_UNIT  = R.BUSINESS_UNIT " +
+            "  AND T.BEGINNING_SN   = :SERIAL_NUMBER " +
+            "  ) AS HEAT_CODE " +
+            "FROM RI_RECORD R " +
+            "WHERE BUSINESS_UNIT = :BUSINESS_UNIT " +
+            "AND RECEIVER_NUM = " +
+            "  (SELECT RECEIVER_NUM " +
+            "  FROM RI_RECORD " +
+            "  WHERE PART_NUMBER  = :PART_NUMBER " +
+            "  AND BUSINESS_UNIT  = :BUSINESS_UNIT " +
+            "  AND DATE_COMPLETED = " +
+            "    (SELECT MAX(RZ.DATE_COMPLETED) " +
+            "    FROM RI_RECORD RZ " +
+            "    JOIN RI_TRANSACT TZ " +
+            "    ON RZ.RECEIVER_NUM     = TZ.RECEIVER_NUM " +
+            "    AND RZ.BUSINESS_UNIT   = TZ.BUSINESS_UNIT " +
+            "    AND RZ.PART_NUMBER     = :PART_NUMBER " +
+            "    AND RZ.BUSINESS_UNIT   = :BUSINESS_UNIT " +
+            "    AND RZ.DATE_COMPLETED IS NOT NULL " +
+            "    AND TZ.BEGINNING_SN    = :SERIAL_NUMBER " +
+            "    AND TZ.PART_NUMBER     = :PART_NUMBER " +
+            "    ) " +
+            "  )";
+        
 //TODO --Anand and Jeff review the query
-
+//Jeff: Previous query returned multiple rows, which is incorrect.  This query returns one for each pn/sn combination.
+        
 //RI_TRANSACT_SN, BU  -- RI TRANSACT
 // RISN and BU or RECEIVER NUM and BU in RI_RECORD
         
