@@ -185,10 +185,7 @@ public class ConfigurationService {
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits);
-        if(tempSrVendorTypeList.isEmpty()){
-            supplierTypeResponse.setMessage("No records found");
-        }
-        else{
+        if(!tempSrVendorTypeList.isEmpty()){
             supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
         }
         return supplierTypeResponse;
@@ -262,10 +259,7 @@ public class ConfigurationService {
         List<GAppClass> tempGAppClassList = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits);
-        if(tempGAppClassList.isEmpty()){
-            surveyApprovalResponse.setMessage("No records found");
-        }
-        else{
+        if(!tempGAppClassList.isEmpty()){
             surveyApprovalResponse.setgAppClass(tempGAppClassList);
         }
         return surveyApprovalResponse;
@@ -337,10 +331,7 @@ public class ConfigurationService {
         List<SrQICCodes> tempSrQICCodesList = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits);
-        if(tempSrQICCodesList.isEmpty()){
-            srQICCodeListResponse.setMessage("No records found");
-        }
-        else{
+        if(!tempSrQICCodesList.isEmpty()){
             srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
         }
         return srQICCodeListResponse;
