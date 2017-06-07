@@ -960,6 +960,88 @@ class DataService {
         }
     }
 
+    //Code Maintenance server calls
+    getCapabilities(params){
+        return this.doPut('configuration/capability/list', params);
+    }
+
+    createCapability(params){
+        return this.doPut('configuration/capability/create', params);
+    }
+
+    updateCapability(params){
+        return this.doPut('configuration/capability/update', params);
+    }
+
+    deleteCapability(params){
+        return this.doPut('configuration/capability/delete', params);
+    }
+
+    getSupplierType(params){
+        return this.doPut('configuration/supplierType/list', params);
+    }
+
+    createSupplierType(params){
+        return this.doPut('configuration/supplierType/create', params);
+    }
+
+    updateSupplierType(params){
+        return this.doPut('configuration/supplierType/update', params);
+    }
+
+    deleteSupplierType(params){
+        return this.doPut('configuration/supplierType/delete', params);
+    }
+
+    getSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/list', params);
+    }
+
+    createSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/create', params);
+    }
+
+    updateSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/update', params);
+    }
+
+    deleteSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/delete', params);
+    }
+
+    getQICCodesList(params){
+        return this.doPut('configuration/qicCodes/list', params);
+    }
+
+    createQICCode(params){
+        return this.doPut('configuration/qicCodes/create', params);
+    }
+
+    updateQICCode(params){
+        return this.doPut('configuration/qicCodes/update', params);
+    }
+
+    deleteQICCodes(params){
+        return this.doPut('configuration/qicCodes/delete', params);
+    }
+
+    getSupplierStatusList(params){
+        return this.doPut('configuration/supplierStatus/list', params);
+    }
+
+    createSupplierStatus(params){
+        return this.doPut('configuration/supplierStatus/create', params);
+    }
+
+    updateSupplierStatus(params){
+        return this.doPut('configuration/supplierStatus/update', params);
+    }
+
+    deleteSupplierStatus(params){
+        return this.doPut('configuration/supplierStatus/delete', params);
+    }
+
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

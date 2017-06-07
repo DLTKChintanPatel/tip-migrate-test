@@ -18,7 +18,6 @@ let qualitativeIndicator = angular.module('qualitativeindicator', [
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
-
         $stateProvider
             .state('app.codemaintenance.qualitativeindicator', {
                 url: '/qualitativeindicator',

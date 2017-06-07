@@ -4,6 +4,10 @@
     <script src="./assets/layouts/layout/scripts/layout.min.js"></script>
     <script src="./assets/layouts/layout/scripts/demo.min.js"></script> 
     <script src="./scripts/sortable.js"></script>
+    <script>  
+       
+    </script>
+
 <div>    
     <!-- BEGIN HEADER -->
     <!--Anything you want to be on every page, place it in this file-->
@@ -63,7 +67,7 @@
                             <span class="username username-hide-on-mobile"> Nick </span>
                             <i class="fa fa-angle-down"></i-->
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-default">
+                        <ul class="dropdown-menu dropdown-menu-default multi-level">
                             <li>
                                 <a href="#"> Access Control </a>
                             </li>
@@ -79,6 +83,38 @@
                             <li>
                                 <a ui-sref="communitycodes"> Community Codes </span>
                                 </a>
+                            </li>
+                            <li class="dropdown-submenu pull-left">
+                                <a tabindex="-1" href="#">Administration</a>
+                                <ul class="dropdown-menu">                                    
+                                    <li class="dropdown-submenu pull-left">
+                                        <a href="#">Code Maintenance</a>
+                                        <ul class="dropdown-menu">
+                                            <!--<li><a ng-show="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType != 'N'" ui-sref="app.codemaintenance.capabilitycode">Capability Code</a></li>-->
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                            </li>
+                                            <li ng-class="{'disabled': vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N'}">
+                                                <a ng-click="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType == 'N' || vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-submenu pull-left">
+                                        <a href="#">Set Up</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a ui-sref="app.suppliercategory">Supplier Category</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
                             </li>
                             <li>
                                 <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</span>
@@ -144,7 +180,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a ui-sref="app.codemaintenance.capabilitycode">
+                        <a ui-sref="inspection">
                             <i class="fa fa-search"></i>
                             <span class="title">Source Inspection</span>
                             <!--<span class="arrow"></span>-->

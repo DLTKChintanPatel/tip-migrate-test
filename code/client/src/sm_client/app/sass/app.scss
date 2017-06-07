@@ -1146,7 +1146,7 @@ li [class*=" fa-"], li [class*=" glyphicon-"], li [class*=" icon-"], li [class^=
       top: -6px; }
 
 .page-header.navbar .top-menu .navbar-nav>li.dropdown-user>.dropdown-menu {
-    width: 195px;
+    width: 209px;
 }
 
 .page-header.navbar .top-menu .navbar-nav>li.dropdown .dropdown-menu {
@@ -2601,6 +2601,83 @@ tipadminuidrawer .admin-drawer-container{
     overflow:auto;
 }
 
+//Common for all states
 textarea {
   resize: none;
+}
+
+.uppercase input{
+   text-transform: uppercase;
+}
+
+
+// .dropdown-submenu {
+//     position: relative;
+// }
+
+// #submenu1 {
+//     top: 0;
+//     left: -88%;
+//     margin-top: 14px;
+// }
+
+// #firstSubmenu{
+//     top: 0;
+//     left: -109%;
+//     margin-top: 11px;
+// }
+
+// #secondSubmenu{
+//     top: 0;
+//     left: -96%;
+//     margin-top: 11px;
+// }
+
+
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu>.dropdown-menu {
+    top: 0;
+    right: 100%;
+    margin-top: -6px;
+    margin-left: -1px;
+    -webkit-border-radius: 0 6px 6px 6px;
+    -moz-border-radius: 0 6px 6px;
+    border-radius: 0 6px 6px 6px;
+}
+
+.dropdown-submenu:hover>.dropdown-menu {
+    display: block;
+}
+
+.dropdown-submenu>a:before {
+    display: block;
+    content: " ";
+    float: left;
+    width: 0;
+    height: 0;
+    border-color: transparent;
+    border-style: solid;
+    border-width: 5px 0 5px 5px;
+    border-left-color: #ccc;
+    margin-top: 5px;
+    margin-left: -10px;
+}
+
+.dropdown-submenu:hover>a:after {
+    border-left-color: #fff;
+}
+
+.dropdown-submenu.pull-left {
+    float: left;
+}
+
+.dropdown-submenu.pull-left>.dropdown-menu {
+    left: -100%;
+    margin-left: -80px;
+    -webkit-border-radius: 6px 0 6px 6px;
+    -moz-border-radius: 6px 0 6px 6px;
+    border-radius: 6px 0 6px 6px;
 }

@@ -17,7 +17,6 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         var self = this;
-        this.userData = this.dataService.getUser().getUserData();
         this.activate(self);
         this.params = this.domain.getAuditIdentificationParams();
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
@@ -130,7 +129,7 @@ class AuditResultController extends AuditProcessController {
                         }
                     }
                 });
-            }
+        }
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             if(self.isFirstLoad == true){

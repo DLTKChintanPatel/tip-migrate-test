@@ -7,22 +7,39 @@ class QualitativeIndicatorService
       this.dataService = dataService;
   }
 
+  getQICCodesList(request) {
+      return this.dataService.getQICCodesList(request).then(result => result.data);
+  }
+
+  createQICCode(request) {
+      return this.dataService.createQICCode(request).then(result => result.data);
+  }
+
+  updateQICCode(request) {
+      return this.dataService.updateQICCode(request).then(result => result.data);
+  }
+
+  deleteQICCodes(request) {
+      return this.dataService.deleteQICCodes(request).then(result => result.data);
+  }
 
   getQualitativeIndicatorGridColumns() {
         let columns = [
             {
+              allowEditing: false,
               alignment: 'center',
-              dataField: 'auditType',
+              dataField: 'qicCode',
               caption: 'Qualitative Code'
             },
             {
               alignment: 'center',
-              dataField: 'amSn',
+              dataField: 'qicDesc',
               caption: 'Description'
             },
             {
+              allowEditing: false,
               alignment: 'center',
-              dataField: 'scheduledDate',
+              dataField: 'businessUnit',
               caption: 'Business Unit'
             }
         ];
