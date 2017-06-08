@@ -2560,3 +2560,20 @@ textarea {
   -webkit-border-radius: 6px 0 6px 6px;
   -moz-border-radius: 6px 0 6px 6px;
   border-radius: 6px 0 6px 6px; }
+
+.tabcontent {
+  display: none; }
+
+.correctiveAction-equal-margin {
+  margin: 1.2em 0em; }
+
+.sqm-checkbox {
+  width: 16px;
+  height: 16px; }
+
+.sr-cat-header-fontsize {
+  font-size: 1.2em; }
+
+.sqm-hr {
+  height: 5px;
+  background-color: #D5DADB; }
