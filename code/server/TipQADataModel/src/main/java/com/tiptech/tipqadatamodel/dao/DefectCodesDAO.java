@@ -74,7 +74,7 @@ public class DefectCodesDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnitList);
         
         if("T".equals(snSetup.getUseOperationToDefectRel())){
             query.setParameter("operationCode", operationCode);
