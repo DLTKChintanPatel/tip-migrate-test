@@ -70,8 +70,182 @@
                 </a>
         </li>
     </ul>
-    <div id="general" class="tabcontent">
-        <h3>general</h3>
+    <div id="general" class="tabcontent white-bk" style="padding:20px">
+        <div class="row ">
+            <div class="col-md-4 col-sm-6 col-xs-12">
+                <div>
+                    <p><b>Scale Factor</b></p>
+                    <hr>
+                    <div class="equal-margin">
+                        <label>SR Categoty</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="equal-margin">
+                        <label>SR Categoty</label>
+                        <textarea id="" class="form-control" cols="30" rows="5"></textarea>
+                    </div>
+                    <div class="equal-margin">
+                        <label>User Active or Calender months when processing Blended Ratings</label>
+                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                    </div>
+                    <div class="equal-margin">
+                        <label>Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA,NC)</label>
+                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                    </div>
+                </div>
+                <div>
+                    <p><b>Revision</b></p>
+                    <hr>
+                    <div class="equal-margin">
+                        <label>Version</label>
+                        <input type="text" class="form-control" ng-readonly="true">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Revision By</label>
+                        <input type="text" class="form-control" ng-readonly="true">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Data Revised</label>
+                        <input type="text" class="form-control" ng-readonly="true">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 col-xs-12">
+                <p><b>Bid Calculator</b></p>
+                <hr>
+                <div class="equal-margin">
+                    <label>Evaluate Certification value from Supplier Mater, Part number Certification or Both</label>
+                    <select ng-model="" ng-options="x.model for x in cars"></select>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9">
+                        <p><b>Credit Certification</b></p>
+                        <hr>
+                        <div class="">
+                            <label>Dollar Amount</label>
+                        <input type="text" class="form-control" >
+                        </div>
+                        <div >
+                            <label>Percentage</label>
+                            <input type="text" class="form-control" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-9">
+                        <p><b>Use Rating of</b></p>
+                        <hr>
+                          <label>
+                            <input type="radio" ng-model="" value="" >
+                            Overall 3 Month
+                          </label><br/>
+                          <label>
+                            <input type="radio" ng-model="" value="">
+                            Overall 6 Month
+                          </label><br/>
+                          <label>
+                            <input type="radio" ng-model="" value="">
+                            Overall 12 Month
+                          </label><br/>
+                          <label>
+                            <input type="radio" ng-model="" value="">
+                            Quality 3  Month
+                          </label><br/>
+                          <label>
+                            <input type="radio" ng-model="" value="">
+                            Quality 6 Month
+                          </label><br/>
+                          <label>
+                            <input type="radio" ng-model="" value="">
+                            Quality 12 Month
+                          </label><br/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 col-xs-12">
+                
+                <p><b>Skipt Lot Management</b></p>
+                <hr>
+                <div>
+                    <div >
+                        <label>Category used in Skip Lot Processing</label>
+                        <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                    </div>
+                    <div >
+                        <label>Set/Reset suppliers in category for use</label>
+                        <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                    </div >
+                    <br/>
+                    <label style="margin-right:20px">
+                        <input type="radio" ng-model="vm.test" value="Reset">Reset
+                    </label>
+                    <label>
+                        <input type="radio" ng-model="vm.test" value="Set">Set
+                    </label><br/>
+                    <div class="equal-margin">
+                        <label>Rating required to be eligible for Supplier Skip Lot processing</label>
+                        <input type="text" ng-model="" class="form-control" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-9">
+                        <p><b>Skip Lot Use Rating of</b></p>
+                        <hr>
+                        <label>
+                        <input type="radio" ng-model="" value="" >
+                        Overall 3 Month
+                        </label><br/>
+                        <label>
+                        <input type="radio" ng-model="" value=""  >
+                        Overall 6 Month
+                        </label><br/>
+                        <label>
+                        <input type="radio" ng-model="" value="" >
+                        Overall 12 Month
+                        </label><br/>
+                        <label>
+                        <input type="radio" ng-model="" value="" >
+                        Quality 3  Month
+                        </label><br/>
+                        <label>
+                        <input type="radio" ng-model="" value="" >
+                        Quality 6 Month
+                        </label><br/>
+                        <label>
+                        <input type="radio" ng-model="" value="" >
+                        Quality 12 Month
+                        </label><br/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9">
+                        <p><b>Use Rating of</b></p>
+                        <hr>
+                        <div>   
+
+                        </div>
+                        <label>Skip Lots</label>
+                        <input type="text" ng-model=""  class="form-control">
+                        <div class="equal-margin">
+                            <label>Qualifying Lots Requested</label><br/>
+                            <input type="text" ng-model=""  class="form-control">
+                        </div>
+                        <div >
+                            <label>Override number of days</label><br/>
+                            <input type="text" ng-model=""  class="form-control">
+                        </div>
+                        <div class="equal-margin">
+                            <label>When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts</label>
+                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                            <label>Reset Qual Lots to Zero for supplier's parts</label>
+                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         
     </div>
 
