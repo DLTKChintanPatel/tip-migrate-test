@@ -675,7 +675,7 @@ class NcCreateController extends NonConformanceController {
         }
         //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads. 
         this.getStandardDispGridAndData();
-        this.refreshDefectCodeAndLocationAfterDataLoad();
+       //this.refreshDefectCodeAndLocationAfterDataLoad();
         //JPC 4/10/16 ID#31953 Setup red-border validations. 
         this.setupRedborders();
 
