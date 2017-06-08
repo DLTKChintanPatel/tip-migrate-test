@@ -705,34 +705,35 @@ class NcCreateController extends NonConformanceController {
                     }
                 }
                 this.defectLocationsLoaded = true;
-            });
-            this.getDefectCodes().then(data => {
-                if (data && data.length) {
-                    for (let i = 0; i < data.length; i++) {
-                        this.defectCodes.push(data[i]);
+                //
+                this.getDefectCodes().then(data => {
+                    if (data && data.length) {
+                        for (let i = 0; i < data.length; i++) {
+                            this.defectCodes.push(data[i]);
+                        }
                     }
-                }
-                if (this.defectCodes && this.defectCodes.length > 0) {
-                    if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
-                        let i = 0;
-                        let found = false;
-                        while (i < this.defectCodes.length && !found) {
-                            if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
-                                found = true;
-                                this.defectCode = angular.merge({}, this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                    if (this.defectCodes && this.defectCodes.length > 0) {
+                        if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
+                            let i = 0;
+                            let found = false;
+                            while (i < this.defectCodes.length && !found) {
+                                if (this.defectCodes[i].defectCodes == this.ncLineItem.defectCode) {
+                                    found = true;
+                                    this.defectCode = angular.merge({}, this.defectCodes[i]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                                }
+                                i++;
                             }
-                            i++;
-                        }
-                        if (!found) {
-                            this.defectCode = angular.merge({}, this.defectCodes[0]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                            if (!found) {
+                                this.defectCode = angular.merge({}, this.defectCodes[0]);  //JPC 3/8/16 ID#31954 deep copy so the Defect Code list doesn't get altered.
+                            }
                         }
                     }
-                }
-                this.defectCodesLoaded = true;
+                    this.defectCodesLoaded = true;
 
-                this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+                    this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+                });
+                //
             });
-
         }
     }
 
@@ -765,11 +766,18 @@ class NcCreateController extends NonConformanceController {
     }
 
     getDefectCodes() {
-        $log.info("this.defectLocation.defectLocation", this.defectLocation.defectLocation);
+        
+        let defectLocParam = this.defectLocation.defectLocation;
+        if (angular.isUndefined(defectLocParam) && angular.isDefined(this.ncLineItem) && angular.isDefined(this.ncLineItem.defectLocation) ) {
+            defectLocParam = this.ncLineItem.defectLocation.defectLocation;
+        }
+
+        $log.info("DEFECT LOCATION", defectLocParam);
+
         const ncRequestDTO = {
             "typeCode":this.ncData.ncType,
             "useDefToTypRel": (angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefToTypRel),
-            "defectLocation":this.defectLocation.defectLocation,
+            "defectLocation":defectLocParam,
             "useDefectLocRel":(angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefectLocRel),
             "businessUnit": this.businessUnit,
             "loginId": this.ncData.loginId
