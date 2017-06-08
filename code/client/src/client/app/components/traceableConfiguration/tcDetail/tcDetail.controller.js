@@ -790,10 +790,12 @@ class TcDetailController extends TraceableConfigurationController {
        return rtn;
     }
 
-     populateLowerLevelLotHeatData(llPartNumber, llSerialNumber) {
+     populateLowerLevelLotHeatData(llPartNumber, llSerialNumber, lotCode, heatCode) {
         let qryParms = {};
         qryParms.partNumber = llPartNumber;
         qryParms.serialNumber = llSerialNumber;
+        qryParms.lotCode = lotCode;
+        qryParms.heatCode = heatCode;
         qryParms.businessUnit = this.$stateParams.data.businessUnit;
         qryParms.masterBusinessUnit = this.$stateParams.data.masterBusinessUnit;
         $log.warn('populateLowerLevelLotHeatData:qryParms', qryParms);
@@ -932,7 +934,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
                 if ((e.row.data.llPartNumber && e.row.data.llSerialNumber && e.dataField != "llSerialNumber" && e.dataField != "llPartNumber") &&(e.row.isSelected == true) && (!e.row.data.lotCode || !e.row.data.heatCode) &&( this.businessUnitObject.usePickListCreateConfig != 'T')) {
-                    this.populateLowerLevelLotHeatData(e.row.data.llPartNumber, e.row.data.llSerialNumber)
+                    this.populateLowerLevelLotHeatData(e.row.data.llPartNumber, e.row.data.llSerialNumber, e.row.data.lotCode, e.row.data.heatCode)
                         .then(data => {                         
                             if (data.lotCode && e.row.oldData){
                                 e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
@@ -975,7 +977,7 @@ class TcDetailController extends TraceableConfigurationController {
                     e.newData.heatCode = e.oldData.heatCode;
                 }
                 if ((e.newData.llPartNumber && e.newData.llSerialNumber)  && (!e.newData.lotCode || !e.newData.heatCode) && (this.businessUnitObject.usePickListCreateConfig != 'T')) {
-                    this.populateLowerLevelLotHeatData(e.newData.llPartNumber, e.newData.llSerialNumber)
+                    this.populateLowerLevelLotHeatData(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode, e.newData.heatCode)
                         .then(data => {
                           if (data.lotCode && e.oldData){
                                 e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
