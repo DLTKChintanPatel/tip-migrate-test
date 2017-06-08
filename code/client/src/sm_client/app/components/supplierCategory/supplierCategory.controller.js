@@ -9,6 +9,8 @@ class SupplierCategoryController extends ComponentController {
         $log.info('Suppier category Constructor for[', name, ']');
 
 	}
+
+   
 }
 
 export default SupplierCategoryController;
