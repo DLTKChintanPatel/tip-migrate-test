@@ -305,27 +305,7 @@ class NcCreateController extends NonConformanceController {
                         this.promptForNcType();
                     }
                 });
-                if (!this.fromIP) {  //Codes are already loaded in refresh method after NC generation from IP. 
-                    this.getDefectCodes().then(data => {
-                        if (data && data.length) {
-                            for (let i = 0; i < data.length; i++) {
-                                this.defectCodes.push(data[i]);
-                            }
-                        }
-                        this.defectCode = angular.merge({}, this.defectCodes[0]);
-                        this.defectCodesLoaded = true;
-                    });
 
-                    this.getDefectLocations().then(data => {
-                        if (data && data.length) {
-                            for (let i = 0; i < data.length; i++) {
-                                this.defectLocations.push(data[i]);
-                            }
-                        }
-                        this.defectLocation = this.defectLocations[0];
-                        this.defectLocationsLoaded = true;
-                    });
-                }
             } else {
                 //mwi 6/6/2016 #31965 - populate the ncnumber based on where we have the value    
                 var ncnumber = this.ncParam.ncnumber == null ? this.ipStateData.ncNumber : this.ncParam.ncnumber;
@@ -632,6 +612,7 @@ class NcCreateController extends NonConformanceController {
             }
             this.ncDataLoaded = true;
             this.getStandardDispGridAndData(); //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads.
+            this.refreshDefectCodeAndLocationAfterDataLoad();
             this.setupRedborders();  //JPC 4/10/16 ID#31953 Setup red-border validations.
         });
     }
@@ -653,6 +634,31 @@ class NcCreateController extends NonConformanceController {
         });
     }
 
+    refreshDefectCodeAndLocationAfterDataLoad() {
+        if (!this.fromIP) {  //Codes are already loaded in refresh method after NC generation from IP. 
+            this.getDefectLocations().then(data => {
+                if (data && data.length) {
+                    for (let i = 0; i < data.length; i++) {
+                        this.defectLocations.push(data[i]);
+                    }
+                }
+                this.defectLocation = this.defectLocations[0];
+                this.defectLocationsLoaded = true;
+            });
+            this.getDefectCodes().then(data => {
+                if (data && data.length) {
+                    for (let i = 0; i < data.length; i++) {
+                        this.defectCodes.push(data[i]);
+                    }
+                }
+                this.defectCode = angular.merge({}, this.defectCodes[0]);
+                this.defectCodesLoaded = true;
+            });
+
+
+        }
+    }
+
     refreshViewAfterDataLoad() {
         this.ncLineItem = this.getNCLine('A');
 
@@ -669,12 +675,37 @@ class NcCreateController extends NonConformanceController {
         }
         //JPC 3/8/16 ID#31955 Load standard dispostion data one time when the NC loads. 
         this.getStandardDispGridAndData();
+        this.refreshDefectCodeAndLocationAfterDataLoad();
         //JPC 4/10/16 ID#31953 Setup red-border validations. 
         this.setupRedborders();
 
         if (!this.objectIsEmpty(this.ncLineItem)) {
             this.currentNumber = 0;
             this.letterHighest = this.getHighestNCLine().ncLetter;
+            this.getDefectLocations().then(data => {
+                if (data && data.length) {
+                    for (let i = 0; i < data.length; i++) {
+                        this.defectLocations.push(data[i]);
+                    }
+                }
+                if (this.defectLocations && this.defectLocations.length > 0) {
+                    let found = false;
+                    if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
+                        let i = 0;
+                        while (i < this.defectLocations.length && !found) {
+                            if (this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation) {
+                                found = true;
+                                this.defectLocation = this.defectLocations[i];
+                            }
+                            i++;
+                        }
+                    }
+                    if (!found) {
+                        this.defectLocation = this.defectLocations[0];
+                    }
+                }
+                this.defectLocationsLoaded = true;
+            });
             this.getDefectCodes().then(data => {
                 if (data && data.length) {
                     for (let i = 0; i < data.length; i++) {
@@ -701,30 +732,7 @@ class NcCreateController extends NonConformanceController {
 
                 this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
             });
-            this.getDefectLocations().then(data => {
-                if (data && data.length) {
-                    for (let i = 0; i < data.length; i++) {
-                        this.defectLocations.push(data[i]);
-                    }
-                }
-                if (this.defectLocations && this.defectLocations.length > 0) {
-                    let found = false;
-                    if (this.ncLineItem && !this.objectIsEmpty(this.ncLineItem)) {
-                        let i = 0;
-                        while (i < this.defectLocations.length && !found) {
-                            if (this.defectLocations[i].defectLocation == this.ncLineItem.defectLocation) {
-                                found = true;
-                                this.defectLocation = this.defectLocations[i];
-                            }
-                            i++;
-                        }
-                    }
-                    if (!found) {
-                        this.defectLocation = this.defectLocations[0];
-                    }
-                }
-                this.defectLocationsLoaded = true;
-            });
+
         }
     }
 
@@ -757,11 +765,12 @@ class NcCreateController extends NonConformanceController {
     }
 
     getDefectCodes() {
+        $log.info("this.defectLocation.defectLocation", this.defectLocation.defectLocation);
         const ncRequestDTO = {
             "typeCode":this.ncData.ncType,
-            "useDefToTypRel":this.ncData.ncTypeObject.useDefToTypRel,
+            "useDefToTypRel": (angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefToTypRel),
             "defectLocation":this.defectLocation.defectLocation,
-            "useDefectLocRel":this.ncData.ncTypeObject.useDefectLocRel,
+            "useDefectLocRel":(angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefectLocRel),
             "businessUnit": this.businessUnit,
             "loginId": this.ncData.loginId
         };
@@ -1090,6 +1099,28 @@ class NcCreateController extends NonConformanceController {
             }
         }
         this.defectCode.defLongDesc = defectDesc;
+    }
+
+    updateDefectCodeFromLocationSelect() {
+        $log.info("Defect location is changed");
+        
+        if (this.defectLocation.defectLocation != '' &&
+            angular.isDefined(this.ncData.ncTypeObject) && 
+            this.ncData.ncTypeObject.useDefectLocRel === 'T') {
+            
+            $log.info("Defect location is changed, Use defect code parameter is ON and hence updating defect codes");
+            this.defectCode = {};
+            this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
+            this.getDefectCodes().then(data => {
+                if (data && data.length) {
+                    for (let i = 0; i < data.length; i++) {
+                        this.defectCodes.push(data[i]);
+                    }
+                }
+                this.defectCode = angular.merge({}, this.defectCodes[0]);
+                this.defectCodesLoaded = true;
+            });
+        }
     }
     //JPC 4/10/16 ID#31953 set red-borders on required fields using types/setup parameters and business rules. 
     setupRedborders() {

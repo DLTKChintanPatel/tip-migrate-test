@@ -337,9 +337,12 @@ class NcDispositionManagerController extends NonConformanceController {
 
 
     getDefectCodes() {
+        $log.info("this.ncLineItem.defectLocation", this.ncLineItem.defectLocation);
         const ncRequestDTO = {
             "typeCode": this.ncData.ncType,
-            "useDefToTypRel": this.ncData.ncTypeObject.useDefToTypRel,
+            "useDefToTypRel": (angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefToTypRel),
+            "defectLocation":this.ncLineItem.defectLocation,
+            "useDefectLocRel":(angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefectLocRel),
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId
         };

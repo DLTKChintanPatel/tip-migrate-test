@@ -102,7 +102,7 @@
                     <div class="form-group">
                         <label class="control-label text-right" ng-class="{'invalid-label': vm.validations.defectLocation.invalid}">Defect Location</label>
                         <select id="defectLocation" class="form-control input-sm" style="width: 435px;" ng-class="{'required-field': vm.validations.defectLocation.required}" 
-                            ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.defectLocation.tooltip}}"></select>
+                            ng-model="vm.defectLocation" ng-options="n.defectLocation for n in vm.defectLocations" ng-change="vm.updateDefectCodeFromLocationSelect()" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.defectLocation.tooltip}}"></select>
                     </div>
                 </div>
             </div>
