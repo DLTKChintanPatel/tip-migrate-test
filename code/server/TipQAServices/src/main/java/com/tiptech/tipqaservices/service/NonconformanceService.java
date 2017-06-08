@@ -1503,8 +1503,8 @@ public class NonconformanceService {
         String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
         List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesNC(
                 aRequest.getTypeCode(), 
-                aRequest.getUseDefToTypRel(),
                 aRequest.getDefectLocation(),
+                aRequest.getUseDefToTypRel(),
                 aRequest.getUseDefectLocRel(),
                 aRequest.getBusinessUnit(), 
                 parentBusinessUnit);
