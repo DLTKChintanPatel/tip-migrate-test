@@ -134,7 +134,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
                 highestLetter = ncLetter.getNcLetter();
             }
             if (highestLetter.compareTo(ncLetter.getNcLetter()) == 0) {
-                if (highestNumber.compareTo(ncLetter.getLineNumber().toString()) < 0){
+                if (ncLetter.getLineNumber() != null && highestNumber.compareTo(ncLetter.getLineNumber().toString()) < 0){
                     highestNumber = ncLetter.getLineNumber().toString();
                 }
             }     

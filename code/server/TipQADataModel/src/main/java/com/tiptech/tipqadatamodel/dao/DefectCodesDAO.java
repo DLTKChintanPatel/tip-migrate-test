@@ -105,7 +105,7 @@ public class DefectCodesDAO {
             sql.append("     WHERE NC_TYPE = :typeCode \n");
             sql.append("     AND BUSINESS_UNIT in (:businessUnitList))  \n");
         }
-        if ("T".equals(useDefLocRel)) {
+        if ("T".equals(useDefLocRel) && defectLocation != null && !defectLocation.isEmpty()) {
             sql.append(" AND DEFECT_CODE IN (  \n");
             sql.append("     SELECT DEFECT_CODE   \n");
             sql.append("     FROM G_DEFECT_LOC_REL   \n");
@@ -122,7 +122,7 @@ public class DefectCodesDAO {
         if ("T".equals(useDefToTypRel)) {
             query.setParameter("typeCode", typeCode);
         }
-        if ("T".equals(useDefLocRel)) {
+        if ("T".equals(useDefLocRel) && defectLocation != null && !defectLocation.isEmpty()) {
             query.setParameter("defectLocation", defectLocation);
         }
 

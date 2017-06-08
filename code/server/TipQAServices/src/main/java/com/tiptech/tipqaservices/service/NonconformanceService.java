@@ -71,9 +71,11 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1503,8 +1505,8 @@ public class NonconformanceService {
         String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
         List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesNC(
                 aRequest.getTypeCode(), 
-                aRequest.getUseDefToTypRel(),
                 aRequest.getDefectLocation(),
+                aRequest.getUseDefToTypRel(),
                 aRequest.getUseDefectLocRel(),
                 aRequest.getBusinessUnit(), 
                 parentBusinessUnit);
@@ -1515,7 +1517,17 @@ public class NonconformanceService {
             BeanUtils.copyProperties(defectCode, dto, PropertyHelper.getNullPropertyNames(defectCode));
             response.add(dto);
         }
-
+        
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof DefectCodeResponseDTO) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof DefectCodeResponseDTO) : "Unsupported Comparison";
+                DefectCodeResponseDTO obj1 = (DefectCodeResponseDTO) o1;
+                DefectCodeResponseDTO obj2 = (DefectCodeResponseDTO) o2;
+                return obj1.getDefectCodes().compareTo(obj2.getDefectCodes());
+            }
+        });
         return response;
     }
 
@@ -1535,8 +1547,17 @@ public class NonconformanceService {
            BeanUtils.copyProperties(dispositionCode, dto, PropertyHelper.getNullPropertyNames(dispositionCode));
            response.add(dto);
        }
-
-       return response;
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof DispositionCodeResponseDTO) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof DispositionCodeResponseDTO) : "Unsupported Comparison";
+                DispositionCodeResponseDTO obj1 = (DispositionCodeResponseDTO) o1;
+                DispositionCodeResponseDTO obj2 = (DispositionCodeResponseDTO) o2;
+                return obj1.getDisCode().compareTo(obj2.getDisCode());
+            }
+        });
+        return response;
     }
 
     public List<DefectLocationResponseDTO> getNcDefectLocations(SimpleCodeRequestDTO aRequest) {
@@ -1555,6 +1576,17 @@ public class NonconformanceService {
            BeanUtils.copyProperties(defectLocation, dto, PropertyHelper.getNullPropertyNames(defectLocation));
            response.add(dto);
        }
+        
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof DefectLocationResponseDTO) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof DefectLocationResponseDTO) : "Unsupported Comparison";
+                DefectLocationResponseDTO obj1 = (DefectLocationResponseDTO) o1;
+                DefectLocationResponseDTO obj2 = (DefectLocationResponseDTO) o2;
+                return obj1.getDefectLocation().compareTo(obj2.getDefectLocation());
+            }
+        });
 
         return response;
     }
@@ -1798,6 +1830,17 @@ public class NonconformanceService {
             dto.setNcTypeDesc(ncTypeCode.getTypeDesc());
             response.add(dto);
         }
+        
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof NcTypeResponseDTO) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof NcTypeResponseDTO) : "Unsupported Comparison";
+                NcTypeResponseDTO obj1 = (NcTypeResponseDTO) o1;
+                NcTypeResponseDTO obj2 = (NcTypeResponseDTO) o2;
+                return obj1.getNcTypeCode().compareTo(obj2.getNcTypeCode());
+            }
+        });
 
         return response;
     }
