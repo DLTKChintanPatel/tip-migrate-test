@@ -107,7 +107,7 @@ public class TestInspectService {
         if(isNull(responseDTO.getSnSetup()) || isNull(responseDTO.getOperation()) || isNull(responseDTO.getgWorkOrders())){
             throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
         }
-        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode()));
+        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode(), requestDTO.getMasterBusinessUnit()));
         
         if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
             GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());

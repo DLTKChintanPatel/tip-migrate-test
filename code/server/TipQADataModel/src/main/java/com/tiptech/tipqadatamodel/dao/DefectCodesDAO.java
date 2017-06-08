@@ -7,7 +7,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -34,7 +36,9 @@ public class DefectCodesDAO {
 
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
+        if (masterBusinessUnit != null && !masterBusinessUnit.isEmpty()) {
+            businessUnitList.add(masterBusinessUnit);
+        }
 
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -50,21 +54,28 @@ public class DefectCodesDAO {
         return (GDefectCodes) cr.uniqueResult();
     }
     
-    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode){
+    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode, String masterBusinessUnit){
         StringBuilder sql = new StringBuilder(256);
         sql.append("SELECT * FROM G_DEFECT_CODES \n");
-        sql.append("WHERE BUSINESS_UNIT = :businessUnit and APPLIES_TO_SN = 'T'\n");
+        sql.append("WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T'\n");
         if("T".equals(snSetup.getUseOperationToDefectRel())){
                 sql.append(" AND DEFECT_CODE IN (  \n");
                 sql.append("     SELECT DEFECTCODE   \n");
                 sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
                 sql.append("     WHERE OPERATION_CODE = :operationCode\n");
-                sql.append("       AND BUSINESS_UNIT = :businessUnit)  \n");            
+                sql.append("       AND BUSINESS_UNIT IN (:businessUnitList))  \n");            
         }
 
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(snSetup.getBusinessUnit());
+        if (masterBusinessUnit != null && !masterBusinessUnit.isEmpty()) {
+            businessUnitList.add(masterBusinessUnit);
+        }
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", snSetup.getBusinessUnit());
+        query.setParameter("businessUnitList", businessUnitList);
+        
         if("T".equals(snSetup.getUseOperationToDefectRel())){
             query.setParameter("operationCode", operationCode);
         } 
@@ -74,6 +85,16 @@ public class DefectCodesDAO {
             response.add(new GDefectCodes(row));
         }
         
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof GDefectCodes) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof GDefectCodes) : "Unsupported Comparison";
+                GDefectCodes obj1 = (GDefectCodes) o1;
+                GDefectCodes obj2 = (GDefectCodes) o2;
+                return obj1.getDefectCode().compareTo(obj2.getDefectCode());
+            }
+        });
         return response;
     }
     
@@ -117,7 +138,9 @@ public class DefectCodesDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(aBusinessUnit);
-        businessUnitList.add(aParentBusinessUnit);
+        if (aParentBusinessUnit != null && !aParentBusinessUnit.isEmpty()) {
+            businessUnitList.add(aParentBusinessUnit);
+        }
         query.setParameterList("businessUnitList", businessUnitList);
         if ("T".equals(useDefToTypRel)) {
             query.setParameter("typeCode", typeCode);
