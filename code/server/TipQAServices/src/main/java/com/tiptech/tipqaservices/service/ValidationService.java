@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -1218,7 +1219,7 @@ public class ValidationService {
              * the trace by heat code flag turned ON and the heat code in the
              * request object is NULL.
              */
-            if (isTracedByHeatCode && heatCodeInReqDTO == null) {
+            if (isTracedByHeatCode && StringHelper.isNullorEmpty(heatCodeInReqDTO)) {
                 
                 autoPopulateHeatCodeInformationInResponseDTO(partNumber, serialNumber, businessUnit, mostRecentlyCompletedReceipt, responseDTO);
                 if (responseDTO.getHeatCode() == null) {
@@ -1231,7 +1232,7 @@ public class ValidationService {
              * lot code flag turned ON and the request object does not have lot
              * code populated.
              */
-            if (isTracedByLotCode && lotCodeInReqDTO == null) {
+            if (isTracedByLotCode && StringHelper.isNullorEmpty(lotCodeInReqDTO)) {
                 
                 ResultAndMessage resultAndMessage = autoPopulateLotCodeInformationInResponseDTO(
                         partNumber, serialNumber, businessUnit,
