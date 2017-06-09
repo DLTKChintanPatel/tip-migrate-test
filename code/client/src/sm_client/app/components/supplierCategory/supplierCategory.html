@@ -218,8 +218,8 @@
                         <label>Use Rating of</label>
                         <hr class="sqm-hr">
                         <div>   
-                            <label>Skip Lots</label>
-                            <input type="text" ng-model=""  class="form-control">
+                        <label>Skip Lots</label>
+                        <input type="text" ng-model=""  class="form-control">
                         </div>
                         <div class="equal-margin">
                             <label>Qualifying Lots Requested</label><br/>
@@ -242,38 +242,136 @@
 
     </div>
 
-    <div id="correctiveAction" class="tabcontent white-bk" >
-        <div class="container">           
+    <div id="correctiveAction" class="tabcontent white-bk">          
             <div class="row">
                 <div class="col-sm-6 col-md-6">
-                    <div class="correctiveAction-equal-margin">
+                    <div class="equal-margin">
                         <b class="sr-cat-header-fontsize">Corrective Action Points</b>
                          <hr class="sqm-hr">
                     </div>
-                    <div class="correctiveAction-equal-margin">
+                    <div class="equal-margin">
                         <label>Points to be Subtracted for Each Corrective Action Generated</label>
                         <input type ="text" class="form-control">
                     </div>
-                    <div class="correctiveAction-equal-margin">
+                    <div class="equal-margin">
                         <label>Points to be Subtracted for Each Late Response to a Corrective</label>
                         <input type="text"  class="form-control">
                     </div>
-                    <div class="correctiveAction-equal-margin">
+                    <div class="equal-margin">
                         <label>Points to be Subtracted for Each Late Action on a Corrective Action</label>
                         <input type="text" class="form-control">
                     </div>
-                    <div class="correctiveAction-equal-margin">
+                    <div class="equal-margin">
                         <label>Include Late Task Planning Tasks When Action Due Points are Being Subtracted</label>
                         <input type="checkbox" style="float:right" class="sqm-checkbox">
                     </div>
                 </div>
             </div>
-        </div>
     </div>
 
-    <div id="receiving" class="tabcontent white-bk" >
-        <h3>Receiving</h3>
-       
+    <div id="receiving" class="tabcontent white-bk">           
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-5 col-md-5">
+                        <div class="equal-margin">
+                            <b class="sr-cat-header-fontsize">Scale Factor</b> 
+                            <hr class="sqm-hr">
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 col-md-4">
+                                <label>Rate Method</label>
+                                <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            </div>
+                             <div class="col-sm-8 col-md-8">
+                                <label>Allow Receivers with Purchase Type(s)</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div style="float:right" class="equal-margin">
+                            <label>Base Quality Ratings on Received Date &nbsp</label>
+                            <input type="checkbox" style="float:right" class="sqm-checkbox">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                 <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Date Type</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                <div>
+                                    <input type="checkbox" class="sqm-checkbox">                                  
+                                    <label>Date Scheduled</label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Date Originally Promised</label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Date MRP Needed</label>
+                                </div>
+                                <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Quality Weighting</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                 <div class="equal-margin">
+                                    <label>Pieces</label>
+                                    <input type="text" class="form-control">
+                                 </div>
+                                 <div class="equal-margin">
+                                    <label>Lots</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                  <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                <div> 
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Ignore Blank Dates</label>
+                                </div>
+                                 <div>  
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Treat Blank Dates as on Time</label>
+                                </div>
+                                <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                <div class="equal-margin">
+                                    <label>Pieces</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="equal-margin">
+                                    <label>Lots</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>    
+                    </div>
+                    <div class="col-sm-7 col-md-7">
+                        <div class="equal-margin">
+                            <b class="sr-cat-header-fontsize">Delivery Window</b>
+                            <hr class="sqm-hr">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div>
+                                    <label>Allowable days Early</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div> 
+                            <div class="col-sm-6 col-md-6">
+                                <div>
+                                    <label>Allowable Late</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                           </div> 
+                    </div>      
+                    </div>
+                </div>
+            </div>         
     </div>
     
     <div id="nonconformance" class="tabcontent white-bk" style="padding:20px">
@@ -284,7 +382,7 @@
                 <div>
                     <label>Use NC Disposition SCale Factors</label>
                     <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
-                </div>
+    </div>
                 <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
             </div>
             <div class="col-md-7 col-sm-12">  
@@ -310,7 +408,7 @@
                 <div>
                     <label>Receiving Delivery Rating Weight</label>
                     <input type="text" class="form-control custom-input-size">
-                </div>
+    </div>
                 <div class="equal-margin">
                     <label>PO Line Delivery Rating Weight</label>
                     <input type="text" class="form-control custom-input-size">

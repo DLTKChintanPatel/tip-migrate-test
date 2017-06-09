@@ -2686,8 +2686,9 @@ textarea {
     display: none;
 }
 
-.correctiveAction-equal-margin {
-    margin: 1.2em 0em;
+//supplierCategory.html
+#correctiveAction .equal-margin {
+    margin: 1.2em 0em !important;
 }
 
 .sqm-checkbox {
@@ -2721,6 +2722,10 @@ textarea {
 
 #blendedRating .custom-input-size{
   width: 67% !important;
+}
+
+#receiving .equal-margin{
+ margin: 1.2em 0em !important;
 }
 
 #validation .equal-margin{
