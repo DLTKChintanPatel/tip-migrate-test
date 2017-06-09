@@ -56,8 +56,8 @@ public class DefectCodesDAO {
     
     public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode, String masterBusinessUnit){
         StringBuilder sql = new StringBuilder(256);
-        sql.append("SELECT * FROM G_DEFECT_CODES \n");
-        sql.append("WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T'\n");
+        sql.append(" SELECT * FROM G_DEFECT_CODES \n");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T' \n");
         if("T".equals(snSetup.getUseOperationToDefectRel())){
                 sql.append(" AND DEFECT_CODE IN (  \n");
                 sql.append("     SELECT DEFECTCODE   \n");
