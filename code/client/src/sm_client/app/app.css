@@ -2564,8 +2564,9 @@ textarea {
 .tabcontent {
   display: none; }
 
-.correctiveAction-equal-margin {
-  margin: 1.2em 0em; }
+#correctiveAction .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
 
 .sqm-checkbox {
   width: 16px;
@@ -2582,5 +2583,40 @@ textarea {
   margin-top: 10px !important;
   margin-bottom: 10px !important; }
 
-#general .paddings {
-  padding: 20px !important; }
+#nonconformance .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#blendedRating .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#blendedRating .custom-input-size {
+  width: 67% !important; }
+
+#receiving .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#validation .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+.no-bullets {
+  list-style: none; }
+
+#reporting .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#po .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#comments .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#list .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
