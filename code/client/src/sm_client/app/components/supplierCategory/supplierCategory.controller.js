@@ -31,6 +31,14 @@ class SupplierCategoryController extends ComponentController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.receivingGridContainer = 'receivingGridContainer';
+        this.receivingGridConfig = this.getReceivingScaleFactorsGridConfig();
+        this.receivingGridCanEdit = true;
+        this.loadReceivingScaleFactorsGrid();
+        this.poGridContainer = 'poGridContainer';
+        this.poGridConfig = this.getPoScaleFactorsGridConfig();
+        this.poGridCanEdit = true;
+        this.loadPoScaleFactorsGrid();
 	}
 
     ncGetGridConfig(){
@@ -229,6 +237,204 @@ class SupplierCategoryController extends ComponentController {
 
     loadListGrid(){
         this.listData = [];
+    }
+
+    getReceivingScaleFactorsGridConfig(){
+        let receivingGridConfig = new GridController().getGridDefaultConfig();
+        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns();
+        receivingGridConfig['editing'] =  {
+            mode: 'row'
+        }
+        receivingGridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',  
+            'editing.allowDeleting': 'vm.gridcanedit', 
+            'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        receivingGridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }
+        receivingGridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+        }
+        receivingGridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        receivingGridConfig['onEditorPreparing'] = (e) => {
+            $log.info('onEditorPreparing',e);
+            // if (e.parentType == 'dataRow' && e.dataField == 'vendorTypeDesc') {
+            //     e.editorOptions.maxLength = 50;
+            // }
+            // if (e.parentType == 'dataRow' && e.dataField == 'vendorType') {
+            //     e.editorOptions.maxLength = 25;
+            //     e.editorElement.addClass("uppercase"); 
+            // }
+        }
+        receivingGridConfig['onEditingStart'] = (e) => {
+            $log.info('onEditingStart',e);
+            // e.component.columnOption("vendorType", "allowEditing", false);
+            // if(e.data.businessUnit != this.userData.businessUnit){
+            //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
+            //     angular.element('#warningMess').modal('show');
+            //     e.cancel = true; 
+            // }
+        }
+        receivingGridConfig['onRowUpdated'] = (e) => {
+            // this.saveRow(e.key);
+            $log.info('onRowUpdated', e);
+        }
+        receivingGridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowUpdated', e);
+            // if(e.data.businessUnit != this.userData.businessUnit){
+            //     e.cancel = true; 
+            //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
+            //     angular.element('#warningMess').modal('show');
+            // }else{
+            //     let defer = $.Deferred();
+            //     this.deleteRow(e.data, defer);
+            //     e.cancel = defer.promise();
+            // }
+        }
+        receivingGridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+        }  
+        receivingGridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+            // e.data.businessUnit = this.userData.businessUnit;
+            // e.component.columnOption("vendorType", "allowEditing", true);
+            // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
+        }
+        receivingGridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            // if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
+            //     e.data.vendorType = angular.uppercase(e.data.vendorType);
+            // }
+            // if(e.data.vendorType){
+            //     let defer = $.Deferred();
+            //     this.insertRow(e.data, defer);
+            //     e.cancel = defer.promise();
+            // }else{
+            //     this.warningMessage = 'Supplier Type code can not be left blank.';
+            //     angular.element('#warningMess').modal('show'); 
+            //     e.cancel = true;
+            // }
+        }
+        receivingGridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            // var dataGrid = getGridInstance(this.receivingGridContainer);
+            // var selectedRows = dataGrid.getSelectedRowsData();
+            // let selectedRow = selectedRows[0];
+            // let selectedRowIndex = this.supplierTypeListGridData.indexOf(selectedRow);
+            // if(selectedRowIndex != -1){
+            //     this.supplierTypeListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+            //     this.supplierTypeListGridData.splice(this.supplierTypeListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
+            // }
+        }
+
+        return receivingGridConfig;   
+    }
+
+    loadReceivingScaleFactorsGrid(){
+        this.receivingScaleFactorsData = []
+    }
+
+    getPoScaleFactorsGridConfig(){
+        let poGridConfig = new GridController().getGridDefaultConfig();
+        poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns();
+        poGridConfig['editing'] =  {
+            mode: 'row'
+        }
+        poGridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',  
+            'editing.allowDeleting': 'vm.gridcanedit', 
+            'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        poGridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }
+        poGridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+        }
+        poGridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        poGridConfig['onEditorPreparing'] = (e) => {
+            $log.info('onEditorPreparing',e);
+            // if (e.parentType == 'dataRow' && e.dataField == 'vendorTypeDesc') {
+            //     e.editorOptions.maxLength = 50;
+            // }
+            // if (e.parentType == 'dataRow' && e.dataField == 'vendorType') {
+            //     e.editorOptions.maxLength = 25;
+            //     e.editorElement.addClass("uppercase"); 
+            // }
+        }
+        poGridConfig['onEditingStart'] = (e) => {
+            $log.info('onEditingStart',e);
+            // e.component.columnOption("vendorType", "allowEditing", false);
+            // if(e.data.businessUnit != this.userData.businessUnit){
+            //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
+            //     angular.element('#warningMess').modal('show');
+            //     e.cancel = true; 
+            // }
+        }
+        poGridConfig['onRowUpdated'] = (e) => {
+            // this.saveRow(e.key);
+            $log.info('onRowUpdated', e);
+        }
+        poGridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowUpdated', e);
+            // if(e.data.businessUnit != this.userData.businessUnit){
+            //     e.cancel = true; 
+            //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
+            //     angular.element('#warningMess').modal('show');
+            // }else{
+            //     let defer = $.Deferred();
+            //     this.deleteRow(e.data, defer);
+            //     e.cancel = defer.promise();
+            // }
+        }
+        poGridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+        }  
+        poGridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+            // e.data.businessUnit = this.userData.businessUnit;
+            // e.component.columnOption("vendorType", "allowEditing", true);
+            // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
+        }
+        poGridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            // if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
+            //     e.data.vendorType = angular.uppercase(e.data.vendorType);
+            // }
+            // if(e.data.vendorType){
+            //     let defer = $.Deferred();
+            //     this.insertRow(e.data, defer);
+            //     e.cancel = defer.promise();
+            // }else{
+            //     this.warningMessage = 'Supplier Type code can not be left blank.';
+            //     angular.element('#warningMess').modal('show'); 
+            //     e.cancel = true;
+            // }
+        }
+        poGridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            // var dataGrid = getGridInstance(this.poGridContainer);
+            // var selectedRows = dataGrid.getSelectedRowsData();
+            // let selectedRow = selectedRows[0];
+            // let selectedRowIndex = this.supplierTypeListGridData.indexOf(selectedRow);
+            // if(selectedRowIndex != -1){
+            //     this.supplierTypeListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+            //     this.supplierTypeListGridData.splice(this.supplierTypeListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
+            // }
+        }
+
+        return poGridConfig;   
+    }
+
+    loadPoScaleFactorsGrid(){
+        this.poScaleFactorsData = []
     }
 }
 

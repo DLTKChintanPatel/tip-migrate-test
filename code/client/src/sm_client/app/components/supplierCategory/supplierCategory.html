@@ -368,7 +368,17 @@
                                     <input type="text" class="form-control">
                                 </div>
                            </div> 
-                    </div>      
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-1 col-md-3"> </div>
+                        <div class="col-sm-11 col-md-9">
+                            <div class="equal-margin">
+                                <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                <hr class="sqm-hr">
+                            </div>
+                        <tipgrid gridcontainer="vm.receivingGridContainer" gridconfig="vm.receivingGridConfig" results="vm.receivingScaleFactorsData" gridcanedit="vm.receivingGridCanEdit"></tipgrid>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>         
@@ -408,7 +418,7 @@
                 <div>
                     <label>Receiving Delivery Rating Weight</label>
                     <input type="text" class="form-control custom-input-size">
-    </div>
+                </div>
                 <div class="equal-margin">
                     <label>PO Line Delivery Rating Weight</label>
                     <input type="text" class="form-control custom-input-size">
@@ -559,14 +569,136 @@
         </div>
     </div>
 
-    <div id="po" class="tabcontent">
-        <h3>po</h3>
-
+  <div id="po" class="tabcontent white-bk">           
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-5 col-md-5">
+                        <div class="equal-margin">
+                            <b class="sr-cat-header-fontsize">Scale Factor</b> 
+                            <hr class="sqm-hr">
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 col-md-4">
+                                <label>Rate Method</label>
+                                <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            </div>
+                             <div class="col-sm-8 col-md-8">
+                                <label>Allow Receivers with Purchase Type(s)</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                 <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Date Type</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                <div>
+                                    <input type="checkbox" class="sqm-checkbox">                                  
+                                    <label>Date Scheduled</label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Date Originally Promised</label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Date MRP Needed</label>
+                                </div>
+                                <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Quality Weighting</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                 <div class="equal-margin">
+                                    <label>Pieces</label>
+                                    <input type="text" class="form-control">
+                                 </div>
+                                 <div class="equal-margin">
+                                    <label>Lots</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                  <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                <div> 
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Ignore Blank Dates</label>
+                                </div>
+                                 <div>  
+                                    <input type="checkbox" class="sqm-checkbox">
+                                    <label>Treat Blank Dates as on Time</label>
+                                </div>
+                                <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
+                                    <hr class="sqm-hr">
+                                </div>
+                                <div class="equal-margin">
+                                    <label>Pieces</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="equal-margin">
+                                    <label>Lots</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>    
+                    </div>
+                    <div class="col-sm-7 col-md-7">
+                        <div class="equal-margin">
+                            <b class="sr-cat-header-fontsize">Delivery Window</b>
+                            <hr class="sqm-hr">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div>
+                                    <label>Allowable days Early</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div> 
+                            <div class="col-sm-6 col-md-6">
+                                <div>
+                                    <label>Allowable Late</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                           </div> 
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-1 col-md-3"> </div>
+                        <div class="col-sm-11 col-md-9">
+                            <div class="equal-margin">
+                                <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                <hr class="sqm-hr">
+                            </div>
+                        <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>         
     </div>
 
-    <div id="qualitative" class="tabcontent">
-        <h3>qualitative</h3>
-
+    <div id="qualitative" class="tabcontent white-bk">
+        <div class="row">
+          <div class="col-sm-6 col-md-6">
+                <div class="equal-margin">
+                    <b class="sr-cat-header-fontsize">Qualitative Analysis Setup</b>
+                    <hr class="sqm-hr">
+                </div>
+                <div class="row">
+                    <div class="col-sm-1 col-md-2"></div>
+                    <div class="col-sm-11 col-md-10">
+                        <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                    </div>
+                </div>
+                <div style="float:right" class="equal-margin">
+                        <label>Total</label>
+                        <input type="text" class="form-control" ng-readonly="true">
+                </div>
+         </div>
+        </div>
     </div>
 
     <div id="comments" class="tabcontent white-bk" style="padding:20px">
