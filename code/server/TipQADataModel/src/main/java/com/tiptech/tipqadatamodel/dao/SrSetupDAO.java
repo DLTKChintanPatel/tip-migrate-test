@@ -6,12 +6,20 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrDelScale;
+import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import java.util.List;
+import org.apache.commons.lang.ArrayUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,4 +39,81 @@ public class SrSetupDAO {
         List<SrSetup> srCategories = cr.list();
         return srCategories;
     }
+    
+    public SrSetup getActiveCategory(String categoryName, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrSetup.class);
+        cr.add(Restrictions.eq("srCategory", categoryName));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        SrSetup srCategories = (SrSetup) cr.uniqueResult();
+        return srCategories;
+    }
+    
+    public List<SrSetupHist> getCategoryHistory(String srCategory, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrSetupHist.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<SrSetupHist> srCategoryHist = cr.list();
+        return srCategoryHist;
+    }
+    
+    public SrSetupHist getMostRecentInactivCategory(String categoryName, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrSetupHist.class);
+        Projection proj = Projections.max("srCategoryRev");
+        maxRevisionQuery.add(Restrictions.eq("srCategory", categoryName));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));      
+        maxRevisionQuery.setProjection(proj);      
+        
+        Criteria cr = session.createCriteria(SrSetupHist.class);
+        cr.add(Restrictions.eq("srCategory", categoryName));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Subqueries.propertyEq("srCategoryRev", maxRevisionQuery));
+        
+        SrSetupHist srCategory = (SrSetupHist) cr.uniqueResult();
+        return srCategory;
+    }
+    
+    public List<SrDelScale> getRecDeliveryScale(String srCategory, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrDelScale.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<SrDelScale> recDelScale = cr.list();
+        return recDelScale;
+    }
+    
+    public List<SrNcScale> getNcScale(String srCategory, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrNcScale.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<SrNcScale> ncScale = cr.list();
+        return ncScale;
+    }
+    
+    //TODO: Uncomment after SR_PO_SCALE table has creted
+    /**public List<SrPoScale> getPoScale(String srCategory, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPoScale.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<SrPoScale> poScale = cr.list();
+        return poScale;
+    }**/
+    
+    //TODO: Uncomment after SR_QCI_WEIGHTS table has creted
+    /**public List<SrQciWeights> getPoScale(String srCategory, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQciScale.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<SrQciScale> qciWeights = cr.list();
+        return qciWeights;
+    }**/
 }

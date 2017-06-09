@@ -7,8 +7,11 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierCategoryService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,6 +40,33 @@ public class SupplierCategoryController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    } 
+    
+    @RequestMapping(value = "/configuration/suppliercategory/get", method = RequestMethod.PUT)
+    public SrCategoryResponseDTO getSupplierCategoryList(@RequestBody SrCategoryRequestDTO request){
+        SrCategoryResponseDTO response;
+        try {
+            response = supplierCategoryService.getSupplierCategory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrCategoryResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }    
-
+    
+    @RequestMapping(value = "/configuration/suppliercategory/getduplicatecategory", method = RequestMethod.PUT)
+    public DuplicateSrCategoryResponseDTO checkForDuplicateSrCategory(@RequestBody SrCategoryRequestDTO request){
+        DuplicateSrCategoryResponseDTO response;
+        try {
+            response = supplierCategoryService.isCategoryAlreadyExist(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DuplicateSrCategoryResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    } 
 }

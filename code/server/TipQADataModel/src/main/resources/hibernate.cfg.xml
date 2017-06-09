@@ -125,5 +125,8 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSurvey.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrQICCodes.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrSetup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrSetupHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrDelScale.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrNcScale.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
