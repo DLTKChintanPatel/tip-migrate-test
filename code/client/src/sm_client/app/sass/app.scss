@@ -2709,6 +2709,16 @@ textarea {
   margin-bottom: 10px !important;
 }
 
-#general .paddings{
-  padding: 20px !important;
+#nonconformance .equal-margin{
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+#blendedRating .equal-margin{
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+#blendedRating .custom-input-size{
+  width: 67% !important;
 }
