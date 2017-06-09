@@ -45,12 +45,12 @@
         </li>
         <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
             <a id="tab_9" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    PO
+                    Qualitative
                 </a>
         </li>
         <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'comments')">
             <a id="tab_10" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Qualitative
+                    Comments
                 </a>
         </li>
         <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'history')">
@@ -382,8 +382,8 @@
                 <div>
                     <label>Use NC Disposition SCale Factors</label>
                     <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
-    </div>
-                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                </div>
+                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.ncGridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
             </div>
             <div class="col-md-7 col-sm-12">  
                 <label class="sr-cat-header-fontsize">NonConformance Weight</label>
@@ -569,8 +569,20 @@
 
     </div>
 
-    <div id="comments" class="tabcontent">
-        <h3>comments</h3>
+    <div id="comments" class="tabcontent white-bk" style="padding:20px">
+        
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <label>Comments</label>
+            <textarea id="" class="form-control" rows="6" placeholder="Enter Comments"></textarea>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-md-7 col-sm-12" style="height:58px;">
+                <label>Attachement Bar</label>
+                <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
+            </div>
+	    </div>
 
     </div>
 
@@ -579,8 +591,15 @@
 
     </div>
 
-    <div id="list" class="tabcontent">
-        <h3>list</h3>
+    <div id="list" class="tabcontent white-bk" style="padding:20px">
+        
+            <button class="btn btn-default btn-md" style="float:right;margin: 20px 0">Save Configuration</button>
+        
+        <div class="row" class="equal-margin">   
+            <div class="col-md-12 col-sm-12">
+                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.listGridConfig" results="vm.listData" gridcanedit="vm.gridCanEdit"></tipgrid>
 
+            </div>
+        </div>
     </div>
 </div>

@@ -25,6 +25,38 @@ class SupplierCategoryService {
         ];
         return columns;
     }
+
+    getListGridColumns(){
+         let columns = [
+            {
+                
+                alignment: 'center',
+                dataField: 'vendorType',
+                caption: 'SR Category'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'vendorTypeDesc',
+                caption: 'Description'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'vendorTypeDesc',
+                caption: 'Revision'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'vendorTypeDesc',
+                caption: 'Revised By'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'vendorTypeDesc',
+                caption: 'Date Revised'
+            }
+        ];
+        return columns;
+    }
    
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
