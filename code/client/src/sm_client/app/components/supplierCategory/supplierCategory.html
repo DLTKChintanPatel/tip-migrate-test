@@ -33,28 +33,33 @@
                     Validation
                 </a>
         </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'po')">
+        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'reporting')">
             <a id="tab_7" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
                     Reporting 
                 </a>
         </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
+        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'po')">
             <a id="tab_8" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                    PO 
+                </a>
+        </li>
+        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
+            <a id="tab_9" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
                     PO
                 </a>
         </li>
         <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'comments')">
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+            <a id="tab_10" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
                     Qualitative
                 </a>
         </li>
         <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'history')">
-            <a id="tab_10" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+            <a id="tab_11" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
                     History
                 </a>
         </li>
         <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'list')">
-            <a id="tab_11" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+            <a id="tab_12" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
                     List
                 </a>
         </li>
@@ -70,7 +75,7 @@
                         <input type="text" class="form-control">
                     </div>
                     <div class="equal-margin">
-                        <label>SR Categoty</label>
+                        <label>Description</label>
                         <textarea id="" class="form-control" cols="30" rows="5"></textarea>
                     </div>
                     <div class="equal-margin">
@@ -485,13 +490,78 @@
         </div>
     </div>
 
-    <div id="validation" class="tabcontent">
-        <h3>validation</h3>
-
+    <div id="validation" class="tabcontent white-bk" style="padding:20px">
+       <div class="row">
+           <div class="col-md-offset-2 col-md-3 col-sm-12">
+                <label class="sr-cat-header-fontsize">Validation Codes</label>
+                <hr class="sqm-hr">
+                <ul class="no-bullets">
+                    <li><label>O to turn validations (O)ff</label></li>
+                    <li><label>L to turn (L)ookps on</label></li>
+                    <li><label>V to turn (V)alidations on</label></li>
+                    <li><label>N to turn validations on to allow (N)ull values</label></li>
+                </ul>
+           </div>
+           <div class="col-md-offset-1 col-md-4 col-sm-12">
+                <label class="sr-cat-header-fontsize">Lock</label>
+                <hr class="sqm-hr">
+                <div>
+                    <label>Part Number</label>
+                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                </div>
+                <div class="equal-margin">
+                    <label>Capability</label>
+                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                </div>
+                <div class="equal-margin">
+                    <label>Supplier Type</label>
+                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                </div>
+                 <div class="equal-margin">
+                    <label>Commodity Code</label>
+                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                </div>
+                <div class="equal-margin">
+                    <label>Put Status Effective Form</label>
+                    <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                </div>
+                <div class="equal-margin">
+                    <label>Put Status Effective To</label>
+                    <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                </div>
+           </div>
+       </div>
     </div>
-    <div id="reporting" class="tabcontent">
-        <h3>reporting</h3>
-
+    <div id="reporting" class="tabcontent white-bk" style="padding:20px">
+        <div class="row">   
+            <div class="col-md-5 col-sm-12">
+                <label class="sr-cat-header-fontsize">Default Rating Alert Notification</label>
+                <hr class="sqm-hr">
+                <div>
+                    <label>Email Recipient Login ID</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="equal-margin">
+                    <label>Send Rating Alert Notification if selected Rating Falls Below</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div style="margin: 25px 0">
+                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                </div>
+            </div>
+            <div class="col-offset-2 col-md-5 col-sm-12">  
+                <label class="sr-cat-header-fontsize">Supplier Rating Scorecard Report</label>
+                <hr class="sqm-hr">
+                <div>
+                    <label>Default Delivery Target</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="equal-margin">
+                    <label>Default Performance Target</label>
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+        </div>
     </div>
 
     <div id="po" class="tabcontent">
