@@ -10,7 +10,9 @@ class SupplierCategoryController extends ComponentController {
 
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
-        this.gridContainer = 'gridContainer';
+        
+        this.ncGridContainer = 'ncGridContainer';
+        this.listGridContainer = 'listGridContainer';
         this.supplierCategoryService = supplierCategoryService;
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
