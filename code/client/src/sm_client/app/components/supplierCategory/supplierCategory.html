@@ -363,7 +363,12 @@
                                     <input type="text" class="form-control">
                                 </div>
                            </div> 
-                    </div>      
+                    </div>
+                    <div class="equal-margin">
+                            <b class="sr-cat-header-fontsize">Delivery Window</b>
+                            <hr class="sqm-hr">
+                    </div>
+                        <tipgrid gridcontainer="vm.receivingGridContainer" gridconfig="vm.receivingGridConfig" results="vm.receivingScaleFactorsData" gridcanedit="vm.receivingGridCanEdit"></tipgrid>
                     </div>
                 </div>
             </div>         
@@ -377,7 +382,7 @@
                 <div>
                     <label>Use NC Disposition SCale Factors</label>
                     <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
-    </div>
+                </div>
                 <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
             </div>
             <div class="col-md-7 col-sm-12">  
@@ -403,7 +408,7 @@
                 <div>
                     <label>Receiving Delivery Rating Weight</label>
                     <input type="text" class="form-control custom-input-size">
-    </div>
+                </div>
                 <div class="equal-margin">
                     <label>PO Line Delivery Rating Weight</label>
                     <input type="text" class="form-control custom-input-size">
