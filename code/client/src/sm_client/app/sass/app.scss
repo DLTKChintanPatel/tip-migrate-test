@@ -2688,7 +2688,8 @@ textarea {
 
 //supplierCategory.html
 #correctiveAction .equal-margin {
-    margin: 1.2em 0em !important;
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
 }
 
 .sqm-checkbox {
@@ -2725,7 +2726,8 @@ textarea {
 }
 
 #receiving .equal-margin{
- margin: 1.2em 0em !important;
+ margin-top: 10px !important;
+ margin-bottom: 10px !important;
 }
 
 #validation .equal-margin{
@@ -2738,6 +2740,11 @@ textarea {
 }
 
 #reporting .equal-margin{
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+#po .equal-margin{
   margin-top: 10px !important;
   margin-bottom: 10px !important;
 }
