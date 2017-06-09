@@ -9,6 +9,22 @@ class SupplierCategoryService {
         this.dataservice = dataService;
     }
 
+    getDispositionScaleFactorsGridColumns(){
+         let columns = [
+            {
+                
+                alignment: 'center',
+                dataField: 'vendorType',
+                caption: 'NC Disposition'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'vendorTypeDesc',
+                caption: 'Scale Factor'
+            }
+        ];
+        return columns;
+    }
    
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

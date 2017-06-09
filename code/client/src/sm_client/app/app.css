@@ -2564,8 +2564,8 @@ textarea {
 .tabcontent {
   display: none; }
 
-.correctiveAction-equal-margin {
-  margin: 1.2em 0em; }
+#correctiveAction .equal-margin {
+  margin: 1.2em 0em !important; }
 
 .sqm-checkbox {
   width: 16px;
@@ -2584,3 +2584,6 @@ textarea {
 
 #general .paddings {
   padding: 20px !important; }
+
+#receiving .equal-margin {
+  margin: 1.2em 0em !important; }
