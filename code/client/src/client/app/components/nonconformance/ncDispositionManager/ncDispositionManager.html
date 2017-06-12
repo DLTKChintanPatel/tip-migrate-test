@@ -17,8 +17,8 @@
             <label for="">Status</label>
             <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.ncStatus">
             <label for="">Disposition</label>
-            <select id="dispositionCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.dispositionCode.required}" ng-disabled="vm.disableDisposition" ng-model="vm.dispositionCode" ng-change="vm.updateDispositionCodeFromSelect()"  ng-attr-title="{{vm.validations.dispositionCode.tooltip}}">
-                <option ng-repeat="option in vm.dispositionCodes" value="{{option.disCode}}">{{option.disCode}}</option>
+            <select id="dispositionCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.dispositionCode.required}" ng-disabled="vm.disableDisposition" ng-model="vm.dispositionCode" ng-change="vm.updateDispositionCodeFromSelect()"  ng-attr-title="{{vm.validations.dispositionCode.tooltip}}"> 
+                <option ng-repeat="option in vm.dispositionCodes" value="{{option.disCode}}" title="{{option.disLongDesc}}">{{option.disCode}}</option>
             </select>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addLetter" ng-disabled="vm.recordIsViewOnly" ng-click="vm.addLetterButtonClick()">Add Letter</button>
             <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#addDisposition" ng-disabled="vm.recordIsViewOnly" ng-click="vm.addDispositionButtonClick()">Add Disposition</button>
