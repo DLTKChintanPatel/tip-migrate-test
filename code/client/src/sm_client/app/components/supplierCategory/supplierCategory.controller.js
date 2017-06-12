@@ -8,8 +8,16 @@ class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope) {
         super("supplierCategory", dataService, $state, $q, $scope);
 
+        $("#general").css("display","block");
+        $("#generalTab").addClass(" active").css("height","40px");
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
+
+        this.vari = this.dataService.returnLanguage();        
+        
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });
         
         this.ncGridContainer = 'ncGridContainer';
         this.listGridContainer = 'listGridContainer';
