@@ -80,6 +80,11 @@ TOTAL_PASSED = Total Passed
 TOTAL_FAILED = Total Failed
 REASSIGN_AUDIT = Reassign Audit
 
+#SrCategorySetup
+#supplierCategory.html
+INACTIVE_CATEGORY_EXIST = Inactive Supplier Category is already exist in history record. Do you wish to load category setup from history?
+ACTIVE_CATEGORY_EXIST = Active Supplier Category is already exist.
+
 #wostatus.html
 IP_INSPECTION = IP Inspection
 NONCONFORMANCE = Nonconformance

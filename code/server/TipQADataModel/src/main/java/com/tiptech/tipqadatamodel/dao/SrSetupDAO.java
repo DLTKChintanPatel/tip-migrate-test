@@ -59,7 +59,7 @@ public class SrSetupDAO {
         return srCategoryHist;
     }
     
-    public SrSetupHist getMostRecentInactivCategory(String categoryName, String businessUnit){
+    public SrSetupHist getMostRecentInactiveCategory(String categoryName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrSetupHist.class);

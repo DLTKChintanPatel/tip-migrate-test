@@ -74,21 +74,21 @@ public class SupplierCategoryService {
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         
         if(srSetup == null){
-            response.setIsActiveCategoryExist(false);
-            List<SrSetupHist> srCategoryHist = srSetupDao.getCategoryHistory(request.getSupplierCategory(), request.getBusinessUnit());
-            if(!srCategoryHist.isEmpty()){
-                response.setMessage("Inactive Supplier Category is already exist in history record.");
+            //If active category doesn't exist, check in hist table ang get most recent rev of category.
+            SrSetupHist srCategory = srSetupDao.getMostRecentInactiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
+            if(srCategory != null){
+                response.setIsInActiveCategoryExist(true); 
+                response.setMessage("INACTIVE_CATEGORY_EXIST");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                SrSetupHist srcategory = srSetupDao.getMostRecentInactivCategory(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrDelScale> receivingDelScale = srSetupDao.getRecDeliveryScale(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
-                response.setSrCategory(srcategory);
+                response.setSrCategory(srCategory);
                 response.setSrReceivingDelScale(receivingDelScale);
                 response.setNcScale(ncScale);
-                response.setIsInActiveCategoryExist(true); 
             }
         }else{
-            response.setMessage("Active Supplier Category is already exist.");
+            response.setIsActiveCategoryExist(true); 
+            response.setMessage("ACTIVE_CATEGORY_EXIST");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
         }
         return response;
