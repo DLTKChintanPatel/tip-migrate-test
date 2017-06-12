@@ -123,7 +123,7 @@ INSERT_BLANK = Insert Blank
 INSERT_COMMON = Insert Common
 EDIT_INSERTED = Edit Inserted
 DELETE_INSERTED = Delete Inserted
-DESCRIPTION = Description:
+DESCRIPTION = Description
 COMMON_CRITERIA = Common Criteria
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 DONE = Done
@@ -388,4 +388,128 @@ PASSWORD_SUCCESSFULLY_CHANGED = Password successfully changed
 FORCE_PASSWORD_CHANGE = Please change your password in order to continue.
 NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = New password did not match confirm password
 SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine your search criteria.
+
+
+
 LOGIN_EXPIRED_RELOGIN= Your login session has expired.
+
+#SRCAT General screen
+SCALE_FACTOR = Scale Factor
+USER_ACCTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
+COSIDER_A_SUPPLIER _DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number os consecutive inactive months N(No Activity) or A(CA, NC)
+REVISION = Revision
+VERSION =  Version
+REVISION_BY =  Revision By
+DATE_REVISED = Date Revised
+BID_CALCULATOR = Bid Calculator
+EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH = Evaluate Certification value from Supplier Master, Part Number Certification or Both
+CREDIT_CERTIFICATION = Credit Certification
+DOLLAR_AMOUNT = Dollar Amount
+PERCENTAGE = Percentage
+USE_RATING_OF = Use Rating Of 
+OVERALL_3_MONTH = Overall 3 Month
+OVERALL_6_MONTH = Overall 6 Month
+OVERALL_12_MONTH = Overall 12 Month
+QUALITY_3_MONTH = Quality 3 Month
+QUALITY_6_MONTH = Quality 6 Month
+QUALITY_12_MONTH = Quality 12 Month
+SKIP_LOT_MANAGEMENT = Skip Lot Management
+CATEGORY_USED_IN_SKIP_LOT_PROCESSING = Category used in Skip Lot Processing
+SET/RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
+RESET = Reset 
+SET = Set
+RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING = Rating required to be eligible for Supplier Skip Lot processing
+SKIP_LOT_USE_RATING_OF = Skip Lot Use Rating of 
+SKIP_LOTS = Skip Lots
+QUALIFYING_LOTS_REQUESTED = Qualitfying Lots Requested
+OVERRRIDE_NUMBER_OF_DAYS = Override number of days
+WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
+RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = Reset Qual Lots to Zero for supplier's parts
+
+
+#SRCAT CA screen
+CORRECTIVE_ACTIONS_POINTS =  Corrective Actions Points
+POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED =  Points to be Subtracted for Each Corrective  Action Generated
+POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION = Points to be Subtracted for Each Late Response to a Corrective Action
+POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION = Points to be Subtracted for Each Late Action on a Corrective Action
+INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = Include Late Task Planning Tasks When Action Due Points are Being Subtracted
+
+#SRCAT Receiving screen
+RATE_METHOD = Rate Method
+ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
+BASE_QUALITY_RATINGS_ON_RECIVED_DATE = BAse Quality Ratings on Received Date 
+DATE_TYPE = Date Type
+DATE_SCHEDULED = Date Scheduled
+DATE_ORIGINALLY_PROMISED = Date Originally Promised 
+DATE_MRP_NEEDED = Date MRP Needed
+RECEIVERS_WITH_NO_DATE = Recivers with no Date
+IGNORE_BLANK_DATES = Ignore Blank Dates
+TREAT_BLANK_DATES_AS_ON_TIME = Treat Blank Dates as on Time
+DELIVERY_WEIGHTING = Delivery Weighting
+PIECES = Pieces
+LOTS = Lots
+QUALITY_WEIGHTING = Quality Weighting
+DELIEVERY_WINDOW = Delivery Window
+ALLOWABLE DAYS_EARLY = Allowable days Early
+ALLOWABLE_LATE = Allowable Late
+DAYS_EARLY_LATE = Days(Early/Late)
+
+
+#SRCAT NC screen
+DISPOSITION_SCALE_FACTORS = Disposition Scale Factors 
+USE_NC_DISPOSITION_SCALE_FACTORS = Use NC Disposition Scale Factors
+NC_DISPOSITION = NC Disposition
+SCALE_FACTOR = Scale Factor
+NONCONFORMANCE_WEIGHT = NonConformance Weight
+
+#SRCAT Blended Rating screen
+DELIVERY_SETTINGS = Delivery Settings
+RECEIVING_DELIVERY_RATING_WEIGHT = Receiving Delivery Rating Weight
+PO_LINE_DELIVERY_RATING_WEIGHT = PO Line Delivery Rating Weight
+TOTAL = Total
+QUALITY_SETTINGS = Quality Settings
+QUALITATIVE_ANALYSIS_RATING_WEIGHT = Qualitative Analysis Rating Weight
+RI_QUALITY_RATING_WEIGHT = RI Quality Rating Weight
+FINAL_NC_RATING_WEIGHT = Final NC Rating Weight
+FINAL_CA_RATING_WEIGHT = Final CA Rating Weight
+DEFECTS_PER_MILLION_RATING_WEIGHT = Defects per Million Rating Weight
+OVERALL_SETTINGS = Overall Settings
+
+#SRCAT Validation screen
+VALIDATION_CODES = Validation Codes
+O_TO_TURN_VALIDATIONS_OFF = O to turn validations (O)ff
+L_TO_TURN_LOOKUPS_ON = L to turn (L)ookups On 
+V_TO_TURN_VALIDATIONS_ON = V to turn validations On
+N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES = N to turn validations On to allow (N)ull values
+LOCK = Lock 
+PART_NUMBER = Part Number
+CAPABILITY = Capability 
+SUPPLEIR_TYPE = Supplier Type
+COMMODITY_CODE = Commodity Code
+PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
+PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
+
+#SRCAT LIST SCREEN
+SR_CATEGORY = SR Category
+EDIT = Edit
+DELETE = Delete
+USE_NC_DISPOSITION_SCALE_FACTOR = Use NC Disposition Scale Factor
+DATE_TYPE = Date Type
+
+#SRCAT HISTORY SCREEN
+COMMENTS = Comments 
+ATTACHEMENT_BAR = Attachement Bar
+ENTER_COMMENTS = Enter Comments
+
+#SRCAT Tab names
+GENERAL = General
+CORRECTIVE_ACTION = Corrective Action
+RECEIVING = Receiving
+BLENDED_RATING = Blended Rating
+VALIDATION = Validation
+REPORTING = Reporting
+PO = PO
+QUALITATIVE = Qualitative
+COMMENTS = Comments
+HISTORY = History
+LIST = List
