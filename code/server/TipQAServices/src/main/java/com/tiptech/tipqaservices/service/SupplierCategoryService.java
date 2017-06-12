@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
@@ -21,6 +22,9 @@ import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -33,6 +37,8 @@ public class SupplierCategoryService {
     @Autowired
     SrSetupDAO srSetupDao;
     
+    @Autowired
+    DateUtils dateUtils;
     
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
@@ -97,5 +103,48 @@ public class SupplierCategoryService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
         }
         return response;
+    }
+    
+    public SrCategoryUpdateResponseDTO createOrUpdateSrCategory(SrCategoryUpdateRequestDTO request) throws SQLException{
+        SrCategoryUpdateResponseDTO response = new SrCategoryUpdateResponseDTO();
+        boolean isSuccess = false;   
+        SrSetup srCategory = null;
+        if(request.isIsCategoryUpdating()){
+            srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+            if(srCategory != null){
+                BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+            }
+        }else if(request.isIsCategoryCreating()){
+            srCategory = new SrSetup();
+            //validate
+            BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+            
+        }
+        if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
+            srCategory.setRStatus("A");
+            srCategory.setSrCategoryRev(request.getSrCategoryRev()+1); 
+            srCategory.setRevisedBy(request.getLoginId());
+            srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
+            isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory);
+        }
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
+    
+    private boolean validateNewSupplierCategory(SrCategoryUpdateRequestDTO request){
+        boolean isSrCategoryValid;
+        if(request.getSrCategory() != null || request.getBusinessUnit() != null){
+            isSrCategoryValid = false;
+        }else{
+            SrSetup srSetup = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+            //Valid, if it's not exist
+            isSrCategoryValid = (srSetup == null)? true : false;
+        }
+        return isSrCategoryValid;
+    }
+    
+    //ToDo implement
+    private boolean validateSupplierCategoryUpdate(SrCategoryUpdateRequestDTO request){
+        return false;
     }
 }
