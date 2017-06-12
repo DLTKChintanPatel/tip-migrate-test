@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../grid/grid.controlle
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope) {
-        super("supplierCategory", dataService, $state, $q, $scope);
+        super('supplierCategory', dataService, $state, $q, $scope);
 
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
@@ -155,8 +155,8 @@ class SupplierCategoryController extends ComponentController {
     }
 
     listGetGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierCategoryService.getListGridColumns();
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.supplierCategoryService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -254,7 +254,20 @@ class SupplierCategoryController extends ComponentController {
     }
 
     loadListGrid(){
-        this.listData = [];
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit
+        } 
+          this.listData = this.supplierCategoryService.getSupplierListData(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.listData = data.srCategoryList;             
+                $log.info('RESULTS: ', this.listData);
+            });
     }
 
     getReceivingScaleFactorsGridConfig(){

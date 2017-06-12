@@ -1041,6 +1041,9 @@ class DataService {
         return this.doPut('configuration/supplierStatus/delete', params);
     }
 
+    getSupplierList(params){
+        return this.doPut('configuration/suppliercategory/list', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
