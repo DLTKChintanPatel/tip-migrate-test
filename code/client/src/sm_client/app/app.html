@@ -15,11 +15,19 @@
                 tablinks = document.getElementsByClassName("tablinks");
                 for (i = 0; i < tablinks.length; i++) {
                     tablinks[i].className = tablinks[i].className.replace(" active", "");
+                    tablinks[i].className = tablinks[i].className.replace("active", "");
                     tablinks[i].style.height = "";
                 }
                 document.getElementById(cityName).style.display = "block";
-                evt.target.style.height = "40px";
-                evt.currentTarget.className += " active";
+                
+                // if(!evt.currentTarget){
+                    $("#"+cityName+"Tab").css("height","40px");
+                    $("#"+cityName+"Tab").addClass("active");
+                // }
+                // else{
+                    evt.target.style.height = "40px";
+                    evt.currentTarget.className += " active";
+                // }
             }
     </script>
 

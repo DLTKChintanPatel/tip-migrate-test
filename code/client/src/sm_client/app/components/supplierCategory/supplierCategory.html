@@ -1,257 +1,264 @@
-<h3 class="page-title">{{vm.vari[0].AUDIT_TYPE}}
-    <span id="headerAuditType" class="blue-text">SR Category: Default</span>
-    <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
-    <div class="header-menu detail-wrapper collapse">
-        <p>Description: <span id="headerStatus" class="blue-text"></span></p>
-    </div>
-</h3>
-<div class="audit-process-wrapper">
-    <ul class="nav nav-tabs" role="tablist">
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'general')">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    General
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'correctiveAction')">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel " style="width:180px;" aria-controls="tab_disposition">
-                    Corrective Action
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'receiving')">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Receiving 
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'nonconformance')">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Nonconformance
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'blendedRating')">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Blended Rating 
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'validation')">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Validation
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'reporting')">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Reporting 
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'po')">
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    PO 
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Qualitative
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'comments')">
-            <a id="tab_10" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    Comments
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'history')">
-            <a id="tab_11" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    History
-                </a>
-        </li>
-        <li id="" role="presentation" class="tablinks" onclick="openTab(event, 'list')">
-            <a id="tab_12" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
-                    List
-                </a>
-        </li>
-    </ul>
-    <div id="general" class="tabcontent white-bk" style="padding:20px">
-        <div class="row ">
-            <div class="col-md-4 col-sm-6 col-xs-12">
-                <div>
-                    <label class="sr-cat-header-fontsize">Scale Factor</label>
-                    <hr class="sqm-hr">
-                    <div class="equal-margin">
-                        <label>SR Categoty</label>
-                        <input type="text" class="form-control">
-                    </div>
-                    <div class="equal-margin">
-                        <label>Description</label>
-                        <textarea id="" class="form-control" cols="30" rows="5"></textarea>
-                    </div>
-                    <div class="equal-margin">
-                        <label>User Active or Calender months when processing Blended Ratings</label>
-                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                    </div>
-                    <div class="equal-margin">
-                        <label>Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA,NC)</label>
-                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                    </div>
-                </div>
-                <div>
-                    <label>Revision</label>
-                    <hr class="sqm-hr">
-                    <div class="equal-margin">
-                        <label>Version</label>
-                        <input type="text" class="form-control" ng-readonly="true">
-                    </div>
-                    <div class="equal-margin">
-                        <label>Revision By</label>
-                        <input type="text" class="form-control" ng-readonly="true">
-                    </div>
-                    <div class="equal-margin">
-                        <label>Data Revised</label>
-                        <input type="text" class="form-control" ng-readonly="true">
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 col-sm-6 col-xs-12">
-                <label class="sr-cat-header-fontsize">Bid Calculator</label>
-                <hr class="sqm-hr">
-                <div class="equal-margin">
-                    <label>Evaluate Certification value from Supplier Mater, Part number Certification or Both</label>
-                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                </div>
-                <div class="row">
-                    <div class="col-sm-9">
-                        <p><b>Credit Certification</b></p>
+<div id="supplierCategory">
+    <h3 class="page-title">{{vm.vari[0].AUDIT_TYPE}}
+        <span id="headerAuditType" class="blue-text">SR Category: Default</span>
+        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
+        <div class="header-menu detail-wrapper collapse">
+            <p>Description: <span id="headerStatus" class="blue-text"></span></p>
+        </div>
+    </h3>
+    <div class="audit-process-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="generalTab" role="presentation" class="tablinks" onclick="openTab(event, 'general')">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        {{vm.vari[0].GENERAL}}
+                    </a>
+            </li>
+            <li id="correctiveActionTab" role="presentation" class="tablinks" onclick="openTab(event, 'correctiveAction')">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel " style="width:180px;" aria-controls="tab_disposition">
+                        Corrective Action
+                    </a>
+            </li>
+            <li id="receivingTab" role="presentation" class="tablinks" onclick="openTab(event, 'receiving')">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Receiving 
+                    </a>
+            </li>
+            <li id="nonconformanceTab" role="presentation" class="tablinks" onclick="openTab(event, 'nonconformance')">
+                <a id="tab_4" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Nonconformance
+                    </a>
+            </li>
+            <li id="blendedRatingTab" role="presentation" class="tablinks" onclick="openTab(event, 'blendedRating')">
+                <a id="tab_5" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Blended Rating 
+                    </a>
+            </li>
+            <li id="validationTab" role="presentation" class="tablinks" onclick="openTab(event, 'validation')">
+                <a id="tab_6" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Validation
+                    </a>
+            </li>
+            <li id="reportingTab" role="presentation" class="tablinks" onclick="openTab(event, 'reporting')">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Reporting 
+                    </a>
+            </li>
+            <li id="poTab" role="presentation" class="tablinks" onclick="openTab(event, 'po')">
+                <a id="tab_8" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        PO 
+                    </a>
+            </li>
+            <li id="qualitativeTab" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
+                <a id="tab_9" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Qualitative
+                    </a>
+            </li>
+            <li id="commentsTab" role="presentation" class="tablinks" onclick="openTab(event, 'comments')">
+                <a id="tab_10" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        Comments
+                    </a>
+            </li>
+            <li id="historyTab" role="presentation" class="tablinks" onclick="openTab(event, 'history')">
+                <a id="tab_11" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        History
+                    </a>
+            </li>
+            <li id="listTab" role="presentation" class="tablinks" onclick="openTab(event, 'list')">
+                <a id="tab_12" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel " style="width:150px;" aria-controls="tab_disposition">
+                        List
+                    </a>
+            </li>
+        </ul>
+        <div id="general" class="tabcontent white-bk" style="padding:20px">
+            <div class="row ">
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div>
+                        <label class="sr-cat-header-fontsize">Scale Factor</label>
                         <hr class="sqm-hr">
-                        <div class="">
-                            <label>Dollar Amount</label>
-                        <input type="text" class="form-control" >
+                        <div class="equal-margin">
+                            <label>SR Categoty</label>
+                            <input type="text" class="form-control">
                         </div>
-                        <div >
-                            <label>Percentage</label>
+                        <div class="equal-margin">
+                            <label>Description</label>
+                            <textarea id="" class="form-control" cols="30" rows="5"></textarea>
+                        </div>
+                        <div class="equal-margin">
+                            <label>User Active or Calender months when processing Blended Ratings</label>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        </div>
+                        <div class="equal-margin">
+                            <label>Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA,NC)</label>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="sr-cat-header-fontsize">Revision</label>
+                        <hr class="sqm-hr">
+                        <div class="equal-margin">
+                            <label>Version</label>
+                            <input type="text" class="form-control" ng-readonly="true">
+                        </div>
+                        <div class="equal-margin">
+                            <label>Revision By</label>
+                            <input type="text" class="form-control" ng-readonly="true">
+                        </div>
+                        <div class="equal-margin">
+                            <label>Data Revised</label>
+                            <input type="text" class="form-control" ng-readonly="true">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <label class="sr-cat-header-fontsize">Bid Calculator</label>
+                    <hr class="sqm-hr">
+                    <div class="equal-margin">
+                        <label>Evaluate Certification value from Supplier Mater, Part number Certification or Both</label>
+                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-9">
+                            <p><b>Credit Certification</b></p>
+                            <hr class="sqm-hr">
+                            <div class="">
+                                <label>Dollar Amount</label>
                             <input type="text" class="form-control" >
+                            </div>
+                            <div >
+                                <label>Percentage</label>
+                                <input type="text" class="form-control" >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-9">
+                            <label class="sr-cat-header-fontsize">Use Rating of</label>
+                            <hr class="sqm-hr">
+                            <label>
+                                <input type="radio" ng-model="" value="" >
+                                Overall 3 Month
+                            </label><br/>
+                            <label>
+                                <input type="radio" ng-model="" value="">
+                                Overall 6 Month
+                            </label><br/>
+                            <label>
+                                <input type="radio" ng-model="" value="">
+                                Overall 12 Month
+                            </label><br/>
+                            <label>
+                                <input type="radio" ng-model="" value="">
+                                Quality 3  Month
+                            </label><br/>
+                            <label>
+                                <input type="radio" ng-model="" value="">
+                                Quality 6 Month
+                            </label><br/>
+                            <label>
+                                <input type="radio" ng-model="" value="">
+                                Quality 12 Month
+                            </label><br/>
                         </div>
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-9">
-                        <label class="sr-cat-header-fontsize">Use Rating of</label>
-                        <hr class="sqm-hr">
-                          <label>
-                            <input type="radio" ng-model="" value="" >
-                            Overall 3 Month
-                          </label><br/>
-                          <label>
-                            <input type="radio" ng-model="" value="">
-                            Overall 6 Month
-                          </label><br/>
-                          <label>
-                            <input type="radio" ng-model="" value="">
-                            Overall 12 Month
-                          </label><br/>
-                          <label>
-                            <input type="radio" ng-model="" value="">
-                            Quality 3  Month
-                          </label><br/>
-                          <label>
-                            <input type="radio" ng-model="" value="">
-                            Quality 6 Month
-                          </label><br/>
-                          <label>
-                            <input type="radio" ng-model="" value="">
-                            Quality 12 Month
-                          </label><br/>
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-md-4 col-sm-6 col-xs-12">
-                
-                <label class="sr-cat-header-fontsize">Skipt Lot Management</label>
-                <hr class="sqm-hr">
-                <div>
-                    <div >
-                        <label>Category used in Skip Lot Processing</label>
-                        <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
-                    </div>
-                    <div >
-                        <label>Set/Reset suppliers in category for use</label>
-                        <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
-                    </div >
-                    <br/>
-                    <label style="margin-right:20px">
-                        <input type="radio" ng-model="vm.test" value="Reset">Reset
-                    </label>
-                    <label>
-                        <input type="radio" ng-model="vm.test" value="Set">Set
-                    </label><br/>
-                    <div class="equal-margin">
-                        <label>Rating required to be eligible for Supplier Skip Lot processing</label>
-                        <input type="text" ng-model="" class="form-control" />
-                    </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-9">
-                        <label class="sr-cat-header-fontsize">Skip Lot Use Rating of</label>
-                        <hr class="sqm-hr">
-                        <label>
-                        <input type="radio" ng-model="" value="" >
-                        Overall 3 Month
-                        </label><br/>
-                        <label>
-                        <input type="radio" ng-model="" value=""  >
-                        Overall 6 Month
-                        </label><br/>
-                        <label>
-                        <input type="radio" ng-model="" value="" >
-                        Overall 12 Month
-                        </label><br/>
-                        <label>
-                        <input type="radio" ng-model="" value="" >
-                        Quality 3  Month
-                        </label><br/>
-                        <label>
-                        <input type="radio" ng-model="" value="" >
-                        Quality 6 Month
-                        </label><br/>
-                        <label>
-                        <input type="radio" ng-model="" value="" >
-                        Quality 12 Month
-                        </label><br/>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-9">
-                        <label>Use Rating of</label>
-                        <hr class="sqm-hr">
-                        <div>   
-                        <label>Skip Lots</label>
-                        <input type="text" ng-model=""  class="form-control">
-                        </div>
-                        <div class="equal-margin">
-                            <label>Qualifying Lots Requested</label><br/>
-                            <input type="text" ng-model=""  class="form-control">
-                        </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    
+                    <label class="sr-cat-header-fontsize">Skipt Lot Management</label>
+                    <hr class="sqm-hr">
+                    <div>
                         <div >
-                            <label>Override number of days</label><br/>
-                            <input type="text" ng-model=""  class="form-control">
-                        </div>
-                        <div class="equal-margin">
-                            <label>When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts</label>
-                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
-                            <label>Reset Qual Lots to Zero for supplier's parts</label>
+                            <label>Category used in Skip Lot Processing</label>
                             <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
                         </div>
+                        <div >
+                            <label>Set/Reset suppliers in category for use</label>
+                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                        </div >
+                        <br/>
+                        <label style="margin-right:20px">
+                            <input type="radio" ng-model="vm.test" value="Reset">Reset
+                        </label>
+                        <label>
+                            <input type="radio" ng-model="vm.test" value="Set">Set
+                        </label><br/>
+                        <div class="equal-margin">
+                            <label>Rating required to be eligible for Supplier Skip Lot processing</label>
+                            <input type="text" ng-model="" class="form-control" />
+                        </div>
                     </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-9">
+                            <label class="sr-cat-header-fontsize">Skip Lot Use Rating of</label>
+                            <hr class="sqm-hr">
+                            <label>
+                            <input type="radio" ng-model="" value="" >
+                            Overall 3 Month
+                            </label><br/>
+                            <label>
+                            <input type="radio" ng-model="" value=""  >
+                            Overall 6 Month
+                            </label><br/>
+                            <label>
+                            <input type="radio" ng-model="" value="" >
+                            Overall 12 Month
+                            </label><br/>
+                            <label>
+                            <input type="radio" ng-model="" value="" >
+                            Quality 3  Month
+                            </label><br/>
+                            <label>
+                            <input type="radio" ng-model="" value="" >
+                            Quality 6 Month
+                            </label><br/>
+                            <label>
+                            <input type="radio" ng-model="" value="" >
+                            Quality 12 Month
+                            </label><br/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-9">
+                            <label class="sr-cat-header-fontsize">Use Rating of</label>
+                            <hr class="sqm-hr">
+                            <div>   
+                            <label>Skip Lots</label>
+                            <input type="text" ng-model=""  class="form-control">
+                            </div>
+                            <div class="equal-margin">
+                                <label>Qualifying Lots Requested</label><br/>
+                                <input type="text" ng-model=""  class="form-control">
+                            </div>
+                            <div >
+                                <label>Override number of days</label><br/>
+                                <input type="text" ng-model=""  class="form-control">
+                            </div>
+                            <div class="equal-margin">
+                                <label>When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts</label>
+                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                                <label>Reset Qual Lots to Zero for supplier's parts</label>
+                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'correctiveAction')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
                 </div>
             </div>
         </div>
 
-    </div>
-
-    <div id="correctiveAction" class="tabcontent white-bk">          
+        <div id="correctiveAction" class="tabcontent white-bk">          
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="equal-margin">
                         <b class="sr-cat-header-fontsize">Corrective Action Points</b>
-                         <hr class="sqm-hr">
+                        <hr class="sqm-hr">
                     </div>
                     <div class="equal-margin">
                         <label>Points to be Subtracted for Each Corrective Action Generated</label>
@@ -271,457 +278,541 @@
                     </div>
                 </div>
             </div>
-    </div>
-
-    <div id="receiving" class="tabcontent white-bk">           
             <div class="row">
-                <div class="col-sm-12 col-md-12">
-                    <div class="col-sm-5 col-md-5">
-                        <div class="equal-margin">
-                            <b class="sr-cat-header-fontsize">Scale Factor</b> 
-                            <hr class="sqm-hr">
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-4 col-md-4">
-                                <label>Rate Method</label>
-                                <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                            </div>
-                             <div class="col-sm-8 col-md-8">
-                                <label>Allow Receivers with Purchase Type(s)</label>
-                                <input type="text" class="form-control">
-                            </div>
-                        </div>
-                        <div style="float:right" class="equal-margin">
-                            <label>Base Quality Ratings on Received Date &nbsp</label>
-                            <input type="checkbox" style="float:right" class="sqm-checkbox">
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 col-md-6">
-                                 <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Date Type</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                <div>
-                                    <input type="checkbox" class="sqm-checkbox">                                  
-                                    <label>Date Scheduled</label>
-                                </div>
-                                <div>
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Date Originally Promised</label>
-                                </div>
-                                <div>
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Date MRP Needed</label>
-                                </div>
-                                <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Quality Weighting</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                 <div class="equal-margin">
-                                    <label>Pieces</label>
-                                    <input type="text" class="form-control">
-                                 </div>
-                                 <div class="equal-margin">
-                                    <label>Lots</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-sm-6 col-md-6">
-                                  <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                <div> 
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Ignore Blank Dates</label>
-                                </div>
-                                 <div>  
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Treat Blank Dates as on Time</label>
-                                </div>
-                                <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                <div class="equal-margin">
-                                    <label>Pieces</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                                <div class="equal-margin">
-                                    <label>Lots</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                            </div>
-                        </div>    
-                    </div>
-                    <div class="col-sm-7 col-md-7">
-                        <div class="equal-margin">
-                            <b class="sr-cat-header-fontsize">Delivery Window</b>
-                            <hr class="sqm-hr">
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 col-md-6">
-                                <div>
-                                    <label>Allowable days Early</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                            </div> 
-                            <div class="col-sm-6 col-md-6">
-                                <div>
-                                    <label>Allowable Late</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                           </div> 
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-1 col-md-3"> </div>
-                        <div class="col-sm-11 col-md-9">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'general')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'receiving')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="receiving" class="tabcontent white-bk">           
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                <b class="sr-cat-header-fontsize">Scale Factor</b> 
                                 <hr class="sqm-hr">
                             </div>
-                        <tipgrid gridcontainer="vm.receivingGridContainer" gridconfig="vm.receivingGridConfig" results="vm.receivingScaleFactorsData" gridcanedit="vm.receivingGridCanEdit"></tipgrid>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-            </div>         
-    </div>
-    
-    <div id="nonconformance" class="tabcontent white-bk" style="padding:20px">
-        <div class="row">   
-            <div class="col-md-5 col-sm-12">  
-                <label class="sr-cat-header-fontsize">Disposition Scale Factors</label>
-                <hr class="sqm-hr">
-                <div>
-                    <label>Use NC Disposition SCale Factors</label>
-                    <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
-                </div>
-                <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
-            </div>
-            <div class="col-md-7 col-sm-12">  
-                <label class="sr-cat-header-fontsize">NonConformance Weight</label>
-                <hr class="sqm-hr">
-                <div class="form-inline" style="margin:10px 0">
-                    <label>Pieces</label>
-                    <input type="text" class="form-control">
-                </div>
-                <div class="form-inline" style="margin:10px 0; margin-left:13px">
-                    <label>Lots</label>
-                    <input type="text" class="form-control">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="blendedRating" class="tabcontent white-bk" style="padding:20px">
-        <div class="row">
-            <div class="col-md-4">
-                <label class="sr-cat-header-fontsize">Delievery Settings</label>
-                <hr class="sqm-hr">
-                <div>
-                    <label>Receiving Delivery Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>PO Line Delivery Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Total</label>
-                    <input type="text" class="form-control custom-input-size" ng-readonly="true">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <label class="sr-cat-header-fontsize">Quality Settings</label>
-                <hr class="sqm-hr">
-                <div>
-                    <label>Qualitative Analysis Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>RI Quality Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Final NC Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Final CA Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Defects per Milliion Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Total</label>
-                    <input type="text" class="form-control custom-input-size" ng-readonly="true">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <label class="sr-cat-header-fontsize">Overall Settings</label>
-                <hr class="sqm-hr">
-                 <div>
-                    <label>Receiving Delivery Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>PO Line Delivery Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Qualitative Analysis Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>RI Quality Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Final NC Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Final CA Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Defects per Million Rating Weight</label>
-                    <input type="text" class="form-control custom-input-size">
-                </div>
-                <div class="equal-margin">
-                    <label>Total</label>
-                    <input type="text" class="form-control custom-input-size" ng-readonly="true">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="validation" class="tabcontent white-bk" style="padding:20px">
-       <div class="row">
-           <div class="col-md-offset-2 col-md-3 col-sm-12">
-                <label class="sr-cat-header-fontsize">Validation Codes</label>
-                <hr class="sqm-hr">
-                <ul class="no-bullets">
-                    <li><label>O to turn validations (O)ff</label></li>
-                    <li><label>L to turn (L)ookps on</label></li>
-                    <li><label>V to turn (V)alidations on</label></li>
-                    <li><label>N to turn validations on to allow (N)ull values</label></li>
-                </ul>
-           </div>
-           <div class="col-md-offset-1 col-md-4 col-sm-12">
-                <label class="sr-cat-header-fontsize">Lock</label>
-                <hr class="sqm-hr">
-                <div>
-                    <label>Part Number</label>
-                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                </div>
-                <div class="equal-margin">
-                    <label>Capability</label>
-                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                </div>
-                <div class="equal-margin">
-                    <label>Supplier Type</label>
-                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                </div>
-                 <div class="equal-margin">
-                    <label>Commodity Code</label>
-                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                </div>
-                <div class="equal-margin">
-                    <label>Put Status Effective Form</label>
-                    <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
-                </div>
-                <div class="equal-margin">
-                    <label>Put Status Effective To</label>
-                    <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
-                </div>
-           </div>
-       </div>
-    </div>
-    <div id="reporting" class="tabcontent white-bk" style="padding:20px">
-        <div class="row">   
-            <div class="col-md-5 col-sm-12">
-                <label class="sr-cat-header-fontsize">Default Rating Alert Notification</label>
-                <hr class="sqm-hr">
-                <div>
-                    <label>Email Recipient Login ID</label>
-                    <input type="text" class="form-control">
-                </div>
-                <div class="equal-margin">
-                    <label>Send Rating Alert Notification if selected Rating Falls Below</label>
-                    <input type="text" class="form-control">
-                </div>
-                <div style="margin: 25px 0">
-                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                </div>
-            </div>
-            <div class="col-offset-2 col-md-5 col-sm-12">  
-                <label class="sr-cat-header-fontsize">Supplier Rating Scorecard Report</label>
-                <hr class="sqm-hr">
-                <div>
-                    <label>Default Delivery Target</label>
-                    <input type="text" class="form-control">
-                </div>
-                <div class="equal-margin">
-                    <label>Default Performance Target</label>
-                    <input type="text" class="form-control">
-                </div>
-            </div>
-        </div>
-    </div>
-
-  <div id="po" class="tabcontent white-bk">           
-            <div class="row">
-                <div class="col-sm-12 col-md-12">
-                    <div class="col-sm-5 col-md-5">
-                        <div class="equal-margin">
-                            <b class="sr-cat-header-fontsize">Scale Factor</b> 
-                            <hr class="sqm-hr">
-                        </div>
-                        <div class="row equal-margin">
-                            <div class="col-sm-4 col-md-4">
-                                <label>Rate Method</label>
-                                <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
-                            </div>
-                             <div class="col-sm-8 col-md-8">
-                                <label>Allow Receivers with Purchase Type(s)</label>
-                                <input type="text" class="form-control">
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 col-md-6">
-                                 <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Date Type</b> 
-                                    <hr class="sqm-hr">
+                            <div class="row equal-margin">
+                                <div class="col-sm-4 col-md-4">
+                                    <label>Rate Method</label>
+                                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
                                 </div>
-                                <div>
-                                    <input type="checkbox" class="sqm-checkbox">                                  
-                                    <label>Date Scheduled</label>
-                                </div>
-                                <div>
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Date Originally Promised</label>
-                                </div>
-                                <div>
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Date MRP Needed</label>
-                                </div>
-                                <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Quality Weighting</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                 <div class="equal-margin">
-                                    <label>Pieces</label>
-                                    <input type="text" class="form-control">
-                                 </div>
-                                 <div class="equal-margin">
-                                    <label>Lots</label>
+                                <div class="col-sm-8 col-md-8">
+                                    <label>Allow Receivers with Purchase Type(s)</label>
                                     <input type="text" class="form-control">
                                 </div>
                             </div>
-                            <div class="col-sm-6 col-md-6">
-                                  <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                <div> 
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Ignore Blank Dates</label>
-                                </div>
-                                 <div>  
-                                    <input type="checkbox" class="sqm-checkbox">
-                                    <label>Treat Blank Dates as on Time</label>
-                                </div>
-                                <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
-                                    <hr class="sqm-hr">
-                                </div>
-                                <div class="equal-margin">
-                                    <label>Pieces</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                                <div class="equal-margin">
-                                    <label>Lots</label>
-                                    <input type="text" class="form-control">
-                                </div>
+                            <div style="float:right" class="equal-margin">
+                                <label>Base Quality Ratings on Received Date &nbsp</label>
+                                <input type="checkbox" style="float:right" class="sqm-checkbox">
                             </div>
-                        </div>    
-                    </div>
-                    <div class="col-sm-7 col-md-7">
-                        <div class="equal-margin">
-                            <b class="sr-cat-header-fontsize">Delivery Window</b>
-                            <hr class="sqm-hr">
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Date Type</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div>
+                                        <input type="checkbox" class="sqm-checkbox">                                  
+                                        <label>Date Scheduled</label>
+                                    </div>
+                                    <div>
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Date Originally Promised</label>
+                                    </div>
+                                    <div>
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Date MRP Needed</label>
+                                    </div>
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Quality Weighting</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Pieces</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Lots</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div> 
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Ignore Blank Dates</label>
+                                    </div>
+                                    <div>  
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Treat Blank Dates as on Time</label>
+                                    </div>
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Pieces</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Lots</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>    
                         </div>
-                        <div class="row">
-                            <div class="col-sm-6 col-md-6">
-                                <div>
-                                    <label>Allowable days Early</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                            </div> 
-                            <div class="col-sm-6 col-md-6">
-                                <div>
-                                    <label>Allowable Late</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                           </div> 
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-1 col-md-3"> </div>
-                        <div class="col-sm-11 col-md-9">
+                        <div class="col-sm-7 col-md-7">
                             <div class="equal-margin">
-                                <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                <b class="sr-cat-header-fontsize">Delivery Window</b>
                                 <hr class="sqm-hr">
                             </div>
-                        <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div>
+                                        <label>Allowable days Early</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div> 
+                                <div class="col-sm-6 col-md-6">
+                                    <div>
+                                        <label>Allowable Late</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                            </div> 
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-1 col-md-3"> </div>
+                            <div class="col-sm-11 col-md-9">
+                                <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                    <hr class="sqm-hr">
+                                </div>
+                            <tipgrid gridcontainer="vm.receivingGridContainer" gridconfig="vm.receivingGridConfig" results="vm.receivingScaleFactorsData" gridcanedit="vm.receivingGridCanEdit"></tipgrid>
+                            </div>
+                        </div>
                         </div>
                     </div>
-                    </div>
-                </div>
-            </div>         
-    </div>
-
-    <div id="qualitative" class="tabcontent white-bk">
-        <div class="row">
-          <div class="col-sm-6 col-md-6">
-                <div class="equal-margin">
-                    <b class="sr-cat-header-fontsize">Qualitative Analysis Setup</b>
-                    <hr class="sqm-hr">
                 </div>
                 <div class="row">
-                    <div class="col-sm-1 col-md-2"></div>
-                    <div class="col-sm-11 col-md-10">
-                        <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                    <div class="col-md-offset-11 col-md-1 col-sm-12">
+                        <a href="#" onclick="openTab(event, 'correctiveAction')">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                        </a>
+                        <a href="#" onclick="openTab(event, 'nonconformance')">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                        </a>
+                    </div>
+                </div>         
+        </div>
+        
+        <div id="nonconformance" class="tabcontent white-bk" style="padding:20px">
+            <div class="row">   
+                <div class="col-md-5 col-sm-12">  
+                    <label class="sr-cat-header-fontsize">Disposition Scale Factors</label>
+                    <hr class="sqm-hr">
+                    <div>
+                        <label>Use NC Disposition SCale Factors</label>
+                        <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                    </div>
+                    <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                </div>
+                <div class="col-md-7 col-sm-12">  
+                    <label class="sr-cat-header-fontsize">NonConformance Weight</label>
+                    <hr class="sqm-hr">
+                    <div class="form-inline" style="margin:10px 0">
+                        <label>Pieces</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-inline" style="margin:10px 0; margin-left:13px">
+                        <label>Lots</label>
+                        <input type="text" class="form-control">
                     </div>
                 </div>
-                <div style="float:right" class="equal-margin">
-                        <label>Total</label>
-                        <input type="text" class="form-control" ng-readonly="true">
+            </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'receiving')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'blendedRating')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
                 </div>
-         </div>
-        </div>
-    </div>
-
-    <div id="comments" class="tabcontent white-bk" style="padding:20px">
-        
-        <div class="row">
-            <div class="col-md-7 col-sm-12">
-                <label>Comments</label>
-            <textarea id="" class="form-control" rows="6" placeholder="Enter Comments"></textarea>
             </div>
         </div>
-        <div class="row equal-margin">
-            <div class="col-md-7 col-sm-12" style="height:58px;">
-                <label>Attachement Bar</label>
-                <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
+
+        <div id="blendedRating" class="tabcontent white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="sr-cat-header-fontsize">Delievery Settings</label>
+                    <hr class="sqm-hr">
+                    <div>
+                        <label>Receiving Delivery Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>PO Line Delivery Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Total</label>
+                        <input type="text" class="form-control custom-input-size" ng-readonly="true">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="sr-cat-header-fontsize">Quality Settings</label>
+                    <hr class="sqm-hr">
+                    <div>
+                        <label>Qualitative Analysis Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>RI Quality Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Final NC Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Final CA Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Defects per Milliion Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Total</label>
+                        <input type="text" class="form-control custom-input-size" ng-readonly="true">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="sr-cat-header-fontsize">Overall Settings</label>
+                    <hr class="sqm-hr">
+                    <div>
+                        <label>Receiving Delivery Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>PO Line Delivery Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Qualitative Analysis Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>RI Quality Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Final NC Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Final CA Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Defects per Million Rating Weight</label>
+                        <input type="text" class="form-control custom-input-size">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Total</label>
+                        <input type="text" class="form-control custom-input-size" ng-readonly="true">
+                    </div>
+                </div>
             </div>
-	    </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'nonconformance')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'validation')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
 
-    </div>
+        <div id="validation" class="tabcontent white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-offset-2 col-md-3 col-sm-12">
+                        <label class="sr-cat-header-fontsize">Validation Codes</label>
+                        <hr class="sqm-hr">
+                        <ul class="no-bullets">
+                            <li><label>O to turn validations (O)ff</label></li>
+                            <li><label>L to turn (L)ookps on</label></li>
+                            <li><label>V to turn (V)alidations on</label></li>
+                            <li><label>N to turn validations on to allow (N)ull values</label></li>
+                        </ul>
+                </div>
+                <div class="col-md-offset-1 col-md-4 col-sm-12">
+                        <label class="sr-cat-header-fontsize">Lock</label>
+                        <hr class="sqm-hr">
+                        <div>
+                            <label>Part Number</label>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        </div>
+                        <div class="equal-margin">
+                            <label>Capability</label>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        </div>
+                        <div class="equal-margin">
+                            <label>Supplier Type</label>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        </div>
+                        <div class="equal-margin">
+                            <label>Commodity Code</label>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        </div>
+                        <div class="equal-margin">
+                            <label>Put Status Effective Form</label>
+                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                        </div>
+                        <div class="equal-margin">
+                            <label>Put Status Effective To</label>
+                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                        </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'blendedRating')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'reporting')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div id="reporting" class="tabcontent white-bk" style="padding:20px">
+            <div class="row">   
+                <div class="col-md-5 col-sm-12">
+                    <label class="sr-cat-header-fontsize">Default Rating Alert Notification</label>
+                    <hr class="sqm-hr">
+                    <div>
+                        <label>Email Recipient Login ID</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Send Rating Alert Notification if selected Rating Falls Below</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div style="margin: 25px 0">
+                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                    </div>
+                </div>
+                <div class="col-offset-2 col-md-5 col-sm-12">  
+                    <label class="sr-cat-header-fontsize">Supplier Rating Scorecard Report</label>
+                    <hr class="sqm-hr">
+                    <div>
+                        <label>Default Delivery Target</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="equal-margin">
+                        <label>Default Performance Target</label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'validation')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'po')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
 
+    <div id="po" class="tabcontent white-bk">           
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-5 col-md-5">
+                            <div class="equal-margin">
+                                <b class="sr-cat-header-fontsize">Scale Factor</b> 
+                                <hr class="sqm-hr">
+                            </div>
+                            <div class="row equal-margin">
+                                <div class="col-sm-4 col-md-4">
+                                    <label>Rate Method</label>
+                                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                                </div>
+                                <div class="col-sm-8 col-md-8">
+                                    <label>Allow Receivers with Purchase Type(s)</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Date Type</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div>
+                                        <input type="checkbox" class="sqm-checkbox">                                  
+                                        <label>Date Scheduled</label>
+                                    </div>
+                                    <div>
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Date Originally Promised</label>
+                                    </div>
+                                    <div>
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Date MRP Needed</label>
+                                    </div>
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Quality Weighting</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Pieces</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Lots</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div> 
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Ignore Blank Dates</label>
+                                    </div>
+                                    <div>  
+                                        <input type="checkbox" class="sqm-checkbox">
+                                        <label>Treat Blank Dates as on Time</label>
+                                    </div>
+                                    <div class="equal-margin">
+                                        <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
+                                        <hr class="sqm-hr">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Pieces</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="equal-margin">
+                                        <label>Lots</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>    
+                        </div>
+                        <div class="col-sm-7 col-md-7">
+                            <div class="equal-margin">
+                                <b class="sr-cat-header-fontsize">Delivery Window</b>
+                                <hr class="sqm-hr">
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div>
+                                        <label>Allowable days Early</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div> 
+                                <div class="col-sm-6 col-md-6">
+                                    <div>
+                                        <label>Allowable Late</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                            </div> 
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-1 col-md-3"> </div>
+                            <div class="col-sm-11 col-md-9">
+                                <div class="equal-margin">
+                                    <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                    <hr class="sqm-hr">
+                                </div>
+                            <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'reporting')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'qualitative')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                </div>
+            </div>         
+        </div>
+
+        <div id="qualitative" class="tabcontent white-bk">
+            <div class="row">
+                <div class="col-sm-6 col-md-6">
+                    <div class="equal-margin">
+                        <b class="sr-cat-header-fontsize">Qualitative Analysis Setup</b>
+                        <hr class="sqm-hr">
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-1 col-md-2"></div>
+                        <div class="col-sm-11 col-md-10">
+                            <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                        </div>
+                    </div>
+                    <div style="float:right" class="equal-margin">
+                            <label>Total</label>
+                            <input type="text" class="form-control" ng-readonly="true">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <a href="#" onclick="openTab(event, 'po')">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                    </a>
+                    <a href="#" onclick="openTab(event, 'comments')">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="comments" class="tabcontent white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-7 col-sm-12">
+                    <label>Comments</label>
+                <textarea id="" class="form-control" rows="6" placeholder="Enter Comments"></textarea>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-md-7 col-sm-12" style="height:58px;">
+                    <label>Attachement Bar</label>
+                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-offset-11 col-md-1 col-sm-12">
+                    <button class="btn btn-primary btn-md" style="">Save</button>
+                </div>
+            </div>
+        </div>
+
+       
     <div id="history" class="tabcontent white-bk">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
@@ -741,7 +832,6 @@
             </div>
 	    </div>
     </div>
-
     <div id="list" class="tabcontent white-bk" style="padding:20px">
         <button class="btn btn-default btn-md" style="float:right;margin: 20px 0">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
         <div class="row equal-margin">   
