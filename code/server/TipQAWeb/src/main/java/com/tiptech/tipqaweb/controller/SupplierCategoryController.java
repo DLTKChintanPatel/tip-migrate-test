@@ -12,6 +12,8 @@ import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierCategoryService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -69,4 +71,18 @@ public class SupplierCategoryController {
         }
         return response;
     } 
+    
+    @RequestMapping(value = "/configuration/suppliercategory/create", method = RequestMethod.PUT)
+    public SrCategoryUpdateResponseDTO createSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request){
+        SrCategoryUpdateResponseDTO response;
+        try {
+            response = supplierCategoryService.createOrUpdateSrCategory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrCategoryUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
