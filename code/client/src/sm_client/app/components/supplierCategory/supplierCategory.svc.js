@@ -6,7 +6,7 @@ import lodash from 'lodash';
 class SupplierCategoryService {
 
     constructor(dataService) {
-        this.dataservice = dataService;
+        this.dataService = dataService;
     }
 
     getDispositionScaleFactorsGridColumns(){
@@ -26,33 +26,36 @@ class SupplierCategoryService {
         return columns;
     }
 
-    getListGridColumns(){
+    getSupplierListData(params) {
+        return this.dataService.getSupplierList(params).then(result => result.data);
+    }
+
+    getListGridColumns(lang){
          let columns = [
-            {
-                
+            {            
                 alignment: 'center',
-                dataField: 'vendorType',
-                caption: 'SR Category'
+                dataField: 'srCategory',
+                caption: lang.SR_CATEGORY
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
-                caption: 'Description'
+                dataField: 'srCategoryDesc',
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
-                caption: 'Revision'
+                dataField: 'srCategoryRev',
+                caption: lang.REVISION
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
-                caption: 'Revised By'
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
-                caption: 'Date Revised'
+                dataField: 'revisionDate',
+                caption: lang.DATE_REVISED
             }
         ];
         return columns;
