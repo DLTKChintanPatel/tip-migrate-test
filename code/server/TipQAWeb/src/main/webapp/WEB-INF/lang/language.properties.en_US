@@ -395,8 +395,8 @@ LOGIN_EXPIRED_RELOGIN= Your login session has expired.
 
 #SRCAT General screen
 SCALE_FACTOR = Scale Factor
-USER_ACCTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
-COSIDER_A_SUPPLIER _DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number os consecutive inactive months N(No Activity) or A(CA, NC)
+USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
+COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number os consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
@@ -415,7 +415,7 @@ QUALITY_6_MONTH = Quality 6 Month
 QUALITY_12_MONTH = Quality 12 Month
 SKIP_LOT_MANAGEMENT = Skip Lot Management
 CATEGORY_USED_IN_SKIP_LOT_PROCESSING = Category used in Skip Lot Processing
-SET/RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
+SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
 RESET = Reset 
 SET = Set
 RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING = Rating required to be eligible for Supplier Skip Lot processing
@@ -437,7 +437,7 @@ INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = In
 #SRCAT Receiving screen
 RATE_METHOD = Rate Method
 ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
-BASE_QUALITY_RATINGS_ON_RECIVED_DATE = BAse Quality Ratings on Received Date 
+BASE_QUALITY_RATINGS_ON_RECIVED_DATE = Base Quality Ratings on Received Date 
 DATE_TYPE = Date Type
 DATE_SCHEDULED = Date Scheduled
 DATE_ORIGINALLY_PROMISED = Date Originally Promised 
