@@ -440,14 +440,15 @@ public class NonconformanceClosureDAO extends BaseDAO{
     
     public List<Object[]> getNcClsNonserialDisp(String businessUnit, String masterBusinessUnit, Long ncsn){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("select NCLINE_CLS.PHYSICAL_QTY, (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = NCLINE_D.DISPOSITION and business_unit in (:businessUnit, :masterBusinessUnit) and R_STATUS = 'A') as mrpDisCode \n");
-        sql.append("from NCLINE_D, NCLINE_CLS \n");
-        sql.append("where NCLINE_D.NCSN = :ncsn \n");
-        sql.append("AND NCLINE_D.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND (NCLINE_D.NCSN = NCLINE_CLS.NCSN) \n");
-        sql.append("AND (NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER) \n");
-        sql.append("AND (NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER) \n");
-        sql.append("AND (NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT); \n");
+        sql.append(" select NCLINE_CLS.PHYSICAL_QTY, "
+                + "( select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = NCLINE_D.DISPOSITION and business_unit in (:businessUnit, :masterBusinessUnit) and R_STATUS = 'A' ) as mrpDisCode \n");
+        sql.append(" from NCLINE_D, NCLINE_CLS \n");
+        sql.append(" where NCLINE_D.NCSN = :ncsn \n");
+        sql.append(" AND NCLINE_D.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND (NCLINE_D.NCSN = NCLINE_CLS.NCSN) \n");
+        sql.append(" AND (NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER) \n");
+        sql.append(" AND (NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER) \n");
+        sql.append(" AND (NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT) \n");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
