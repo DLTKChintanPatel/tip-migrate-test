@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
+import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import java.util.List;
@@ -97,23 +99,21 @@ public class SrSetupDAO {
         return ncScale;
     }
     
-    //TODO: Uncomment after SR_PO_SCALE table has creted
-    /**public List<SrPoScale> getPoScale(String srCategory, String businessUnit){
+    public List<SrPoScale> getPoScale(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPoScale.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("srCategory", srCategory));
         List<SrPoScale> poScale = cr.list();
         return poScale;
-    }**/
+    }
     
-    //TODO: Uncomment after SR_QCI_WEIGHTS table has creted
-    /**public List<SrQciWeights> getPoScale(String srCategory, String businessUnit){
+    public List<SrQicWeights> getQicWeights(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQciScale.class);
+        Criteria cr = session.createCriteria(SrQicWeights.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("srCategory", srCategory));
-        List<SrQciScale> qciWeights = cr.list();
+        List<SrQicWeights> qciWeights = cr.list();
         return qciWeights;
-    }**/
+    }
 }
