@@ -123,7 +123,7 @@ INSERT_BLANK = Insert Blank
 INSERT_COMMON = Insert Common
 EDIT_INSERTED = Edit Inserted
 DELETE_INSERTED = Delete Inserted
-DESCRIPTION = Description:
+DESCRIPTION = Description
 COMMON_CRITERIA = Common Criteria
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 DONE = Done
@@ -389,3 +389,18 @@ FORCE_PASSWORD_CHANGE = Please change your password in order to continue.
 NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = New password did not match confirm password
 SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine your search criteria.
 LOGIN_EXPIRED_RELOGIN= Your login session has expired.
+
+#SRCAT LIST SCREEN
+SR_CATEGORY = SR Category
+EDIT = Edit
+DELETE = Delete
+USE_NC_DISPOSITION_SCALE_FACTOR = Use NC Disposition Scale Factor
+DATE_TYPE = Date Type
+
+#SRCAT HISTORY SCREEN
+COMMENTS = Comments 
+ATTACHEMENT_BAR = Attachement Bar
+ENTER_COMMENTS = Enter Comments
+
+#SRCAT QUALITATIVE SCREEN
+TOTAL = TOTAL
