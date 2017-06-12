@@ -488,4 +488,16 @@ SUPPLEIR_TYPE = Supplier Type
 COMMODITY_CODE = Commodity Code
 PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
 PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
- 
+ #SRCAT LIST SCREEN
+SR_CATEGORY = SR Category
+EDIT = Edit
+DELETE = Delete
+USE_NC_DISPOSITION_SCALE_FACTOR = Use NC Disposition Scale Factor
+DATE_TYPE = Date Type
+
+#SRCAT HISTORY SCREEN
+COMMENTS = Comments 
+ATTACHEMENT_BAR = Attachement Bar
+ENTER_COMMENTS = Enter Comments
+
+#SRCAT QUALITATIVE SCREEN

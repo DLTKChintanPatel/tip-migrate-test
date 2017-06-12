@@ -9,6 +9,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
+import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -59,11 +61,14 @@ public class SupplierCategoryService {
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrDelScale> receivingDelScale = srSetupDao.getRecDeliveryScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
+        List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
+        List<SrQicWeights> qciWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrSetupHist> srCategoryHist = srSetupDao.getCategoryHistory(request.getSupplierCategory(), request.getBusinessUnit());
-        //Todo: Get qci weights and po delivery scale and set them into response
         response.setSupplierCategory(srSetup);
         response.setDeliveryScale(receivingDelScale);
         response.setNcScale(ncScale);
+        response.setSrPoScale(poScale);
+        response.setSrQicWeights(qciWeights);
         response.setSupplierCategoryHist(srCategoryHist);
         return response;
     }

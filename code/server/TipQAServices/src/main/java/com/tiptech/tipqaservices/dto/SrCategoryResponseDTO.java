@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
+import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -19,8 +21,8 @@ public class SrCategoryResponseDTO extends BaseDTO{
     SrSetup supplierCategory;
     List<SrDelScale> deliveryScale;
     List<SrNcScale> ncScale;
-  /**  ToDo Add additional attributes once new table has been created for
-    PO Scale and QIC weights **/
+    List<SrPoScale> srPoScale;
+    List<SrQicWeights> srQicWeights;
     List<SrSetupHist> supplierCategoryHist;
 
     public SrSetup getSupplierCategory() {
@@ -46,6 +48,23 @@ public class SrCategoryResponseDTO extends BaseDTO{
     public void setNcScale(List<SrNcScale> ncScale) {
         this.ncScale = ncScale;
     }
+
+    public List<SrPoScale> getSrPoScale() {
+        return srPoScale;
+    }
+
+    public void setSrPoScale(List<SrPoScale> srPoScale) {
+        this.srPoScale = srPoScale;
+    }
+
+    public List<SrQicWeights> getSrQicWeights() {
+        return srQicWeights;
+    }
+
+    public void setSrQicWeights(List<SrQicWeights> srQicWeights) {
+        this.srQicWeights = srQicWeights;
+    }
+    
     public List<SrSetupHist> getSupplierCategoryHist() {
         return supplierCategoryHist;
     }
