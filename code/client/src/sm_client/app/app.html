@@ -4,8 +4,31 @@
     <script src="./assets/layouts/layout/scripts/layout.min.js"></script>
     <script src="./assets/layouts/layout/scripts/demo.min.js"></script> 
     <script src="./scripts/sortable.js"></script>
-    <script>  
-       
+    <script>
+            function openTab(evt, cityName) {
+                console.log(evt, cityName);
+                var i, tabcontent, tablinks;
+                tabcontent = document.getElementsByClassName("tabcontent");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                }
+                tablinks = document.getElementsByClassName("tablinks");
+                for (i = 0; i < tablinks.length; i++) {
+                    tablinks[i].className = tablinks[i].className.replace(" active", "");
+                    tablinks[i].className = tablinks[i].className.replace("active", "");
+                    tablinks[i].style.height = "";
+                }
+                document.getElementById(cityName).style.display = "block";
+                
+                // if(!evt.currentTarget){
+                    $("#"+cityName+"Tab").css("height","40px");
+                    $("#"+cityName+"Tab").addClass("active");
+                // }
+                // else{
+                    evt.target.style.height = "40px";
+                    evt.currentTarget.className += " active";
+                // }
+            }
     </script>
 
 <div>    

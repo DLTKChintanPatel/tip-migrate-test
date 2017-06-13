@@ -2560,3 +2560,63 @@ textarea {
   -webkit-border-radius: 6px 0 6px 6px;
   -moz-border-radius: 6px 0 6px 6px;
   border-radius: 6px 0 6px 6px; }
+
+.tabcontent {
+  display: none; }
+
+#correctiveAction .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+.sqm-checkbox {
+  width: 16px;
+  height: 16px; }
+
+.sr-cat-header-fontsize {
+  font-size: 1.2em; }
+
+.sqm-hr {
+  height: 5px;
+  background-color: #D5DADB; }
+
+#general .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#nonconformance .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#blendedRating .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#blendedRating .custom-input-size {
+  width: 67% !important; }
+
+#receiving .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#validation .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+.no-bullets {
+  list-style: none; }
+
+#reporting .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#po .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#comments .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
+
+#list .equal-margin {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important; }
