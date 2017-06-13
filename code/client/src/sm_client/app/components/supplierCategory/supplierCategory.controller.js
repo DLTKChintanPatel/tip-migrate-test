@@ -478,7 +478,7 @@ class SupplierCategoryController extends ComponentController {
 
       getHistoryGridConfig(){
         let historyGridConfig = new GridController().getGridDefaultConfig();
-        historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns();
+        historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
         historyGridConfig['editing'] =  {
             mode: 'row'
         }

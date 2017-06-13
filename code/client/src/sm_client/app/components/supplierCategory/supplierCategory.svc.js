@@ -93,43 +93,43 @@ class SupplierCategoryService {
         return columns;
     }
 
-    getHistoryGridColumns(){
+    getHistoryGridColumns(lang){
          let columns = [
             {
                 
                 alignment: 'center',
                 dataField: 'vendorType',
-                caption: 'SR Category'
+                caption: lang.SR_CATEGORY
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Revision'
+                caption: lang.REVISION
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Revised By'
+                caption: lang.REVISED_BY
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Date Revised'
+                caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Use NC Disposition Scale Factor'
+                caption: lang.USE_NC_DISPOSITION_SCALE_FACTOR
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Date Type'
+                caption: lang.DATE_TYPE
             }
         ];
         return columns;
