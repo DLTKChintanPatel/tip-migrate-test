@@ -175,12 +175,14 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
+            'editing.allowUpdating': false,  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
@@ -280,6 +282,30 @@ class SupplierCategoryController extends ComponentController {
                 }
                 this.listData = data.srCategoryList;             
                 $log.info('RESULTS: ', this.listData);
+                if(this.listData){
+                    this.getSrCategoryData(this.listData[0]);
+                }
+            });
+    }
+
+    getSrCategoryData(categoryInfo){
+            let params ={
+                loginId :this.userData.loginId,
+                businessUnit:this.userData.businessUnit,
+                supplierCategory: categoryInfo.srCategory
+            }
+
+            this.supplierCategoryService.getSrCategoryData(params).then(data =>{
+                $log.info('getSrCategoryData: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                else{
+                    this.srCategorySpecificData = data;             
+                    $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
+                    // this.updateTabs(this.srCategorySpecificData);
+                }
+
             });
     }
 
