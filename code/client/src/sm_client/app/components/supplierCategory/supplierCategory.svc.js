@@ -77,17 +77,17 @@ class SupplierCategoryService {
         return columns;
     }
 
-     getPOScaleFactorsGridColumns(){
+     getPOScaleFactorsGridColumns(lang){
          let columns = [
             { 
                 alignment: 'center',
                 dataField: 'vendorType',
-                caption: 'Days(Early/Late)'
+                caption: lang.DAYS_EARLY_LATE
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Scale Factor'
+                caption: lang.SCALE_FACTOR
             }
         ];
         return columns;
@@ -134,6 +134,23 @@ class SupplierCategoryService {
         ];
         return columns;
     }
+
+    getQualitativeScaleFactorsGridColumns(lang){
+         let columns = [
+            { 
+                alignment: 'center',
+                dataField: 'vendorType',
+                caption: lang.DAYS_EARLY_LATE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'vendorTypeDesc',
+                caption: lang.SCALE_FACTOR
+            }
+        ];
+        return columns;
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new SupplierCategoryService(dataService);
