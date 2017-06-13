@@ -8,6 +8,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
@@ -15,12 +17,14 @@ import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierCategoryService;
+import static com.tiptech.tipqaweb.controller.AuditController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "SupplierCategoryController")
@@ -99,6 +103,20 @@ public class SupplierCategoryController {
             response = new SrCategoryUpdateResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/suppliercategory/memotext", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getSrCategoryComment(@RequestBody MemoRequestDTO req){
+        MemoResponseDTO response = null;
+        try {
+            response = supplierCategoryService.getMemoText(req);
+        } catch (Exception e) {
+            response = new MemoResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }

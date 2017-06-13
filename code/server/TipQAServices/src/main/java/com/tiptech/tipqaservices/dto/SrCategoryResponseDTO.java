@@ -19,12 +19,13 @@ import java.util.List;
 public class SrCategoryResponseDTO extends BaseDTO{
     
     SrSetup supplierCategory;
+    String srCategoryComment;
     List<SrDelScale> deliveryScale;
     List<SrNcScale> ncScale;
     List<SrPoScale> srPoScale;
     List<SrQicWeights> srQicWeights;
     List<SrSetupHist> supplierCategoryHist;
-
+    
     public SrSetup getSupplierCategory() {
         return supplierCategory;
     }
@@ -71,5 +72,13 @@ public class SrCategoryResponseDTO extends BaseDTO{
 
     public void setSupplierCategoryHist(List<SrSetupHist> supplierCategoryHist) {
         this.supplierCategoryHist = supplierCategoryHist;
+    }
+
+    public String getSrCategoryComment() {
+        return srCategoryComment;
+    }
+
+    public void setSrCategoryComment(String srCategoryComment) {
+        this.srCategoryComment = srCategoryComment;
     }
 }

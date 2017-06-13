@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryListResponseDTO;
@@ -28,6 +30,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -40,6 +43,9 @@ public class SupplierCategoryService {
     
     @Autowired
     DateUtils dateUtils;
+    
+    @Autowired
+    private MemoService memoService;
     
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
@@ -71,6 +77,12 @@ public class SupplierCategoryService {
         List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrQicWeights> qciWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrSetupHist> srCategoryHist = srSetupDao.getCategoryHistory(request.getSupplierCategory(), request.getBusinessUnit());
+        long commentMtsn = (long)srSetup.getCommentsMtsn();
+        MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
+        memoRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        memoRequestDTO.setMtsn(commentMtsn);
+        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
+        response.setSrCategoryComment(memoResponse.getText()); 
         response.setSupplierCategory(srSetup);
         response.setDeliveryScale(receivingDelScale);
         response.setNcScale(ncScale);
@@ -214,5 +226,16 @@ public class SupplierCategoryService {
         }
         response.setIsSuccess(isSuccess);
         return response;
+    }
+    
+    public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
+        memoRequestDTO.setrStatus("A");
+        memoRequestDTO.setModuleType("SR");
+        MemoResponseDTO memoResponse = new MemoResponseDTO();
+        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
+            memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
+            memoResponse.setText(memoResponse.getText());
+        }
+        return memoResponse;
     }
 }
