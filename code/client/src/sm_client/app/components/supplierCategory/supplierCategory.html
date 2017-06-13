@@ -645,73 +645,73 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <b class="sr-cat-header-fontsize">Scale Factor</b> 
+                                <b class="sr-cat-header-fontsize">{{vm.vari[0].SCALE_FACTOR }}</b> 
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
-                                    <label>Rate Method</label>
+                                    <label>{{vm.vari[0].RATE_METHOD }}</label>
                                     <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
-                                    <label>Allow Receivers with Purchase Type(s)</label>
+                                    <label>{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE }}</label>
                                     <input type="text" class="form-control">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <b class="sr-cat-header-fontsize">Date Type</b> 
+                                        <b class="sr-cat-header-fontsize">{{vm.vari[0].DATE_TYPE }}</b> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">                                  
-                                        <label>Date Scheduled</label>
+                                        <label>{{vm.vari[0].DATE_SCHEDULED }}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label>Date Originally Promised</label>
+                                        <label>{{vm.vari[0].DATE_ORIGINALLY_PROMISED }}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label>Date MRP Needed</label>
+                                        <label>{{vm.vari[0].DATE_MRP_NEEDED }}</label>
                                     </div>
                                     <div class="equal-margin">
-                                        <b class="sr-cat-header-fontsize">Quality Weighting</b> 
+                                        <b class="sr-cat-header-fontsize">{{vm.vari[0].QUALITY_WEIGHTING }}</b> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
-                                        <label>Pieces</label>
+                                        <label>{{vm.vari[0].PIECES }}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                     <div class="equal-margin">
-                                        <label>Lots</label>
+                                        <label>{{vm.vari[0].LOTS }}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <b class="sr-cat-header-fontsize">Receivers with no Date</b> 
+                                        <b class="sr-cat-header-fontsize">{{vm.vari[0].RECEIVERS_WITH_NO_DATE }}</b> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label>Ignore Blank Dates</label>
+                                        <label>{{vm.vari[0].IGNORE_BLANK_DATES }}</label>
                                     </div>
                                     <div>  
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label>Treat Blank Dates as on Time</label>
+                                        <label>{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME }}</label>
                                     </div>
                                     <div class="equal-margin">
-                                        <b class="sr-cat-header-fontsize">Delivery Weighting</b> 
+                                        <b class="sr-cat-header-fontsize">{{vm.vari[0].DELIVERY_WEIGHTING }}</b> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
-                                        <label>Pieces</label>
+                                        <label>{{vm.vari[0].PIECES }}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                     <div class="equal-margin">
-                                        <label>Lots</label>
+                                        <label>{{vm.vari[0].LOTS }}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                 </div>
@@ -719,19 +719,19 @@
                         </div>
                         <div class="col-sm-7 col-md-7">
                             <div class="equal-margin">
-                                <b class="sr-cat-header-fontsize">Delivery Window</b>
+                                <b class="sr-cat-header-fontsize">{{vm.vari[0].DELIEVERY_WINDOW }}</b>
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label>Allowable days Early</label>
+                                        <label>{{vm.vari[0].ALLOWABLE_DAYS_EARLY }}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label>Allowable Late</label>
+                                        <label>{{vm.vari[0].ALLOWABLE_LATE }}</label>
                                         <input type="text" class="form-control">
                                     </div>
                             </div> 
@@ -740,7 +740,7 @@
                             <div class="col-sm-1 col-md-3"> </div>
                             <div class="col-sm-11 col-md-9">
                                 <div class="equal-margin">
-                                    <b class="sr-cat-header-fontsize">Scale Factor</b>
+                                    <b class="sr-cat-header-fontsize">{{vm.vari[0].SCALE_FACTOR }}</b>
                                     <hr class="sqm-hr">
                                 </div>
                             <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
@@ -765,7 +765,7 @@
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="equal-margin">
-                        <b class="sr-cat-header-fontsize">Qualitative Analysis Setup</b>
+                        <b class="sr-cat-header-fontsize">{{vm.vari[0].QUALITATIVE_ANALYSIS_SETUP }}</b>
                         <hr class="sqm-hr">
                     </div>
                     <div class="row">
@@ -775,7 +775,7 @@
                         </div>
                     </div>
                     <div style="float:right" class="equal-margin">
-                            <label>Total</label>
+                            <label>{{vm.vari[0].TOTAL }}</label>
                             <input type="text" class="form-control" ng-readonly="true">
                     </div>
                 </div>
