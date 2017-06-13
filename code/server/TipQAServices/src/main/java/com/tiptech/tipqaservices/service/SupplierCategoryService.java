@@ -24,6 +24,7 @@ import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -110,15 +111,22 @@ public class SupplierCategoryService {
         boolean isSuccess = false;   
         SrSetup srCategory = null;
         if(request.isIsCategoryUpdating()){
-            srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
-            if(srCategory != null){
-                BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+            boolean isSrCategoryValid = this.validateSupplierCategoryUpdate(request, response);
+            if(isSrCategoryValid){
+                srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+                if(srCategory != null){
+                    BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+                }else{
+                    response.setMessage("CATEGORY_NOT_FOUND");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
             }
         }else if(request.isIsCategoryCreating()){
-            srCategory = new SrSetup();
-            //validate
-            BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
-            
+            boolean isSrCategoryValid = this.validateNewSupplierCategory(request, response);
+            if(isSrCategoryValid){
+                srCategory = new SrSetup();
+                BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+            }
         }
         if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
             srCategory.setRStatus("A");
@@ -126,25 +134,67 @@ public class SupplierCategoryService {
             srCategory.setRevisedBy(request.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
             isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory);
+            if(isSuccess && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS") && request.isSetResetCategoryForSkipLot()){
+                String flag = request.getSetOrResetFlag(); //can be 'set' or 'reset'
+                //ToDo skiplot processing
+            }
+        }else{
+            response.setMessage("INVALID_CATEGORY_SETUP");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         response.setIsSuccess(isSuccess);
         return response;
     }
     
-    private boolean validateNewSupplierCategory(SrCategoryUpdateRequestDTO request){
+    private boolean validateNewSupplierCategory(SrCategoryUpdateRequestDTO request, SrCategoryUpdateResponseDTO response){
         boolean isSrCategoryValid;
         if(request.getSrCategory() != null || request.getBusinessUnit() != null){
             isSrCategoryValid = false;
+            response.setMessage("CATEGORY_NAME_CAN_NOT_BE_LEFT_BLANK");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }else{
             SrSetup srSetup = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
             //Valid, if it's not exist
             isSrCategoryValid = (srSetup == null)? true : false;
+            if(!isSrCategoryValid){
+                response.setMessage("ACTIVE_CATEGORY_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }
+        if(isSrCategoryValid){
+            isSrCategoryValid = validateSupplierCategoryUpdate(request, response);
         }
         return isSrCategoryValid;
     }
     
-    //ToDo implement
-    private boolean validateSupplierCategoryUpdate(SrCategoryUpdateRequestDTO request){
-        return false;
+    private boolean validateSupplierCategoryUpdate(SrCategoryUpdateRequestDTO request, SrCategoryUpdateResponseDTO response){
+        boolean isSrCategoryValid = true;
+        long receivingQualityWeights = request.getRiWeightLots()+ request.getRiWeightPieces();
+        long receivingDeliveryWeights = request.getRiDelivLots()+ request.getRiDelivPieces();
+        long ncWeights = request.getNcWeightLots()+ request.getNcWeightPieces();
+        BigDecimal qualitySettings = request.getReceivingDeliveryWeight().add(request.getPoLineDeliveryWeight());
+        BigDecimal deliverySettings = request.getQualitativeAnalysisWeight().add(request.getQRiQual()).add(request.getFinalNcRatingWeight()).add(request.getQCa()).add(request.getDpmoWeight());
+        BigDecimal overallSettings = request.getRRiDel().add(request.getPoLineDeliveryWeightOverall()).add(request.getQualitativeAnalysisWeightOverall()).add(request.getRRiQual()).add(request.getFinalNcRatingWeightOverall()).add(request.getRCa()).add(request.getDpmoWeightOverall());
+        long poDelWeights = request.getPoDelivLots()+ request.getPoDelivPieces();
+        long qualitativeWeightings = 0;
+        for(SrQicWeights qicWeights : request.getQciWeights()){
+            qualitativeWeightings = qualitativeWeightings + qicWeights.getQicWeight();
+        }
+        
+        if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || poDelWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
+            isSrCategoryValid = false;
+            response.setMessage("INVALID_CATEGORY_SETUP_WEIGHTS");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
+        }
+        //Skip Lot Required Rating should be greater or equal to zero if Skip Lot is activated.
+        //Skip Lot Required Rating should be less than or equal to 100 if Skip Lot is activated.
+        //Skip Lot Rating Type should not be blank if Skip Lot is activated.
+        //Skip Log Frequency should be greater than zero if Skip Lot is activated.
+        if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() != null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
+            //Do not prevent supplier category update when skip lot parameters are incomplete
+            response.setMessage("INVALID_SKIP_LOT_PARAMS");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
+        }
+        return isSrCategoryValid;
     }
 }

@@ -83,7 +83,12 @@ REASSIGN_AUDIT = Reassign Audit
 #SrCategorySetup
 #supplierCategory.html
 INACTIVE_CATEGORY_EXIST = Inactive Supplier Category is already exist in history record. Do you wish to load category setup from history?
-ACTIVE_CATEGORY_EXIST = Active Supplier Category is already exist.
+ACTIVE_CATEGORY_EXIST = You can not create this Supplier Category. Active Supplier Category is already exist. 
+CATEGORY_NAME_CAN_NOT_BE_LEFT_BLANK = Supplier category name can not be left blank.
+CATEGORY_NOT_FOUND = Unable to find existing Supplier category.
+INVALID_CATEGORY_SETUP_WEIGHTS  = Supplier category setup is invalid. Make sure that all weights total to zero. 
+INVALID_SKIP_LOT_PARAMS = Unable to set or reset supplier in category for use with skip lot due to incomplete skip lot parameters which are required.
+
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
