@@ -76,11 +76,11 @@
                         <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label>
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
-                            <label >{{vm.vari[0].SR_CATEGORY}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].SR_CATEGORY}}</label>
                             <input type="text" class="form-control">
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
                             <textarea id="" class="form-control" cols="30" rows="5"></textarea>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
@@ -88,30 +88,30 @@
                             <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
                         </div>
                         <div class="equal-margin">
-                            <label  ng-attr-title="{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}">{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
+                            <label ng-attr-title="{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}">{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
                             <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
                         </div>
                     </div>
                     <div>
-                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                         <hr class="sqm-hr">
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].VERSION}}" >{{vm.vari[0].VERSION}}</label>
+                            <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
                             <input type="text" class="form-control" ng-readonly="true">
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].REVISION_BY}}">{{vm.vari[0].REVISION_BY}}</label>
+                            <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
                             <input type="text" class="form-control" ng-readonly="true">
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
                             <input type="text" class="form-control" ng-readonly="true">
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-4 col-sm-6 col-xs-12">
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].BID_CALCULATOR}}">{{vm.vari[0].BID_CALCULATOR}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:112px" ng-attr-title="{{vm.vari[0].BID_CALCULATOR}}">{{vm.vari[0].BID_CALCULATOR}}</label>
                     <hr class="sqm-hr">
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}">{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
@@ -119,43 +119,43 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
-                            <p ng-attr-title="{{vm.vari[0].CREDIT_CERTIFICATION}}"><b>{{vm.vari[0].CREDIT_CERTIFICATION}}</b></p>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:150px" ng-attr-title="{{vm.vari[0].CREDIT_CERTIFICATION}}">{{vm.vari[0].CREDIT_CERTIFICATION}}</label>
                             <hr class="sqm-hr">
                             <div class="">
-                                <label ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}">{{vm.vari[0].DOLLAR_AMOUNT}}</label>
+                                <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}">{{vm.vari[0].DOLLAR_AMOUNT}}</label>
                                 <input type="text" class="form-control" >
                             </div>
                             <div >
-                                <label ng-attr-title="{{vm.vari[0].PERCENTAGE}}">{{vm.vari[0].PERCENTAGE}}</label>
+                                <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}">{{vm.vari[0].PERCENTAGE}}</label>
                                 <input type="text" class="form-control" >
                             </div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}">{{vm.vari[0].USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}">{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_3_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].OVERALL_3_MONTH}}" class="wrap-lablel" style="width:124px">
                                 <input type="radio" ng-model="" value="" >
                                 {{vm.vari[0].OVERALL_3_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_6_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].OVERALL_6_MONTH}}" class="wrap-lablel" style="width:124px">
                                 <input type="radio" ng-model="" value="">
                                 {{vm.vari[0].OVERALL_6_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_12_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].OVERALL_12_MONTH}}" class="wrap-lablel" style="width:130px">
                                 <input type="radio" ng-model="" value="">
                                 {{vm.vari[0].OVERALL_12_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_3_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].QUALITY_3_MONTH}}" class="wrap-lablel" style="width:124px">
                                 <input type="radio" ng-model="" value="">
                                 {{vm.vari[0].QUALITY_3_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_6_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].QUALITY_6_MONTH}}" class="wrap-lablel" style="width:124px">
                                 <input type="radio" ng-model="" value="">
                                 {{vm.vari[0].QUALITY_6_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_12_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].QUALITY_12_MONTH}}" class="wrap-lablel" style="width:130px">
                                 <input type="radio" ng-model="" value="">
                                 {{vm.vari[0].QUALITY_12_MONTH}}
                             </label><br/>
@@ -165,54 +165,54 @@
 
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
                     <hr class="sqm-hr">
                     <div>
                         <div >
-                            <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}">{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}</label>
-                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                            <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}</label>
+                            <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" style="float:right"/>
                         </div>
                         <div >
-                            <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}">{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>
-                            <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                            <label ng-attr-title="{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}" >{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>
+                            <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" style="float:right"/>
                         </div >
                         <br/>
-                        <label style="margin-right:20px" ng-attr-title="{{vm.vari[0].RESET}}">
+                        <label style="margin-right:20px" ng-attr-title="{{vm.vari[0].RESET}}" class="wrap-lablel" style="width:95px">
                             <input type="radio" ng-model="vm.test" value="Reset">{{vm.vari[0].RESET}}
                         </label>
-                        <label ng-attr-title="{{vm.vari[0].SET}}">
+                        <label ng-attr-title="{{vm.vari[0].SET}}" class="wrap-lablel" style="width:95px">
                             <input type="radio" ng-model="vm.test" value="Set">{{vm.vari[0].SET}}
                         </label><br/>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}">{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
+                            <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" class="wrap-lablel" style="width:414px">{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
                             <input type="text" ng-model="" class="form-control" />
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:173px" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}" class="wrap-lablel" style="width:180px">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_3_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].OVERALL_3_MONTH}}" class="wrap-lablel" style="width:124px">
                             <input type="radio" ng-model="" value="" >
                             {{vm.vari[0].OVERALL_3_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_6_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].OVERALL_6_MONTH}}" class="wrap-lablel" style="width:124px">
                             <input type="radio" ng-model="" value=""  >
                             {{vm.vari[0].OVERALL_6_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_12_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].OVERALL_12_MONTH}}" class="wrap-lablel" style="width:130px">
                             <input type="radio" ng-model="" value="" >
                             {{vm.vari[0].OVERALL_12_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_3_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].QUALITY_3_MONTH}}" class="wrap-lablel" style="width:124px">
                             <input type="radio" ng-model="" value="" >
                             {{vm.vari[0].QUALITY_3_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_6_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].QUALITY_6_MONTH}}" class="wrap-lablel" style="width:124px">
                             <input type="radio" ng-model="" value="" >
                             {{vm.vari[0].QUALITY_6_MONTH}}
                             </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_12_MONTH}}">
+                            <label ng-attr-title="{{vm.vari[0].QUALITY_12_MONTH}}" class="wrap-lablel" style="width:130px">
                             <input type="radio" ng-model="" value="" >
                             {{vm.vari[0].QUALITY_12_MONTH}}
                             </label><br/>
@@ -220,25 +220,25 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}">{{vm.vari[0].USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}">{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
                             <div>   
-                            <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}">{{vm.vari[0].SKIP_LOTS}}</label>
-                            <input type="text" ng-model=""  class="form-control">
+                                <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px">{{vm.vari[0].SKIP_LOTS}}</label>
+                                <input type="text" ng-model=""  class="form-control">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label><br/>
+                                <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                                 <input type="text" ng-model=""  class="form-control">
                             </div>
                             <div >
-                                <label ng-attr-title="{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}">{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}</label><br/>
+                                <label ng-attr-title="{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px">{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}</label>
                                 <input type="text" ng-model=""  class="form-control">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}">{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
-                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
-                                <label ng-attr-title="{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}">{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>
-                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                                <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
+                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right"/><br/>
+                                <label ng-attr-title="{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>
+                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right"/>
                             </div>
                         </div>
                     </div>
@@ -257,23 +257,23 @@
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="equal-margin">
-                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}">{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}</label>
+                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}</label>
                         <hr class="sqm-hr">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
                         <input type ="text" class="form-control">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
                         <input type="text"  class="form-control">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
                         <input type="text" class="form-control">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
                         <input type="checkbox" style="float:right" class="sqm-checkbox">
                     </div>
                 </div>
@@ -295,16 +295,16 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label> 
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" >{{vm.vari[0].SCALE_FACTOR}}</label> 
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
-                                    <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}">{{vm.vari[0].RATE_METHOD}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].RATE_METHOD}}</label>
                                     <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
-                                    <label ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
                                     <input type="text" class="form-control">
                                 </div>
                             </div>
@@ -315,37 +315,37 @@
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <b class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DATE_TYPE}}">{{vm.vari[0].DATE_TYPE}}</b> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" ng-attr-title="{{vm.vari[0].DATE_TYPE}}" >{{vm.vari[0].DATE_TYPE}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">                                  
-                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].QUALITY_WEIGHTING}}">{{vm.vari[0].QUALITY_WEIGHTING}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:150px" ng-attr-title="{{vm.vari[0].QUALITY_WEIGHTING}}">{{vm.vari[0].QUALITY_WEIGHTING}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px">{{vm.vari[0].PIECES}}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px">{{vm.vari[0].LOTS}}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}">{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:205px" ng-attr-title="{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}" >{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
@@ -357,15 +357,15 @@
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
+                                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].PIECES}}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].LOTS}}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                 </div>
@@ -373,19 +373,19 @@
                         </div>
                         <div class="col-sm-7 col-md-7">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DELIEVERY_WINDOW}}">{{vm.vari[0].DELIEVERY_WINDOW}}</label>
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].DELIEVERY_WINDOW}}">{{vm.vari[0].DELIEVERY_WINDOW}}</label>
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
                                         <input type="text" class="form-control">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}">{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].ALLOWABLE_LATE}}</label>
                                         <input type="text" class="form-control">
                                     </div>
                             </div> 
@@ -394,7 +394,7 @@
                             <div class="col-sm-1 col-md-3"> </div>
                             <div class="col-sm-11 col-md-9">
                                 <div class="equal-margin">
-                                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label>
+                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:105px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
                             <tipgrid gridcontainer="vm.receivingGridContainer" gridconfig="vm.receivingGridConfig" results="vm.receivingScaleFactorsData" gridcanedit="vm.receivingGridCanEdit"></tipgrid>
@@ -418,23 +418,23 @@
         <div id="nonconformance" class="tabcontent white-bk" style="padding:20px">
             <div class="row">   
                 <div class="col-md-5 col-sm-12">  
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
+                        <label Sng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
                         <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
                     </div>
                     <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
                 </div>
                 <div class="col-md-7 col-sm-12">  
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_WEIGHT}}">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_WEIGHT}}">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>
                     <hr class="sqm-hr">
                     <div class="form-inline" style="margin:10px 0">
-                        <label ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
+                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
                         <input type="text" class="form-control">
                     </div>
-                    <div class="form-inline" style="margin:10px 0; margin-left:13px">
-                        <label ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
+                    <div class="form-inline" style="margin:10px 0;">
+                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
                         <input type="text" class="form-control">
                     </div>
                 </div>
@@ -454,82 +454,82 @@
         <div id="blendedRating" class="tabcontent white-bk" style="padding:20px">
             <div class="row">
                 <div class="col-md-4">
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DELIVERY_SETTINGS}}">{{vm.vari[0].DELIVERY_SETTINGS}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].DELIVERY_SETTINGS}}">{{vm.vari[0].DELIVERY_SETTINGS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
+                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
                         <input type="text" class="form-control custom-input-size" ng-readonly="true">
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].QUALITY_SETTINGS}}">{{vm.vari[0].QUALITY_SETTINGS}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].QUALITY_SETTINGS}}">{{vm.vari[0].QUALITY_SETTINGS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:230px" ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
+                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
                         <input type="text" class="form-control custom-input-size" ng-readonly="true">
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].OVERALL_SETTINGS}}">{{vm.vari[0].OVERALL_SETTINGS}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].OVERALL_SETTINGS}}">{{vm.vari[0].OVERALL_SETTINGS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
+                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
                         <input type="text" class="form-control custom-input-size">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
+                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
                         <input type="text" class="form-control custom-input-size" ng-readonly="true">
                     </div>
                 </div>

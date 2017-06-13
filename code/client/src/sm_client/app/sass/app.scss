@@ -81,7 +81,7 @@ body, h1, h2, h3, h4, h5, h6 {
 .wrap-lablel {
   white-space: nowrap;
   text-overflow: ellipsis;
-  display: block;
+  display: inline;
   overflow: hidden;
 }
 .btn {
