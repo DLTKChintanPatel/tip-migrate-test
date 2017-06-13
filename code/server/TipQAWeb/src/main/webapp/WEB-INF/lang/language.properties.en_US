@@ -526,3 +526,9 @@ QUALITATIVE = Qualitative
 COMMENTS = Comments
 HISTORY = History
 LIST = List
+
+#SRCAT QUALITATIVE SCREEN
+QUALITATIVE_ANALYSIS_SETUP = Qualitative Analysis Setup
+
+#SRCAT PO SCREEN
+RECEIVERS_WITH_NO_DATE= Receivers with no Date
