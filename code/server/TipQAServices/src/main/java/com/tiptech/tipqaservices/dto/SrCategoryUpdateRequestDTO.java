@@ -34,6 +34,8 @@ public class SrCategoryUpdateRequestDTO {
     private Long certCreditPercnt;      //Percentage
     private String bidcalcUseRate;  //Use Rating of
     private String useInSkipLot;
+    private boolean setResetCategoryForSkipLot;
+    private String setOrResetFlag;
     private Long skipLotRequiredRating;
     private String skipLotUseRating;    //Use rating of
     private Long skipFrequency;     //Skip lots
@@ -58,10 +60,10 @@ public class SrCategoryUpdateRequestDTO {
     private String useRecDateMRP;
     private String nullDateOntime;  //Receiving
     private List<SrDelScale> recDeliveryScale; 
-    private Long riWeightLots;
-    private Long riWeightPieces;
-    private Long riDelivPieces;
-    private Long riDelivLots;
+    private Long riWeightLots;  //Receiving Quality
+    private Long riWeightPieces;    //Receiving Quality
+    private Long riDelivPieces;     //Receiving Delivery
+    private Long riDelivLots;      //Receiving Delivery
 
     //Nonconformance
     List<SrNcScale> ncScale;
@@ -77,7 +79,7 @@ public class SrCategoryUpdateRequestDTO {
     private BigDecimal finalNcRatingWeight;
     private BigDecimal QCa;     //Final CA rating weight
     private BigDecimal dpmoWeight;
-    private BigDecimal rRiDel;    //receivingDeliveryWeightOverall
+    private BigDecimal RRiDel;    //receivingDeliveryWeightOverall
     private BigDecimal poLineDeliveryWeightOverall;
     private BigDecimal qualitativeAnalysisWeightOverall;
     private BigDecimal RRiQual;     //riQualityWeightOverall
@@ -481,12 +483,12 @@ public class SrCategoryUpdateRequestDTO {
         this.dpmoWeight = dpmoWeight;
     }
 
-    public BigDecimal getrRiDel() {
-        return rRiDel;
+    public BigDecimal getRRiDel() {
+        return RRiDel;
     }
 
-    public void setrRiDel(BigDecimal rRiDel) {
-        this.rRiDel = rRiDel;
+    public void setRRiDel(BigDecimal RRiDel) {
+        this.RRiDel = RRiDel;
     }
 
     public BigDecimal getPoLineDeliveryWeightOverall() {
@@ -799,5 +801,21 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setSrCategoryRev(long srCategoryRev) {
         this.srCategoryRev = srCategoryRev;
+    }
+
+    public boolean isSetResetCategoryForSkipLot() {
+        return setResetCategoryForSkipLot;
+    }
+
+    public void setSetResetCategoryForSkipLot(boolean setResetCategoryForSkipLot) {
+        this.setResetCategoryForSkipLot = setResetCategoryForSkipLot;
+    }
+
+    public String getSetOrResetFlag() {
+        return setOrResetFlag;
+    }
+
+    public void setSetOrResetFlag(String setOrResetFlag) {
+        this.setOrResetFlag = setOrResetFlag;
     }
 }

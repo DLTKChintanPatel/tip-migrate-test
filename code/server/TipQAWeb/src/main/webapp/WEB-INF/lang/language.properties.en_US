@@ -83,7 +83,12 @@ REASSIGN_AUDIT = Reassign Audit
 #SrCategorySetup
 #supplierCategory.html
 INACTIVE_CATEGORY_EXIST = Inactive Supplier Category is already exist in history record. Do you wish to load category setup from history?
-ACTIVE_CATEGORY_EXIST = Active Supplier Category is already exist.
+ACTIVE_CATEGORY_EXIST = You can not create this Supplier Category. Active Supplier Category is already exist. 
+CATEGORY_NAME_CAN_NOT_BE_LEFT_BLANK = Supplier category name can not be left blank.
+CATEGORY_NOT_FOUND = Unable to find existing Supplier category.
+INVALID_CATEGORY_SETUP_WEIGHTS  = Supplier category setup is invalid. Make sure that all weights total to zero. 
+INVALID_SKIP_LOT_PARAMS = Unable to set or reset supplier in category for use with skip lot due to incomplete skip lot parameters which are required.
+
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
@@ -459,7 +464,7 @@ DAYS_EARLY_LATE = Days(Early/Late)
 DISPOSITION_SCALE_FACTORS = Disposition Scale Factors 
 USE_NC_DISPOSITION_SCALE_FACTORS = Use NC Disposition Scale Factors
 NC_DISPOSITION = NC Disposition
-SCALE_FACTOR = Scale Factor
+NC_SCALE_FACTOR = Scale Factor
 NONCONFORMANCE_WEIGHT = NonConformance Weight
 
 #SRCAT Blended Rating screen
@@ -488,6 +493,14 @@ SUPPLEIR_TYPE = Supplier Type
 COMMODITY_CODE = Commodity Code
 PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
 PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
+
+#SRCAT Reporting screen
+DEFAULT_RATING_ALERT_NOTIFICATION = Default Rating Alert Notification
+EMAIL_RECIPIENT_LOGINID = Email Recipient Login ID
+SENDING_ALERT_NOTIFICATION = Send Rating Alert Notification if selected Rating Falls Below
+SUPPLIER_RATING_SCORECARD_REPORT = Supplier Rating Scorecard Report
+DEFAULT_DELIVERY_TARGET = Default Delivery Target
+DEFAULT_PERFOAMANCE_TARGET = Default Performance Target
 
 #SRCAT LIST SCREEN
 SR_CATEGORY = SR Category

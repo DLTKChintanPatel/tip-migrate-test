@@ -72,7 +72,10 @@ public class SupplierCategoryController {
         return response;
     } 
     
-    @RequestMapping(value = "/configuration/suppliercategory/create", method = RequestMethod.PUT)
+    /**
+     * This will be used to create as well as update Supplier Category.
+     **/
+    @RequestMapping(value = "/configuration/suppliercategory/update", method = RequestMethod.PUT)
     public SrCategoryUpdateResponseDTO createSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request){
         SrCategoryUpdateResponseDTO response;
         try {
