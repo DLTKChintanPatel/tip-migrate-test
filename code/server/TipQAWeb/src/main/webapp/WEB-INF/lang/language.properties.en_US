@@ -400,8 +400,8 @@ LOGIN_EXPIRED_RELOGIN= Your login session has expired.
 
 #SRCAT General screen
 SCALE_FACTOR = Scale Factor
-USER_ACCTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
-COSIDER_A_SUPPLIER _DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number os consecutive inactive months N(No Activity) or A(CA, NC)
+USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
+COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number os consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
@@ -420,7 +420,7 @@ QUALITY_6_MONTH = Quality 6 Month
 QUALITY_12_MONTH = Quality 12 Month
 SKIP_LOT_MANAGEMENT = Skip Lot Management
 CATEGORY_USED_IN_SKIP_LOT_PROCESSING = Category used in Skip Lot Processing
-SET/RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
+SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
 RESET = Reset 
 SET = Set
 RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING = Rating required to be eligible for Supplier Skip Lot processing
@@ -442,7 +442,7 @@ INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = In
 #SRCAT Receiving screen
 RATE_METHOD = Rate Method
 ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
-BASE_QUALITY_RATINGS_ON_RECIVED_DATE = BAse Quality Ratings on Received Date 
+BASE_QUALITY_RATINGS_ON_RECIVED_DATE = Base Quality Ratings on Received Date 
 DATE_TYPE = Date Type
 DATE_SCHEDULED = Date Scheduled
 DATE_ORIGINALLY_PROMISED = Date Originally Promised 
@@ -455,7 +455,7 @@ PIECES = Pieces
 LOTS = Lots
 QUALITY_WEIGHTING = Quality Weighting
 DELIEVERY_WINDOW = Delivery Window
-ALLOWABLE DAYS_EARLY = Allowable days Early
+ALLOWABLE_DAYS_EARLY = Allowable days Early
 ALLOWABLE_LATE = Allowable Late
 DAYS_EARLY_LATE = Days(Early/Late)
 
@@ -464,7 +464,7 @@ DAYS_EARLY_LATE = Days(Early/Late)
 DISPOSITION_SCALE_FACTORS = Disposition Scale Factors 
 USE_NC_DISPOSITION_SCALE_FACTORS = Use NC Disposition Scale Factors
 NC_DISPOSITION = NC Disposition
-SCALE_FACTOR = Scale Factor
+NC_SCALE_FACTOR = Scale Factor
 NONCONFORMANCE_WEIGHT = NonConformance Weight
 
 #SRCAT Blended Rating screen
@@ -493,6 +493,14 @@ SUPPLEIR_TYPE = Supplier Type
 COMMODITY_CODE = Commodity Code
 PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
 PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
+
+#SRCAT Reporting screen
+DEFAULT_RATING_ALERT_NOTIFICATION = Default Rating Alert Notification
+EMAIL_RECIPIENT_LOGINID = Email Recipient Login ID
+SENDING_ALERT_NOTIFICATION = Send Rating Alert Notification if selected Rating Falls Below
+SUPPLIER_RATING_SCORECARD_REPORT = Supplier Rating Scorecard Report
+DEFAULT_DELIVERY_TARGET = Default Delivery Target
+DEFAULT_PERFOAMANCE_TARGET = Default Performance Target
 
 #SRCAT LIST SCREEN
 SR_CATEGORY = SR Category
