@@ -450,7 +450,7 @@ PIECES = Pieces
 LOTS = Lots
 QUALITY_WEIGHTING = Quality Weighting
 DELIEVERY_WINDOW = Delivery Window
-ALLOWABLE DAYS_EARLY = Allowable days Early
+ALLOWABLE_DAYS_EARLY = Allowable days Early
 ALLOWABLE_LATE = Allowable Late
 DAYS_EARLY_LATE = Days(Early/Late)
 
@@ -513,3 +513,9 @@ QUALITATIVE = Qualitative
 COMMENTS = Comments
 HISTORY = History
 LIST = List
+
+#SRCAT QUALITATIVE SCREEN
+QUALITATIVE_ANALYSIS_SETUP = Qualitative Analysis Setup
+
+#SRCAT PO SCREEN
+RECEIVERS_WITH_NO_DATE= Receivers with no Date
