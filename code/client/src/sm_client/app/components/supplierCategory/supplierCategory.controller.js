@@ -74,7 +74,7 @@ class SupplierCategoryController extends ComponentController {
 
     ncGetGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns();
+        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -285,7 +285,7 @@ class SupplierCategoryController extends ComponentController {
 
     getReceivingScaleFactorsGridConfig(){
         let receivingGridConfig = new GridController().getGridDefaultConfig();
-        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns();
+        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0]);
         receivingGridConfig['editing'] =  {
             mode: 'row'
         }

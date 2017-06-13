@@ -9,18 +9,18 @@ class SupplierCategoryService {
         this.dataService = dataService;
     }
 
-    getDispositionScaleFactorsGridColumns(){
+    getDispositionScaleFactorsGridColumns(lang){
          let columns = [
             {
                 
                 alignment: 'center',
                 dataField: 'vendorType',
-                caption: 'NC Disposition'
+                caption: lang.NC_DISPOSITION //'NC Disposition'
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Scale Factor'
+                caption: lang.NC_SCALE_FACTOR //'Scale Factor'
             }
         ];
         return columns;
@@ -61,17 +61,17 @@ class SupplierCategoryService {
         return columns;
     }
    
-    getReceivingScaleFactorsGridColumns(){
+    getReceivingScaleFactorsGridColumns(lang){
          let columns = [
             { 
                 alignment: 'center',
                 dataField: 'vendorType',
-                caption: 'Days(Early/Late)'
+                caption: lang.DAYS_EARLY_LATE //'Days(Early/Late)'
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Scale Factor'
+                caption: lang.SCALE_FACTOR //'Scale Factor'
             }
         ];
         return columns;
