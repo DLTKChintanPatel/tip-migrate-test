@@ -70,14 +70,12 @@ public class SrSetupDAO {
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrSetupHist.class);
         Projection proj = Projections.max("srCategoryRev");
         maxRevisionQuery.add(Restrictions.eq("srCategory", categoryName));
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));      
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
         maxRevisionQuery.setProjection(proj);      
         
         Criteria cr = session.createCriteria(SrSetupHist.class);
         cr.add(Restrictions.eq("srCategory", categoryName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Subqueries.propertyEq("srCategoryRev", maxRevisionQuery));
         
         SrSetupHist srCategory = (SrSetupHist) cr.uniqueResult();
@@ -130,6 +128,31 @@ public class SrSetupDAO {
             SrSetupHist srSetupHist = new SrSetupHist();
             BeanUtils.copyProperties(supplierCategory, srSetupHist, PropertyHelper.getNullPropertyNames(supplierCategory)); 
             session.saveOrUpdate(supplierCategory); 
+            session.save(srSetupHist);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public Boolean deleteSrCategory(SrSetup supplierCategory){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            SrSetupHist srSetupHist = new SrSetupHist();
+            BeanUtils.copyProperties(supplierCategory, srSetupHist, PropertyHelper.getNullPropertyNames(supplierCategory)); 
+            session.delete(supplierCategory); 
             session.save(srSetupHist);
             tx.commit(); 
             session.close(); 

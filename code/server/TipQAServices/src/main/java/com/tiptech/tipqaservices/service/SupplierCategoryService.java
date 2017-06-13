@@ -130,7 +130,7 @@ public class SupplierCategoryService {
         }
         if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
             srCategory.setRStatus("A");
-            srCategory.setSrCategoryRev(request.getSrCategoryRev()+1); 
+            srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
             srCategory.setRevisedBy(request.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
             isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory);
@@ -196,5 +196,23 @@ public class SupplierCategoryService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
         }
         return isSrCategoryValid;
+    }
+    
+    public SrCategoryUpdateResponseDTO deleteSrCategory(SrCategoryUpdateRequestDTO request) throws SQLException{
+        SrCategoryUpdateResponseDTO response = new SrCategoryUpdateResponseDTO();
+        boolean isSuccess = false;   
+        SrSetup srCategory = null;
+        if(request.isIsCategoryDeleting()){
+            srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+            if(srCategory != null){
+                srCategory.setRStatus("I");
+                srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
+                srCategory.setRevisedBy(request.getLoginId());
+                srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
+                isSuccess = srSetupDao.deleteSrCategory(srCategory);
+            }
+        }
+        response.setIsSuccess(isSuccess);
+        return response;
     }
 }

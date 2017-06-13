@@ -76,10 +76,24 @@ public class SupplierCategoryController {
      * This will be used to create as well as update Supplier Category.
      **/
     @RequestMapping(value = "/configuration/suppliercategory/update", method = RequestMethod.PUT)
-    public SrCategoryUpdateResponseDTO createSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request){
+    public SrCategoryUpdateResponseDTO updateSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request){
         SrCategoryUpdateResponseDTO response;
         try {
             response = supplierCategoryService.createOrUpdateSrCategory(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrCategoryUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/configuration/suppliercategory/delete", method = RequestMethod.PUT)
+    public SrCategoryUpdateResponseDTO deleteSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request){
+        SrCategoryUpdateResponseDTO response;
+        try {
+            response = supplierCategoryService.deleteSrCategory(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SrCategoryUpdateResponseDTO();

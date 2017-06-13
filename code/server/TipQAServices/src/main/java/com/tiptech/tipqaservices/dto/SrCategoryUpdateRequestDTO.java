@@ -21,6 +21,7 @@ public class SrCategoryUpdateRequestDTO {
     private String loginId;
     private boolean isCategoryCreating;
     private boolean isCategoryUpdating;
+    private boolean isCategoryDeleting;
     private boolean isRecScaleUpdating;
     private boolean isNcScaleUpdating;
     private boolean isPoScaleUpdating;
@@ -817,5 +818,13 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setSetOrResetFlag(String setOrResetFlag) {
         this.setOrResetFlag = setOrResetFlag;
+    }
+
+    public boolean isIsCategoryDeleting() {
+        return isCategoryDeleting;
+    }
+
+    public void setIsCategoryDeleting(boolean isCategoryDeleting) {
+        this.isCategoryDeleting = isCategoryDeleting;
     }
 }
