@@ -795,19 +795,19 @@
         <div id="comments" class="tabcontent white-bk" style="padding:20px">
             <div class="row">
                 <div class="col-md-7 col-sm-12">
-                    <label>Comments</label>
-                <textarea id="" class="form-control" rows="6" placeholder="Enter Comments"></textarea>
+                    <label>{{vm.vari[0].COMMENTS }}</label>
+                <textarea id="" class="form-control" rows="6" placeholder="{{vm.vari[0].ENTER_COMMENTS }}"></textarea>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-md-7 col-sm-12" style="height:58px;">
-                    <label>Attachement Bar</label>
+                    <label>{{vm.vari[0].ATTACHEMENT_BAR }}</label>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">
-                    <button class="btn btn-primary btn-md" style="">Save</button>
+                    <button class="btn btn-primary btn-md">{{vm.vari[0].SAVE}}</button>
                 </div>
             </div>
         </div>
@@ -821,19 +821,19 @@
         </div>
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
-                <label>Comments</label>
-            <textarea id="" class="form-control" rows="6" placeholder="Enter Comments"></textarea>
+                <label> {{vm.vari[0].COMMENTS }}</label>
+            <textarea id="" class="form-control" rows="6" placeholder="{{vm.vari[0].ENTER_COMMENTS }}"></textarea>
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12" style="height:58px;">
-                <label>Attachement Bar</label>
+                <label>{{vm.vari[0].ATTACHEMENT_BAR }}</label>
                 <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </div>
 	    </div>
     </div>
     <div id="list" class="tabcontent white-bk" style="padding:20px">
-        <button class="btn btn-default btn-md" style="float:right;margin: 20px 0">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+        <button class="btn btn-default btn-md" style="float:right;margin: 20px 0">{{ vm.vari[0].SAVE_CONFIGURATION }}</button>
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
                 <tipgrid gridcontainer="vm.listGridContainer" gridconfig="vm.listGridConfig" results="vm.listData" gridcanedit="vm.gridCanEdit"></tipgrid>
