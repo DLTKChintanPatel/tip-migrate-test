@@ -450,7 +450,7 @@ PIECES = Pieces
 LOTS = Lots
 QUALITY_WEIGHTING = Quality Weighting
 DELIEVERY_WINDOW = Delivery Window
-ALLOWABLE DAYS_EARLY = Allowable days Early
+ALLOWABLE_DAYS_EARLY = Allowable days Early
 ALLOWABLE_LATE = Allowable Late
 DAYS_EARLY_LATE = Days(Early/Late)
 
@@ -459,7 +459,7 @@ DAYS_EARLY_LATE = Days(Early/Late)
 DISPOSITION_SCALE_FACTORS = Disposition Scale Factors 
 USE_NC_DISPOSITION_SCALE_FACTORS = Use NC Disposition Scale Factors
 NC_DISPOSITION = NC Disposition
-SCALE_FACTOR = Scale Factor
+NC_SCALE_FACTOR = Scale Factor
 NONCONFORMANCE_WEIGHT = NonConformance Weight
 
 #SRCAT Blended Rating screen
@@ -488,6 +488,14 @@ SUPPLEIR_TYPE = Supplier Type
 COMMODITY_CODE = Commodity Code
 PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
 PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
+
+#SRCAT Reporting screen
+DEFAULT_RATING_ALERT_NOTIFICATION = Default Rating Alert Notification
+EMAIL_RECIPIENT_LOGINID = Email Recipient Login ID
+SENDING_ALERT_NOTIFICATION = Send Rating Alert Notification if selected Rating Falls Below
+SUPPLIER_RATING_SCORECARD_REPORT = Supplier Rating Scorecard Report
+DEFAULT_DELIVERY_TARGET = Default Delivery Target
+DEFAULT_PERFOAMANCE_TARGET = Default Performance Target
 
 #SRCAT LIST SCREEN
 SR_CATEGORY = SR Category
