@@ -20,6 +20,28 @@ class SupplierCategoryController extends ComponentController {
         });
         this.activeOrCalenderMonths = ["A","C"];
         this.certValue = ["S","P","B"];
+        this.ratingOptions = {
+            "O3":"Overall 3 Month",
+            "O6":"Overall 6 Month",
+            "O12":"Overall 12 Month",
+            "Q3":"Quality 3 Month",
+            "Q6":"Quality 6 Month",
+            "Q12":"Quality 12 Month",
+            "D3":"Delivery 3 Month",
+            "D6":"Delivery 6 Month",
+            "D12":"Delivery 12 Month"
+        }
+        this.SkipLotRatingOptions = {
+            "O3":"Overall 3 Month",
+            "O6":"Overall 6 Month",
+            "O12":"Overall 12 Month",
+            "Q3":"Quality 3 Month",
+            "Q6":"Quality 6 Month",
+            "Q12":"Quality 12 Month",
+            "D3":"Delivery 3 Month",
+            "D6":"Delivery 6 Month",
+            "D12":"Delivery 12 Month"
+        } 
         this.ncGridContainer = 'ncGridContainer';
         this.listGridContainer = 'listGridContainer';
         this.supplierCategoryService = supplierCategoryService;
