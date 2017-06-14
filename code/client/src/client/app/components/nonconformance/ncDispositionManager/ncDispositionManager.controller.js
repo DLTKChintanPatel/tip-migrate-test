@@ -102,7 +102,8 @@ class NcDispositionManagerController extends NonConformanceController {
         this.ipStateData = $stateParams.ipStateData;
         this.fromIP = $stateParams.linkFromIP;
         this.fromState = $stateParams.fromState;  //If fromState is null then it DispMan will nav back to ncList.
-
+        this.defectCode = {};
+        this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
         if ($state.previousState.name == 'app.nonconformance.ncclosure') {
             this.recordIsViewOnly = true;
             this.isNcClosureButtonVisible = true;
@@ -127,6 +128,7 @@ class NcDispositionManagerController extends NonConformanceController {
                 lockRecord: !this.recordIsViewOnly  //don't lock if we are in view only mode.
             }).then(data => {
                 this.isLoaded = true;
+                this.getDefectCodes();
                 this.getDispositionManagerData(nonconformanceGetRequestDto);
                 this.getDispositionCodes(this.ncData.ncTypeObject.useDisToTypRel).then(data => {
                     if (data && data.length) {
@@ -148,6 +150,7 @@ class NcDispositionManagerController extends NonConformanceController {
             nonconformanceGetRequestDto.businessUnit = this.userData.businessUnit;
             nonconformanceGetRequestDto.loginId = this.userData.loginId;
             nonconformanceGetRequestDto.ncsn = this.ncsn;
+            this.getDefectCodes();
             this.getDispositionManagerData(nonconformanceGetRequestDto);
             this.getDispositionCodes(this.ncData.ncTypeObject.useDisToTypRel).then(data => {
                 if (data && data.length) {
@@ -179,18 +182,6 @@ class NcDispositionManagerController extends NonConformanceController {
             this.setupAttachBars(this.actionNeededAuditAttachSettings);
             this.setupAttachBars(this.actionTakenAuditAttachSettings);
         }
-
-        this.defectCode = {};
-        this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
-
-        this.getDefectCodes().then(data => {
-            if (data && data.length) {
-                for (let i = 0; i < data.length; i++) {
-                    this.defectCodes.push(data[i]);
-                }
-            }
-            this.defectCode = angular.merge({}, this.defectCodes[0]);
-        });
 
         super.activate();
     }
@@ -337,16 +328,24 @@ class NcDispositionManagerController extends NonConformanceController {
 
 
     getDefectCodes() {
-        $log.info("this.ncLineItem.defectLocation", (angular.isUndefined(this.ncLineItem) ? "UNDEFINED" :this.ncLineItem.defectLocation));
+        $log.info("this.ncLineItem.defectLocation", (angular.isUndefined(this.ncLineItem) ? "UNDEFINED" : this.ncLineItem.defectLocation));
         const ncRequestDTO = {
             "typeCode": this.ncData.ncType,
-            "useDefToTypRel": (angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefToTypRel),
-            "defectLocation": (angular.isUndefined(this.ncLineItem) ? "" :this.ncLineItem.defectLocation),
-            "useDefectLocRel":(angular.isUndefined(this.ncData.ncTypeObject) ? "" :this.ncData.ncTypeObject.useDefectLocRel),
+            "useDefToTypRel": (angular.isUndefined(this.ncData.ncTypeObject) ? "" : this.ncData.ncTypeObject.useDefToTypRel),
+            "defectLocation": (angular.isUndefined(this.ncLineItem) ? "" : this.ncLineItem.defectLocation),
+            "useDefectLocRel": (angular.isUndefined(this.ncData.ncTypeObject) ? "" : this.ncData.ncTypeObject.useDefectLocRel),
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId
         };
-        return this.ncDispositionManagerService.getDefectCodes(ncRequestDTO);
+        return this.ncDispositionManagerService.getDefectCodes(ncRequestDTO).then(data => {
+            if (data && data.length) {
+                for (let i = 0; i < data.length; i++) {
+                    this.defectCodes.push(data[i]);
+                }
+            }
+            this.defectCode = angular.merge({}, this.defectCodes[0]);
+        });
+
     }
 
     updateDefectCodeFromSelect() {
