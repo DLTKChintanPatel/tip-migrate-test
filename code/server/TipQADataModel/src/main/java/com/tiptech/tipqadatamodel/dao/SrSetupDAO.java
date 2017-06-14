@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.lang.ArrayUtils;
 import org.hibernate.Criteria;
@@ -118,7 +119,7 @@ public class SrSetupDAO {
         return qciWeights;
     }
     
-    public Boolean createOrUpdateSrCategory(SrSetup supplierCategory){
+    public Boolean createOrUpdateSrCategory(SrSetup supplierCategory, List<SrDelScale> srDelScale, List<SrPoScale> srPoScale, List<SrNcScale> srNcScale, List<SrQicWeights> srQciWeights){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -129,6 +130,50 @@ public class SrSetupDAO {
             BeanUtils.copyProperties(supplierCategory, srSetupHist, PropertyHelper.getNullPropertyNames(supplierCategory)); 
             session.saveOrUpdate(supplierCategory); 
             session.save(srSetupHist);
+            if(srDelScale != null){
+                List<SrDelScale> oldSrDelScale = new ArrayList<>();
+                oldSrDelScale = getRecDeliveryScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for(SrDelScale scale : oldSrDelScale){
+                        session.delete(scale);
+                }
+                session.flush();
+                for(SrDelScale scale : srDelScale){
+                        session.save(scale);
+                }
+            }
+            if(srPoScale != null){
+                List<SrPoScale> oldSrPoScale = new ArrayList<>();
+                oldSrPoScale = getPoScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for(SrPoScale scale : oldSrPoScale){
+                    session.delete(scale);
+                }
+                session.flush();
+                for(SrPoScale scale : srPoScale){
+                    session.save(scale);
+                }
+            }
+            if(srNcScale != null){
+                List<SrNcScale> oldSrNcScale = new ArrayList<>();
+                oldSrNcScale = getNcScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for(SrNcScale scale : oldSrNcScale){
+                    session.delete(scale);
+                }
+                session.flush();
+                for(SrNcScale scale : srNcScale){
+                    session.merge(scale);
+                }
+            }
+            if(srQciWeights != null){
+                List<SrQicWeights> oldSrQicWeights = new ArrayList<>();
+                oldSrQicWeights = getQicWeights(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for(SrQicWeights scale : oldSrQicWeights){
+                    session.delete(scale);
+                }
+                session.flush();
+                for(SrQicWeights scale : srQciWeights){
+                    session.save(scale);
+                }       
+            }
             tx.commit(); 
             session.close(); 
             isSuccess = true;

@@ -23,7 +23,7 @@ public class SrQicWeights implements java.io.Serializable{
     }
 
     public Long getQicWeight() {
-        return qicWeight;
+        return qicWeight == null ? 0 : qicWeight;
     }
 
     public void setQicWeight(Long qicWeight) {

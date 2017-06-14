@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.List;
 
 
@@ -25,6 +26,7 @@ public class SrCategoryUpdateRequestDTO {
     private boolean isRecScaleUpdating;
     private boolean isNcScaleUpdating;
     private boolean isPoScaleUpdating;
+    private boolean isQicWeightsUpdating;
     //General
     private String srCategory;
     private String srCategoryDesc;
@@ -365,7 +367,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getRiWeightLots() {
-        return riWeightLots;
+        return riWeightLots == null ? 0 : riWeightLots;
     }
 
     public void setRiWeightLots(Long riWeightLots) {
@@ -373,7 +375,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getRiWeightPieces() {
-        return riWeightPieces;
+        return riWeightPieces == null ? 0 : riWeightPieces;
     }
 
     public void setRiWeightPieces(Long riWeightPieces) {
@@ -381,7 +383,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getRiDelivPieces() {
-        return riDelivPieces;
+        return riDelivPieces == null ? 0 : riDelivPieces;
     }
 
     public void setRiDelivPieces(Long riDelivPieces) {
@@ -389,7 +391,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getRiDelivLots() {
-        return riDelivLots;
+        return riDelivLots == null ? 0 : riDelivLots;
     }
 
     public void setRiDelivLots(Long riDelivLots) {
@@ -413,7 +415,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getNcWeightPieces() {
-        return ncWeightPieces;
+        return ncWeightPieces == null ? 0 : ncWeightPieces;
     }
 
     public void setNcWeightPieces(Long ncWeightPieces) {
@@ -421,7 +423,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getNcWeightLots() {
-        return ncWeightLots;
+        return ncWeightLots == null ? 0 : ncWeightLots;
     }
 
     public void setNcWeightLots(Long ncWeightLots) {
@@ -429,7 +431,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getReceivingDeliveryWeight() {
-        return receivingDeliveryWeight;
+        return receivingDeliveryWeight == null ? new BigDecimal(BigInteger.ZERO) : receivingDeliveryWeight;
     }
 
     public void setReceivingDeliveryWeight(BigDecimal receivingDeliveryWeight) {
@@ -437,7 +439,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getPoLineDeliveryWeight() {
-        return poLineDeliveryWeight;
+        return poLineDeliveryWeight == null ? new BigDecimal(BigInteger.ZERO) : poLineDeliveryWeight;
     }
 
     public void setPoLineDeliveryWeight(BigDecimal poLineDeliveryWeight) {
@@ -445,7 +447,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getQualitativeAnalysisWeight() {
-        return qualitativeAnalysisWeight;
+        return qualitativeAnalysisWeight == null ? new BigDecimal(BigInteger.ZERO) : qualitativeAnalysisWeight;
     }
 
     public void setQualitativeAnalysisWeight(BigDecimal qualitativeAnalysisWeight) {
@@ -453,7 +455,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getQRiQual() {
-        return QRiQual;
+        return QRiQual == null ? new BigDecimal(BigInteger.ZERO) : QRiQual;
     }
 
     public void setQRiQual(BigDecimal QRiQual) {
@@ -461,7 +463,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getFinalNcRatingWeight() {
-        return finalNcRatingWeight;
+        return finalNcRatingWeight == null ? new BigDecimal(BigInteger.ZERO) : finalNcRatingWeight;
     }
 
     public void setFinalNcRatingWeight(BigDecimal finalNcRatingWeight) {
@@ -469,7 +471,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getQCa() {
-        return QCa;
+        return QCa == null ? new BigDecimal(BigInteger.ZERO) : QCa;
     }
 
     public void setQCa(BigDecimal QCa) {
@@ -477,7 +479,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getDpmoWeight() {
-        return dpmoWeight;
+        return dpmoWeight == null ? new BigDecimal(BigInteger.ZERO) : dpmoWeight;
     }
 
     public void setDpmoWeight(BigDecimal dpmoWeight) {
@@ -485,7 +487,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getRRiDel() {
-        return RRiDel;
+        return RRiDel == null ? new BigDecimal(BigInteger.ZERO) : RRiDel;
     }
 
     public void setRRiDel(BigDecimal RRiDel) {
@@ -493,7 +495,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getPoLineDeliveryWeightOverall() {
-        return poLineDeliveryWeightOverall;
+        return poLineDeliveryWeightOverall == null ? new BigDecimal(BigInteger.ZERO) : poLineDeliveryWeightOverall;
     }
 
     public void setPoLineDeliveryWeightOverall(BigDecimal poLineDeliveryWeightOverall) {
@@ -501,7 +503,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getQualitativeAnalysisWeightOverall() {
-        return qualitativeAnalysisWeightOverall;
+        return qualitativeAnalysisWeightOverall == null ? new BigDecimal(BigInteger.ZERO) : qualitativeAnalysisWeightOverall;
     }
 
     public void setQualitativeAnalysisWeightOverall(BigDecimal qualitativeAnalysisWeightOverall) {
@@ -509,7 +511,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getRRiQual() {
-        return RRiQual;
+        return RRiQual == null ? new BigDecimal(BigInteger.ZERO) : RRiQual;
     }
 
     public void setRRiQual(BigDecimal RRiQual) {
@@ -517,7 +519,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getFinalNcRatingWeightOverall() {
-        return finalNcRatingWeightOverall;
+        return finalNcRatingWeightOverall == null ? new BigDecimal(BigInteger.ZERO) : finalNcRatingWeightOverall;
     }
 
     public void setFinalNcRatingWeightOverall(BigDecimal finalNcRatingWeightOverall) {
@@ -525,7 +527,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getRCa() {
-        return RCa;
+        return RCa == null ? new BigDecimal(BigInteger.ZERO) : RCa;
     }
 
     public void setRCa(BigDecimal RCa) {
@@ -533,7 +535,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public BigDecimal getDpmoWeightOverall() {
-        return dpmoWeightOverall;
+        return dpmoWeightOverall == null ? new BigDecimal(BigInteger.ZERO) : dpmoWeightOverall;
     }
 
     public void setDpmoWeightOverall(BigDecimal dpmoWeightOverall) {
@@ -693,7 +695,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getPoDelivPieces() {
-        return poDelivPieces;
+        return poDelivPieces == null ? 0 : poDelivPieces;
     }
 
     public void setPoDelivPieces(Long poDelivPieces) {
@@ -701,7 +703,7 @@ public class SrCategoryUpdateRequestDTO {
     }
 
     public Long getPoDelivLots() {
-        return poDelivLots;
+        return poDelivLots == null ? 0 : poDelivLots;
     }
 
     public void setPoDelivLots(Long poDelivLots) {
@@ -826,5 +828,13 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setIsCategoryDeleting(boolean isCategoryDeleting) {
         this.isCategoryDeleting = isCategoryDeleting;
+    }
+
+    public boolean isIsQicWeightsUpdating() {
+        return isQicWeightsUpdating;
+    }
+
+    public void setIsQicWeightsUpdating(boolean isQicWeightsUpdating) {
+        this.isQicWeightsUpdating = isQicWeightsUpdating;
     }
 }

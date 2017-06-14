@@ -26,6 +26,7 @@ import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -145,22 +146,30 @@ public class SupplierCategoryService {
             srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
             srCategory.setRevisedBy(request.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
-            isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory);
-            if(isSuccess && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS") && request.isSetResetCategoryForSkipLot()){
+            this.fillNotNullableFields(srCategory);
+            isSuccess = this.saveSrCategory(srCategory, request);
+            if(isSuccess && response.getMessage() !=null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS") && request.isSetResetCategoryForSkipLot()){
                 String flag = request.getSetOrResetFlag(); //can be 'set' or 'reset'
                 //ToDo skiplot processing
             }
-        }else{
-            response.setMessage("INVALID_CATEGORY_SETUP");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         response.setIsSuccess(isSuccess);
         return response;
     }
     
+    private boolean saveSrCategory(SrSetup srCategory, SrCategoryUpdateRequestDTO request){
+        
+        List<SrDelScale> srDelScale = request.isIsRecScaleUpdating()? request.getRecDeliveryScale() : null;
+        List<SrPoScale> srPoScale = request.isIsPoScaleUpdating()? request.getPoDelScale(): null;
+        List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;
+        List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQciWeights() : null;
+        Boolean isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory, srDelScale, srPoScale, srNcScale, srQciWeights);
+        return isSuccess;
+    }
+    
     private boolean validateNewSupplierCategory(SrCategoryUpdateRequestDTO request, SrCategoryUpdateResponseDTO response){
         boolean isSrCategoryValid;
-        if(request.getSrCategory() != null || request.getBusinessUnit() != null){
+        if(request.getSrCategory() == null || request.getBusinessUnit() == null){
             isSrCategoryValid = false;
             response.setMessage("CATEGORY_NAME_CAN_NOT_BE_LEFT_BLANK");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -192,7 +201,6 @@ public class SupplierCategoryService {
         for(SrQicWeights qicWeights : request.getQciWeights()){
             qualitativeWeightings = qualitativeWeightings + qicWeights.getQicWeight();
         }
-        
         if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || poDelWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
             isSrCategoryValid = false;
             response.setMessage("INVALID_CATEGORY_SETUP_WEIGHTS");
@@ -203,11 +211,26 @@ public class SupplierCategoryService {
         //Skip Lot Rating Type should not be blank if Skip Lot is activated.
         //Skip Log Frequency should be greater than zero if Skip Lot is activated.
         if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() != null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
-            //Do not prevent supplier category update when skip lot parameters are incomplete
+            //Do not prevent supplier category update if skip lot parameters are incomplete
             response.setMessage("INVALID_SKIP_LOT_PARAMS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
         }
         return isSrCategoryValid;
+    }
+    
+    private void fillNotNullableFields(SrSetup srSetup){
+        srSetup.setUseNcCcaCode("F");
+        srSetup.setCaAllowNegative("T");
+        srSetup.setQualUsesDateRec("F");
+        srSetup.setCaStatusRate("CLS");
+        srSetup.setUseWorkDays("T");
+        srSetup.setUseCaCcaCode("T");
+        srSetup.setRecalcCaDateReq("T");
+        srSetup.setNcAllowNegative("T");
+        srSetup.setAlwNcpcsGtNcqty("T");
+        srSetup.setValueForDormant(-1);
+        srSetup.setCarryoverForNoActiv("T");
+        srSetup.setCarryoverForNoRecpt("T"); 
     }
     
     public SrCategoryUpdateResponseDTO deleteSrCategory(SrCategoryUpdateRequestDTO request) throws SQLException{
