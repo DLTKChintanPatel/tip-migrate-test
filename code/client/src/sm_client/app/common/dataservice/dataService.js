@@ -1049,7 +1049,7 @@ class DataService {
         return this.doPut('configuration/suppliercategory/list', params);
     }
 
-    getSupplierHistory(params){
+    getSrCategoryData(params){
         return this.doPut('configuration/suppliercategory/get', params);
     }
     
