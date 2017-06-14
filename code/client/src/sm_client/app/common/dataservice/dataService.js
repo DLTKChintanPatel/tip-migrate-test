@@ -1041,6 +1041,10 @@ class DataService {
         return this.doPut('configuration/supplierStatus/delete', params);
     }
 
+    getSrCategoryData(params){
+        return this.doPut('configuration/suppliercategory/get', params);
+    }
+
     getSupplierList(params){
         return this.doPut('configuration/suppliercategory/list', params);
     }

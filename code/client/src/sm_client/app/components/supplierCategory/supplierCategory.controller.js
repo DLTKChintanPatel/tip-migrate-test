@@ -18,7 +18,8 @@ class SupplierCategoryController extends ComponentController {
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
-        
+        this.activeOrCalenderMonths = ["A","C"];
+        this.certValue = ["S","P","B"];
         this.ncGridContainer = 'ncGridContainer';
         this.listGridContainer = 'listGridContainer';
         this.supplierCategoryService = supplierCategoryService;
