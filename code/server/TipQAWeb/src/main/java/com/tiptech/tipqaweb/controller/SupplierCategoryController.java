@@ -107,17 +107,4 @@ public class SupplierCategoryController {
         return response;
     }
     
-    @RequestMapping(value = "/configuration/suppliercategory/memotext", method = RequestMethod.PUT)
-    public @ResponseBody MemoResponseDTO getSrCategoryComment(@RequestBody MemoRequestDTO req){
-        MemoResponseDTO response = null;
-        try {
-            response = supplierCategoryService.getMemoText(req);
-        } catch (Exception e) {
-            response = new MemoResponseDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
-        }
-        return response;
-    }
 }

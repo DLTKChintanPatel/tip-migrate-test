@@ -93,13 +93,17 @@ public class SupplierCategoryService {
         return response;
     }
     
+    /** 
+     * If active category exist, return error message
+     * If active category doesn't exist, lookup in history table.
+     * If category exist in history table, return most recent revision of category.
+    **/
     public DuplicateSrCategoryResponseDTO isCategoryAlreadyExist(SrCategoryRequestDTO request){
         DuplicateSrCategoryResponseDTO response = new DuplicateSrCategoryResponseDTO();
 
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         
         if(srSetup == null){
-            //If active category doesn't exist, check in hist table ang get most recent rev of category.
             SrSetupHist srCategory = srSetupDao.getMostRecentInactiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
             if(srCategory != null){
                 response.setIsInActiveCategoryExist(true); 
@@ -158,11 +162,14 @@ public class SupplierCategoryService {
     }
     
     private boolean saveSrCategory(SrSetup srCategory, SrCategoryUpdateRequestDTO request){
-        
+
         List<SrDelScale> srDelScale = request.isIsRecScaleUpdating()? request.getRecDeliveryScale() : null;
         List<SrPoScale> srPoScale = request.isIsPoScaleUpdating()? request.getPoDelScale(): null;
         List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;
         List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQciWeights() : null;
+       /** 
+        * Do everything in one transaction so we can rollback everything on failure
+       **/
         Boolean isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory, srDelScale, srPoScale, srNcScale, srQciWeights);
         return isSuccess;
     }
@@ -206,10 +213,13 @@ public class SupplierCategoryService {
             response.setMessage("INVALID_CATEGORY_SETUP_WEIGHTS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
         }
-        //Skip Lot Required Rating should be greater or equal to zero if Skip Lot is activated.
-        //Skip Lot Required Rating should be less than or equal to 100 if Skip Lot is activated.
-        //Skip Lot Rating Type should not be blank if Skip Lot is activated.
-        //Skip Log Frequency should be greater than zero if Skip Lot is activated.
+        /**
+         * Skip Lot Required Rating should be greater or equal to zero if Skip Lot is activated.
+         * Skip Lot Required Rating should be less than or equal to 100 if Skip Lot is activated.
+         * Skip Lot Rating Type should not be blank if Skip Lot is activated.
+         * Skip Log Frequency should be greater than zero if Skip Lot is activated.
+         */
+        
         if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() != null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
             //Do not prevent supplier category update if skip lot parameters are incomplete
             response.setMessage("INVALID_SKIP_LOT_PARAMS");
@@ -218,6 +228,9 @@ public class SupplierCategoryService {
         return isSrCategoryValid;
     }
     
+    /** 
+    * We do not use this fields, but those fields are not nullable in database, we need to fill them.
+    **/
     private void fillNotNullableFields(SrSetup srSetup){
         srSetup.setUseNcCcaCode("F");
         srSetup.setCaAllowNegative("T");
