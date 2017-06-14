@@ -214,6 +214,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowClick', e);
             if(this.listData){
                     this.getSrCategoryData(e.data);
+                    this.getHistoryComments(e.data);
                 }
         }
         gridConfig['onEditorPreparing'] = (e) => {
@@ -571,14 +572,15 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowAdding': 'vm.gridcanedit', 
         }
         historyGridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+            $log.info('historyGridOnContentReady', e);
+            e.component.selectRowsByIndexes(0);
         }
         historyGridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.getHistoryComments(e);
+            this.getHistoryComments(e.data);
         }
         historyGridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -654,14 +656,14 @@ class SupplierCategoryController extends ComponentController {
         return historyGridConfig;   
     }    
 
-    getHistoryComments(e) {
+    getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
             "rStatus": "A",
-            "mtsn": e.data.commentsMtsn,
-            "businessUnit": e.data.businessUnit
+            "mtsn": histInfo.commentsMtsn,
+            "businessUnit": histInfo.businessUnit
         }
-        if (e.data.commentsMtsn != 0) {
+        if (histInfo.commentsMtsn != 0) {
             this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
                 .then(data => {
                     if (data.message) {
@@ -670,6 +672,9 @@ class SupplierCategoryController extends ComponentController {
                     this.historyCommentsData = data.text;
                     $log.info('historyCommentsDataResult: ', this.historyCommentsData);
                 });
+        }
+        else{
+            this.historyCommentsData= "";
         }
     }
 

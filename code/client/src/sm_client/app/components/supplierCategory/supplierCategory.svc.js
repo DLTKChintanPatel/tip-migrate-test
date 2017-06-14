@@ -96,7 +96,7 @@ class SupplierCategoryService {
         ];
         return columns;
     }
-    
+
     getHistoryGridColumns(lang){
          let columns = [
             {
@@ -132,8 +132,33 @@ class SupplierCategoryService {
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
-                caption: lang.DATE_TYPE
+                dataField: 'useRecDateScheduled',
+                caption: 'Receiving Date Scheduled'
+            },
+            {
+                alignment: 'center',
+                dataField: 'useRecDatePromised',
+                caption: 'Receiving Date Originally Promised'
+            },
+            {
+                alignment: 'center',
+                dataField: 'useRecDateMRP',
+                caption: 'Receiving Date MRP Needed'
+            },
+            {
+                alignment: 'center',
+                dataField: 'usePoDateScheduled',
+                caption: 'PO Date Scheduled'
+            },
+            {
+                alignment: 'center',
+                dataField: 'usePoDatePromised',
+                caption: 'PO Date Originally Promised'
+            },
+            {
+                alignment: 'center',
+                dataField: 'usePoDateMRP',
+                caption: 'PO Date MRP Needed'
             }
         ];
         return columns;

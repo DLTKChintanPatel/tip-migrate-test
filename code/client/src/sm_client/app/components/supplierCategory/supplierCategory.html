@@ -776,15 +776,10 @@
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
                 <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}"> {{vm.vari[0].COMMENTS}}</label>
-            <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
-            </div>
-        </div>
-        <div class="row equal-margin">
-            <div class="col-md-12 col-sm-12" style="height:58px;">
-                <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].ATTACHEMENT_BAR}}">{{vm.vari[0].ATTACHEMENT_BAR}}</label>
+                <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
                 <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </div>
-	    </div>
+        </div>
     </div>
     <div id="list" class="tabcontent white-bk" style="padding:20px">
         <button class="btn btn-default btn-md" style="float:right;margin: 20px 0" ng-attr-title="{{ vm.vari[0].SAVE_CONFIGURATION}}">{{ vm.vari[0].SAVE_CONFIGURATION}}</button>
