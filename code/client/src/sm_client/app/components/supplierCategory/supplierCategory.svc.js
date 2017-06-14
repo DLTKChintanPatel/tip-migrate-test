@@ -93,37 +93,41 @@ class SupplierCategoryService {
         return columns;
     }
 
+    getSupplierHistoryData(params) {
+        return this.dataService.getSupplierHistory(params).then(result => result.data);
+    }
+
     getHistoryGridColumns(lang){
          let columns = [
             {
                 
                 alignment: 'center',
-                dataField: 'vendorType',
+                dataField: 'srCategory',
                 caption: lang.SR_CATEGORY
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'srCategoryDesc',
                 caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'srCategoryRev',
                 caption: lang.REVISION
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'revisedBy',
                 caption: lang.REVISED_BY
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'revisionDate',
                 caption: lang.DATE_REVISED
             },
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'useNcScales',
                 caption: lang.USE_NC_DISPOSITION_SCALE_FACTOR
             }, 
             {
@@ -133,6 +137,10 @@ class SupplierCategoryService {
             }
         ];
         return columns;
+    }
+
+    getSupplierHistoryCommentsData(params){
+        return this.dataService.getSupplierHistoryComments(params).then(result => result.data);
     }
 
     getQualitativeScaleFactorsGridColumns(lang){
