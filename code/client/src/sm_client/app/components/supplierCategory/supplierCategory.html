@@ -135,7 +135,7 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}">{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="x.model for x in cars" class="form-control" ng-model="vm.bidcalcUseRate" ></select>
+                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ></select>
                         </div>
                     </div>
                 </div>
@@ -155,10 +155,10 @@
                         </div >
                         <br/>
                         <label style="margin-right:20px" ng-attr-title="{{vm.vari[0].RESET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.useInSkipLot == 'F'"> {{vm.vari[0].RESET}}
+                            <input type="radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].RESET}}
                         </label>
                         <label ng-attr-title="{{vm.vari[0].SET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.useInSkipLot == 'F'"> {{vm.vari[0].SET}}
+                            <input type="radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].SET}}
                         </label><br/>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
@@ -169,7 +169,7 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:173px" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}" class="wrap-lablel" style="width:180px">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control" ng-model="vm.skipLotUseRating" ng-disabled="vm.useInSkipLot == 'F'"></select>
+                            <select ng-options="key as value for (key, value) in vm.SkipLotRatingOptions" class="form-control" ng-model="vm.skipLotUseRating" ng-disabled="vm.useInSkipLot == 'F'"></select>
                         </div>
                     </div>
                     <div class="row">
