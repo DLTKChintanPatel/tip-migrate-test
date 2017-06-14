@@ -18,7 +18,8 @@ class SupplierCategoryController extends ComponentController {
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
-        
+        this.activeOrCalenderMonths = ["A","C"];
+        this.certValue = ["S","P","B"];
         this.ncGridContainer = 'ncGridContainer';
         this.listGridContainer = 'listGridContainer';
         this.supplierCategoryService = supplierCategoryService;
@@ -27,6 +28,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncGridConfig = this.ncGetGridConfig();
         this.listGridConfig = this.listGetGridConfig();
         this.gridCanEdit = true;
+        this.srCategorySpecificData = {};
         this.loadNCDispositionScaleFactorsGrid();
         this.loadListGrid();
         
@@ -307,10 +309,34 @@ class SupplierCategoryController extends ComponentController {
                     $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
                     this.historyGridData = data.supplierCategoryHist;             
                     $log.info('RESULTS: ', this.historyGridData);
-                    // this.updateTabs(this.srCategorySpecificData);
+					this.updateCategoryInfo();
                 }
 
             });
+    }
+
+    updateCategoryInfo(){
+        this.srCategory =  this.srCategorySpecificData.supplierCategory.srCategory;
+        this.srCategoryDescription = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
+        this.calcActiveOrCal = this.srCategorySpecificData.supplierCategory.calcActiveOrCal;
+        this.dormantInactiveMonths = this.srCategorySpecificData.supplierCategory.dormantInactiveMonths;
+        this.srCertFromSmPn = this.srCategorySpecificData.supplierCategory.srCertFromSmPn;
+        this.srCategoryRevision = this.srCategorySpecificData.supplierCategory.srCategoryRev;
+        this.srCategoryRevisionBy = this.srCategorySpecificData.supplierCategory.revisedBy;
+        this.srCategoryDateRevised = this.srCategorySpecificData.supplierCategory.revisionDate;
+        this.certCreditAmount = this.srCategorySpecificData.supplierCategory.certCreditAmount;
+        this.certCreditPercnt = this.srCategorySpecificData.supplierCategory.certCreditPercnt;
+        this.bidcalcUseRate = this.srCategorySpecificData.supplierCategory.bidcalcUseRate;
+        this.useInSkipLot = this.srCategorySpecificData.supplierCategory.useInSkipLot;
+        this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
+        this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
+        this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
+        this.skipFrequency = this.srCategorySpecificData.supplierCategory.skipFrequency;
+        this.qualLotsReq = this.srCategorySpecificData.supplierCategory.qualLotsReq;
+        this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
+        this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
+        this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+
     }
 
     getReceivingScaleFactorsGridConfig(){
