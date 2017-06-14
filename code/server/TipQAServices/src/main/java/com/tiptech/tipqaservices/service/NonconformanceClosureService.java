@@ -42,7 +42,6 @@ import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
@@ -51,6 +50,8 @@ import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -60,6 +61,7 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class NonconformanceClosureService {
     
+    final static Logger logger = LogManager.getLogger(NonconformanceClosureService.class);
     //Services
     @Autowired
     private NonconformanceService nonconformanceService;
@@ -100,9 +102,6 @@ public class NonconformanceClosureService {
     
     @Autowired
     private AgingService agingService;
-    
-    @Autowired
-    private UserInfo userInfo;
     
     @Autowired
     private InspectionService inspectionService;
@@ -564,7 +563,7 @@ public class NonconformanceClosureService {
     }
     
     private void saveSnGHostTrans(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit, long accept, long reject, long scrap, long destroy) throws Exception{
-        if (accept + scrap + reject + destroy != 0){
+        if ((accept + scrap + reject + destroy) > 0){
             GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(snTransHist.getWorkOrder(), snTransHist.getOperation(), Long.toString(snTransHist.getStepOrder()), Long.toString(snTransHist.getStepOrderSub()), snTransHist.getBusinessUnit(), masterBusinessUnit);
 
             GHostTrans gHostTrans = new GHostTrans();
@@ -665,21 +664,30 @@ public class NonconformanceClosureService {
         long reject = 0;
         long scrap = 0;
         long destroy = 0;
+        
         for (Object[] row : queryResponse){
-            if (isNull(row[1]) && (Long)row[0] > 0) {
+            if (isNull(row[1])) {;
+                logger.debug("MRP Disposition code is null for this nonconformance :"+ nonconform);
                 return;
             }
-            else if ("A".equals(row[1])){
-                accept = accept + (Long)row[0];
-            }
-            else if ("R".equals(row[1])){
-                reject = reject + (Long)row[0];
-            }
-            else if ("S".equals(row[1])){
-                scrap = scrap + (Long)row[0];
-            }
-            else if ("D".equals(row[1])){
-                destroy = destroy + (Long)row[0];
+            long physicalQtyInNcClosure = ((isNull(row[0])) ? 0L: ((BigDecimal)row[0]).longValueExact());
+            String mrpDispositionCode = (String) row[1];
+            switch(mrpDispositionCode) {
+                case "A":
+                    accept +=physicalQtyInNcClosure;
+                    break;
+                case "R":
+                    reject +=physicalQtyInNcClosure;
+                    break;
+                case "S":
+                    scrap +=physicalQtyInNcClosure;
+                    break;
+                case "D":
+                    destroy +=physicalQtyInNcClosure;
+                    break;
+                default:
+                    logger.debug("UnSupported MRP Disposition code for this nonconformance :"+ nonconform);
+                    break;
             }
         }
         

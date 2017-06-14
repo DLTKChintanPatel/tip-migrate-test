@@ -69,15 +69,15 @@ public class TraceableConfigurationController {
       
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
+        TraceableConfigurationListResponseDTO response = null;
         try {
-            TraceableConfigurationListResponseDTO response = traceableConfigurationListService.getTraceableConfigurationList(request);
-            return response;
+            response = traceableConfigurationListService.getTraceableConfigurationList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new TraceableConfigurationListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : "+e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/traceableConfiguration/setup", method = RequestMethod.PUT)
