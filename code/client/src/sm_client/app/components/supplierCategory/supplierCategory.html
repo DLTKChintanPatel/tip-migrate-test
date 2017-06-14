@@ -770,13 +770,13 @@
     <div id="history" class="tabcontent white-bk">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
-                <tipgrid gridcontainer="vm.historyGridContainer" gridconfig="vm.historyGridConfig" results="vm.historyData" gridcanedit="vm.historyGridCanEdit"></tipgrid>
+                <tipgrid gridcontainer="vm.historyGridContainer" gridconfig="vm.historyGridConfig" results="vm.historyGridData" gridcanedit="vm.historyGridCanEdit"></tipgrid>
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
                 <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}"> {{vm.vari[0].COMMENTS}}</label>
-            <textarea id="" class="form-control" rows="6" placeholder="{{vm.vari[0].ENTER_COMMENTS}}"></textarea>
+            <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
             </div>
         </div>
         <div class="row equal-margin">

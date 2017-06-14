@@ -572,23 +572,7 @@ class SupplierCategoryController extends ComponentController {
         }
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-             let params = {
-                "moduleType" : "SR",
-                "rStatus" : "A",
-                "mtsn" : e.data.commentsMtsn,
-                "businessUnit" : e.data.businessUnit
-            }
-            if(e.data.commentsMtsn != 0){
-            this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
-                    }
-                    this.historyCommentsData = data;             
-                    $log.info('RESULTS: ', this.historyCommentsData);
-                });
-            }
+            this.getHistoryComments(e);
         }
         historyGridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -663,6 +647,25 @@ class SupplierCategoryController extends ComponentController {
 
         return historyGridConfig;   
     }    
+
+    getHistoryComments(e) {
+        let params = {
+            "moduleType": "SR",
+            "rStatus": "A",
+            "mtsn": e.data.commentsMtsn,
+            "businessUnit": e.data.businessUnit
+        }
+        if (e.data.commentsMtsn != 0) {
+            this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
+                .then(data => {
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });
+                    }
+                    this.historyCommentsData = data.text;
+                    $log.info('historyCommentsDataResult: ', this.historyCommentsData);
+                });
+        }
+    }
 
     getQualitativeScaleFactorsGridConfig(){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
