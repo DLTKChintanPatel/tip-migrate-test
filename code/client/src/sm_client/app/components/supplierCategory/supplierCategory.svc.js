@@ -14,19 +14,19 @@ class SupplierCategoryService {
             {
                 
                 alignment: 'center',
-                dataField: 'vendorType',
+                dataField: 'ncDisposition',
                 caption: lang.NC_DISPOSITION //'NC Disposition'
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'scaleFactor',
                 caption: lang.NC_SCALE_FACTOR //'Scale Factor'
             }
         ];
         return columns;
     }
 
-    getSupplierListData(params) {
+    getSupplierCategoryListData(params) {
         return this.dataService.getSupplierList(params).then(result => result.data);
     }
 
@@ -69,12 +69,12 @@ class SupplierCategoryService {
          let columns = [
             { 
                 alignment: 'center',
-                dataField: 'vendorType',
+                dataField: 'daysEarlyLate',
                 caption: lang.DAYS_EARLY_LATE //'Days(Early/Late)'
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'scaleFactor',
                 caption: lang.SCALE_FACTOR //'Scale Factor'
             }
         ];
@@ -85,12 +85,12 @@ class SupplierCategoryService {
          let columns = [
             { 
                 alignment: 'center',
-                dataField: 'vendorType',
+                dataField: 'daysEarlyLate',
                 caption: lang.DAYS_EARLY_LATE
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
+                dataField: 'scaleFactor',
                 caption: lang.SCALE_FACTOR
             }
         ];
