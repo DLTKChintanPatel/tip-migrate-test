@@ -307,8 +307,6 @@ class SupplierCategoryController extends ComponentController {
                 else{
                     this.srCategorySpecificData = data;             
                     $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
-                    this.historyGridData = data.supplierCategoryHist;             
-                    $log.info('RESULTS: ', this.historyGridData);
 					this.updateCategoryInfo();
                 }
 
@@ -336,6 +334,7 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+        this.historyGridData = srCategorySpecificData.supplierCategoryHist;  
 
     }
 
