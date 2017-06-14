@@ -351,7 +351,7 @@
                                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:105px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
-                            <tipgrid gridcontainer="vm.receivingGridContainer" gridconfig="vm.receivingGridConfig" results="vm.receivingScaleFactorsData" gridcanedit="vm.receivingGridCanEdit"></tipgrid>
+                            <tipgrid gridcontainer="vm.recDeliveryGridContainer" gridconfig="vm.recDeliveryScaleGridConfig" results="vm.recDeliveryScaleData" gridcanedit="vm.recDeliveryGridCanEdit"></tipgrid>
                             </div>
                         </div>
                         </div>
@@ -376,20 +376,20 @@
                     <hr class="sqm-hr">
                     <div>
                         <label Sng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
-                        <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" />
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" />
                     </div>
-                    <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncDispositionScaleFactorsData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                    <tipgrid gridcontainer="vm.ncScaleGridContainer" gridconfig="vm.ncScaleGridConfig" results="vm.ncScaleData" gridcanedit="vm.ncScaleGridCanEdit"></tipgrid>
                 </div>
                 <div class="col-md-7 col-sm-12">  
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_WEIGHT}}">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>
                     <hr class="sqm-hr">
                     <div class="form-inline" style="margin:10px 0">
                         <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" ng-model="vm.ncWeightPieces">
                     </div>
                     <div class="form-inline" style="margin:10px 0;">
                         <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" ng-model="vm.ncWeightLots">
                     </div>
                 </div>
             </div>
@@ -697,7 +697,7 @@
                                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
-                            <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                            <tipgrid gridcontainer="vm.poDeliveryGridContainer" gridconfig="vm.poDeliveryGridConfig" results="vm.poDeliveryScaleData" gridcanedit="vm.poScaleGridCanEdit"></tipgrid>
                             </div>
                         </div>
                         </div>
@@ -725,7 +725,7 @@
                     <div class="row">
                         <div class="col-sm-1 col-md-2"></div>
                         <div class="col-sm-11 col-md-10">
-                            <tipgrid gridcontainer="vm.poGridContainer" gridconfig="vm.poGridConfig" results="vm.poScaleFactorsData" gridcanedit="vm.poGridCanEdit"></tipgrid>
+                            <tipgrid gridcontainer="vm.qciWeightsGridContainer" gridconfig="vm.qciWeightsGridConfig" results="vm.qicWeightsData" gridcanedit="vm.qciWeightsGridCanEdit"></tipgrid>
                         </div>
                     </div>
                     <div style="float:right" class="equal-margin">
@@ -790,7 +790,7 @@
         <button class="btn btn-default btn-md" style="float:right;margin: 20px 0" ng-attr-title="{{ vm.vari[0].SAVE_CONFIGURATION}}">{{ vm.vari[0].SAVE_CONFIGURATION}}</button>
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
-                <tipgrid gridcontainer="vm.listGridContainer" gridconfig="vm.listGridConfig" results="vm.listData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                <tipgrid gridcontainer="vm.categoryListGridContainer" gridconfig="vm.categoryListGridConfig" results="vm.categoryListGridData" gridcanedit="vm.categoryListgridCanEdit"></tipgrid>
             </div>
         </div>
     </div>
