@@ -51,9 +51,8 @@ class SupplierCategoryController extends ComponentController {
         this.loadPoScaleFactorsGrid();
         this.historyGridContainer = 'historyGridContainer';
         this.historyGridConfig = this.getHistoryGridConfig();
-        this.historyGridCanEdit = true;
-        this.loadHistoryGrid();
-
+        this.historyGridCanEdit = false;
+        
         this.historyAttachSettings = {
             isViewOnly: true,
             moduleType: "AM",
@@ -189,6 +188,9 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            if(this.listData){
+                    this.getSrCategoryData(e.data);
+                }
         }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -303,6 +305,8 @@ class SupplierCategoryController extends ComponentController {
                 else{
                     this.srCategorySpecificData = data;             
                     $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
+                    this.historyGridData = data.supplierCategoryHist;             
+                    $log.info('RESULTS: ', this.historyGridData);
                     // this.updateTabs(this.srCategorySpecificData);
                 }
 
@@ -617,26 +621,7 @@ class SupplierCategoryController extends ComponentController {
         }
 
         return historyGridConfig;   
-    }
-
-    loadHistoryGrid(){
-        let userData = this.dataService.getUser().getUserData();
-        let params = {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "supplierCategory" : "DEFAULT"
-        } 
-          this.historyGridData = this.supplierCategoryService.getSupplierHistoryData(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }
-                this.historyGridData = data.supplierCategoryHist;             
-                $log.info('RESULTS: ', this.historyGridData);
-            });
-    }
-    
+    }    
 
     getQualitativeScaleFactorsGridConfig(){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();

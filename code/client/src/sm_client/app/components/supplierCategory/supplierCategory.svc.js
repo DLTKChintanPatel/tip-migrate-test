@@ -96,11 +96,7 @@ class SupplierCategoryService {
         ];
         return columns;
     }
-
-    getSupplierHistoryData(params) {
-        return this.dataService.getSupplierHistory(params).then(result => result.data);
-    }
-
+    
     getHistoryGridColumns(lang){
          let columns = [
             {
