@@ -532,7 +532,7 @@ class SupplierCategoryController extends ComponentController {
         this.poScaleFactorsData = []
     }
 
-      getHistoryGridConfig(){
+    getHistoryGridConfig(){
         let historyGridConfig = new GridController().getGridDefaultConfig();
         historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
         historyGridConfig['editing'] =  {
@@ -552,6 +552,23 @@ class SupplierCategoryController extends ComponentController {
         }
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+             let params = {
+                "moduleType" : "SR",
+                "rStatus" : "A",
+                "mtsn" : e.data.commentsMtsn,
+                "businessUnit" : e.data.businessUnit
+            }
+            if(e.data.commentsMtsn != 0){
+            this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }
+                    this.historyCommentsData = data;             
+                    $log.info('RESULTS: ', this.historyCommentsData);
+                });
+            }
         }
         historyGridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -628,8 +645,23 @@ class SupplierCategoryController extends ComponentController {
     }
 
     loadHistoryGrid(){
-        this.historyData = []
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit,
+                "supplierCategory" : "DEFAULT"
+        } 
+          this.historyGridData = this.supplierCategoryService.getSupplierHistoryData(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.historyGridData = data.supplierCategoryHist;             
+                $log.info('RESULTS: ', this.historyGridData);
+            });
     }
+    
 
     getQualitativeScaleFactorsGridConfig(){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
