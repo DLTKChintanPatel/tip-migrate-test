@@ -8,8 +8,8 @@ class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope) {
         super('supplierCategory', dataService, $state, $q, $scope);
 
-        $("#general").css("display","block");
-        $("#generalTab").addClass(" active").css("height","40px");
+        $("#list").css("display","block");
+        $("#listTab").addClass(" active").css("height","40px");
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
 
@@ -338,6 +338,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     updateCategoryInfo(){
+        // generalTab
         this.srCategory =  this.srCategorySpecificData.supplierCategory.srCategory;
         this.srCategoryDescription = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
         this.calcActiveOrCal = this.srCategorySpecificData.supplierCategory.calcActiveOrCal;
@@ -358,7 +359,11 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
-
+        // caTab
+        this.caPoints = this.srCategorySpecificData.supplierCategory.caPoints;
+        this.caLatePoints = this.srCategorySpecificData.supplierCategory.caLatePoints;
+        this.caLateFlwPnts = this.srCategorySpecificData.supplierCategory.caLateFlwPnts;
+        this.includeLateTasks = this.srCategorySpecificData.supplierCategory.includeLateTasks;
     }
 
     getReceivingScaleFactorsGridConfig(){
