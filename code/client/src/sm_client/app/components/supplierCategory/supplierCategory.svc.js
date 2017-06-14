@@ -60,6 +60,10 @@ class SupplierCategoryService {
         ];
         return columns;
     }
+
+    getSrCategoryData(params){
+        return this.dataService.getSrCategoryData(params).then(result => result.data);
+    }
    
     getReceivingScaleFactorsGridColumns(lang){
          let columns = [
