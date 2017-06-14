@@ -77,19 +77,19 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text" class="form-control">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategory">
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
-                            <textarea id="" class="form-control" cols="30" rows="5"></textarea>
+                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.srCategoryDescription"></textarea>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label>{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control" ng-model="vm.calcActiveOrCal"></select>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}">{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control" ng-model="vm.dormantInactiveMonths"></select>
                         </div>
                     </div>
                     <div>
@@ -97,15 +97,15 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control" ng-readonly="true">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevision">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
-                            <input type="text" class="form-control" ng-readonly="true">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-readonly="true">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised">
                         </div>
                     </div>
                 </div>
@@ -115,7 +115,7 @@
                     <hr class="sqm-hr">
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}">{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        <select ng-model="" ng-options="x.model for x in cars" class="form-control" ng-model="vm.srCertFromSmPn"></select>
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
@@ -123,11 +123,11 @@
                             <hr class="sqm-hr">
                             <div class="">
                                 <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}">{{vm.vari[0].DOLLAR_AMOUNT}}</label>
-                                <input type="text" class="form-control" >
+                                <input type="text" class="form-control" ng-model="vm.certCreditAmount">
                             </div>
                             <div >
                                 <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}">{{vm.vari[0].PERCENTAGE}}</label>
-                                <input type="text" class="form-control" >
+                                <input type="text" class="form-control" ng-model="vm.certCreditPercnt">
                             </div>
                         </div>
                     </div>
@@ -135,30 +135,7 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}">{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_3_MONTH}}" class="wrap-lablel" style="width:124px">
-                                <input type="radio" ng-model="" value="" >
-                                {{vm.vari[0].OVERALL_3_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_6_MONTH}}" class="wrap-lablel" style="width:124px">
-                                <input type="radio" ng-model="" value="">
-                                {{vm.vari[0].OVERALL_6_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_12_MONTH}}" class="wrap-lablel" style="width:130px">
-                                <input type="radio" ng-model="" value="">
-                                {{vm.vari[0].OVERALL_12_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_3_MONTH}}" class="wrap-lablel" style="width:124px">
-                                <input type="radio" ng-model="" value="">
-                                {{vm.vari[0].QUALITY_3_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_6_MONTH}}" class="wrap-lablel" style="width:124px">
-                                <input type="radio" ng-model="" value="">
-                                {{vm.vari[0].QUALITY_6_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_12_MONTH}}" class="wrap-lablel" style="width:130px">
-                                <input type="radio" ng-model="" value="">
-                                {{vm.vari[0].QUALITY_12_MONTH}}
-                            </label><br/>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control" ng-model="vm.bidcalcUseRate"></select>
                         </div>
                     </div>
                 </div>
@@ -170,52 +147,29 @@
                     <div>
                         <div >
                             <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}</label>
-                            <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" style="float:right"/>
+                            <input type="checkbox" class="sqm-checkbox" ng-model="vm.useInSkipLot"  ng-true-value="'T'" ng-false-value="'F'" style="float:right"/>
                         </div>
                         <div >
                             <label ng-attr-title="{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}" >{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>
-                            <input type="checkbox" class="sqm-checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" style="float:right"/>
+                            <input type="checkbox" class="sqm-checkbox" ng-model="" ng-disabled="vm.useInSkipLot == 'F'" ng-true-value="'T'" ng-false-value="'F'" style="float:right"/>
                         </div >
                         <br/>
                         <label style="margin-right:20px" ng-attr-title="{{vm.vari[0].RESET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" ng-model="vm.test" value="Reset"> {{vm.vari[0].RESET}}
+                            <input type="radio" ng-model="vm.test" value="Reset" ng-disabled="vm.useInSkipLot == 'F'"> {{vm.vari[0].RESET}}
                         </label>
                         <label ng-attr-title="{{vm.vari[0].SET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" ng-model="vm.test" value="Set"> {{vm.vari[0].SET}}
+                            <input type="radio" ng-model="vm.test" value="Set" ng-disabled="vm.useInSkipLot == 'F'"> {{vm.vari[0].SET}}
                         </label><br/>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" class="wrap-lablel" style="width:414px">{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
-                            <input type="text" ng-model="" class="form-control" />
+                            <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
+                            <input type="text" ng-model="" class="form-control" ng-readonly="vm.useInSkipLot == 'F'"/>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:173px" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}" class="wrap-lablel" style="width:180px">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_3_MONTH}}" class="wrap-lablel" style="width:124px">
-                            <input type="radio" ng-model="" value="" >
-                            {{vm.vari[0].OVERALL_3_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_6_MONTH}}" class="wrap-lablel" style="width:124px">
-                            <input type="radio" ng-model="" value=""  >
-                            {{vm.vari[0].OVERALL_6_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].OVERALL_12_MONTH}}" class="wrap-lablel" style="width:130px">
-                            <input type="radio" ng-model="" value="" >
-                            {{vm.vari[0].OVERALL_12_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_3_MONTH}}" class="wrap-lablel" style="width:124px">
-                            <input type="radio" ng-model="" value="" >
-                            {{vm.vari[0].QUALITY_3_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_6_MONTH}}" class="wrap-lablel" style="width:124px">
-                            <input type="radio" ng-model="" value="" >
-                            {{vm.vari[0].QUALITY_6_MONTH}}
-                            </label><br/>
-                            <label ng-attr-title="{{vm.vari[0].QUALITY_12_MONTH}}" class="wrap-lablel" style="width:130px">
-                            <input type="radio" ng-model="" value="" >
-                            {{vm.vari[0].QUALITY_12_MONTH}}
-                            </label><br/>
+                            <select ng-model="" ng-options="x.model for x in cars" class="form-control" ng-model="vm.skipFrequency"></select>
                         </div>
                     </div>
                     <div class="row">
@@ -224,21 +178,21 @@
                             <hr class="sqm-hr">
                             <div>   
                                 <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px">{{vm.vari[0].SKIP_LOTS}}</label>
-                                <input type="text" ng-model=""  class="form-control">
+                                <input type="text" ng-model=""  class="form-control" ng-readonly="vm.useInSkipLot == 'F'">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="text" ng-model=""  class="form-control">
+                                <input type="text" ng-model=""  class="form-control" ng-readonly="vm.useInSkipLot == 'F'">
                             </div>
                             <div >
                                 <label ng-attr-title="{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px">{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="text" ng-model=""  class="form-control">
+                                <input type="text" ng-model=""  class="form-control" ng-readonly="vm.useInSkipLot == 'F'">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
-                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" /><br/>
+                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" ng-disabled="vm.useInSkipLot == 'F'"/><br/>
                                 <label ng-attr-title="{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>
-                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right"/>
+                                <input type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right" ng-disabled="vm.useInSkipLot == 'F'"/>
                             </div>
                         </div>
                     </div>
