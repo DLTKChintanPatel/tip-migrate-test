@@ -14,7 +14,8 @@ class SupplierCategoryController extends ComponentController {
         super.activate();
 
         this.vari = this.dataService.returnLanguage();        
-        
+        this.supplierCategoryService = supplierCategoryService;
+        this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
@@ -42,16 +43,29 @@ class SupplierCategoryController extends ComponentController {
             "D6":"Delivery 6 Month",
             "D12":"Delivery 12 Month"
         } 
-        this.ncGridContainer = 'ncGridContainer';
-        this.listGridContainer = 'listGridContainer';
-        this.supplierCategoryService = supplierCategoryService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.gridInstance = null;
-        this.ncGridConfig = this.ncGetGridConfig();
-        this.listGridConfig = this.listGetGridConfig();
-        this.gridCanEdit = true;
+        this.ncScaleGridContainer = 'ncScaleGridContainer';
+        this.categoryListGridContainer = 'categoryListGridContainer';
+        this.recDeliveryGridContainer = 'recDeliveryGridContainer';
+        this.poDeliveryGridContainer = 'poDeliveryGridContainer';
+        this.historyGridContainer = 'historyGridContainer';
+        this.qciWeightsGridContainer = 'poGridContainer';
+
+        
+        this.recDeliveryGridCanEdit = true;
+        this.poScaleGridCanEdit = true;
+        this.historyGridCanEdit = false;
+        this.categoryListgridCanEdit = true;
+        this.qciWeightsGridCanEdit = true;
+        this.ncScaleGridCanEdit = true;
+
+        this.ncScaleGridConfig = this.ncGetGridConfig();
+        this.categoryListGridConfig = this.listGetGridConfig();
+        this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
+        this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
+        this.historyGridConfig = this.getHistoryGridConfig();
+        this.qciWeightsGridConfig = this.getPoScaleFactorsGridConfig();
+
         this.srCategorySpecificData = {};
-        this.loadNCDispositionScaleFactorsGrid();
         this.loadListGrid();
         
         this.commentAttachSettings = {
@@ -65,17 +79,6 @@ class SupplierCategoryController extends ComponentController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        this.receivingGridContainer = 'receivingGridContainer';
-        this.receivingGridConfig = this.getReceivingScaleFactorsGridConfig();
-        this.receivingGridCanEdit = true;
-        this.loadReceivingScaleFactorsGrid();
-        this.poGridContainer = 'poGridContainer';
-        this.poGridConfig = this.getPoScaleFactorsGridConfig();
-        this.poGridCanEdit = true;
-        this.loadPoScaleFactorsGrid();
-        this.historyGridContainer = 'historyGridContainer';
-        this.historyGridConfig = this.getHistoryGridConfig();
-        this.historyGridCanEdit = false;
         
         this.historyAttachSettings = {
             isViewOnly: true,
@@ -88,11 +91,6 @@ class SupplierCategoryController extends ComponentController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-
-        this.qualitativeGridContainer = 'poGridContainer';
-        this.qualitativeGridConfig = this.getPoScaleFactorsGridConfig();
-        this.qualitativeGridCanEdit = true;
-        this.loadQualitativeScaleFactorsGrid();
 	}
 
     ncGetGridConfig(){
@@ -212,7 +210,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if(this.listData){
+            if(this.categoryListGridData){
                     this.getSrCategoryData(e.data);
                 }
         }
@@ -290,26 +288,22 @@ class SupplierCategoryController extends ComponentController {
         return gridConfig;   
     }
 
-    loadNCDispositionScaleFactorsGrid(){
-        this.ncDispositionScaleFactorsData = []
-    }
-
     loadListGrid(){
         let userData = this.dataService.getUser().getUserData();
         let params = {
                 "loginId" : userData.loginId,
                 "businessUnit" : userData.businessUnit
         } 
-          this.listData = this.supplierCategoryService.getSupplierListData(params)
+          this.categoryListGridData = this.supplierCategoryService.getSupplierCategoryListData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }
-                this.listData = data.srCategoryList;             
-                $log.info('RESULTS: ', this.listData);
-                if(this.listData){
-                    this.getSrCategoryData(this.listData[0]);
+                this.categoryListGridData = data.srCategoryList;             
+                $log.info('RESULTS: ', this.categoryListGridData);
+                if(this.categoryListGridData){
+                    this.getSrCategoryData(this.categoryListGridData[0]);
                 }
             });
     }
@@ -329,8 +323,6 @@ class SupplierCategoryController extends ComponentController {
                 else{
                     this.srCategorySpecificData = data;             
                     $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
-                    this.historyGridData = data.supplierCategoryHist;             
-                    $log.info('RESULTS: ', this.historyGridData);
 					this.updateCategoryInfo();
                 }
 
@@ -359,11 +351,22 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+        this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;  
         // caTab
         this.caPoints = this.srCategorySpecificData.supplierCategory.caPoints;
         this.caLatePoints = this.srCategorySpecificData.supplierCategory.caLatePoints;
         this.caLateFlwPnts = this.srCategorySpecificData.supplierCategory.caLateFlwPnts;
         this.includeLateTasks = this.srCategorySpecificData.supplierCategory.includeLateTasks;
+
+        this.recDeliveryScaleData = this.srCategorySpecificData.deliveryScale;
+        this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;  
+        this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
+
+        //Nonconformance
+        this.ncScaleData = this.srCategorySpecificData.ncScale;  
+        this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
+        this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
+        this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -461,10 +464,6 @@ class SupplierCategoryController extends ComponentController {
         return receivingGridConfig;   
     }
 
-    loadReceivingScaleFactorsGrid(){
-        this.receivingScaleFactorsData = []
-    }
-
     getPoScaleFactorsGridConfig(){
         let poGridConfig = new GridController().getGridDefaultConfig();
         poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0]);
@@ -560,10 +559,6 @@ class SupplierCategoryController extends ComponentController {
         return poGridConfig;   
     }
 
-    loadPoScaleFactorsGrid(){
-        this.poScaleFactorsData = []
-    }
-
     getHistoryGridConfig(){
         let historyGridConfig = new GridController().getGridDefaultConfig();
         historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
@@ -584,23 +579,7 @@ class SupplierCategoryController extends ComponentController {
         }
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-             let params = {
-                "moduleType" : "SR",
-                "rStatus" : "A",
-                "mtsn" : e.data.commentsMtsn,
-                "businessUnit" : e.data.businessUnit
-            }
-            if(e.data.commentsMtsn != 0){
-            this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
-                    }
-                    this.historyCommentsData = data;             
-                    $log.info('RESULTS: ', this.historyCommentsData);
-                });
-            }
+            this.getHistoryComments(e);
         }
         historyGridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -675,6 +654,25 @@ class SupplierCategoryController extends ComponentController {
 
         return historyGridConfig;   
     }    
+
+    getHistoryComments(e) {
+        let params = {
+            "moduleType": "SR",
+            "rStatus": "A",
+            "mtsn": e.data.commentsMtsn,
+            "businessUnit": e.data.businessUnit
+        }
+        if (e.data.commentsMtsn != 0) {
+            this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
+                .then(data => {
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });
+                    }
+                    this.historyCommentsData = data.text;
+                    $log.info('historyCommentsDataResult: ', this.historyCommentsData);
+                });
+        }
+    }
 
     getQualitativeScaleFactorsGridConfig(){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
@@ -770,11 +768,6 @@ class SupplierCategoryController extends ComponentController {
 
         return qualitativeGridConfig;   
     }
-
-    loadQualitativeScaleFactorsGrid(){
-        this.qualitativeScaleFactorsData = []
-    }
-
 }
 
 export default SupplierCategoryController;
