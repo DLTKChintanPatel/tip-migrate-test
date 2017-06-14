@@ -417,16 +417,17 @@ public class NonconformanceClosureDAO extends BaseDAO{
     
     public List<Object[]> getNcClsSerialDisp(String businessUnit, String masterBusinessUnit, Long ncsn){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("select NC_SERIAL_MASTER.SN, (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = NCLINE_D.DISPOSITION and business_unit in (:businessUnit, :masterBusinessUnit) and R_STATUS = 'A') as mrpDisCode \n");
-        sql.append("from NCLINE_D, NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
-        sql.append("where NCLINE_D.NCSN = :ncsn  \n");
-        sql.append("and NCLINE_D.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("and ((NCLINE_D.NCSN = NC_SERIAL_CLS.NCSN) \n");
-        sql.append("and (NCLINE_D.NC_LETTER = NC_SERIAL_CLS.NC_LETTER) \n");
-        sql.append("and (NCLINE_D.LINE_NUMBER = NC_SERIAL_CLS.LINE_NUMBER) \n");
-        sql.append("and (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
-        sql.append("and ((NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_CLS.NC_TRANSACT_SN) \n");
-        sql.append("and (NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)); \n");
+        sql.append(" select NC_SERIAL_MASTER.SN, "
+                + " (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = NCLINE_D.DISPOSITION and business_unit in (:businessUnit, :masterBusinessUnit) and R_STATUS = 'A') as mrpDisCode \n");
+        sql.append(" from NCLINE_D, NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
+        sql.append(" where NCLINE_D.NCSN = :ncsn  \n");
+        sql.append(" and NCLINE_D.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" and ((NCLINE_D.NCSN = NC_SERIAL_CLS.NCSN) \n");
+        sql.append(" and (NCLINE_D.NC_LETTER = NC_SERIAL_CLS.NC_LETTER) \n");
+        sql.append(" and (NCLINE_D.LINE_NUMBER = NC_SERIAL_CLS.LINE_NUMBER) \n");
+        sql.append(" and (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
+        sql.append(" and ((NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_CLS.NC_TRANSACT_SN) \n");
+        sql.append(" and (NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
