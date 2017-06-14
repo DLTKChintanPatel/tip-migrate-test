@@ -356,7 +356,7 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
-        this.historyGridData = srCategorySpecificData.supplierCategoryHist;  
+        this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;  
 
     }
 
