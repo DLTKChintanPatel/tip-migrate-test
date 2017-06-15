@@ -64,7 +64,7 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
         this.historyGridConfig = this.getHistoryGridConfig();
-        this.qciWeightsGridConfig = this.getPoScaleFactorsGridConfig();
+        this.qciWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         this.srCategorySpecificData = {};
         this.loadListGrid();
@@ -410,13 +410,16 @@ class SupplierCategoryController extends ComponentController {
         this.rca = this.srCategorySpecificData.supplierCategory.rca;
         this.dpmoWeightOverall = this.srCategorySpecificData.supplierCategory.dpmoWeightOverall;
 
-	//PO
+	    //PO
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
         this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
         this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
+
+        //Qualitative
+        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -728,7 +731,7 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    getQualitativeScaleFactorsGridConfig(){
+    getQualitativeScaleFactorsGridConfig(scope){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
         qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0]);
         qualitativeGridConfig['editing'] =  {
@@ -739,6 +742,17 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        qualitativeGridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'qicCode') {
+                    col.lookup = {
+                        dataSource: scope.qualitativeQicCode,
+                        valueExpr: 'qicCode',
+                        displayExpr: 'qicCode'
+                    }
+                }
+            });
         }
         qualitativeGridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
