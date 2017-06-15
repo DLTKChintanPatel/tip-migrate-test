@@ -769,6 +769,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     getQualitativeScaleFactorsGridConfig(scope){
+        var self = this;
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
         qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0]);
         qualitativeGridConfig['editing'] =  {
@@ -790,6 +791,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 }
             });
+            self.qualitativeTotal(self.qicWeightsData);
         }
         qualitativeGridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -822,9 +824,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
+            self.qualitativeTotal(self.qicWeightsData);
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
+            $log.info('onRowRemoving', e);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     e.cancel = true; 
             //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
@@ -835,6 +838,12 @@ class SupplierCategoryController extends ComponentController {
             //     e.cancel = defer.promise();
             // }
         }
+         qualitativeGridConfig['onRowRemoved'] = (e) => {
+            $log.info('onRowRemoved', e);
+            self.qualitativeTotal(self.qicWeightsData);
+          
+        }
+         
         qualitativeGridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
@@ -861,6 +870,7 @@ class SupplierCategoryController extends ComponentController {
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            self.qualitativeTotal(self.qicWeightsData);
             // var dataGrid = getGridInstance(this.qualitativeGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -877,7 +887,19 @@ class SupplierCategoryController extends ComponentController {
     parseFloat(val){
         return isNaN(parseFloat(val)) ? 0: parseFloat(val);
 }
-
+    //this method is use for making total of Qualitative Grid data.
+    qualitativeTotal(data){
+         var total = 0;
+             if(data.length > 0){
+                for(var i=0; i < data.length; i++){
+                    total += data[i].qicWeight;
+                    this.qiTotal = total;
+                }    
+             }
+             else{
+                   this.qiTotal = ""; 
+                }
+    }
 }
 
 export default SupplierCategoryController;
