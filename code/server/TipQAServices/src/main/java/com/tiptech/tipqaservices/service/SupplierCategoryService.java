@@ -6,7 +6,11 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
@@ -16,7 +20,9 @@ import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
+import com.tiptech.tipqaservices.dto.GDispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryDTO;
@@ -48,6 +54,12 @@ public class SupplierCategoryService {
     @Autowired
     private MemoService memoService;
     
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDao;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
+    
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
         List<SrCategoryDTO> srCategoryList = new ArrayList<>();
@@ -62,33 +74,41 @@ public class SupplierCategoryService {
     }
     
    /** 
-    Get active category
-    Get receiving delivery scale
-    Get PO delivery scale
-    Get NC scale
-    Get category hist records
-    Bundle everything into one DTO and return
+    * Get active category
+    * Get receiving delivery scale
+    * Get PO delivery scale
+    * Get QIC weights   
+    * Get category hist records
+    * Get NC scale
+    * Get disposition codes for NC scale
+    * Bundle everything into one DTO and return
     **/
     public SrCategoryResponseDTO getSupplierCategory(SrCategoryRequestDTO request){
         SrCategoryResponseDTO response = new SrCategoryResponseDTO();
-
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        String parentBusinessUnit = gBusinessUnit.getParentBu();
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrDelScale> receivingDelScale = srSetupDao.getRecDeliveryScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrQicWeights> qciWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrSetupHist> srCategoryHist = srSetupDao.getCategoryHistory(request.getSupplierCategory(), request.getBusinessUnit());
+        List<GDispCodes> gDispositionCodes = dispositionCodesDao.getAllDispositionCodes(request.getBusinessUnit(), parentBusinessUnit);
+        List<GDispositionCodeResponseDTO> dispositionCodes = new ArrayList<>();
+        for(GDispCodes dispositionCode : gDispositionCodes){
+            GDispositionCodeResponseDTO dispositionCodeRes = new GDispositionCodeResponseDTO();
+            BeanUtils.copyProperties(dispositionCode, dispositionCodeRes, PropertyHelper.getNullPropertyNames(dispositionCode));
+            dispositionCodes.add(dispositionCodeRes);
+        }
         long commentMtsn = (long)srSetup.getCommentsMtsn();
-        MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
-        memoRequestDTO.setBusinessUnit(request.getBusinessUnit());
-        memoRequestDTO.setMtsn(commentMtsn);
-        MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
+        MemoResponseDTO memoResponse = getMemoText(commentMtsn, request.getBusinessUnit()); 
         response.setSrCategoryComment(memoResponse.getText()); 
         response.setSupplierCategory(srSetup);
         response.setDeliveryScale(receivingDelScale);
         response.setNcScale(ncScale);
         response.setSrPoScale(poScale);
         response.setSrQicWeights(qciWeights);
+        response.setDispositionCodes(dispositionCodes);
         response.setSupplierCategoryHist(srCategoryHist);
         return response;
     }
@@ -143,6 +163,8 @@ public class SupplierCategoryService {
             if(isSrCategoryValid){
                 srCategory = new SrSetup();
                 BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+                //Fill not nullable fields on create only
+                this.fillNotNullableFields(srCategory);
             }
         }
         if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
@@ -150,7 +172,6 @@ public class SupplierCategoryService {
             srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
             srCategory.setRevisedBy(request.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
-            this.fillNotNullableFields(srCategory);
             isSuccess = this.saveSrCategory(srCategory, request);
             if(isSuccess && response.getMessage() !=null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS") && request.isSetResetCategoryForSkipLot()){
                 String flag = request.getSetOrResetFlag(); //can be 'set' or 'reset'
@@ -264,7 +285,10 @@ public class SupplierCategoryService {
         return response;
     }
     
-    public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
+    public MemoResponseDTO getMemoText(long commentMtsn, String businessUnit) {
+        MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();
+        memoRequestDTO.setBusinessUnit(businessUnit);
+        memoRequestDTO.setMtsn(commentMtsn);
         memoRequestDTO.setrStatus("A");
         memoRequestDTO.setModuleType("SR");
         MemoResponseDTO memoResponse = new MemoResponseDTO();
