@@ -21,6 +21,7 @@ class SupplierCategoryController extends ComponentController {
         });
         this.activeOrCalenderMonths = ["A","C"];
         this.certValue = ["S","P","B"];
+        this.RateMethod = ["Window", "Scale"];
         this.ratingOptions = {
             "O3":"Overall 3 Month",
             "O6":"Overall 6 Month",
@@ -352,7 +353,10 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+
+        //History 
         this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;  
+
         // caTab
         this.caPoints = this.srCategorySpecificData.supplierCategory.caPoints;
         this.caLatePoints = this.srCategorySpecificData.supplierCategory.caLatePoints;
@@ -363,11 +367,32 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;  
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
 
+         //Receiving
+        this.winOrScaleDel = this.srCategorySpecificData.supplierCategory.winOrScaleDel;
+        this.recPurchaseTypes = this.srCategorySpecificData.supplierCategory.recPurchaseTypes;
+        this.riWeightPieces = this.srCategorySpecificData.supplierCategory.riWeightPieces;
+        this.riWeightLots = this.srCategorySpecificData.supplierCategory.riWeightLots;
+        this.riDelivPieces = this.srCategorySpecificData.supplierCategory.riDelivPieces;
+        this.riDelivLots = this.srCategorySpecificData.supplierCategory.riDelivLots
+        this.earlyShipDays = this.srCategorySpecificData.supplierCategory.earlyShipDays;
+        this.lateShipDays = this.srCategorySpecificData.supplierCategory.lateShipDays;
+
         //Nonconformance
         this.ncScaleData = this.srCategorySpecificData.ncScale;  
         this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
+
+        //PO
+        this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
+        this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
+        this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
+        this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
+        this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
+        this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
+        
+
+       
     }
 
     getReceivingScaleFactorsGridConfig(){
