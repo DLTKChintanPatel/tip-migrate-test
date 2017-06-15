@@ -738,13 +738,8 @@
             <div class="row">
                 <div class="col-md-7 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                <textarea id="" class="form-control" rows="6" placeholder="{{vm.vari[0].ENTER_COMMENTS}}"></textarea>
-                </div>
-            </div>
-            <div class="row equal-margin">
-                <div class="col-md-7 col-sm-12" style="height:58px;">
-                    <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].ATTACHEMENT_BAR}}">{{vm.vari[0].ATTACHEMENT_BAR}}</label>
-                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                    <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}"></textarea>
+                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings"></attachmentbar>
                 </div>
             </div>
             <div class="row">
