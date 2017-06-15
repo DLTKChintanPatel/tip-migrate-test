@@ -19,10 +19,16 @@ class SupplierCategoryController extends ComponentController {
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
-        this.activeOrCalenderMonths = ["A","C"];
-        this.certValue = ["S","P","B"];
+        this.activeOrCalenderMonths = {
+            "A":"Active",
+            "C":"Calender",
+        };
+        this.certValue = {
+            "S":"Supplier Master",
+            "P":"Part Number",
+            "B":"Both"
+        };
         this.RateMethod = ["Window", "Scale"];
-
         this.partNumberValidations = ["L", "V"];
         this.capabilityValidations = ["O","L","V"];
         this.supplierTypeValidations = ["O","L","V","N"];
