@@ -15,11 +15,21 @@ class SupplierCategoryService {
                 
                 alignment: 'center',
                 dataField: 'ncDisposition',
-                caption: lang.NC_DISPOSITION //'NC Disposition'
+                caption: lang.NC_DISPOSITION, //'NC Disposition'
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
             }, 
             {
                 alignment: 'center',
                 dataField: 'scaleFactor',
+                dataType: 'number',
+                format: { type: 'fixedPoint', precision: 2 },
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
                 caption: lang.NC_SCALE_FACTOR //'Scale Factor'
             }
         ];

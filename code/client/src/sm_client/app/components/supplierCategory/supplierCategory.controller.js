@@ -57,8 +57,8 @@ class SupplierCategoryController extends ComponentController {
         this.categoryListgridCanEdit = true;
         this.qciWeightsGridCanEdit = true;
         this.ncScaleGridCanEdit = true;
-
-        this.ncScaleGridConfig = this.ncGetGridConfig();
+        //Need to pass this variable to access scope in customizeColumns property
+        this.ncScaleGridConfig = this.ncGetGridConfig(this);
         this.categoryListGridConfig = this.listGetGridConfig();
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
@@ -67,7 +67,7 @@ class SupplierCategoryController extends ComponentController {
 
         this.srCategorySpecificData = {};
         this.loadListGrid();
-        
+
         this.commentAttachSettings = {
             isViewOnly: false,
             moduleType: "AM",
@@ -93,7 +93,7 @@ class SupplierCategoryController extends ComponentController {
         };
 	}
 
-    ncGetGridConfig(){
+    ncGetGridConfig(scope){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
@@ -104,6 +104,17 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        gridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'ncDisposition') {
+                    col.lookup = {
+                        dataSource: scope.ncDispositionCodes,
+                        valueExpr: 'disCode',
+                        displayExpr: 'disCode'
+                    }
+                }
+            });
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -368,6 +379,7 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
+        this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
     }
 
     getReceivingScaleFactorsGridConfig(){
