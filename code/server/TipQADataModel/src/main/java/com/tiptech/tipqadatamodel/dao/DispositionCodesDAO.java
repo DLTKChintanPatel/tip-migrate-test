@@ -69,5 +69,16 @@ public class DispositionCodesDAO {
         List gdispcodes = query.list();
         return gdispcodes;
     }
-   
+    
+    public List<GDispCodes> getAllDispositionCodes(String aBusinessUnit, String aParentBusinessUnit) {
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(aBusinessUnit);
+        businessUnitList.add(aParentBusinessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDispCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GDispCodes> gDispositionCodes = cr.list();
+        return gDispositionCodes;
+    }
 }

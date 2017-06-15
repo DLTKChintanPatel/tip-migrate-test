@@ -24,6 +24,7 @@ public class SrCategoryResponseDTO extends BaseDTO{
     List<SrNcScale> ncScale;
     List<SrPoScale> srPoScale;
     List<SrQicWeights> srQicWeights;
+    List<GDispositionCodeResponseDTO> dispositionCodes;
     List<SrSetupHist> supplierCategoryHist;
     
     public SrSetup getSupplierCategory() {
@@ -80,5 +81,13 @@ public class SrCategoryResponseDTO extends BaseDTO{
 
     public void setSrCategoryComment(String srCategoryComment) {
         this.srCategoryComment = srCategoryComment;
+    }
+
+    public List<GDispositionCodeResponseDTO> getDispositionCodes() {
+        return dispositionCodes;
+    }
+
+    public void setDispositionCodes(List<GDispositionCodeResponseDTO> dispositionCodes) {
+        this.dispositionCodes = dispositionCodes;
     }
 }
