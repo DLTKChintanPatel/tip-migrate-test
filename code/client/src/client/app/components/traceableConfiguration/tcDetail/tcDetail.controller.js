@@ -201,7 +201,7 @@ class TcDetailController extends TraceableConfigurationController {
             });
             
             $('#gridContainer').dxDataGrid('instance').getSelectedRowsData()[0].isDeleted = true;
-            //angular.merge(this.rowDelta, theKey);  
+            //angular.merge(this.rowDelta, theKey);
             dataGrid.deleteRow(indices[0]);
             dataGrid.saveEditData();
      };
@@ -732,18 +732,21 @@ class TcDetailController extends TraceableConfigurationController {
             let grid = $("#gridContainer").dxDataGrid('instance');
             let key = grid.keyOf(rowdata);
             /** Clear the duplicate row so the user can re-enter */
-            let rowDataToClear = this.store._array[key];
-            if(Angular.isDefined(rowDataToClear)) {
-                if(Angular.isDefined(rowDataToClear.llSerialNumber)) {
+            grid.selectRows(key, false);
+            let rowDataToClear = grid.getSelectedRowsData()[0];
+            if (rowDataToClear) {
+                if(rowDataToClear.llSerialNumber && rowDataToClear.llSerialNumber !== "") {
                     rowDataToClear.llSerialNumber = "";
                 }
-                if(Angular.isDefined(rowDataToClear.heatCode)) {
+                if(rowDataToClear.heatCode && rowDataToClear.heatCode !== "") {
                     rowDataToClear.heatCode = "";
                 }
-                if(Angular.isDefined(rowDataToClear.heatCode)) {
+                if(rowDataToClear.lotCode && rowDataToClear.lotCode !== "") {
                     rowDataToClear.lotCode = "";
                 }
                 $log.info('rowDataToClear', rowDataToClear);
+                grid.saveEditData();
+                grid.refresh();
             }
             angular.element('#validDup').modal('show');
              
