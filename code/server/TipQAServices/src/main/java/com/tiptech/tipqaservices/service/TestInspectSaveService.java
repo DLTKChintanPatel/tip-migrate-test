@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -75,7 +76,10 @@ public class TestInspectSaveService {
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
         TestInspectSaveResponseDTO responseDTO = new TestInspectSaveResponseDTO();
-        boolean doOutbound = !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record. 
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
+        boolean activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundTestInsp());
+        
+        boolean doOutbound = activateOutboundTestInsp && !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record. 
 
         if(isNull(requestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));

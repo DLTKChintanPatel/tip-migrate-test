@@ -9,38 +9,23 @@ import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
-import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
-import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
-import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
-import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
-import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -105,14 +90,11 @@ public class SnProcService {
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     private SnSetup snSetup;
     private boolean inspectionOperation;    
-    private boolean activateOutboundTestInsp;
-    private GBusinessUnit gBusinessUnit;
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
-    private boolean activateOutSnAssignments;
     private Long currentSnsn;
 
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean insertOutbound) throws SQLException, Exception {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
@@ -123,13 +105,10 @@ public class SnProcService {
 //            return responseDTO;
 //        }
                 
-        try{
-            long currHostTransPk = 0;
-            boolean isOutBoundRecordsNeeded = (insertOutbound && activateOutboundTestInsp);
-            if(isOutBoundRecordsNeeded){
-                //Create G_HOST_TRANS record for this test/inspection.
-                currHostTransPk = insertOutBoundSnHeader(aRequest);  
-            }
+        try {
+            //Create G_HOST_TRANS record for this test/inspection.
+            long currHostTransPk = insertOutBoundSnHeader(aRequest,isInsertOutbound);  
+            
             //If the serial number array is null or empty, then fill it with one record where the serial number is empty string.
             if (aRequest.getSerialnum() == null) {
                 List<String> serialList = new ArrayList();
@@ -165,7 +144,7 @@ public class SnProcService {
                         responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
                     }
                 }
-                if(isOutBoundRecordsNeeded && !"".equals(serialnum)){
+                if(isInsertOutbound && !"".equals(serialnum)){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
@@ -184,9 +163,6 @@ public class SnProcService {
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
         snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
-        gBusinessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
-        activateOutSnAssignments = "T".equals(gBusinessUnit.getActivateOutSnAssignments());
-        activateOutboundTestInsp = "T".equals(gBusinessUnit.getActivateOutboundIpInspect());
 
         GOperation gOperation = operationDAO.getOperation(aRequest.getOperationCode(), aRequest.getBusinessUnit(), userService.getParentBusinessUnit(aRequest.getBusinessUnit())); 
         inspectionOperation = gOperation != null && Objects.equals(gOperation.getOpControlInspection(), "T");
@@ -248,12 +224,12 @@ public class SnProcService {
         return result;        
     }
     */
-    private long insertOutBoundSnHeader(SnProcRequestDTO aRequest) throws SQLException, Exception{
+    private long insertOutBoundSnHeader(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception{
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
         String woHostOrg = "";
-        if (activateOutboundTestInsp && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
+        if (isInsertOutbound && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
             java.sql.Date currentDBDate = dateUtils.getCurrentSQLDate(); 
             GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
             if (gWorkOrder != null) {
