@@ -19,10 +19,16 @@ class SupplierCategoryController extends ComponentController {
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
-        this.activeOrCalenderMonths = ["A","C"];
-        this.certValue = ["S","P","B"];
+        this.activeOrCalenderMonths = {
+            "A":"Active",
+            "C":"Calender",
+        };
+        this.certValue = {
+            "S":"Supplier Master",
+            "P":"Part Number",
+            "B":"Both"
+        };
         this.RateMethod = ["Window", "Scale"];
-
         this.partNumberValidations = ["L", "V"];
         this.capabilityValidations = ["O","L","V"];
         this.supplierTypeValidations = ["O","L","V","N"];
@@ -93,11 +99,11 @@ class SupplierCategoryController extends ComponentController {
 
         this.commentAttachSettings = {
             isViewOnly: false,
-            moduleType: "AM",
+            moduleType: "SR",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            allowProprietary: true,
+            canShowProprietary: true,
             businessUnit: "",
             attachmentGrp: 0,
             viewingDoc: false
@@ -105,8 +111,8 @@ class SupplierCategoryController extends ComponentController {
         
         this.historyAttachSettings = {
             isViewOnly: true,
-            moduleType: "AM",
-            canInsertAttachment: true,
+            moduleType: "SR",
+            canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
@@ -114,7 +120,13 @@ class SupplierCategoryController extends ComponentController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.setAttachmentBars();
 	}
+
+    setAttachmentBars() {
+        this.setupAttachBars(this.historyAttachSettings);
+        this.setupAttachBars(this.commentAttachSettings);
+    }
 
     ncGetGridConfig(scope){
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -237,17 +249,19 @@ class SupplierCategoryController extends ComponentController {
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
-
+            
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            var dataGrid = getGridInstance(this.historyGridContainer);
+            this.historyGridData = [];
+            dataGrid.refresh();
             if(this.categoryListGridData){
-                    this.getSrCategoryData(e.data);
-                    this.getHistoryComments(e.data);
-                }
+                this.getSrCategoryData(e.data);
+            }
         }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -400,7 +414,7 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;  
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
 
-         //Receiving
+        //Receiving
         this.winOrScaleDel = this.srCategorySpecificData.supplierCategory.winOrScaleDel;
         this.recPurchaseTypes = this.srCategorySpecificData.supplierCategory.recPurchaseTypes;
         this.riWeightPieces = this.srCategorySpecificData.supplierCategory.riWeightPieces;
@@ -416,6 +430,11 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
         this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
+
+        //Comments
+        this.comment = this.srCategorySpecificData.srCategoryComment;
+        this.commentAttachSettings.attachmentGrp = this.srCategorySpecificData.supplierCategory.attachmentGrp;
+
         // blendedRating
         this.receivingDeliveryWeight = this.srCategorySpecificData.supplierCategory.receivingDeliveryWeight;
         this.poLineDeliveryWeight = this.srCategorySpecificData.supplierCategory.poLineDeliveryWeight;
@@ -662,14 +681,24 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowAdding': 'vm.gridcanedit', 
         }
         historyGridConfig['onContentReady'] = (e) => {    
-            $log.info('historyGridOnContentReady', e);
-            e.component.selectRowsByIndexes(0);
+            $log.info('onContentReady');
+            var dataGrid = getGridInstance(this.historyGridContainer);
+            if(dataGrid){
+                var keys = dataGrid.getSelectedRowKeys();
+                if(keys.length == 0){
+                    e.component.selectRowsByIndexes(0);
+                    let rowData = e.component.getSelectedRowsData(0)[0];
+                    this.historyAttachSettings.attachmentGrp = rowData.attachmentGrp;
+                    this.getHistoryComments(rowData);
+                }
+            }
         }
         historyGridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
             this.getHistoryComments(e.data);
         }
         historyGridConfig['onEditorPreparing'] = (e) => {
