@@ -513,6 +513,12 @@ DATE_TYPE = Date Type
 COMMENTS = Comments 
 ATTACHEMENT_BAR = Attachement Bar
 ENTER_COMMENTS = Enter Comments
+Receiving_Date_Scheduled = Receiving Date Scheduled
+Receiving_Date_Originally_Promised = Receiving Date Originally Promised
+Receiving_Date_MRP_Needed = Receiving Date MRP Needed
+PO_Date_Scheduled = PO Date Scheduled
+PO_Date_Originally_Promised = PO Date Originally Promised
+PO_Date_MRP_Needed = PO Date MRP Needed
 
 #SRCAT Tab names
 GENERAL = General
@@ -529,6 +535,8 @@ LIST = List
 
 #SRCAT QUALITATIVE SCREEN
 QUALITATIVE_ANALYSIS_SETUP = Qualitative Analysis Setup
+Qualitative_Indicator_Code = Qualitative Indicator Code
+Weight = Weight
 
 #SRCAT PO SCREEN
 RECEIVERS_WITH_NO_DATE= Receivers with no Date
