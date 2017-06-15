@@ -725,14 +725,26 @@ class TcDetailController extends TraceableConfigurationController {
                     concat(".  \n");
             }
             this.dupMessage = this.dupMessage.concat("This serial number ").concat(rowdata.llSerialNumber).concat(" / part number ").concat(rowdata.llPartNumber).
-                concat(" combination exceeded the maximum allowed of ").concat(maxDups);
+                concat(" combination exceeded the maximum allowed of ").concat(maxDups).concat(".  \n");
+            this.dupMessage = this.dupMessage.concat("Please reenter the correct data on the selected row.");
             
-            angular.element('#validDup').modal('show');
-
+            
             let grid = $("#gridContainer").dxDataGrid('instance');
-            let key = grid.keyOf(rowdata);            
-            this.curEditRow = key;
+            let key = grid.keyOf(rowdata);
+            /** Clear the duplicate row so the user can re-enter */
+            let rowDataToClear = this.store._array[key];   
+            rowDataToClear.llSerialNumber = "";
+            if(Angular.isDefined(rowDataToClear.heatCode)) {
+                rowDataToClear.heatCode = "";
+            }
+            if(Angular.isDefined(rowDataToClear.heatCode)) {
+                rowDataToClear.lotCode = "";
+            }
+            $log.info('rowDataToClear', rowDataToClear);
 
+            angular.element('#validDup').modal('show');
+             
+            this.curEditRow = key;
             cont = false;
         }
         return cont;
