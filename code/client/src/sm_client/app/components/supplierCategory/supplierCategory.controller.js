@@ -34,6 +34,8 @@ class SupplierCategoryController extends ComponentController {
         this.supplierTypeValidations = ["O","L","V","N"];
         this.commodityCodeValidations = ["O","L","V","N"];
         this.ratingOptions = {
+            "O3":"Overall 3 Month",
+            "O6":"Overall 6 Month",
             "O03":"Overall 3 Month",
             "O06":"Overall 6 Month",
             "O12":"Overall 12 Month",
@@ -90,18 +92,18 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
         this.historyGridConfig = this.getHistoryGridConfig();
-        this.qciWeightsGridConfig = this.getPoScaleFactorsGridConfig();
+        this.qciWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         this.srCategorySpecificData = {};
         this.loadListGrid();
 
         this.commentAttachSettings = {
             isViewOnly: false,
-            moduleType: "AM",
+            moduleType: "SR",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            allowProprietary: true,
+            canShowProprietary: true,
             businessUnit: "",
             attachmentGrp: 0,
             viewingDoc: false
@@ -109,8 +111,8 @@ class SupplierCategoryController extends ComponentController {
         
         this.historyAttachSettings = {
             isViewOnly: true,
-            moduleType: "AM",
-            canInsertAttachment: true,
+            moduleType: "SR",
+            canInsertAttachment: false,
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
@@ -118,7 +120,13 @@ class SupplierCategoryController extends ComponentController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.setAttachmentBars();
 	}
+
+    setAttachmentBars() {
+        this.setupAttachBars(this.historyAttachSettings);
+        this.setupAttachBars(this.commentAttachSettings);
+    }
 
     ncGetGridConfig(scope){
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -241,17 +249,19 @@ class SupplierCategoryController extends ComponentController {
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
-
+            
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            var dataGrid = getGridInstance(this.historyGridContainer);
+            this.historyGridData = [];
+            dataGrid.refresh();
             if(this.categoryListGridData){
-                    this.getSrCategoryData(e.data);
-                    this.getHistoryComments(e.data);
-                }
+                this.getSrCategoryData(e.data);
+            }
         }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -404,7 +414,7 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;  
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
 
-         //Receiving
+        //Receiving
         this.winOrScaleDel = this.srCategorySpecificData.supplierCategory.winOrScaleDel;
         this.recPurchaseTypes = this.srCategorySpecificData.supplierCategory.recPurchaseTypes;
         this.riWeightPieces = this.srCategorySpecificData.supplierCategory.riWeightPieces;
@@ -420,6 +430,11 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
         this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
+
+        //Comments
+        this.comment = this.srCategorySpecificData.srCategoryComment;
+        this.commentAttachSettings.attachmentGrp = this.srCategorySpecificData.supplierCategory.attachmentGrp;
+
         // blendedRating
         this.receivingDeliveryWeight = this.srCategorySpecificData.supplierCategory.receivingDeliveryWeight;
         this.poLineDeliveryWeight = this.srCategorySpecificData.supplierCategory.poLineDeliveryWeight;
@@ -451,13 +466,16 @@ class SupplierCategoryController extends ComponentController {
         this.gblDlvrPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblDlvrPrfmTrgt;
         this.gblQltyPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblQltyPrfmTrgt;
 
-	//PO
+	    //PO
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
         this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
         this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
+
+        //Qualitative
+        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -663,14 +681,24 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowAdding': 'vm.gridcanedit', 
         }
         historyGridConfig['onContentReady'] = (e) => {    
-            $log.info('historyGridOnContentReady', e);
-            e.component.selectRowsByIndexes(0);
+            $log.info('onContentReady');
+            var dataGrid = getGridInstance(this.historyGridContainer);
+            if(dataGrid){
+                var keys = dataGrid.getSelectedRowKeys();
+                if(keys.length == 0){
+                    e.component.selectRowsByIndexes(0);
+                    let rowData = e.component.getSelectedRowsData(0)[0];
+                    this.historyAttachSettings.attachmentGrp = rowData.attachmentGrp;
+                    this.getHistoryComments(rowData);
+                }
+            }
         }
         historyGridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }
         historyGridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
             this.getHistoryComments(e.data);
         }
         historyGridConfig['onEditorPreparing'] = (e) => {
@@ -769,7 +797,7 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    getQualitativeScaleFactorsGridConfig(){
+    getQualitativeScaleFactorsGridConfig(scope){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
         qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0]);
         qualitativeGridConfig['editing'] =  {
@@ -780,6 +808,17 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        qualitativeGridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'qicCode') {
+                    col.lookup = {
+                        dataSource: scope.qualitativeQicCode,
+                        valueExpr: 'qicCode',
+                        displayExpr: 'qicCode'
+                    }
+                }
+            });
         }
         qualitativeGridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);

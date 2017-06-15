@@ -80,12 +80,23 @@ class SupplierCategoryService {
             { 
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
-                caption: lang.DAYS_EARLY_LATE //'Days(Early/Late)'
+                caption: lang.DAYS_EARLY_LATE, //'Days(Early/Late)'
+                dataType: 'number',
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
             }, 
             {
                 alignment: 'center',
                 dataField: 'scaleFactor',
-                caption: lang.SCALE_FACTOR //'Scale Factor'
+                caption: lang.SCALE_FACTOR, //'Scale Factor'
+                dataType: 'number',
+                format: { type: 'fixedPoint', precision: 2 },
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
             }
         ];
         return columns;
@@ -96,12 +107,23 @@ class SupplierCategoryService {
             { 
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
-                caption: lang.DAYS_EARLY_LATE
+                caption: lang.DAYS_EARLY_LATE, //'Days(Early/Late)'
+                dataType: 'number',
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
             }, 
             {
                 alignment: 'center',
                 dataField: 'scaleFactor',
-                caption: lang.SCALE_FACTOR
+                caption: lang.SCALE_FACTOR, //'Scale Factor'
+                dataType: 'number',
+                format: { type: 'fixedPoint', precision: 2 },
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
             }
         ];
         return columns;
@@ -143,32 +165,32 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'useRecDateScheduled',
-                caption: 'Receiving Date Scheduled'
+                caption: lang.Receiving_Date_Scheduled
             },
             {
                 alignment: 'center',
                 dataField: 'useRecDatePromised',
-                caption: 'Receiving Date Originally Promised'
+                caption: lang.Receiving_Date_Originally_Promised
             },
             {
                 alignment: 'center',
                 dataField: 'useRecDateMRP',
-                caption: 'Receiving Date MRP Needed'
+                caption: lang.Receiving_Date_MRP_Needed
             },
             {
                 alignment: 'center',
                 dataField: 'usePoDateScheduled',
-                caption: 'PO Date Scheduled'
+                caption: lang.PO_Date_Scheduled
             },
             {
                 alignment: 'center',
                 dataField: 'usePoDatePromised',
-                caption: 'PO Date Originally Promised'
+                caption: lang.PO_Date_Originally_Promised
             },
             {
                 alignment: 'center',
                 dataField: 'usePoDateMRP',
-                caption: 'PO Date MRP Needed'
+                caption: lang.PO_Date_MRP_Needed
             }
         ];
         return columns;
@@ -182,13 +204,23 @@ class SupplierCategoryService {
          let columns = [
             { 
                 alignment: 'center',
-                dataField: 'vendorType',
-                caption: lang.DAYS_EARLY_LATE
+                dataField: 'qicCode',
+                caption: lang.Qualitative_Indicator_Code,
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }], 
             }, 
             {
                 alignment: 'center',
-                dataField: 'vendorTypeDesc',
-                caption: lang.SCALE_FACTOR
+                dataField: 'qicWeight',
+                caption: lang.Weight,
+                dataType: 'number',
+                format: { type: 'fixedPoint', precision: 2 },
+                validationRules: [{
+                    type: 'required',
+                    message: ''
+                }],
             }
         ];
         return columns;
