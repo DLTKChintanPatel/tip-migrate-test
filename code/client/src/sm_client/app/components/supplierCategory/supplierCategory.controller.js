@@ -21,6 +21,8 @@ class SupplierCategoryController extends ComponentController {
         });
         this.activeOrCalenderMonths = ["A","C"];
         this.certValue = ["S","P","B"];
+        this.RateMethod = ["Window", "Scale"];
+
         this.partNumberValidations = ["L", "V"];
         this.capabilityValidations = ["O","L","V"];
         this.supplierTypeValidations = ["O","L","V","N"];
@@ -76,8 +78,8 @@ class SupplierCategoryController extends ComponentController {
         this.categoryListgridCanEdit = true;
         this.qciWeightsGridCanEdit = true;
         this.ncScaleGridCanEdit = true;
-
-        this.ncScaleGridConfig = this.ncGetGridConfig();
+        //Need to pass this variable to access scope in customizeColumns property
+        this.ncScaleGridConfig = this.ncGetGridConfig(this);
         this.categoryListGridConfig = this.listGetGridConfig();
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
@@ -86,7 +88,7 @@ class SupplierCategoryController extends ComponentController {
 
         this.srCategorySpecificData = {};
         this.loadListGrid();
-        
+
         this.commentAttachSettings = {
             isViewOnly: false,
             moduleType: "AM",
@@ -112,7 +114,7 @@ class SupplierCategoryController extends ComponentController {
         };
 	}
 
-    ncGetGridConfig(){
+    ncGetGridConfig(scope){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
@@ -123,6 +125,17 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        gridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'ncDisposition') {
+                    col.lookup = {
+                        dataSource: scope.ncDispositionCodes,
+                        valueExpr: 'disCode',
+                        displayExpr: 'disCode'
+                    }
+                }
+            });
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -371,7 +384,10 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+
+        //History 
         this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;  
+
         // caTab
         this.caPoints = this.srCategorySpecificData.supplierCategory.caPoints;
         this.caLatePoints = this.srCategorySpecificData.supplierCategory.caLatePoints;
@@ -382,12 +398,22 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;  
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
 
+         //Receiving
+        this.winOrScaleDel = this.srCategorySpecificData.supplierCategory.winOrScaleDel;
+        this.recPurchaseTypes = this.srCategorySpecificData.supplierCategory.recPurchaseTypes;
+        this.riWeightPieces = this.srCategorySpecificData.supplierCategory.riWeightPieces;
+        this.riWeightLots = this.srCategorySpecificData.supplierCategory.riWeightLots;
+        this.riDelivPieces = this.srCategorySpecificData.supplierCategory.riDelivPieces;
+        this.riDelivLots = this.srCategorySpecificData.supplierCategory.riDelivLots
+        this.earlyShipDays = this.srCategorySpecificData.supplierCategory.earlyShipDays;
+        this.lateShipDays = this.srCategorySpecificData.supplierCategory.lateShipDays;
+
         //Nonconformance
         this.ncScaleData = this.srCategorySpecificData.ncScale;  
         this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
-
+        this.ncDispositionCodes = this.srCategorySpecificData.dispositionCodes;
         // blendedRating
         this.receivingDeliveryWeight = this.srCategorySpecificData.supplierCategory.receivingDeliveryWeight;
         this.poLineDeliveryWeight = this.srCategorySpecificData.supplierCategory.poLineDeliveryWeight;
@@ -418,6 +444,14 @@ class SupplierCategoryController extends ComponentController {
         this.alertUseRate = this.srCategorySpecificData.supplierCategory.alertUseRate;
         this.gblDlvrPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblDlvrPrfmTrgt;
         this.gblQltyPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblQltyPrfmTrgt;
+
+	//PO
+        this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
+        this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
+        this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
+        this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
+        this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
+        this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -826,7 +860,7 @@ class SupplierCategoryController extends ComponentController {
 
     parseFloat(val){
         return isNaN(parseFloat(val)) ? 0: parseFloat(val);
-    }
+}
 
 }
 

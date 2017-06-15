@@ -211,7 +211,7 @@
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="equal-margin">
-                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}</label>
+                        <label class="sr-cat-header-fontsize wrap-lablel" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}" style="width:205px">{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}</label>
                         <hr class="sqm-hr">
                     </div>
                     <div class="equal-margin">
@@ -255,11 +255,11 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                                    <select  ng-options="rate for rate in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
-                                    <input type="text" class="form-control">
+                                    <input type="text" class="form-control" ng-model="vm.recPurchaseTypes">
                                 </div>
                             </div>
                             <div style="float:right" class="equal-margin">
@@ -290,11 +290,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.riWeightPieces">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.riWeightLots">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -311,16 +311,16 @@
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}" style="width:205px">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.riDelivPieces">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.riDelivLots">
                                     </div>
                                 </div>
                             </div>    
@@ -334,13 +334,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.earlyShipDays">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.lateShipDays">
                                     </div>
                             </div> 
                         </div>
@@ -605,7 +605,7 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in RateMethod" class="form-control"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
@@ -630,17 +630,17 @@
                                         <input type="checkbox" class="sqm-checkbox">
                                         <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
-                                    <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:150px;" ng-attr-title="{{vm.vari[0].QUALITY_WEIGHTING}}">{{vm.vari[0].QUALITY_WEIGHTING}}</label> 
+                                     <div class="equal-margin">
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
                                         <label class="wrap-lablel" style="width:50px;" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.poDelivPieces">
                                     </div>
                                     <div class="equal-margin">
                                         <label class="wrap-lablel" style="width:35px;" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.poDelivLots">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -655,19 +655,7 @@
                                     <div>  
                                         <input type="checkbox" class="sqm-checkbox">
                                         <label class="wrap-lablel" style="width:300px;" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
-                                    </div>
-                                    <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
-                                        <hr class="sqm-hr">
-                                    </div>
-                                    <div class="equal-margin">
-                                        <label class="wrap-lablel" style="width:50px;" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="equal-margin">
-                                        <label class="wrap-lablel" style="width:35px;" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" class="form-control">
-                                    </div>
+                                    </div>                                 
                                 </div>
                             </div>    
                         </div>
@@ -680,13 +668,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.poEarlyShipDays">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" class="form-control">
+                                        <input type="text" class="form-control" ng-model="vm.poLateShipDays">
                                     </div>
                             </div> 
                         </div>
