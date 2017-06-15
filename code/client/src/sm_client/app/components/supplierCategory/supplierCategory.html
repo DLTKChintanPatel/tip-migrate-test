@@ -517,27 +517,27 @@
                         <hr class="sqm-hr">
                         <div>
                             <label class="wrap-lablel" style="width:90px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            <select ng-model="vm.pnValidate" ng-options="code for code in vm.partNumberValidations" class="form-control"></select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:70px;" ng-attr-title="{{vm.vari[0].CAPABILITY}}">{{vm.vari[0].CAPABILITY}}</label>
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control"></select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLEIR_TYPE}}">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control"></select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                            <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                            <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control"></select>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].PUT_STATUS_EFFECTIVE_FROM}}">{{vm.vari[0].PUT_STATUS_EFFECTIVE_FROM}}</label>
-                            <input class="sqm-checkbox" type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                            <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveFrom"  ng-true-value="'T'" ng-false-value="'F'" /><br/>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].PUT_STATUS_EFFECTIVE_TO}}">{{vm.vari[0].PUT_STATUS_EFFECTIVE_TO}}</label>
-                            <input class="sqm-checkbox" type="checkbox" ng-model=""  ng-true-value="'T'" ng-false-value="'F'" /><br/>
+                            <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveTo"  ng-true-value="'T'" ng-false-value="'F'" /><br/>
                         </div>
                 </div>
             </div>
@@ -559,14 +559,14 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:400px;" ng-attr-title="{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt">
                     </div>
                     <div style="margin: 25px 0">
-                        <select ng-model="" ng-options="x.model for x in cars" class="form-control"></select>
+                        <select ng-model="vm.alertUseRate" ng-options="key as value for (key, value) in vm.alertUseRateOptions" class="form-control"></select>
                     </div>
                 </div>
                 <div class="col-offset-2 col-md-5 col-sm-12">  
@@ -574,11 +574,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" ng-model="vm.gblDlvrPrfmTrgt">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFOAMANCE_TARGET}}">{{vm.vari[0].DEFAULT_PERFOAMANCE_TARGET}}</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" ng-model="vm.gblQltyPrfmTrgt">
                     </div>
                 </div>
             </div>
@@ -620,15 +620,15 @@
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">                                  
-                                        <label class="wrap-lablel" style="width:110px;" ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}">{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label class="wrap-lablel" style="width:175px;" ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                      <div class="equal-margin">
                                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
@@ -650,11 +650,11 @@
                                     </div>
                                     <div> 
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
                                         <input type="checkbox" class="sqm-checkbox">
-                                        <label class="wrap-lablel" style="width:300px;" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>                                 
                                 </div>
                             </div>    

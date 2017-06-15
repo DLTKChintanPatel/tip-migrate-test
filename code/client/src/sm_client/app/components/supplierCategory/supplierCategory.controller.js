@@ -22,28 +22,50 @@ class SupplierCategoryController extends ComponentController {
         this.activeOrCalenderMonths = ["A","C"];
         this.certValue = ["S","P","B"];
         this.RateMethod = ["Window", "Scale"];
+
+        this.partNumberValidations = ["L", "V"];
+        this.capabilityValidations = ["O","L","V"];
+        this.supplierTypeValidations = ["O","L","V","N"];
+        this.commodityCodeValidations = ["O","L","V","N"];
         this.ratingOptions = {
             "O3":"Overall 3 Month",
             "O6":"Overall 6 Month",
+            "O03":"Overall 3 Month",
+            "O06":"Overall 6 Month",
             "O12":"Overall 12 Month",
-            "Q3":"Quality 3 Month",
+            "Q03":"Quality 3 Month",
             "Q6":"Quality 6 Month",
             "Q12":"Quality 12 Month",
-            "D3":"Delivery 3 Month",
-            "D6":"Delivery 6 Month",
+            "D03":"Delivery 3 Month",
+            "D06":"Delivery 6 Month",
             "D12":"Delivery 12 Month"
         }
         this.SkipLotRatingOptions = {
-            "O3":"Overall 3 Month",
-            "O6":"Overall 6 Month",
+            "O03":"Overall 3 Month",
+            "O06":"Overall 6 Month",
             "O12":"Overall 12 Month",
-            "Q3":"Quality 3 Month",
-            "Q6":"Quality 6 Month",
+            "Q03":"Quality 3 Month",
+            "Q06":"Quality 6 Month",
             "Q12":"Quality 12 Month",
-            "D3":"Delivery 3 Month",
-            "D6":"Delivery 6 Month",
+            "D03":"Delivery 3 Month",
+            "D06":"Delivery 6 Month",
             "D12":"Delivery 12 Month"
         } 
+
+        this.alertUseRateOptions = {
+            "O01":"Overall 1 Month",
+            "O03":"Overall 3 Month",
+            "O06":"Overall 6 Month",
+            "O12":"Overall 12 Month",
+            "Q01":"Quality 1 Month",
+            "Q03":"Quality 3 Month",
+            "Q06":"Quality 6 Month",
+            "Q12":"Quality 12 Month",
+            "D01":"Delivery 1 Month",
+            "D03":"Delivery 3 Month",
+            "D06":"Delivery 6 Month",
+            "D12":"Delivery 12 Month"
+        }
         this.ncScaleGridContainer = 'ncScaleGridContainer';
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
@@ -64,7 +86,7 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
         this.historyGridConfig = this.getHistoryGridConfig();
-        this.qciWeightsGridConfig = this.getPoScaleFactorsGridConfig();
+        this.qciWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         this.srCategorySpecificData = {};
         this.loadListGrid();
@@ -231,7 +253,6 @@ class SupplierCategoryController extends ComponentController {
             var dataGrid = getGridInstance(this.historyGridContainer);
             this.historyGridData = [];
             dataGrid.refresh();
-            // dataGrid.option("selectedRowKeys", []);
             if(this.categoryListGridData){
                 this.getSrCategoryData(e.data);
             }
@@ -424,6 +445,21 @@ class SupplierCategoryController extends ComponentController {
         this.rca = this.srCategorySpecificData.supplierCategory.rca;
         this.dpmoWeightOverall = this.srCategorySpecificData.supplierCategory.dpmoWeightOverall;
 
+        // validation
+        this.pnValidate = this.srCategorySpecificData.supplierCategory.pnValidate
+        this.capabilityValidate = this.srCategorySpecificData.supplierCategory.capabilityValidate
+        this.vendorTypeValidate = this.srCategorySpecificData.supplierCategory.vendorTypeValidate
+        this.commodityValidate = this.srCategorySpecificData.supplierCategory.commodityValidate
+        this.partStatusEffectiveFrom = this.srCategorySpecificData.supplierCategory.partStatusEffectiveFrom
+        this.partStatusEffectiveTo = this.srCategorySpecificData.supplierCategory.partStatusEffectiveTo
+
+        // reporting
+        this.ratingAlertUser = this.srCategorySpecificData.supplierCategory.ratingAlertUser;
+        this.alertRatingPercnt = this.srCategorySpecificData.supplierCategory.alertRatingPercnt;
+        this.alertUseRate = this.srCategorySpecificData.supplierCategory.alertUseRate;
+        this.gblDlvrPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblDlvrPrfmTrgt;
+        this.gblQltyPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblQltyPrfmTrgt;
+
 	    //PO
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
@@ -431,6 +467,9 @@ class SupplierCategoryController extends ComponentController {
         this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
+
+        //Qualitative
+        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -752,7 +791,7 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    getQualitativeScaleFactorsGridConfig(){
+    getQualitativeScaleFactorsGridConfig(scope){
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
         qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0]);
         qualitativeGridConfig['editing'] =  {
@@ -763,6 +802,17 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        qualitativeGridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'qicCode') {
+                    col.lookup = {
+                        dataSource: scope.qualitativeQicCode,
+                        valueExpr: 'qicCode',
+                        displayExpr: 'qicCode'
+                    }
+                }
+            });
         }
         qualitativeGridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
