@@ -75,7 +75,7 @@ public class TestInspectSaveService {
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
         TestInspectSaveResponseDTO responseDTO = new TestInspectSaveResponseDTO();
-        Boolean doOutbound = !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record. 
+        boolean doOutbound = !requestDTO.isIsFailChain();  //Do not write G_HOST_TRANS outbound records if this is a fail chain test inspection record. 
 
         if(isNull(requestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(requestDTO, TestInspectSaveRequestDTO.class));
@@ -113,7 +113,8 @@ public class TestInspectSaveService {
                 responseDTO.setMessageType(procResponse.getMessageType());
                 return responseDTO;
             }
-            doOutbound = false;
+            /** Intention is to write only one outbound record for an inspection */
+            doOutbound = false; 
         }
         
 //        if (requestDTO.isIsPass() == true) {
@@ -192,11 +193,16 @@ public class TestInspectSaveService {
                 snProcDTO.getSerialnum().add(serialNum);
             });
         }
-
-        if (!isNull(requestDTO.getComponents()) && (requestDTO.getComponents().isEmpty())){
-            snProcDTO.setAccepted(true);
-        } else {
-            snProcDTO.setAccepted(false);
+        
+        snProcDTO.setAccepted(false);
+        if (!isNull(requestDTO.getComponents())) {
+            for(TestInspectComponentsDTO testInspectComponent : requestDTO.getComponents()) {
+                if (testInspectComponent != null && ("0".equals(testInspectComponent.getDefectCode()))) {
+                    snProcDTO.setAccepted(true);
+                } else {
+                    snProcDTO.setAccepted(false);
+                }
+            }
         }
         snProcDTO.setReinspect(requestDTO.getRetestInsp());  
         snProcDTO.setOpControlInspection("T");  //Test / Inspection always set this op controll inspection to T

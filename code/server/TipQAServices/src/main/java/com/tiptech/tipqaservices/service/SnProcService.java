@@ -104,15 +104,15 @@ public class SnProcService {
 
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     private SnSetup snSetup;
-    private Boolean inspectionOperation;    
-    private Boolean activateOutboundTestInsp;
+    private boolean inspectionOperation;    
+    private boolean activateOutboundTestInsp;
     private GBusinessUnit gBusinessUnit;
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
-    private Boolean activateOutSnAssignments;
+    private boolean activateOutSnAssignments;
     private Long currentSnsn;
 
-    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, Boolean insertOutbound) throws SQLException, Exception {
+    public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean insertOutbound) throws SQLException, Exception {
         SnProcResponseDTO responseDTO = new SnProcResponseDTO();
         initializeSetup(aRequest);
         SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
@@ -125,7 +125,8 @@ public class SnProcService {
                 
         try{
             long currHostTransPk = 0;
-            if(insertOutbound){
+            boolean isOutBoundRecordsNeeded = (insertOutbound && activateOutboundTestInsp);
+            if(isOutBoundRecordsNeeded){
                 //Create G_HOST_TRANS record for this test/inspection.
                 currHostTransPk = insertOutBoundSnHeader(aRequest);  
             }
@@ -164,7 +165,7 @@ public class SnProcService {
                         responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
                     }
                 }
-                if(insertOutbound && !"".equals(serialnum)){
+                if(isOutBoundRecordsNeeded && !"".equals(serialnum)){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
