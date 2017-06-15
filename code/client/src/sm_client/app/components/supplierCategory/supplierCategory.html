@@ -412,15 +412,15 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <input type="text" class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeight">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                        <input type="text" class="form-control custom-input-size" ng-readonly="true">
+                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.deliveryTotal" ng-value="vm.parseFloat(vm.receivingDeliveryWeight) + vm.parseFloat(vm.poLineDeliveryWeight)">
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -428,63 +428,63 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" >
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.qriQual">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.qca">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:230px" ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:230px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.dpmoWeight">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                        <input type="text" class="form-control custom-input-size" ng-readonly="true">
+                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.qualityTotal" ng-value="vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].OVERALL_SETTINGS}}">{{vm.vari[0].OVERALL_SETTINGS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.rriDel">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:225px"  ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.rriQual">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.rca">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
-                        <input type="text" class="form-control custom-input-size">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-model="vm.dpmoWeightOverall">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                        <input type="text" class="form-control custom-input-size" ng-readonly="true">
+                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
+                        <input type="text" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.overallTotal" ng-value="vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)">
                     </div>
                 </div>
             </div>

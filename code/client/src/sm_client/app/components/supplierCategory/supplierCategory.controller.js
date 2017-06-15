@@ -383,16 +383,29 @@ class SupplierCategoryController extends ComponentController {
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
 
-        //PO
+        // blendedRating
+        this.receivingDeliveryWeight = this.srCategorySpecificData.supplierCategory.receivingDeliveryWeight;
+        this.poLineDeliveryWeight = this.srCategorySpecificData.supplierCategory.poLineDeliveryWeight;
+        this.qualitativeAnalysisWeight = this.srCategorySpecificData.supplierCategory.qualitativeAnalysisWeight;
+        this.qriQual = this.srCategorySpecificData.supplierCategory.qriQual;
+        this.finalNcRatingWeight =  this.srCategorySpecificData.supplierCategory.finalNcRatingWeight;
+        this.qca = this.srCategorySpecificData.supplierCategory.qca;
+        this.dpmoWeight = this.srCategorySpecificData.supplierCategory.dpmoWeight;
+        this.rriDel = this.srCategorySpecificData.supplierCategory.rriDel;
+        this.poLineDeliveryWeightOverall =  this.srCategorySpecificData.supplierCategory.poLineDeliveryWeightOverall;
+        this.qualitativeAnalysisWeightOverall = this.srCategorySpecificData.supplierCategory.qualitativeAnalysisWeightOverall;
+        this.rriQual = this.srCategorySpecificData.supplierCategory.rriQual;
+        this.finalNcRatingWeightOverall = this.srCategorySpecificData.supplierCategory.finalNcRatingWeightOverall;
+        this.rca = this.srCategorySpecificData.supplierCategory.rca;
+        this.dpmoWeightOverall = this.srCategorySpecificData.supplierCategory.dpmoWeightOverall;
+
+	//PO
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
         this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
         this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
-        
-
-       
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -798,6 +811,11 @@ class SupplierCategoryController extends ComponentController {
 
         return qualitativeGridConfig;   
     }
+
+    parseFloat(val){
+        return isNaN(parseFloat(val)) ? 0: parseFloat(val);
+    }
+
 }
 
 export default SupplierCategoryController;
