@@ -732,16 +732,19 @@ class TcDetailController extends TraceableConfigurationController {
             let grid = $("#gridContainer").dxDataGrid('instance');
             let key = grid.keyOf(rowdata);
             /** Clear the duplicate row so the user can re-enter */
-            let rowDataToClear = this.store._array[key];   
-            rowDataToClear.llSerialNumber = "";
-            if(Angular.isDefined(rowDataToClear.heatCode)) {
-                rowDataToClear.heatCode = "";
+            let rowDataToClear = this.store._array[key];
+            if(Angular.isDefined(rowDataToClear)) {
+                if(Angular.isDefined(rowDataToClear.llSerialNumber)) {
+                    rowDataToClear.llSerialNumber = "";
+                }
+                if(Angular.isDefined(rowDataToClear.heatCode)) {
+                    rowDataToClear.heatCode = "";
+                }
+                if(Angular.isDefined(rowDataToClear.heatCode)) {
+                    rowDataToClear.lotCode = "";
+                }
+                $log.info('rowDataToClear', rowDataToClear);
             }
-            if(Angular.isDefined(rowDataToClear.heatCode)) {
-                rowDataToClear.lotCode = "";
-            }
-            $log.info('rowDataToClear', rowDataToClear);
-
             angular.element('#validDup').modal('show');
              
             this.curEditRow = key;
