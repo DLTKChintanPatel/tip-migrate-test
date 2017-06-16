@@ -800,6 +800,10 @@ class SupplierCategoryController extends ComponentController {
         return historyGridConfig;   
     }    
 
+    saveCommentAttachments(attachmentGrp) {
+        this.commentAttachSettings.attachmentGrp = attachmentGrp;
+    }
+    
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",

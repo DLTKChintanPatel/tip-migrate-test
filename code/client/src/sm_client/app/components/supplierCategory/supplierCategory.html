@@ -262,10 +262,6 @@
                                     <input type="text" class="form-control" ng-model="vm.recPurchaseTypes">
                                 </div>
                             </div>
-                            <div style="float:right" class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECIVED_DATE}}">{{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECIVED_DATE}} &nbsp</label>
-                                <input type="checkbox" style="float:right" class="sqm-checkbox">
-                            </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
@@ -303,11 +299,11 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="" value="{{vm.vari[0].IGNORE_BLANK_DATES}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">
                                         <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="" value="{{vm.vari[0].IGNORE_BLANK_DATES}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -605,11 +601,11 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in RateMethod" class="form-control"></select>
+                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.RateMethod" class="form-control"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
-                                    <input type="text" class="form-control">
+                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control">
                                 </div>
                             </div>
                             <div class="row">
@@ -627,7 +623,7 @@
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <<input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -649,11 +645,11 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="" value="{{vm.vari[0].IGNORE_BLANK_DATES}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">
                                         <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="" value="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="T" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>                                 
                                 </div>
@@ -739,7 +735,7 @@
                 <div class="col-md-7 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                     <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}"></textarea>
-                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings"></attachmentbar>
+                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
             <div class="row">
