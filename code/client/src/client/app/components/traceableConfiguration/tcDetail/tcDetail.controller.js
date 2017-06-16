@@ -959,28 +959,38 @@ class TcDetailController extends TraceableConfigurationController {
                         e.cancel = true;
                     }
                 }
-                if ((e.row.data.llPartNumber && e.row.data.llSerialNumber && e.dataField != "llSerialNumber" && e.dataField != "llPartNumber") &&(e.row.isSelected == true) && (!e.row.data.lotCode || !e.row.data.heatCode) &&( this.businessUnitObject.usePickListCreateConfig != 'T')) {
+                if ((e.row.data.llPartNumber && e.row.data.llSerialNumber && e.dataField != "llSerialNumber" && e.dataField != "llPartNumber") && (e.row.isSelected == true) && (!e.row.data.lotCode || !e.row.data.heatCode) && (this.businessUnitObject.usePickListCreateConfig != 'T')) {
+                    this.isPopulating = true;
                     this.populateLowerLevelLotHeatData(e.row.data.llPartNumber, e.row.data.llSerialNumber, e.row.data.lotCode, e.row.data.heatCode)
-                        .then(data => {                         
-                            if (data.lotCode && e.row.oldData){
-                                e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
-                                e.row.oldData.isAutoPopulated = true;
-                            }
-                            if(data.heatCode && e.row.oldData){
-                                e.row.oldData.heatCode = data.heatCode;
-                            }
-                            if(data.lotCode && e.row.oldData){
-                                e.row.oldData.lotCodeList = [];
-                                if (data.lotCode){
-                                    data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
-                                    data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
-                                }
-                            }
-                            if(data.message && this.warningMessageTrigger){                     
-                            this.warningMessage = data.message;
-                            angular.element('#warningMess').modal('show');
-                            this.warningMessageTrigger = false;
-                            }                           
+                        .then(data => {
+                            if ((e.row.data.llSerialNumber) && (e.row.data.llSerialNumber.trim())) {  //JPC 8/2/16 ID#32909
+                                this.checkDoubles(e.row.data).then(rtn => {
+                                    if (this.checkDupCount(rtn, e.row.data)) {
+                                        if (data.heatCode && e.row.oldData && e.row.data.llSerialNumber !== "") {
+                                            e.row.oldData.heatCode = data.heatCode;
+                                        }
+                                        if (data.lotCode && e.row.oldData && e.row.data.llSerialNumber !== "") {
+                                            e.row.oldData.lotCodeList = [];
+                                            if (data.lotCode) {
+                                                if (e.row.oldData) {
+                                                    e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
+                                                    e.row.oldData.isAutoPopulated = true;
+                                                }
+                                                data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
+                                                data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                            }
+                                        }
+                                        if (data.message && this.warningMessageTrigger) {
+                                            this.warningMessage = data.message;
+                                            angular.element('#warningMess').modal('show');
+                                            this.warningMessageTrigger = false;
+                                        }
+                                    }
+                                    this.isPopulating = false;
+                                });
+                             
+
+                    }                         
                         });
                 }
             },
@@ -1002,19 +1012,21 @@ class TcDetailController extends TraceableConfigurationController {
                 if (e.newData.heatCode == null) {
                     e.newData.heatCode = e.oldData.heatCode;
                 }
-                this.isPopulating = true;
+                
                 if ((e.newData.llPartNumber && e.newData.llSerialNumber)  && (!e.newData.lotCode || !e.newData.heatCode) && (this.businessUnitObject.usePickListCreateConfig != 'T')) {
+                
+                   this.isPopulating = true;
                     this.populateLowerLevelLotHeatData(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode, e.newData.heatCode)
                         .then(data => {
-                          if (data.lotCode && e.oldData){
-                                e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
-                          }
-                         if(data.heatCode && e.oldData){
+                            if (data.heatCode && e.oldData && e.newData.llSerialNumber !== "") {
                                 e.oldData.heatCode = data.heatCode;
-                         }
-                         if(data.lotCode && e.oldData){
+                            }
+                            if (data.lotCode && e.oldData && e.newData.llSerialNumber !== "") {
                                 e.oldData.lotCodeList = [];
-                                if (data.lotCode){
+                                if (data.lotCode) {
+                                    if (e.oldData) {
+                                        e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
+                                    }
                                 data.lotCode[0] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
                                 data.lotCode[1] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
                                 }
