@@ -598,7 +598,7 @@ class TcDetailController extends TraceableConfigurationController {
                     cont = false;
                     this.warningMessage = "When Trace By Heat Code is true, you need to provide a Heat Code.";
                     errorObj = element;
-                }
+                } 
             }
         }, this);
         if (!cont){
@@ -745,6 +745,7 @@ class TcDetailController extends TraceableConfigurationController {
                     rowDataToClear.lotCode = "";
                 }
                 $log.info('rowDataToClear', rowDataToClear);
+                rowDataToClear.isModified = true;
                 grid.saveEditData();
                 grid.refresh();
             }
