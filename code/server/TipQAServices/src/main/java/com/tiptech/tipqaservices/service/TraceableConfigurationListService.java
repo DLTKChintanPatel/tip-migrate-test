@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -35,10 +36,17 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
-
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -47,6 +55,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "TraceableConfigurationListService")
 @Scope("singleton")
 public class TraceableConfigurationListService {
+    
+    final static Logger logger = LogManager.getLogger(TraceableConfigurationListService.class);
     
     @Autowired
     private UserService userService;
@@ -336,6 +346,13 @@ public class TraceableConfigurationListService {
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
 
             if (requestDTO.getLowerConfigurationList() != null) {
+                /**
+                 * We are about to save the records. Validate, find and remove the serial number, lot code and heat code on duplicate records.
+                 * This is the last line of defense to avoid saving duplicate records.
+                 * TODO : Risk here is a fundamental design flaw where the list is sorted in the natural order of insertion and not in any guaranteed order.
+                 */
+                resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(requestDTO.getBusinessUnit(), requestDTO.getLowerConfigurationList());
+                
                 List<LowerConfigurationDTO> responseConfigList = new ArrayList();
                 for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                     LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
@@ -438,6 +455,96 @@ public class TraceableConfigurationListService {
         return response;
     }
     
+    
+    private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
+        if (lowerConfigDTOList != null && !lowerConfigDTOList.isEmpty()) {
+            Map<String, TCLowerLevelRecordsDuplicateCheckModel> duplicateLowerLevelRecordsCheckModelMap
+                    = buildDuplicateLowerLevelRecordsCheckModelMap(businessUnit, lowerConfigDTOList);
+            
+            Iterator<Entry<String, TCLowerLevelRecordsDuplicateCheckModel>> duplicateLowerLevelRecordsCheckModelMapIter = duplicateLowerLevelRecordsCheckModelMap.entrySet().iterator();
+            Entry<String, TCLowerLevelRecordsDuplicateCheckModel> duplicateLowerLevelRecordsCheckModelMapEntry;
+            TCLowerLevelRecordsDuplicateCheckModel dupCheckModel;
+            while (duplicateLowerLevelRecordsCheckModelMapIter.hasNext()) {
+                duplicateLowerLevelRecordsCheckModelMapEntry = duplicateLowerLevelRecordsCheckModelMapIter.next();
+                String llPartNumber = duplicateLowerLevelRecordsCheckModelMapEntry.getKey();
+                dupCheckModel = duplicateLowerLevelRecordsCheckModelMapEntry.getValue();
+
+                Iterator<Entry<String, Integer>> numberOfDupRecordsPerSerialPartIter = dupCheckModel.getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination().entrySet().iterator();
+                Entry<String, Integer> numberOfDupRecordsPerSerialPartEntry;
+
+                while (numberOfDupRecordsPerSerialPartIter.hasNext()) {
+                    numberOfDupRecordsPerSerialPartEntry = numberOfDupRecordsPerSerialPartIter.next();
+                    String llSerialNumber = numberOfDupRecordsPerSerialPartEntry.getKey();
+                    int numberOfDuplicateRecordsInDB = numberOfDupRecordsPerSerialPartEntry.getValue();
+                    int numberOfDuplicateRecordsAllowed = ((dupCheckModel.isItemMasterParameterForAllowingLowerLevelDuplicateRecords())
+                            ? (dupCheckModel.getMaximumNumberOfDuplicateRecordsAllowed()) : 1);
+                    int numberOfDuplicateRecordsPresent = numberOfDuplicateRecordsInDB;
+                    List<LowerConfigurationDTO> lowerLevelConfigList = lowerConfigDTOList;
+                    LowerConfigurationDTO lowerLevelConfigRec;
+                    for (int i = 0; i < lowerLevelConfigList.size(); i++) {
+                        lowerLevelConfigRec = lowerLevelConfigList.get(i);
+                        if (llPartNumber.equals(lowerLevelConfigRec.getLlPartNumber())
+                                && llSerialNumber.equals(lowerLevelConfigRec.getLlSerialNumber())) {
+                            numberOfDuplicateRecordsPresent++;
+                            if (numberOfDuplicateRecordsPresent > numberOfDuplicateRecordsAllowed) {
+                                logger.debug("Duplicate LL records observed and resetting the Serial Number, Part Number, Lot Code and Heat Code information on them :" + lowerLevelConfigRec);
+                                lowerLevelConfigRec.setLlSerialNumber("");
+                                lowerLevelConfigRec.setLlPartNumber("");
+                                if (lowerLevelConfigRec.getLotCode() != null) {
+                                    lowerLevelConfigRec.setLotCode("");
+                                }
+                                if (lowerLevelConfigRec.getHeatCode() != null) {
+                                    lowerLevelConfigRec.setHeatCode("");
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+    
+    private Map<String, TCLowerLevelRecordsDuplicateCheckModel> buildDuplicateLowerLevelRecordsCheckModelMap(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
+        Map<String, TCLowerLevelRecordsDuplicateCheckModel> duplicateLowerLevelRecordsCheckModelMap = new HashMap<>();
+        TCLowerLevelRecordsDuplicateCheckModel duplicateLowerLevelRecordsCheckModel;
+        if (lowerConfigDTOList != null) {
+            for (LowerConfigurationDTO lowerConfigurationDTO : lowerConfigDTOList) {
+                duplicateLowerLevelRecordsCheckModel = duplicateLowerLevelRecordsCheckModelMap.get(lowerConfigurationDTO.getLlPartNumber());
+                if (duplicateLowerLevelRecordsCheckModel == null) {
+                    duplicateLowerLevelRecordsCheckModel = new TCLowerLevelRecordsDuplicateCheckModel(lowerConfigurationDTO.getLlPartNumber());
+                    GItemMaster gItemMaster = itemDAO.getItemMaster(lowerConfigurationDTO.getLlPartNumber(), businessUnit, userService.getParentBusinessUnit(businessUnit));
+                    if (gItemMaster != null) {
+                        /**
+                         * This parameter can only take a value of "P" or "S" or
+                         * "F". P indicates - Part / Serial Number, S indicates
+                         * - Serial Number Unique and F indicates - Part Family
+                         */
+                        if (!("P".equals(gItemMaster.getSerialNumberUniqueness()))) {
+                            throw new UnsupportedOperationException("Item master parameter for Part /Serial uniqueness is ONLY supported.");
+                        } else {
+                            duplicateLowerLevelRecordsCheckModel.setItemMasterParameterForAllowingLowerLevelDuplicateRecords(("T".equals(gItemMaster.getAllowDupLlForAQty())));
+                            duplicateLowerLevelRecordsCheckModel.setMaximumNumberOfDuplicateRecordsAllowed(
+                                    ((gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)
+                                    ? Math.toIntExact(gItemMaster.getAllowDupLlForQty())
+                                    : 1)
+                            );
+
+                        }
+                    }
+                    duplicateLowerLevelRecordsCheckModelMap.put(lowerConfigurationDTO.getLlPartNumber(), duplicateLowerLevelRecordsCheckModel);
+                }
+                if (lowerConfigurationDTO.getLlSerialNumber() != null &&
+                        (!duplicateLowerLevelRecordsCheckModel.getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination().containsKey(lowerConfigurationDTO.getLlSerialNumber()))) {
+                    BigDecimal ulLlDupCount = itemDAO.getUlLlDupCount(lowerConfigurationDTO.getLlSerialNumber(), businessUnit, duplicateLowerLevelRecordsCheckModel.getLlPartNumber(), lowerConfigurationDTO.getLlUlsn());
+                    int noOfExistingUpperAndLowerLevelDuplicates = ((ulLlDupCount != null) ? ulLlDupCount.intValue() : 0);
+                    duplicateLowerLevelRecordsCheckModel.getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination().put(lowerConfigurationDTO.getLlSerialNumber(), noOfExistingUpperAndLowerLevelDuplicates);
+                }
+            }
+        }
+        return duplicateLowerLevelRecordsCheckModelMap;
+    }
+
     public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
         SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);        
         List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel);
@@ -459,5 +566,52 @@ public class TraceableConfigurationListService {
         snUpperLevel.setDeviceApproved(null);
 
         return snUpperLevel;
-    }   
+    }
+    
+        
+    private class TCLowerLevelRecordsDuplicateCheckModel {
+        private String llPartNumber;
+        private boolean itemMasterParameterForAllowingLowerLevelDuplicateRecords;
+        private int maximumNumberOfDuplicateRecordsAllowed;
+        private Map<String, Integer> noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
+        
+        public TCLowerLevelRecordsDuplicateCheckModel(String partNumber) {
+            super();
+            this.llPartNumber = partNumber;
+            this.maximumNumberOfDuplicateRecordsAllowed = 1;
+            this.noOfDuplicateULLLRecordsAllowedForSerialPartCombination = new HashMap<>();
+        }
+
+        public String getLlPartNumber() {
+            return llPartNumber;
+        }
+
+        public void setLlPartNumber(String llPartNumber) {
+            this.llPartNumber = llPartNumber;
+        }
+
+        public boolean isItemMasterParameterForAllowingLowerLevelDuplicateRecords() {
+            return itemMasterParameterForAllowingLowerLevelDuplicateRecords;
+        }
+
+        public void setItemMasterParameterForAllowingLowerLevelDuplicateRecords(boolean isItemMasterParameterSetForAllowingLowerLevelDuplicateRecords) {
+            this.itemMasterParameterForAllowingLowerLevelDuplicateRecords = isItemMasterParameterSetForAllowingLowerLevelDuplicateRecords;
+        }
+
+        public int getMaximumNumberOfDuplicateRecordsAllowed() {
+            return maximumNumberOfDuplicateRecordsAllowed;
+        }
+
+        public void setMaximumNumberOfDuplicateRecordsAllowed(int maximumNumberOfDuplicateRecordsAllowed) {
+            this.maximumNumberOfDuplicateRecordsAllowed = maximumNumberOfDuplicateRecordsAllowed;
+        }
+
+        public Map<String, Integer> getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination() {
+            return noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
+        }
+
+        public void setNoOfDuplicateULLLRecordsAllowedForSerialPartCombination(Map<String, Integer> noOfDuplicateULLLRecordsAllowedForSerialPartCombination) {
+            this.noOfDuplicateULLLRecordsAllowedForSerialPartCombination = noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
+        }
+    }
 }

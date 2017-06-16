@@ -70,7 +70,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
@@ -385,21 +387,27 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setDuplicateCount(1L);  //At least one at this point. If the Item Master duplicate parameter is not enabled then a count of one to indicate a duplicate is all we need.
 
             GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-            
-            //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
-            if (gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
-                ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
-                ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());           
-                
-                duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
-                if (duplicateCount != null) {
-                    //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
-                    if (gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
-                        ulLlDupCheckResponseDTO.setResult(true);
-                    } else {
-                        ulLlDupCheckResponseDTO.setResult(false);
+            if (gItemMaster != null) {
+                /**
+                 * This parameter can only take a value of "P" or "S" or "F".
+                 * P indicates - Part / Serial Number, S indicates - Serial Number Unique and F indicates - Part Family
+                 */
+                if (!("P".equals(gItemMaster.getSerialNumberUniqueness()))) {
+                    throw new UnsupportedOperationException("Item master parameter for Part /Serial uniqueness is ONLY supported.");
+                } else if (("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
+                    ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
+                    ulLlDupCheckResponseDTO.setAllowDupLlForQty(gItemMaster.getAllowDupLlForQty());
+
+                    duplicateCount = itemDAO.getUlLlDupCount(requestDTO.getSerialNumber(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getUlsn());
+                    if (duplicateCount != null) {
+                        //mwi 6/16/2016 #32861 - changed the comparison to match the thick client.
+                        if (gItemMaster.getAllowDupLlForQty() < (duplicateCount.longValue() + 1)) {
+                            ulLlDupCheckResponseDTO.setResult(true);
+                        } else {
+                            ulLlDupCheckResponseDTO.setResult(false);
+                        }
+                        ulLlDupCheckResponseDTO.setDuplicateCount(duplicateCount.longValue());
                     }
-                    ulLlDupCheckResponseDTO.setDuplicateCount(duplicateCount.longValue());
                 }
             }
         }
