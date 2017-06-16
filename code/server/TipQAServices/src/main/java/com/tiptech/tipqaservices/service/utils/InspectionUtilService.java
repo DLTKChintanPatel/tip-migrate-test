@@ -37,7 +37,6 @@ public class InspectionUtilService {
         
         if (StringHelper.isNullorEmpty(workOrder)
                 || StringHelper.isNullorEmpty(businessUnit)
-                || StringHelper.isNullorEmpty(masterBusinessUnit)
                 || StringHelper.isNullorEmpty(operationCode)
                 || stepOrder == 0
                 || subStepOrder == 0) {

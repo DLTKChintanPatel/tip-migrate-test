@@ -151,7 +151,7 @@ public class TestInspectSaveService {
         inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 
                 requestDTO.getBusinessUnit(), 
-                requestDTO.getMasterBusinessUnit(), 
+                ((requestDTO.getMasterBusinessUnit() != null) ? requestDTO.getMasterBusinessUnit(): ""), 
                 requestDTO.getOperationCode(), 
                 ((requestDTO.getStepOrder() != null) ? Math.toIntExact(requestDTO.getStepOrder()): 0), 
                 ((requestDTO.getStepOrderSub() != null) ? Math.toIntExact(requestDTO.getStepOrderSub()): 0),

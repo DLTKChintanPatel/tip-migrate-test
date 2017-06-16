@@ -1405,7 +1405,7 @@ public class InspectionService {
             inspectionUtilService.updateWOAndWOOperationStepRecords(
                     ipRecord.getWorkOrder(),
                     ipRecord.getBusinessUnit(),
-                    saveInspectionRowRequestDTO.getMasterBusinessUnit(),
+                    ((saveInspectionRowRequestDTO.getMasterBusinessUnit() != null) ? saveInspectionRowRequestDTO.getMasterBusinessUnit(): ""),
                     ipRecord.getOperationCode(),
                     ((ipRecord.getStepOrder() != null) ? Math.toIntExact(ipRecord.getStepOrder()) : 0),
                     ((ipRecord.getStepOrderSub() != null) ? Math.toIntExact(ipRecord.getStepOrderSub()) : 0),
