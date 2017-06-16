@@ -154,11 +154,11 @@
                             <input type="checkbox" class="sqm-checkbox" ng-model="vm.setResetCategoryForSkipLot" ng-disabled="vm.useInSkipLot == 'F'" ng-true-value="'true'" ng-false-value="'false'" style="float:right"/>
                         </div >
                         <br/>
-                        <label style="margin-right:20px" ng-attr-title="{{vm.vari[0].RESET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].RESET}}
+                        <label style="margin-right:20px; width:95px;" ng-attr-title="{{vm.vari[0].RESET}}" class="wrap-lablel">
+                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].RESET}}
                         </label>
                         <label ng-attr-title="{{vm.vari[0].SET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].SET}}
+                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].SET}}
                         </label><br/>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
