@@ -86,6 +86,7 @@ import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.Locale;
 import static java.util.Objects.isNull;
@@ -110,6 +111,9 @@ public class InspectionService {
     @Autowired
     private ItemDAO itemDAO;
 
+    @Autowired 
+    InspectionUtilService inspectionUtilService;
+    
     @Autowired
     private MemoService memoService;
 
@@ -1397,7 +1401,17 @@ public class InspectionService {
                 ipRecord.setInspStatus("C");
             }
             inspectionDAO.saveIpRecord(ipRecord);
-
+            
+            inspectionUtilService.updateWOAndWOOperationStepRecords(
+                    ipRecord.getWorkOrder(),
+                    ipRecord.getBusinessUnit(),
+                    saveInspectionRowRequestDTO.getMasterBusinessUnit(),
+                    ipRecord.getOperationCode(),
+                    ((ipRecord.getStepOrder() != null) ? Math.toIntExact(ipRecord.getStepOrder()) : 0),
+                    ((ipRecord.getStepOrderSub() != null) ? Math.toIntExact(ipRecord.getStepOrderSub()) : 0),
+                    ((!("T".equals(ipRecord.getReinspect()))) && (ipRecord.getQtyAccepted() != null)),
+                    ipRecord.getQtyAccepted()); //In Proficy's case, we are sending accepted quantity alone
+            
             logger.log(Level.DEBUG, "saveInspectionRow UpdateIpTransact");
             for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
                 IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());

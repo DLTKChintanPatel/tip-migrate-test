@@ -6,12 +6,14 @@ public class IpInspectionQuantityDelta {
     
     private BigDecimal qtyAcceptedChange;
     private BigDecimal qtyMrbChange;
-    private BigDecimal qtyRejectedChange;  
+    private BigDecimal qtyRejectedChange;
+    private BigDecimal totalInspectedQty;
 
     public IpInspectionQuantityDelta() {
         this.qtyAcceptedChange = BigDecimal.ZERO;
         this.qtyMrbChange = BigDecimal.ZERO;
         this.qtyRejectedChange = BigDecimal.ZERO;
+        this.totalInspectedQty = BigDecimal.ZERO;
     }
 
     public BigDecimal getQtyAcceptedChange() {
@@ -37,4 +39,13 @@ public class IpInspectionQuantityDelta {
     public void setQtyRejectedChange(BigDecimal qtyRejectedChange) {
         this.qtyRejectedChange = qtyRejectedChange;
     }  
+
+    public BigDecimal getTotalInspectedQty() {
+        return totalInspectedQty;
+    }
+
+    public void setTotalInspectedQty(BigDecimal totalInspectedQty) {
+        this.totalInspectedQty = totalInspectedQty;
+    }
+    
 }
