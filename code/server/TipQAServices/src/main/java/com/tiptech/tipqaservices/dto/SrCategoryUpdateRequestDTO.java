@@ -119,7 +119,7 @@ public class SrCategoryUpdateRequestDTO {
     private List<SrPoScale> poDelScale;
     
     //Qualitative
-    private List<SrQicWeights> qciWeights;
+    private List<SrQicWeights> qicWeights;  
     
     //Comments
     private Long commentsMtsn;
@@ -718,12 +718,12 @@ public class SrCategoryUpdateRequestDTO {
         this.poDelScale = poDelScale;
     }
 
-    public List<SrQicWeights> getQciWeights() {
-        return qciWeights;
+    public List<SrQicWeights> getQicWeights() {
+        return qicWeights;
     }
 
-    public void setQciWeights(List<SrQicWeights> qciWeights) {
-        this.qciWeights = qciWeights;
+    public void setQicWeights(List<SrQicWeights> qicWeights) {
+        this.qicWeights = qicWeights;
     }
 
     public Long getCommentsMtsn() {

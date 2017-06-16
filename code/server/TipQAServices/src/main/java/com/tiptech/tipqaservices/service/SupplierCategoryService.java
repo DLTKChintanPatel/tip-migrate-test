@@ -187,7 +187,7 @@ public class SupplierCategoryService {
         List<SrDelScale> srDelScale = request.isIsRecScaleUpdating()? request.getRecDeliveryScale() : null;
         List<SrPoScale> srPoScale = request.isIsPoScaleUpdating()? request.getPoDelScale(): null;
         List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;
-        List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQciWeights() : null;
+        List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQicWeights() : null;
        /** 
         * Do everything in one transaction so we can rollback everything on failure
        **/
@@ -226,7 +226,7 @@ public class SupplierCategoryService {
         BigDecimal overallSettings = request.getRRiDel().add(request.getPoLineDeliveryWeightOverall()).add(request.getQualitativeAnalysisWeightOverall()).add(request.getRRiQual()).add(request.getFinalNcRatingWeightOverall()).add(request.getRCa()).add(request.getDpmoWeightOverall());
         long poDelWeights = request.getPoDelivLots()+ request.getPoDelivPieces();
         long qualitativeWeightings = 0;
-        for(SrQicWeights qicWeights : request.getQciWeights()){
+        for(SrQicWeights qicWeights : request.getQicWeights()){
             qualitativeWeightings = qualitativeWeightings + qicWeights.getQicWeight();
         }
         if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || poDelWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
