@@ -9,17 +9,23 @@ class SupplierCategoryService {
         this.dataService = dataService;
     }
 
-    getDispositionScaleFactorsGridColumns(lang){
+
+    getDispositionScaleFactorsGridColumns(lang, checkForDups){
          let columns = [
             {
                 
                 alignment: 'center',
                 dataField: 'ncDisposition',
                 caption: lang.NC_DISPOSITION, //'NC Disposition'
-                validationRules: [{
-                    type: 'required',
-                    message: ''
-                }],
+                validationRules: [
+                    {
+                    type: 'required'
+                    }, 
+                    { 
+                        type: 'custom', 
+                        validationCallback: checkForDups
+                    }
+                ],
             }, 
             {
                 alignment: 'center',
@@ -27,8 +33,7 @@ class SupplierCategoryService {
                 dataType: 'number',
                 format: { type: 'fixedPoint', precision: 2 },
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }],
                 caption: lang.NC_SCALE_FACTOR //'Scale Factor'
             }
@@ -83,8 +88,7 @@ class SupplierCategoryService {
                 caption: lang.DAYS_EARLY_LATE, //'Days(Early/Late)'
                 dataType: 'number',
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }],
             }, 
             {
@@ -94,8 +98,7 @@ class SupplierCategoryService {
                 dataType: 'number',
                 format: { type: 'fixedPoint', precision: 2 },
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }],
             }
         ];
@@ -110,8 +113,7 @@ class SupplierCategoryService {
                 caption: lang.DAYS_EARLY_LATE, //'Days(Early/Late)'
                 dataType: 'number',
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }],
             }, 
             {
@@ -121,8 +123,7 @@ class SupplierCategoryService {
                 dataType: 'number',
                 format: { type: 'fixedPoint', precision: 2 },
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }],
             }
         ];
@@ -207,8 +208,7 @@ class SupplierCategoryService {
                 dataField: 'qicCode',
                 caption: lang.Qualitative_Indicator_Code,
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }], 
             }, 
             {
@@ -218,8 +218,7 @@ class SupplierCategoryService {
                 dataType: 'number',
                 format: { type: 'fixedPoint', precision: 2 },
                 validationRules: [{
-                    type: 'required',
-                    message: ''
+                    type: 'required'
                 }],
             }
         ];
