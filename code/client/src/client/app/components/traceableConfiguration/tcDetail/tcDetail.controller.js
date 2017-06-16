@@ -532,49 +532,56 @@ class TcDetailController extends TraceableConfigurationController {
     }
     
     validateChanges(validateAll){
-        var deferred = this.$q.defer();  //mob 7/15/16 #32909
+         var deferred = this.$q.defer();  //mob 7/15/16 #32909
  
-        let cont = true;
-        //check if TraceBy match given info
-        cont = this.checkTraceByValues(validateAll);
-        if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)){
-            cont = this.matchSnPartNumFromLlToUl();
-        }
-        if (cont){
-            let rows = [];
-            this.store._array.forEach(function(element) {
-                if (element.isInserted || element.isModified || validateAll){
-                    rows.push(element);
-                }
-            }, this);
-            //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
-            let qryParms = {lowerConfigurationList: rows};
-            qryParms = this.mergeWithCommonData(qryParms);
-            this.tcDetailService.validateLowerLevel(qryParms).then(result =>{  
-                if (result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false) {
-                    cont = false;
-                    this.warningMessage =  result.lowerLevelRowValidationResponseDTO.message;
-                    //$("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
-                    angular.element('#warningMess').modal('show'); 
-                } else {
-                    if (result.llCheckRows) {
-                        result.llCheckRows.forEach(row =>{
-                            cont = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
-                        });                        
+         this.waitForAutoPopulatedData= () =>{
+                if (this.isPopulating) {
+                    setTimeout(this.waitForAutoPopulatedData, 500);
+                }else{
+                    let cont = true;
+                    //check if TraceBy match given info
+                    cont = this.checkTraceByValues(validateAll);
+                    if (cont && (validateAll || this.isUlTextRevised || this.isUlAttachmentRevised)){
+                        cont = this.matchSnPartNumFromLlToUl();
+                    }
+                    if (cont){
+                        let rows = [];
+                        this.store._array.forEach(function(element) {
+                            if (element.isInserted || element.isModified || validateAll){
+                                rows.push(element);
+                            }
+                        }, this);
+                        //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
+                        let qryParms = {lowerConfigurationList: rows};
+                        qryParms = this.mergeWithCommonData(qryParms);
+                        this.tcDetailService.validateLowerLevel(qryParms).then(result =>{  
+                            if (result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false) {
+                                cont = false;
+                                this.warningMessage =  result.lowerLevelRowValidationResponseDTO.message;
+                                //$("#gridContainer").dxDataGrid('instance').selectRows(element.id, false);   
+                                angular.element('#warningMess').modal('show'); 
+                            } else {
+                                if (result.llCheckRows) {
+                                    result.llCheckRows.forEach(row =>{
+                                        cont = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
+                                    });                        
+                                }
+                            }
+
+                            if (cont && (result.message) && (result.messageType == "ERROR")) {
+                                cont = false;
+                                this.warningMessage = "Cannot Complete this Configuration: " + result.message;
+                                angular.element('#warningMess').modal('show');
+                            }
+                            
+                            deferred.resolve(cont);
+                        });
+                    } else {
+                        deferred.resolve(cont);
                     }
                 }
-
-                if (cont && (result.message) && (result.messageType == "ERROR")) {
-                    cont = false;
-                    this.warningMessage = "Cannot Complete this Configuration: " + result.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                
-                deferred.resolve(cont);
-            });
-        } else {
-            deferred.resolve(cont);
-        }
+            }
+        this.waitForAutoPopulatedData();
         return deferred.promise;
     }
 
@@ -995,6 +1002,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (e.newData.heatCode == null) {
                     e.newData.heatCode = e.oldData.heatCode;
                 }
+                this.isPopulating = true;
                 if ((e.newData.llPartNumber && e.newData.llSerialNumber)  && (!e.newData.lotCode || !e.newData.heatCode) && (this.businessUnitObject.usePickListCreateConfig != 'T')) {
                     this.populateLowerLevelLotHeatData(e.newData.llPartNumber, e.newData.llSerialNumber, e.newData.lotCode, e.newData.heatCode)
                         .then(data => {
@@ -1016,6 +1024,7 @@ class TcDetailController extends TraceableConfigurationController {
                             angular.element('#warningMess').modal('show');
                             this.warningMessageTrigger = false;
                          }
+                         this.isPopulating = false;
                         });
                 }
             },
