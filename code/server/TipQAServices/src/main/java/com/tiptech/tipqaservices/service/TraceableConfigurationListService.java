@@ -484,6 +484,7 @@ public class TraceableConfigurationListService {
                     for (int i = 0; i < lowerLevelConfigList.size(); i++) {
                         lowerLevelConfigRec = lowerLevelConfigList.get(i);
                         if (llPartNumber.equals(lowerLevelConfigRec.getLlPartNumber())
+                                && llSerialNumber != null
                                 && llSerialNumber.equals(lowerLevelConfigRec.getLlSerialNumber())) {
                             numberOfDuplicateRecordsPresent++;
                             if (numberOfDuplicateRecordsPresent > numberOfDuplicateRecordsAllowed) {
