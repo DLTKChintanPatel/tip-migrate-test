@@ -12,10 +12,22 @@ class SupplierCategoryController extends ComponentController {
         $("#listTab").addClass(" active").css("height","40px");
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
-
+        this.userData = this.dataService.getUser().getUserData();
+        /*Based on menu item access set following flag*/
+        if(!this.userData.menuAccessMap.frmSrSetup){
+            this.gridCanEdit = false;
+            this.isSrSetupReadOnly =  true;
+            this.warningMessage = "You are not authorized to access SR Setup";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.menuAccessMap.frmSrSetup.accessType == "E"){
+            this.gridCanEdit = true;
+            this.isSrSetupReadOnly =  false;
+        } else if(this.userData.menuAccessMap.frmSrSetup.accessType == "V"){
+            this.gridCanEdit = false;
+            this.isSrSetupReadOnly =  true;
+        }
         this.vari = this.dataService.returnLanguage();        
         this.supplierCategoryService = supplierCategoryService;
-        this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
