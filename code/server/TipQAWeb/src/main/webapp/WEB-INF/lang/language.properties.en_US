@@ -4,6 +4,9 @@ BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
 
+#Grid
+DUPLICATE_RECORD_IN_GRID = Duplicate record found
+
 #Audit
 #auditProcess
 AUDITS = Audits

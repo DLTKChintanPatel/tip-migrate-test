@@ -20,6 +20,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -60,6 +61,7 @@ public class SrSetupDAO {
         Criteria cr = session.createCriteria(SrSetupHist.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("srCategory", srCategory));
+        cr.addOrder(Order.desc("srCategoryRev"));
         List<SrSetupHist> srCategoryHist = cr.list();
         return srCategoryHist;
     }
