@@ -98,6 +98,22 @@ class SupplierCategoryController extends ComponentController {
         this.categoryListgridCanEdit = true;
         this.qciWeightsGridCanEdit = true;
         this.ncScaleGridCanEdit = true;
+        
+        //Check for duplicate fields in column when inserting or editing grid.
+        this.checkForDups = (options) => {
+        if(this.ncScaleData && this.ncScaleData.length > 0){
+            let dupCount = this.ncScaleData.filter((el) =>{
+                        return el.ncDisposition == options.value;
+                    });
+                    if (dupCount.length > 0) {
+                        options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
+                        return false;
+                    }else{
+                        return true;
+                    }
+                }else { return true; }
+        }
+
         //Need to pass this variable to access scope in customizeColumns property
         this.ncScaleGridConfig = this.ncGetGridConfig(this);
         this.categoryListGridConfig = this.listGetGridConfig();
@@ -134,6 +150,8 @@ class SupplierCategoryController extends ComponentController {
         };
         this.setAttachmentBars();
 	}
+                                
+  
 
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
@@ -142,7 +160,7 @@ class SupplierCategoryController extends ComponentController {
 
     ncGetGridConfig(scope){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], scope.checkForDups);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -422,11 +440,8 @@ class SupplierCategoryController extends ComponentController {
         this.caLateFlwPnts = this.srCategorySpecificData.supplierCategory.caLateFlwPnts;
         this.includeLateTasks = this.srCategorySpecificData.supplierCategory.includeLateTasks;
 
-        this.recDeliveryScaleData = this.srCategorySpecificData.deliveryScale;
-        this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;  
-        this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
-
         //Receiving
+        this.recDeliveryScaleData = this.srCategorySpecificData.deliveryScale;
         this.winOrScaleDel = this.srCategorySpecificData.supplierCategory.winOrScaleDel;
         this.recPurchaseTypes = this.srCategorySpecificData.supplierCategory.recPurchaseTypes;
         this.riWeightPieces = this.srCategorySpecificData.supplierCategory.riWeightPieces;
@@ -435,6 +450,10 @@ class SupplierCategoryController extends ComponentController {
         this.riDelivLots = this.srCategorySpecificData.supplierCategory.riDelivLots
         this.earlyShipDays = this.srCategorySpecificData.supplierCategory.earlyShipDays;
         this.lateShipDays = this.srCategorySpecificData.supplierCategory.lateShipDays;
+        this.useRecDateScheduled = this.srCategorySpecificData.supplierCategory.useRecDateScheduled;
+        this.useRecDatePromised = this.srCategorySpecificData.supplierCategory.useRecDatePromised;
+        this.useRecDateMRP = this.srCategorySpecificData.supplierCategory.useRecDateMRP;
+        this.nullDateOntime = this.srCategorySpecificData.supplierCategory.nullDateOntime;
 
         //Nonconformance
         this.ncScaleData = this.srCategorySpecificData.ncScale;  
@@ -446,6 +465,7 @@ class SupplierCategoryController extends ComponentController {
         //Comments
         this.comment = this.srCategorySpecificData.srCategoryComment;
         this.commentAttachSettings.attachmentGrp = this.srCategorySpecificData.supplierCategory.attachmentGrp;
+        this.commentsMtsn = this.srCategorySpecificData.supplierCategory.commentsMtsn;
 
         // blendedRating
         this.receivingDeliveryWeight = this.srCategorySpecificData.supplierCategory.receivingDeliveryWeight;
@@ -479,15 +499,20 @@ class SupplierCategoryController extends ComponentController {
         this.gblQltyPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblQltyPrfmTrgt;
 
 	    //PO
+        this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
         this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
         this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
-
+        this.usePoDateScheduled = this.srCategorySpecificData.supplierCategory.usePoDateScheduled;
+        this.usePoDatePromised = this.srCategorySpecificData.supplierCategory.usePoDatePromised;
+        this.usePoDateMRP = this.srCategorySpecificData.supplierCategory.usePoDateMRP;
+        this.poNullDateOntime = this.srCategorySpecificData.supplierCategory.poNullDateOntime;
         //Qualitative
-        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights
+        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights;
+        this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -787,6 +812,10 @@ class SupplierCategoryController extends ComponentController {
         return historyGridConfig;   
     }    
 
+    saveCommentAttachments(attachmentGrp) {
+        this.commentAttachSettings.attachmentGrp = attachmentGrp;
+    }
+    
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
@@ -810,6 +839,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     getQualitativeScaleFactorsGridConfig(scope){
+        var self = this;
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
         qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0]);
         qualitativeGridConfig['editing'] =  {
@@ -831,6 +861,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 }
             });
+            self.qualitativeTotal(self.qicWeightsData);
         }
         qualitativeGridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -863,9 +894,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
+            self.qualitativeTotal(self.qicWeightsData);
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
+            $log.info('onRowRemoving', e);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     e.cancel = true; 
             //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
@@ -876,6 +908,12 @@ class SupplierCategoryController extends ComponentController {
             //     e.cancel = defer.promise();
             // }
         }
+         qualitativeGridConfig['onRowRemoved'] = (e) => {
+            $log.info('onRowRemoved', e);
+            self.qualitativeTotal(self.qicWeightsData);
+          
+        }
+         
         qualitativeGridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
@@ -902,6 +940,7 @@ class SupplierCategoryController extends ComponentController {
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            self.qualitativeTotal(self.qicWeightsData);
             // var dataGrid = getGridInstance(this.qualitativeGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -915,10 +954,116 @@ class SupplierCategoryController extends ComponentController {
         return qualitativeGridConfig;   
     }
 
+  
+
     parseFloat(val){
         return isNaN(parseFloat(val)) ? 0: parseFloat(val);
-}
-
+    }
+    //this method is use for making total of Qualitative Grid data.
+    qualitativeTotal(data){
+         var total = 0;
+             if(data.length > 0){
+                for(var i=0; i < data.length; i++){
+                    total += data[i].qicWeight;
+                    this.qiTotal = total;
+				}    
+             }else{
+                this.qiTotal = ""; 
+             }
+	}
+    saveSrCategory(){
+        let params = {
+            businessUnit:       this.userData.businessUnit,
+            loginId:            this.userData.loginId,
+            srCategoryRev:      this.srCategoryRevision,
+            // isCategoryCreating: false,
+            // isCategoryUpdating: true,
+            // isCategoryDeleting: false,
+            // isRecScaleUpdating: true,
+            // isNcScaleUpdating: false,
+            // isPoScaleUpdating: true,
+            // isQicWeightsUpdating: true,
+            srCategory:         this.srCategory,
+            srCategoryDesc:     this.srCategoryDescription,
+            calcActiveOrCal:    this.calcActiveOrCal,
+            dormantInactiveMonths: this.dormantInactiveMonths,
+            srCertFromSmPn:     this.srCertFromSmPn,
+            certCreditAmount:   this.certCreditAmount,
+            certCreditPercnt:   this.certCreditPercnt,
+            bidcalcUseRate:     this.bidcalcUseRate,
+            useInSkipLot:       this.useInSkipLot,
+            setResetCategoryForSkipLot: this.setResetCategoryForSkipLot,
+            setOrResetFlag:     this.setOrResetFlag,
+            skipLotRequiredRating: this.skipLotUseRating,
+            skipLotUseRating:   this.skipLotUseRating,
+            skipFrequency:      this.skipFrequency,
+            qualLotsReq:        this.qualLotsReq,
+            overrideDays:       this.overrideDays,
+            lowRatingDisableSkipLot: this.lowRatingDisableSkipLot,
+            lowRatingResetQualLots: this.lowRatingResetQualLots,
+            caPoints:           this.caPoints,
+            caLatePoints:       this.caLatePoints,
+            caLateFlwPnts:      this.caLateFlwPnts,
+            includeLateTasks:   this.includeLateTasks,
+            winOrScaleDel:      this.winOrScaleDel,
+            recPurchaseTypes:   this.recPurchaseTypes,
+            earlyShipDays:      this.earlyShipDays,
+            lateShipDays:       this.lateShipDays,
+            useRecDateScheduled: this.useRecDateScheduled,
+            useRecDatePromised: this.useRecDatePromised,
+            useRecDateMRP:      this.useRecDateMRP,
+            nullDateOntime:     this.nullDateOntime,    
+            recDeliveryScale:   this.recDeliveryScaleData,
+            poDelScale:         this.poDeliveryScaleData,
+            qciWeights:         this.qicWeightsData,
+            riWeightLots:       this.riWeightLots,
+            riWeightPieces:     this.riWeightPieces,
+            riDelivPieces:      this.riDelivPieces,
+            riDelivLots:        this.riDelivLots,
+            useNcScales:        this.useNcScales,
+            ncWeightPieces:     this.ncWeightPieces,
+            ncWeightLots:       this.ncWeightLots,
+            receivingDeliveryWeight: this.receivingDeliveryWeight,
+            poLineDeliveryWeight: this.poLineDeliveryWeight,
+            qualitativeAnalysisWeight: this.qualitativeAnalysisWeight,  //Todoooooooooooooooooooooooooooooooo
+            finalNcRatingWeight: this.finalNcRatingWeight,
+            dpmoWeight:         this.dpmoWeight,
+            poLineDeliveryWeightOverall: this.poLineDeliveryWeightOverall,
+            qualitativeAnalysisWeightOverall: this.qualitativeAnalysisWeightOverall,
+            finalNcRatingWeightOverall: this.finalNcRatingWeightOverall,
+            dpmoWeightOverall:  this.dpmoWeightOverall,
+            pnValidate:         this.pnValidate,
+            capabilityValidate: this.capabilityValidate,
+            vendorTypeValidate: this.vendorTypeValidate,
+            commodityValidate:  this.commodityValidate,
+            partStatusEffectiveFrom: this.partStatusEffectiveFrom,
+            partStatusEffectiveTo: this.partStatusEffectiveTo,
+            ratingAlertUser:    this.ratingAlertUser,
+            alertUseRate:       this.alertUseRate,
+            alertRatingPercnt:  this.alertRatingPercnt,
+            gblDlvrPrfmTrgt:    this.gblDlvrPrfmTrgt,
+            gblQltyPrfmTrgt:    this.gblQltyPrfmTrgt,
+            poRateMethod:       this.poRateMethod,
+            poPurchaseTypes:    this.poPurchaseTypes,
+            poEarlyShipDays:    this.poEarlyShipDays,
+            poLateShipDays:     this.poLateShipDays,
+            usePoDateScheduled: this.usePoDateScheduled,
+            usePoDatePromised:  this.usePoDatePromised,
+            usePoDateMRP:       this.usePoDateMRP,
+            poNullDateOntime:   this.poNullDateOntime,
+            poDelivPieces:      this.poDelivPieces,
+            poDelivLots:        this.poDelivLots,
+            commentsMtsn:       this.commentsMtsn,
+            commentsText:       this.comment,
+            attachmentGrp:      this.commentAttachSettings.attachmentGrp,
+            rriDel:             this.rriDel,
+            qca:                this.qca,
+            qriQual:            this.qriQual,
+            rca:                this.rca,
+            rriQual:            this.rriQual
+        }
+        return params;
+    }
 }
 
 export default SupplierCategoryController;
