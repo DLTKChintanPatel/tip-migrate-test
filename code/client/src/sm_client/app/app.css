@@ -35,7 +35,7 @@ body, h1, h2, h3, h4, h5, h6 {
 .wrap-lablel {
   white-space: nowrap;
   text-overflow: ellipsis;
-  display: inline;
+  display: block;
   overflow: hidden; }
 
 .btn {
@@ -2572,10 +2572,6 @@ textarea {
   width: 16px;
   height: 16px; }
 
-.sqm-radio {
-  width: 16px;
-  height: 16px; }
-
 .sr-cat-header-fontsize {
   font-size: 1.2em; }
 
@@ -2628,38 +2624,3 @@ textarea {
 #history .equal-margin {
   margin-top: 10px !important;
   margin-bottom: 10px !important; }
-
-#supplierCategory span.glyphicon {
-  font-size: 2.0em; }
-
-.dx-overlay-wrapper {
-  color: #333;
-  font-weight: normal;
-  font-size: 14px;
-  font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Verdana, sans-serif;
-  line-height: 1.35715; }
-
-.dx-overlay-wrapper input,
-.dx-overlay-wrapper textarea {
-  font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Verdana, sans-serif;
-  line-height: 1.35715; }
-
-.dx-invalid-message > .dx-overlay-content {
-  color: #fff;
-  background-color: #d9534f; }
-
-.dx-datagrid-rowsview .dx-data-row .dx-invalid-message .dx-overlay-content {
-  padding: 9px 17px 9px; }
-
-.dx-treelist-rowsview .dx-data-row .dx-invalid-message .dx-overlay-content {
-  padding: 9px 17px 9px; }
-
-.dx-invalid-message > .dx-overlay-content {
-  -webkit-border-radius: 4px;
-  -moz-border-radius: 4px;
-  -ms-border-radius: 4px;
-  -o-border-radius: 4px;
-  border-radius: 4px; }
-
-.uppercase {
-  text-transform: uppercase; }
