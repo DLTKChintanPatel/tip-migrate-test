@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GDispositionCodeResponseDTO;
@@ -203,7 +204,11 @@ public class SupplierCategoryService {
     }
     
     private boolean saveSrCategory(SrSetup srCategory, SrCategoryUpdateRequestDTO request){
-
+        long commentMtsn = 0;
+        if(!StringHelper.isNullorEmpty(request.getCommentsText()) && request.isIsCommentsUpdating()){
+            commentMtsn =  memoService.saveMemo("SR", request.getBusinessUnit(), request.getCommentsText(), request.getCommentsMtsn());
+            srCategory.setCommentsMtsn(commentMtsn);
+        };
         List<SrDelScale> srDelScale = request.isIsRecScaleUpdating()? request.getRecDeliveryScale() : null;
         List<SrPoScale> srPoScale = request.isIsPoScaleUpdating()? request.getPoDelScale(): null;
         List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;

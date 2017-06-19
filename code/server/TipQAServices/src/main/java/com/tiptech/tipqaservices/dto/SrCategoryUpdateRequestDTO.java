@@ -27,6 +27,7 @@ public class SrCategoryUpdateRequestDTO {
     private boolean isNcScaleUpdating;
     private boolean isPoScaleUpdating;
     private boolean isQicWeightsUpdating;
+    private boolean isCommentsUpdating;
     //General
     private String srCategory;
     private String srCategoryDesc;
@@ -123,8 +124,8 @@ public class SrCategoryUpdateRequestDTO {
     
     //Comments
     private Long commentsMtsn;
-    private Long commentsText;
-    private long attachmentGrp;
+    private String commentsText;
+    private Long attachmentGrp;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -734,19 +735,19 @@ public class SrCategoryUpdateRequestDTO {
         this.commentsMtsn = commentsMtsn;
     }
 
-    public Long getCommentsText() {
+    public String getCommentsText() {
         return commentsText;
     }
 
-    public void setCommentsText(Long commentsText) {
+    public void setCommentsText(String commentsText) {
         this.commentsText = commentsText;
     }
 
-    public long getAttachmentGrp() {
+    public Long getAttachmentGrp() {
         return attachmentGrp;
     }
 
-    public void setAttachmentGrp(long attachmentGrp) {
+    public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
 
@@ -836,5 +837,13 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setIsQicWeightsUpdating(boolean isQicWeightsUpdating) {
         this.isQicWeightsUpdating = isQicWeightsUpdating;
+    }
+
+    public boolean isIsCommentsUpdating() {
+        return isCommentsUpdating;
+    }
+
+    public void setIsCommentsUpdating(boolean isCommentsUpdating) {
+        this.isCommentsUpdating = isCommentsUpdating;
     }
 }
