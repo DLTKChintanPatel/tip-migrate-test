@@ -1152,7 +1152,7 @@ class SupplierCategoryController extends ComponentController {
             ncWeightLots:       this.ncWeightLots,
             receivingDeliveryWeight: this.receivingDeliveryWeight,
             poLineDeliveryWeight: this.poLineDeliveryWeight,
-            qualitativeAnalysisWeight: this.qualitativeAnalysisWeight,  //Todoooooooooooooooooooooooooooooooo
+            qualitativeAnalysisWeight: this.qualitativeAnalysisWeight,
             finalNcRatingWeight: this.finalNcRatingWeight,
             dpmoWeight:         this.dpmoWeight,
             poLineDeliveryWeightOverall: this.poLineDeliveryWeightOverall,
