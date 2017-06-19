@@ -1149,10 +1149,10 @@ class SupplierCategoryController extends ComponentController {
                 this.warningMessage = this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE;
             }
             else if (this.skipFrequency < 0 || !this.skipFrequency) {
-                this.warningMessage = this.vari[0].GENERAL_Skip_Lots_Frequency_WARNING_MESSAGE;
+                this.warningMessage = this.vari[0].GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE;
             }
         }
-         else if (riTotal !== 100) {
+        if (riTotal !== 100) {
             this.warningMessage = this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE;
            }  
         else if (riQualityTotal !== 100) {
@@ -1176,25 +1176,25 @@ class SupplierCategoryController extends ComponentController {
         else if (this.qiTotal !== 100) {
             this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
            }
+
         if (this.warningMessage) {
                 angular.element('#warningMess').modal('show');
-           }       
-        if(this.warningMessage != ""){
-        this.supplierCategoryService.saveSrCategory(params).then(data =>{
-            $log.info('saveSrCategory: ', data);
-            if (data.message) {
-                if(data.messageType == "INFO"){
-                        // Redirect to List screen and refresh the controller
-                        this.warningMessage = this.vari[0][data.message];
-                    angular.element('#warningMess').modal('show');  
-                }else{
-                        this.warningMessage = this.vari[0][data.message];
-                    angular.element('#warningMess').modal('show');                  
-                }
+           } else {
+                this.supplierCategoryService.saveSrCategory(params).then(data =>{
+                    $log.info('saveSrCategory: ', data);
+                    if (data.message) {
+                        if(data.messageType == "INFO"){
+                            // Redirect to List screen and refresh the controller
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element('#warningMess').modal('show');  
+                        }else{
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element('#warningMess').modal('show');                  
+                        }
+                    }
+                });
             }
-        });
-    }
-}
+        }
     piecesLotsTotal(Pieces, Lots) {
             var total =  Pieces + Lots;
             return total;
