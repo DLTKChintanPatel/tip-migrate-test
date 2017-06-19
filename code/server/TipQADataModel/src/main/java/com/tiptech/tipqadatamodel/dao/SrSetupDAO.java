@@ -1,9 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
@@ -12,10 +6,15 @@ import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -32,10 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SrSetupDAO")
 @Transactional
-public class SrSetupDAO {
-
-    @Autowired
-    private SessionFactory sessionFactory;
+public class SrSetupDAO extends BaseDAO{
     
     public List<SrSetup> getActiveCategories(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -212,5 +208,346 @@ public class SrSetupDAO {
             throw e; 
         } 
         return isSuccess;
+    }    
+    
+    /**
+     * Purpose is that all current Supplier - Part Number combinations approved for Skip Lot to remain approved and to be added to the Supplier PN Certifications tab
+     * @param srCategory
+     * @param businessUnit
+     */
+    public void updatePnCertSrSetup(String srCategory, String businessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+
+        String getRiMastersSQL
+                = "select "
+                + "  M.SUPPLIER, "
+                + "  M.PART_NUMBER, "
+                + "  M.SITE_CODE "
+                + "from RI_MASTER M, "
+                + "  G_VENDOR V "
+                + "where V.SR_CATEGORY   = :SR_CAT "
+                + "and V.BUSINESS_UNIT   = :BU "
+                + "and M.USE_AS_SKIP_LOT = 'T' "
+                + "and M.SUPPLIER        = V.V_NUMBER "
+                + "and M.BUSINESS_UNIT   = V.BUSINESS_UNIT "
+                + "and not exists "
+                + "  (select 1 "
+                + "  from SR_PN_CERT P "
+                + "  where P.SUPPLIER_NUMBER = M.SUPPLIER "
+                + "  and P.PART_NUMBER       = M.PART_NUMBER "
+                + "  and P.SITE_CODE         = M.SITE_CODE "
+                + "  and P.BUSINESS_UNIT     = M.BUSINESS_UNIT "
+                + "  ) ";
+        String insertPNCertSQL
+                = "insert "
+                + "into SR_PN_CERT "
+                + "  ( "
+                + "    SUPPLIER_NUMBER, "
+                + "    PART_NUMBER, "
+                + "    CERTIFICATION_FLAG, "
+                + "    LOGIN_ID, "
+                + "    CHANGE_DATE, "
+                + "    BUSINESS_UNIT, "
+                + "    SITE_CODE, "
+                + "    PN_CERT_ATTACHMENT_GRP, "
+                + "    SKIP_LOT_APPROVED "
+                + "  ) values "
+                + "  ( "
+                + "  :SUPPLIER, "
+                + "  :PART_NUMBER, "
+                + "  'F', "
+                + "  'system', "
+                + "  :DATE, "
+                + "  :BUSINESS_UNIT, "
+                + "  :SITE_CODE, "
+                + "  0, "
+                + "  'F' "
+                + "  )";
+        String auditTrailPNCertSQL
+                = "insert "
+                + "into SR_PN_CERT_AUDIT "
+                + "  ( "
+                + "    SUPPLIER_NUMBER, "
+                + "    PART_NUMBER, "
+                + "    CERTIFICATION_FLAG, "
+                + "    LOGIN_ID, "
+                + "    CHANGE_DATE, "
+                + "    BUSINESS_UNIT, "
+                + "    SITE_CODE, "
+                + "    PN_CERT_ATTACHMENT_GRP, "
+                + "    RECORD_STATUS, "
+                + "    SKIP_LOT_APPROVED "
+                + "  ) values "
+                + "  ( "
+                + "  :SUPPLIER, "
+                + "  :PART_NUMBER, "
+                + "  'F', "
+                + "  'system', "
+                + "  :DATE, "
+                + "  :BUSINESS_UNIT, "
+                + "  :SITE_CODE, "
+                + "  0, "
+                + "  'ADDED', "
+                + "  'F' "
+                + "  )";
+
+        Date date = dateUtils.getCurrentDBDate();
+
+        //First find all RI Master Relationship records related to the supplier in the Supplier Category where there is no matching supplier part number certification record.
+        // We just need the record keys, part number, supplier, site code and BU to create new Supplier Part Number Certification records. 
+        SQLQuery queryRiMasters = session.createSQLQuery(getRiMastersSQL);
+        queryRiMasters.setParameter("SR_CAT", srCategory);
+        queryRiMasters.setParameter("BU", businessUnit);
+        List<Object[]> riMasters = queryRiMasters.list();
+        for (Object[] record : riMasters) {
+            String supplier = (String) record[0];
+            String partNumber = (String) record[1];
+            String siteCode = (String) record[2];
+
+            //With the above list of RI Master relationship records, create new Supplier Part Number certification records
+            SQLQuery insertPNCert = session.createSQLQuery(insertPNCertSQL);
+            insertPNCert.setParameter("SUPPLIER", supplier);
+            insertPNCert.setParameter("PART_NUMBER", partNumber);
+            insertPNCert.setParameter("SITE_CODE", siteCode);
+            insertPNCert.setParameter("BUSINESS_UNIT", businessUnit);
+            insertPNCert.setParameter("DATE", date);
+            insertPNCert.executeUpdate();
+
+            //Write an audit trail for each insert
+            SQLQuery auditTrailPNCert = session.createSQLQuery(auditTrailPNCertSQL);
+            auditTrailPNCert.setParameter("SUPPLIER", supplier);
+            auditTrailPNCert.setParameter("PART_NUMBER", partNumber);
+            auditTrailPNCert.setParameter("SITE_CODE", siteCode);
+            auditTrailPNCert.setParameter("BUSINESS_UNIT", businessUnit);
+            auditTrailPNCert.setParameter("DATE", date);
+            auditTrailPNCert.executeUpdate();
+        }
+    }
+    
+    /**
+     * Turn on skip lot for all suppliers in a SR Category.
+     * This method sets all the skip lot setup data for all suppliers in the supplier category.
+     * @param srCategory
+     * @param businessUnit
+     * @param skipFrequency
+     * @param qualLotsRequired
+     * @param overrideDays
+     */
+    public void setSkipLotForCategory(String srCategory, String businessUnit, Long skipFrequency, Long qualLotsRequired, Long overrideDays) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+
+        String setVendorSQL = "update G_VENDOR_SURVEY set SKIP_LOT_USE_SUPPLIER = 'T' "
+                + "where BUSINESS_UNIT = :BU and SUPPLIER in "
+                + "(select V_NUMBER from G_VENDOR where SR_CATEGORY = :SR_CAT and BUSINESS_UNIT = :BU)";
+        String getAllSkipLotVendorsSQL
+                = "select G.V_NUMBER, S.SITE_CODE from G_VENDOR G, G_VENDOR_SURVEY S"
+                + " where S.SUPPLIER = G.V_NUMBER and S.BUSINESS_UNIT = G.BUSINESS_UNIT and S.SKIP_LOT_USE_SUPPLIER = 'T' "
+                + " and G.SR_CATEGORY = :SR_CAT and G.BUSINESS_UNIT = :BU";
+        String getPNCertRowsSQL
+                = "select SR_PN_CERT_PK from SR_PN_CERT"
+                + " where SKIP_LOT_APPROVED = 'F' "
+                + " and SUPPLIER_NUMBER = :SN and SITE_CODE = :SC and BUSINESS_UNIT = :BU";
+        String updatePNCertSQL
+                = "update SR_PN_CERT "
+                + " set SKIP_LOT_APPROVED = 'T' "
+                + " where SR_PN_CERT_PK = :PK";
+        String insertPNCertAuditTrailSQL
+                = "insert into SR_PN_CERT_AUDIT "
+                + " (SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE, "
+                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, RECORD_STATUS, PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER)"
+                + " select SUPPLIER_NUMBER, PART_NUMBER, CERTIFICATION_FLAG, LOGIN_ID, CHANGE_DATE,"
+                + " BUSINESS_UNIT, SITE_CODE, PN_CERT_MTSN, PN_CERT_ATTACHMENT_GRP, 'UPDATED', PN_CERT_REV_CODE, SKIP_LOT_APPROVED, MFG_PART_NUMBER"
+                + " from SR_PN_CERT where SR_PN_CERT_PK = :PK";        
+        String getRIMastersSQL
+                = "select R.RI_MASTER_PK"
+                + "  from RI_MASTER R, G_VENDOR V, SR_PN_CERT P"
+                + "  where V.SR_CATEGORY   = :SR_CAT"
+                + "  and V.BUSINESS_UNIT   = :BU"
+                + "  and P.SUPPLIER_NUMBER = V.V_NUMBER"
+                + "  and P.BUSINESS_UNIT   = V.BUSINESS_UNIT"
+                + "  and R.BUSINESS_UNIT   = P.BUSINESS_UNIT"
+                + "  and R.SUPPLIER        = P.SUPPLIER_NUMBER"
+                + "  and R.SITE_CODE       = P.SITE_CODE"
+                + "  and R.PART_NUMBER     = P.PART_NUMBER"
+                + "  and R.R_STATUS = 'A'"
+                + "  and R.USE_AS_SKIP_LOT = 'F'"
+                + "  and R.ALLOW_SKIP_LOT_TMPL = 'T'";
+
+        String skipRevIsNull;
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            skipRevIsNull = " NVL(SKIP_REV, 0) ";
+        } else {
+            skipRevIsNull = " isNull(SKIP_REV, 0) ";
+        }
+        String updateRIMasterSQL
+                = " update RI_MASTER"
+                + " set USE_AS_SKIP_LOT = 'T',"
+                + " SKIP_REV = " + skipRevIsNull + " + 1,"
+                + " SKIP_DATE_MOD = :DATE, SKIP_WHO_MOD = 'system',"
+                + " SKIP_FREQUENCY = :FREQ, QUAL_LOTS_REQ = :QL, OVERRIDE_DAYS =:OD"
+                + " where RI_MASTER_PK = :PK";
+        String insertRiMasterAuditTrailSQL
+                = "insert into RI_SKIP_LOT_HIST (PART_NUMBER, PART_REVISION, SUPPLIER, SITE_CODE, "
+                + " MANUFACTURER, BUSINESS_UNIT, WHO_MODIFIED, DATE_MODIFIED, REVISION, "
+                + " USE_AS_SKIP_LOT, LOTS_SKIPPED, SKIP_FREQUENCY, OVERRIDE_DAYS, "
+                + " QUAL_LOTS_REQ, QUAL_LOTS_COMPL, LAST_SKIP_DATE, LAST_SKIP_SN, "
+                + " LAST_INSPECTION, ALLOW_SKIP_LOT_TMPL, SKIP_CHNG_REASON) "
+                + " SELECT M.PART_NUMBER, M.PART_REVISION, M.SUPPLIER, M.SITE_CODE, M.MANUFACTURER, "
+                + " M.BUSINESS_UNIT, M.SKIP_WHO_MOD, M.SKIP_DATE_MOD, M.SKIP_REV, M.USE_AS_SKIP_LOT, "
+                + " M.LOTS_SKIPPED, M.SKIP_FREQUENCY, M.OVERRIDE_DAYS, M.QUAL_LOTS_REQ,  M.QUAL_LOTS_COMPL, "
+                + " M.LAST_SKIP_DATE, M.LAST_SKIP_SN, M.LAST_INSPECTION, M.ALLOW_SKIP_LOT_TMPL, "
+                + " M.SKIP_CHNG_REASON "
+                + " from RI_MASTER M where M.RI_MASTER_PK = :PK";                
+
+        Date date = dateUtils.getCurrentDBDate();
+        
+        //First, each supplier in the SR Category shall have their Use in Skip Lot parameter set to True.  
+        SQLQuery setVendor = session.createSQLQuery(setVendorSQL);
+        setVendor.setParameter("SR_CAT", srCategory);
+        setVendor.setParameter("BU", businessUnit);
+        setVendor.executeUpdate();
+        //There is no audit trail on G_VENDOR_SURVEY.
+
+        //Next, update PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
+        SQLQuery getAllSkipLotVendors = session.createSQLQuery(getAllSkipLotVendorsSQL);
+        getAllSkipLotVendors.setParameter("SR_CAT", srCategory);
+        getAllSkipLotVendors.setParameter("BU", businessUnit);
+        List<Object[]> allSkipLotVendors = getAllSkipLotVendors.list();
+
+        //Using the vendor list generated above, for each row in that list set all PN in SR_PN_CERT for skip lot where skip lot was false.
+        for (Object[] record : allSkipLotVendors) {
+            String supplier = (String) record[0];
+            String siteCode = (String) record[1];
+
+            SQLQuery getPNCertRows = session.createSQLQuery(getPNCertRowsSQL);
+            getPNCertRows.setParameter("SN", supplier);
+            getPNCertRows.setParameter("SC", siteCode);
+            getPNCertRows.setParameter("BU", businessUnit);
+            List<Object> pnCertRows = getPNCertRows.list();
+
+            //Using the list of SN_PN_CERT_PKs from above, for each PK update the Part Number certification Record.
+            for (Object pnCert : pnCertRows) {
+                long pnCertPK = ((BigDecimal)pnCert).longValue();
+
+                SQLQuery updatePNCert = session.createSQLQuery(updatePNCertSQL);
+                updatePNCert.setParameter("PK", pnCertPK);
+                updatePNCert.executeUpdate();
+
+                //Write Audit Trail
+                SQLQuery insertPNCertAuditTrail = session.createSQLQuery(insertPNCertAuditTrailSQL);
+                insertPNCertAuditTrail.setParameter("PK", pnCertPK);
+                insertPNCertAuditTrail.executeUpdate();
+            }
+        }
+        
+        //Next, Copy the SR Category Skip Lot parameters over to each PN in RI_MASTER.  Find all RI Masters related to the Category.
+        SQLQuery getRIMasters = session.createSQLQuery(getRIMastersSQL);
+        getRIMasters.setParameter("SR_CAT", srCategory);
+        getRIMasters.setParameter("BU", businessUnit);
+        List<Object> riMasters = getRIMasters.list();
+
+        //Using the RI Master relationship list generated from the previous query, update each RI Master Relationship found.
+        for (Object pkRecord : riMasters) {
+            long riMasterPk = ((BigDecimal)pkRecord).longValue();
+
+            SQLQuery updateRIMaster = session.createSQLQuery(updateRIMasterSQL);
+            updateRIMaster.setParameter("PK", riMasterPk);
+            updateRIMaster.setParameter("DATE", date);
+            updateRIMaster.setParameter("FREQ", skipFrequency);
+            updateRIMaster.setParameter("QL", qualLotsRequired);
+            updateRIMaster.setParameter("OD", overrideDays);
+            updateRIMaster.executeUpdate();
+            
+            SQLQuery insertRiMasterAuditTrail = session.createSQLQuery(insertRiMasterAuditTrailSQL);
+            insertRiMasterAuditTrail.setParameter("PK", riMasterPk);
+            insertRiMasterAuditTrail.executeUpdate();            
+        }
+    }
+    
+    /**
+     * reset skip lot setup data for all suppliers in a SR Category.
+     * This method resets all the skip lot setup data for all suppliers in the supplier category.
+     * @param srCategory
+     * @param businessUnit
+     * @param skipFrequency
+     * @param qualLotsRequired
+     * @param overrideDays
+     */
+    public void resetSkipLotForCategory(String srCategory, String businessUnit, Long skipFrequency, Long qualLotsRequired, Long overrideDays) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+
+        String setVendorSQL = "update G_VENDOR_SURVEY set SKIP_LOT_USE_SUPPLIER = 'F' "
+                + "where BUSINESS_UNIT = :BU and SUPPLIER in "
+                + "(select V_NUMBER from G_VENDOR where SR_CATEGORY = :SR_CAT and BUSINESS_UNIT = :BU)";
+        String getRIMastersSQL
+                = "select M.RI_MASTER_PK "
+                + "from RI_MASTER M, G_VENDOR V, SR_PN_CERT P "
+                + "where V.SR_CATEGORY     = :SR_CAT "
+                + "  and V.BUSINESS_UNIT   = :BU "
+                + "  and P.SUPPLIER_NUMBER = V.V_NUMBER "
+                + "  and P.BUSINESS_UNIT   = V.BUSINESS_UNIT "
+                + "  and M.BUSINESS_UNIT   = P.BUSINESS_UNIT "
+                + "  and M.SUPPLIER        = P.SUPPLIER_NUMBER "
+                + "  and M.SITE_CODE       = P.SITE_CODE "
+                + "  and M.PART_NUMBER     = P.PART_NUMBER "
+                + "  and M.USE_AS_SKIP_LOT = 'T' "
+                + "  and M.ALLOW_SKIP_LOT_TMPL = 'T' "
+                + "  and M.R_STATUS        = 'A' ";
+        String skipRevIsNull;
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            skipRevIsNull = " NVL(SKIP_REV, 0) ";
+        } else {
+            skipRevIsNull = " isNull(SKIP_REV, 0) ";
+        }
+        String updateRIMasterSQL
+                = "update RI_MASTER "
+                + "  set USE_AS_SKIP_LOT = 'F', "
+                + "  SKIP_REV = " + skipRevIsNull + " + 1, "
+                + "  SKIP_DATE_MOD = :DATE, "
+                + "  SKIP_WHO_MOD = 'system' "
+                + " where RI_MASTER_PK = :PK";
+        String insertRiMasterAuditTrailSQL
+                = "insert into RI_SKIP_LOT_HIST (PART_NUMBER, PART_REVISION, SUPPLIER, SITE_CODE, "
+                + " MANUFACTURER, BUSINESS_UNIT, WHO_MODIFIED, DATE_MODIFIED, REVISION, "
+                + " USE_AS_SKIP_LOT, LOTS_SKIPPED, SKIP_FREQUENCY, OVERRIDE_DAYS, "
+                + " QUAL_LOTS_REQ, QUAL_LOTS_COMPL, LAST_SKIP_DATE, LAST_SKIP_SN, "
+                + " LAST_INSPECTION, ALLOW_SKIP_LOT_TMPL, SKIP_CHNG_REASON) "
+                + " SELECT M.PART_NUMBER, M.PART_REVISION, M.SUPPLIER, M.SITE_CODE, M.MANUFACTURER, "
+                + " M.BUSINESS_UNIT, M.SKIP_WHO_MOD, M.SKIP_DATE_MOD, M.SKIP_REV, M.USE_AS_SKIP_LOT, "
+                + " M.LOTS_SKIPPED, M.SKIP_FREQUENCY, M.OVERRIDE_DAYS, M.QUAL_LOTS_REQ, M.QUAL_LOTS_COMPL, "
+                + " M.LAST_SKIP_DATE, M.LAST_SKIP_SN, M.LAST_INSPECTION, M.ALLOW_SKIP_LOT_TMPL, "
+                + " M.SKIP_CHNG_REASON "
+                + " from RI_MASTER M where M.RI_MASTER_PK = :PK";
+
+        Date date = dateUtils.getCurrentDBDate();
+
+        //First, each supplier in the Supplier Category shall have their Use in Skip Lot parameter set to False. 
+        SQLQuery setVendor = session.createSQLQuery(setVendorSQL);
+        setVendor.setParameter("SR_CAT", srCategory);
+        setVendor.setParameter("BU", businessUnit);
+        setVendor.executeUpdate();
+        //There is no audit trail on G_VENDOR_SURVEY.
+
+        //Finally, the USE_FOR_SKIPLOT flag in RI_MASTER for each part shall also be set to False.  To do this start by finding all RI Master Relationships that are set for skip lot in the category.
+        SQLQuery getRIMasters = session.createSQLQuery(getRIMastersSQL);
+        getRIMasters.setParameter("SR_CAT", srCategory);
+        getRIMasters.setParameter("BU", businessUnit);
+        List<Object> riMasters = getRIMasters.list();
+
+        //Using the RI Master relationship list generated from the previous query, update each RI Master Relationship found.
+        for (Object record : riMasters) {
+            long riMasterPk = ((BigDecimal)record).longValue();
+
+            //For each RI Master found update USE_AS_SKIP_LOT.
+            SQLQuery updateRIMaster = session.createSQLQuery(updateRIMasterSQL);
+            updateRIMaster.setParameter("PK", riMasterPk);
+            updateRIMaster.setParameter("DATE", date);
+            updateRIMaster.executeUpdate();
+
+            //Write Audit Trail
+            SQLQuery insertRiMasterAuditTrail = session.createSQLQuery(insertRiMasterAuditTrailSQL);
+            insertRiMasterAuditTrail.setParameter("PK", riMasterPk);
+            insertRiMasterAuditTrail.executeUpdate();
+        }
     }
 }

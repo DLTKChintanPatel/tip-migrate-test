@@ -147,11 +147,13 @@ public class SupplierCategoryService {
         SrCategoryUpdateResponseDTO response = new SrCategoryUpdateResponseDTO();
         boolean isSuccess = false;   
         SrSetup srCategory = null;
+        String useInSkipLotOldValue = "";
         if(request.isIsCategoryUpdating()){
             boolean isSrCategoryValid = this.validateSupplierCategoryUpdate(request, response);
             if(isSrCategoryValid){
                 srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
                 if(srCategory != null){
+                    useInSkipLotOldValue = srCategory.getUseInSkipLot();
                     BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
                 }else{
                     response.setMessage("CATEGORY_NOT_FOUND");
@@ -173,9 +175,27 @@ public class SupplierCategoryService {
             srCategory.setRevisedBy(request.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
             isSuccess = this.saveSrCategory(srCategory, request);
-            if(isSuccess && response.getMessage() !=null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS") && request.isSetResetCategoryForSkipLot()){
-                String flag = request.getSetOrResetFlag(); //can be 'set' or 'reset'
-                //ToDo skiplot processing
+            if(isSuccess && (response.getMessage() == null || (response.getMessage() != null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS")))){
+                //Determine if the user has turned skip lot on or off 
+                boolean userTurnedSkipLotOn = ("F".equalsIgnoreCase(useInSkipLotOldValue) || "".equals(useInSkipLotOldValue)) && "T".equalsIgnoreCase(srCategory.getUseInSkipLot());
+                boolean userTurnedSkipLotOff = ("T".equalsIgnoreCase(useInSkipLotOldValue) || "".equals(useInSkipLotOldValue)) && "F".equalsIgnoreCase(srCategory.getUseInSkipLot());
+                
+                if(userTurnedSkipLotOn) {
+                    srSetupDao.updatePnCertSrSetup(srCategory.getSrCategory(), srCategory.getBusinessUnit());
+                } else 
+                if(userTurnedSkipLotOff) {
+                    srSetupDao.resetSkipLotForCategory(srCategory.getSrCategory(), srCategory.getBusinessUnit(), srCategory.getSkipFrequency(), srCategory.getQualLotsReq(), srCategory.getOverrideDays());
+                }
+
+                if(request.isSetResetCategoryForSkipLot()) {  
+                    String flag = request.getSetOrResetFlag(); //can be 'set' or 'reset'
+                    if("SET".equalsIgnoreCase(flag)) {
+                        srSetupDao.setSkipLotForCategory(srCategory.getSrCategory(), srCategory.getBusinessUnit(), srCategory.getSkipFrequency(), srCategory.getQualLotsReq(), srCategory.getOverrideDays());
+                    } else 
+                    if("RESET".equalsIgnoreCase(flag)){
+                        srSetupDao.resetSkipLotForCategory(srCategory.getSrCategory(), srCategory.getBusinessUnit(), srCategory.getSkipFrequency(), srCategory.getQualLotsReq(), srCategory.getOverrideDays());
+                    }
+                }                                
             }
         }
         response.setIsSuccess(isSuccess);
@@ -241,7 +261,7 @@ public class SupplierCategoryService {
          * Skip Log Frequency should be greater than zero if Skip Lot is activated.
          */
         
-        if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() != null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
+        if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() == null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
             //Do not prevent supplier category update if skip lot parameters are incomplete
             response.setMessage("INVALID_SKIP_LOT_PARAMS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
