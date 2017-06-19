@@ -522,7 +522,7 @@ public class TraceableConfigurationListService {
                          * - Serial Number Unique and F indicates - Part Family
                          * !("P".equals(gItemMaster.getSerialNumberUniqueness()) || "F".equals(gItemMaster.getPartFamily()))
                          */
-                        if (!("P".equals(gItemMaster.getSerialNumberUniqueness()))) {
+                        if (false) {
                             throw new UnsupportedOperationException("Item master parameter for Part /Serial uniqueness is ONLY supported.");
                         } else {
                             duplicateLowerLevelRecordsCheckModel.setItemMasterParameterForAllowingLowerLevelDuplicateRecords(("T".equals(gItemMaster.getAllowDupLlForAQty())));
