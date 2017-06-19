@@ -77,11 +77,11 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory">
+                            <input type="text" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory">
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
-                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly"></textarea>
+                            <textarea id="" class="form-control uppercase" cols="30" rows="5" ng-model="vm.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly"></textarea>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label>{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
@@ -97,15 +97,15 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevision">
+                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-model="vm.srCategoryRevision">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" >
+                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" >
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" >
+                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-model="vm.srCategoryDateRevised" >
                         </div>
                     </div>
                 </div>
@@ -255,11 +255,11 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select  ng-options="rate for rate in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel"></select>
+                                    <select  ng-options="rate for rate in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.recPurchaseTypes">
+                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-readonly="vm.isSrSetupReadOnly">
                                 </div>
                             </div>
                             <div class="row">
@@ -269,15 +269,15 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'">                                  
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly">                                  
                                         <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -286,11 +286,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px">{{vm.vari[0].PIECES}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.riWeightPieces">
+                                        <input type="number" class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px">{{vm.vari[0].LOTS}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.riWeightLots">
+                                        <input type="number" class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -299,11 +299,11 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -312,11 +312,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].PIECES}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.riDelivPieces">
+                                        <input type="number" class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px">{{vm.vari[0].LOTS}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.riDelivLots">
+                                        <input type="number" class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                 </div>
                             </div>    
@@ -330,13 +330,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.earlyShipDays">
+                                        <input type="number" class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.lateShipDays">
+                                        <input type="number" class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                             </div> 
                         </div>
@@ -372,7 +372,7 @@
                     <hr class="sqm-hr">
                     <div>
                         <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-readonly="vm.isSrSetupReadOnly"/>
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly"/>
                     </div>
                     <tipgrid gridcontainer="vm.ncScaleGridContainer" gridconfig="vm.ncScaleGridConfig" results="vm.ncScaleData" gridcanedit="vm.ncScaleGridCanEdit"></tipgrid>
                 </div>
@@ -555,11 +555,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly">
+                        <input type="text" class="form-control uppercase" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:400px;" ng-attr-title="{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly">
+                        <input type="text" class="form-control uppercase" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly">
                     </div>
                     <div style="margin: 25px 0">
                         <select ng-model="vm.alertUseRate" ng-options="key as value for (key, value) in vm.alertUseRateOptions" class="form-control" ng-disabled="vm.isSrSetupReadOnly"></select>
@@ -601,11 +601,11 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.RateMethod" class="form-control"></select>
+                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.RateMethod" class="form-control" ng-disabled="vm.isSrSetupReadOnly"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
-                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control">
+                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly">
                                 </div>
                             </div>
                             <div class="row">
@@ -615,15 +615,15 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'">                              
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly">                              
                                         <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}">{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -632,11 +632,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label class="wrap-lablel" style="width:50px;" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.poDelivPieces">
+                                        <input type="number" class="form-control" ng-model="vm.poDelivPieces" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                     <div class="equal-margin">
                                         <label class="wrap-lablel" style="width:35px;" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.poDelivLots">
+                                        <input type="number" class="form-control" ng-model="vm.poDelivLots" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -645,11 +645,11 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="T" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="T" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}" ng-disabled="vm.isSrSetupReadOnly">
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>                                 
                                 </div>
@@ -664,13 +664,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.poEarlyShipDays">
+                                        <input type="number" class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="number" class="form-control" ng-model="vm.poLateShipDays">
+                                        <input type="number" class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.isSrSetupReadOnly">
                                     </div>
                             </div> 
                         </div>
@@ -714,7 +714,7 @@
                     </div>
                     <div style="float:right" class="equal-margin">
                             <label class="wrap-lablel" style="width:40px;" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-value="vm.qiTotal">
+                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-value="vm.qiTotal" ng-readonly="vm.isSrSetupReadOnly">
                     </div>
                 </div>
             </div>
@@ -734,7 +734,7 @@
             <div class="row">
                 <div class="col-md-7 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                    <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}"></textarea>
+                    <textarea id="" class="form-control uppercase" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}" ng-readonly="vm.isSrSetupReadOnly"></textarea>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -755,7 +755,7 @@
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
                 <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}"> {{vm.vari[0].COMMENTS}}</label>
-                <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
+                <textarea id="" class="form-control uppercase" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
                 <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </div>
         </div>
