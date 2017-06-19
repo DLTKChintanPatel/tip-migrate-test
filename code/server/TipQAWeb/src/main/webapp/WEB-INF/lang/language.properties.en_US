@@ -540,3 +540,19 @@ Weight = Weight
 
 #SRCAT PO SCREEN
 RECEIVERS_WITH_NO_DATE= Receivers with no Date
+
+#SRCAT WARNING MESSAGE
+GENERAL_SET_RADIO_WARNING_MESSAGE = Select set radio button as defalut
+GENERAL_RATING_REQUIRED_WARNING_MESSAGE = Rating required to be eligible for Supplier Skip Lot processing is greater or equal to zero and less or equal to 100
+GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE  = Skip Lots Frequency should be greater than zero
+RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE = Receiving Delivery weights total should be 100
+RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE = Receiving Quality weights total should be 100
+NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE = NonConformance weights total should be 100
+BLENDING_RATING_DELIVERY_WARNING_MESSAGE = Blending Rating Delivery settings total should be 100
+BLENDING_RATING_QUALITY_WARNING_MESSAGE  = Blending Rating Quality settings total should be 100
+BLENDING_RATING_OVERALL_WARNING_MESSAGE = Blending Rating Overall settings total to 100
+PO_DELIVERY_WEIGHTS_WARNING_MESSAGE = PO Delivery weights total should be 100
+QUALITATIVE_WEIGHTS_WARNING_MESSAGE = Qualitative weights total to 100
+
+
+
