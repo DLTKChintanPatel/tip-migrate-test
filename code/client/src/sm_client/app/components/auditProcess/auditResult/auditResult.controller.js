@@ -279,6 +279,7 @@ class AuditResultController extends AuditProcessController {
             amsn : rowData.amsn,
             critSn : rowData.critSn,
             critCode : rowData.critCode,
+            critType : rowData.critType,
             passFailCode : modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
             operationStatus : modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
             caRequired: rowData.caRequired,
