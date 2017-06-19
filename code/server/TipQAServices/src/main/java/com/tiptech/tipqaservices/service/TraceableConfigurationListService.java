@@ -520,6 +520,7 @@ public class TraceableConfigurationListService {
                          * This parameter can only take a value of "P" or "S" or
                          * "F". P indicates - Part / Serial Number, S indicates
                          * - Serial Number Unique and F indicates - Part Family
+                         * !("P".equals(gItemMaster.getSerialNumberUniqueness()) || "F".equals(gItemMaster.getPartFamily()))
                          */
                         if (!("P".equals(gItemMaster.getSerialNumberUniqueness()))) {
                             throw new UnsupportedOperationException("Item master parameter for Part /Serial uniqueness is ONLY supported.");
