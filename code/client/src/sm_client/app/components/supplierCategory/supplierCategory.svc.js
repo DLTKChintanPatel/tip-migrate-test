@@ -79,7 +79,11 @@ class SupplierCategoryService {
     getSrCategoryData(params){
         return this.dataService.getSrCategoryData(params).then(result => result.data);
     }
-   
+
+    saveSrCategory(params){
+        return this.dataService.saveSrCategory(params).then(result => result.data);
+    }
+
     getReceivingScaleFactorsGridColumns(lang){
          let columns = [
             { 

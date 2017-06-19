@@ -1052,9 +1052,13 @@ class DataService {
     getSrCategoryData(params){
         return this.doPut('configuration/suppliercategory/get', params);
     }
+
+    saveSrCategory(params){
+        return this.doPut('configuration/suppliercategory/update', params);
+    }
     
     getSupplierHistoryComments(params){
-        return this.doPut('/memo', params)
+        return this.doPut('memo', params)
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

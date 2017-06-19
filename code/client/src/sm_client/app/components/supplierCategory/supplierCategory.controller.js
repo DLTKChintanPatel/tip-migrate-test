@@ -123,6 +123,14 @@ class SupplierCategoryController extends ComponentController {
         this.qciWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         this.srCategorySpecificData = {};
+        this.isCategoryCreating = false;
+        this.isCategoryUpdating = false;
+        this.isCategoryDeleting = false;
+        this.isRecScaleUpdating = false;
+        this.isNcScaleUpdating =  false;
+        this.isPoScaleUpdating =  false;
+        this.isQicWeightsUpdating = false;
+        this.isCommentsUpdating = false;
         this.loadListGrid();
 
         this.commentAttachSettings = {
@@ -212,6 +220,7 @@ class SupplierCategoryController extends ComponentController {
         gridConfig['onRowUpdated'] = (e) => {
             // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
+            this.isNcScaleUpdating = true;
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowUpdated', e);
@@ -317,7 +326,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowUpdated', e);
         }
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
+            $log.info('onRowRemoving', e);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     e.cancel = true; 
             //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
@@ -464,6 +473,7 @@ class SupplierCategoryController extends ComponentController {
 
         //Comments
         this.comment = this.srCategorySpecificData.srCategoryComment;
+        this.commentOriginal = this.srCategorySpecificData.srCategoryComment;
         this.commentAttachSettings.attachmentGrp = this.srCategorySpecificData.supplierCategory.attachmentGrp;
         this.commentsMtsn = this.srCategorySpecificData.supplierCategory.commentsMtsn;
 
@@ -558,9 +568,10 @@ class SupplierCategoryController extends ComponentController {
         receivingGridConfig['onRowUpdated'] = (e) => {
             // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
+            this.isRecScaleUpdating = true;
         }
         receivingGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
+            $log.info('onRowRemoving', e);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     e.cancel = true; 
             //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
@@ -653,9 +664,10 @@ class SupplierCategoryController extends ComponentController {
         poGridConfig['onRowUpdated'] = (e) => {
             // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
+            this.isPoScaleUpdating = true;
         }
         poGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
+            $log.info('onRowRemoving', e);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     e.cancel = true; 
             //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
@@ -737,76 +749,6 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowClick', e);
             this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
             this.getHistoryComments(e.data);
-        }
-        historyGridConfig['onEditorPreparing'] = (e) => {
-            $log.info('onEditorPreparing',e);
-            // if (e.parentType == 'dataRow' && e.dataField == 'vendorTypeDesc') {
-            //     e.editorOptions.maxLength = 50;
-            // }
-            // if (e.parentType == 'dataRow' && e.dataField == 'vendorType') {
-            //     e.editorOptions.maxLength = 25;
-            //     e.editorElement.addClass("uppercase"); 
-            // }
-        }
-        historyGridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart',e);
-            // e.component.columnOption("vendorType", "allowEditing", false);
-            // if(e.data.businessUnit != this.userData.businessUnit){
-            //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
-            //     angular.element('#warningMess').modal('show');
-            //     e.cancel = true; 
-            // }
-        }
-        historyGridConfig['onRowUpdated'] = (e) => {
-            // this.saveRow(e.key);
-            $log.info('onRowUpdated', e);
-        }
-        historyGridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
-            // if(e.data.businessUnit != this.userData.businessUnit){
-            //     e.cancel = true; 
-            //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
-            //     angular.element('#warningMess').modal('show');
-            // }else{
-            //     let defer = $.Deferred();
-            //     this.deleteRow(e.data, defer);
-            //     e.cancel = defer.promise();
-            // }
-        }
-        historyGridConfig['onRowPrepared'] = (e) => {
-            $log.info('onRowPrepared', e);
-        }  
-        historyGridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
-            // e.data.businessUnit = this.userData.businessUnit;
-            // e.component.columnOption("vendorType", "allowEditing", true);
-            // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
-        }
-        historyGridConfig['onRowInserting'] = (e) => {
-            $log.info('onRowInserting', e);
-            // if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
-            //     e.data.vendorType = angular.uppercase(e.data.vendorType);
-            // }
-            // if(e.data.vendorType){
-            //     let defer = $.Deferred();
-            //     this.insertRow(e.data, defer);
-            //     e.cancel = defer.promise();
-            // }else{
-            //     this.warningMessage = 'Supplier Type code can not be left blank.';
-            //     angular.element('#warningMess').modal('show'); 
-            //     e.cancel = true;
-            // }
-        }
-        historyGridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
-            // var dataGrid = getGridInstance(this.historyGridContainer);
-            // var selectedRows = dataGrid.getSelectedRowsData();
-            // let selectedRow = selectedRows[0];
-            // let selectedRowIndex = this.supplierTypeListGridData.indexOf(selectedRow);
-            // if(selectedRowIndex != -1){
-            //     this.supplierTypeListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
-            //     this.supplierTypeListGridData.splice(this.supplierTypeListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
-            // }
         }
 
         return historyGridConfig;   
@@ -895,6 +837,7 @@ class SupplierCategoryController extends ComponentController {
             // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
+            this.isQicWeightsUpdating = true;
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -972,17 +915,20 @@ class SupplierCategoryController extends ComponentController {
              }
 	}
     saveSrCategory(){
+        // this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating? true : this.isCategoryUpdating;
+        this.isCategoryUpdating = this.isCategoryCreating? false : true;
         let params = {
             businessUnit:       this.userData.businessUnit,
             loginId:            this.userData.loginId,
             srCategoryRev:      this.srCategoryRevision,
-            // isCategoryCreating: false,
-            // isCategoryUpdating: true,
-            // isCategoryDeleting: false,
-            // isRecScaleUpdating: true,
-            // isNcScaleUpdating: false,
-            // isPoScaleUpdating: true,
-            // isQicWeightsUpdating: true,
+            isCategoryCreating: this.isCategoryDeleting,
+            isCategoryUpdating: this.isCategoryUpdating,
+            isCategoryDeleting: this.isCategoryDeleting,
+            isRecScaleUpdating: this.isRecScaleUpdating,
+            isNcScaleUpdating:  this.isNcScaleUpdating,
+            isPoScaleUpdating:  this.isPoScaleUpdating,
+            isQicWeightsUpdating: this.isQicWeightsUpdating,
+            isCommentsUpdating: this.commentOriginal != this.comment? true : false,
             srCategory:         this.srCategory,
             srCategoryDesc:     this.srCategoryDescription,
             calcActiveOrCal:    this.calcActiveOrCal,
@@ -994,7 +940,7 @@ class SupplierCategoryController extends ComponentController {
             useInSkipLot:       this.useInSkipLot,
             setResetCategoryForSkipLot: this.setResetCategoryForSkipLot,
             setOrResetFlag:     this.setOrResetFlag,
-            skipLotRequiredRating: this.skipLotUseRating,
+            skipLotRequiredRating: this.skipLotRequiredRating,
             skipLotUseRating:   this.skipLotUseRating,
             skipFrequency:      this.skipFrequency,
             qualLotsReq:        this.qualLotsReq,
@@ -1062,8 +1008,23 @@ class SupplierCategoryController extends ComponentController {
             rca:                this.rca,
             rriQual:            this.rriQual
         }
-        return params;
+
+        this.supplierCategoryService.saveSrCategory(params).then(data =>{
+            $log.info('saveSrCategory: ', data);
+            if (data.message) {
+                if(data.messageType == "INFO"){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');  
+                }else{
+                    // Redirect to List screen and refresh the controller
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');                  
+                }
+            }
+        });
     }
+
+        
 }
 
 export default SupplierCategoryController;
