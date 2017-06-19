@@ -1138,24 +1138,24 @@ class SupplierCategoryController extends ComponentController {
         this.warningMessage = "";
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
-                this.warningMessage = "Select set radio button as defalut";
+                this.warningMessage = this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE;
             }
             if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
-                this.warningMessage = "Rating required to be eligible for Supplier Skip Lot processing is greater or equal to zero and less or equal to 100"
+                this.warningMessage = "this.vari[0].GENERAL_Rating required_WARNING_MESSAGE"
             }
             if (this.skipFrequency < 0 || !this.skipFrequency) {
                 this.warningMessage = "Skip Lots Frequency should be greater than zero ";
             }
         }
-        var riTotal = this.PiecesLotsTotal(this.riDelivPieces, this.riDelivLots);
+           var riTotal =  this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots);
         if (riTotal !== 100) {
             this.warningMessage = "Receiving Delivery weights total should be 100.";
         }
-        var riQualityTotal = this.PiecesLotsTotal(this.riWeightPieces, this.riWeightLots);
+           var riQualityTotal =  this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots);
         if (riQualityTotal !== 100) {
             this.warningMessage = "Receiving Quality weights total should be 100.";
         }
-        var ncTotal = this.PiecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
+           var ncTotal =  this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
         if (ncTotal !== 100) {
             this.warningMessage = "NonConformance weights total should be 100.";
         }
@@ -1168,7 +1168,7 @@ class SupplierCategoryController extends ComponentController {
         if (this.overallTotal !== 100) {
             this.warningMessage = "Blending Rating Overall settings total to 100.";
         }
-        var poTotal = this.PiecesLotsTotal(this.poDelivPieces, this.poDelivLots);
+           var poTotal =  this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots);
         if (poTotal !== 100) {
             this.warningMessage = "PO Delivery weights total should be 100.";
         }
@@ -1197,7 +1197,7 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    PiecesLotsTotal(Pieces, Lots) {
+    piecesLotsTotal(Pieces, Lots) {
         var total = Pieces + Lots;
         return total;
     }
