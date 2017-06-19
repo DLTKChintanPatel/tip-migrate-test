@@ -81,7 +81,7 @@
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
-                            <textarea id="" class="form-control uppercase" cols="30" rows="5" ng-model="vm.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly"></textarea>
+                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly"></textarea>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label>{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
@@ -97,15 +97,15 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-model="vm.srCategoryRevision">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevision">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
-                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" >
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" >
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control uppercase" ng-readonly="true" ng-model="vm.srCategoryDateRevised" >
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" >
                         </div>
                     </div>
                 </div>
@@ -555,11 +555,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly">
+                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:400px;" ng-attr-title="{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>
-                        <input type="text" class="form-control uppercase" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly">
+                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly">
                     </div>
                     <div style="margin: 25px 0">
                         <select ng-model="vm.alertUseRate" ng-options="key as value for (key, value) in vm.alertUseRateOptions" class="form-control" ng-disabled="vm.isSrSetupReadOnly"></select>
@@ -709,7 +709,7 @@
                     <div class="row">
                         <div class="col-sm-1 col-md-2"></div>
                         <div class="col-sm-11 col-md-10">
-                            <tipgrid gridcontainer="vm.qciWeightsGridContainer" gridconfig="vm.qciWeightsGridConfig" results="vm.qicWeightsData" gridcanedit="vm.qciWeightsGridCanEdit"></tipgrid>
+                            <tipgrid gridcontainer="vm.qicWeightsGridContainer" gridconfig="vm.qicWeightsGridConfig" results="vm.qicWeightsData" gridcanedit="vm.qicWeightsGridCanEdit"></tipgrid>
                         </div>
                     </div>
                     <div style="float:right" class="equal-margin">
@@ -734,7 +734,7 @@
             <div class="row">
                 <div class="col-md-7 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                    <textarea id="" class="form-control uppercase" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}" ng-readonly="vm.isSrSetupReadOnly"></textarea>
+                    <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}" ng-readonly="vm.isSrSetupReadOnly"></textarea>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -755,7 +755,7 @@
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
                 <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}"> {{vm.vari[0].COMMENTS}}</label>
-                <textarea id="" class="form-control uppercase" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
+                <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
                 <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </div>
         </div>

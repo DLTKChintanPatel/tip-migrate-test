@@ -89,14 +89,14 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
         this.poDeliveryGridContainer = 'poDeliveryGridContainer';
         this.historyGridContainer = 'historyGridContainer';
-        this.qciWeightsGridContainer = 'poGridContainer';
+        this.qicWeightsGridContainer = 'poGridContainer';
 
         
         this.recDeliveryGridCanEdit = true;
         this.poScaleGridCanEdit = true;
         this.historyGridCanEdit = false;
         this.categoryListgridCanEdit = true;
-        this.qciWeightsGridCanEdit = true;
+        this.qicWeightsGridCanEdit = true;
         this.ncScaleGridCanEdit = true;
         
         //Check for duplicate fields in column when inserting or editing grid.
@@ -120,7 +120,7 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
         this.historyGridConfig = this.getHistoryGridConfig();
-        this.qciWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
+        this.qicWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         this.srCategorySpecificData = {};
         this.isCategoryCreating = false;
@@ -1088,7 +1088,7 @@ class SupplierCategoryController extends ComponentController {
             nullDateOntime:     this.nullDateOntime,    
             recDeliveryScale:   this.recDeliveryScaleData,
             poDelScale:         this.poDeliveryScaleData,
-            qciWeights:         this.qicWeightsData,
+            qicWeights:         this.qicWeightsData,
             riWeightLots:       this.riWeightLots,
             riWeightPieces:     this.riWeightPieces,
             riDelivPieces:      this.riDelivPieces,
@@ -1180,21 +1180,23 @@ class SupplierCategoryController extends ComponentController {
         }
 
 
-        this.supplierCategoryService.saveSrCategory(params).then(data =>{
-            $log.info('saveSrCategory: ', data);
-            if (data.message) {
-                if(data.messageType == "INFO"){
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');  
-                }else{
-                    // Redirect to List screen and refresh the controller
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');                  
+        if(this.warningMessage != ""){
+                this.supplierCategoryService.saveSrCategory(params).then(data =>{
+                $log.info('saveSrCategory: ', data);
+                if (data.message) {
+                    if(data.messageType == "INFO"){
+                        // Redirect to List screen and refresh the controller
+                        this.warningMessage = this.vari[0][data.message];
+                        angular.element('#warningMess').modal('show');  
+                    }else{
+                        this.warningMessage = this.vari[0][data.message];
+                        angular.element('#warningMess').modal('show');                  
+                    }
                 }
-            }
-        });
+            });
+        }
     }
-    
+
     PiecesLotsTotal(Pieces, Lots) {
         var total = Pieces + Lots;
         return total;
