@@ -325,11 +325,12 @@ public class AuditDAO {
         return response;
     }
     
-    public AmResult getCriteriaByCritSn(long amSn, long critSn, String businessUnit){
+    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmResult.class);
         cr.add(Restrictions.eq("amsn", amSn));
         cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("critType", critType));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         AmResult amResult = (AmResult) cr.uniqueResult();
         return amResult;

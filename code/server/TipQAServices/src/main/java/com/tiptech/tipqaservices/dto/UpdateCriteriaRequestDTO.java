@@ -18,6 +18,7 @@ public class UpdateCriteriaRequestDTO {
     private String operationStatus;
     private String caRequired;
     private String businessUnit;
+    private String critType;
     private long resultMtsn;
     private String resultMemoText;
     private long resultAttachmentGrp;
@@ -100,5 +101,13 @@ public class UpdateCriteriaRequestDTO {
 
     public void setResultAttachmentGrp(long resultAttachmentGrp) {
         this.resultAttachmentGrp = resultAttachmentGrp;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
     }
 }
