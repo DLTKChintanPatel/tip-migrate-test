@@ -1136,50 +1136,50 @@ class SupplierCategoryController extends ComponentController {
             rriQual:            this.rriQual
         }
         this.warningMessage = "";
+        let riTotal =  this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots);
+        let riQualityTotal =  this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots);
+        let ncTotal =  this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
+        let poTotal =  this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots);
+
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
                 this.warningMessage = this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE;
             }
-            if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
-                this.warningMessage = "this.vari[0].GENERAL_Rating required_WARNING_MESSAGE"
+            else if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
+                this.warningMessage = this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE;
             }
-            if (this.skipFrequency < 0 || !this.skipFrequency) {
-                this.warningMessage = "Skip Lots Frequency should be greater than zero";
+            else if (this.skipFrequency < 0 || !this.skipFrequency) {
+                this.warningMessage = this.vari[0].GENERAL_Skip_Lots_Frequency_WARNING_MESSAGE;
             }
         }
-           var riTotal =  this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots);
-        if (riTotal !== 100) {
-            this.warningMessage = "Receiving Delivery weights total should be 100.";
+         else if (riTotal !== 100) {
+            this.warningMessage = this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE;
+           }  
+        else if (riQualityTotal !== 100) {
+            this.warningMessage = this.vari[0].RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE;
            }
-           var riQualityTotal =  this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots);
-        if (riQualityTotal !== 100) {
-            this.warningMessage = "Receiving Quality weights total should be 100.";
+        else if (ncTotal !== 100) {
+            this.warningMessage = this.vari[0].NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE;
            }
-           var ncTotal =  this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
-        if (ncTotal !== 100) {
-            this.warningMessage = "NonConformance weights total should be 100.";
+        else if (this.deliveryTotal !== 100) {
+            this.warningMessage = this.vari[0].BLENDING_RATING_DELIVERY_WARNING_MESSAGE;
            }
-        if (this.deliveryTotal !== 100) {
-            this.warningMessage = "Blending Rating Delivery settings total should be 100.";
+        else if (this.qualityTotal !== 100) {
+            this.warningMessage = this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE;
            }
-        if (this.qualityTotal !== 100) {
-            this.warningMessage = "Blending Rating Quality settings total should be 100.";
+        else if (this.overallTotal !== 100) {
+            this.warningMessage = this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE;
+           } 
+        else if (poTotal !== 100) {
+            this.warningMessage = this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE;
            }
-        if (this.overallTotal !== 100) {
-            this.warningMessage = "Blending Rating Overall settings total to 100.";
-           }
-           var poTotal =  this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots);
-        if (poTotal !== 100) {
-            this.warningMessage = "PO Delivery weights total should be 100.";
-           }
-        if (this.qiTotal !== 100) {
-            this.warningMessage = "Qualitative weights total to 100.";
+        else if (this.qiTotal !== 100) {
+            this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
            }
         if (this.warningMessage) {
                 angular.element('#warningMess').modal('show');
            }
-
-
+           
         this.supplierCategoryService.saveSrCategory(params).then(data =>{
             $log.info('saveSrCategory: ', data);
             if (data.message) {
@@ -1194,7 +1194,7 @@ class SupplierCategoryController extends ComponentController {
             }
         });
     }
-    
+
     piecesLotsTotal(Pieces, Lots) {
             var total =  Pieces + Lots;
             return total;
