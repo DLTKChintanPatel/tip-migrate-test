@@ -292,15 +292,21 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             this.historyGridData = [];
             dataGrid.refresh();
-            if(this.categoryListGridData){
-                this.getSrCategoryData(e.data);
+            if(this.categoryListGridData && e.selectedRowsData[0]){
+                this.getSrCategoryData(e.selectedRowsData[0]);
             }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            // var dataGrid = getGridInstance(this.historyGridContainer);
+            // this.historyGridData = [];
+            // dataGrid.refresh();
+            // if(this.categoryListGridData){
+            //     this.getSrCategoryData(e.data);
+            // }
         }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -342,12 +348,17 @@ class SupplierCategoryController extends ComponentController {
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            this.emptyCategoryInfo();
+            openTab(event, 'general')
+            // $("#general").css("display","block");
+            // $("#generalTab").addClass(" active").css("height","40px");
             // e.data.businessUnit = this.userData.businessUnit;
             // e.component.columnOption("vendorType", "allowEditing", true);
             // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
         }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
+            
             // if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
             //     e.data.vendorType = angular.uppercase(e.data.vendorType);
             // }
@@ -523,6 +534,120 @@ class SupplierCategoryController extends ComponentController {
         //Qualitative
         this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights;
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
+    }
+
+    emptyCategoryInfo(){
+
+        // grids
+        
+        this.historyGridData =[];
+        this.qicWeightsData=[];
+        this.poDeliveryScaleData = [];
+        this.ncScaleData = [];
+        // generalTab
+        this.srCategory =  "";
+        this.srCategoryDescription = "";
+        this.calcActiveOrCal = "";
+        this.dormantInactiveMonths = "";
+        this.srCertFromSmPn = "";
+        this.srCategoryRevision = "";
+        this.srCategoryRevisionBy = "";
+        this.srCategoryDateRevised = "";
+        this.certCreditAmount = "";
+        this.certCreditPercnt = "";
+        this.bidcalcUseRate = "";
+        this.useInSkipLot = "";
+        this.setResetCategoryForSkipLot = "";
+        this.setOrResetFlag = "";
+        this.skipLotUseRating = "";
+        this.skipFrequency = "";
+        this.qualLotsReq = "";
+        this.overrideDays = "";
+        this.lowRatingDisableSkipLot = "";
+        this.lowRatingResetQualLots = "";
+
+        //History 
+        this.historyGridData = "";
+
+        // caTab
+        this.caPoints = "";
+        this.caLatePoints = "";
+        this.caLateFlwPnts = "";
+        this.includeLateTasks = "";
+
+        //Receiving
+        this.recDeliveryScaleData = "";
+        this.winOrScaleDel = "";
+        this.recPurchaseTypes = "";
+        this.riWeightPieces = "";
+        this.riWeightLots = "";
+        this.riDelivPieces = "";
+        this.riDelivLots = "";
+        this.earlyShipDays = "";
+        this.lateShipDays = "";
+        this.useRecDateScheduled = "";
+        this.useRecDatePromised = "";
+        this.useRecDateMRP = "";
+        this.nullDateOntime = "";
+
+        //Nonconformance
+        this.ncScaleData = "";
+        this.ncWeightPieces = "";
+        this.ncWeightLots = "";
+        this.useNcScales = "";
+        this.ncDispositionCodes = "";
+
+        //Comments
+        this.comment = "";
+        this.commentAttachSettings.attachmentGrp = "";
+        this.commentsMtsn = "";
+
+        // blendedRating
+        this.receivingDeliveryWeight = "";
+        this.poLineDeliveryWeight = "";
+        this.qualitativeAnalysisWeight = "";
+        this.qriQual = "";
+        this.finalNcRatingWeight =  "";
+        this.qca = "";
+        this.dpmoWeight = "";
+        this.rriDel = "";
+        this.poLineDeliveryWeightOverall =  "";
+        this.qualitativeAnalysisWeightOverall = "";
+        this.rriQual = "";
+        this.finalNcRatingWeightOverall ="";
+        this.rca = "";
+        this.dpmoWeightOverall = "";
+
+        // validation
+        this.pnValidate = "";
+        this.capabilityValidate = "";
+        this.vendorTypeValidate = "";
+        this.commodityValidate = "";
+        this.partStatusEffectiveFrom = "";
+        this.partStatusEffectiveTo = "";
+
+        // reporting
+        this.ratingAlertUser = "";
+        this.alertRatingPercnt = "";
+        this.alertUseRate = "";
+        this.gblDlvrPrfmTrgt ="";
+        this.gblQltyPrfmTrgt = "";
+
+	    //PO
+        this.poDeliveryScaleData = "";
+        this.poRateMethod = "";
+        this.poPurchaseTypes = "";
+        this.poDelivPieces = "";
+        this.poDelivLots = "";
+        this.poEarlyShipDays = "";
+        this.poLateShipDays = "";
+        this.usePoDateScheduled = "";
+        this.usePoDatePromised = "";
+        this.usePoDateMRP = "";
+        this.poNullDateOntime = "";
+        //Qualitative
+        this.qualitativeQicCode = "";
+        this.qicWeightsData ="";
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -737,10 +862,12 @@ class SupplierCategoryController extends ComponentController {
                 if(keys.length == 0){
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
+                    if(rowData){
                     this.historyAttachSettings.attachmentGrp = rowData.attachmentGrp;
                     this.getHistoryComments(rowData);
                 }
             }
+        }
         }
         historyGridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
@@ -1008,6 +1135,50 @@ class SupplierCategoryController extends ComponentController {
             rca:                this.rca,
             rriQual:            this.rriQual
         }
+        this.warningMessage = "";
+        if (this.setResetCategoryForSkipLot == 'true') {
+            if (this.setOrResetFlag !== "set") {
+                this.warningMessage = "Select set radio button as defalut";
+            }
+            if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
+                this.warningMessage = "Rating required to be eligible for Supplier Skip Lot processing is greater or equal to zero and less or equal to 100"
+            }
+            if (this.skipFrequency < 0 || !this.skipFrequency) {
+                this.warningMessage = "Skip Lots Frequency should be greater than zero ";
+            }
+        }
+        var riTotal = this.PiecesLotsTotal(this.riDelivPieces, this.riDelivLots);
+        if (riTotal !== 100) {
+            this.warningMessage = "Receiving Delivery weights total should be 100.";
+        }
+        var riQualityTotal = this.PiecesLotsTotal(this.riWeightPieces, this.riWeightLots);
+        if (riQualityTotal !== 100) {
+            this.warningMessage = "Receiving Quality weights total should be 100.";
+        }
+        var ncTotal = this.PiecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
+        if (ncTotal !== 100) {
+            this.warningMessage = "NonConformance weights total should be 100.";
+        }
+        if (this.deliveryTotal !== 100) {
+            this.warningMessage = "Blending Rating Delivery settings total should be 100.";
+        }
+        if (this.qualityTotal !== 100) {
+            this.warningMessage = "Blending Rating Quality settings total should be 100.";
+        }
+        if (this.overallTotal !== 100) {
+            this.warningMessage = "Blending Rating Overall settings total to 100.";
+        }
+        var poTotal = this.PiecesLotsTotal(this.poDelivPieces, this.poDelivLots);
+        if (poTotal !== 100) {
+            this.warningMessage = "PO Delivery weights total should be 100.";
+        }
+        if (this.qiTotal !== 100) {
+            this.warningMessage = "Qualitative weights total to 100.";
+        }
+        if (this.warningMessage) {
+            angular.element('#warningMess').modal('show');
+        }
+
 
         this.supplierCategoryService.saveSrCategory(params).then(data =>{
             $log.info('saveSrCategory: ', data);
@@ -1023,7 +1194,11 @@ class SupplierCategoryController extends ComponentController {
             }
         });
     }
-
+    
+    PiecesLotsTotal(Pieces, Lots) {
+        var total = Pieces + Lots;
+        return total;
+    }
         
 }
 
