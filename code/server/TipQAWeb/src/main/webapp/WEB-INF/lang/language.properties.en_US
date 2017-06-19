@@ -404,7 +404,7 @@ LOGIN_EXPIRED_RELOGIN= Your login session has expired.
 #SRCAT General screen
 SCALE_FACTOR = Scale Factor
 USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
-COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number os consecutive inactive months N(No Activity) or A(CA, NC)
+COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
