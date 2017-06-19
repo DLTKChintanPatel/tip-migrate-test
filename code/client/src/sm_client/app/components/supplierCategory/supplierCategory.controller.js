@@ -1046,8 +1046,55 @@ class SupplierCategoryController extends ComponentController {
             rca:                this.rca,
             rriQual:            this.rriQual
         }
+        this.warningMessage ="";
+        if(this.setResetCategoryForSkipLot == 'true'){
+            if(this.setOrResetFlag !== "set"){
+                this.warningMessage = "Select set radio button as defalut";
+            }
+            if((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)){
+                this.warningMessage = "Rating required to be eligible for Supplier Skip Lot processing is greater or equal to zero and less or equal to 100"
+            }
+            if (this.skipFrequency < 0 || !this.skipFrequency){
+                this.warningMessage = "Skip Lots Frequency should be greater than zero ";
+            }
+        }
+           var riTotal =  this.PiecesLotsTotal(this.riDelivPieces, this.riDelivLots);
+           if(riTotal !== 100){
+            this.warningMessage = "Receiving Delivery weights total should be 100.";
+           }
+           var riQualityTotal =  this.PiecesLotsTotal(this.riWeightPieces, this.riWeightLots);
+           if(riQualityTotal !== 100){
+            this.warningMessage = "Receiving Quality weights total should be 100.";
+           }
+           var ncTotal =  this.PiecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
+           if(ncTotal !== 100){
+            this.warningMessage = "NonConformance weights total should be 100.";
+           }
+           if(this.deliveryTotal !== 100){
+            this.warningMessage = "Blending Rating Delivery settings total should be 100.";
+           }
+           if(this.qualityTotal !== 100){
+            this.warningMessage = "Blending Rating Quality settings total should be 100.";
+           }
+           if(this.overallTotal !== 100){
+            this.warningMessage = "Blending Rating Overall settings total to 100.";
+           }
+           var poTotal =  this.PiecesLotsTotal(this.poDelivPieces, this.poDelivLots);
+           if(poTotal !== 100){
+            this.warningMessage = "PO Delivery weights total should be 100.";
+           }
+           if(this.qiTotal !== 100){
+            this.warningMessage = "Qualitative weights total to 100.";
+           }
+           if(this.warningMessage){
+                angular.element('#warningMess').modal('show');
+           }
         return params;
     }
+      PiecesLotsTotal(Pieces,Lots){
+            var total =  Pieces + Lots;
+            return total;
+        }
 }
 
 export default SupplierCategoryController;

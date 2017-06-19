@@ -158,7 +158,7 @@
                             <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].RESET}}
                         </label>
                         <label ng-attr-title="{{vm.vari[0].SET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'"> {{vm.vari[0].SET}}
+                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'" checked> {{vm.vari[0].SET}}
                         </label><br/>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
@@ -167,7 +167,7 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:173px" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}" class="wrap-lablel" style="width:180px">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
                             <select ng-options="key as value for (key, value) in vm.SkipLotRatingOptions" class="form-control" ng-model="vm.skipLotUseRating" ng-disabled="vm.useInSkipLot == 'F'"></select>
                         </div>
@@ -420,7 +420,7 @@
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                        <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.deliveryTotal" ng-value="vm.parseFloat(vm.receivingDeliveryWeight) + vm.parseFloat(vm.poLineDeliveryWeight)">
+                        <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.deliveryTotal" ng-value="vm.deliveryTotal= vm.parseFloat(vm.receivingDeliveryWeight) + vm.parseFloat(vm.poLineDeliveryWeight)">
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -448,7 +448,7 @@
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                        <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.qualityTotal" ng-value="vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)">
+                        <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.qualityTotal" ng-value="vm.qualityTotal = vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)">
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -484,7 +484,7 @@
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                        <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.overallTotal" ng-value="vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)">
+                        <input type="number" class="form-control custom-input-size" ng-readonly="true" ng-model="vm.overallTotal" ng-value="vm.overallTotal = vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)">
                     </div>
                 </div>
             </div>
@@ -627,7 +627,7 @@
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <<input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -718,7 +718,7 @@
                     </div>
                     <div style="float:right" class="equal-margin">
                             <label class="wrap-lablel" style="width:40px;" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-value="vm.qiTotal">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.qiTotal" ng-value="vm.qiTotal">
                     </div>
                 </div>
             </div>
