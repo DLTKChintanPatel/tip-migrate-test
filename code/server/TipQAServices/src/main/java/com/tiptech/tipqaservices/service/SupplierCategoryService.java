@@ -251,8 +251,10 @@ public class SupplierCategoryService {
         BigDecimal overallSettings = request.getRRiDel().add(request.getPoLineDeliveryWeightOverall()).add(request.getQualitativeAnalysisWeightOverall()).add(request.getRRiQual()).add(request.getFinalNcRatingWeightOverall()).add(request.getRCa()).add(request.getDpmoWeightOverall());
         long poDelWeights = request.getPoDelivLots()+ request.getPoDelivPieces();
         long qualitativeWeightings = 0;
-        for(SrQicWeights qicWeights : request.getQicWeights()){
-            qualitativeWeightings = qualitativeWeightings + qicWeights.getQicWeight();
+        if(request.getQicWeights() != null){
+            for(SrQicWeights qicWeights : request.getQicWeights()){
+                qualitativeWeightings = qualitativeWeightings + qicWeights.getQicWeight();
+            }  
         }
         if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || poDelWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
             isSrCategoryValid = false;
