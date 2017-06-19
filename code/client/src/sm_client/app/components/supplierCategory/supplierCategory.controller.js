@@ -12,10 +12,22 @@ class SupplierCategoryController extends ComponentController {
         $("#listTab").addClass(" active").css("height","40px");
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
-
+        this.userData = this.dataService.getUser().getUserData();
+        /*Based on menu item access set following flag*/
+        if(!this.userData.menuAccessMap.frmSrSetup){
+            this.gridCanEdit = false;
+            this.isSrSetupReadOnly =  true;
+            this.warningMessage = "You are not authorized to access SR Setup";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.menuAccessMap.frmSrSetup.accessType == "E"){
+            this.gridCanEdit = true;
+            this.isSrSetupReadOnly =  false;
+        } else if(this.userData.menuAccessMap.frmSrSetup.accessType == "V"){
+            this.gridCanEdit = false;
+            this.isSrSetupReadOnly =  true;
+        }
         this.vari = this.dataService.returnLanguage();        
         this.supplierCategoryService = supplierCategoryService;
-        this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
@@ -271,15 +283,21 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             this.historyGridData = [];
             dataGrid.refresh();
-            if(this.categoryListGridData){
-                this.getSrCategoryData(e.data);
+            if(this.categoryListGridData && e.selectedRowsData[0]){
+                this.getSrCategoryData(e.selectedRowsData[0]);
             }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            // var dataGrid = getGridInstance(this.historyGridContainer);
+            // this.historyGridData = [];
+            // dataGrid.refresh();
+            // if(this.categoryListGridData){
+            //     this.getSrCategoryData(e.data);
+            // }
         }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
@@ -321,12 +339,17 @@ class SupplierCategoryController extends ComponentController {
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            this.emptyCategoryInfo();
+            openTab(event, 'general')
+            // $("#general").css("display","block");
+            // $("#generalTab").addClass(" active").css("height","40px");
             // e.data.businessUnit = this.userData.businessUnit;
             // e.component.columnOption("vendorType", "allowEditing", true);
             // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
         }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
+            
             // if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
             //     e.data.vendorType = angular.uppercase(e.data.vendorType);
             // }
@@ -501,6 +524,120 @@ class SupplierCategoryController extends ComponentController {
         //Qualitative
         this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights;
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
+    }
+
+    emptyCategoryInfo(){
+
+        // grids
+        
+        this.historyGridData =[];
+        this.qicWeightsData=[];
+        this.poDeliveryScaleData = [];
+        this.ncScaleData = [];
+        // generalTab
+        this.srCategory =  "";
+        this.srCategoryDescription = "";
+        this.calcActiveOrCal = "";
+        this.dormantInactiveMonths = "";
+        this.srCertFromSmPn = "";
+        this.srCategoryRevision = "";
+        this.srCategoryRevisionBy = "";
+        this.srCategoryDateRevised = "";
+        this.certCreditAmount = "";
+        this.certCreditPercnt = "";
+        this.bidcalcUseRate = "";
+        this.useInSkipLot = "";
+        this.setResetCategoryForSkipLot = "";
+        this.setOrResetFlag = "";
+        this.skipLotUseRating = "";
+        this.skipFrequency = "";
+        this.qualLotsReq = "";
+        this.overrideDays = "";
+        this.lowRatingDisableSkipLot = "";
+        this.lowRatingResetQualLots = "";
+
+        //History 
+        this.historyGridData = "";
+
+        // caTab
+        this.caPoints = "";
+        this.caLatePoints = "";
+        this.caLateFlwPnts = "";
+        this.includeLateTasks = "";
+
+        //Receiving
+        this.recDeliveryScaleData = "";
+        this.winOrScaleDel = "";
+        this.recPurchaseTypes = "";
+        this.riWeightPieces = "";
+        this.riWeightLots = "";
+        this.riDelivPieces = "";
+        this.riDelivLots = "";
+        this.earlyShipDays = "";
+        this.lateShipDays = "";
+        this.useRecDateScheduled = "";
+        this.useRecDatePromised = "";
+        this.useRecDateMRP = "";
+        this.nullDateOntime = "";
+
+        //Nonconformance
+        this.ncScaleData = "";
+        this.ncWeightPieces = "";
+        this.ncWeightLots = "";
+        this.useNcScales = "";
+        this.ncDispositionCodes = "";
+
+        //Comments
+        this.comment = "";
+        this.commentAttachSettings.attachmentGrp = "";
+        this.commentsMtsn = "";
+
+        // blendedRating
+        this.receivingDeliveryWeight = "";
+        this.poLineDeliveryWeight = "";
+        this.qualitativeAnalysisWeight = "";
+        this.qriQual = "";
+        this.finalNcRatingWeight =  "";
+        this.qca = "";
+        this.dpmoWeight = "";
+        this.rriDel = "";
+        this.poLineDeliveryWeightOverall =  "";
+        this.qualitativeAnalysisWeightOverall = "";
+        this.rriQual = "";
+        this.finalNcRatingWeightOverall ="";
+        this.rca = "";
+        this.dpmoWeightOverall = "";
+
+        // validation
+        this.pnValidate = "";
+        this.capabilityValidate = "";
+        this.vendorTypeValidate = "";
+        this.commodityValidate = "";
+        this.partStatusEffectiveFrom = "";
+        this.partStatusEffectiveTo = "";
+
+        // reporting
+        this.ratingAlertUser = "";
+        this.alertRatingPercnt = "";
+        this.alertUseRate = "";
+        this.gblDlvrPrfmTrgt ="";
+        this.gblQltyPrfmTrgt = "";
+
+	    //PO
+        this.poDeliveryScaleData = "";
+        this.poRateMethod = "";
+        this.poPurchaseTypes = "";
+        this.poDelivPieces = "";
+        this.poDelivLots = "";
+        this.poEarlyShipDays = "";
+        this.poLateShipDays = "";
+        this.usePoDateScheduled = "";
+        this.usePoDatePromised = "";
+        this.usePoDateMRP = "";
+        this.poNullDateOntime = "";
+        //Qualitative
+        this.qualitativeQicCode = "";
+        this.qicWeightsData ="";
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -710,11 +847,13 @@ class SupplierCategoryController extends ComponentController {
             var dataGrid = getGridInstance(this.historyGridContainer);
             if(dataGrid){
                 var keys = dataGrid.getSelectedRowKeys();
-                if(keys.length == 0){
+                if(keys.length == 0 ){
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    this.historyAttachSettings.attachmentGrp = rowData.attachmentGrp;
-                    this.getHistoryComments(rowData);
+                    if(rowData){
+                        this.historyAttachSettings.attachmentGrp = rowData.attachmentGrp;
+                        this.getHistoryComments(rowData);
+                    }
                 }
             }
         }
@@ -800,6 +939,10 @@ class SupplierCategoryController extends ComponentController {
         return historyGridConfig;   
     }    
 
+    saveCommentAttachments(attachmentGrp) {
+        this.commentAttachSettings.attachmentGrp = attachmentGrp;
+    }
+    
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
@@ -1009,7 +1152,7 @@ class SupplierCategoryController extends ComponentController {
             ncWeightLots:       this.ncWeightLots,
             receivingDeliveryWeight: this.receivingDeliveryWeight,
             poLineDeliveryWeight: this.poLineDeliveryWeight,
-            qualitativeAnalysisWeight: this.qualitativeAnalysisWeight,  //Todoooooooooooooooooooooooooooooooo
+            qualitativeAnalysisWeight: this.qualitativeAnalysisWeight,
             finalNcRatingWeight: this.finalNcRatingWeight,
             dpmoWeight:         this.dpmoWeight,
             poLineDeliveryWeightOverall: this.poLineDeliveryWeightOverall,

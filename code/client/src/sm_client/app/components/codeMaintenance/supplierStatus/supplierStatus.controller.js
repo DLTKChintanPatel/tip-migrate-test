@@ -20,14 +20,14 @@ class SupplierStatusController extends CodeMaintenanceController {
         // }
 
         /*Based on menu item access set following flag*/
-        if(this.userData.menuAccessMap.frmSrStatus.accessType == "E"){
+        if(!this.userData.menuAccessMap.frmSrStatus){
+            this.gridCanEdit = false;
+            this.warningMessage = "You are not authorized to access Supplier Status Codes";
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if(this.userData.menuAccessMap.frmSrStatus.accessType == "E"){
             this.gridCanEdit = true;
         } else if(this.userData.menuAccessMap.frmSrStatus.accessType == "V"){
             this.gridCanEdit = false;
-        } else if(this.userData.menuAccessMap.frmSrStatus.accessType == "N"){
-            this.gridCanEdit = false;
-            this.warningMessage = "You are not authorized to access Supplier Status Codes";
-            this.$state.go('error', { data: this.warningMessage });            
         }
 
         this.loadSupplierStatusList();
