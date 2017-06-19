@@ -392,7 +392,7 @@ public class ValidationService {
                  * This parameter can only take a value of "P" or "S" or "F".
                  * P indicates - Part / Serial Number, S indicates - Serial Number Unique and F indicates - Part Family
                  */
-                if (!("P".equals(gItemMaster.getSerialNumberUniqueness()))) {
+                if (!("P".equals(gItemMaster.getSerialNumberUniqueness()) || "F".equals(gItemMaster.getSerialNumberUniqueness()))) {
                     throw new UnsupportedOperationException("Item master parameter for Part /Serial uniqueness is ONLY supported.");
                 } else if (("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
                     ulLlDupCheckResponseDTO.setAllowDupLlForAQty(gItemMaster.getAllowDupLlForAQty());  //mob 7/15/16 #32909: Not sure why it was hardcoded earlier //setAllowDupLlForAQty("T")
