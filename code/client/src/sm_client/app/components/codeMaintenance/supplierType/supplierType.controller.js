@@ -21,14 +21,15 @@ class SupplierTypeController extends CodeMaintenanceController {
         // }
 
         /*Based on menu item access set following flag*/
-        if(this.userData.menuAccessMap.frmSrVendorType.accessType == "E"){
+        if(!this.userData.menuAccessMap.frmSrVendorType){
+            this.gridCanEdit = false;
+            this.warningMessage = "You are not authorized to access Supplier Type Codes";
+            this.$state.go('error', { data: this.warningMessage });
+        }
+        else if(this.userData.menuAccessMap.frmSrVendorType.accessType == "E"){
             this.gridCanEdit = true;
         } else if(this.userData.menuAccessMap.frmSrVendorType.accessType == "V"){
             this.gridCanEdit = false;
-        } else if(this.userData.menuAccessMap.frmSrVendorType.accessType == "N"){
-            this.gridCanEdit = false;
-            this.warningMessage = "You are not authorized to access Supplier Type Codes";
-            this.$state.go('error', { data: this.warningMessage });            
         }
 
         this.loadSupplierTypeList();
