@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -21,7 +22,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GDispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -33,7 +33,6 @@ import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SupplierStatusCreateRequestDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -60,6 +59,9 @@ public class SupplierCategoryService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
+    private GVendorDAO gVendorDao;
     
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
@@ -130,11 +132,29 @@ public class SupplierCategoryService {
                 response.setIsInActiveCategoryExist(true); 
                 response.setMessage("INACTIVE_CATEGORY_EXIST");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+                String parentBusinessUnit = gBusinessUnit.getParentBu();
                 List<SrDelScale> receivingDelScale = srSetupDao.getRecDeliveryScale(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
-                response.setSrCategory(srCategory);
-                response.setSrReceivingDelScale(receivingDelScale);
+                List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
+                List<SrQicWeights> qciWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
+                List<GDispCodes> gDispositionCodes = dispositionCodesDao.getAllDispositionCodes(request.getBusinessUnit(), parentBusinessUnit);
+                List<GDispositionCodeResponseDTO> dispositionCodes = new ArrayList<>();
+                for(GDispCodes dispositionCode : gDispositionCodes){
+                    GDispositionCodeResponseDTO dispositionCodeRes = new GDispositionCodeResponseDTO();
+                    BeanUtils.copyProperties(dispositionCode, dispositionCodeRes, PropertyHelper.getNullPropertyNames(dispositionCode));
+                    dispositionCodes.add(dispositionCodeRes);
+                }
+                long commentMtsn = (long)srCategory.getCommentsMtsn();
+                MemoResponseDTO memoResponse = getMemoText(commentMtsn, request.getBusinessUnit()); 
+                response.setSrCategoryComment(memoResponse.getText()); 
+                response.setSupplierCategory(srCategory);
+                response.setDeliveryScale(receivingDelScale);
                 response.setNcScale(ncScale);
+                response.setSrPoScale(poScale);
+                response.setSrQicWeights(qciWeights);
+                response.setDispositionCodes(dispositionCodes);
+                response.setSupplierCategory(srCategory);
             }
         }else{
             response.setIsActiveCategoryExist(true); 
@@ -299,13 +319,18 @@ public class SupplierCategoryService {
         boolean isSuccess = false;   
         SrSetup srCategory = null;
         if(request.isIsCategoryDeleting()){
-            srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
-            if(srCategory != null){
-                srCategory.setRStatus("I");
-                srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
-                srCategory.setRevisedBy(request.getLoginId());
-                srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
-                isSuccess = srSetupDao.deleteSrCategory(srCategory);
+            if(!gVendorDao.isSupplierCategoryUsed(request.getSrCategory(), request.getBusinessUnit())){
+                srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+                if(srCategory != null){
+                    srCategory.setRStatus("I");
+                    srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
+                    srCategory.setRevisedBy(request.getLoginId());
+                    srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
+                    isSuccess = srSetupDao.deleteSrCategory(srCategory);
+                }
+            }else{
+                isSuccess = false;
+                response.setMessage("CAN_NOT_DELETE_SR_CATEGORY");
             }
         }
         response.setIsSuccess(isSuccess);

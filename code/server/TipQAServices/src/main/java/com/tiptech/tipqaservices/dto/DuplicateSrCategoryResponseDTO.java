@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
+import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -17,9 +19,13 @@ public class DuplicateSrCategoryResponseDTO extends BaseDTO{
     
     private boolean isActiveCategoryExist;
     private boolean isInActiveCategoryExist;
-    private SrSetupHist srCategory;
-    private List<SrDelScale> srReceivingDelScale;
+    private SrSetupHist supplierCategory;
+    private String srCategoryComment;
+    private List<SrDelScale> deliveryScale;
     private List<SrNcScale> ncScale;
+    private List<SrPoScale> srPoScale;
+    private List<SrQicWeights> srQicWeights;
+    private List<GDispositionCodeResponseDTO> dispositionCodes;
 
     public boolean isIsActiveCategoryExist() {
         return isActiveCategoryExist;
@@ -37,20 +43,28 @@ public class DuplicateSrCategoryResponseDTO extends BaseDTO{
         this.isInActiveCategoryExist = isInActiveCategoryExist;
     }
 
-    public SrSetupHist getSrCategory() {
-        return srCategory;
+    public SrSetupHist getSupplierCategory() {
+        return supplierCategory;
     }
 
-    public void setSrCategory(SrSetupHist srCategory) {
-        this.srCategory = srCategory;
+    public void setSupplierCategory(SrSetupHist supplierCategory) {
+        this.supplierCategory = supplierCategory;
     }
 
-    public List<SrDelScale> getSrReceivingDelScale() {
-        return srReceivingDelScale;
+    public String getSrCategoryComment() {
+        return srCategoryComment;
     }
 
-    public void setSrReceivingDelScale(List<SrDelScale> srReceivingDelScale) {
-        this.srReceivingDelScale = srReceivingDelScale;
+    public void setSrCategoryComment(String srCategoryComment) {
+        this.srCategoryComment = srCategoryComment;
+    }
+
+    public List<SrDelScale> getDeliveryScale() {
+        return deliveryScale;
+    }
+
+    public void setDeliveryScale(List<SrDelScale> deliveryScale) {
+        this.deliveryScale = deliveryScale;
     }
 
     public List<SrNcScale> getNcScale() {
@@ -59,5 +73,29 @@ public class DuplicateSrCategoryResponseDTO extends BaseDTO{
 
     public void setNcScale(List<SrNcScale> ncScale) {
         this.ncScale = ncScale;
+    }
+
+    public List<SrPoScale> getSrPoScale() {
+        return srPoScale;
+    }
+
+    public void setSrPoScale(List<SrPoScale> srPoScale) {
+        this.srPoScale = srPoScale;
+    }
+
+    public List<SrQicWeights> getSrQicWeights() {
+        return srQicWeights;
+    }
+
+    public void setSrQicWeights(List<SrQicWeights> srQicWeights) {
+        this.srQicWeights = srQicWeights;
+    }
+
+    public List<GDispositionCodeResponseDTO> getDispositionCodes() {
+        return dispositionCodes;
+    }
+
+    public void setDispositionCodes(List<GDispositionCodeResponseDTO> dispositionCodes) {
+        this.dispositionCodes = dispositionCodes;
     }
 }

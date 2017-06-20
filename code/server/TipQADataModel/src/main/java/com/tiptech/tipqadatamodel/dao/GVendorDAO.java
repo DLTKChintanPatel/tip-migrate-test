@@ -45,4 +45,14 @@ public class GVendorDAO {
         List<GVendor> supplierTypes = cr.list();
         return supplierTypes.size() > 0;
     }
+    
+    public boolean isSupplierCategoryUsed(String supplierCategory, String businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("srCategory", supplierCategory));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnitList));
+        List<GVendor> supplierTypes = cr.list();
+        return supplierTypes.size() > 0;
+    }
 }
