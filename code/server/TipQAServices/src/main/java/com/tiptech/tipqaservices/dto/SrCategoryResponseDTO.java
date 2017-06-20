@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
@@ -18,14 +19,15 @@ import java.util.List;
 
 public class SrCategoryResponseDTO extends BaseDTO{
     
-    SrSetup supplierCategory;
-    String srCategoryComment;
-    List<SrDelScale> deliveryScale;
-    List<SrNcScale> ncScale;
-    List<SrPoScale> srPoScale;
-    List<SrQicWeights> srQicWeights;
-    List<GDispositionCodeResponseDTO> dispositionCodes;
-    List<SrSetupHist> supplierCategoryHist;
+    private SrSetup supplierCategory;
+    private String srCategoryComment;
+    private List<SrDelScale> deliveryScale;
+    private List<SrNcScale> ncScale;
+    private List<SrPoScale> srPoScale;
+    private List<SrQicWeights> srQicWeights;
+    private List<SrQICCodes> srQicCodes;
+    private List<GDispositionCodeResponseDTO> dispositionCodes;
+    private List<SrSetupHist> supplierCategoryHist;
     
     public SrSetup getSupplierCategory() {
         return supplierCategory;
@@ -89,5 +91,13 @@ public class SrCategoryResponseDTO extends BaseDTO{
 
     public void setDispositionCodes(List<GDispositionCodeResponseDTO> dispositionCodes) {
         this.dispositionCodes = dispositionCodes;
+    }
+
+    public List<SrQICCodes> getSrQicCodes() {
+        return srQicCodes;
+    }
+
+    public void setSrQicCodes(List<SrQICCodes> srQicCodes) {
+        this.srQicCodes = srQicCodes;
     }
 }

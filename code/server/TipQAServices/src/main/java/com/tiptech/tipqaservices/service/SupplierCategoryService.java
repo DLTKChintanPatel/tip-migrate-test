@@ -9,12 +9,14 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
@@ -63,6 +65,9 @@ public class SupplierCategoryService {
     @Autowired
     private GVendorDAO gVendorDao;
     
+    @Autowired
+    private SrQICCodesDAO srQicCodesDao;
+    
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
         List<SrCategoryDTO> srCategoryList = new ArrayList<>();
@@ -90,11 +95,15 @@ public class SupplierCategoryService {
         SrCategoryResponseDTO response = new SrCategoryResponseDTO();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         String parentBusinessUnit = gBusinessUnit.getParentBu();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        businessUnitList.add(parentBusinessUnit);
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrDelScale> receivingDelScale = srSetupDao.getRecDeliveryScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
-        List<SrQicWeights> qciWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
+        List<SrQicWeights> qicWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
+        List<SrQICCodes> qicCodes = srQicCodesDao.getSrQICCodesList(businessUnitList);
         List<SrSetupHist> srCategoryHist = srSetupDao.getCategoryHistory(request.getSupplierCategory(), request.getBusinessUnit());
         List<GDispCodes> gDispositionCodes = dispositionCodesDao.getAllDispositionCodes(request.getBusinessUnit(), parentBusinessUnit);
         List<GDispositionCodeResponseDTO> dispositionCodes = new ArrayList<>();
@@ -110,7 +119,8 @@ public class SupplierCategoryService {
         response.setDeliveryScale(receivingDelScale);
         response.setNcScale(ncScale);
         response.setSrPoScale(poScale);
-        response.setSrQicWeights(qciWeights);
+        response.setSrQicWeights(qicWeights);
+        response.setSrQicCodes(qicCodes);
         response.setDispositionCodes(dispositionCodes);
         response.setSupplierCategoryHist(srCategoryHist);
         return response;
@@ -134,10 +144,14 @@ public class SupplierCategoryService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
                 String parentBusinessUnit = gBusinessUnit.getParentBu();
+                List<String> businessUnitList = new ArrayList<>();
+                businessUnitList.add(request.getBusinessUnit());
+                businessUnitList.add(parentBusinessUnit);
                 List<SrDelScale> receivingDelScale = srSetupDao.getRecDeliveryScale(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
-                List<SrQicWeights> qciWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
+                List<SrQicWeights> qicWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
+                List<SrQICCodes> qicCodes = srQicCodesDao.getSrQICCodesList(businessUnitList);
                 List<GDispCodes> gDispositionCodes = dispositionCodesDao.getAllDispositionCodes(request.getBusinessUnit(), parentBusinessUnit);
                 List<GDispositionCodeResponseDTO> dispositionCodes = new ArrayList<>();
                 for(GDispCodes dispositionCode : gDispositionCodes){
@@ -152,7 +166,8 @@ public class SupplierCategoryService {
                 response.setDeliveryScale(receivingDelScale);
                 response.setNcScale(ncScale);
                 response.setSrPoScale(poScale);
-                response.setSrQicWeights(qciWeights);
+                response.setSrQicWeights(qicWeights);
+                response.setSrQicCodes(qicCodes);
                 response.setDispositionCodes(dispositionCodes);
                 response.setSupplierCategory(srCategory);
             }

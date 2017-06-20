@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -25,6 +26,7 @@ public class DuplicateSrCategoryResponseDTO extends BaseDTO{
     private List<SrNcScale> ncScale;
     private List<SrPoScale> srPoScale;
     private List<SrQicWeights> srQicWeights;
+    private List<SrQICCodes> srQicCodes;
     private List<GDispositionCodeResponseDTO> dispositionCodes;
 
     public boolean isIsActiveCategoryExist() {
@@ -97,5 +99,13 @@ public class DuplicateSrCategoryResponseDTO extends BaseDTO{
 
     public void setDispositionCodes(List<GDispositionCodeResponseDTO> dispositionCodes) {
         this.dispositionCodes = dispositionCodes;
+    }
+
+    public List<SrQICCodes> getSrQicCodes() {
+        return srQicCodes;
+    }
+
+    public void setSrQicCodes(List<SrQICCodes> srQicCodes) {
+        this.srQicCodes = srQicCodes;
     }
 }
