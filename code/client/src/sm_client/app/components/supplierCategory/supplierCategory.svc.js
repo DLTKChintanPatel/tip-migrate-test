@@ -84,6 +84,10 @@ class SupplierCategoryService {
         return this.dataService.saveSrCategory(params).then(result => result.data);
     }
 
+    deleteSrCategory(params) {
+        return this.dataService.deleteSrCategory(params).then(result => result.data);
+    }
+
     getReceivingScaleFactorsGridColumns(lang){
          let columns = [
             { 

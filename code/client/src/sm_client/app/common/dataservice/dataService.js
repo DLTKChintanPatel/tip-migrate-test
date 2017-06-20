@@ -1056,6 +1056,10 @@ class DataService {
     saveSrCategory(params){
         return this.doPut('configuration/suppliercategory/update', params);
     }
+
+    deleteSrCategory(params){
+        return this.doPut('configuration/suppliercategory/delete', params)
+    }
     
     getSupplierHistoryComments(params){
         return this.doPut('memo', params)

@@ -223,17 +223,9 @@ class SupplierCategoryController extends ComponentController {
             this.isNcScaleUpdating = true;
         }
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowUpdated', e);
-            // if(e.data.businessUnit != this.userData.businessUnit){
-            //     e.cancel = true; 
-            //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
-            //     angular.element('#warningMess').modal('show');
-            // }else{
-            //     let defer = $.Deferred();
-            //     this.deleteRow(e.data, defer);
-            //     e.cancel = defer.promise();
-            // }
+            $log.info('onRowRemoving', e);
         }
+
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
@@ -333,15 +325,9 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
-            // if(e.data.businessUnit != this.userData.businessUnit){
-            //     e.cancel = true; 
-            //     this.warningMessage = 'You are not authorized to delete this Supplier type code.';
-            //     angular.element('#warningMess').modal('show');
-            // }else{
-            //     let defer = $.Deferred();
-            //     this.deleteRow(e.data, defer);
-            //     e.cancel = defer.promise();
-            // }
+            let defer = $.Deferred();
+            this.deleteSrCategory(e.data, defer);
+            e.cancel = defer.promise();
         }
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
@@ -1041,6 +1027,31 @@ class SupplierCategoryController extends ComponentController {
                 this.qiTotal = ""; 
              }
 	}
+
+    deleteSrCategory(row, defer){
+        let params = {
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit,
+            srCategory : row.srCategory,
+            isCategoryDeleting : true
+        }
+        this.supplierCategoryService.deleteSrCategory(params).then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    // angular.element('#warningMess').modal('show');
+                    defer.reject(this.warningMessage);
+                } else {
+                    defer.resolve();
+                }
+        });;
+    }
+
     saveSrCategory(){
         // this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating? true : this.isCategoryUpdating;
         this.isCategoryUpdating = this.isCategoryCreating? false : true;
@@ -1135,6 +1146,28 @@ class SupplierCategoryController extends ComponentController {
             rca:                this.rca,
             rriQual:            this.rriQual
         }
+        
+        let isValidSrCategory = this.validateSrcategorySetup();
+        if (!isValidSrCategory) {
+                angular.element('#warningMess').modal('show');
+           } else {
+                this.supplierCategoryService.saveSrCategory(params).then(data =>{
+                    $log.info('saveSrCategory: ', data);
+                    if (data.message) {
+                        if(data.messageType == "INFO"){
+                            // Redirect to List screen and refresh the controller
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element('#warningMess').modal('show');  
+                        }else{
+                            this.warningMessage = this.vari[0][data.message];
+                            angular.element('#warningMess').modal('show');                  
+                        }
+                    }
+                });
+            }
+        }
+
+    validateSrcategorySetup() {
         this.warningMessage = "";
         let riTotal =  this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots);
         let riQualityTotal =  this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots);
@@ -1154,51 +1187,40 @@ class SupplierCategoryController extends ComponentController {
         }
         if (riTotal !== 100) {
             this.warningMessage = this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE;
-           }  
+        }
         else if (riQualityTotal !== 100) {
             this.warningMessage = this.vari[0].RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE;
-           }
+        }
         else if (ncTotal !== 100) {
             this.warningMessage = this.vari[0].NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE;
-           }
+        }
         else if (this.deliveryTotal !== 100) {
             this.warningMessage = this.vari[0].BLENDING_RATING_DELIVERY_WARNING_MESSAGE;
-           }
+        }
         else if (this.qualityTotal !== 100) {
             this.warningMessage = this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE;
-           }
+        }
         else if (this.overallTotal !== 100) {
             this.warningMessage = this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE;
-           } 
+        }
         else if (poTotal !== 100) {
             this.warningMessage = this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE;
-           }
+        }
         else if (this.qiTotal !== 100) {
             this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-           }
+        }
 
-        if (this.warningMessage) {
-                angular.element('#warningMess').modal('show');
-           } else {
-                this.supplierCategoryService.saveSrCategory(params).then(data =>{
-                    $log.info('saveSrCategory: ', data);
-                    if (data.message) {
-                        if(data.messageType == "INFO"){
-                            // Redirect to List screen and refresh the controller
-                            this.warningMessage = this.vari[0][data.message];
-                            angular.element('#warningMess').modal('show');  
-                        }else{
-                            this.warningMessage = this.vari[0][data.message];
-                            angular.element('#warningMess').modal('show');                  
-                        }
-                    }
-                });
-            }
+        if(this.warningMessage == ""){
+            return true;
+        }else{
+            return false;
         }
+    }
+
     piecesLotsTotal(Pieces, Lots) {
-            var total =  Pieces + Lots;
-            return total;
-        }
+        var total =  Pieces + Lots;
+        return total;
+    }
         
 }
 
