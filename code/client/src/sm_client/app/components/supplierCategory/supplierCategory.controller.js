@@ -1186,10 +1186,10 @@ class SupplierCategoryController extends ComponentController {
 
     validateSrcategorySetup() {
         this.warningMessage = "";
-        let riTotal =  this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots);
-        let riQualityTotal =  this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots);
-        let ncTotal =  this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
-        let poTotal =  this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots);
+        let riTotal =  parseInt(this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots));
+        let riQualityTotal =  parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
+        let ncTotal =  parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
+        let poTotal =  parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
 
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
@@ -1198,11 +1198,17 @@ class SupplierCategoryController extends ComponentController {
             else if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
                 this.warningMessage = this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE;
             }
-            else if (this.skipFrequency < 0 || !this.skipFrequency) {
+            else if (!this.skipLotUseRating){
+                this.warningMessage = this.vari[0].GENERAL_SKIP_LOT_RATING_WARNING_MESSAGE;
+            }
+            else if (this.skipFrequency <= 0 || !this.skipFrequency) {
                 this.warningMessage = this.vari[0].GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE;
             }
         }
-        if (riTotal !== 100) {
+        else if (this.srCategory == ""){
+            this.warningMessage = this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE;
+        }
+        else if (riTotal !== 100) {
             this.warningMessage = this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE;
         }
         else if (riQualityTotal !== 100) {
