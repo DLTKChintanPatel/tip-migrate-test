@@ -13,6 +13,7 @@ class SupplierCategoryController extends ComponentController {
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
+        
         /*Based on menu item access set following flag*/
         if(!this.userData.menuAccessMap.frmSrSetup){
             this.gridCanEdit = false;
@@ -26,6 +27,7 @@ class SupplierCategoryController extends ComponentController {
             this.gridCanEdit = false;
             this.isSrSetupReadOnly =  true;
         }
+
         this.vari = this.dataService.returnLanguage();        
         this.supplierCategoryService = supplierCategoryService;
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -101,17 +103,18 @@ class SupplierCategoryController extends ComponentController {
         
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDups = (options) => {
-        if(this.ncScaleData && this.ncScaleData.length > 0){
-            let dupCount = this.ncScaleData.filter((el) =>{
-                        return el.ncDisposition == options.value;
-                    });
-                    if (dupCount.length > 0) {
-                        options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
-                        return false;
-                    }else{
-                        return true;
-                    }
-                }else { return true; }
+            if(this.ncScaleData && this.ncScaleData.length > 0){
+                let dupCount = this.ncScaleData.filter((el) =>{
+                    return el.ncDisposition == options.value;
+                });
+                if (dupCount.length > 0) {
+                    options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
+                    return false;
+                }else{
+                    return true;
+                }
+            }
+            else { return true; }
         }
 
         //Need to pass this variable to access scope in customizeColumns property
@@ -1195,10 +1198,49 @@ class SupplierCategoryController extends ComponentController {
                 });
             }
         }
-    piecesLotsTotal(Pieces, Lots) {
-            var total =  Pieces + Lots;
+    piecesLotsTotal(pieces, lots) {
+            let total =  pieces + lots;
             return total;
-        }
+    }
+
+    bindTabEventsToFields(){
+        $('#generalSrCategory').on('keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault();
+                let params = {
+                    loginId : this.userData.loginId,
+                    businessUnit : this.userData.businessUnit,
+                    supplierCategory : this.srCategory
+                }
+                this.supplierCategoryService.checkForDupplicateCategory(params).then(data =>{
+                    $log.info('checkForDupplicateCategory: ', data);
+                    this.dupplicateCategoryResponse = {};
+                    this.dupplicateCategoryResponse =  data;
+                    if(this.dupplicateCategoryResponse.isActiveCategoryExist){
+                        this.warningMessage = this.vari[0][data.message]
+                        angular.element('#warningMess').modal('show');  
+                    }
+                    else if(this.dupplicateCategoryResponse.isInActiveCategoryExist){
+                        this.dupplicateCategotWarningMessage = this.vari[0][data.message]
+                        angular.element('#dupplicateCategotyModal').modal('show'); 
+                    }       
+                })
+            }
+        });
+    }
+
+    loadCategoryInfo(){
+        this.srCategorySpecificData.supplierCategory = this.dupplicateCategoryResponse.supplierCategory;
+        this.srCategorySpecificData.srCategoryComment = this.dupplicateCategoryResponse.srCategoryComment;
+        this.srCategorySpecificData.deliveryScale = this.dupplicateCategoryResponse.deliveryScale;
+        this.srCategorySpecificData.ncScale = this.dupplicateCategoryResponse.ncScale;
+        this.srCategorySpecificData.srPoScale = this.dupplicateCategoryResponse.srPoScale;
+        this.srCategorySpecificData.srQicWeights = this.dupplicateCategoryResponse.srQicWeights;
+        this.srCategorySpecificData.dispositionCodes = this.dupplicateCategoryResponse.dispositionCodes;
+        this.srCategorySpecificData.supplierCategoryHist = [];
+        this.updateCategoryInfo();
+    }
         
 }
 

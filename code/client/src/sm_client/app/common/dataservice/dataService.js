@@ -1045,12 +1045,12 @@ class DataService {
         return this.doPut('configuration/suppliercategory/get', params);
     }
 
-    getSupplierList(params){
-        return this.doPut('configuration/suppliercategory/list', params);
+    checkForDupplicateCategory(params){
+        return this.doPut('configuration/suppliercategory/getduplicatecategory', params);
     }
 
-    getSrCategoryData(params){
-        return this.doPut('configuration/suppliercategory/get', params);
+    getSupplierList(params){
+        return this.doPut('configuration/suppliercategory/list', params);
     }
 
     saveSrCategory(params){
