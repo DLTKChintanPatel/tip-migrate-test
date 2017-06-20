@@ -296,6 +296,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            openTab(event, 'general'); 
             // var dataGrid = getGridInstance(this.historyGridContainer);
             // this.historyGridData = [];
             // dataGrid.refresh();
