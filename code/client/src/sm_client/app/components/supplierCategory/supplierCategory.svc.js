@@ -13,7 +13,7 @@ class SupplierCategoryService {
     getDispositionScaleFactorsGridColumns(lang, checkForDups){
          let columns = [
             {
-                
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'ncDisposition',
                 caption: lang.NC_DISPOSITION, //'NC Disposition'
@@ -88,16 +88,22 @@ class SupplierCategoryService {
         return this.dataService.deleteSrCategory(params).then(result => result.data);
     }
 
-    getReceivingScaleFactorsGridColumns(lang){
+    getReceivingScaleFactorsGridColumns(lang, checkForDups){
          let columns = [
             { 
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
                 caption: lang.DAYS_EARLY_LATE, //'Days(Early/Late)'
                 dataType: 'number',
                 validationRules: [{
                     type: 'required'
-                }],
+                }, 
+                { 
+                    type: 'custom', 
+                    validationCallback: checkForDups
+                }
+                ],
             }, 
             {
                 alignment: 'center',
@@ -113,15 +119,20 @@ class SupplierCategoryService {
         return columns;
     }
 
-     getPOScaleFactorsGridColumns(lang){
+     getPOScaleFactorsGridColumns(lang, checkForDups){
          let columns = [
             { 
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
                 caption: lang.DAYS_EARLY_LATE, //'Days(Early/Late)'
                 dataType: 'number',
                 validationRules: [{
                     type: 'required'
+                }, 
+                { 
+                    type: 'custom', 
+                    validationCallback: checkForDups
                 }],
             }, 
             {
@@ -209,14 +220,19 @@ class SupplierCategoryService {
         return this.dataService.getSupplierHistoryComments(params).then(result => result.data);
     }
 
-    getQualitativeScaleFactorsGridColumns(lang){
+    getQualitativeScaleFactorsGridColumns(lang, checkForDups){
          let columns = [
             { 
+                allowEditing: false,
                 alignment: 'center',
                 dataField: 'qicCode',
                 caption: lang.Qualitative_Indicator_Code,
                 validationRules: [{
                     type: 'required'
+                }, 
+                { 
+                    type: 'custom', 
+                    validationCallback: checkForDups
                 }], 
             }, 
             {
