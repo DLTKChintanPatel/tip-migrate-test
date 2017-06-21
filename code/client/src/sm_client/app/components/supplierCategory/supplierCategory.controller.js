@@ -269,6 +269,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isNcScaleUpdating = true;
         }
 
         return gridConfig;   
@@ -732,6 +733,7 @@ class SupplierCategoryController extends ComponentController {
         }
         receivingGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isRecScaleUpdating = true;
             // var dataGrid = getGridInstance(this.receivingGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -830,6 +832,7 @@ class SupplierCategoryController extends ComponentController {
         }
         poGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isPoScaleUpdating = true;
             // var dataGrid = getGridInstance(this.poGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -1014,6 +1017,7 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             self.qualitativeTotal(self.qicWeightsData);
+            this.isQicWeightsUpdating = true;
             // var dataGrid = getGridInstance(this.qualitativeGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -1325,6 +1329,27 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
         this.poDelivPieces = "100";
+    }
+    updateField(){
+        this.isSrCategroyUpdated = true;
+    }
+    openListTab(){
+        this.UpdateWarningMessage = "";
+        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating) ? true : this.isSrCategroyUpdated;
+        if(this.isSrCategroyUpdated){
+            this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
+            angular.element('#SrCatUpdateWarningMess').modal('show');
+        }else{
+            openTab(event, 'list');
+        }
+    }
+    donotUpdateSrCat(){
+         openTab(event, 'list');
+         this.isSrCategroyUpdated = false;
+         this.isRecScaleUpdating = false;
+         this.isNcScaleUpdating = false;
+         this.isPoScaleUpdating = false;
+         this.isQicWeightsUpdating = false;
     }
         
 }
