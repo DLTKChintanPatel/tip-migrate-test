@@ -563,9 +563,6 @@ class SupplierCategoryController extends ComponentController {
         this.lowRatingDisableSkipLot = "";
         this.lowRatingResetQualLots = "";
 
-        //History 
-        this.historyGridData = "";
-
         // caTab
         this.caPoints = "";
         this.caLatePoints = "";
@@ -588,11 +585,9 @@ class SupplierCategoryController extends ComponentController {
         this.nullDateOntime = "";
 
         //Nonconformance
-        this.ncScaleData = "";
         this.ncWeightPieces = "";
         this.ncWeightLots = "";
         this.useNcScales = "";
-        this.ncDispositionCodes = "";
 
         //Comments
         this.comment = "";
@@ -631,7 +626,6 @@ class SupplierCategoryController extends ComponentController {
         this.gblQltyPrfmTrgt = "";
 
 	    //PO
-        this.poDeliveryScaleData = "";
         this.poRateMethod = "";
         this.poPurchaseTypes = "";
         this.poDelivPieces = "";
@@ -642,9 +636,6 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDatePromised = "";
         this.usePoDateMRP = "";
         this.poNullDateOntime = "";
-        //Qualitative
-        this.qualitativeQicCode = "";
-        this.qicWeightsData ="";
     }
 
     getReceivingScaleFactorsGridConfig(scope){
