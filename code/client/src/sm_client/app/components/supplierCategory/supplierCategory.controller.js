@@ -202,10 +202,9 @@ class SupplierCategoryController extends ComponentController {
             viewingDoc: false
         };
         this.setAttachmentBars();
+        this.bindTabEventsToFields();
 	}
                                 
-  
-
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
         this.setupAttachBars(this.commentAttachSettings);
@@ -270,6 +269,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isNcScaleUpdating = true;
         }
 
         return gridConfig;   
@@ -390,7 +390,7 @@ class SupplierCategoryController extends ComponentController {
                 "loginId" : userData.loginId,
                 "businessUnit" : userData.businessUnit
         } 
-          this.categoryListGridData = this.supplierCategoryService.getSupplierCategoryListData(params)
+        this.supplierCategoryService.getSupplierCategoryListData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
@@ -541,6 +541,7 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsData=[];
         this.poDeliveryScaleData = [];
         this.ncScaleData = [];
+        this.recDeliveryScaleData = [];
         // generalTab
         this.srCategory =  "";
         this.srCategoryDescription = "";
@@ -563,6 +564,7 @@ class SupplierCategoryController extends ComponentController {
         this.lowRatingDisableSkipLot = "";
         this.lowRatingResetQualLots = "";
 
+
         // caTab
         this.caPoints = "";
         this.caLatePoints = "";
@@ -570,7 +572,7 @@ class SupplierCategoryController extends ComponentController {
         this.includeLateTasks = "";
 
         //Receiving
-        this.recDeliveryScaleData = "";
+        
         this.winOrScaleDel = "";
         this.recPurchaseTypes = "";
         this.riWeightPieces = "";
@@ -723,6 +725,7 @@ class SupplierCategoryController extends ComponentController {
         }
         receivingGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isRecScaleUpdating = true;
             // var dataGrid = getGridInstance(this.receivingGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -821,6 +824,7 @@ class SupplierCategoryController extends ComponentController {
         }
         poGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isPoScaleUpdating = true;
             // var dataGrid = getGridInstance(this.poGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -1005,6 +1009,7 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             self.qualitativeTotal(self.qicWeightsData);
+            this.isQicWeightsUpdating = true;
             // var dataGrid = getGridInstance(this.qualitativeGridContainer);
             // var selectedRows = dataGrid.getSelectedRowsData();
             // let selectedRow = selectedRows[0];
@@ -1258,6 +1263,9 @@ class SupplierCategoryController extends ComponentController {
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message]
                         angular.element('#dupplicateCategotyModal').modal('show'); 
                     }       
+                    else{
+                        this.setDefaultValues();
+                    }       
                 })
             }
         });
@@ -1275,6 +1283,67 @@ class SupplierCategoryController extends ComponentController {
         this.updateCategoryInfo();
     }
         
+    setDefaultValues(){
+        this.srCertFromSmPn = "B";
+        this.calcActiveOrCal = "A";
+        this.dormantInactiveMonths = "24";
+        this.caPoints = "5";
+        this.winOrScaleDel ="Window";
+        this.earlyShipDays = "999";
+        this.lateShipDays = "3";
+        this.useRecDatePromised = "T";
+        this.nullDateOntime ="T";
+        this.riWeightPieces = "100";
+        this.riDelivPieces = "100";
+        this.ncWeightPieces = "100";
+        this.receivingDeliveryWeight = "70";
+        this.poLineDeliveryWeight = "30";
+        this.qualitativeAnalysisWeight ="10";
+        this.finalNcRatingWeight =  "70";
+        this.qca = "20";
+        this.rriDel = "30";
+        this.poLineDeliveryWeightOverall = "10";
+        this.qualitativeAnalysisWeightOverall = "5";
+        this.finalNcRatingWeightOverall = "45";
+        this.rca = "10";
+        this.pnValidate = "L";
+        this.capabilityValidate = "O";
+        this.vendorTypeValidate = "O";
+        this.commodityValidate = "O";
+        this.partStatusEffectiveFrom = "T";
+        this.partStatusEffectiveTo = "T";
+        this.alertUseRate = "Q01";
+        this.gblDlvrPrfmTrgt = "95";
+        this.gblQltyPrfmTrgt = "98";
+        this.poRateMethod = "Window";
+        this.poEarlyShipDays = "999";
+        this.poLateShipDays = "3";
+        this.usePoDatePromised = "T";
+        this.poNullDateOntime = "T";
+        this.poDelivPieces = "100";
+}
+    updateField(){
+        this.isSrCategroyUpdated = true;
+    }
+    openListTab(){
+        this.UpdateWarningMessage = "";
+        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating) ? true : this.isSrCategroyUpdated;
+        if(this.isSrCategroyUpdated){
+            this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
+            angular.element('#SrCatUpdateWarningMess').modal('show');
+        }else{
+            openTab(event, 'list');
+        }
+    }
+    donotUpdateSrCat(){
+         openTab(event, 'list');
+         this.isSrCategroyUpdated = false;
+         this.isRecScaleUpdating = false;
+         this.isNcScaleUpdating = false;
+         this.isPoScaleUpdating = false;
+         this.isQicWeightsUpdating = false;
+    }
+
 }
 
 export default SupplierCategoryController;
