@@ -160,9 +160,8 @@ class SupplierCategoryController extends ComponentController {
             viewingDoc: false
         };
         this.setAttachmentBars();
+        this.bindTabEventsToFields();
 	}
-                                
-  
 
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
@@ -382,7 +381,7 @@ class SupplierCategoryController extends ComponentController {
                 "loginId" : userData.loginId,
                 "businessUnit" : userData.businessUnit
         } 
-          this.categoryListGridData = this.supplierCategoryService.getSupplierCategoryListData(params)
+        this.supplierCategoryService.getSupplierCategoryListData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
@@ -533,6 +532,7 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsData=[];
         this.poDeliveryScaleData = [];
         this.ncScaleData = [];
+        this.recDeliveryScaleData = [];
         // generalTab
         this.srCategory =  "";
         this.srCategoryDescription = "";
@@ -556,7 +556,7 @@ class SupplierCategoryController extends ComponentController {
         this.lowRatingResetQualLots = "";
 
         //History 
-        this.historyGridData = "";
+        
 
         // caTab
         this.caPoints = "";
@@ -565,7 +565,7 @@ class SupplierCategoryController extends ComponentController {
         this.includeLateTasks = "";
 
         //Receiving
-        this.recDeliveryScaleData = "";
+        
         this.winOrScaleDel = "";
         this.recPurchaseTypes = "";
         this.riWeightPieces = "";
@@ -580,7 +580,7 @@ class SupplierCategoryController extends ComponentController {
         this.nullDateOntime = "";
 
         //Nonconformance
-        this.ncScaleData = "";
+        
         this.ncWeightPieces = "";
         this.ncWeightLots = "";
         this.useNcScales = "";
@@ -623,7 +623,7 @@ class SupplierCategoryController extends ComponentController {
         this.gblQltyPrfmTrgt = "";
 
 	    //PO
-        this.poDeliveryScaleData = "";
+        
         this.poRateMethod = "";
         this.poPurchaseTypes = "";
         this.poDelivPieces = "";
@@ -636,7 +636,7 @@ class SupplierCategoryController extends ComponentController {
         this.poNullDateOntime = "";
         //Qualitative
         this.qualitativeQicCode = "";
-        this.qicWeightsData ="";
+        
     }
 
     getReceivingScaleFactorsGridConfig(){
@@ -1168,7 +1168,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 });
             }
-        }
+    }
 
     validateSrcategorySetup() {
         this.warningMessage = "";
@@ -1234,7 +1234,7 @@ class SupplierCategoryController extends ComponentController {
                     loginId : this.userData.loginId,
                     businessUnit : this.userData.businessUnit,
                     supplierCategory : this.srCategory
-}
+                }
                 this.supplierCategoryService.checkForDupplicateCategory(params).then(data =>{
                     $log.info('checkForDupplicateCategory: ', data);
                     this.dupplicateCategoryResponse = {};
@@ -1262,6 +1262,31 @@ class SupplierCategoryController extends ComponentController {
         this.srCategorySpecificData.dispositionCodes = this.dupplicateCategoryResponse.dispositionCodes;
         this.srCategorySpecificData.supplierCategoryHist = [];
         this.updateCategoryInfo();
+    }
+
+    setDefaultValues(){
+        this.srCertFromSmPn = "B";
+        this.calcActiveOrCal = "A";
+        this.dormantInactiveMonths = "24";
+        this.caPoints = "5";
+        this.winOrScaleDel ="Window";
+        this.earlyShipDays = "999";
+        this.lateShipDays = "3";
+        this.useRecDatePromised = "T";
+        this.nullDateOntime ="T";
+        this.riWeightPieces = "100";
+        this.riDelivPieces = "100";
+        this.ncWeightPieces = "100";
+        this.receivingDeliveryWeight = "70";
+        this.poLineDeliveryWeight = "30";
+        this.qualitativeAnalysisWeight ="10";
+        this.finalNcRatingWeight =  "70";
+        this.qca = "20";
+        this.rriDel = "30";
+        this.poLineDeliveryWeightOverall = "10";
+        this.qualitativeAnalysisWeightOverall = "5";
+        this.finalNcRatingWeightOverall = "45";
+        this.rca = "10";
     }
         
 }
