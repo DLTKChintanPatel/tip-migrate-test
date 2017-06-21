@@ -546,8 +546,10 @@ Weight = Weight
 RECEIVERS_WITH_NO_DATE= Receivers with no Date
 
 #SRCAT WARNING MESSAGE
+GENERAL_SR_CATEGORY_WARNING_MESSAGE = SR Category is required.
 GENERAL_SET_RADIO_WARNING_MESSAGE = Select set radio button as defalut
 GENERAL_RATING_REQUIRED_WARNING_MESSAGE = Rating required to be eligible for Supplier Skip Lot processing is greater or equal to zero and less or equal to 100
+GENERAL_SKIP_LOT_RATING_WARNING_MESSAGE = The Skip Lot Rating Type is required
 GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE  = Skip Lots Frequency should be greater than zero
 RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE = Receiving Delivery weights total should be 100
 RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE = Receiving Quality weights total should be 100
