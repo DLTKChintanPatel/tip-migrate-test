@@ -9,10 +9,12 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
@@ -38,7 +40,9 @@ import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,6 +71,9 @@ public class SupplierCategoryService {
     
     @Autowired
     private SrQICCodesDAO srQicCodesDao;
+    
+    @Autowired
+    private QicRanksDAO qicRanksDao;
     
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
@@ -248,10 +255,52 @@ public class SupplierCategoryService {
         List<SrPoScale> srPoScale = request.isIsPoScaleUpdating()? request.getPoDelScale(): null;
         List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;
         List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQicWeights() : null;
+        Map<String, Long> oldWeights = new HashMap<>();
+        if(!srQciWeights.isEmpty()){
+            List<SrQicWeights> oldSrQicWeights = new ArrayList<>();
+            oldSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
+            for(SrQicWeights scale : oldSrQicWeights){
+                oldWeights.put(scale.getQicCode(), scale.getQicWeight());
+            }
+            
+        }
+
        /** 
         * Do everything in one transaction so we can rollback everything on failure
        **/
         Boolean isSuccess = srSetupDao.createOrUpdateSrCategory(srCategory, srDelScale, srPoScale, srNcScale, srQciWeights);
+        
+        /** 
+        * Every change in qualitative tab of Supplier category setup should reflect 
+        * in all supplier master record associated to that category.
+       **/
+        if(!srQciWeights.isEmpty() && isSuccess){
+            List<SrQicWeights> newSrQicWeights = new ArrayList<>();
+            newSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
+            Map<String, Long> newWeights = new HashMap<>();
+            for(SrQicWeights scale : newSrQicWeights){
+                newWeights.put(scale.getQicCode(), scale.getQicWeight());
+            }
+            for(String qicCode : oldWeights.keySet()){
+                if(newWeights.get(qicCode) == null){
+                    //Delete QIC from all supplier master record
+                    qicRanksDao.deleteQicOnCategoryUpdate(request.getSrCategory(), qicCode, request.getBusinessUnit());
+                }else if (!newWeights.get(qicCode).equals(oldWeights.get(qicCode))) {
+                    //Change the QIC weight in all supplier master record
+                    qicRanksDao.changeQicOnCategoryUpdate(request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode));
+                }
+            }
+            for(String qicCode : newWeights.keySet()){
+                if (!oldWeights.containsKey(qicCode)) { 
+                    //Add new QIC in all supplier master record
+                    List<GVendor> gVendorList = gVendorDao.getAllSupplierByCategory(request.getSrCategory(), request.getBusinessUnit());
+                    for(GVendor gVendor : gVendorList){
+                        qicRanksDao.addQicOnCategoryUpdate(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode));
+                    }
+                }
+            }
+        }
+        
         return isSuccess;
     }
     

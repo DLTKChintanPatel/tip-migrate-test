@@ -11,16 +11,16 @@ import java.math.BigDecimal;
 
 public class SrPoScale implements java.io.Serializable {
 
-    private String daysEarlyLate;
+    private long daysEarlyLate;
     private BigDecimal scaleFactor;
     private String businessUnit;
     private String srCategory;
 
-    public String getDaysEarlyLate() {
+    public long getDaysEarlyLate() {
         return daysEarlyLate;
     }
 
-    public void setDaysEarlyLate(String daysEarlyLate) {
+    public void setDaysEarlyLate(long daysEarlyLate) {
         this.daysEarlyLate = daysEarlyLate;
     }
 
