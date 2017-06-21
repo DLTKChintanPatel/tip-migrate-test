@@ -204,7 +204,7 @@ class SupplierCategoryController extends ComponentController {
         this.setAttachmentBars();
         this.bindTabEventsToFields();
 	}
-
+                                
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
         this.setupAttachBars(this.commentAttachSettings);
@@ -564,8 +564,6 @@ class SupplierCategoryController extends ComponentController {
         this.lowRatingDisableSkipLot = "";
         this.lowRatingResetQualLots = "";
 
-        //History 
-        
 
         // caTab
         this.caPoints = "";
@@ -589,11 +587,9 @@ class SupplierCategoryController extends ComponentController {
         this.nullDateOntime = "";
 
         //Nonconformance
-        
         this.ncWeightPieces = "";
         this.ncWeightLots = "";
         this.useNcScales = "";
-        this.ncDispositionCodes = "";
 
         //Comments
         this.comment = "";
@@ -632,7 +628,6 @@ class SupplierCategoryController extends ComponentController {
         this.gblQltyPrfmTrgt = "";
 
 	    //PO
-        
         this.poRateMethod = "";
         this.poPurchaseTypes = "";
         this.poDelivPieces = "";
@@ -643,9 +638,6 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDatePromised = "";
         this.usePoDateMRP = "";
         this.poNullDateOntime = "";
-        //Qualitative
-        this.qualitativeQicCode = "";
-        
     }
 
     getReceivingScaleFactorsGridConfig(scope){
@@ -1258,7 +1250,7 @@ class SupplierCategoryController extends ComponentController {
                     loginId : this.userData.loginId,
                     businessUnit : this.userData.businessUnit,
                     supplierCategory : this.srCategory
-                }
+}
                 this.supplierCategoryService.checkForDupplicateCategory(params).then(data =>{
                     $log.info('checkForDupplicateCategory: ', data);
                     this.dupplicateCategoryResponse = {};
@@ -1270,7 +1262,7 @@ class SupplierCategoryController extends ComponentController {
                     else if(this.dupplicateCategoryResponse.isInActiveCategoryExist){
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message]
                         angular.element('#dupplicateCategotyModal').modal('show'); 
-                    }
+                    }       
                     else{
                         this.setDefaultValues();
                     }       
@@ -1290,7 +1282,7 @@ class SupplierCategoryController extends ComponentController {
         this.srCategorySpecificData.supplierCategoryHist = [];
         this.updateCategoryInfo();
     }
-
+        
     setDefaultValues(){
         this.srCertFromSmPn = "B";
         this.calcActiveOrCal = "A";
@@ -1329,7 +1321,7 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
         this.poDelivPieces = 100;
-    }
+}
     updateField(){
         this.isSrCategroyUpdated = true;
     }
@@ -1351,7 +1343,7 @@ class SupplierCategoryController extends ComponentController {
          this.isPoScaleUpdating = false;
          this.isQicWeightsUpdating = false;
     }
-        
+
 }
 
 export default SupplierCategoryController;
