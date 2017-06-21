@@ -1266,6 +1266,9 @@ class SupplierCategoryController extends ComponentController {
                     else if(this.dupplicateCategoryResponse.isInActiveCategoryExist){
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message]
                         angular.element('#dupplicateCategotyModal').modal('show'); 
+                    }
+                    else{
+                        this.setDefaultValues();
                     }       
                 })
             }
@@ -1307,6 +1310,21 @@ class SupplierCategoryController extends ComponentController {
         this.qualitativeAnalysisWeightOverall = "5";
         this.finalNcRatingWeightOverall = "45";
         this.rca = "10";
+        this.pnValidate = "L";
+        this.capabilityValidate = "O";
+        this.vendorTypeValidate = "O";
+        this.commodityValidate = "O";
+        this.partStatusEffectiveFrom = "T";
+        this.partStatusEffectiveTo = "T";
+        this.alertUseRate = "Q01";
+        this.gblDlvrPrfmTrgt = "95";
+        this.gblQltyPrfmTrgt = "98";
+        this.poRateMethod = "Window";
+        this.poEarlyShipDays = "999";
+        this.poLateShipDays = "3";
+        this.usePoDatePromised = "T";
+        this.poNullDateOntime = "T";
+        this.poDelivPieces = "100";
     }
         
 }
