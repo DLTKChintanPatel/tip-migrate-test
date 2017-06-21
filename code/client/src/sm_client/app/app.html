@@ -117,8 +117,8 @@
                                             <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus}">
                                                 <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
                                             </li>
-                                            <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus}">
-                                                <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
+                                            <li>
+                                                <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
                                             </li>
                                             <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus}">
                                                 <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>

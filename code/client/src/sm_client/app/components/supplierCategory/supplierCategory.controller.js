@@ -13,7 +13,7 @@ class SupplierCategoryController extends ComponentController {
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
-        
+        var self = this;
         /*Based on menu item access set following flag*/
         if(!this.userData.menuAccessMap.frmSrSetup){
             this.gridCanEdit = false;
@@ -94,34 +94,76 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsGridContainer = 'poGridContainer';
 
         
-        this.recDeliveryGridCanEdit = true;
-        this.poScaleGridCanEdit = true;
+        this.recDeliveryGridCanEdit = this.gridCanEdit;
+        this.poScaleGridCanEdit = this.gridCanEdit;
         this.historyGridCanEdit = false;
-        this.categoryListgridCanEdit = true;
-        this.qicWeightsGridCanEdit = true;
-        this.ncScaleGridCanEdit = true;
+        this.categoryListgridCanEdit = this.gridCanEdit;
+        this.qicWeightsGridCanEdit = this.gridCanEdit;
+        this.ncScaleGridCanEdit = this.gridCanEdit;
         
         //Check for duplicate fields in column when inserting or editing grid.
-        this.checkForDups = (options) => {
-        if(this.ncScaleData && this.ncScaleData.length > 0){
-            let dupCount = this.ncScaleData.filter((el) =>{
-                        return el.ncDisposition == options.value;
-                    });
-                    if (dupCount.length > 0) {
-                        options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
-                        return false;
-                    }else{
-                        return true;
-                    }
+        this.checkForDupInNcScale = (options) => {
+            if (self.ncScaleData && self.ncScaleData.length > 0) {
+                let dupCount = self.ncScaleData.filter((el) => {
+                    return el.ncDisposition == options.value;
+                });
+                if (dupCount.length > 0) {
+                    options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+            else { return true; }
         }
+        this.checkForDupInRecScale = (options) => {
+            if (self.recDeliveryScaleData && self.recDeliveryScaleData.length > 0) {
+                let dupCount = self.recDeliveryScaleData.filter((el) => {
+                    return el.daysEarlyLate == options.value;
+                });
+                if (dupCount.length > 0) {
+                    options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+            else { return true; }
+        }
+        this.checkForDupInQicWeights = (options) => {
+            if (self.qicWeightsData && self.qicWeightsData.length > 0) {
+                let dupCount = self.qicWeightsData.filter((el) => {
+                    return el.qicCode == options.value;
+                });
+                if (dupCount.length > 0) {
+                    options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+            else { return true; }
+        }
+        this.checkForDupInPoScale = (options) => {
+            if (self.poDeliveryScaleData && self.poDeliveryScaleData.length > 0) {
+                let dupCount = self.poDeliveryScaleData.filter((el) => {
+                    return el.daysEarlyLate == options.value;
+                });
+                if (dupCount.length > 0) {
+                    options.rule.message = this.vari[0].DUPLICATE_RECORD_IN_GRID;
+                    return false;
+                } else {
+                    return true;
+                }
+            }
             else { return true; }
         }
 
         //Need to pass this variable to access scope in customizeColumns property
         this.ncScaleGridConfig = this.ncGetGridConfig(this);
         this.categoryListGridConfig = this.listGetGridConfig();
-        this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
-        this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig();
+        this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig(this);
+        this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig(this);
         this.historyGridConfig = this.getHistoryGridConfig();
         this.qicWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
@@ -137,7 +179,7 @@ class SupplierCategoryController extends ComponentController {
         this.loadListGrid();
 
         this.commentAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: this.isSrSetupReadOnly,
             moduleType: "SR",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
@@ -170,7 +212,7 @@ class SupplierCategoryController extends ComponentController {
 
     ncGetGridConfig(scope){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], scope.checkForDups);
+        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], scope.checkForDupInNcScale);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -202,25 +244,12 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
-            // if (e.parentType == 'dataRow' && e.dataField == 'vendorTypeDesc') {
-            //     e.editorOptions.maxLength = 50;
-            // }
-            // if (e.parentType == 'dataRow' && e.dataField == 'vendorType') {
-            //     e.editorOptions.maxLength = 25;
-            //     e.editorElement.addClass("uppercase"); 
-            // }
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
-            // e.component.columnOption("vendorType", "allowEditing", false);
-            // if(e.data.businessUnit != this.userData.businessUnit){
-            //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
-            //     angular.element('#warningMess').modal('show');
-            //     e.cancel = true; 
-            // }
+            e.component.columnOption("ncDisposition", "allowEditing", false);
         }
         gridConfig['onRowUpdated'] = (e) => {
-            // this.saveRow(e.key);
             $log.info('onRowUpdated', e);
             this.isNcScaleUpdating = true;
         }
@@ -233,35 +262,13 @@ class SupplierCategoryController extends ComponentController {
         }  
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-            // e.data.businessUnit = this.userData.businessUnit;
-            // e.component.columnOption("vendorType", "allowEditing", true);
-            // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
+            e.component.columnOption("ncDisposition", "allowEditing", true);
         }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            // if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
-            //     e.data.vendorType = angular.uppercase(e.data.vendorType);
-            // }
-            // if(e.data.vendorType){
-            //     let defer = $.Deferred();
-            //     this.insertRow(e.data, defer);
-            //     e.cancel = defer.promise();
-            // }else{
-            //     this.warningMessage = 'Supplier Type code can not be left blank.';
-            //     angular.element('#warningMess').modal('show'); 
-            //     e.cancel = true;
-            // }
         }
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
-            // var dataGrid = getGridInstance(this.gridContainer);
-            // var selectedRows = dataGrid.getSelectedRowsData();
-            // let selectedRow = selectedRows[0];
-            // let selectedRowIndex = this.supplierTypeListGridData.indexOf(selectedRow);
-            // if(selectedRowIndex != -1){
-            //     this.supplierTypeListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
-            //     this.supplierTypeListGridData.splice(this.supplierTypeListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
-            // }
         }
 
         return gridConfig;   
@@ -295,6 +302,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            openTab(event, 'general'); 
             // var dataGrid = getGridInstance(this.historyGridContainer);
             // this.historyGridData = [];
             // dataGrid.refresh();
@@ -520,7 +528,7 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDateMRP = this.srCategorySpecificData.supplierCategory.usePoDateMRP;
         this.poNullDateOntime = this.srCategorySpecificData.supplierCategory.poNullDateOntime;
         //Qualitative
-        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights;
+        this.qualitativeQicCode = this.srCategorySpecificData.srQicCodes;
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
     }
 
@@ -639,9 +647,9 @@ class SupplierCategoryController extends ComponentController {
         
     }
 
-    getReceivingScaleFactorsGridConfig(){
+    getReceivingScaleFactorsGridConfig(scope){
         let receivingGridConfig = new GridController().getGridDefaultConfig();
-        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0]);
+        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0], scope.checkForDupInRecScale);
         receivingGridConfig['editing'] =  {
             mode: 'row'
         }
@@ -672,6 +680,7 @@ class SupplierCategoryController extends ComponentController {
         }
         receivingGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("daysEarlyLate", "allowEditing", false);
             // e.component.columnOption("vendorType", "allowEditing", false);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
@@ -701,6 +710,7 @@ class SupplierCategoryController extends ComponentController {
         }  
         receivingGridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.component.columnOption("daysEarlyLate", "allowEditing", true);
             // e.data.businessUnit = this.userData.businessUnit;
             // e.component.columnOption("vendorType", "allowEditing", true);
             // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
@@ -735,9 +745,9 @@ class SupplierCategoryController extends ComponentController {
         return receivingGridConfig;   
     }
 
-    getPoScaleFactorsGridConfig(){
+    getPoScaleFactorsGridConfig(scope){
         let poGridConfig = new GridController().getGridDefaultConfig();
-        poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0]);
+        poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0], scope.checkForDupInPoScale);
         poGridConfig['editing'] =  {
             mode: 'row'
         }
@@ -768,6 +778,7 @@ class SupplierCategoryController extends ComponentController {
         }
         poGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("daysEarlyLate", "allowEditing", false);
             // e.component.columnOption("vendorType", "allowEditing", false);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
@@ -797,6 +808,7 @@ class SupplierCategoryController extends ComponentController {
         }  
         poGridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.component.columnOption("daysEarlyLate", "allowEditing", true);
             // e.data.businessUnit = this.userData.businessUnit;
             // e.component.columnOption("vendorType", "allowEditing", true);
             // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
@@ -882,7 +894,7 @@ class SupplierCategoryController extends ComponentController {
             "businessUnit": histInfo.businessUnit
         }
         if (histInfo.commentsMtsn != 0) {
-            this.historyCommentsData = this.supplierCategoryService.getSupplierHistoryCommentsData(params)
+            this.supplierCategoryService.getSupplierHistoryCommentsData(params)
                 .then(data => {
                     if (data.message) {
                         this.$state.go('error', { data: data.message });
@@ -899,7 +911,7 @@ class SupplierCategoryController extends ComponentController {
     getQualitativeScaleFactorsGridConfig(scope){
         var self = this;
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
-        qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0]);
+        qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0], scope.checkForDupInQicWeights);
         qualitativeGridConfig['editing'] =  {
             mode: 'row'
         }
@@ -942,6 +954,7 @@ class SupplierCategoryController extends ComponentController {
         }
         qualitativeGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
+            e.component.columnOption("qicCode", "allowEditing", false);
             // e.component.columnOption("vendorType", "allowEditing", false);
             // if(e.data.businessUnit != this.userData.businessUnit){
             //     this.warningMessage = 'You are not authorized to edit this Supplier type code.';
@@ -978,6 +991,7 @@ class SupplierCategoryController extends ComponentController {
         }  
         qualitativeGridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            e.component.columnOption("qicCode", "allowEditing", true);
             // e.data.businessUnit = this.userData.businessUnit;
             // e.component.columnOption("vendorType", "allowEditing", true);
             // e.component.columnOption("vendorTypeDesc", "allowEditing", true);
@@ -1172,10 +1186,10 @@ class SupplierCategoryController extends ComponentController {
 
     validateSrcategorySetup() {
         this.warningMessage = "";
-        let riTotal =  this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots);
-        let riQualityTotal =  this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots);
-        let ncTotal =  this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots);
-        let poTotal =  this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots);
+        let riTotal =  parseInt(this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots));
+        let riQualityTotal =  parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
+        let ncTotal =  parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
+        let poTotal =  parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
 
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
@@ -1184,11 +1198,17 @@ class SupplierCategoryController extends ComponentController {
             else if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
                 this.warningMessage = this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE;
             }
-            else if (this.skipFrequency < 0 || !this.skipFrequency) {
+            else if (!this.skipLotUseRating){
+                this.warningMessage = this.vari[0].GENERAL_SKIP_LOT_RATING_WARNING_MESSAGE;
+            }
+            else if (this.skipFrequency <= 0 || !this.skipFrequency) {
                 this.warningMessage = this.vari[0].GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE;
             }
         }
-        if (riTotal !== 100) {
+        else if (this.srCategory == ""){
+            this.warningMessage = this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE;
+        }
+        else if (riTotal !== 100) {
             this.warningMessage = this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE;
         }
         else if (riQualityTotal !== 100) {

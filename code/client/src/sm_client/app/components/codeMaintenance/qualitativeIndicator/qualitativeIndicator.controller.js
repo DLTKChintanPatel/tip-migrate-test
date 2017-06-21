@@ -18,17 +18,19 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
         //     $("tipadminuidrawer").removeAttr("ui-sortable");
         // }
+
+        //Todo: Add menu item access in AC
         /*Based on menu item access set following flag*/
-        if(!this.userData.menuAccessMap.frmSrPCodeStatus){
-            this.gridCanEdit = false;
-            this.warningMessage = "You are not authorized to access QIC Codes";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "E"){
-            this.gridCanEdit = true;
-        } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
-            this.gridCanEdit = false;
-        }
-        
+        // if(!this.userData.menuAccessMap.frmSrPCodeStatus){
+        //     this.gridCanEdit = false;
+        //     this.warningMessage = "You are not authorized to access QIC Codes";
+        //     this.$state.go('error', { data: this.warningMessage });
+        // } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "E"){
+        //     this.gridCanEdit = true;
+        // } else if(this.userData.menuAccessMap.frmSrPCodeStatus.accessType == "V"){
+        //     this.gridCanEdit = false;
+        // }
+        this.gridCanEdit = true;
         this.loadQICCodeList();
     }
 

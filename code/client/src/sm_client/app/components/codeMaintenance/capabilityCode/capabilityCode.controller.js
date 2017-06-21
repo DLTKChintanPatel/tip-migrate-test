@@ -15,7 +15,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.gridConfig = this.getGridConfig();
 
         /*Based on menu item access set following flag*/
-        if(this.userData.menuAccessMap.frmSrPCodeStatus){
+        if(!this.userData.menuAccessMap.frmSrPCodeStatus){
             this.gridCanEdit = false;
             this.warningMessage = "You are not authorized to access Capability Codes";
             this.$state.go('error', { data: this.warningMessage });
