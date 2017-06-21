@@ -376,6 +376,10 @@ public class InspectionService {
                             } else if ("Y".equals(ipCriteriaIntfc.getFrequencyType())) {
                                 periodDate = currentDate.plusYears(ipCriteriaIntfc.getFrequency());
                             }
+                            if(periodDate != null){
+                                Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
+                                ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+                            }
                         } else if ("Q".equals(ipCriteriaIntfc.getPeriodType())) {
                             if ("P".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(ipRecord.getLotQty());
@@ -397,8 +401,6 @@ public class InspectionService {
                             }
                         }
                         ipCriteriaIntfc.setQuantityCount(quantityCount);
-                        Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
-                        ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
 
                         if (isHistorical) {
                             IpCriteriaHist ipCriteriaHist = new IpCriteriaHist();
@@ -1101,7 +1103,7 @@ public class InspectionService {
                 loadThisCrit = false;
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (isNull(ipCriteria.getDateExpires()) || (!isNull(ipCriteria.getDateExpires()) && ipCriteria.getDateExpires().before(currentDBDate))))) {
-                loadThisCrit = false;
+                loadThisCrit = false; 
             }
             if (("E".equals(ipCriteria.getPeriodType()) && (qtyCompare == 1) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == 1))) {
                 loadThisCrit = false;
