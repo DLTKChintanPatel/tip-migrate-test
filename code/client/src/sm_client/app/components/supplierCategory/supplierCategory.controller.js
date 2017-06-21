@@ -94,12 +94,12 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsGridContainer = 'poGridContainer';
 
         
-        this.recDeliveryGridCanEdit = true;
-        this.poScaleGridCanEdit = true;
+        this.recDeliveryGridCanEdit = this.gridCanEdit;
+        this.poScaleGridCanEdit = this.gridCanEdit;
         this.historyGridCanEdit = false;
-        this.categoryListgridCanEdit = true;
-        this.qicWeightsGridCanEdit = true;
-        this.ncScaleGridCanEdit = true;
+        this.categoryListgridCanEdit = this.gridCanEdit;
+        this.qicWeightsGridCanEdit = this.gridCanEdit;
+        this.ncScaleGridCanEdit = this.gridCanEdit;
         
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
@@ -179,7 +179,7 @@ class SupplierCategoryController extends ComponentController {
         this.loadListGrid();
 
         this.commentAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: this.isSrSetupReadOnly,
             moduleType: "SR",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
@@ -528,7 +528,7 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDateMRP = this.srCategorySpecificData.supplierCategory.usePoDateMRP;
         this.poNullDateOntime = this.srCategorySpecificData.supplierCategory.poNullDateOntime;
         //Qualitative
-        this.qualitativeQicCode = this.srCategorySpecificData.srQicWeights;
+        this.qualitativeQicCode = this.srCategorySpecificData.srQicCodes;
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
     }
 
