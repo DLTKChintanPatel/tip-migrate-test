@@ -92,6 +92,7 @@ CATEGORY_NOT_FOUND = Unable to find existing Supplier category.
 INVALID_CATEGORY_SETUP_WEIGHTS  = Supplier category setup is invalid. Make sure that all weights total to zero. 
 INVALID_SKIP_LOT_PARAMS = Unable to set or reset supplier in category for use with skip lot due to incomplete skip lot parameters which are required.
 CAN_NOT_DELETE_SR_CATEGORY = Unable to delete the supplier category. It is currently being used in supplier master.
+CONFIRM_SKIPLOT_PROCESSING = Do you want all current Supplier - Part Number combinations approved for Skip Lot to remain approved and to be added to the Supplier PN Certifications tab?
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
