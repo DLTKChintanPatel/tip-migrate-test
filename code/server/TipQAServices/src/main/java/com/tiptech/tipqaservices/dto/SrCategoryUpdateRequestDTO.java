@@ -38,6 +38,7 @@ public class SrCategoryUpdateRequestDTO {
     private Long certCreditPercnt;      //Percentage
     private String bidcalcUseRate;  //Use Rating of
     private String useInSkipLot;
+    private boolean updatePnCert;
     private boolean setResetCategoryForSkipLot;
     private String setOrResetFlag;
     private Long skipLotRequiredRating;
@@ -126,6 +127,14 @@ public class SrCategoryUpdateRequestDTO {
     private Long commentsMtsn;
     private String commentsText;
     private Long attachmentGrp;
+
+    public boolean isUpdatePnCert() {
+        return updatePnCert;
+    }
+
+    public void setUpdatePnCert(boolean updatePnCert) {
+        this.updatePnCert = updatePnCert;
+    }
 
     public String getBusinessUnit() {
         return businessUnit;

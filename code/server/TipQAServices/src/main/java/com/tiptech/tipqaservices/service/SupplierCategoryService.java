@@ -223,7 +223,7 @@ public class SupplierCategoryService {
                 boolean userTurnedSkipLotOn = ("F".equalsIgnoreCase(useInSkipLotOldValue) || "".equals(useInSkipLotOldValue)) && "T".equalsIgnoreCase(srCategory.getUseInSkipLot());
                 boolean userTurnedSkipLotOff = ("T".equalsIgnoreCase(useInSkipLotOldValue) || "".equals(useInSkipLotOldValue)) && "F".equalsIgnoreCase(srCategory.getUseInSkipLot());
                 
-                if(userTurnedSkipLotOn) {
+                if(userTurnedSkipLotOn && request.isUpdatePnCert()) {
                     srSetupDao.updatePnCertSrSetup(srCategory.getSrCategory(), srCategory.getBusinessUnit());
                 } else 
                 if(userTurnedSkipLotOff) {
