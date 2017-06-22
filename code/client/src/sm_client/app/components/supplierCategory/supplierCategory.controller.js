@@ -18,7 +18,7 @@ class SupplierCategoryController extends ComponentController {
         if(!this.userData.menuAccessMap.frmSrSetup){
             this.gridCanEdit = false;
             this.isSrSetupReadOnly =  true;
-            this.warningMessage = "You are not authorized to access SR Setup";
+            this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { data: this.warningMessage });
         } else if(this.userData.menuAccessMap.frmSrSetup.accessType == "E"){
             this.gridCanEdit = true;
@@ -34,57 +34,60 @@ class SupplierCategoryController extends ComponentController {
             this.vari = this.dataService.returnLanguage();
         });
         this.activeOrCalenderMonths = {
-            "A":"Active",
-            "C":"Calender",
+            "A":this.vari[0].ACTIVE,
+            "C":this.vari[0].CALENDER,
         };
         this.certValue = {
-            "S":"Supplier Master",
-            "P":"Part Number",
-            "B":"Both"
+            "S":this.vari[0].SUPPLIER_MASTER,
+            "P":this.vari[0].PART_NUMBER,
+            "B":this.vari[0].BOTH
         };
-        this.RateMethod = ["Window", "Scale"];
+        this.RateMethod = {
+            "Window": this.vari[0].WINDOW,
+             "Scale": this.vari[0].SCALE
+            };
         this.partNumberValidations = ["L", "V"];
         this.capabilityValidations = ["O","L","V"];
         this.supplierTypeValidations = ["O","L","V","N"];
         this.commodityCodeValidations = ["O","L","V","N"];
         this.ratingOptions = {
-            "O3":"Overall 3 Month",
-            "O6":"Overall 6 Month",
-            "O03":"Overall 3 Month",
-            "O06":"Overall 6 Month",
-            "O12":"Overall 12 Month",
-            "Q03":"Quality 3 Month",
-            "Q6":"Quality 6 Month",
-            "Q12":"Quality 12 Month",
-            "D03":"Delivery 3 Month",
-            "D06":"Delivery 6 Month",
-            "D12":"Delivery 12 Month"
+            "O3": this.vari[0].OVERALL_3_MONTH,
+            "O6": this.vari[0].OVERALL_6_MONTH,
+            "O03":this.vari[0].OVERALL_3_MONTH,
+            "O06":this.vari[0].OVERALL_6_MONTH,
+            "O12":this.vari[0].OVERALL_12_MONTH,
+            "Q03":this.vari[0].QUALITY_3_MONTH,
+            "Q6": this.vari[0].QUALITY_6_MONTH,
+            "Q12":this.vari[0].QUALITY_12_MONTH,
+            "D03":this.vari[0].DELIVERY_3_MONTH,
+            "D06":this.vari[0].DELIVERY_6_MONTH,
+            "D12":this.vari[0].DELIVERY_12_MONTH
         }
         this.SkipLotRatingOptions = {
-            "O03":"Overall 3 Month",
-            "O06":"Overall 6 Month",
-            "O12":"Overall 12 Month",
-            "Q03":"Quality 3 Month",
-            "Q06":"Quality 6 Month",
-            "Q12":"Quality 12 Month",
-            "D03":"Delivery 3 Month",
-            "D06":"Delivery 6 Month",
-            "D12":"Delivery 12 Month"
+            "O03":this.vari[0].OVERALL_3_MONTH,
+            "O06":this.vari[0].OVERALL_6_MONTH ,
+            "O12":this.vari[0].OVERALL_12_MONTH,
+            "Q03":this.vari[0].QUALITY_3_MONTH,
+            "Q06":this.vari[0].QUALITY_6_MONTH,
+            "Q12":this.vari[0].QUALITY_12_MONTH,
+            "D03":this.vari[0].DELIVERY_3_MONTH,
+            "D06":this.vari[0].DELIVERY_6_MONTH,
+            "D12":this.vari[0].DELIVERY_12_MONTH
         } 
 
         this.alertUseRateOptions = {
-            "O01":"Overall 1 Month",
-            "O03":"Overall 3 Month",
-            "O06":"Overall 6 Month",
-            "O12":"Overall 12 Month",
-            "Q01":"Quality 1 Month",
-            "Q03":"Quality 3 Month",
-            "Q06":"Quality 6 Month",
-            "Q12":"Quality 12 Month",
-            "D01":"Delivery 1 Month",
-            "D03":"Delivery 3 Month",
-            "D06":"Delivery 6 Month",
-            "D12":"Delivery 12 Month"
+            "O01":this.vari[0].OVERALL_1_MONTH,
+            "O03":this.vari[0].OVERALL_3_MONTH,
+            "O06":this.vari[0].OVERALL_6_MONTH,
+            "O12":this.vari[0].OVERALL_12_MONTH,
+            "Q01":this.vari[0].QUALITY_1_MONTH,
+            "Q03":this.vari[0].QUALITY_3_MONTH,
+            "Q06":this.vari[0].QUALITY_6_MONTH,
+            "Q12":this.vari[0].QUALITY_12_MONTH,
+            "D01":this.vari[0].DELIVERY_1_MONTH,
+            "D03":this.vari[0].DELIVERY_3_MONTH,
+            "D06":this.vari[0].DELIVERY_6_MONTH,
+            "D12":this.vari[0].DELIVERY_12_MONTH
         }
         this.ncScaleGridContainer = 'ncScaleGridContainer';
         this.categoryListGridContainer = 'categoryListGridContainer';
