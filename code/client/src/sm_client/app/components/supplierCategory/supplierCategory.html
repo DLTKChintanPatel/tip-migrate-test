@@ -255,7 +255,7 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select  ng-options="rate for rate in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
