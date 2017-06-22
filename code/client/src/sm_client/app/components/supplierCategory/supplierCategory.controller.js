@@ -103,7 +103,8 @@ class SupplierCategoryController extends ComponentController {
         
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
-            if (self.ncScaleData && self.ncScaleData.length > 0) {
+            var rowOptions = options.validator.element().parent().data('options');
+            if (rowOptions.inserted && self.ncScaleData && self.ncScaleData.length > 0) {
                 let dupCount = self.ncScaleData.filter((el) => {
                     return el.ncDisposition == options.value;
                 });
@@ -117,7 +118,8 @@ class SupplierCategoryController extends ComponentController {
             else { return true; }
         }
         this.checkForDupInRecScale = (options) => {
-            if (self.recDeliveryScaleData && self.recDeliveryScaleData.length > 0) {
+            var rowOptions = options.validator.element().parent().data('options');
+            if (rowOptions.inserted && self.recDeliveryScaleData && self.recDeliveryScaleData.length > 0) {
                 let dupCount = self.recDeliveryScaleData.filter((el) => {
                     return el.daysEarlyLate == options.value;
                 });
@@ -131,7 +133,8 @@ class SupplierCategoryController extends ComponentController {
             else { return true; }
         }
         this.checkForDupInQicWeights = (options) => {
-            if (self.qicWeightsData && self.qicWeightsData.length > 0) {
+            var rowOptions = options.validator.element().parent().data('options');
+            if (rowOptions.inserted && self.qicWeightsData && self.qicWeightsData.length > 0) {
                 let dupCount = self.qicWeightsData.filter((el) => {
                     return el.qicCode == options.value;
                 });
@@ -145,7 +148,8 @@ class SupplierCategoryController extends ComponentController {
             else { return true; }
         }
         this.checkForDupInPoScale = (options) => {
-            if (self.poDeliveryScaleData && self.poDeliveryScaleData.length > 0) {
+            var rowOptions = options.validator.element().parent().data('options');
+            if (rowOptions.inserted && self.poDeliveryScaleData && self.poDeliveryScaleData.length > 0) {
                 let dupCount = self.poDeliveryScaleData.filter((el) => {
                     return el.daysEarlyLate == options.value;
                 });
@@ -168,7 +172,7 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         this.srCategorySpecificData = {};
-        this.isCategoryCreating = false;
+        // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
         this.isRecScaleUpdating = false;
@@ -292,6 +296,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
+            this.isCategoryCreating = true;
             this.emptyCategoryInfo();
             openTab(event, 'general')
         }
@@ -319,6 +324,8 @@ class SupplierCategoryController extends ComponentController {
     }
 
     getSrCategoryData(categoryInfo){
+            this.isCategoryCreating = false;
+            this.isCategoryUpdating = false;
             let params ={
                 loginId :this.userData.loginId,
                 businessUnit:this.userData.businessUnit,
@@ -353,6 +360,7 @@ class SupplierCategoryController extends ComponentController {
         this.certCreditPercnt = this.srCategorySpecificData.supplierCategory.certCreditPercnt;
         this.bidcalcUseRate = this.srCategorySpecificData.supplierCategory.bidcalcUseRate;
         this.useInSkipLot = this.srCategorySpecificData.supplierCategory.useInSkipLot;
+        this.useInSkipLotOriginal = this.srCategorySpecificData.supplierCategory.useInSkipLot;
         this.setResetCategoryForSkipLot = this.srCategorySpecificData.supplierCategory.setResetCategoryForSkipLot;
         this.setOrResetFlag = this.srCategorySpecificData.supplierCategory.setOrResetFlag;
         this.skipLotUseRating = this.srCategorySpecificData.supplierCategory.skipLotUseRating;
@@ -450,9 +458,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     emptyCategoryInfo(){
-
         // grids
-        
         this.historyGridData =[];
         this.qicWeightsData=[];
         this.poDeliveryScaleData = [];
@@ -470,22 +476,22 @@ class SupplierCategoryController extends ComponentController {
         this.certCreditAmount = "";
         this.certCreditPercnt = "";
         this.bidcalcUseRate = "";
-        this.useInSkipLot = "";
+        this.useInSkipLot = "F";
         this.setResetCategoryForSkipLot = "";
         this.setOrResetFlag = "";
         this.skipLotUseRating = "";
         this.skipFrequency = "";
         this.qualLotsReq = "";
         this.overrideDays = "";
-        this.lowRatingDisableSkipLot = "";
-        this.lowRatingResetQualLots = "";
+        this.lowRatingDisableSkipLot = "F";
+        this.lowRatingResetQualLots = "F";
 
 
         // caTab
         this.caPoints = "";
         this.caLatePoints = "";
         this.caLateFlwPnts = "";
-        this.includeLateTasks = "";
+        this.includeLateTasks = "F";
 
         //Receiving
         
@@ -497,20 +503,20 @@ class SupplierCategoryController extends ComponentController {
         this.riDelivLots = "";
         this.earlyShipDays = "";
         this.lateShipDays = "";
-        this.useRecDateScheduled = "";
-        this.useRecDatePromised = "";
-        this.useRecDateMRP = "";
+        this.useRecDateScheduled = "F";
+        this.useRecDatePromised = "F";
+        this.useRecDateMRP = "F";
         this.nullDateOntime = "";
 
         //Nonconformance
         this.ncWeightPieces = "";
         this.ncWeightLots = "";
-        this.useNcScales = "";
+        this.useNcScales = "F";
 
         //Comments
         this.comment = "";
-        this.commentAttachSettings.attachmentGrp = "";
-        this.commentsMtsn = "";
+        this.commentAttachSettings.attachmentGrp = 0;
+        this.commentsMtsn = 0;
 
         // blendedRating
         this.receivingDeliveryWeight = "";
@@ -550,10 +556,12 @@ class SupplierCategoryController extends ComponentController {
         this.poDelivLots = "";
         this.poEarlyShipDays = "";
         this.poLateShipDays = "";
-        this.usePoDateScheduled = "";
-        this.usePoDatePromised = "";
-        this.usePoDateMRP = "";
-        this.poNullDateOntime = "";
+        this.usePoDateScheduled = "F";
+        this.usePoDatePromised = "F";
+        this.usePoDateMRP = "F";
+        this.poNullDateOntime = "F";
+
+        this.setDefaultValues();
     }
 
     getReceivingScaleFactorsGridConfig(scope){
@@ -580,7 +588,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory = this.srCategory;
+            e.data.srCategory = angular.uppercase(this.srCategory);
         }
         receivingGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -615,7 +623,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory = this.srCategory;
+            e.data.srCategory = angular.uppercase(this.srCategory);
         }
         poGridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
@@ -735,7 +743,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onInitNewRow', e);
             e.component.columnOption("qicCode", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
-            e.data.srCategory = this.srCategory;
+            e.data.srCategory = angular.uppercase(this.srCategory);
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -789,14 +797,29 @@ class SupplierCategoryController extends ComponentController {
         });;
     }
 
+    donotUpdatePnCert(){
+        this.updatePnCert = false;
+        this.saveSrCategory();
+    }
+
+    validateAndSaveSrCategory(){
+        if(this.useInSkipLot == "T" && (this.useInSkipLotOriginal == "F" || !this.useInSkipLotOriginal)){
+            this.updatePnCert = true;
+            this.updatePnCertWarning = this.vari[0].CONFIRM_SKIPLOT_PROCESSING;
+            angular.element('#updatePnCertWarning').modal('show');
+        }else{
+            this.saveSrCategory();
+        }
+    }
+
     saveSrCategory(){
-        // this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating? true : this.isCategoryUpdating;
-        this.isCategoryUpdating = this.isCategoryCreating? false : true;
+        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated? true : this.isCategoryUpdating;
+        this.isCategoryUpdating = this.isCategoryCreating? false : this.isCategoryUpdating;
         let params = {
             businessUnit:       this.userData.businessUnit,
             loginId:            this.userData.loginId,
             srCategoryRev:      this.srCategoryRevision,
-            isCategoryCreating: this.isCategoryDeleting,
+            isCategoryCreating: this.isCategoryCreating,
             isCategoryUpdating: this.isCategoryUpdating,
             isCategoryDeleting: this.isCategoryDeleting,
             isRecScaleUpdating: this.isRecScaleUpdating,
@@ -804,7 +827,7 @@ class SupplierCategoryController extends ComponentController {
             isPoScaleUpdating:  this.isPoScaleUpdating,
             isQicWeightsUpdating: this.isQicWeightsUpdating,
             isCommentsUpdating: this.commentOriginal != this.comment? true : false,
-            srCategory:         this.srCategory,
+            srCategory:         angular.uppercase(this.srCategory),
             srCategoryDesc:     this.srCategoryDescription,
             calcActiveOrCal:    this.calcActiveOrCal,
             dormantInactiveMonths: this.dormantInactiveMonths,
@@ -813,6 +836,7 @@ class SupplierCategoryController extends ComponentController {
             certCreditPercnt:   this.certCreditPercnt,
             bidcalcUseRate:     this.bidcalcUseRate,
             useInSkipLot:       this.useInSkipLot,
+            updatePnCert:       this.updatePnCert,
             setResetCategoryForSkipLot: this.setResetCategoryForSkipLot,
             setOrResetFlag:     this.setOrResetFlag,
             skipLotRequiredRating: this.skipLotRequiredRating,
@@ -887,28 +911,29 @@ class SupplierCategoryController extends ComponentController {
         
         let isValidSrCategory = this.validateSrcategorySetup();
         if (!isValidSrCategory) {
-                angular.element('#warningMess').modal('show');
-           } else {
-                this.supplierCategoryService.saveSrCategory(params).then(data =>{
-                    $log.info('saveSrCategory: ', data);
-                    if (data.message) {
-                        if(data.messageType == "INFO"){
-                            // Redirect to List screen and refresh the controller
-                            this.warningMessage = this.vari[0][data.message];
-                            angular.element('#skiplotWarningMess').modal('show'); 
-                        }else{
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
-                            angular.element('#warningMess').modal('show');                  
+            angular.element('#warningMess').modal('show');
+        } else {
+            this.supplierCategoryService.saveSrCategory(params).then(data => {
+                $log.info('saveSrCategory: ', data);
+                let message = data.message;
+                if (message) {
+                    if (data.messageType == "INFO") {
+                        // Redirect to List screen and refresh the controller
+                        this.warningMessage = this.vari[0][message];
+                        angular.element('#skiplotWarningMess').modal('show');
+                    } else {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
                         }
-                    }else{
-                        this.$state.go('app.suppliercategory',{}, { reload: 'app.suppliercategory' }); 
+                        angular.element('#warningMess').modal('show');
                     }
-                });
-            }
+                } else {
+                    this.$state.go('app.suppliercategory', {}, { reload: 'app.suppliercategory' });
+                }
+            });
+        }
     }
 
     validateSrcategorySetup() {
@@ -978,10 +1003,10 @@ class SupplierCategoryController extends ComponentController {
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
                 let params = {
-                    loginId : this.userData.loginId,
-                    businessUnit : this.userData.businessUnit,
-                    supplierCategory : this.srCategory
-}
+                    loginId: this.userData.loginId,
+                    businessUnit: this.userData.businessUnit,
+                    supplierCategory: angular.uppercase(this.srCategory)
+                }
                 this.supplierCategoryService.checkForDupplicateCategory(params).then(data =>{
                     $log.info('checkForDupplicateCategory: ', data);
                     this.dupplicateCategoryResponse = {};
@@ -994,15 +1019,16 @@ class SupplierCategoryController extends ComponentController {
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message]
                         angular.element('#dupplicateCategotyModal').modal('show'); 
                     }       
-                    else{
-                        this.setDefaultValues();
-                    }       
+                    // else{
+                    //     this.setDefaultValues();
+                    // }       
                 })
             }
         });
     }
 
     loadCategoryInfo(){
+        // this.isCategoryCreating = true;
         this.srCategorySpecificData.supplierCategory = this.dupplicateCategoryResponse.supplierCategory;
         this.srCategorySpecificData.srCategoryComment = this.dupplicateCategoryResponse.srCategoryComment;
         this.srCategorySpecificData.deliveryScale = this.dupplicateCategoryResponse.deliveryScale;
@@ -1052,6 +1078,7 @@ class SupplierCategoryController extends ComponentController {
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
         this.poDelivPieces = 100;
+        this.qualitativeTotal(this.qicWeightsData);
 }
     updateField(){
         this.isSrCategroyUpdated = true;

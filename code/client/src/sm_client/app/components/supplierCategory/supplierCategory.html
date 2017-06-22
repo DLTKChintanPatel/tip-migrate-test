@@ -740,7 +740,7 @@
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">
-                    <button class="btn btn-primary btn-md" ng-click="vm.isSrSetupReadOnly || vm.saveSrCategory(vm)" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-primary btn-md" ng-click="vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
                 </div>
             </div>
         </div>
@@ -772,7 +772,9 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -785,7 +787,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="dupplicateCategotyModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Duplicate category warning model -->
+<div class="modal" id="dupplicateCategotyModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -799,20 +802,22 @@
     </div>
 </div>
 
-<div class="modal fade" id="SrCatUpdateWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Save reminder model -->
+<div class="modal" id="SrCatUpdateWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.UpdateWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveSrCategory()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.donotUpdateSrCat()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Skiplot update failed warning model -->
 <div class="modal" id="skiplotWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -822,6 +827,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.acceptSkiplotWarning()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm UpdatePnCertSrSetup on skiplot processing model -->
+<div class="modal" id="updatePnCertWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.updatePnCertWarning}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveSrCategory()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.donotUpdatePnCert()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
+           </div>
         </div>
     </div>
 </div>
