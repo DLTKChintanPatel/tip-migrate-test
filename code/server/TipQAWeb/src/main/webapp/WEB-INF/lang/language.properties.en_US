@@ -403,6 +403,13 @@ SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine you
 LOGIN_EXPIRED_RELOGIN= Your login session has expired.
 
 #SRCAT General screen
+ACTIVE = Active
+CALENDER = Calender
+SUPPLIER_MASTER = Supplier Master
+PART_NUMBER = Part Number
+BOTH = Both
+WINDOW = Window
+SCALE = Scale
 SCALE_FACTOR = Scale Factor
 USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
 COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
@@ -422,6 +429,11 @@ OVERALL_12_MONTH = Overall 12 Month
 QUALITY_3_MONTH = Quality 3 Month
 QUALITY_6_MONTH = Quality 6 Month
 QUALITY_12_MONTH = Quality 12 Month
+DELIVERY_3_MONTH = Delivery 3 Month
+DELIVERY_6_MONTH = Delivery 6 Month
+DELIVERY_12_MONTH = Delivery 12 Month
+OVERALL_1_MONTH = Overall 1 Month
+QUALITY_1_MONTH = Quality 1 Month
 SKIP_LOT_MANAGEMENT = Skip Lot Management
 CATEGORY_USED_IN_SKIP_LOT_PROCESSING = Category used in Skip Lot Processing
 SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
@@ -560,6 +572,8 @@ BLENDING_RATING_OVERALL_WARNING_MESSAGE = Blending Rating Overall settings total
 PO_DELIVERY_WEIGHTS_WARNING_MESSAGE = PO Delivery weights total should be 100
 QUALITATIVE_WEIGHTS_WARNING_MESSAGE = Qualitative weights total to 100
 SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do you want to save?
+NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
+
 
 
 
