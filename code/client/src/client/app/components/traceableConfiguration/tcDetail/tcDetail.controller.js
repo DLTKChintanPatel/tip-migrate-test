@@ -1175,9 +1175,11 @@ class TcDetailController extends TraceableConfigurationController {
                 element.missingCol = (element.traceBySerialNumber == 'T' && element.llSerialNumber === null) ||
                                     (element.traceByLotCode == "T" && element.lotCode === null ) ||
                                     (element.traceByHeatCode == 'T' && element.heatCode === null);
-                                
-                if (element.llComponentBomConfigId === null || (this.businessUnitObject.usePickListCreateConfig == 'F' && this.businessUnitObject.referentialTraceability == 'F')){
+                if(element.llComponentBomConfigId === null){
                     element.llComponentBomConfigId = 0;
+                    $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
+                }
+                if (element.llComponentBomConfigId == 0 || (this.businessUnitObject.usePickListCreateConfig == 'F' && this.businessUnitObject.referentialTraceability == 'F')){
                     $log.warn('getTcDropdownListsByRow():no componetBomConfigId');
                 }
                 else{                         
