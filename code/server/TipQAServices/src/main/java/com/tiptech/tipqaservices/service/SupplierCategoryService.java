@@ -256,7 +256,7 @@ public class SupplierCategoryService {
         List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;
         List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQicWeights() : null;
         Map<String, Long> oldWeights = new HashMap<>();
-        if(!srQciWeights.isEmpty()){
+        if(srQciWeights != null && !srQciWeights.isEmpty()){
             List<SrQicWeights> oldSrQicWeights = new ArrayList<>();
             oldSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
             for(SrQicWeights scale : oldSrQicWeights){
@@ -274,7 +274,7 @@ public class SupplierCategoryService {
         * Every change in qualitative tab of Supplier category setup should reflect 
         * in all supplier master record associated to that category.
        **/
-        if(!srQciWeights.isEmpty() && isSuccess){
+        if(request.isIsQicWeightsUpdating() && isSuccess){
             List<SrQicWeights> newSrQicWeights = new ArrayList<>();
             newSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
             Map<String, Long> newWeights = new HashMap<>();
