@@ -185,15 +185,11 @@ public class WorkOrderCompleteService {
             }
         }
 
-        // Check for Routed Operations do not have full Order Quantity completed
-        if(isNull(gBusinessUnit.getPrvntWoCloseRoutedQty())){
-            throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
-        }            
+        // Check for Routed Operations do not have full Order Quantity completed           
         if(isNull(gItemMaster.getPrvntWoCloseRoutedQty())){
             throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
         }            
-        if ((gBusinessUnit.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && 
-                (gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && 
+        if ((gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG)) && 
                 (routeRev > 0)) {
             logger.debug("WO NUM : "+workOrderCompleteRequest.getOrderNum() +", BUSINESS UNIT : "+workOrderCompleteRequest.getBusinessUnit() +", ROUTE_REV : "+routeRev);
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
@@ -218,10 +214,13 @@ public class WorkOrderCompleteService {
                     orderQtyIPAccept = orderQtyIPAccept.add(ipRecord.getQtyAccepted());
                     orderQtyIPScrap = orderQtyIPScrap.add(ipRecord.getQtyScrap());
                 }
-                if ((orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
-                    workOrderCompleteResponse.setCanClose("N");
-                    workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
-                    break;
+                String tempLaunchtType = gWorkOrderOperationSteps.getLaunchExternalType();
+                if ( !tempLaunchtType.equals("N")) {              
+                    if ((orderQtySN.longValue() + orderQtySNScrapped.longValue() + orderQtyIP.longValue() + orderQtyIPAccept.longValue() + orderQtyIPScrap.longValue()) < orderQty.longValue()) {
+                        workOrderCompleteResponse.setCanClose("N");
+                        workOrderCompleteResponse.getResults().add("The Work Order's Total Order Quantity " + orderQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");
+                        break;
+                    }
                 }
             }
         }

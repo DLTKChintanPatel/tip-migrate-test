@@ -1412,7 +1412,9 @@ public class InspectionService {
                     ((ipRecord.getStepOrder() != null) ? Math.toIntExact(ipRecord.getStepOrder()) : 0),
                     ((ipRecord.getStepOrderSub() != null) ? Math.toIntExact(ipRecord.getStepOrderSub()) : 0),
                     ((!("T".equals(ipRecord.getReinspect()))) && (ipRecord.getQtyAccepted() != null)),
-                    ipRecord.getQtyAccepted()); //In Proficy's case, we are sending accepted quantity alone
+                    ipRecord.getQtyAccepted(),
+                    saveInspectionRowRequestDTO.getWhoModified(),
+                    currentDBDate); //In Proficy's case, we are sending accepted quantity alone
             
             logger.log(Level.DEBUG, "saveInspectionRow UpdateIpTransact");
             for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {

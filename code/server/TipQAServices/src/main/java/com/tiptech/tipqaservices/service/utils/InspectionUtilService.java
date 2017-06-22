@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,7 @@ public class InspectionUtilService {
             int stepOrder, 
             int subStepOrder, 
             boolean updateQty,
-            BigDecimal inspectionQty) throws Exception {
+            BigDecimal inspectionQty, String whoModified, Date modifiedDate) throws Exception {
         
         if (StringHelper.isNullorEmpty(workOrder)
                 || StringHelper.isNullorEmpty(businessUnit)
@@ -52,8 +53,9 @@ public class InspectionUtilService {
                     gWorkOrders.setWorkOrderStatus("WIP");
                     workOrderDAO.saveGWorkOrders(gWorkOrders);
                 }
+                gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
+                gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
                 updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
-                
             }
         }
     }
