@@ -909,7 +909,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 });
             }
-        }
+    }
 
     validateSrcategorySetup() {
         this.warningMessage = "";
@@ -1017,26 +1017,26 @@ class SupplierCategoryController extends ComponentController {
     setDefaultValues(){
         this.srCertFromSmPn = "B";
         this.calcActiveOrCal = "A";
-        this.dormantInactiveMonths = "24";
-        this.caPoints = "5";
+        this.dormantInactiveMonths = 24;
+        this.caPoints = 5;
         this.winOrScaleDel ="Window";
-        this.earlyShipDays = "999";
-        this.lateShipDays = "3";
+        this.earlyShipDays = 999;
+        this.lateShipDays = 3;
         this.useRecDatePromised = "T";
         this.nullDateOntime ="T";
-        this.riWeightPieces = "100";
-        this.riDelivPieces = "100";
-        this.ncWeightPieces = "100";
-        this.receivingDeliveryWeight = "70";
-        this.poLineDeliveryWeight = "30";
-        this.qualitativeAnalysisWeight ="10";
-        this.finalNcRatingWeight =  "70";
-        this.qca = "20";
-        this.rriDel = "30";
-        this.poLineDeliveryWeightOverall = "10";
-        this.qualitativeAnalysisWeightOverall = "5";
-        this.finalNcRatingWeightOverall = "45";
-        this.rca = "10";
+        this.riWeightPieces = 100;
+        this.riDelivPieces = 100;
+        this.ncWeightPieces = 100;
+        this.receivingDeliveryWeight = 70;
+        this.poLineDeliveryWeight = 30;
+        this.qualitativeAnalysisWeight = 10;
+        this.finalNcRatingWeight = 70;
+        this.qca = 20;
+        this.rriDel = 30;
+        this.poLineDeliveryWeightOverall = 10;
+        this.qualitativeAnalysisWeightOverall = 5;
+        this.finalNcRatingWeightOverall = 45;
+        this.rca = 10;
         this.pnValidate = "L";
         this.capabilityValidate = "O";
         this.vendorTypeValidate = "O";
@@ -1044,14 +1044,14 @@ class SupplierCategoryController extends ComponentController {
         this.partStatusEffectiveFrom = "T";
         this.partStatusEffectiveTo = "T";
         this.alertUseRate = "Q01";
-        this.gblDlvrPrfmTrgt = "95";
-        this.gblQltyPrfmTrgt = "98";
+        this.gblDlvrPrfmTrgt = 95;
+        this.gblQltyPrfmTrgt = 98;
         this.poRateMethod = "Window";
-        this.poEarlyShipDays = "999";
-        this.poLateShipDays = "3";
+        this.poEarlyShipDays = 999;
+        this.poLateShipDays = 3;
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
-        this.poDelivPieces = "100";
+        this.poDelivPieces = 100;
 }
     updateField(){
         this.isSrCategroyUpdated = true;
