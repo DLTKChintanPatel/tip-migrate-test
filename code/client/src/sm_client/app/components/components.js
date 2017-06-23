@@ -5,6 +5,7 @@ import './woList/woList';
 import './auditprocess/auditprocess'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
+import './correctiveAction/correctiveAction'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -15,6 +16,7 @@ export default angular.module('app.components', [
     'woList',
     "app.suppliercategory",
     'app.codemaintenance',
+    'app.correctiveaction',
     'ui.bootstrap',
     error.name
     ])
