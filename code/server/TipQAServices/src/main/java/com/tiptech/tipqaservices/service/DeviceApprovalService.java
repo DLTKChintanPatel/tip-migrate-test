@@ -491,6 +491,7 @@ public class DeviceApprovalService {
         if (isNull(snUpperLevel)){
             throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
         }
+        
         logger.debug("Received the SN Upper Level Object to check for open Non conformances : " + snUpperLevel);
         List<String> resultList = new ArrayList();
         StringBuilder sbMsg = new StringBuilder(200);
@@ -547,13 +548,19 @@ public class DeviceApprovalService {
                 sbMsg.append(getIndent(indentLevel));
                 sbMsg.append("  -  NC: ").append(denull(nonconform.getNcnumber()));
                 sbMsg.append("  Status: ").append(denull(nonconform.getNcStatus()));
-                sbMsg.append("  Operation Code: ").append(denull(nonconform.getOperationCode()));
-                sbMsg.append("  Step Order: ");
+                if(nonconform.getNcReceiverNumber() != null){
+                    sbMsg.append("  Receiver Number: ").append(denull(nonconform.getNcReceiverNumber()));
+                }
+                if(nonconform.getOperationCode() != null){
+                    sbMsg.append("  Operation Code: ").append(denull(nonconform.getOperationCode()));
+                }
+                
                 if (nonconform.getStepOrder() != null) {
+                    sbMsg.append("  Step Order: ");
                     sbMsg.append(String.valueOf(nonconform.getStepOrder()));
                 }
-                sbMsg.append("  Sub Step Order: ");
                 if (nonconform.getStepOrderSub() != null) {
+                    sbMsg.append("  Sub Step Order: ");
                     sbMsg.append(String.valueOf(nonconform.getStepOrderSub()));
                 }
                 sbMsg.append("  Non_unique Traceability: ").append(denull(nonconform.getNcOpenNotUnique()));

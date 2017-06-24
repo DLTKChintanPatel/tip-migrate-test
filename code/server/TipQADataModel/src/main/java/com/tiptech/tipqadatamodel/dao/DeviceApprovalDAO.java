@@ -117,7 +117,7 @@ public class DeviceApprovalDAO {
         sql.append(" (select AUTO_ALLOCATE_SN_AT_WCL from NC_TYPE_HIST nth ");
         sql.append("  where nth.TYPE_CODE = n.NC_TYPE ");
         sql.append("  and nth.TYPE_REV = n.NC_TYPE_REV ");
-        sql.append("  and nth.BUSINESS_UNIT = n.BUSINESS_UNIT) as AUTO_ALLOCATE_SN_AT_WCL ");
+        sql.append("  and nth.BUSINESS_UNIT = n.BUSINESS_UNIT) as AUTO_ALLOCATE_SN_AT_WCL, nc_rec_num ");
         sql.append(" from nonconform n ");
         sql.append(" where (business_unit = :BUSINESS_UNIT) ");
         sql.append(" and (nc_status <> :NC_STATUS) ");
