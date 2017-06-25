@@ -27,8 +27,10 @@ import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
@@ -631,6 +633,33 @@ public class SnProcService {
         }
 
     }
+    
+    public BigDecimal quantityToAddOrRemove(String workOrder, String operation, Long stepOrder, Long stepOrderSub, List<String> serialNumList, String businessUnit, Boolean isPass) throws Exception{
+        
+            BigDecimal quantityToUpdate = new BigDecimal(BigInteger.ZERO);
+            
+            for(String serialNum: serialNumList){
+                 
+                SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHist(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
+                if(snTransHist != null){
+                    if(isPass && snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        quantityToUpdate.add(BigDecimal.ONE);
+                    }else if(isPass && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                        quantityToUpdate.add(BigDecimal.ONE);
+                    }else if(isPass && snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        quantityToUpdate.add(BigDecimal.ZERO);
+                    }
+                    else if(!isPass && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        quantityToUpdate.subtract(BigDecimal.ONE);
+                    }
+                }
+            }
+            
+            return quantityToUpdate;
+
+    }
+    
+    
     
     public long getNextFailureSn(String businessUnit){
         return snProcDAO.getNextFailureSn(businessUnit);

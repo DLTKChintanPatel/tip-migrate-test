@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -28,6 +29,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -197,6 +199,27 @@ public class SnProcDAO extends BaseDAO {
         }        
         
         return response;
+    }
+    
+    public SnTransHist getRecentSNTransactionFromHist(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit) throws Exception{
+         Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("operation", operation));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        cr.add(Restrictions.eq("serialnum", serialNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("dateModified"));
+
+        List<SnTransHist> snTransHist = cr.list();
+        
+        if(!snTransHist.isEmpty()){
+            return snTransHist.get(0);
+        }
+        else{
+            return null;
+        }
     }
     
     public List<OperationStepDTO> getNextOperations(SnProcRequestDTO aRequest, String overrideWorkOrder) {
