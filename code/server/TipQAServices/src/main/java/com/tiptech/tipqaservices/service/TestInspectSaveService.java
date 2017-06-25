@@ -93,6 +93,17 @@ public class TestInspectSaveService {
 //            return responseDTO;
 //        }
 
+        //Calculate inspection quantity before writing into SN_TRANS_HIST table
+        BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemove(
+        requestDTO.getWorkOrder(), 
+        requestDTO.getOperationCode(), 
+        ((requestDTO.getStepOrder() != null) ? requestDTO.getStepOrder(): 0), 
+        ((requestDTO.getStepOrderSub() != null) ? requestDTO.getStepOrderSub(): 0), 
+        requestDTO.getSelectedSerials(), 
+        requestDTO.getBusinessUnit(), 
+        requestDTO.isIsPass());
+        
+        
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
         setFailChainValues(requestDTO, responseDTO, snProcDTO); 
         SnProcResponseDTO procResponse;
@@ -147,7 +158,7 @@ public class TestInspectSaveService {
 //                }
 //                doOutbound = false;
 //            }
-//        }
+//        }        
         Date currentDBDate = dateUtils.getCurrentDBDate();
         inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 

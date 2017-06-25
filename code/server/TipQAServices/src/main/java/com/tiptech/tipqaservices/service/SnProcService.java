@@ -636,30 +636,37 @@ public class SnProcService {
     
     public BigDecimal quantityToAddOrRemove(String workOrder, String operation, Long stepOrder, Long stepOrderSub, List<String> serialNumList, String businessUnit, Boolean isPass) throws Exception{
         
-            BigDecimal quantityToUpdate = new BigDecimal(BigInteger.ZERO);
-            
-            for(String serialNum: serialNumList){
-                 
-                SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHist(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
-                if(snTransHist != null){
-                    if(isPass && snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                        quantityToUpdate.add(BigDecimal.ONE);
-                    }else if(isPass && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
-                        quantityToUpdate.add(BigDecimal.ONE);
-                    }else if(isPass && snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                        quantityToUpdate.add(BigDecimal.ZERO);
+        BigDecimal quantityToUpdate = new BigDecimal(BigInteger.ZERO);
+        for(String serialNum: serialNumList){
+            SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHist(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
+            if(snTransHist != null){
+                if(isPass){
+                    if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        //When passing first inspection, increment accepted qty by 1
+                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+                    }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        //When passing re inspection which is previously passed, don't do anything
+                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                    }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                        //When passing re inspection which is previously failed, increment accepted qty by 1
+                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                     }
-                    else if(!isPass && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                        quantityToUpdate.subtract(BigDecimal.ONE);
+                } else {
+                    if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        //When failing first inspection, don't do anything
+                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                    }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                        //When failing re inspection which is previously passed, decrement accepted qty by 1
+                        quantityToUpdate = quantityToUpdate.subtract(BigDecimal.ONE);
+                    }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                        //When failing re inspection which is previously failed, don't do anything
+                        quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
                     }
                 }
             }
-            
-            return quantityToUpdate;
-
+        }
+        return quantityToUpdate;
     }
-    
-    
     
     public long getNextFailureSn(String businessUnit){
         return snProcDAO.getNextFailureSn(businessUnit);
