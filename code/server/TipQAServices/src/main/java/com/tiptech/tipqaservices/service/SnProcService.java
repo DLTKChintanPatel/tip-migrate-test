@@ -668,9 +668,8 @@ public class SnProcService {
         else{// serialized
             for(String serialNum: serialNumList){
                 SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
-                if(snTransHist != null){
                     if(isPass){
-                        if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                    if(snTransHist == null || (snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0")))){
                             //When passing first inspection, increment accepted qty by 1
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                         }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
@@ -681,7 +680,7 @@ public class SnProcService {
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                         }
                     } else {
-                        if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                    if(snTransHist == null || (snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0")))){
                             //When failing first inspection, don't do anything
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
                         }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
@@ -694,7 +693,6 @@ public class SnProcService {
                     }
                 }
             }
-        }
         return quantityToUpdate;
     }
     
