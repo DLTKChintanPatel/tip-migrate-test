@@ -159,7 +159,17 @@ public class TestInspectSaveService {
 //                doOutbound = false;
 //            }
 //        }        
-        
+        if(requestDTO.getSelectedSerials() == null || requestDTO.getSelectedSerials().isEmpty()){
+            if(inspectionQtyToAddOrRemove.equals(BigDecimal.ONE)){
+                inspectionQtyToAddOrRemove = requestDTO.getInspectionQty();
+            }
+            else if(inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO)){
+                inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+            }
+            else if(inspectionQtyToAddOrRemove.equals((BigDecimal.ZERO).subtract(BigDecimal.ONE))){
+                inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(requestDTO.getInspectionQty());
+            }
+        }
         Date currentDBDate = dateUtils.getCurrentDBDate();
         inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 
