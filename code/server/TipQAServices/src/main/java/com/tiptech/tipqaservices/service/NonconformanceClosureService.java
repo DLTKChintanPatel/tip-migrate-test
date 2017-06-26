@@ -43,6 +43,7 @@ import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
+import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -121,6 +122,9 @@ public class NonconformanceClosureService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired 
+    InspectionUtilService inspectionUtilService;
         
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         if (isNull(request)){
@@ -261,7 +265,7 @@ public class NonconformanceClosureService {
                 processingClosingIP(response, nonconformToUpdate, businessUnit, masterBusinessUnit, ncsn, loginId, canCloseIP);
             }
             if ("SN".equals(nonconformToUpdate.getModLinkFrom())){
-                processClosingSN(nonconformToUpdate, masterBusinessUnit);
+                processClosingSN(nonconformToUpdate, masterBusinessUnit, loginId);
             }
         }
         nonconformToUpdate.setLastEscLoginid("");
@@ -431,38 +435,50 @@ public class NonconformanceClosureService {
                 canCloseIP = true;
             }
         }
-//        BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
-//        BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
+        BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
+        BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
         if ("T".equals(ipInspection.getIsSerialized())){
             List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
             List<String> serialList = null;
         //Calculate inspection quantity before writing into SN_TRANS_HIST table
            for(String[] serial : affectedSerials){
-//                boolean isPass = false;
-//                serialList = new ArrayList<>();
-//                serialList.add(serial[1]);
-//                if("S".equals(serial[0])){
-//                    isPass = false;
-//                }
-//                else if("A".equals(serial[0])){
-//                    isPass = true;
-//                }
-//                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
-//                    ipInspection.getWorkOrder(), 
-//                    ipInspection.getOperationCode(), 
-//                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
-//                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
-//                    serial[1], 
-//                    businessUnit, 
-//                   isPass);
-//                
-//                if(isPass){
-//                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
-//                }
-//                else{
-//                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
-//                }
+                boolean isPass = false;
+                serialList = new ArrayList<>();
+                serialList.add(serial[1]);
+                if("S".equals(serial[0])){
+                    isPass = false;
+                }
+                else if("A".equals(serial[0])){
+                    isPass = true;
+                }
+                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    ipInspection.getWorkOrder(), 
+                    ipInspection.getOperationCode(), 
+                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
+                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
+                    serial[1], 
+                    businessUnit, 
+                   isPass);
+                
+                if(isPass){
+                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
+                }
+                else{
+                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
+                }
             }
+           
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                ipInspection.getWorkOrder(), 
+                businessUnit, 
+                ipInspection.getOperationCode(), 
+                ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0), 
+                ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
+                acceptQty,
+                rejectQty,
+                loginId,
+                currentDBDate);
            
 //         }
 //        BigDecimal inspectionQuantitiesToChange = new BigDecimal(BigInteger.ZERO);
@@ -580,7 +596,7 @@ public class NonconformanceClosureService {
         }
     }
     
-    private void processClosingSN(Nonconform nonconform, String masterBusinessUnit) throws Exception{
+    private void processClosingSN(Nonconform nonconform, String masterBusinessUnit, String loginId) throws Exception{
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
         if ("F".equals(gBusinessUnit.getActivateOutboundTestInsp())){
             return;
@@ -589,9 +605,9 @@ public class NonconformanceClosureService {
             SnTransHist snTransHist = snProcDAO.getSnTransHistWithoutFailChain(nonconform.getModLinkSn(), nonconform.getBusinessUnit());
             if (!isNull(snTransHist) && !"".equals(snTransHist.getWorkOrder())){
                 if (isNull(snTransHist.getSerialnum()) || "".equals(snTransHist.getSerialnum())) {
-                    writeNonSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit);
+                    writeNonSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit, loginId);
                 } else {
-                    writeSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit);
+                    writeSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit, loginId);
                 }   
             }
         }
@@ -637,7 +653,7 @@ public class NonconformanceClosureService {
         }
     }
     
-    private void writeSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit) throws Exception{
+    private void writeSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit , String loginId) throws Exception{
         Long ncsn = nonconform.getNcsn();
         String businessUnit = nonconform.getBusinessUnit();
         
@@ -669,6 +685,47 @@ public class NonconformanceClosureService {
             }
         }
         
+        BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
+        BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
+        for(Object[] serial : queryResponse){
+                boolean isPass = false;
+                
+                if("S".equals(serial[1])){
+                    isPass = false;
+                }
+                else if("A".equals(serial[1])){
+                    isPass = true;
+                }
+                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    nonconform.getWorkOrder(), 
+                    nonconform.getOperationCode(), 
+                    ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
+                    ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
+                    serial[1].toString(), 
+                    businessUnit, 
+                   isPass);
+                
+                if(isPass){
+                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
+                }
+                else{
+                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
+                }
+            }
+           
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                nonconform.getWorkOrder(), 
+                businessUnit, 
+                nonconform.getOperationCode(), 
+                ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0), 
+                ((nonconform.getStepOrderSub() != null) ? Math.toIntExact(nonconform.getStepOrderSub()): 0),
+                acceptQty,
+                rejectQty,
+                loginId,
+                currentDBDate);
+           
+        
         saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
         
         for (Object[] row : queryResponse){
@@ -685,7 +742,7 @@ public class NonconformanceClosureService {
         }
     }
     
-    private void  writeNonSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit) throws Exception{
+    private void  writeNonSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit, String loginId) throws Exception{
         Long ncsn = nonconform.getNcsn();
         String businessUnit = nonconform.getBusinessUnit();
         
@@ -725,6 +782,46 @@ public class NonconformanceClosureService {
                     break;
             }
         }
+        
+        BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
+        BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
+        for(Object[] serial : queryResponse){
+                boolean isPass = false;
+                
+                if("S".equals(serial[1])){
+                    isPass = false;
+                }
+                else if("A".equals(serial[1])){
+                    isPass = true;
+                }
+                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    nonconform.getWorkOrder(), 
+                    nonconform.getOperationCode(), 
+                    ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
+                    ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
+                    serial[1].toString(), 
+                    businessUnit, 
+                   isPass);
+                
+                if(isPass){
+                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
+                }
+                else{
+                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
+                }
+            }
+           
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                nonconform.getWorkOrder(), 
+                businessUnit, 
+                nonconform.getOperationCode(), 
+                ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0), 
+                ((nonconform.getStepOrderSub() != null) ? Math.toIntExact(nonconform.getStepOrderSub()): 0),
+                acceptQty,
+                rejectQty,
+                loginId,
+                currentDBDate);
         
         saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
     }
