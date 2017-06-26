@@ -649,6 +649,9 @@ public class SnProcService {
                 }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
                     //When passing re inspection which is previously failed, increment accepted qty by 1
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                            
+                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                 }
             } else {
                 if(snTransHist == null || (snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0")))){
@@ -659,6 +662,9 @@ public class SnProcService {
                     quantityToUpdate = quantityToUpdate.subtract(BigDecimal.ONE);
                 }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
                     //When failing re inspection which is previously failed, don't do anything
+                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                            //When failing re inspection which is previously failed, don't do anything
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
                 }
             }
@@ -676,6 +682,9 @@ public class SnProcService {
                         }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
                             //When passing re inspection which is previously failed, increment accepted qty by 1
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+                        }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                            
+                            quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                         }
                     } else {
                     if(snTransHist == null || (snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0")))){
@@ -685,6 +694,9 @@ public class SnProcService {
                             //When failing re inspection which is previously passed, decrement accepted qty by 1
                             quantityToUpdate = quantityToUpdate.subtract(BigDecimal.ONE);
                         }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                            //When failing re inspection which is previously failed, don't do anything
+                            quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+                        }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
                             //When failing re inspection which is previously failed, don't do anything
                             quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
                         }
