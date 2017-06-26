@@ -431,30 +431,32 @@ public class NonconformanceClosureService {
                 canCloseIP = true;
             }
         }
-        
+//        BigDecimal acceptQty = new 
         if ("T".equals(ipInspection.getIsSerialized())){
             List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
-//            List<String> serialList = null;
-//        //Calculate inspection quantity before writing into SN_TRANS_HIST table
-//            for(String[] serial : affectedSerials){
-//                boolean isPass = false;
-//                serialList = new ArrayList<>();
-//                serialList.add(serial[1]);
-//                if("S".equals(serial[0])){
-//                    isPass = false;
-//                }
-//                else if("A".equals(serial[0])){
-//                    isPass = true;
-//                }
-//                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemove(
-//                    ipInspection.getWorkOrder(), 
-//                    ipInspection.getOperationCode(), 
-//                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
-//                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
-//                    serialList, 
-//                    businessUnit, 
-//                    isPass);
-//            }
+            List<String> serialList = null;
+        //Calculate inspection quantity before writing into SN_TRANS_HIST table
+           for(String[] serial : affectedSerials){
+                boolean isPass = false;
+                serialList = new ArrayList<>();
+                serialList.add(serial[1]);
+                if("S".equals(serial[0])){
+                    isPass = false;
+                }
+                else if("A".equals(serial[0])){
+                    isPass = true;
+                }
+                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    ipInspection.getWorkOrder(), 
+                    ipInspection.getOperationCode(), 
+                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
+                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
+                    serial[1], 
+                    businessUnit, 
+                   isPass);
+                
+                if(isPass){}
+            }
 //         }
 //        BigDecimal inspectionQuantitiesToChange = new BigDecimal(BigInteger.ZERO);
         
