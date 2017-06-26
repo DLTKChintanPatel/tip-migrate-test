@@ -66,14 +66,14 @@ public class InspectionUtilService {
             BigDecimal orderQty, 
             GWorkOrderOperationSteps gWorkOrderOperationSteps) {
         
-        if (updateQty) {
+//        if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
                 gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
             } else {
                 gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
             }
-        }
+//        }
         boolean isStatusUpdated = false;
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
@@ -81,7 +81,7 @@ public class InspectionUtilService {
             isStatusUpdated = true;
         }
 
-        if (updateQty || isStatusUpdated) {
+        if (isStatusUpdated) {
             workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
         }
 

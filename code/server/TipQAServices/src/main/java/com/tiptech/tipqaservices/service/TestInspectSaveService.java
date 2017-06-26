@@ -159,6 +159,7 @@ public class TestInspectSaveService {
 //                doOutbound = false;
 //            }
 //        }        
+        requestDTO.setInspectionQty(inspectionQtyToAddOrRemove);
         Date currentDBDate = dateUtils.getCurrentDBDate();
         inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 

@@ -201,14 +201,34 @@ public class SnProcDAO extends BaseDAO {
         return response;
     }
     
-    public SnTransHist getRecentSNTransactionFromHist(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit) throws Exception{
-         Session session = sessionFactory.getCurrentSession();
+    public SnTransHist getRecentSNTransactionFromHistSerialized(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("operation", operation));
         cr.add(Restrictions.eq("stepOrder", stepOrder));
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         cr.add(Restrictions.eq("serialnum", serialNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("dateModified"));
+
+        List<SnTransHist> snTransHist = cr.list();
+        
+        if(!snTransHist.isEmpty()){
+            return snTransHist.get(0);
+        }
+        else{
+            return null;
+        }
+    }
+    
+    public SnTransHist getRecentSNTransactionFromHistNonSerialized(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String businessUnit) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("operation", operation));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder(Order.desc("dateModified"));
 
