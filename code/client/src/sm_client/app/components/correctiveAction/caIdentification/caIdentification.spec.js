@@ -8,11 +8,11 @@ import CaIdentificationController from './caIdentification.controller';
 import caIdentificationComponent from './caIdentification.component';
 import CaIdentificationTemplate from './caIdentification.html!text';
 
-describe('CaIdentification', ()=>{
+describe('caIdentification', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(CaIdentification.name));
+	beforeEach(angular.mock.module(caIdentification.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{

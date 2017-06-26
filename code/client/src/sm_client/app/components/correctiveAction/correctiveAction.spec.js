@@ -3,16 +3,16 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import CorrectiveAction from './CorrectiveAction'
-import CorrectiveActionController from './CorrectiveAction.controller';
-import CorrectiveActionComponent from './CorrectiveAction.component';
-import CorrectiveActionTemplate from './CorrectiveAction.html!text';
+import correctiveAction from './correctiveAction'
+import CorrectiveActionController from './correctiveAction.controller';
+import CorrectiveActionComponent from './correctiveAction.component';
+import CorrectiveActionTemplate from './correctiveAction.html!text';
 
-describe('CorrectiveAction', ()=>{
+describe('correctiveAction', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(CorrectiveAction.name));
+	beforeEach(angular.mock.module(correctiveAction.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
