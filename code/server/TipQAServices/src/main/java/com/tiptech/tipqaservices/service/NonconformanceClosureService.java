@@ -45,6 +45,7 @@ import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -430,8 +431,33 @@ public class NonconformanceClosureService {
                 canCloseIP = true;
             }
         }
+        
         if ("T".equals(ipInspection.getIsSerialized())){
             List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
+            List<String> serialList = null;
+        //Calculate inspection quantity before writing into SN_TRANS_HIST table
+            for(String[] serial : affectedSerials){
+                boolean isPass = false;
+                serialList = new ArrayList<>();
+                serialList.add(serial[1]);
+                if("S".equals(serial[0])){
+                    isPass = false;
+                }
+                else if("A".equals(serial[0])){
+                    isPass = true;
+                }
+                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemove(
+                    ipInspection.getWorkOrder(), 
+                    ipInspection.getOperationCode(), 
+                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
+                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
+                    serialList, 
+                    businessUnit, 
+                    isPass);
+            }
+         }
+        BigDecimal inspectionQuantitiesToChange = new BigDecimal(BigInteger.ZERO);
+        
             long scrap = 0, accept = 0, mrb = 0;
             for (String[] affectedSerial : affectedSerials){
                 if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:

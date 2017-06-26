@@ -159,7 +159,7 @@ public class TestInspectSaveService {
 //                doOutbound = false;
 //            }
 //        }        
-        requestDTO.setInspectionQty(inspectionQtyToAddOrRemove);
+        
         Date currentDBDate = dateUtils.getCurrentDBDate();
         inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 
@@ -169,7 +169,7 @@ public class TestInspectSaveService {
                 ((requestDTO.getStepOrder() != null) ? Math.toIntExact(requestDTO.getStepOrder()): 0), 
                 ((requestDTO.getStepOrderSub() != null) ? Math.toIntExact(requestDTO.getStepOrderSub()): 0),
                 (!requestDTO.getRetestInsp() && requestDTO.isIsPass()), 
-                requestDTO.getInspectionQty(),
+                inspectionQtyToAddOrRemove,
                 requestDTO.getLoginId(),
                 currentDBDate);
         return responseDTO;
