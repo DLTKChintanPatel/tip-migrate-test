@@ -81,9 +81,9 @@ public class InspectionUtilService {
             isStatusUpdated = true;
         }
 
-        if (isStatusUpdated) {
-            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
-        }
+        
+        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+        
 
     }
     
@@ -115,4 +115,96 @@ public class InspectionUtilService {
         }
         return response;
     }
+    
+    public void updateWOAndWOOperationStepRecordsForNC(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit, 
+            String operationCode, 
+            int stepOrder, 
+            int subStepOrder, 
+            boolean updateQty,
+            BigDecimal inspectionQty, BigDecimal rejectQuantity, String whoModified, Date modifiedDate) throws Exception {
+        
+        if (StringHelper.isNullorEmpty(workOrder)
+                || StringHelper.isNullorEmpty(businessUnit)
+                || StringHelper.isNullorEmpty(operationCode)
+                || stepOrder == 0
+                || subStepOrder == 0) {
+            logger.debug("Unable to update WO And WOOperationStep records due to insufficient inputs.");
+            return;
+        }
+
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if(gWorkOrders != null){
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Integer.toString(stepOrder), Integer.toString(subStepOrder),businessUnit, "");
+            if(gWorkOrderOperationSteps != null){
+                if("REL".equals(gWorkOrders.getWorkOrderStatus())){
+                    gWorkOrders.setWorkOrderStatus("WIP");
+                    workOrderDAO.saveGWorkOrders(gWorkOrders);
+                }
+                gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
+                gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
+                updateQtyAndStatusInWOOperationStepsForNC(updateQty, inspectionQty, rejectQuantity, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
+            }
+        }
+    }
+    
+    private void updateQtyAndStatusInWOOperationStepsForNC(
+            boolean updateQty, 
+            BigDecimal inspQty, 
+            BigDecimal rejectQty,
+            BigDecimal orderQty, 
+            GWorkOrderOperationSteps gWorkOrderOperationSteps) {
+        
+//        if (updateQty) {
+            BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
+            BigDecimal qtyRejected = ((rejectQty != null) ? rejectQty : BigDecimal.ZERO);
+            if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
+                gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
+            } else {
+                gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+            }
+//        }
+        boolean isStatusUpdated = false;
+        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
+        if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
+            gWorkOrderOperationSteps.setOperationStatus(newStatus);
+            isStatusUpdated = true;
+        }
+
+        if (isStatusUpdated) {
+            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+        }
+
+    }
+//    
+//    private static String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) {
+//        String response = "S";
+//        
+//        BigDecimal qtyAcceptedAndQtyScrappedCount;
+//        if (operationStep.getQtyAccepted() == null) {
+//            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyScrap();
+//        } else if (operationStep.getQtyScrap() == null){
+//            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted();
+//        } else {
+//            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted().add(operationStep.getQtyScrap());
+//        }
+//        
+//        if(("T".equals(operationStep.getOpControlManufacturing()) && 
+//                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) && 
+//                "F".equals(operationStep.getOpControlInspection()))) {
+//            response = "C";
+//        } else if("F".equals(operationStep.getOpControlManufacturing()) && 
+//                (orderQty != null && qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0) && 
+//                "T".equals(operationStep.getOpControlInspection())){
+//            response = "C";
+//        } else if("T".equals(operationStep.getOpControlManufacturing()) && 
+//                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) &&
+//                "T".equals(operationStep.getOpControlInspection()) && 
+//               (qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0)){
+//            response = "C";
+//        }
+//        return response;
+//    }
 }
