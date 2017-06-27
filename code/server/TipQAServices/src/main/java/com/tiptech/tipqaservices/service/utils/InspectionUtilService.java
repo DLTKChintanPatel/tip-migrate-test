@@ -175,9 +175,9 @@ public class InspectionUtilService {
             isStatusUpdated = true;
         }
 
-        if (isStatusUpdated) {
+        
             workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
-        }
+        
 
     }
     
