@@ -720,44 +720,40 @@ public class SnProcService {
         BigDecimal quantityToUpdate = new BigDecimal(BigInteger.ZERO);
         if(null == serialNum  || serialNum.isEmpty() ){// non serialzed
             SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistNonSerialized(workOrder, operation, stepOrder, stepOrderSub, businessUnit);
-            if(isPass){
-               if(snTransHist == null){
-                    //When passing first inspection, increment accepted qty by 1
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                }
-                else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                    //When passing re inspection which is previously passed, don't do anything
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
-                    //When passing re inspection which is previously failed, increment accepted qty by 1
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
-                            
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }
-            }
+            if(snTransHist == null){
+                 //When passing first inspection, increment accepted qty by 1
+                 quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+             }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                 quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+             }
+             else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                 //When passing re inspection which is previously passed, don't do anything
+                 quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+             }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                 //When passing re inspection which is previously failed, increment accepted qty by 1
+                 quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+             }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+
+                 quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+             }
         }
         else{// serialized
-            SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
-            if(isPass){
-                if(snTransHist == null){
-                        //When passing first inspection, increment accepted qty by 1
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }else if (snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
-                        //When passing re inspection which is previously passed, don't do anything
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
-                    //When passing re inspection which is previously failed, increment accepted qty by 1
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+            SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);          
+            if(snTransHist == null){
+                    //When passing first inspection, increment accepted qty by 1
+                quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+            }else if (snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+            }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
+                    //When passing re inspection which is previously passed, don't do anything
+                quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
+            }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                //When passing re inspection which is previously failed, increment accepted qty by 1
+                quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+            }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
 
-                    quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }
-            } 
+                quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
+            }         
         }
         return quantityToUpdate;
     }
