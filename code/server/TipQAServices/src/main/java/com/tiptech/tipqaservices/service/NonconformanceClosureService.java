@@ -451,7 +451,8 @@ public class NonconformanceClosureService {
                 else if("A".equals(serial[0])){
                     isPass = true;
                 }
-                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                
+                BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
                     ipInspection.getWorkOrder(), 
                     ipInspection.getOperationCode(), 
                     ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
@@ -461,10 +462,9 @@ public class NonconformanceClosureService {
                    isPass);
                 
                 if(isPass){
-                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
-                }
-                else{
-                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
+                    acceptQty = acceptQty.add(inspectionQtyToAcceptOrScrap);
+                }else{
+                    rejectQty = rejectQty.add(inspectionQtyToAcceptOrScrap);
                 }
             }
            
@@ -688,29 +688,36 @@ public class NonconformanceClosureService {
         BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
         BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
         for(Object[] serial : queryResponse){
-                boolean isPass = false;
+                boolean isPass = false; 
+                boolean isAcceptOrScrap = false;
+
                 
                 if("S".equals(serial[1])){
                     isPass = false;
+                    isAcceptOrScrap = true;
                 }
                 else if("A".equals(serial[1])){
                     isPass = true;
+                    isAcceptOrScrap = true;
                 }
-                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
-                    nonconform.getWorkOrder(), 
-                    nonconform.getOperationCode(), 
-                    ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
-                    ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
-                    serial[1].toString(), 
-                    businessUnit, 
-                   isPass);
                 
-                if(isPass){
-                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
+                if(isAcceptOrScrap){
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                        nonconform.getWorkOrder(), 
+                        nonconform.getOperationCode(), 
+                        ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
+                        ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
+                        serial[1].toString(), 
+                        businessUnit, 
+                       isPass);
+
+                    if(isPass){
+                        acceptQty = acceptQty.add(inspectionQtyToAcceptOrScrap);
+                    }else{
+                        rejectQty = rejectQty.add(inspectionQtyToAcceptOrScrap);
+                    }
                 }
-                else{
-                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
-                }
+
             }
            
             Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -785,44 +792,56 @@ public class NonconformanceClosureService {
         
         BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
         BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
-        for(Object[] serial : queryResponse){
+//        for(Object[] serial : queryResponse){
                 boolean isPass = false;
+                boolean isAcceptOrScrap = false;
                 
-                if("S".equals(serial[1])){
-                    isPass = false;
-                }
-                else if("A".equals(serial[1])){
+                if(accept > 0){
                     isPass = true;
+                    isAcceptOrScrap = true;
                 }
-                BigDecimal inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
-                    nonconform.getWorkOrder(), 
-                    nonconform.getOperationCode(), 
-                    ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
-                    ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
-                    serial[1].toString(), 
-                    businessUnit, 
-                   isPass);
+                else if(scrap > 0){
+                    isPass = false;
+                    isAcceptOrScrap = true;
+                }
                 
-                if(isPass){
-                    acceptQty = acceptQty.add(inspectionQtyToAddOrRemove);
+                if(isAcceptOrScrap){
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                        nonconform.getWorkOrder(), 
+                        nonconform.getOperationCode(), 
+                        ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
+                        ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
+                        null, 
+                        businessUnit, 
+                       isPass);
+                    BigDecimal acceptedQty = new BigDecimal(accept);
+                    BigDecimal scrapedQty = new BigDecimal(scrap);
+                    
+                    if(isPass){
+                        if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
+                            acceptQty = acceptQty.add(acceptedQty);
+                        }
+
+                    }else{
+                         if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
+                            rejectQty = rejectQty.add(scrapedQty);
+                        }
+                        
+                    }
+                    
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                        nonconform.getWorkOrder(), 
+                        businessUnit, 
+                        nonconform.getOperationCode(), 
+                        ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0), 
+                        ((nonconform.getStepOrderSub() != null) ? Math.toIntExact(nonconform.getStepOrderSub()): 0),
+                        acceptQty,
+                        rejectQty,
+                        loginId,
+                        currentDBDate);
                 }
-                else{
-                    rejectQty = rejectQty.add(inspectionQtyToAddOrRemove);
-                }
-            }
-           
-            Date currentDBDate = dateUtils.getCurrentDBDate();
-            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
-                nonconform.getWorkOrder(), 
-                businessUnit, 
-                nonconform.getOperationCode(), 
-                ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0), 
-                ((nonconform.getStepOrderSub() != null) ? Math.toIntExact(nonconform.getStepOrderSub()): 0),
-                acceptQty,
-                rejectQty,
-                loginId,
-                currentDBDate);
-        
+//            }
         saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
     }
 }
