@@ -5,12 +5,20 @@
  */
 package com.tiptech.tipqaservices.service.utils;
 
+import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.service.InspectionService;
+import com.tiptech.tipqaservices.service.SnProcService;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Date;
+import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +32,18 @@ public class InspectionUtilService {
     final static Logger logger = LogManager.getLogger(InspectionUtilService.class);
     @Autowired
     WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private NonconformanceClosureDAO nonconformanceClosureDAO;
+    
+    @Autowired
+    private SnProcService snProcService;
+    
+    @Autowired
+    private DateUtils dateUtils;  
+    
+    @Autowired
+    private InspectionService inspectionService;
 
     
     public void updateWOAndWOOperationStepRecords(
@@ -208,5 +228,95 @@ public class InspectionUtilService {
             response = "C";
         }
         return response;
+    }
+    
+    public void updateWOAndWOOperationStepRecordsForNonSerializedIP(String businessUnit, String masterBusinessUnit, Long ncsn,IpRecord ipInspection, String loginId)throws Exception{   
+        List<Object[]> queryResponse = nonconformanceClosureDAO.getNcClsNonserialDisp(businessUnit, masterBusinessUnit, ncsn);
+        
+        if (queryResponse.isEmpty()){
+            return;
+        }
+        
+        long accept = 0;
+        long reject = 0;
+        long scrap = 0;
+        long destroy = 0;
+        
+        for (Object[] row : queryResponse){
+            if (isNull(row[1])) {;
+                logger.debug("MRP Disposition code is null for this ipInspection :"+ ipInspection);
+                return;
+            }
+            long physicalQtyInNcClosure = ((isNull(row[0])) ? 0L: ((BigDecimal)row[0]).longValueExact());
+            String mrpDispositionCode = (String) row[1];
+            switch(mrpDispositionCode) {
+                case "A":
+                    accept +=physicalQtyInNcClosure;
+                    break;
+                case "R":
+                    reject +=physicalQtyInNcClosure;
+                    break;
+                case "S":
+                    scrap +=physicalQtyInNcClosure;
+                    break;
+                case "D":
+                    destroy +=physicalQtyInNcClosure;
+                    break;
+                default:
+                    logger.debug("UnSupported MRP Disposition code for this ipInspection :"+ ipInspection);
+                    break;
+            }
+        }
+        
+        BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
+        BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
+//        for(Object[] serial : queryResponse){
+                boolean isPass = false;
+                boolean isAcceptOrScrap = false;
+                
+                if(accept > 0){
+                    isPass = true;
+                    isAcceptOrScrap = true;
+                }
+                else if(scrap > 0){
+                    isPass = false;
+                    isAcceptOrScrap = true;
+                }
+                
+                if(isAcceptOrScrap){
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                        ipInspection.getWorkOrder(), 
+                        ipInspection.getOperationCode(), 
+                        ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
+                        ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
+                        null, 
+                        businessUnit, 
+                       isPass);
+                    BigDecimal acceptedQty = new BigDecimal(accept);
+                    BigDecimal scrapedQty = new BigDecimal(scrap);
+                    
+                    if(isPass){
+                        if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
+                            acceptQty = acceptQty.add(acceptedQty);
+                        }
+
+                    }else{
+                         if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
+                            rejectQty = rejectQty.add(scrapedQty);
+                        }
+                    }
+                    
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    updateWOAndWOOperationStepRecordsForNC(
+                        ipInspection.getWorkOrder(), 
+                        businessUnit, 
+                        ipInspection.getOperationCode(), 
+                        ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0), 
+                        ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
+                        acceptQty,
+                        rejectQty,
+                        loginId,
+                        currentDBDate);
+                }
     }
 }

@@ -468,17 +468,7 @@ public class NonconformanceClosureService {
                 }
             }
            
-            Date currentDBDate = dateUtils.getCurrentDBDate();
-            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
-                ipInspection.getWorkOrder(), 
-                businessUnit, 
-                ipInspection.getOperationCode(), 
-                ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0), 
-                ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
-                acceptQty,
-                rejectQty,
-                loginId,
-                currentDBDate);
+
            
 //         }
 //        BigDecimal inspectionQuantitiesToChange = new BigDecimal(BigInteger.ZERO);
@@ -534,6 +524,25 @@ public class NonconformanceClosureService {
         }
         //Commit any changed to ipInspection.
         nonconformanceClosureDAO.commitChanges(ipInspection);
+        if(canCloseIP){
+            if("T".equals(ipInspection.getIsSerialized())){
+                Date currentDBDate = dateUtils.getCurrentDBDate();
+            inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                ipInspection.getWorkOrder(), 
+                businessUnit, 
+                ipInspection.getOperationCode(), 
+                ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0), 
+                ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
+                acceptQty,
+                rejectQty,
+                loginId,
+                currentDBDate);
+            }
+            else{
+               inspectionUtilService.updateWOAndWOOperationStepRecordsForNonSerializedIP(businessUnit, masterBusinessUnit, ncsn,ipInspection, loginId);
+            }
+            
+        }
         if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
             nonconformanceClosureDAO.updateRecordAudit(ipInspection);
         }
@@ -595,6 +604,8 @@ public class NonconformanceClosureService {
             toolUsageService.updateToolUsageIP(req);                    
         }
     }
+    
+    
     
     private void processClosingSN(Nonconform nonconform, String masterBusinessUnit, String loginId) throws Exception{
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
