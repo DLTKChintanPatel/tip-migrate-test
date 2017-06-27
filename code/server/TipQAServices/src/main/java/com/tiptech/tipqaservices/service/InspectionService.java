@@ -88,6 +88,7 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.math.BigInteger;
 import java.util.Locale;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
@@ -1404,17 +1405,24 @@ public class InspectionService {
             }
             inspectionDAO.saveIpRecord(ipRecord);
             
-            inspectionUtilService.updateWOAndWOOperationStepRecords(
-                    ipRecord.getWorkOrder(),
-                    ipRecord.getBusinessUnit(),
-                    ((saveInspectionRowRequestDTO.getMasterBusinessUnit() != null) ? saveInspectionRowRequestDTO.getMasterBusinessUnit(): ""),
-                    ipRecord.getOperationCode(),
-                    ((ipRecord.getStepOrder() != null) ? Math.toIntExact(ipRecord.getStepOrder()) : 0),
-                    ((ipRecord.getStepOrderSub() != null) ? Math.toIntExact(ipRecord.getStepOrderSub()) : 0),
-                    ((!("T".equals(ipRecord.getReinspect()))) && (ipRecord.getQtyAccepted() != null)),
-                    ipRecord.getQtyAccepted(),
-                    saveInspectionRowRequestDTO.getWhoModified(),
-                    currentDBDate); //In Proficy's case, we are sending accepted quantity alone
+            BigDecimal inspectionQtyToAddOrRemove = new BigDecimal(BigInteger.ZERO);
+            for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()){
+                boolean isPassed = false;
+                if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
+                    isPassed = true;
+                }
+                if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A") || serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("S")){
+                    BigDecimal qty = snProcService.quantityToAddOrRemoveForIp(
+                        ipRecord.getWorkOrder(), 
+                        ipRecord.getOperationCode(), 
+                        ((ipRecord.getStepOrder() != null) ? ipRecord.getStepOrder(): 0), 
+                        ((ipRecord.getStepOrderSub() != null) ? ipRecord.getStepOrderSub(): 0), 
+                        serialNumberSaveDTO.getSerialNum(), 
+                        ipRecord.getBusinessUnit(), 
+                        isPassed);
+                    inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(qty);
+                }    
+            }
             
             logger.log(Level.DEBUG, "saveInspectionRow UpdateIpTransact");
             for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
@@ -1436,7 +1444,21 @@ public class InspectionService {
                     writeSnTestInspectRecord(ipRecord, ipTransact);
                 }
             }
-
+            
+            if(!inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO)){
+                inspectionUtilService.updateWOAndWOOperationStepRecords(
+                    ipRecord.getWorkOrder(),
+                    ipRecord.getBusinessUnit(),
+                    ((saveInspectionRowRequestDTO.getMasterBusinessUnit() != null) ? saveInspectionRowRequestDTO.getMasterBusinessUnit(): ""),
+                    ipRecord.getOperationCode(),
+                    ((ipRecord.getStepOrder() != null) ? Math.toIntExact(ipRecord.getStepOrder()) : 0),
+                    ((ipRecord.getStepOrderSub() != null) ? Math.toIntExact(ipRecord.getStepOrderSub()) : 0),
+                    ((!("T".equals(ipRecord.getReinspect()))) && (ipRecord.getQtyAccepted() != null)),
+                    inspectionQtyToAddOrRemove,
+                    saveInspectionRowRequestDTO.getWhoModified(),
+                    currentDBDate); //In Proficy's case, we are sending accepted quantity alone
+            }
+                
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());
             logger.log(Level.DEBUG, "saveInspectionRow gBusinessUnit BusinessUnit=" + saveInspectionRowRequestDTO.getBusinessUnit());
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
