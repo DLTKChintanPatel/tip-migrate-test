@@ -1406,22 +1406,52 @@ public class InspectionService {
             inspectionDAO.saveIpRecord(ipRecord);
             
             BigDecimal inspectionQtyToAddOrRemove = new BigDecimal(BigInteger.ZERO);
-            for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()){
-                boolean isPassed = false;
-                if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
-                    isPassed = true;
+            if(saveInspectionRowRequestDTO.getSerialNumbers() != null && !saveInspectionRowRequestDTO.getSerialNumbers().isEmpty()){
+                for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()){
+                    boolean isPassed = false;
+                    if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
+                        isPassed = true;
+                    }else if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
+                        isPassed = false;
+                    }
+                    if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A") || serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("S")){
+                        BigDecimal qty = snProcService.quantityToAddOrRemoveForIp(
+                            ipRecord.getWorkOrder(), 
+                            ipRecord.getOperationCode(), 
+                            ((ipRecord.getStepOrder() != null) ? ipRecord.getStepOrder(): 0), 
+                            ((ipRecord.getStepOrderSub() != null) ? ipRecord.getStepOrderSub(): 0), 
+                            serialNumberSaveDTO.getSerialNum(), 
+                            ipRecord.getBusinessUnit(), 
+                            isPassed);
+                        inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(qty);
+                    }    
                 }
-                if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A") || serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("S")){
-                    BigDecimal qty = snProcService.quantityToAddOrRemoveForIp(
-                        ipRecord.getWorkOrder(), 
-                        ipRecord.getOperationCode(), 
-                        ((ipRecord.getStepOrder() != null) ? ipRecord.getStepOrder(): 0), 
-                        ((ipRecord.getStepOrderSub() != null) ? ipRecord.getStepOrderSub(): 0), 
-                        serialNumberSaveDTO.getSerialNum(), 
-                        ipRecord.getBusinessUnit(), 
-                        isPassed);
-                    inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(qty);
-                }    
+            }else{
+                boolean isPassed = false;
+                if(saveInspectionRowRequestDTO.getQtyAccepted() != null || saveInspectionRowRequestDTO.getQtyAccepted().compareTo(BigDecimal.ZERO) > 0){
+                    isPassed = true;
+                }else{
+                    isPassed = false;
+                }
+                inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveForIp(
+                            ipRecord.getWorkOrder(), 
+                            ipRecord.getOperationCode(), 
+                            ((ipRecord.getStepOrder() != null) ? ipRecord.getStepOrder(): 0), 
+                            ((ipRecord.getStepOrderSub() != null) ? ipRecord.getStepOrderSub(): 0), 
+                            null, 
+                            ipRecord.getBusinessUnit(), 
+                            isPassed);
+                if(saveInspectionRowRequestDTO.getQtyAccepted() != null || !saveInspectionRowRequestDTO.getQtyAccepted().equals(BigDecimal.ZERO)){
+                    if(inspectionQtyToAddOrRemove.equals(BigDecimal.ONE)){
+                        inspectionQtyToAddOrRemove = saveInspectionRowRequestDTO.getQtyAccepted();
+                    }
+                    else if(inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO)){
+                        inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+                    }
+                    else if(inspectionQtyToAddOrRemove.equals((BigDecimal.ZERO).subtract(BigDecimal.ONE))){
+                        inspectionQtyToAddOrRemove = BigDecimal.ZERO.subtract(saveInspectionRowRequestDTO.getQtyAccepted());
+                    }
+                }
             }
             
             logger.log(Level.DEBUG, "saveInspectionRow UpdateIpTransact");
@@ -1445,7 +1475,7 @@ public class InspectionService {
                 }
             }
             
-            if(!inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO)){
+            if(saveInspectionRowRequestDTO.isIsCompleting() && !inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO)){
                 inspectionUtilService.updateWOAndWOOperationStepRecords(
                     ipRecord.getWorkOrder(),
                     ipRecord.getBusinessUnit(),
