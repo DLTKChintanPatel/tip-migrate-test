@@ -1,4 +1,5 @@
 'use strict';
+import 'angular-ui';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
@@ -8,6 +9,8 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caIdentificationComponent from './caIdentification.component';
 import caIdentificationService from './caIdentification.svc';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let caIdentification = angular.module('caIdentification', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
