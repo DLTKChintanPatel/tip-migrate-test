@@ -10,7 +10,7 @@ public class CalculationHelper {
         lotQty = lotQty==null ? 0L : lotQty;
         
         if ("F".equals(sampleMethod)) {
-            result = new BigDecimal(qtyOrPercent);
+            result = new BigDecimal(qtyOrPercent * lotQty);
         } else {
             //mwi 4/8/2016 if the percent calculation is not cast as a double, any value less than 100 will cause the calculation to return zero 
             result = new BigDecimal(((double) qtyOrPercent/100) * lotQty); 
