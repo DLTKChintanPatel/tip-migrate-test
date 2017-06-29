@@ -584,5 +584,28 @@ DISCREPANCY = Discrepancy
 CAUSE_CORRECTIVE_ACTION = Cause/ Corrective Action
 FOLLOW_UP = Follow Up
 CLOSURE = Closure
+CA_SUMMARY = Summary
+PO_NUMBER = PO Number
+PART_REVISION = Part Revision
+PART_DESCRIPTION = Part Description
+PO_LINE_NUMBER = Po Line Number
+MFG_PART_NUMBER = Mfg Part Number
+SUPPLIER_PART_NUMBER = Supplier Part Number
+LOT = Lot
+INSPECTED = Inspected
+NONCONFORMING = Nonconforming
+DATE_IDENTIFIED = Date Identified
+DATE_RESPONSE_DUE = Date Response Due
+DRAWING_NUMBER = Drwaing Number
+BUYER = Buyer
+DATE_RESPONSE_RECEIVED = Date Response Received
+DATE_EXTENDED = Date Extended
+PART_CRITICALITY = Part Criticality
+CANCLE = Cancle
+REASSIGN = Reassign
+PROCESS = Process
+
+
+
 
 
