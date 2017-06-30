@@ -434,6 +434,7 @@ DELIVERY_6_MONTH = Delivery 6 Month
 DELIVERY_12_MONTH = Delivery 12 Month
 OVERALL_1_MONTH = Overall 1 Month
 QUALITY_1_MONTH = Quality 1 Month
+DELIVERY_1_MONTH = Delivery 1 Month
 SKIP_LOT_MANAGEMENT = Skip Lot Management
 CATEGORY_USED_IN_SKIP_LOT_PROCESSING = Category used in Skip Lot Processing
 SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
@@ -573,6 +574,37 @@ PO_DELIVERY_WEIGHTS_WARNING_MESSAGE = PO Delivery weights total should be 100
 QUALITATIVE_WEIGHTS_WARNING_MESSAGE = Qualitative weights total to 100
 SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do you want to save?
 NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
+
+#CORRECTIVE ACTION
+CORRECTIVE_ACTION = Corrective Acion
+CA_NUMBER = CA Number
+GENERATED_FROM = Generated From
+IDENTIFICATION = Identification
+DISCREPANCY = Discrepancy
+CAUSE_CORRECTIVE_ACTION = Cause/ Corrective Action
+FOLLOW_UP = Follow Up
+CLOSURE = Closure
+CA_SUMMARY = Summary
+PO_NUMBER = PO Number
+PART_REVISION = Part Revision
+PART_DESCRIPTION = Part Description
+PO_LINE_NUMBER = Po Line Number
+MFG_PART_NUMBER = Mfg Part Number
+SUPPLIER_PART_NUMBER = Supplier Part Number
+LOT = Lot
+INSPECTED = Inspected
+NONCONFORMING = Nonconforming
+DATE_IDENTIFIED = Date Identified
+DATE_RESPONSE_DUE = Date Response Due
+DRAWING_NUMBER = Drwaing Number
+BUYER = Buyer
+DATE_RESPONSE_RECEIVED = Date Response Received
+DATE_EXTENDED = Date Extended
+PART_CRITICALITY = Part Criticality
+CANCLE = Cancle
+REASSIGN = Reassign
+PROCESS = Process
+
 
 
 
