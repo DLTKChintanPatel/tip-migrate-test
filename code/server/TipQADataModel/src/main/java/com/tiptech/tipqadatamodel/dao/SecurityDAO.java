@@ -51,6 +51,17 @@ public class SecurityDAO extends BaseDAO {
         return consolidatedAdmin;        
     }
     
+    //Returns generic object of any module's Pwadmin record
+    public <T> T getPwadmin(List securityGroupList, String businessUnit, Class<T> classType) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(classType);
+        cr.add(Restrictions.in("securityGroup", securityGroupList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<T> pwAdminObjList = (List<T>) cr.list();
+        T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
+        return consolidatedAdmin;        
+    }
+    
     public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
 
         StringBuilder sb = new StringBuilder(2000);

@@ -38,7 +38,6 @@ public class CaPwadmin  implements java.io.Serializable {
      private String allowEditTaskPlanReq;
      private String allowEarlyEditWclComments;
      private String allowFirstPassYield;
-     private String allowEditDueDates;
      private String allowEditCaAssocDocs;
      private String allowMassComments;
      private String allowTaskPlanSequence;
@@ -49,7 +48,7 @@ public class CaPwadmin  implements java.io.Serializable {
     public CaPwadmin() {
     }
 
-    public CaPwadmin(long caPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String alwClearIfRvrs, String alwEditTaskPlanFlw, String allowProcWfl, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowProcNew, String allowProcWca, String allowFracasReporting, String allowMassEmail, String alwProcessRptPrint, String alwProcessGridExport, String allowFullAccessDiscrep, String allowDateContainEdit, String allowEditTaskPlanReq, String allowEarlyEditWclComments, String allowFirstPassYield, String allowEditDueDates, String allowEditCaAssocDocs, String allowMassComments, String allowTaskPlanSequence, String allowEditRiskAssessment, String alwEditWoRevCls, String allowTaskPlanWca) {
+    public CaPwadmin(long caPwadminPk, String securityGroup, String apprOverride, String alwReassign, String alwEditWoRev, String modSpecificMotd, String alwApprGroupAdd, String alwRvrsRvsOther, String alwRvrsRvsCls, String businessUnit, String alwClearIfRvrs, String alwEditTaskPlanFlw, String allowProcWfl, String allowProcWcl, String allowSubscribeOwnLogin, String allowSubscribeAllLogin, String allowDocumentCreation, String allowReassignEmailCc, String allowProcNew, String allowProcWca, String allowFracasReporting, String allowMassEmail, String alwProcessRptPrint, String alwProcessGridExport, String allowFullAccessDiscrep, String allowDateContainEdit, String allowEditTaskPlanReq, String allowEarlyEditWclComments, String allowFirstPassYield, String allowEditCaAssocDocs, String allowMassComments, String allowTaskPlanSequence, String allowEditRiskAssessment, String alwEditWoRevCls, String allowTaskPlanWca) {
        this.caPwadminPk = caPwadminPk;
        this.securityGroup = securityGroup;
        this.apprOverride = apprOverride;
@@ -79,7 +78,6 @@ public class CaPwadmin  implements java.io.Serializable {
        this.allowEditTaskPlanReq = allowEditTaskPlanReq;
        this.allowEarlyEditWclComments = allowEarlyEditWclComments;
        this.allowFirstPassYield = allowFirstPassYield;
-       this.allowEditDueDates = allowEditDueDates;
        this.allowEditCaAssocDocs = allowEditCaAssocDocs;
        this.allowMassComments = allowMassComments;
        this.allowTaskPlanSequence = allowTaskPlanSequence;
@@ -290,13 +288,6 @@ public class CaPwadmin  implements java.io.Serializable {
     
     public void setAllowFirstPassYield(String allowFirstPassYield) {
         this.allowFirstPassYield = allowFirstPassYield;
-    }
-    public String getAllowEditDueDates() {
-        return this.allowEditDueDates;
-    }
-    
-    public void setAllowEditDueDates(String allowEditDueDates) {
-        this.allowEditDueDates = allowEditDueDates;
     }
     public String getAllowEditCaAssocDocs() {
         return this.allowEditCaAssocDocs;
