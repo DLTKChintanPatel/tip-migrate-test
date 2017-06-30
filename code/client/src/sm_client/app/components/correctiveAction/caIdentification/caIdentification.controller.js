@@ -78,7 +78,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 elementType: "textarea",
                 displayLabelID: "CA_SUMMARY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                isRequired: true,
                 //dataSourceName: "auditIdentificationData.amRecord",
                 //bindValue: "summary",
             },           
@@ -233,7 +234,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     loadCAIdentificationData() {   
-                    this.bindDataToScreen();
+        this.bindDataToScreen();
                 
     }
 

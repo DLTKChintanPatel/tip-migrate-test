@@ -9,7 +9,7 @@
                 <div style="clear: both;"></div>
             </div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
-                <b>Quantity</b><br/><br/>
+                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>
                 <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
@@ -27,7 +27,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CANCLE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
