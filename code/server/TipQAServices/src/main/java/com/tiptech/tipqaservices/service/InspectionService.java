@@ -384,6 +384,10 @@ public class InspectionService {
                         } else if ("Q".equals(ipCriteriaIntfc.getPeriodType())) {
                             if ("P".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(ipRecord.getLotQty());
+                                int qtyCompare = quantityCount.compareTo(ipCriteriaIntfc.getQuantity());
+                                if (qtyCompare > 0) {
+                                    quantityCount = new BigDecimal(0L);
+                                }
                             } else if ("L".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(new BigDecimal(1L));
                                 int qtyCompare = quantityCount.compareTo(ipCriteriaIntfc.getQuantity());
@@ -1408,6 +1412,13 @@ public class InspectionService {
             BigDecimal inspectionQtyToAddOrRemove = new BigDecimal(BigInteger.ZERO);
             if(saveInspectionRowRequestDTO.getSerialNumbers() != null && !saveInspectionRowRequestDTO.getSerialNumbers().isEmpty()){
                 for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()){
+               //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
+                //    BigDecimal tempQtyDifference = (ipRecord.getQtyAccepted().subtract(saveInspectionRowRequestDTO.getQtyAccepted())).abs();
+                //    if(ipRecord.getQtyAccepted().compareTo(saveInspectionRowRequestDTO.getQtyAccepted()) == -1){
+                //        acceptedQty = tempQtyDifference;
+                //    }else if(ipRecord.getQtyAccepted().compareTo(saveInspectionRowRequestDTO.getQtyAccepted()) == 1){
+                //        acceptedQty = BigDecimal.ZERO.subtract(tempQtyDifference);
+                //    }
                     boolean isPassed = false;
                     if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
                         isPassed = true;
@@ -1424,6 +1435,9 @@ public class InspectionService {
                             ipRecord.getBusinessUnit(), 
                             isPassed);
                         inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(qty);
+//                        if(isPassed){
+//                            inspectionQtyToAddOrRemove = 
+//                        }
                     }    
                 }
             }else{
