@@ -11,7 +11,7 @@ class IpinspectiondetailController extends IpInspectionController {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
-
+       
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "IP",
@@ -146,6 +146,8 @@ class IpinspectiondetailController extends IpInspectionController {
         this.MAX_MEASUREMENT = 9999999;  //number(13,6)
 
         this.activate();
+        //this.isSaveHide = false;
+        //this.isSavedOnce = false;
     }
 
     cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
@@ -155,7 +157,9 @@ class IpinspectiondetailController extends IpInspectionController {
             super.cleanup();
             $log.info("IP is closed or locked =", this.recordIsViewOnly);
             if (!this.recordIsViewOnly) {
-                this.saveInspection();
+                //if(!this.isSavedOnce){
+                    this.saveInspection();
+                //}
             }
         }
         if (eventType === "unloadHandler") {
@@ -170,8 +174,10 @@ class IpinspectiondetailController extends IpInspectionController {
                 $log.info("IP is closed or locked =", this.recordIsViewOnly);
                 if (!this.recordIsViewOnly) {
                     //There can be only one call to the server, so the unlock and logout will be done with the saveInspection call. 
-                    this.saveInspection(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-                    doLogout = false;
+                    //if(!this.isSavedOnce){
+                        this.saveInspection(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+                        doLogout = false;
+                    //}
                 }
             }
         }
@@ -763,6 +769,7 @@ class IpinspectiondetailController extends IpInspectionController {
     saveInspection(sync) {
         $log.info('saveRecord');
         let row = null;
+        //this.isSavedOnce = false;
         try {
             $('#gridContainer').dxDataGrid('instance').saveEditData();
             let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
@@ -821,6 +828,7 @@ class IpinspectiondetailController extends IpInspectionController {
 
         this.changedRow = null;
         this.isRowUpdated = false;
+        //this.isSavedOnce = true;
         return this.ipDetailService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel, sync).then(result => {
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if (rowData) {
@@ -1790,6 +1798,8 @@ class IpinspectiondetailController extends IpInspectionController {
         } else {
             $("#gridContainer").dxDataGrid('instance').clearFilter();
         }
+         $("#gridContainer").dxDataGrid('instance').filter(["critType","<>","H"]);
+
     }
     //mwi 6/6/2016 - broke out from setCriteriaFilterByIncomplete so the code could be called from multiple places
     validateCriteria() {
@@ -2220,6 +2230,15 @@ class IpinspectiondetailController extends IpInspectionController {
                 cssClass: 'readonly',                
                 dataField: 'failed',                
                 visible: false
+            },
+            {
+                allowEditing: false,
+                caption: 'Crit Type',
+                cssClass: 'readonly',                
+                dataField: 'critType',                
+                allowFiltering: true,
+                selectedFilterOperation: '<>',
+                filterValue: "H"
             }
         ];
     }
@@ -2296,6 +2315,7 @@ class IpinspectiondetailController extends IpInspectionController {
             rowAlternationEnabled: true,
             onContentReady: (e) => {
                 e.component.element().find(".dx-datagrid-header-panel").hide();
+                
                 //e.component.pageSize(5);
                 var pageIndex = e.component.pageIndex() + 1;
                 var pageSize = e.component.pageSize();
@@ -2570,7 +2590,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 this.data = data;
                 this.ipInspection.addIpData(this.data);
                 $log.info("Received IP Record data:", data);
-
+ //               this.isSaveHide = (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F") ? true : false;
                 this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F"));
                 if (this.ipInspection.isIpClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F")) {
                     $log.info('You do not have the security authorization to edit closed inspections.');
