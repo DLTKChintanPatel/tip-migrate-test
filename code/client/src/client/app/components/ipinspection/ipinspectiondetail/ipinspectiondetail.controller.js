@@ -1798,7 +1798,7 @@ class IpinspectiondetailController extends IpInspectionController {
         } else {
             $("#gridContainer").dxDataGrid('instance').clearFilter();
         }
-         $("#gridContainer").dxDataGrid('instance').filter(["critType","<>","H"]);
+        //  $("#gridContainer").dxDataGrid('instance').filter(["critType","<>","H"]);
 
     }
     //mwi 6/6/2016 - broke out from setCriteriaFilterByIncomplete so the code could be called from multiple places
@@ -2230,16 +2230,16 @@ class IpinspectiondetailController extends IpInspectionController {
                 cssClass: 'readonly',                
                 dataField: 'failed',                
                 visible: false
-            },
-            {
-                allowEditing: false,
-                caption: 'Crit Type',
-                cssClass: 'readonly',                
-                dataField: 'critType',                
-                allowFiltering: true,
-                selectedFilterOperation: '<>',
-                filterValue: "H"
             }
+            // {
+            //     allowEditing: false,
+            //     caption: 'Crit Type',
+            //     cssClass: 'readonly',                
+            //     dataField: 'critType',                
+            //     allowFiltering: true,
+            //     selectedFilterOperation: '<>',
+            //     filterValue: "H"
+            // }
         ];
     }
 
