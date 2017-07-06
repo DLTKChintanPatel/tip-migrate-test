@@ -674,6 +674,8 @@ DATE_RECOGNITION_COMPLETE = Date Recognition Completed
 RECOGNITION_PERFORMED_BY = Recognition Performed By
 CLOSURE_COMMENTS = Closure Comments
 D8_TEAM_RECOGNITION = D8 Team Recognition
-
-
-
+BUSSINESS_UNIT = Bussiness Unit
+TYPE = Type
+CA_NUMBER = CA Number
+STATUS = Status
+CREATE = Create
