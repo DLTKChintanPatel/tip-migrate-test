@@ -5,10 +5,11 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope) {
-        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope);
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
+        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
         this.lookUp = {}; this.activate();
+        this.location =  $location;
         //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
         $("#caDiscrepancy").removeClass("active");
         $("#caIdentification").addClass("active");
@@ -237,6 +238,10 @@ class CaIdentificationController extends CorrectiveActionController {
         this.bindDataToScreen();
                 
     }
+
+    processIdentification( path ) {
+        this.location.path( path );
+    };
 
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {

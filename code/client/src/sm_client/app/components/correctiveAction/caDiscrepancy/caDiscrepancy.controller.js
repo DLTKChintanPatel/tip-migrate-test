@@ -5,10 +5,11 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
-    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope) {
-        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope);
+    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
+        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
         this.lookUp = {}; this.activate();
+        this.location =  $location;
         //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
         $("#caDiscrepancy").addClass("active");
         $("#caIdentification").removeClass("active");
@@ -267,6 +268,10 @@ class caDiscrepancyController extends CorrectiveActionController {
     loadCADiscrepancyData() {   
         this.bindDataToScreen();
                 
+    }
+
+    processDiscrepancy(path){
+        this.location.path( path );
     }
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */

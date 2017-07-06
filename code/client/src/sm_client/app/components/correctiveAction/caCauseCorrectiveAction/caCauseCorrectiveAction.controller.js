@@ -5,10 +5,11 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
-    constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope) {
-        super('caCauseCorrectiveAction', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope);
+    constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
+        super('caCauseCorrectiveAction', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
 
         this.lookUp = {}; this.activate();
+          this.location =  $location;
         //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
         $("#caDiscrepancy").removeClass("active");
         $("#caIdentification").removeClass("active");
@@ -290,6 +291,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.bindDataToScreen();
                 
     }
+
+     processCauseCA( path ) {
+        this.location.path( path );
+    };
 
      /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
     bindDataToScreen() {
