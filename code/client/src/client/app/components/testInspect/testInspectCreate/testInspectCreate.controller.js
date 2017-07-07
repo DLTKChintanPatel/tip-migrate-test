@@ -109,6 +109,7 @@ class TestInspectCreateController extends TestInspectController {
         $('.modal-backdrop').remove();
     }
     thenSetupData(data) {
+        $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data;
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
