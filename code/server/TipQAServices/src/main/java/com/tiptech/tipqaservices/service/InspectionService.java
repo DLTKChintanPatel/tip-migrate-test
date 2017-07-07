@@ -359,8 +359,10 @@ public class InspectionService {
                 ipResult.setBlankInstMtsn(0L);
                 ipResult.setIsTextRevised("F");
                 ipResult.setResultMtsn(0L);
-                inspectionDAO.saveIpResult(ipResult);
-
+                if(!"H".equals(ipResult.getCritType())){
+                    //TIPQA doesn't save hidden criteria in IP_RESULT
+                    inspectionDAO.saveIpResult(ipResult);
+                }
                 if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                     Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
                     isHistorical = (Boolean) criteriaMap.get("isHistorical");
@@ -435,7 +437,10 @@ public class InspectionService {
                     Collections.addAll(serials, inspectionListingRequestDTO.getSerials());
                     Collections.sort(serials);       
                 }
-                critList.addAll(generateRequiredMeasurementRows(dto, serials, inspectionResponseDTO.getIpsn()));
+                if(!"H".equals(ipResult.getCritType())){
+                    //TIPQA doesn't save hidden criteria in IP_NUM_RESULT
+                    critList.addAll(generateRequiredMeasurementRows(dto, serials, inspectionResponseDTO.getIpsn()));
+                }
             }
             inspectionResponseDTO.setSpecificCriteriaDTOList(critList);
 
