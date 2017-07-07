@@ -1360,6 +1360,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         .then(data => {
                             //$log.info(angular.toJson(data));
                             this.instructions = data.text;
+                            $("#instructionsMemo").html(this.instructions);
                         });
                 } else {
                     this.instructions = '';

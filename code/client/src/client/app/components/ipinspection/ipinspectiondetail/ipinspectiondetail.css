@@ -70,3 +70,15 @@ ipinspectiondetail #resultsMemo {
 ipinspectiondetail .zeroRightPadding {
         padding-right: 0px;
 }
+
+#instructionsMemo p{
+     margin-bottom:0px;margin-top:0px; 
+}
+
+#instructionsMemo table {
+    border-collapse: collapse;
+}
+
+#instructionsMemo table, td, th {
+    border: 1px solid black;
+}
