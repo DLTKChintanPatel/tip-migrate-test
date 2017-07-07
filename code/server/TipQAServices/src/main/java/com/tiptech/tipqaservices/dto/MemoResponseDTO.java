@@ -4,6 +4,7 @@ public class MemoResponseDTO extends MemoRequestDTO {
 
     private long ipMemoTextPk;
     private String text;
+    private String memoHtml;
 
     public MemoResponseDTO() {
         super();
@@ -24,5 +25,12 @@ public class MemoResponseDTO extends MemoRequestDTO {
     public void setText(String text) {
         this.text = text;
     }
- 
+
+    public String getMemoHtml() {
+        return memoHtml;
+    }
+
+    public void setMemoHtml(String memoHtml) {
+        this.memoHtml = memoHtml;
+    }
 }

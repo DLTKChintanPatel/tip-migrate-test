@@ -1312,7 +1312,7 @@ public class InspectionService {
         return criteriaList;
     }
 
-    public MemoResponseDTO getMemoText(InspectionMemoRequestDTO inspectionMemoRequestDTO, Boolean requireHtml) {
+    public MemoResponseDTO getMemoText(InspectionMemoRequestDTO inspectionMemoRequestDTO) {
         if (isNull(inspectionMemoRequestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(inspectionMemoRequestDTO, InspectionMemoRequestDTO.class));
         }
@@ -1321,12 +1321,7 @@ public class InspectionService {
         MemoResponseDTO memoResponseDTO = null;
 
         if ("X".equals(inspectionMemoRequestDTO.getCritType())) {
-            if(requireHtml){
-                memoResponseDTO = memoService.getMemoHtml(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), false);
-            }
-            else{
-                memoResponseDTO = memoService.getMemoText(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), false);
-            }
+            memoResponseDTO = memoService.getMemoText(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), false);
         } else {
             boolean useHistory = false;
             if ("T".equalsIgnoreCase(inspectionMemoRequestDTO.getReqCritApproval()) && (!"D".equalsIgnoreCase(inspectionMemoRequestDTO.getCritType()))) {
@@ -1343,15 +1338,8 @@ public class InspectionService {
                     useHistory = false;
                 }
             }
-             if(requireHtml){
-                 memoResponseDTO = memoService.getMemoHtml(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), useHistory);
-             }
-             else{
-                 memoResponseDTO = memoService.getMemoText(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), useHistory);
-             }
-            
+                memoResponseDTO = memoService.getMemoText(inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), useHistory); 
         }
-
         return memoResponseDTO;
     }
 
@@ -1363,9 +1351,8 @@ public class InspectionService {
         response.setInstructions(new ArrayList());  //Move to DTO's constructor?
         MemoResponseDTO memoResponse = null;
         IPInstructionsListResponseDTO.InstructionsTextResponse listResponse = null;
-        Boolean requireHtml = false;
         for (InspectionMemoRequestDTO row : req.getInstructions()) {
-            memoResponse = getMemoText(row, requireHtml);
+            memoResponse = getMemoText(row);
             listResponse = new IPInstructionsListResponseDTO.InstructionsTextResponse();
             BeanUtils.copyProperties(listResponse, row);
             listResponse.setText(memoResponse.getText());

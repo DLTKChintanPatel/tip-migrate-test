@@ -50,7 +50,8 @@ public class MemoService {
         
 
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
-            InputStream in = null;
+            InputStream inForText = null;
+            InputStream inForHtml = null;
             try {
                 BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
                 /**
@@ -60,52 +61,18 @@ public class MemoService {
                  * display the RTF text. Do check out the rtfToHtml method below
                  * - it does spit out html code.
                  */
-                in = memoTextIntfc.getMemoText().getAsciiStream();
+                inForText = memoTextIntfc.getMemoText().getAsciiStream();
+                inForHtml = memoTextIntfc.getMemoText().getAsciiStream();
 
                 RTFEditorKit rtfParser = new RTFEditorKit();
                 Document document = rtfParser.createDefaultDocument();
-                rtfParser.read(in, document, 0);
+                rtfParser.read(inForText, document, 0);
                 String text = document.getText(0, document.getLength());
+                String rtfText = IOUtils.toString(inForHtml, "UTF-8");
                 if (text.length() == 0) {
                     StringWriter w = new StringWriter();
                     IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
                     text = w.toString(); 
-                }
-                memoResponseDTO.setText(text);
-                //
-            } catch (Exception e) {
-                // add error handling
-                logger.error(e.getMessage(), e);
-            } finally {
-                if (in != null) {
-                    try {
-                        in.close();
-                    } catch (IOException ex) {
-                        logger.error(ex);
-                    }
-                }
-            }
-        }
-        return memoResponseDTO;
-    }
-    
-    public MemoResponseDTO getMemoHtml(MemoRequestDTO req, String businessUnit, boolean useHistory) {
-        if (isNull(req)){
-            throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
-        }
-        MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
-        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
-        
-        if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
-            InputStream in = null;
-            try {
-                BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
-                in = memoTextIntfc.getMemoText().getAsciiStream();
-                String rtfText = IOUtils.toString(in, "UTF-8"); 
-                if (rtfText.length() == 0) {
-                    StringWriter w = new StringWriter();
-                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
-                    rtfText = w.toString(); 
                 }
                 // create a converter instance
                 ScroogeXHTML scrooge = new ScroogeXHTML();
@@ -114,14 +81,22 @@ public class MemoService {
                 scrooge.setConvertTables(true);
                 scrooge.setDocumentType(DocumentType.HTML5); 
                 String htmlText = scrooge.convert(rtfText);
-                memoResponseDTO.setText(htmlText);
+                memoResponseDTO.setText(text);
+                memoResponseDTO.setMemoHtml(htmlText);//
             } catch (Exception e) {
                 // add error handling
                 logger.error(e.getMessage(), e);
             } finally {
-                if (in != null) {
+                if (inForText != null) {
                     try {
-                        in.close();
+                        inForText.close();
+                    } catch (IOException ex) {
+                        logger.error(ex);
+                    }
+                }
+                if (inForHtml != null) {
+                    try {
+                        inForHtml.close();
                     } catch (IOException ex) {
                         logger.error(ex);
                     }
@@ -130,7 +105,7 @@ public class MemoService {
         }
         return memoResponseDTO;
     }
-    
+       
     public MemoResponseDTO getMemoTextAuditData(MemoRequestDTO req, String businessUnit) {
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
