@@ -154,6 +154,7 @@ public class TestInspectService {
 
             MemoResponseDTO memo = memoService.getMemoText(memoReq, requestDTO.getBusinessUnit());
             responseDTO.setSnSpecialInstructionText(responseDTO.getSnSpecialInstructionText() + memo.getText() + (i != specInstList.size()-1 ? "********************" : "") + "\n");
+            responseDTO.setSnSpecialInstructionHtmlText((responseDTO.getSnSpecialInstructionHtmlText() != null ? responseDTO.getSnSpecialInstructionHtmlText():"") + memo.getMemoHtml() + (i != specInstList.size()-1 ? "********************" : "") + "\n");
 
             if(specInstList.get(i).getAttachmentGrp() > 0 && !attachmentGrpFound){
                 attachmentGrpFound = true;

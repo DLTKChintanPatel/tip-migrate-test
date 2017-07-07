@@ -24,6 +24,7 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private Long attachmentGrpViewable;
     private byte[] attachment;
     private String snSpecialInstructionText;
+    private String snSpecialInstructionHtmlText;
     private List<GSkillsToEmp> skillsToEmpList;
 
     public TestInspectCreateSetupResponseDTO(){
@@ -144,4 +145,14 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     public void setSkillsToEmpList(List<GSkillsToEmp> skillsToEmpList) {
         this.skillsToEmpList = skillsToEmpList;
     }    
+
+    public String getSnSpecialInstructionHtmlText() {
+        return snSpecialInstructionHtmlText;
+    }
+
+    public void setSnSpecialInstructionHtmlText(String snSpecialInstructionHtmlText) {
+        this.snSpecialInstructionHtmlText = snSpecialInstructionHtmlText;
+    }
+    
+    
 }
