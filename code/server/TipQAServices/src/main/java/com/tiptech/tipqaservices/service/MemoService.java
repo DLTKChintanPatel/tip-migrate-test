@@ -1,5 +1,7 @@
 package com.tiptech.tipqaservices.service;
 
+import com.habarisoft.scroogexhtml.ScroogeXHTML;
+import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -8,14 +10,8 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
-import java.io.Writer;
-import java.sql.Clob;
-import java.sql.SQLException;
 import static java.util.Objects.isNull;
-import javax.swing.JEditorPane;
-import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
-import javax.swing.text.EditorKit;
 import javax.swing.text.rtf.RTFEditorKit;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.IOUtils;
@@ -48,7 +44,7 @@ public class MemoService {
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
         }
-        
+     
         MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
         
@@ -77,6 +73,48 @@ public class MemoService {
                 }
                 memoResponseDTO.setText(text);
                 //
+            } catch (Exception e) {
+                // add error handling
+                logger.error(e.getMessage(), e);
+            } finally {
+                if (in != null) {
+                    try {
+                        in.close();
+                    } catch (IOException ex) {
+                        logger.error(ex);
+                    }
+                }
+            }
+        }
+        return memoResponseDTO;
+    }
+    
+    public MemoResponseDTO getMemoHtml(MemoRequestDTO req, String businessUnit, boolean useHistory) {
+        if (isNull(req)){
+            throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
+        }
+        MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
+        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
+        
+        if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
+            InputStream in = null;
+            try {
+                BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
+                in = memoTextIntfc.getMemoText().getAsciiStream();
+                String rtfText = IOUtils.toString(in, "UTF-8"); 
+                if (rtfText.length() == 0) {
+                    StringWriter w = new StringWriter();
+                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
+                    rtfText = w.toString(); 
+                }
+                // create a converter instance
+                ScroogeXHTML scrooge = new ScroogeXHTML();
+                // configure conversion options
+                scrooge.setAddOuterHTML(true);
+                scrooge.setConvertTables(true);
+                scrooge.setDocumentType(DocumentType.HTML5); 
+                String htmlText = scrooge.convert(rtfText);
+                memoResponseDTO.setText(htmlText);
             } catch (Exception e) {
                 // add error handling
                 logger.error(e.getMessage(), e);

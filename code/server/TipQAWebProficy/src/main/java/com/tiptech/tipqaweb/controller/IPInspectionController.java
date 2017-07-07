@@ -85,8 +85,9 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
     public MemoResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoRequestDTO req){
         MemoResponseDTO memoResponseDTO = null;
+        Boolean requireHtml = true;
         try {
-            memoResponseDTO = inspectionService.getMemoText(req);
+            memoResponseDTO = inspectionService.getMemoText(req , requireHtml);
             
         } catch (Throwable th) {
             System.out.println(req.toString());
