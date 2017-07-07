@@ -69,11 +69,6 @@ public class MemoService {
                 rtfParser.read(inForText, document, 0);
                 String text = document.getText(0, document.getLength());
                 String rtfText = IOUtils.toString(inForHtml, "UTF-8");
-                if (text.length() == 0) {
-                    StringWriter w = new StringWriter();
-                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
-                    text = w.toString(); 
-                }
                 // create a converter instance
                 ScroogeXHTML scrooge = new ScroogeXHTML();
                 // configure conversion options
@@ -81,6 +76,12 @@ public class MemoService {
                 scrooge.setConvertTables(true);
                 scrooge.setDocumentType(DocumentType.HTML5); 
                 String htmlText = scrooge.convert(rtfText);
+                if (text.length() == 0) {
+                    StringWriter w = new StringWriter();
+                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
+                    text = w.toString(); 
+                    htmlText = text;
+                }
                 memoResponseDTO.setText(text);
                 memoResponseDTO.setMemoHtml(htmlText);//
             } catch (Exception e) {
