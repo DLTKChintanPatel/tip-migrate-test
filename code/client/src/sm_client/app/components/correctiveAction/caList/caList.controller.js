@@ -21,6 +21,12 @@ class CaListController extends CorrectiveActionController {
         this.caListGridContainer = 'caListGridContainer';
         this.caListGridConfig = this.listGetGridConfig();
         this.caListgridCanEdit = this.gridCanEdit;
+
+        if(this.domain.getCAList().length > 0){
+            this.caListGridData = this.domain.getCAList();
+        }else{
+            this.loadCAListGrid();
+        }
     
 }
 
@@ -54,7 +60,19 @@ class CaListController extends CorrectiveActionController {
         return gridConfig;   
     }
 
-    loadListGrid(){      
+     loadCAListGrid() {
+        this.caListGridData = this.caListService.getCAListData()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.caListGridData = data.caresponseDTO;
+                if(this.caListGridData){
+                    this.domain.setCAList(this.caListGridData);
+                }
+                $log.info('RESULTS: ', this.caListGridData);
+            });
     }
 
     CreateCA(path){
