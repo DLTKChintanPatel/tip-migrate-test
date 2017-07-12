@@ -7,8 +7,9 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caCauseCorrectiveAction', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
-        this.lookUp = {}; this.activate();
-		this.location = $location; 
+        this.lookUp={};
+        this.activate();
+		this.location=$location; 
     }
     
     activate() {
