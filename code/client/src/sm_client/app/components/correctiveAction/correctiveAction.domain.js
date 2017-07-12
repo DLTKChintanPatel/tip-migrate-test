@@ -5,7 +5,7 @@ const AP = new WeakMap();
 class CorrectiveActionDomain {
     constructor(){
         AP.set(this,{});
-        // this.auditResults = [];
+         this.caResults = [];
         // this.auditListGridState = "";
          this.caIdentificationTabParams = "";
         // this.auditResultsTabParams = "";
@@ -20,13 +20,13 @@ class CorrectiveActionDomain {
         $log.info('apDomain ',AP.get(this));
     }
 
-    // setAuditList(auditList) {
-    //     this.auditResults = auditList;
-    // } 
+    setCAList(caList) {
+        this.caResults = caList;
+    } 
 
-    // getAuditList(){
-    //     return this.auditResults;
-    // }
+    getCAList(){
+        return this.caResults;
+    }
 
     // setAuditListState(state) {
     //     this.auditListGridState = state;

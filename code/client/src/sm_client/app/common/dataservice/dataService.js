@@ -1064,6 +1064,10 @@ class DataService {
     getSupplierHistoryComments(params){
         return this.doPut('memo', params)
     }
+
+    getCAList(params){
+        return this.doPut('ca/list', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

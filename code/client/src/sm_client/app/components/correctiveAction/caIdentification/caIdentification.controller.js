@@ -5,10 +5,11 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope) {
-        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope);
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
+        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
         this.lookUp = {}; this.activate();
+        this.location =  $location;
     }
     
      activate() {
@@ -71,7 +72,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 elementType: "textarea",
                 displayLabelID: "CA_SUMMARY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                isRequired: true,
                 //dataSourceName: "auditIdentificationData.amRecord",
                 //bindValue: "summary",
             },           
@@ -229,6 +231,10 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.bindDataToScreen();
                 
     }
+
+    processIdentification( path ) {
+        this.location.path( path );
+    };
 
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
