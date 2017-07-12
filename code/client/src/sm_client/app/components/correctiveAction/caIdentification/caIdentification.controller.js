@@ -9,13 +9,6 @@ class CaIdentificationController extends CorrectiveActionController {
         super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope);
         
         this.lookUp = {}; this.activate();
-        //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
-        $("#caDiscrepancy").removeClass("active");
-        $("#caIdentification").addClass("active");
-        $("#caCauseCorrectiveAction").removeClass("active");
-        $("#caFollowUp").removeClass("active");
-        $("#caClosure").removeClass("active");
-        $("#caList").removeClass("active");
     }
     
      activate() {
