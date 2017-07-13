@@ -2662,3 +2662,31 @@ textarea {
 
 .uppercase {
   text-transform: uppercase; }
+
+.Header-drawable-wrapper .tab-pane .sepa_el {
+  border-bottom: 2px solid #DDDDDD; }
+
+.Header-drawable-wrapper .tab-pane ul {
+  margin: 0;
+  padding: 0; }
+
+.Header-drawable-wrapper .tab-pane ul li {
+  list-style: none; }
+
+.Header-drawable-wrapper .nav-tabs {
+  border-bottom: 1px solid #4B77BE;
+  margin-bottom: 0; }
+
+.Header-drawable-wrapper .nav-tabs > li.active > a,
+.Header-drawable-wrapper .nav-tabs > li.active > a:focus,
+.Header-drawable-wrapper .nav-tabs > li.active > a:hover {
+  border-bottom: 4px solid #4B77BE;
+  border-left: none;
+  border-top: none;
+  border-right: none; }
+
+.Header-drawable-wrapper .nav-tabs > li > a {
+  margin-right: 0; }
+
+.Header-drawable-wrapper .nav > li {
+  background: #EEE; }

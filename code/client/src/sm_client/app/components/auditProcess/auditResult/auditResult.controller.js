@@ -19,6 +19,7 @@ class AuditResultController extends AuditProcessController {
         var self = this;
         this.activate(self);
         this.params = this.domain.getAuditIdentificationParams();
+        this.offlineStatus(this.params);
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
         this.isRecordViewOnly = this.params.isAuditViewOnly? true : false;
         this.loadCriteria(this.params);
@@ -576,6 +577,265 @@ class AuditResultController extends AuditProcessController {
             "amSn": this.uiDataSource.amsn
         }
         this.auditResultService.unlockAudit(params);
+    }
+
+    //offline
+    offlineStatus(params){
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+        var open = indexedDB.open("offlineAudit",1);
+
+         open.onupgradeneeded = function(){
+            var db = event.target.result;
+            var store = db.createObjectStore("offlineAudit",{keypath:"audit"});
+ 
+        };
+
+        open.onsuccess = function(e){
+            console.log("aa",params);
+            var db = e.target.result;
+            var tx = db.transaction("offlineAudit", "readwrite");
+            var store = tx.objectStore("offlineAudit");
+
+            var getStatus = store.get(params.auditType);
+            getStatus.onsuccess = function(){
+                if(getStatus.result == params.auditType){
+                    $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
+                }
+                
+            }
+        }   
+    }
+
+    offlineAudit(){
+        this.storedbNames(this.params);
+        this.loadCriteriaIndexeddb(this.params);
+        this.loadAuditIdentificationDataIndexeddb(this.params);
+        $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
+
+    }
+
+    loadCriteriaIndexeddb(params) {
+        let request = {
+            amSn : params.amSn,
+            loginId : this.userData.loginId,
+            businessUnit : params.businessUnit,
+            auditTypeCode : params.auditType,
+            lockRecord : !this.isRecordViewOnly
+        }
+        this.auditResultService.getCriteria(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message && data.messageType == 'ERROR') {
+                    this.$state.go('error', { data: data.message });                    
+                }else if(data.message && data.messageType == 'INFO'){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+
+                    /*Make read only screen when record is locked*/
+                    this.isRecordViewOnly = true;
+                    this.gridCanEdit = false;
+
+                }
+                this.auditCriteriaAndDetails = data;
+                this.storeCriteriaIndexeddb(this.auditCriteriaAndDetails);
+
+                for(var i=0;i<this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO.length;i++){
+                    this.getCriteriaSectionMemoTextIndexeddb(this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO[i],this.auditCriteriaAndDetails.auditRecord.inspMtsn);
+                    
+                }
+            });
+    }
+
+    getCriteriaSectionMemoTextIndexeddb(criteriaCode,inspMtsn) {
+        var CriteriaMemo = {criteriaCode:criteriaCode.amResult.critCode,instructionText:" ",resultText:" ",instMtsn:criteriaCode.instMtsn,resultMtsn:criteriaCode.amResult.resultMtsn};
+
+        let instMemoReqDto = {
+                mtsn: criteriaCode.instMtsn,
+                businessUnit: criteriaCode.amResult.origBusinessUnit
+        };
+        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
+            this.auditResultService.getMemoText(instMemoReqDto)
+                .then(data => {
+                    CriteriaMemo.instructionText = data.text
+                });
+        } else {
+            
+            CriteriaMemo.instructionText = " ";
+        }
+
+        let resultMemoReqDto = {
+                mtsn: criteriaCode.amResult.resultMtsn,
+                businessUnit: criteriaCode.amResult.origBusinessUnit
+        };
+        if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
+            this.auditResultService.getMemoText(resultMemoReqDto)
+                .then(data => {
+                  CriteriaMemo.resultText = data.text;
+                });
+        } else {
+           CriteriaMemo.resultText = '';
+        }
+
+        let auditorRemarksMemoReqDto = {
+                mtsn: inspMtsn,
+                businessUnit: criteriaCode.amResult.origBusinessUnit
+        };
+            this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
+                .then(data => {
+                    CriteriaMemo.auditRemarks = data.text;
+                    
+                });
+
+        this.storeMemoTextIndexeddb(this.params,CriteriaMemo)
+
+    }
+
+    loadAuditIdentificationDataIndexeddb(auditParams) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            amSn: auditParams.amSn,
+            auditTypeRev: auditParams.auditTypeRev,
+            loginId: userData.loginId,
+            businessUnit: auditParams.businessUnit,
+            auditTypeCode: auditParams.auditType,
+            lockRecord: !this.isAuditReadOnly
+        }
+        this.auditResultService.getAuditIdentificationData(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message && data.messageType == 'ERROR') {
+                    this.$state.go('error', { data: data.message });
+                } else if(data.message && data.messageType == 'INFO'){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+
+                    /*Make read only screen when record is locked*/
+                    this.isRecordViewOnly = true;
+                    this.storeIdentificationIndexeddb(data);
+                    
+                }else {
+                    this.storeIdentificationIndexeddb(data);
+                }
+            });
+        
+}
+
+    storeCriteriaIndexeddb(criteria){
+
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+       
+        if (!window.indexedDB) {
+        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        }
+
+        var open = indexedDB.open(criteria.auditRecord.auditType,1);
+
+        open.onupgradeneeded = function(){
+            var db = event.target.result;
+            var store = db.createObjectStore(criteria.auditRecord.auditType,{keypath:"dataType"});
+            
+        };
+
+        open.onsuccess = function(e){
+
+            var db = e.target.result;
+            var tx = db.transaction(criteria.auditRecord.auditType, "readwrite");
+            var store = tx.objectStore(criteria.auditRecord.auditType);
+
+            var addCriteria = store.add(criteria,"criteria");
+
+        }
+
+    }
+
+    storeIdentificationIndexeddb(identification){
+
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+       
+        if (!window.indexedDB) {
+        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        }
+
+        var open = indexedDB.open(identification.amRecord.auditType,1);
+
+        open.onupgradeneeded = function(){
+            var db = event.target.result;
+            var store = db.createObjectStore(identification.amRecord.auditType,{keypath:"dataType"});
+ 
+        };
+
+        open.onsuccess = function(e){
+
+            var db = e.target.result;
+            var tx = db.transaction(identification.amRecord.auditType, "readwrite");
+            var store = tx.objectStore(identification.amRecord.auditType);
+
+            var addIdentification = store.add(identification,"identification");
+
+        }
+
+    }
+
+    storeMemoTextIndexeddb(params,memo){
+
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+        if (!window.indexedDB) {
+        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        }
+        var open = indexedDB.open(params.auditType,1);
+
+        open.onupgradeneeded = function(){
+            var db = event.target.result;
+            var store = db.createObjectStore(params.auditType,{keypath:"dataType"});
+   
+        };
+
+        open.onsuccess = function(e) {
+
+            var db = e.target.result;
+            var tx = db.transaction(params.auditType, "readwrite");
+            var store = tx.objectStore(params.auditType);
+
+            var addMemoText = store.add(memo,memo.resultMtsn);
+            
+        }
+                     
+    }
+
+    storedbNames(params){
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+        var open = indexedDB.open("offlineAudit",1);
+
+        open.onupgradeneeded = function(){
+            var db = event.target.result;
+            var store = db.createObjectStore("offlineAudit",{keypath:"audit"});
+ 
+        };
+
+        open.onsuccess = function(e){
+
+            var db = e.target.result;
+            var tx = db.transaction("offlineAudit", "readwrite");
+            var store = tx.objectStore("offlineAudit");
+
+            var addName = store.add(params.auditType,params.auditType);
+
+        }
+
+
     }
 
 }

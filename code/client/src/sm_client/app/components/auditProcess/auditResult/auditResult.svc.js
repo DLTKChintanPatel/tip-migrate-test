@@ -15,6 +15,10 @@ class AuditResultService
     return this.dataService.getAmMemoText(request).then(result => result.data);
   }
 
+  getAuditIdentificationData(request) {
+    return this.dataService.getAuditIdentificationData(request).then(result => result.data);
+  }
+
   saveCriteriaRow(request) {
     return this.dataService.saveAuditCriteriaRow(request).then(result => result.data);
   }
