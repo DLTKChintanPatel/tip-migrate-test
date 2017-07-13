@@ -1,0 +1,16 @@
+CACHE MANIFEST
+# v2
+
+CACHE:
+offlineAuditFallback.html
+offlineAuditBuilder.js
+../../../../images/default.png
+../../../../styles/bootstrap.css
+
+
+NETWORK:
+*
+
+FALLBACK:
+/index.spa.html/app/auditprocess/offlineaudit offlineAuditFallback.html
+

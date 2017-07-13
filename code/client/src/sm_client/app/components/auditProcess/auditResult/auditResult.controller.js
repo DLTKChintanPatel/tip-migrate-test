@@ -614,6 +614,7 @@ class AuditResultController extends AuditProcessController {
         this.loadCriteriaIndexeddb(this.params);
         this.loadAuditIdentificationDataIndexeddb(this.params);
         $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
+        this.$state.go("app.auditprocess.offlineaudit");
 
     }
 
