@@ -16,6 +16,7 @@ import java.util.Date;
  * @author Anand
  */
 public class CAListResultDTO {
+     private Long casn;
      private String caType;
      private Boolean isCAViewOnly;
      private String siteCode;
@@ -30,7 +31,14 @@ public class CAListResultDTO {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateReq;
+     
+    public Long getCasn() {
+        return casn;
+    }
 
+    public void setCasn(Long casn) {
+        this.casn = casn;
+    }
     public String getCaType() {
         return caType;
     }

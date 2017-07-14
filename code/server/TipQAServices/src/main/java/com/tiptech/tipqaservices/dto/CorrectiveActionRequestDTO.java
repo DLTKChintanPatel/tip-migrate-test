@@ -5,32 +5,30 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import java.util.List;
-
 /**
  *
  * @author Anand
  */
-public class CAListRequestDTO {
+public class CorrectiveActionRequestDTO {
     
-    private String supplier;
-    private String businessUnit;
-    private List<String> caTypes;
+     private String businessUnit;
+     private long casn;
+     private long typeRev;
 
-    public List<String> getCaTypes() {
-        return caTypes;
+    public long getTypeRev() {
+        return typeRev;
     }
 
-    public void setCaTypes(List<String> caTypes) {
-        this.caTypes = caTypes;
+    public void setTypeRev(long typeRev) {
+        this.typeRev = typeRev;
     }
 
-    public String getSupplier() {
-        return supplier;
+    public long getCasn() {
+        return casn;
     }
 
-    public void setSupplier(String supplier) {
-        this.supplier = supplier;
+    public void setCasn(long casn) {
+        this.casn = casn;
     }
 
     public String getBusinessUnit() {

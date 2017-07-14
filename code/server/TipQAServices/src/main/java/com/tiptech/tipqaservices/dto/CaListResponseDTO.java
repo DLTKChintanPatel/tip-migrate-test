@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author Anand
  */
-public class CAListResponseDTO extends BaseDTO {
+public class CaListResponseDTO extends BaseDTO {
     
     List<CAListResultDTO> correctiveActionResponseDTO;
     
