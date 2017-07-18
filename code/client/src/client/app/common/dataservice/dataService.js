@@ -14,6 +14,10 @@ class DataService {
 
         HTTP.set(this, $http);
         this.xhr = 0;
+
+        //Exclusion list to do not show server connectivity error message on specific server call
+        this.exclusionList = new Map();
+        this.exclusionList.set("setGridLayout","setGridLayout");
     }
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
@@ -86,6 +90,9 @@ class DataService {
         }, response => {
             $log.error('Server Request Error: ', response);
             this.updateReponses(hideLoadPanel);
+            if(!this.isExcludedApi(api)){
+                $('#serverConnectivityMessage').modal('show');	//Show warning on connection error 
+            }
             return Q.get(this).reject(response);
         });
         /*
@@ -105,6 +112,10 @@ class DataService {
         return promise;
     */
     }
+    isExcludedApi(api){
+        return this.exclusionList.has(api)? true : false;
+    }
+
 
     //    @RequestMapping(value = "/memo", method = RequestMethod.PUT)
     //public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
