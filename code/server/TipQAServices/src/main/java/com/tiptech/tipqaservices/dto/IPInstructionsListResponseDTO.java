@@ -11,7 +11,8 @@ public class IPInstructionsListResponseDTO extends BaseDTO{
         private String critCode;
         private long critRev;
         private String businessUnit;        
-        private String text; 
+        private String text;
+        private String memoHtml;
 
         public String getCritType() {
             return critType;
@@ -60,6 +61,15 @@ public class IPInstructionsListResponseDTO extends BaseDTO{
         public void setText(String text) {
             this.text = text;
         }
+
+        public String getMemoHtml() {
+            return memoHtml;
+        }
+
+        public void setMemoHtml(String memoHtml) {
+            this.memoHtml = memoHtml;
+        }
+   
     }
     
     private List<InstructionsTextResponse> instructions;

@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TipqaNotificationsDAO;
@@ -74,6 +75,9 @@ public class NonconformanceClosureService {
     //DAOs
     @Autowired
     private NonconformanceClosureDAO nonconformanceClosureDAO;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
     
     @Autowired
     private NcTypeDAO ncTypeDAO;
@@ -431,7 +435,7 @@ public class NonconformanceClosureService {
         //mwi 6/9/2015 #31965 - If the inspection is not already completed, check to see if we can complete it
         if(!"C".equals(ipInspection.getInspStatus())){
             BigDecimal openNcCount = nonconformanceClosureDAO.getOpenCriteriaCount(nonconformToUpdate.getModLinkSn(), businessUnit, ipTypeParameters[3]);
-            if(openNcCount.compareTo(new BigDecimal(0)) == 0){
+ 			if(openNcCount.compareTo(new BigDecimal(0)) == 0){
                 canCloseIP = true;
             }
         }

@@ -1356,6 +1356,7 @@ public class InspectionService {
             listResponse = new IPInstructionsListResponseDTO.InstructionsTextResponse();
             BeanUtils.copyProperties(listResponse, row);
             listResponse.setText(memoResponse.getText());
+            listResponse.setMemoHtml(memoResponse.getMemoHtml());
             response.getInstructions().add(listResponse);
         }
         return response;

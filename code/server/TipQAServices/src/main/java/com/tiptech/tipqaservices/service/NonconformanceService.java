@@ -91,6 +91,37 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.util.Locale;
 
+
+import java.awt.Insets;
+import java.io.BufferedOutputStream;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.Reader;
+import java.io.StringReader;
+import java.io.StringWriter;
+import java.io.Writer;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.security.InvalidParameterException;
+import javax.swing.JEditorPane;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Document;
+import javax.swing.text.EditorKit;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.rtf.RTFEditorKit;
+import org.jsoup.Jsoup;
+import org.zefer.pd4ml.PD4Constants;
+import org.zefer.pd4ml.PD4ML;
+import sun.misc.IOUtils;
+
 @Service(value = "NonconformanceService")
 @Scope("singleton")
 public class NonconformanceService {
@@ -305,7 +336,7 @@ public class NonconformanceService {
             memoReq.setrStatus("A");
             MemoResponseDTO memo = memoService.getMemoText(memoReq, dto.getBusinessUnit());
 
-            dto.setDescription(memo.getText());
+            dto.setDescription(memo.getMemoHtml());
 
             ncLineDTOs.add(dto);
         }
@@ -365,7 +396,7 @@ public class NonconformanceService {
             aRequest.setNcPnRev(gWorkOrders.getPartRevision());
         }
 
-        ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
+        ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));//
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), ""));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
@@ -1353,15 +1384,15 @@ public class NonconformanceService {
             }
 
             ncline.setNdate(dateUtils.getCurrentDBDate());
-
+            String ncDescription = covertHTMLToRTF(dto.getDescription());
             if (isNew) {
                 ncline.setRevision(1);
-                nonconformanceDAO.saveNcLine(ncline, dto.getDescription(), "");
+                nonconformanceDAO.saveNcLine(ncline, ncDescription, "");
             } else {
                 excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesNcline));
                 BeanUtils.copyProperties(updatesNcline, ncline, excludedProperties);
                 ncline.setRevision(ncline.getRevision() + 1);
-                nonconformanceDAO.updateNcLine(ncline, dto.getDescription(), "");
+                nonconformanceDAO.updateNcLine(ncline, ncDescription, "");
             }
 
             BeanUtils.copyProperties(ncline, dto, PropertyHelper.getNullPropertyNames(ncline));
@@ -1370,6 +1401,27 @@ public class NonconformanceService {
         return dtos;
     }
 
+    private String covertHTMLToRTF(String ncDescription) throws InvalidParameterException, IOException{
+
+        OutputStream os = new ByteArrayOutputStream();  
+        PD4ML pd4ml = new PD4ML();  
+        CharSequence cs12 = "</span>";
+        if(!ncDescription.contains(cs12)){
+            return ncDescription;
+        }
+        // Force generate RTF instead of PDF  
+        pd4ml.outputFormat(PD4Constants.RTF);  
+        byte[] bytes = ncDescription.getBytes(StandardCharsets.UTF_8);
+        ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
+        InputStreamReader isr = new InputStreamReader(bais);
+        pd4ml.render(isr, os);
+        System.out.println("Converted RTF TEXT: "+os.toString()); 
+        if(os != null){
+            return os.toString();
+        }
+        return ncDescription;
+    }
+    
     private String getNcSummary(String workOrder, String operationCode, String stepOrder, String partNumber) {
         return "W/O: " + workOrder
                 + "  Operation Code: " + operationCode
