@@ -11,7 +11,7 @@ class IpinspectiondetailController extends IpInspectionController {
         super('ipinspectiondetail', dataService, $state, $stateParams, $q, ipInspection, true, $scope);
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
-       
+    //    CKEDITOR.inline( 'instructionsMemo' );
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "IP",

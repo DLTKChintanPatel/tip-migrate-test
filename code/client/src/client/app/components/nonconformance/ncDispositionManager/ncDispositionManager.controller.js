@@ -104,6 +104,16 @@ class NcDispositionManagerController extends NonConformanceController {
         this.fromState = $stateParams.fromState;  //If fromState is null then it DispMan will nav back to ncList.
         this.defectCode = {};
         this.defectCodes = [{ "defectCodes": '', "defLongDesc": '' }];
+
+        // this.isFirstTimeLoad = true;
+        // var self = this;
+        // $('#ncDescriptionMemo').on("DOMSubtreeModified",function(){
+        //     if(!self.isFirstTimeLoad){
+        //         // self.isRowUpdated = true;
+        //         // alert("Changed");
+        //     }
+        //     self.isFirstTimeLoad = false;
+        // });
         if ($state.previousState.name == 'app.nonconformance.ncclosure') {
             this.recordIsViewOnly = true;
             this.isNcClosureButtonVisible = true;
@@ -167,6 +177,7 @@ class NcDispositionManagerController extends NonConformanceController {
         }
 
         this.ncDescriptionMemoIsReadOnly = true;
+        $('#ncDescriptionMemo').attr('contenteditable',!this.ncDescriptionMemoIsReadOnly);
         this.actionNeededMemoIsReadOnly = true;
         this.actionTakenMemoIsReadOnly = true;
         this.dispositionManagerIsIncomplete = true;
@@ -417,6 +428,7 @@ class NcDispositionManagerController extends NonConformanceController {
 
         this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData, false);
 
         const dispositionSaveRequest = new NcDispositionManagerSaveRequestDto();
@@ -578,6 +590,7 @@ class NcDispositionManagerController extends NonConformanceController {
 
     updateMemoFields(data) {
         this.ncDescriptionMemoIsReadOnly = data.ncLine.length != 1 || this.recordIsViewOnly;
+        $('#ncDescriptionMemo').attr('contenteditable',!this.ncDescriptionMemoIsReadOnly);
         this.ncDescriptionAttachSettings.isViewOnly = this.ncDescriptionMemoIsReadOnly;
         this.actionNeededMemoIsReadOnly =
             this.recordIsViewOnly ||
@@ -626,7 +639,9 @@ class NcDispositionManagerController extends NonConformanceController {
 
         this.dataService.getMemo(ncDescriptionMemoRequest)
             .then(result => {
-                this.ncDescription = this.originalncDescriptionMemo = result.data.text;
+                let htmlText = this.stripMetaTitleTag(result.data.memoHtml);
+                this.ncDescription = this.originalncDescriptionMemo = htmlText;
+                $("#ncDescriptionMemo").html(this.ncDescription);
                 $log.info('ncDescriptionMemo', [ncDescriptionMemoRequest, result]);
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
@@ -821,6 +836,7 @@ class NcDispositionManagerController extends NonConformanceController {
         }
     }
     processDispositionManagerService() {
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.ncDispositionManagerService.process(this.ncData)
             .then(response => {
                 if (response.message) {
@@ -861,6 +877,10 @@ class NcDispositionManagerController extends NonConformanceController {
         if (this.recordIsViewOnly) {  //no need to save or lock if in view only mode.
             this.navBack();
         } else {
+            this.ncDescription = $("#ncDescriptionMemo").html();
+            if(this.originalncDescriptionMemo !== this.ncDescription){
+                this.isRowUpdated = true;
+            }
             if ((this.isRowUpdated)
                 || (this.originalActionNeededMemo !== this.actionNeededMemo)
                 || (this.originalActionTakenMemo !== this.actionTakenMemo)
@@ -888,6 +908,7 @@ class NcDispositionManagerController extends NonConformanceController {
 
     saveNcLine(data, cleanup) {
         $log.info('saveNcLine');
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.ncData.ncline.forEach(c => {
             if (c.ncLetter === data.ncLetter) {
                 c.description = this.ncDescription;
@@ -895,6 +916,7 @@ class NcDispositionManagerController extends NonConformanceController {
                 c.attachmentGrp = this.ncDescriptionAttachSettings.attachmentGrp;
             }
         });
+        
         return this.saveExistingNCData(this.ncData, cleanup);
     }
 
@@ -1093,6 +1115,24 @@ class NcDispositionManagerController extends NonConformanceController {
             "ncsn": this.ncData.ncsn
         }
         this.ncDispositionManagerService.unlock(data);
+    }
+
+    removeHeadAndBodyTagsFromHTML(ncData){
+        for(let i = 0; i<ncData.ncline.length;i++){
+            let htmlText = ncData.ncline[i].description;
+            let wrapped = $("<div>" + htmlText + "</div>");
+            wrapped.find("meta").remove();
+            wrapped.find("title").remove();
+            ncData.ncline[i].description = wrapped.html();
+        }
+    }
+
+    stripMetaTitleTag(textHTML){
+        let htmlText = textHTML;
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
+        return wrapped.html();
     }
 }
 

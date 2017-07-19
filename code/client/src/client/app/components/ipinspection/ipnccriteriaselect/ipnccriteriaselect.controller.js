@@ -295,7 +295,7 @@ class IpnccriteriaselectController extends NonConformanceController {
         if (this.isSerialized && this.entryStateParams.allCriteriaUsed && this.entryStateParams.allCriteriaProcessed) {
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
-            this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
+             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
             this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.    
         }        
         let serials = [];
@@ -328,6 +328,7 @@ class IpnccriteriaselectController extends NonConformanceController {
         
         uniqueCriteriaList.forEach(row =>{
             if (instructionsList) {  //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+
                 const arow = instructionsList.instructions.filter(textRow =>{
                     return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
                 })
@@ -336,7 +337,11 @@ class IpnccriteriaselectController extends NonConformanceController {
                     if (this.ipRecordData.ipTypeObj.critInstHeaderToNc === 'T') {
                         row.instructions = "Criteria Instructions:\n";    
                     }
-                    row.instructions = row.instructions.concat(arow[0].text);                        
+                    let htmlText = arow[0].memoHtml;
+                    let wrapped = $("<div>" + htmlText + "</div>");
+                    wrapped.find("meta").remove();
+                    wrapped.find("title").remove();
+                    row.instructions = row.instructions.concat(wrapped.html());                          
                 }
             } else {
                 row.instructions = "";

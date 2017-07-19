@@ -148,8 +148,10 @@
             <div>
                 <div class="form-group">
                     <label for="" ng-class="{'invalid-label': vm.validations.ncDescription.invalid}">Nonconformance Description</label>
-                    <textarea type="" id="ncDescription" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncDescription.required}" rows="9" id="" 
-                        ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'" ng-readonly="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.ncDescription.tooltip}}"></textarea>
+                    <!--<textarea type="" id="ncDescription" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncDescription.required}" rows="9" id="" 
+                        ng-model="vm.ncLineItem.description" ng-change="vm.ncLineItem.isTextRevised = 'T'" ng-readonly="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.ncDescription.tooltip}}"></textarea>-->
+                        <div id="ncDescription" contenteditable="true" class="form-control input-sm" style="overflow:auto;resize:both"  ng-attr-title="{{vm.validations.ncDescription.tooltip}}"
+                         ng-class="{'required-field': vm.validations.ncDescription.required}" ></div>
                 </div>
             </div>
         </div>

@@ -82,3 +82,8 @@ ipinspectiondetail .zeroRightPadding {
 #instructionsMemo table, td, th {
     border: 1px solid black;
 }
+
+/*div.cke_textarea_inline{
+    overflow: both;
+    resize: both;
+}*/

@@ -29,23 +29,30 @@ class NcCreateController extends NonConformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-
+        this.isFirstTimeLoad = true;
         this.isSerialized = false;
         this.ncTypeData = null;
         this.ncTypeSelectGridConfiguration = null;
+        // this.nccdescription = "<!DOCTYPE html><html><head><style>table, th, td {border: 1px solid black;border-collapse: collapse;}</style></head><body><table style='width:100%'><tr><th>Firstname</th><th>Lastname</th><th>Age</th></tr><tr><td>Jill</td><td>Smith</td><td>50</td></tr><tr><td>Eve</td><td>Jackson</td><td>94</td></tr><tr><td>John</td><td>Doe</td><td>80</td></tr></table></body></html>"
+        // $("#ncDescription").html(this.nccdescription);
+        
+           
+        
 
         this.domain = domain;
         let domainData = this.domain.getNcData();
         if (domainData && domainData.fromState) {
             this.fromState = domainData.fromState;
             this.recordIsViewOnly = domainData.readOnly;
+            $('#ncDescription').attr('contenteditable',!this.recordIsViewOnly);
         } else {
             this.fromState = $stateParams.fromState ? $stateParams.fromState : this.$state.previousState.name;
             domainData.fromState = this.fromState;
             this.recordIsViewOnly = $stateParams.readOnly;
             domainData.readOnly = this.recordIsViewOnly;
+            $('#ncDescription').attr('contenteditable',!this.recordIsViewOnly);
         }
-
+        
         if ($stateParams.ncCreateObj == null) {
             this.name = 'nccreate';
             this.$state = $state;
@@ -57,6 +64,8 @@ class NcCreateController extends NonConformanceController {
             this.defectCodesLoaded = false;
             this.defectLocationsLoaded = false;
             this.ncParam = $stateParams.nonconformanceListDto;
+            // alert(this.ncParam.defects["0"].instructions);
+            // $("#ncDescription").html(this.ncParam.defects["0"].instructions);
             this.ncSerial = $stateParams.ncSerial;
             this.businessUnit = this.$state.$current.locals.globals.user.getBusinessUnit();
             this.loginId = this.$state.$current.locals.globals.user.getLoginId();
@@ -319,6 +328,15 @@ class NcCreateController extends NonConformanceController {
                 });
                 //     }
                 // });
+                var self2 = this;
+                $('#ncDescription').on("DOMSubtreeModified",function(){
+                    if(!self2.isFirstTimeLoad){
+                        self2.ncLineItem.isTextRevised = 'T';
+                        self2.ncLineItem.description = $("#ncDescription").html();
+                        // alert("Changed");
+                    }
+                    self2.isFirstTimeLoad = false;
+            });
             }
         } else {
             for (var obj in $stateParams.ncCreateObj) {
@@ -329,6 +347,16 @@ class NcCreateController extends NonConformanceController {
             // with the copy of ncCreateObj, we need to bind the events and services to the new object.  
             this.dataService = dataService;
             this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
+            var self1 = this;
+            $('#ncDescription').on("DOMSubtreeModified",function(){
+                    if(!self1.isFirstTimeLoad){
+                        self1.ncLineItem.isTextRevised = 'T';
+                        self1.ncLineItem.description = $("#ncDescription").html();
+                        // alert("Changed");
+                    }
+                    self1.isFirstTimeLoad = false;
+            });
+            $("#ncDescription").html(this.ncLineItem.description);
         }
 
         this.setupAttachBars(this.descriptionAttachSettings); //lgh: not sure why there isn't an activate() method
@@ -373,9 +401,11 @@ class NcCreateController extends NonConformanceController {
 
     //mob 3/29/16 #32173: Created another method just for message handlers
     saveNCData(cleanup) {
+        
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData, cleanup);
         if (!cleanup) {
             this.unlockNC({
@@ -396,6 +426,7 @@ class NcCreateController extends NonConformanceController {
             if (this.currentNumber >= 0) {
                 this.writeToExistingLineItem(this.ncLineItem);
             }
+            this.removeHeadAndBodyTagsFromHTML(this.ncData);
             this.saveExistingNCData(this.ncData)
                 .then(data => {
                     this.unlockNC({
@@ -421,6 +452,7 @@ class NcCreateController extends NonConformanceController {
     clickProcess() {
         $log.info('clickProcess', this.ncData, this.ncLineItem);
         this.writeToExistingLineItem(this.ncLineItem);
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         if (this.validate(this.ncData)) {
             this.saveExistingNCData(this.ncData)
                 .then(data => {
@@ -442,6 +474,7 @@ class NcCreateController extends NonConformanceController {
             return;
         }
         this.writeToExistingLineItem(this.ncLineItem);
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         $log.info('clickAllocateDeallocate');
         this.$state.go('app.nonconformance.ncserialnumbersallocatecreate', { ncCreateObj: this });
     }
@@ -455,6 +488,7 @@ class NcCreateController extends NonConformanceController {
         this.currentNumber = 0;
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -467,6 +501,7 @@ class NcCreateController extends NonConformanceController {
         this.writeToExistingLineItem(this.ncLineItem);
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -479,6 +514,7 @@ class NcCreateController extends NonConformanceController {
         this.currentNumber++;
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.updateNCValues();
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -491,6 +527,7 @@ class NcCreateController extends NonConformanceController {
         this.currentNumber = this.getNumberFromLetter(this.letterHighest);
         this.ncLineItem = this.getNCLine(this.letterHighest);
         this.updateNCValues();
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -547,6 +584,7 @@ class NcCreateController extends NonConformanceController {
         this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
         this.letterHighest = this.ncLineItem.ncLetter;
         this.updateNCValues();
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -562,6 +600,7 @@ class NcCreateController extends NonConformanceController {
         this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
         this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
         this.updateNCValues();
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -582,6 +621,7 @@ class NcCreateController extends NonConformanceController {
                         $log.info(`Record Locked : ${this.ncData.message}`);
                         this.userMessage = this.ncData.message;
                         this.recordIsViewOnly = true;
+                        $('#ncDescription').attr('contenteditable',!this.recordIsViewOnly);
                         angular.element('#userMessage').modal('show');
                     }
                 } else if (this.ncData.messageType && this.ncData.messageType == "ERROR") {
@@ -606,6 +646,7 @@ class NcCreateController extends NonConformanceController {
             // });
             if (this.ncData.message) {
                 this.recordIsViewOnly = true;
+                $('#ncDescription').attr('contenteditable',!this.recordIsViewOnly);
                 this.descriptionAttachSettings.isViewOnly = this.recordIsViewOnly;
                 this.navBackMessage = this.ncData.message;
                 angular.element('#navBackMessage').modal('show');
@@ -729,17 +770,19 @@ class NcCreateController extends NonConformanceController {
                         }
                     }
                     this.defectCodesLoaded = true;
-
+                    $("#ncDescription").html(this.ncLineItem.description);
                     this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
                 });
                 //
             });
         }
+
     }
 
     saveDescriptionAttach(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.writeToExistingLineItem(this.ncLineItem);
+        this.removeHeadAndBodyTagsFromHTML(this.ncData);
         this.saveExistingNCData(this.ncData);
     }
 
@@ -887,6 +930,7 @@ class NcCreateController extends NonConformanceController {
             }
         }
         this.descriptionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        $("#ncDescription").html(this.ncLineItem.description);
     }
 
     validate(data) {
@@ -1056,7 +1100,8 @@ class NcCreateController extends NonConformanceController {
         // if(this.isRowUpdated === false){
         //     this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
         // };
-
+        // $("#ncDescription").html(this.ncLineItem.description);
+        $("#ncDescription").html(this.ncLineItem.description);
         if (this.standardDispAttachSettings.attachmentGrp != 0) {
             var copyAttachmentsDTO = {
                 copyFromAttachmentDTO: {},
@@ -1201,6 +1246,16 @@ class NcCreateController extends NonConformanceController {
         } else if (this.fromNCSerial || this.fromNcQtySelect) {
             this.createNCData(this.ncData);
         }
+        var self = this;
+         $('#ncDescription').on("DOMSubtreeModified",function(){
+                if(!self.isFirstTimeLoad){
+                    self.ncLineItem.isTextRevised = 'T';
+                    self.ncLineItem.description = $("#ncDescription").html();
+                    // alert("Changed");
+                }
+                self.isFirstTimeLoad = false;
+        });
+        
     }
 
     ncTypeSelectCancelClick() {
@@ -1209,6 +1264,23 @@ class NcCreateController extends NonConformanceController {
         setTimeout(() => {
             this.navBack();
         }, 250);
+    }
+
+    removeHeadAndBodyTagsFromHTML(ncData){
+        for(let i = 0; i<ncData.ncline.length;i++){
+            let htmlText = ncData.ncline[i].description;
+            let wrapped = $("<div>" + htmlText + "</div>");
+            wrapped.find("meta").remove();
+            wrapped.find("title").remove();
+            ncData.ncline[i].description = wrapped.html();
+            // let reg = /\<body[^>]*\>([^]*)\<\/body/m;
+            // let coreHTML = htmlText.match( reg );
+            // if(coreHTML){
+            //     ncData.ncline[i].description = coreHTML[1];
+            // }else{
+            //     ncData.ncline[i].description = htmlText;
+            // }
+        }
     }
 }
 
