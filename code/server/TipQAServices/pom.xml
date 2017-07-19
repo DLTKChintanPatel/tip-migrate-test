@@ -37,10 +37,5 @@
             <artifactId>pd4mljava</artifactId>    
             <version>3.10.3</version>  
         </dependency>
-        <dependency>    
-            <groupId>com.jsoup</groupId>    
-            <artifactId>jsoupjava</artifactId>    
-            <version>1.10.3</version>  
-        </dependency> 
     </dependencies>
 </project>
