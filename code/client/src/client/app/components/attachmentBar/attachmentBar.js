@@ -287,7 +287,11 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
                 
                 showModal(modalSettings);
             }
-        }, function(response) {});
+        }, function(response) {
+            if(!response.data){
+                $('#serverConnectivityMessage').modal('show');
+            }
+        });
         
     };
 
@@ -314,7 +318,11 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
             }
             
             thisScope.saveParent({attachmentGrp: thisScope.settings.attachmentGrp});
-        }, function(response) {});
+        }, function(response) {
+            if(!response.data){
+                $('#serverConnectivityMessage').modal('show');
+            }
+        });
     };
     
     thisScope.downloadFile = function(aFile) {

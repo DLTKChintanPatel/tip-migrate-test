@@ -796,8 +796,6 @@ class IpinspectiondetailController extends IpInspectionController {
     saveRow(rowData, hideLoadPanel, sync) {
         $log.info('saveRow');
 
-        this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  
-        this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         if (rowData) {
             var saveChecks = {
                 isNewCriteriaRow: false,
@@ -833,11 +831,15 @@ class IpinspectiondetailController extends IpInspectionController {
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if (rowData) {
                 if (angular.isArray(result.ipCrit)) {
-                    angular.merge(rowData, result.ipCrit[0])
+                    angular.merge(rowData, result.ipCrit[result.ipCrit.length - 1])
                 }
                 angular.merge(rowData, saveChecks);  //Reset criteria save state.
             }
             rowData.isSuppressedCriteriaClearing = false;
+
+            //Empty IP criteria array only if is saved successfully in database
+            this.saveInspectionRowRequestDTO.ipCrit = [];  //DO we need the array?  
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         });
     }
     processResultsRemarks(rowData) {

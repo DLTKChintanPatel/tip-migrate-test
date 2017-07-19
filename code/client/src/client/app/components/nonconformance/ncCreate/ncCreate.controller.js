@@ -485,11 +485,13 @@ class NcCreateController extends NonConformanceController {
             return;
         }
         this.writeToExistingLineItem(this.ncLineItem);
-        this.currentNumber = 0;
-        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
-        this.updateNCValues();
-        this.removeHeadAndBodyTagsFromHTML(this.ncData);
-        this.saveExistingNCData(this.ncData);
+		this.removeHeadAndBodyTagsFromHTML(this.ncData);
+        //Navigate to other letter only when saving of existing letter completes
+        this.saveExistingNCData(this.ncData).then(data => {
+            this.currentNumber = 0;
+            this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+            this.updateNCValues();            
+        });
     }
 
     clickPrevious() {
@@ -497,12 +499,14 @@ class NcCreateController extends NonConformanceController {
         if (this.currentNumber <= 0) {
             return;
         }
-        this.currentNumber--;
         this.writeToExistingLineItem(this.ncLineItem);
-        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
-        this.updateNCValues();
-        this.removeHeadAndBodyTagsFromHTML(this.ncData);
-        this.saveExistingNCData(this.ncData);
+		this.removeHeadAndBodyTagsFromHTML(this.ncData);
+        //Navigate to other letter only when saving of existing letter completes
+        this.saveExistingNCData(this.ncData).then(data => {
+            this.currentNumber--;
+            this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+            this.updateNCValues();          
+        });
     }
 
     clickNext() {
@@ -511,24 +515,44 @@ class NcCreateController extends NonConformanceController {
             return;
         }
         this.writeToExistingLineItem(this.ncLineItem);
-        this.currentNumber++;
-        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
-        this.updateNCValues();
-        this.removeHeadAndBodyTagsFromHTML(this.ncData);
-        this.saveExistingNCData(this.ncData);
+		this.removeHeadAndBodyTagsFromHTML(this.ncData);
+        //Navigate to other letter only when saving of existing letter completes
+        this.saveExistingNCData(this.ncData).then(data => {
+            this.currentNumber++;
+            this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+            this.updateNCValues();
+        });
     }
 
-    clickLast() {
+    clickLast(isDeletingLetter) {
         $log.info('clickLast');
         if (this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter(this.letterHighest)) {
             return;
         }
         this.writeToExistingLineItem(this.ncLineItem);
-        this.currentNumber = this.getNumberFromLetter(this.letterHighest);
-        this.ncLineItem = this.getNCLine(this.letterHighest);
-        this.updateNCValues();
-        this.removeHeadAndBodyTagsFromHTML(this.ncData);
-        this.saveExistingNCData(this.ncData);
+		this.removeHeadAndBodyTagsFromHTML(this.ncData);
+        //Navigate to other letter only when saving of existing letter completes
+        this.saveExistingNCData(this.ncData).then(data => {
+            this.currentNumber = this.getNumberFromLetter(this.letterHighest);
+            this.ncLineItem = this.getNCLine(this.letterHighest);
+            this.updateNCValues();
+
+            //To wait for call back to delete the last letter, otherwise it will delete incorrect letter 
+            if(isDeletingLetter){
+                if (this.currentNumber == 0) {
+                    return;
+                }
+                const index = this.getNCLineIndex(this.getHighestNCLine().ncLetter);
+                this.ncData.ncline.splice(index, 1);
+				this.removeHeadAndBodyTagsFromHTML(this.ncData);
+                this.saveExistingNCData(this.ncData).then(data => {
+                    this.currentNumber--;
+                    this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
+                    this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
+                    this.updateNCValues();
+                });
+            }         
+        });
     }
 
     clickAdd() {
@@ -541,67 +565,57 @@ class NcCreateController extends NonConformanceController {
         if (this.currentNumber >= 0) {
             this.writeToExistingLineItem(this.ncLineItem);
         }
-        this.currentNumber = this.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
-        this.ncLineItem =
-            {
-                "ncsn": 0,
-                "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                "revision": 0,
-                "businessUnit": this.businessUnit,
-                "defectCode": '',
-                "loginid": this.loginId,
-                "defectQty": 0,
-                "description": '',
-                "nclineMtsn": 0,
-                "attachmentGrp": 0,
-                "dispPn": null,
-                "dispPnSn": null,
-                "modLinkFrom": '',
-                "defectLocation": '',
-                "modLinkSN": 0,
-                "referenceDesignator": '',
-                "serials": [],
-                "isTextRevised": 'F'
-            };
-        if (this.ncSerial.length === 1) {
-            this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
-
-            this.ncData.serialCreate.push(
+        this.saveExistingNCData(this.ncData).then(data => {
+            //Create new letter if current letter successfully saved
+            this.currentNumber = this.currentNumber != -1 ? this.getNumberFromLetter(this.letterHighest) + 1 : 0;
+            this.ncLineItem =
                 {
-                    "ncsn": 1,
+                    "ncsn": 0,
                     "ncLetter": this.getLetterFromNumber(this.currentNumber),
-                    "ncTransactSN": 0,
+                    "revision": 0,
                     "businessUnit": this.businessUnit,
-                    "quantity": 1,
-                    "serialNumber": this.ncSerial[0].SerialNumber
-                });
-        }
-        if (!this.isSerialized && this.ncData.ncQtyNc == 1) {  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
-            this.ncLineItem.lineQty = 1;
-            this.ncLineItem.defectQty = 1;
-        }
+                    "defectCode": '',
+                    "loginid": this.loginId,
+                    "defectQty": 0,
+                    "description": '',
+                    "nclineMtsn": 0,
+                    "attachmentGrp": 0,
+                    "dispPn": null,
+                    "dispPnSn": null,
+                    "modLinkFrom": '',
+                    "defectLocation": '',
+                    "modLinkSN": 0,
+                    "referenceDesignator": '',
+                    "serials": [],
+                    "isTextRevised": 'F'
+                };
+            if (this.ncSerial.length === 1) {
+                this.ncLineItem.serials.push(this.ncSerial[0].SerialNumber);
 
-        this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
-        this.letterHighest = this.ncLineItem.ncLetter;
-        this.updateNCValues();
-        this.removeHeadAndBodyTagsFromHTML(this.ncData);
-        this.saveExistingNCData(this.ncData);
+                this.ncData.serialCreate.push(
+                    {
+                        "ncsn": 1,
+                        "ncLetter": this.getLetterFromNumber(this.currentNumber),
+                        "ncTransactSN": 0,
+                        "businessUnit": this.businessUnit,
+                        "quantity": 1,
+                        "serialNumber": this.ncSerial[0].SerialNumber
+                    });
+            }
+            if (!this.isSerialized && this.ncData.ncQtyNc == 1) {  //JPC 4/9/16 ID#32317 per jmw if non-serialized qty of 1 then auto set new letter qtys. 
+                this.ncLineItem.lineQty = 1;
+                this.ncLineItem.defectQty = 1;
+            }
+
+            this.ncData.ncline.push(jQuery.extend(true, {}, this.ncLineItem));
+            this.letterHighest = this.ncLineItem.ncLetter;
+            this.updateNCValues();          
+        });
     }
 
     clickDelete() {
         $log.info('clickDelete');
-        this.clickLast();
-        if (this.currentNumber == 0) {
-            return;
-        }
-        const index = this.getNCLineIndex(this.getHighestNCLine().ncLetter);
-        this.ncData.ncline.splice(index, 1);
-        this.currentNumber--;
-        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.currentNumber));
-        this.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
-        this.updateNCValues();
-        this.removeHeadAndBodyTagsFromHTML(this.ncData);
-        this.saveExistingNCData(this.ncData);
+        this.clickLast(true);
     }
 
     clickCancel() {
