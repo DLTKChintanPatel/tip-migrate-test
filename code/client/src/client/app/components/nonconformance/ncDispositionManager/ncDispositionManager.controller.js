@@ -657,7 +657,7 @@ class NcDispositionManagerController extends NonConformanceController {
         }
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         $log.info('onSelectionChanged: selected data', this.selectedDisposition);
-        if (e.currentDeselectedRowKeys.length > 0 && e.currentSelectedRowKeys.length > 0 && this.vm.rowUpdated == true && !this.skipRowSaving) {
+        if (e.currentDeselectedRowKeys.length > 0 && e.currentSelectedRowKeys.length > 0 && this.vm.isRowUpdated == true && !this.skipRowSaving) {
             const deselectedRow = e.currentDeselectedRowKeys[0];
             const deselectedRowIndex = $("#gridContainer").dxDataGrid("instance").getRowIndexByKey(deselectedRow);
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
