@@ -454,8 +454,8 @@ class NcDispositionManagerController extends NonConformanceController {
             return this.ncDispositionManagerService.saveExistingNonConformance(data, cleanup)
                 .then(data => {
                     $log.info('saveExistingNCData: end', data);
-                    this.ncData = data;
-                });
+                    return this.ncData = data;
+                },error => {});
         }
     }
 
@@ -657,26 +657,50 @@ class NcDispositionManagerController extends NonConformanceController {
         }
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         $log.info('onSelectionChanged: selected data', this.selectedDisposition);
-        if (e.currentDeselectedRowKeys.length > 0 && this.vm.isRowUpdated == true) {
+        if (e.currentDeselectedRowKeys.length > 0 && e.currentSelectedRowKeys.length > 0 && this.vm.isRowUpdated == true && !this.skipRowSaving) {
             const deselectedRow = e.currentDeselectedRowKeys[0];
+            const deselectedRowIndex = $("#gridContainer").dxDataGrid("instance").getRowIndexByKey(deselectedRow);
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
             if (deselectedRow.ncLine.length == 1) {
-                this.vm.saveNcLine(deselectedRow);
+                this.vm.saveNcLine(deselectedRow).then(data => {
+                    if(data){
+                        this.vm.updateView(this);
+                        this.vm.isRowUpdated = false;
+                    }else{
+                        this.skipRowSaving = true;
+                        $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([deselectedRowIndex]);
+                        // this.skipRowSaving = true;
+                    }
+                })
             } else {
-                this.vm.saveData(deselectedRow);
+                this.vm.saveData(deselectedRow).then(data => {
+                    if(data){
+                        this.vm.updateView(this);
+                        this.vm.isRowUpdated = false;
+                    }else{
+                        this.skipRowSaving = true;
+                        $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([deselectedRowIndex]);
+                        // this.skipRowSaving = true;
+                    }
+                })
             }
+        }else{
+            this.skipRowSaving = false;
+            this.vm.updateView(this);
         }
-        const data = this.selectedDisposition;
+    }
+
+    updateView(self) {
+        const data = self.selectedDisposition;
         if (data) {
-            this.vm.updateMemoFields(data);
-            this.vm.dispositionCode = data.disposition;
-            this.vm.disableDisposition = ((data.ncLine.length == 1) ||
+            self.vm.updateMemoFields(data);
+            self.vm.dispositionCode = data.disposition;
+            self.vm.disableDisposition = ((data.ncLine.length == 1) ||
                 (data.taskCode == "A" && data.actionCompleteBool) ||
                 (data.taskCode == "I" && data.inspectionCompleteBool) ||
                 (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool));
         }
-
-        this.vm.isRowUpdated = false;
+        
     }
 
     onCellPrepared(e) {
@@ -927,16 +951,16 @@ class NcDispositionManagerController extends NonConformanceController {
                 c.attachmentGrp = this.ncDescriptionAttachSettings.attachmentGrp;
             }
         });
-        
+
         return this.saveExistingNCData(this.ncData, cleanup);
     }
 
     saveData(rowData) {
         $log.info('saveData');
-        this.saveDispositionManager(rowData)
+        return this.saveDispositionManager(rowData)
             .then(data => {
-                this.ncDispositionManagerData = data;
-            });
+                return this.ncDispositionManagerData = data;
+            },error => {});
     }
 
     saveDispositionManager(data, cleanup) {
@@ -1128,7 +1152,7 @@ class NcDispositionManagerController extends NonConformanceController {
         this.ncDispositionManagerService.unlock(data);
     }
 
-    removeHeadAndBodyTagsFromHTML(ncData){
+     removeHeadAndBodyTagsFromHTML(ncData){
         for(let i = 0; i<ncData.ncline.length;i++){
             let htmlText = ncData.ncline[i].description;
             let wrapped = $("<div>" + htmlText + "</div>");
