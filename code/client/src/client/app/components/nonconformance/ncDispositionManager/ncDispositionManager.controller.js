@@ -651,7 +651,10 @@ class NcDispositionManagerController extends NonConformanceController {
     onSelectionChanged(e) {
         $log.info('NcDispositionManager::onSelectionChanged e', e);
         this.selectedDisposition = e.selectedRowsData[0];
-
+        this.vm.ncDescription = $("#ncDescriptionMemo").html();
+        if(this.vm.originalncDescriptionMemo !== this.vm.ncDescription){
+                this.vm.isRowUpdated = true;
+        }
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         $log.info('onSelectionChanged: selected data', this.selectedDisposition);
         if (e.currentDeselectedRowKeys.length > 0 && e.currentSelectedRowKeys.length > 0 && this.vm.rowUpdated == true && !this.skipRowSaving) {
@@ -848,6 +851,10 @@ class NcDispositionManagerController extends NonConformanceController {
 
     processClick() {
         $log.info('processClick');
+        this.ncDescription = $("#ncDescriptionMemo").html();
+        if(this.originalncDescriptionMemo !== this.ncDescription){
+                this.isRowUpdated = true;
+        }
         if ((this.isRowUpdated)
             || (this.originalActionNeededMemo !== this.actionNeededMemo)
             || (this.originalActionTakenMemo !== this.actionTakenMemo)) {
@@ -875,6 +882,10 @@ class NcDispositionManagerController extends NonConformanceController {
 
     saveAndUnlock(cleanup) {
         $log.info('saveAndUnlock');
+        this.ncDescription = $("#ncDescriptionMemo").html();
+        if(this.originalncDescriptionMemo !== this.ncDescription){
+                this.isRowUpdated = true;
+        }
         if ((this.isRowUpdated)
             || (this.originalActionNeededMemo !== this.actionNeededMemo)
             || (this.originalActionTakenMemo !== this.actionTakenMemo)
