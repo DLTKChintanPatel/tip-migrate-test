@@ -26,7 +26,7 @@ class WostatusController extends ComponentController {
         this.gridTestInspectConfig = this.gridConfigurationTestInspect;
 
         this.wostatusservice.getWorkOrderHasRepairOrder().then(result => {
-            this.hasRepairOrder = result;
+            this.hasRepairOrder = result.hasRepairOrder;
             let viewAll = true;  //Show All Operations if this is the first time the user accesses this screen.
             if (angular.isDefined(this.domain.viewAllOperations))
                 viewAll = this.domain.viewAllOperations;
