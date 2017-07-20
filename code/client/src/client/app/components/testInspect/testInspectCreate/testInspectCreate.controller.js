@@ -109,6 +109,8 @@ class TestInspectCreateController extends TestInspectController {
         $('.modal-backdrop').remove();
     }
     thenSetupData(data) {
+        let stripedHTML = this.stripMetaTitleTag( data.snSpecialInstructionHtmlText);
+        data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data;
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
@@ -490,7 +492,7 @@ class TestInspectCreateController extends TestInspectController {
                     serials: serials,
                     defectCode: row.defectCode,
                     defectQty: row.defectQty,
-                    snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
+                    snSpecialInstructionText: this.dataObject.snSpecialInstructionHtmlText,
                     resultRemarks: this.dataObject.resultRemarks,
                     loginId: this.dataService.getUser().getLoginId(),
                     partNumber: row.partNumber,
@@ -504,7 +506,7 @@ class TestInspectCreateController extends TestInspectController {
                 serials: serials,
                 defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
                 defectQty: this.dataObject.defectQty,
-                snSpecialInstructionText: this.dataObject.snSpecialInstructionText,
+                snSpecialInstructionText: this.dataObject.snSpecialInstructionHtmlText,
                 resultRemarks: this.dataObject.resultRemarks,
                 loginId: this.dataService.getUser().getLoginId(),
                 partNumber: this.componentDetails.partNumber,
@@ -1334,6 +1336,14 @@ class TestInspectCreateController extends TestInspectController {
                 this.saveToolNumEntered();
             }
         });
+    }
+
+     stripMetaTitleTag(textHTML){
+        let htmlText = textHTML;
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
+        return wrapped.html();
     }
     // END Record Tool functions
     //************************************************************************************
