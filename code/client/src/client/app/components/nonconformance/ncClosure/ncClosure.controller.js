@@ -664,7 +664,9 @@ class NcClosureController extends NonConformanceController {
 
             dataService.getMemo(nonconformanceDescriptionMemoRequest)
                 .then(result => {
-                    this.ncDescription = result.data.text;
+                    let htmlText = this.stripMetaTitleTag(result.data.memoHtml);
+                    this.ncDescription = htmlText;
+                    $("#ncDescription").html(this.ncDescription);
                     $log.info('nonconformanceDescriptionMemo', [nonconformanceDescriptionMemoRequest, result]);
                 });
         };
@@ -705,6 +707,14 @@ class NcClosureController extends NonConformanceController {
             }
         }
         return doLogout;
+    }
+
+     stripMetaTitleTag(textHTML){
+        let htmlText = textHTML;
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
+        return wrapped.html();
     }
 }
 

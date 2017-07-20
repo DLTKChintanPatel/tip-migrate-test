@@ -1361,8 +1361,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     this.ipDetailService.getIpInspectionMemo(instructionParams)
                         .then(data => {
                             //$log.info(angular.toJson(data));
-                            this.instructions = data.text;
-                            $("#instructionsMemo").html(data.memoHtml);
+                            let htmlMemo = this.stripMetaTitleTag(data.memoHtml);
+                            this.instructions = htmlMemo;
+                            $("#instructionsMemo").html(htmlMemo);
                         });
                 } else {
                     this.instructions = '';
@@ -2962,6 +2963,14 @@ class IpinspectiondetailController extends IpInspectionController {
     }
     allowCriteriaValidationFromOperationStatus(operationStatus) {
         return this.ipDetailService.allowCriteriaValidationFromOperationStatus(operationStatus, this.operationStatus)
+    }
+
+     stripMetaTitleTag(textHTML){
+        let htmlText = textHTML;
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
+        return wrapped.html();
     }
 }
 export default IpinspectiondetailController;

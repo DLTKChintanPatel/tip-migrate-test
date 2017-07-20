@@ -335,7 +335,7 @@ class IpnccriteriaselectController extends NonConformanceController {
                 row.instructions = "";                
                 if(angular.isArray(arow) && arow.length > 0){
                     if (this.ipRecordData.ipTypeObj.critInstHeaderToNc === 'T') {
-                        row.instructions = "Criteria Instructions: \n";    
+                        row.instructions = "<p>"+"Criteria Instructions: \n" +"</p>";    
                     }
                     let htmlText = arow[0].memoHtml;
                     let wrapped = $("<div>" + htmlText + "</div>");
@@ -349,7 +349,7 @@ class IpnccriteriaselectController extends NonConformanceController {
             let resultText = "";
             if (this.ipRecordData.ipTypeObj.critRmrkToNc === 'T') {
                 if (this.ipRecordData.ipTypeObj.critRmrkHeaderToNc ) {
-                    resultText = "Remarks: \n";    
+                    resultText = "<p>" +"Remarks: \n" +"</p>";    
                 }
                 resultText = resultText.concat(row.result ? row.result : "");
             }
