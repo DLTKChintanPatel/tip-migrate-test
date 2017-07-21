@@ -131,5 +131,15 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrPoScale.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicWeights.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrMemoText.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaType.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaLinkedDocuments.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaCategory.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GProcessCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GCaCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GCauseCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CalineD.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CalineCaCo.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaTaskPlan.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CalineCls.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

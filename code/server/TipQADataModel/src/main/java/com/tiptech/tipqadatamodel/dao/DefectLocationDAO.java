@@ -45,4 +45,13 @@ public class DefectLocationDAO {
         return (List<GDefectLocation>) cr.list();
     }
     
+     public List<GDefectLocation> getCaDefectLocation (List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GDefectLocation.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("RStatus", "A"));
+        List<GDefectLocation> CaDefectLocation = ca.list();   
+        return CaDefectLocation;
+      }
+    
 }

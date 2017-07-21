@@ -537,4 +537,14 @@ public class ItemDAO extends BaseDAO {
         int isSucess = query.executeUpdate();
         return (isSucess > 0)? true : false;
     }
+    
+    public List<GItemMaster> getCaParts (List<String> businessUnitList, String partNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GItemMaster.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("partNumber", partNumber));
+        List<GItemMaster> CaParts = ca.list();   
+        return CaParts;
+      }
+    
 }

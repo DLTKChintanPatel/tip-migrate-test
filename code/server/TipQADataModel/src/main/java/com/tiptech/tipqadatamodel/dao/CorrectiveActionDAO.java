@@ -5,13 +5,32 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CalineCaCo;
+import com.tiptech.tipqadatamodel.domain.CalineCls;
+import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +45,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CorrectiveActionDAO {
     @Autowired
     private SessionFactory sessionFactory;
-    
+   
     public List<Correct> getPortalCorrectiveActions(PortalRequestDTO aRequest, List<String> allowedTypes) {
         try {
             StringBuilder sql = new StringBuilder(2048);
@@ -139,4 +158,53 @@ public class CorrectiveActionDAO {
             throw e;
         }
     }
+    
+     public List<CAListResultDTO> getCAList(String supplier,  String businessUnit, List<String> caTypes) {
+ 
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN \n" +                
+                " FROM  CORRECT CORRECT \n" +
+                " WHERE (CORRECT.CA_TYPE IN ('CA','EN','JA'))\n" +
+                " AND (CORRECT.CA_STATUS <> 'VD') \n" +
+                " AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n" +
+                " AND (CORRECT.CA_SUPPLIER = :caSupplier) \n" +
+                " ORDER BY CORRECT.CASN \n");
+       
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("caSupplier", supplier);
+        query.setParameter("businessUnit", businessUnit);
+        //query.setParameterList("caTypes", caTypes);// need to update 
+       
+        List<Object[]> queryResponse = query.list();
+        List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
+        
+         for(Object item[] : queryResponse){
+            CAListResultDTO ca = new CAListResultDTO();
+            ca.setSiteCode((String)item[0]);
+            ca.setBusinessUnit((String)item[1]);
+            ca.setCaType((String)item[2]);
+            ca.setCanumber((String)item[3]);
+            ca.setCaStatus((String)item[4]);
+            ca.setMfgPartNumber((String)item[5]);
+            ca.setCaDateCreat((Date)item[6]);
+            ca.setCaDateReq((Date)item[7]);
+            ca.setCaSummary((String)item[8]);
+            long casn = ((BigDecimal)item[9]).longValue();
+            ca.setCasn(casn);
+            response.add(ca);
+        }
+        return  response; 
+
+    }
+     
+     public List<Correct> getCaRecords(String businessUnit,Long casn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(Correct.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        List<Correct> CaRecords = ca.list();
+        return CaRecords;
+     }  
 }
