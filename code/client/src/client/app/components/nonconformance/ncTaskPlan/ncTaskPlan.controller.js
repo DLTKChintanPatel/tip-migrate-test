@@ -542,15 +542,28 @@ class NcTaskPlanController extends NonConformanceController {
         $("#gridContainer").dxDataGrid('instance').saveEditData();
         $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
         $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
-        if (e.currentDeselectedRowKeys.length > 0 && this.vm.isRowUpdated == true) {
+        if (e.currentDeselectedRowKeys.length > 0 && this.vm.isRowUpdated == true && !this.skipRowSaving) {
             const deselectedRow = e.currentDeselectedRowKeys[0];
+            const deselectedRowIndex = $("#gridContainer").dxDataGrid("instance").getRowIndexByKey(deselectedRow);
             $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
-            this.vm.saveData(deselectedRow);
-            if (e.data) {
-                this.vm.loadNonGridFieldsBasedOffOfRowData(e.data);
-            } else {
-                this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
-            }
+            this.vm.saveData(deselectedRow).then(data => {
+                if(data){
+                    if (e.data) {
+                        this.vm.loadNonGridFieldsBasedOffOfRowData(e.data);
+                    } else {
+                        this.vm.loadNonGridFieldsBasedOffOfRowData(e.component.getSelectedRowsData()[0]);
+                    }
+                    this.vm.isRowUpdated = false;
+                }else{
+                    //On navigating back to previous row grid call onSelectionChanged again
+                    //Don't save current row
+                    this.skipRowSaving = true;
+                    //Take user back to previous row if data doesn't save on row change
+                    $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([deselectedRowIndex]);
+                }
+            });
+        }else{
+            this.skipRowSaving = false;
         }
         const data = this.selectedTaskPlan;
         this.vm.ncTaskPlanService.getMemoText(data.taskPlanMtsn)
@@ -567,7 +580,6 @@ class NcTaskPlanController extends NonConformanceController {
         //$('#gridContainer').dxDataGrid('instance').columnOption("inspectCompleteBool", "allowEditing", this.selectedTaskPlan.inspectCompleteIsEditable);
         //$('#gridContainer').dxDataGrid('instance').columnOption("taskCompleteBool", "allowEditing", this.selectedTaskPlan.taskCompleteIsEditable);
         
-        this.vm.isRowUpdated = false;
     }
     
     saveResultAttach(attachmentGrp) {
@@ -585,18 +597,25 @@ class NcTaskPlanController extends NonConformanceController {
 
         return this.ncTaskPlanService.setNonconformanceTask(taskPlanDto, resultsText, resultsMemoOriginal, cleanup)
             .then(responseData => {
-                $log.info('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
-                taskPlanDto.tpsn = responseData.tpsn;
-                taskPlanDto.taskCompleteOriginal = taskPlanDto.taskComplete;       //JPC 4/14/16 ID#32374 Set original values after save.
-                taskPlanDto.inspectCompleteOriginal = taskPlanDto.inspectComplete;
-                if (responseData.resultMtsn !== 0) {
-                    taskPlanDto.resultMtsn = responseData.resultMtsn;
-                }
-                if (responseData.dateCompleted) {
-                    taskPlanDto.dateCompleted = responseData.dateCompleted;
-                }
-                if (responseData.dateInspected) {
-                    taskPlanDto.dateInspected = responseData.dateInspected;
+                //If responseData is null that means there is no response from server
+                if(responseData){
+                    $log.info('saveData Result [responseData, taskPlanDto]', [responseData, taskPlanDto]);
+                    taskPlanDto.tpsn = responseData.tpsn;
+                    taskPlanDto.taskCompleteOriginal = taskPlanDto.taskComplete;       //JPC 4/14/16 ID#32374 Set original values after save.
+                    taskPlanDto.inspectCompleteOriginal = taskPlanDto.inspectComplete;
+                    if (responseData.resultMtsn !== 0) {
+                        taskPlanDto.resultMtsn = responseData.resultMtsn;
+                    }
+                    if (responseData.dateCompleted) {
+                        taskPlanDto.dateCompleted = responseData.dateCompleted;
+                    }
+                    if (responseData.dateInspected) {
+                        taskPlanDto.dateInspected = responseData.dateInspected;
+                    }
+                    return responseData;
+                }else{
+                    //Return null to the caller to display warnin if any.
+                    return responseData;
                 }
             });
     }

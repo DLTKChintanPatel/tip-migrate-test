@@ -160,7 +160,7 @@ class NcTaskPlanService {
                     $log.info('setNonconformanceTask: response', response);
                 }
                 return response.data;
-            });
+            }, error => {});
     }
     isTaskPlanComplete(gridDataSourceConfiguration, isAutoCloseAfterTaskPlan, nonconformCloseResponseDto) {
         $log.info('NcTaskPlanController::isTaskPlanComplete');
