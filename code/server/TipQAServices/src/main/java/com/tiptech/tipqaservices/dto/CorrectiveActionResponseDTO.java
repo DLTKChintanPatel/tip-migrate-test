@@ -1,0 +1,140 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CalineCaCo;
+import com.tiptech.tipqadatamodel.domain.CalineCls;
+import com.tiptech.tipqadatamodel.domain.CalineD;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+/**
+ *
+ * @author Anand
+ */
+public class CorrectiveActionResponseDTO extends BaseDTO {
+    private List<Correct> caResults;
+    private List<CaType> caTypes;
+    private List<CaLinkedDocuments> caDocuments;
+    private List<CaCategory> CaCategories;
+    private List<GProcessCodes> caProcessCodes;
+    private List<GDefectLocation> caDefectLocation;
+    private List<GCaCode> caCode;
+    private  List<GCauseCodes> caCauseCodes;
+    private List<CalineD> calineD;
+    private List<CalineCaCo> calineCaCo;
+    private List<CaTaskPlan> caTaskPlan;
+    private List<CalineCls> CaClosure;
+
+    public List<CalineCls> getCaClosure() {
+        return CaClosure;
+    }
+
+    public void setCaClosure(List<CalineCls> CaClosure) {
+        this.CaClosure = CaClosure;
+    }
+
+    public List<CaTaskPlan> getCaTaskPlan() {
+        return caTaskPlan;
+    }
+
+    public void setCaTaskPlan(List<CaTaskPlan> caTaskPlan) {
+        this.caTaskPlan = caTaskPlan;
+    }
+
+    public List<CalineCaCo> getCalineCaCo() {
+        return calineCaCo;
+    }
+
+    public void setCalineCaCo(List<CalineCaCo> calineCaCo) {
+        this.calineCaCo = calineCaCo;
+    }
+
+    public List<CalineD> getCalineD() {
+        return calineD;
+    }
+
+    public void setCalineD(List<CalineD> calineD) {
+        this.calineD = calineD;
+    }
+
+    public List<GCauseCodes> getCaCauseCodes() {
+        return caCauseCodes;
+    }
+
+    public void setCaCauseCodes(List<GCauseCodes> caCauseCodes) {
+        this.caCauseCodes = caCauseCodes;
+    }
+
+    public List<GCaCode> getCaCode() {
+        return caCode;
+    }
+
+    public void setCaCode(List<GCaCode> caCode) {
+        this.caCode = caCode;
+    }
+
+    public List<GDefectLocation> getCaDefectLocation() {
+        return caDefectLocation;
+    }
+
+    public void setCaDefectLocation(List<GDefectLocation> caDefectLocation) {
+        this.caDefectLocation = caDefectLocation;
+    }
+
+    public List<GProcessCodes> getCaProcessCodes() {
+        return caProcessCodes;
+    }
+
+    public void setCaProcessCodes(List<GProcessCodes> caProcessCodes) {
+        this.caProcessCodes = caProcessCodes;
+    }
+
+    public List<CaCategory> getCaCategories() {
+        return CaCategories;
+    }
+
+    public void setCaCategories(List<CaCategory> CaCategories) {
+        this.CaCategories = CaCategories;
+    }
+
+    public List<CaLinkedDocuments> getCaDocuments() {
+        return caDocuments;
+    }
+
+    public void setCaDocuments(List<CaLinkedDocuments> caDocuments) {
+        this.caDocuments = caDocuments;
+    }
+
+    public List<CaType> getCaTypes() {
+        return caTypes;
+    }
+
+    public void setCaTypes(List<CaType> caTypes) {
+        this.caTypes = caTypes;
+    }
+
+    public List<Correct> getCaResults() {
+        return caResults;
+    }
+
+    public void setCaResults(List<Correct> caResults) {
+        this.caResults = caResults;
+    }
+
+   
+    
+}
