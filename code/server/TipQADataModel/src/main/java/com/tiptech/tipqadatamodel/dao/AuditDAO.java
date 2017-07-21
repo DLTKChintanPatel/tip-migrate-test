@@ -85,6 +85,7 @@ public class AuditDAO {
             " LEFT JOIN G_VENDOR_SITES ON\n" +
             "  (AM_RECORD.SUPPLIER = G_VENDOR_SITES.V_NUMBER)\n" +
             "   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT)\n" +
+            "   AND (AM_RECORD.SITE_CODE = G_VENDOR_SITES.SITE_CODE)\n" +
             "  LEFT JOIN G_CONTRACT ON\n" +
             "   (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n" +
             "   AND (AM_RECORD.BUSINESS_UNIT = G_CONTRACT.BUSINESS_UNIT)\n" +
