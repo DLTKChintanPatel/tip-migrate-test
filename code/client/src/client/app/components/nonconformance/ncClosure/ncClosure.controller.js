@@ -536,14 +536,22 @@ class NcClosureController extends NonConformanceController {
             if (this.currentLineLetterIndex === 0) {
                 // noop
             } else {
-                this.updateLineLetter(0);
+                //Save memotext on navigation between letters
+                this.saveNonconformance()
+                    .then(response => {
+                        this.updateLineLetter(0);
+                    }); 
             }
         };
 
         this.clickPrevious = () => {
             $log.info('clickPrevious');
             if (this.currentLineLetterIndex > 0) {
-                this.updateLineLetter(this.currentLineLetterIndex - 1);
+                //Save memotext on navigation between letters
+                this.saveNonconformance()
+                    .then(response => {
+                        this.updateLineLetter(this.currentLineLetterIndex - 1);
+                    }); 
             } else {
                 // noop. the button should probably be disabled
             }
@@ -552,7 +560,11 @@ class NcClosureController extends NonConformanceController {
         this.clickNext = () => {
             $log.info('clickNext');
             if (this.currentLineLetterIndex < this.lineLetters.length - 1) {
-                this.updateLineLetter(this.currentLineLetterIndex + 1);
+                //Save memotext on navigation between letters
+                this.saveNonconformance()
+                    .then(response => {
+                        this.updateLineLetter(this.currentLineLetterIndex + 1);
+                    });
             } else {
                 // noop. the button should probably be disabled
             }
@@ -563,7 +575,11 @@ class NcClosureController extends NonConformanceController {
             if (this.lineLetters.length - 1 === this.currentLineLetterIndex) {
                 // noop
             } else {
-                this.updateLineLetter(this.lineLetters.length - 1);
+                //Save memotext on navigation between letters
+                this.saveNonconformance()
+                    .then(response => {
+                        this.updateLineLetter(this.lineLetters.length - 1);
+                    });
             }
         };
 
