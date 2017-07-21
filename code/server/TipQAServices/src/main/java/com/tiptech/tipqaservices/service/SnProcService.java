@@ -122,6 +122,8 @@ public class SnProcService {
             for(String serialnum : aRequest.getSerialnum()){
                 try {
                     snTransSnDTO = processSerialNumber(aRequest, serialnum);
+                    Long ones = (long)1;
+                    snTransSnDTO.setRevision(ones);
                 } catch (Throwable ex) {
                     ex.printStackTrace();
                     responseDTO = new SnProcResponseDTO();

@@ -433,7 +433,7 @@ public class SnProcDAO extends BaseDAO {
 //            response = rev.longValue() + 1;
 //        }
         long rev = ((Number)query.uniqueResult()).longValue();
-        long response = rev + 1;
+        long response = 1;
         
         return response;
     }
