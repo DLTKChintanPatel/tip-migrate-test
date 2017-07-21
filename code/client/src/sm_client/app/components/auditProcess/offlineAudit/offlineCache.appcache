@@ -3,14 +3,15 @@ CACHE MANIFEST
 
 CACHE:
 offlineAuditFallback.html
-offlineAuditBuilder.js
-../../../../images/default.png
-../../../../styles/bootstrap.css
+/images/default.png
+/assets/global/plugins/jquery.min.js
+/assets/global/plugins/bootstrap/js/bootstrap.min.js
+/assets/global/plugins/bootstrap/css/bootstrap.min.css
 
 
 NETWORK:
 *
 
 FALLBACK:
-/index.spa.html/app/auditprocess/offlineaudit offlineAuditFallback.html
+/app/auditprocess/ offlineAuditFallback.html
 

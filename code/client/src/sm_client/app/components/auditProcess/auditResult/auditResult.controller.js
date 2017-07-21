@@ -549,7 +549,8 @@ class AuditResultController extends AuditProcessController {
         if (eventType === "stateChange") {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
-            if (super.getGoingToState() != "app.auditprocess.auditidentification") {
+            // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
+            if ( this.auditorsRemarksText != this.uiDataSource.auditorsRemarks)  { 
                 this.saveAudit();
             }
             doLogout = false;
@@ -594,7 +595,6 @@ class AuditResultController extends AuditProcessController {
         };
 
         open.onsuccess = function(e){
-            console.log("aa",params);
             var db = e.target.result;
             var tx = db.transaction("offlineAudit", "readwrite");
             var store = tx.objectStore("offlineAudit");
@@ -604,18 +604,25 @@ class AuditResultController extends AuditProcessController {
                 if(getStatus.result == params.auditType){
                     $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
                 }
+                else{
+                    
+                }
                 
             }
         }   
     }
 
     offlineAudit(){
-        this.storedbNames(this.params);
-        this.loadCriteriaIndexeddb(this.params);
-        this.loadAuditIdentificationDataIndexeddb(this.params);
-        $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-        this.$state.go("app.auditprocess.offlineaudit");
 
+
+        if(this.gridCanEdit == true){
+            this.storedbNames(this.params);
+            this.loadCriteriaIndexeddb(this.params);
+            this.loadAuditIdentificationDataIndexeddb(this.params);
+            $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
+            this.$state.go("app.auditprocess.offlineaudit");
+        }
+        
     }
 
     loadCriteriaIndexeddb(params) {
@@ -642,16 +649,33 @@ class AuditResultController extends AuditProcessController {
                 }
                 this.auditCriteriaAndDetails = data;
                 this.storeCriteriaIndexeddb(this.auditCriteriaAndDetails);
-
+                this.getAuditRemarksIndexeddb(this.auditCriteriaAndDetails.auditRecord.businessUnit,this.auditCriteriaAndDetails.auditRecord.inspMtsn);
                 for(var i=0;i<this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO.length;i++){
-                    this.getCriteriaSectionMemoTextIndexeddb(this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO[i],this.auditCriteriaAndDetails.auditRecord.inspMtsn);
+                    this.getCriteriaSectionMemoTextIndexeddb(this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO[i]);
                     
                 }
             });
     }
 
-    getCriteriaSectionMemoTextIndexeddb(criteriaCode,inspMtsn) {
-        var CriteriaMemo = {criteriaCode:criteriaCode.amResult.critCode,instructionText:" ",resultText:" ",instMtsn:criteriaCode.instMtsn,resultMtsn:criteriaCode.amResult.resultMtsn};
+    getAuditRemarksIndexeddb(businessUnit,inspMtsn){
+        
+         let auditorRemarksMemoReqDto = {
+                mtsn: inspMtsn,
+                businessUnit: businessUnit
+        };
+            this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
+                .then(data => {
+                    this.storeAuditRemarksIndexedb(this.params,data.text);
+                    
+                });
+
+
+    }
+
+    getCriteriaSectionMemoTextIndexeddb(criteriaCode) {
+        var CriteriaMemo = {criteriaCode:criteriaCode.amResult.critCode,
+            instructionText:" ",resultText:" ",instMtsn:criteriaCode.instMtsn,
+            resultMtsn:criteriaCode.amResult.resultMtsn};
 
         let instMemoReqDto = {
                 mtsn: criteriaCode.instMtsn,
@@ -680,16 +704,6 @@ class AuditResultController extends AuditProcessController {
            CriteriaMemo.resultText = '';
         }
 
-        let auditorRemarksMemoReqDto = {
-                mtsn: inspMtsn,
-                businessUnit: criteriaCode.amResult.origBusinessUnit
-        };
-            this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
-                .then(data => {
-                    CriteriaMemo.auditRemarks = data.text;
-                    
-                });
-
         this.storeMemoTextIndexeddb(this.params,CriteriaMemo)
 
     }
@@ -715,10 +729,10 @@ class AuditResultController extends AuditProcessController {
 
                     /*Make read only screen when record is locked*/
                     this.isRecordViewOnly = true;
-                    this.storeIdentificationIndexeddb(data);
+                    this.storeIdentificationIndexeddb(data,userData);
                     
                 }else {
-                    this.storeIdentificationIndexeddb(data);
+                    this.storeIdentificationIndexeddb(data,userData);
                 }
             });
         
@@ -754,7 +768,7 @@ class AuditResultController extends AuditProcessController {
 
     }
 
-    storeIdentificationIndexeddb(identification){
+    storeIdentificationIndexeddb(identification,userData){
 
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
@@ -780,12 +794,13 @@ class AuditResultController extends AuditProcessController {
 
             var addIdentification = store.add(identification,"identification");
 
+            var addUser = store.add(userData.loginId,"user");
+
         }
 
     }
 
-    storeMemoTextIndexeddb(params,memo){
-
+    storeAuditRemarksIndexedb(params,remarks){
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
@@ -799,6 +814,34 @@ class AuditResultController extends AuditProcessController {
             var db = event.target.result;
             var store = db.createObjectStore(params.auditType,{keypath:"dataType"});
    
+        };
+
+        open.onsuccess = function(e) {
+
+            var db = e.target.result;
+            var tx = db.transaction(params.auditType, "readwrite");
+            var store = tx.objectStore(params.auditType);
+
+            var addremarks = store.add(remarks,"auditRemarks");
+            
+        }
+
+    }
+
+    storeMemoTextIndexeddb(params,memo){
+
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+        
+        if (!window.indexedDB) {
+        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        }
+        var open = indexedDB.open(params.auditType,1);
+
+        open.onupgradeneeded = function(){
+            var db = event.target.result;
+            var store = db.createObjectStore(params.auditType,{keypath:"dataType"});
         };
 
         open.onsuccess = function(e) {
@@ -833,6 +876,26 @@ class AuditResultController extends AuditProcessController {
             var store = tx.objectStore("offlineAudit");
 
             var addName = store.add(params.auditType,params.auditType);
+
+            //downloadlink
+            addName.onsuccess = function(){
+                var pathname = window.location.pathname; // Returns path only
+                var url      = window.location.href; 
+                console.log("path",pathname);
+                console.log("url",url);
+
+                var fields = url.split("/")
+                var test = "[InternetShortcut] \n URL="+ fields[0]+ "//" +fields[1] + fields[2] + "/app/auditprocess/offlineaudit.html";
+                console.log("test",test);
+            
+
+                var hiddenElement = document.createElement('a');
+
+                hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
+                hiddenElement.target = '_blank';
+                hiddenElement.download = 'offlineaudit.URL';
+                hiddenElement.click();
+            }
 
         }
 

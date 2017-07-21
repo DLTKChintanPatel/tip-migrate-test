@@ -23,6 +23,10 @@ class OfflineAuditService
     return this.dataService.getAuditIdentificationData(request).then(result => result.data);
   }
 
+  getMemoText(request) {
+    return this.dataService.getAmMemoText(request).then(result => result.data);
+  }
+
 
   static factory (dataService) {
       return new OfflineAuditService(dataService);

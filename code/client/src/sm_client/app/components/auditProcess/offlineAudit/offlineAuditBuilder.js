@@ -1,7 +1,6 @@
 function renderPage() {
-
+	console.log(localStorage.getItem("offlineAudit"));
             var content = JSON.parse(localStorage.getItem("offlineAudit"));
-            console.log(content);
 			$('#offline').html(content);
 			document.title = "offlineAudit";
 		}

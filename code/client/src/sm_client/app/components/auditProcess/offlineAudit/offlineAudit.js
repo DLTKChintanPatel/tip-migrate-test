@@ -21,39 +21,12 @@ let offlineAudit = angular.module('offlineAudit', [
                 url: '/offlineaudit',
                 views:{
                     '@app':{
-                        //templateUrl:'app/components/auditProcess/offlineAudit/offlineAudit.html',
-                        //controller:'app/components/auditProcess/offlineAudit/offlineAudit.controller',
-                        //controllerAs: 'vm'
+
                         template:'<offlineaudit></offlineaudit>'
                         
                     },
-                    
-                
-                }  
-                
-                
-               
-            });
-            
-    })
-
-    .run( ($state,$rootScope, $templateCache) => {
-        "use strict";
-        let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
-            event.preventDefault();
-            //$state.get('error').error = error;
-            //if(error === "NoPostMessageData"){
-              //  $log.info("Post Message not loaded yet. moving to a waiting state.");
-             //   $state.go('waiting');   //go to a waiting state, blank page like app.html 
-           // } else {   
-            //    $state.go('error', {data: error});
-            //}
-            console.log(toState.name);
-            if(toState.name == "app.auditprocess.offlineaudit"){
-                window.location.href = "app/components/auditProcess/offlineAudit/offlineAuditFallBack.html";
-            }
-            
-        });
+                }    
+            });   
     })
     
 .directive('offlineaudit', offlineAuditComponent)

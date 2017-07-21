@@ -114,6 +114,10 @@ let appModule = angular.module('app', [
         "use strict";
         let deRegistrationCallback = $rootScope.$on('$stateChangeError',function(event, toState, toParams, fromState, fromParams, error) {
             event.preventDefault();
+            //offlineaudit no connection to server
+            if(toState.name == "app.auditprocess.offlineaudit"){
+                    window.location.href = "app/components/auditProcess/offlineAudit/offlineAuditFallBack.html";                
+            }
             //$state.get('error').error = error;
             if(error === "NoPostMessageData"){
                 $log.info("Post Message not loaded yet. moving to a waiting state.");
