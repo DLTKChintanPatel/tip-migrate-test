@@ -86,6 +86,17 @@ public class AmRecordAndDescriptionDTO {
     private String assignedToName;
     private String completedByName;
     private String auditPerformedByName;
+    private BigDecimal VOverall;
+    private BigDecimal VOverall3;
+    private BigDecimal VOverall6;
+    private BigDecimal VOverall12;
+    private BigDecimal VQuality;
+    private BigDecimal VQuality3;
+    private BigDecimal VQuality6;
+    private BigDecimal VQuality12;
+    private String LocateCodeDesc;
+    private String FactoryDesc;
+    private String Add1;
 
     public long getAmRecordPk() {
         return amRecordPk;
@@ -494,7 +505,96 @@ public class AmRecordAndDescriptionDTO {
     public void setVName(String VName) {
         this.VName = VName;
     }
+    
+      public BigDecimal getVOverall() {
+        return VOverall;
+    }
+    
+    public void setVOverall(BigDecimal VOverall) {
+        this.VOverall = VOverall;
+    }
+    
+    public BigDecimal getVOverall3() {
+        return VOverall3;
+    }
+    
+    public void setVOverall3(BigDecimal VOverall3) {
+        this.VOverall3 = VOverall3;
+    }
+    
+    public BigDecimal getVOverall6() {
+        return VOverall6;
+    }
+    
+    public void setVOverall6(BigDecimal VOverall6) {
+        this.VOverall6 = VOverall6;
+    }
+    
+    public BigDecimal getVOverall12() {
+        return VOverall12;
+    }
+    
+    public void setVOverall12(BigDecimal VOverall12) {
+        this.VOverall12 = VOverall12;
+    }
+    
+    public BigDecimal getVQuality() {
+        return VQuality;
+    }
+    
+    public void setVQuality(BigDecimal VQuality) {
+        this.VQuality = VQuality;
+    }
+    
+    public BigDecimal getVQuality3() {
+        return VQuality3;
+    }
+    
+    public void setVQuality3(BigDecimal VQuality3) {
+        this.VQuality3 = VQuality3;
+    }
+    
+    public BigDecimal getVQuality6() {
+        return VQuality6;
+    }
+    
+    public void setVQuality6(BigDecimal VQuality6) {
+        this.VQuality6 = VQuality6;
+    }
+    
+    public BigDecimal getVQuality12() {
+        return VQuality12;
+    }
+    
+    public void setVQuality12(BigDecimal VQuality12) {
+        this.VQuality12 = VQuality12;
+    }
+    
+    public String getLocateCodeDesc() {
+        return LocateCodeDesc;
+    }
+    
+    public void setLocateCodeDesc(String LocateCodeDesc) {
+        this.LocateCodeDesc = LocateCodeDesc;
+    }
+    
+    public String getFactoryDesc() {
+        return FactoryDesc;
+    }
+    
+    public void setFactoryDesc(String FactoryDesc) {
+        this.FactoryDesc = FactoryDesc;
+    }
 
+    public String getAdd1() {
+        return Add1;
+    }
+    
+    public void setAdd1(String Add1) {
+        this.Add1 = Add1;
+    }
+
+    
     public String getContract() {
         return contract;
     }
