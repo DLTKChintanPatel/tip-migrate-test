@@ -1361,8 +1361,16 @@ class IpinspectiondetailController extends IpInspectionController {
                     this.ipDetailService.getIpInspectionMemo(instructionParams)
                         .then(data => {
                             //$log.info(angular.toJson(data));
-                            let htmlMemo = this.stripMetaTitleTag(data.memoHtml);
-                            this.instructions = htmlMemo;
+                             let htmlMemo;
+                            if(!(data.memoHtml == null)){
+                                htmlMemo = this.stripMetaTitleTag(data.memoHtml);
+                                this.instructions = htmlMemo;
+                                
+                            }else{
+                                this.instructions = "";
+                                htmlMemo = "";
+                            }
+
                             $("#instructionsMemo").html(htmlMemo);
                         });
                 } else {
