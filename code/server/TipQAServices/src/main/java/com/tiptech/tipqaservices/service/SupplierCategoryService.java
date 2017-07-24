@@ -205,7 +205,7 @@ public class SupplierCategoryService {
             }
         }else if(request.isIsCategoryCreating()){
             SrSetup existingCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
-            if(existingCategory != null){
+            if(existingCategory == null){
                 boolean isSrCategoryValid = this.validateNewSupplierCategory(request, response);
                 if(isSrCategoryValid){
                     srCategory = new SrSetup();
