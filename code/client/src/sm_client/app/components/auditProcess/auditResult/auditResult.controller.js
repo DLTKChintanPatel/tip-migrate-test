@@ -296,7 +296,11 @@ class AuditResultController extends AuditProcessController {
                 params.caRequired = 'F';
             }
         }else{
-             params.caRequired = rowData.caRequired
+            if(rowData.caRequired == true || rowData.caRequired == 'T'){
+                params.caRequired = 'T'
+            }else{
+                params.caRequired = 'F';
+            }
         }
         this.auditResultService.saveCriteriaRow(params)
                 .then(data => {
