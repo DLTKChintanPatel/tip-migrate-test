@@ -4,12 +4,15 @@
             <div class="row">
                 <div id="type" class="col-xs-2">
                     <img src="/images/default.png" alt="logo" class="img-responsive">
-                    <select class="form-control" id="auditType">
-                        <option id="selectAudit">Select Audit</option>
-                    </select>
+                    <b>Audit Type: Supplier</b>
                 </div>
                 <div  class="col-xs-3"></div>
-                <div  class="col-xs-2"><b>Supplier Audit Report</b></div>
+                <div  class="col-xs-2">
+                    <b>Supplier Audit Report</b>
+                    <select class="form-control" id="amsn">
+                        <option id="selectamsn">Select Serial Number</option>
+                    </select>
+                    </div>
                 <div  class="col-xs-2"></div>
                 <div id="businessUnit"  class="col-xs-2"><b>Business Unit:</b></div>
             </div>
@@ -241,9 +244,9 @@
 
                         var request = store.getAll();
                         request.onsuccess = function(e){
-                            var auditTypes = request.result;
-                            for(var i=0;i<auditTypes.length;i++){
-                                $('#auditType').append('<option>' + auditTypes[i] + '</option>');
+                            var amsn = request.result;
+                            for(var i=0;i<amsn.length;i++){
+                                $('#amsn').append('<option>' + amsn[i] + '</option>');
                             }
                             
                         }
@@ -273,28 +276,26 @@
                     });
 
                     function fillMemoText(id){
-                        auditType = $('#auditType').val()
-                        var temp = indexedDB.open(auditType,1);
+                        amsn = $('#amsn').val()
+                        var temp = indexedDB.open(amsn,1);
                         temp.onsuccess = function(e) {
                             var db = e.target.result;
-                            var tx = db.transaction(auditType, "readwrite");
-                            var store = tx.objectStore(auditType);
+                            var tx = db.transaction(amsn, "readwrite");
+                            var store = tx.objectStore(amsn);
                         
-                            var key = 0;
+                           
                            
 
                             var getCriteria = store.get("criteria");
-                                getCriteria.onsuccess = function(a){
+                                getCriteria.onsuccess = function(){
 
                                     key = getCriteria.result.criteriaDetailsResponseListDTO[id].amResult.resultMtsn;
-                                   
-                                    var getKey = store.get(key);
-                                    getKey.onsuccess = function(k){
-                                        $('#criteriaInstructions').text(k.target.result.instructionText);
-                                        $('#criteriaResults').text(k.target.result.resultText);
+                                
+                                        $('#criteriaInstructions').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.instructionText);
+                                        $('#criteriaResults').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.resultText);
                                     }
                             
-                                }
+                                
                         }
 
                     }
@@ -312,13 +313,13 @@
 
                     function cancelAudit(){
 
-                        auditType = $('#auditType').val()
+                        amsn = $('#amsn').val()
 
-                        if(auditType != "Select Audit"){
+                        if(amsn != "Select Serial Number"){
                     
                             $("#cancelButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
 
-                            var DBDeleteRequest = indexedDB.deleteDatabase(auditType,1);
+                            var DBDeleteRequest = indexedDB.deleteDatabase(amsn,1);
                             
                             var openType =indexedDB.open("offlineAudit",1);
 
@@ -326,8 +327,7 @@
                                 var db = e.target.result;
                                 var tx = db.transaction("offlineAudit", "readwrite");
                                 var store = tx.objectStore("offlineAudit");
-
-                                var DBKeyDelete = store.delete(auditType);
+                                var DBKeyDelete = store.delete(parseInt(amsn));
                                 
                             }
                         }
@@ -337,15 +337,15 @@
 
                     function saveAudit(){
                 
-                        auditType = $('#auditType').val()
-                        if(auditType != "Select Audit"){
+                        amsn = $('#amsn').val()
+                        if(amsn != "Select Serial Number"){
                             $("#saveButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-                            var open = indexedDB.open(auditType,1);
+                            var open = indexedDB.open(amsn,1);
 
                             open.onsuccess = function(e) {
                                 var db = e.target.result;
-                                var tx = db.transaction(auditType, "readwrite");
-                                var store = tx.objectStore(auditType);
+                                var tx = db.transaction(amsn, "readwrite");
+                                var store = tx.objectStore(amsn);
                             
                                 var getCriteria = store.get("criteria");
 
@@ -366,47 +366,34 @@
 
                     function saveCriteriaRow(row){
 
-                        auditType = $('#auditType').val();
-                        var open = indexedDB.open(auditType,1);
+                        amsn = $('#amsn').val();
+                        var open = indexedDB.open(amsn,1);
 
                         open.onsuccess = function(e) {
                             var db = e.target.result;
-                            var tx = db.transaction(auditType, "readwrite");
-                            var store = tx.objectStore(auditType);
+                            var tx = db.transaction(amsn, "readwrite");
+                            var store = tx.objectStore(amsn);
                         
                             var getCriteria = store.get("criteria");
 
                             getCriteria.onsuccess = function(){
                                 var criteriaData =  getCriteria.result;
-                                var memoKey = getCriteria.result.criteriaDetailsResponseListDTO[row].amResult.resultMtsn;
+        
                                 criteriaData.criteriaDetailsResponseListDTO[row].amResult.pfCode = $('#passFail'+row).val()
-
+                                criteriaData.criteriaDetailsResponseListDTO[row].memo.resultText = $('#criteriaResults').val();
                                 var updatePassFail = store.put(criteriaData,"criteria");
-
-                                var getMemo = store.get(memoKey);
-                                
-                                getMemo.onsuccess = function(m){
-                                    var memoData = m.target.result;
-                                    memoData.resultText = $('#criteriaResults').val();
-                                   
-
-                                    var updateMemo = store.put(memoData,memoKey);
-                                    
-                                }
-                                
-
                             }
                         }
 
                     }
                     function openAuditRemarks(){
-                        var auditType = $('#auditType').val();
-                        var open = indexedDB.open(auditType,1);
+                        var amsn = $('#amsn').val();
+                        var open = indexedDB.open(amsn,1);
 
                         open.onsuccess = function(e) {
                             var db = e.target.result;
-                            var tx = db.transaction(auditType, "readwrite");
-                            var store = tx.objectStore(auditType)
+                            var tx = db.transaction(amsn, "readwrite");
+                            var store = tx.objectStore(amsn)
 
                             var getRemarks = store.get("auditRemarks");
                             
@@ -421,14 +408,14 @@
 
                     function openCriteria(){
 
-                       var auditType = $('#auditType').val();
-                       var open = indexedDB.open(auditType,1);
+                       var amsn = $('#amsn').val();
+                       var open = indexedDB.open(amsn,1);
                        $('#criteriaCodes').empty();
 
                         open.onsuccess = function(e) {
                             var db = e.target.result;
-                            var tx = db.transaction(auditType, "readwrite");
-                            var store = tx.objectStore(auditType)
+                            var tx = db.transaction(amsn, "readwrite");
+                            var store = tx.objectStore(amsn)
 
                             var getCriteria = store.get("criteria");
 
@@ -490,13 +477,13 @@
 
                     function openIdentification(){
 
-                       var auditType = $('#auditType').val();
-                       var open = indexedDB.open(auditType,1);
+                       var amsn = $('#amsn').val();
+                       var open = indexedDB.open(amsn,1);
 
                         open.onsuccess = function(e) {
                             var db = e.target.result;
-                            var tx = db.transaction(auditType, "readwrite");
-                            var store = tx.objectStore(auditType)
+                            var tx = db.transaction(amsn, "readwrite");
+                            var store = tx.objectStore(amsn)
 
                             var getIdentification = store.get("identification");
 

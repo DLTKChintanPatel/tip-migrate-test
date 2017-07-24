@@ -36,22 +36,22 @@ class OfflineAuditController extends AuditProcessController {
         
         var _this = this;
 
-        var auditType = $('#auditType').val();
+        var amsn = $('#amsn').val();
         
 
-        var open = indexedDB.open(auditType,1);
+        var open = indexedDB.open(amsn,1);
 
         open.onsuccess = function(e){
 
             var db = e.target.result;
-            var tx = db.transaction(auditType, "readwrite");
-            var store = tx.objectStore(auditType);
+            var tx = db.transaction(amsn, "readwrite");
+            var store = tx.objectStore(amsn);
 
             var getUser = store.get("user");
             
             getUser.onsuccess = function(){
                 if(_this.userData.loginId == getUser.result){
-                    _this.checkRevision(auditType);
+                    _this.checkRevision(amsn);
                    
                 }
                 else{
@@ -63,16 +63,16 @@ class OfflineAuditController extends AuditProcessController {
         }
     }
 
-    saveRecord(auditType){
+    saveRecord(amsn){
 
         var _this = this;
 
-        var open = indexedDB.open(auditType,1);
+        var open = indexedDB.open(amsn,1);
        
         open.onsuccess = function(e) {
             var db = e.target.result;
-            var tx = db.transaction(auditType, "readwrite");
-            var store = tx.objectStore(auditType)
+            var tx = db.transaction(amsn, "readwrite");
+            var store = tx.objectStore(amsn)
 
             var getCriteria = store.get("criteria");
 
@@ -98,7 +98,7 @@ class OfflineAuditController extends AuditProcessController {
                         }
                         //clear db
                         _this.$state.go("app.auditprocess.auditlist");
-                        var DBDeleteRequest = indexedDB.deleteDatabase(auditType,1);
+                        var DBDeleteRequest = indexedDB.deleteDatabase(amsn,1);
                             
                             var openType =indexedDB.open("offlineAudit",1);
 
@@ -107,7 +107,7 @@ class OfflineAuditController extends AuditProcessController {
                                 var tx = db.transaction("offlineAudit", "readwrite");
                                 var store = tx.objectStore("offlineAudit");
 
-                                var DBKeyDelete = store.delete(auditType);
+                                var DBKeyDelete = store.delete(parseInt(amsn));
                                 
                             }
                     });
@@ -119,41 +119,34 @@ class OfflineAuditController extends AuditProcessController {
 
  
 
-    saveCriteriaRows(auditType){
+    saveCriteriaRows(amsn){
 
         //creation of _this is needed to reach class inside indexeddb
         var _this = this;
-        var open = indexedDB.open(auditType,1);
+        var open = indexedDB.open(amsn,1);
         open.onsuccess = function(e) {
             var db = e.target.result;
-            var tx = db.transaction(auditType, "readwrite");
-            var store = tx.objectStore(auditType)
+            var tx = db.transaction(amsn, "readwrite");
+            var store = tx.objectStore(amsn)
 
             var getCriteria = store.get("criteria");
 
             getCriteria.onsuccess = function(c){
-
-               //for() loop activates to quick for indexeddb  
-               var q=0;
+  
                for(var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
-                
-                   var memoKey = getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.resultMtsn;
-
-                   var getMemo = store.get(memoKey);
-                  getMemo.onsuccess = function(m){
          
                         let params = {
-                            amsn : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.amsn,
-                            critSn : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.critSn,
-                            critCode : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.critCode,
-                            critType : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.critType,
-                            passFailCode : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.pfCode,
-                            operationStatus : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.operationStatus,
-                            caRequired: getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.caRequired,
-                            resultMtsn: getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.resultMtsn,
-                            resultMemoText : m.target.result.resultText,
-                            resultAttachmentGrp: getCriteria.result.criteriaDetailsResponseListDTO[q].attachmentGrp,
-                            businessUnit : getCriteria.result.criteriaDetailsResponseListDTO[q].amResult.businessUnit
+                            amsn : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn,
+                            critSn : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
+                            critCode : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode,
+                            critType : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critType,
+                            passFailCode : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.pfCode,
+                            operationStatus : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.operationStatus,
+                            caRequired: getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caRequired,
+                            resultMtsn: getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.resultMtsn,
+                            resultMemoText : getCriteria.result.criteriaDetailsResponseListDTO[i].memo.resultText,
+                            resultAttachmentGrp: getCriteria.result.criteriaDetailsResponseListDTO[i].attachmentGrp,
+                            businessUnit : getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.businessUnit
                         }
                         _this.offlineAuditService.saveCriteriaRow(params)
                                 .then(data => {
@@ -162,19 +155,14 @@ class OfflineAuditController extends AuditProcessController {
                                         angular.element('#warningMess').modal('show');
                                     }
                                 });
-                                
-                                q++;
                   }
-                  
-                                
-                    }
-                    
+
                 }
             }
             
         }
     
-       checkRevision(auditType){
+       checkRevision(amsn){
 
                 var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
                 window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
@@ -182,13 +170,13 @@ class OfflineAuditController extends AuditProcessController {
                 
                 var _this = this;
 
-                var open = indexedDB.open(auditType,1);
+                var open = indexedDB.open(amsn,1);
 
                 open.onsuccess = function(e){
 
                     var db = e.target.result;
-                    var tx = db.transaction(auditType, "readwrite");
-                    var store = tx.objectStore(auditType);
+                    var tx = db.transaction(amsn, "readwrite");
+                    var store = tx.objectStore(amsn);
 
                     var getIdentification = store.get("identification");
 
@@ -211,18 +199,14 @@ class OfflineAuditController extends AuditProcessController {
                                 else {
                                     if(data.amRecord.revision <= getIdentification.result.amRecord.revision)
                                     {
-                                        _this.saveCriteriaRows(auditType);
-                                        _this.saveRecord(auditType);
+                                        _this.saveCriteriaRows(amsn);
+                                        _this.saveRecord(amsn);
                                        
                                     }
                                     else
                                     {
-                                        console.log("over revisioned");
                                         if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
-                                            //_this.appendResultText(auditType);
-                                            
-                                            _this.saveCriteriaRows(auditType);
-                                            _this.saveRecord(auditType);
+                                            _this.appendResultText(amsn);
                                             _this.$state.go("app.auditprocess.auditlist");
                                         } else {
                                             //do nothing
@@ -235,14 +219,8 @@ class OfflineAuditController extends AuditProcessController {
             }
        }
 
-       getCurrentResult(auditType,key,currentResultMtsn){
-           console.log("auditType",auditType);
-           console.log("key",key);
-           console.log("current",currentResultMtsn);
 
-       }
-
-       appendResultText(auditType){
+       appendResultText(amsn){
 
             var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
                 window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
@@ -250,44 +228,50 @@ class OfflineAuditController extends AuditProcessController {
                 
                 var _this = this;
 
-                var open = indexedDB.open(auditType,1);
+                var open = indexedDB.open(amsn,1);
 
                 open.onsuccess = function(e){
 
                     var db = e.target.result;
-                    var tx = db.transaction(auditType, "readwrite");
-                    var store = tx.objectStore(auditType);
+                    var tx = db.transaction(amsn, "readwrite");
+                    var store = tx.objectStore(amsn);
 
                     var getCriteria = store.get("criteria");
 
                     getCriteria.onsuccess = function(){
-                        // for (var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
-                            var key = getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.resultMtsn; 
-                            console.log(key);
-                            var getMemoText = store.get(key);
-
-                            getMemoText.onsuccess = function(M){
-
-                                var offlineResult = M.target.result.resultText;
-
-                                var currentResult = null;
+                        var q = 0;
+                         for (var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
                                 
-                        
                                 //get updated Memo
                                 let resultMemoReqDto = {
-                                    mtsn: key,
+                                    mtsn: getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
                                     businessUnit: getCriteria.result.auditRecord.businessUnit
                                 };
                                 if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
                                     _this.offlineAuditService.getMemoText(resultMemoReqDto)
                                         .then(data => {
-                                        currentResult = data.text;
-                                        _this.getCurrentResult(auditType,key,currentResult);
+                                        var appendedMemo = data.text;
+                                        var timestamp = "<" + _this.userData.loginId +"> on " + Date();
+                                        appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
+                                        
+                                        var data = getCriteria.result;
+                                        data.criteriaDetailsResponseListDTO[q].memo.resultText = appendedMemo;
+
+                                         var tx2 = db.transaction(amsn, "readwrite");
+                                         var store2 = tx2.objectStore(amsn);
+
+                                         var updateResultText = store2.put(data,"criteria");
+                                         
+                                         if(q == (getCriteria.result.criteriaDetailsResponseListDTO.length)-1){
+                                            _this.saveCriteriaRows(amsn);
+                                            _this.saveRecord(amsn);
+                                         }
+                                         q++
                                         });
                                 }
                             
 
-                      //  }
+                      
                     }
                 }
                 }
