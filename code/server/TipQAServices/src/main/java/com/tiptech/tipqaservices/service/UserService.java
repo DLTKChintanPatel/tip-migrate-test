@@ -717,14 +717,16 @@ public class UserService {
     private Map getConsolidatedBestMenuItemAccessMap(MenuAccessDataDTO menuAccessDataDTO) {
         Map result = new HashMap(200);
         for(MenuItemDTO newMenuItem : menuAccessDataDTO.getMenuItem()) {
-            if (result.containsKey(newMenuItem.getMenuItem())) {
-                MenuItemDTO currentMenuItem = (MenuItemDTO) result.get(newMenuItem.getMenuItem());
+            //Same menu item can belongs to many module so use module type and menu item combination for a hashmap key
+            String key = newMenuItem.getModuleType() + newMenuItem.getMenuItem();
+            if (result.containsKey(key)) {
+                MenuItemDTO currentMenuItem = (MenuItemDTO) result.get(key);
                 AccessPrivilege currentAP = AccessPrivilege.fromString(currentMenuItem.getAccessType());
                 AccessPrivilege newAP = AccessPrivilege.fromString(newMenuItem.getAccessType());
                 AccessPrivilege bestAP = AccessPrivilege.getBestAccess(currentAP, newAP);
                 currentMenuItem.setAccessType(bestAP.toString());
-            } else {                
-                result.put(newMenuItem.getMenuItem(), newMenuItem);
+            } else {
+                result.put(key, newMenuItem);
             }
         }
         return result;

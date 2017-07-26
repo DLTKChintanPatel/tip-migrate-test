@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmTypeDTO;
+import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
@@ -54,6 +56,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -209,6 +212,20 @@ public class AuditService {
         return response;
     }
     
+    public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit){
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+        List<AmType> auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+        List<AmTypeDTO> amTypesResp = new ArrayList<>();
+        AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
+        for(AmType amType : auditTypes){
+            AmTypeDTO amTypeDto = new AmTypeDTO();
+            BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
+            amTypesResp.add(amTypeDto);
+        }
+        resposne.setAmTypes(amTypesResp);
+        return resposne;
+    }
     
     private List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
         
