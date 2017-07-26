@@ -37,9 +37,8 @@ class OfflineAuditController extends AuditProcessController {
         var _this = this;
 
         var amsn = $('#amsn').val();
-        
-
-        var open = indexedDB.open(amsn,1);
+        if(amsn != "Select Sequence Number"){
+            var open = indexedDB.open(amsn,1);
 
         open.onsuccess = function(e){
 
@@ -60,6 +59,8 @@ class OfflineAuditController extends AuditProcessController {
 
                 
             }
+        }
+
         }
     }
 

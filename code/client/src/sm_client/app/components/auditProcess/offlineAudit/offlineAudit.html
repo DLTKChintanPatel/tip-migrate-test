@@ -10,7 +10,7 @@
                 <div  class="col-xs-2">
                     <b>Supplier Audit Report</b>
                     <select class="form-control" id="amsn">
-                        <option id="selectamsn">Select Serial Number</option>
+                        <option id="selectamsn">Select Sequence Number</option>
                     </select>
                     </div>
                 <div  class="col-xs-2"></div>
@@ -315,7 +315,7 @@
 
                         amsn = $('#amsn').val()
 
-                        if(amsn != "Select Serial Number"){
+                        if(amsn != "Select Sequence Number"){
                     
                             $("#cancelButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
 
@@ -338,7 +338,7 @@
                     function saveAudit(){
                 
                         amsn = $('#amsn').val()
-                        if(amsn != "Select Serial Number"){
+                        if(amsn != "Select Sequence Number"){
                             $("#saveButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
                             var open = indexedDB.open(amsn,1);
 
