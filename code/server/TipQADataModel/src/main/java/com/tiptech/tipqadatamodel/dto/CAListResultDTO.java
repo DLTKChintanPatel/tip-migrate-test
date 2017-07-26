@@ -31,6 +31,7 @@ public class CAListResultDTO {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateReq;
+     private Long caTypeRev;
      
     public Long getCasn() {
         return casn;
@@ -118,5 +119,12 @@ public class CAListResultDTO {
     public void setIsCAViewOnly(Boolean isCAViewOnly) {
         this.isCAViewOnly = isCAViewOnly;
     }
-    
+
+    public Long getCaTypeRev() {
+        return caTypeRev;
+    }
+
+    public void setCaTypeRev(Long caTypeRev) {
+        this.caTypeRev = caTypeRev;
+    }
 }

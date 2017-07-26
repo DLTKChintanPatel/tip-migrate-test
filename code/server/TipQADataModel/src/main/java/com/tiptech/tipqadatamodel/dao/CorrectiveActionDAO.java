@@ -163,7 +163,7 @@ public class CorrectiveActionDAO {
  
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN \n" +                
+        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV \n" +                
                 " FROM  CORRECT CORRECT \n" +
                 " WHERE (CORRECT.CA_TYPE IN ('CA','EN','JA'))\n" +
                 " AND (CORRECT.CA_STATUS <> 'VD') \n" +
@@ -192,7 +192,9 @@ public class CorrectiveActionDAO {
             ca.setCaDateReq((Date)item[7]);
             ca.setCaSummary((String)item[8]);
             long casn = ((BigDecimal)item[9]).longValue();
+            long typeRev = ((BigDecimal)item[10]).longValue();
             ca.setCasn(casn);
+            ca.setCaTypeRev(typeRev);
             response.add(ca);
         }
         return  response; 
