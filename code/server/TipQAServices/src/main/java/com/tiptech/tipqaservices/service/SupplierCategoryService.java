@@ -361,7 +361,7 @@ public class SupplierCategoryService {
     }
     
     /** 
-    * We do not use this fields, but those fields are not nullable in database, we need to fill them.
+    * We do not use this fields, but those fields are not null able in database, we need to fill them.
     **/
     private void fillNotNullableFields(SrSetup srSetup){
         srSetup.setUseNcCcaCode("F");

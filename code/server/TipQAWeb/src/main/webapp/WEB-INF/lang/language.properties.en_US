@@ -679,3 +679,5 @@ TYPE = Type
 CA_NUMBER = CA Number
 STATUS = Status
 CREATE = Create
+CORRECTIVE_ACTION_NOT_FOUND = Corrective Action Not Found
+CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CAType or CARevesion or CASupplier should not be blank.
