@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -58,6 +62,20 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @RequestMapping(value = "/ca/getCaTypes", method = RequestMethod.PUT)
+    public @ResponseBody CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req){
+        CaTypesResponseDTO response = null;
+        try {
+            response = correctiveActionService.getCaTypes(req);
+        } catch (Exception e) {
+            response = new CaTypesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/ca/validateAndGetPart", method = RequestMethod.PUT)
     public @ResponseBody CaPartNumberResponseDTO getCaPartNumber(@RequestBody CaPartNumbertRequestDTO req){
         CaPartNumberResponseDTO response = null;
@@ -71,4 +89,19 @@ public class CorrectiveActionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ca/createOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody CaCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req){
+        CaCreateOrUpdateResponseDTO response = null;
+        try {
+            response = correctiveActionService.createOrUpdate(req);
+        } catch (Exception e) {
+            response = new CaCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
 }

@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
@@ -13,7 +14,9 @@ import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
@@ -28,23 +31,38 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
+import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.apache.commons.beanutils.BeanUtils;
+import java.util.Objects;
+import static java.util.Objects.isNull;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.BeanUtils;
 
 @Service(value = "CorrectiveActionService")
 @Scope("singleton")
@@ -98,6 +116,18 @@ public class CorrectiveActionService {
     @Autowired
     private BusinessUnitDAO businessUnitDao;
     
+    @Autowired
+    DateUtils dateUtils;
+    
+    @Autowired
+    AgingDAO agingDAO;
+    
+    @Autowired 
+    MemoService memoService;
+    
+    @Autowired 
+    private GWorkDaysDAO gWorkDaysDAO;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -125,9 +155,9 @@ public class CorrectiveActionService {
 
     public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception{
         CaListResponseDTO response = new CaListResponseDTO();
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();// need to update the method.
-        List<String> caTypesToView = allowDenyMap.get("");// Need to update
-        List<String> caTypesToEdit = allowDenyMap.get("");// Need to update
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToView = allowDenyMap.get("CATypesView");
+        List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         List<CAListResultDTO> tempList = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
         List<CAListResultDTO> resultList = new ArrayList<>();
    
@@ -162,8 +192,8 @@ public class CorrectiveActionService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
-        List<Correct> caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        List<CaType> caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev());
+        Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev());
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
        
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList);
@@ -187,8 +217,18 @@ public class CorrectiveActionService {
         response.setCaCategories(caCategory);
        
         response.setCaDocuments(caDocuments);
-        response.setCaTypes(caTypes);
-        response.setCaResults(caRecords);
+        response.setCaTypes((List<CaType>) caTypes);
+        response.setCaResults((List<Correct>) caRecords);
+        return response;
+    }
+    
+    public CaTypesResponseDTO getCaTypes (CaTypesRequestDTO request)throws Exception {       
+        CaTypesResponseDTO response = new CaTypesResponseDTO();
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToView = allowDenyMap.get("CATypesView");
+        List<CaType> CaTypesForCa = caTypeDAO.getCaTypesForCa(caTypesToView);
+        
+        response.setCaTypes(CaTypesForCa);
         return response;
     }
     
@@ -198,11 +238,159 @@ public class CorrectiveActionService {
         String parentBusinessUnit = gBusinessUnit.getParentBu();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        businessUnitList.add(parentBusinessUnit);
-        
-         List<GItemMaster> caParts = itemDAO.getCaParts(businessUnitList, request.getPartNumber());
+        businessUnitList.add(parentBusinessUnit); 
+        List<GItemMaster> caParts = itemDAO.getCaParts(businessUnitList, request.getPartNumber());
          
-         response.setCaParts(caParts);
+        response.setCaParts(caParts);
         return response;
     }
+    
+    public CaCreateOrUpdateResponseDTO createOrUpdate (CaCreateOrUpdateRequestDTO request)throws Exception {
+        CaCreateOrUpdateResponseDTO response = new CaCreateOrUpdateResponseDTO();
+        //CaCreateOrUpdateRequestDTO req = new CaCreateOrUpdateRequestDTO();
+        boolean isSuccess = false;
+
+        if(!StringHelper.isNullorEmpty(request.getCaType()) && !StringHelper.isNullorEmpty(request.getCaRev()) && !StringHelper.isNullorEmpty(request.getCaSupplier())){
+            Correct caRecord = null;
+            if(request.isIsCaUpdating()){
+                caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+                if(caRecord == null){
+                    response.setMessage("CORRECTIVE_ACTION_NOT_FOUND");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
+            }else if(request.isIsCaCreating()){
+                caRecord = new Correct(); 
+            }
+            if(StringHelper.isNullorEmpty(response.getMessage())){
+                BeanUtils.copyProperties(request, caRecord, PropertyHelper.getNullPropertyNames(request));
+                this.initializeOrUpdateCA(request, caRecord);
+                // Insert/update record into CORRECT/history table.
+                isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
+                if(isSuccess && (request.isIsCaCreating())){ 
+                    Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+                    String businessUnit = request.getBusinessUnit();
+                    String module = "CA";
+                    String agingMemo = null;
+                    String deptResp = caRecords.getCaDeptResp();
+                    String revision = caRecords.getCaRev();
+                    String beforeStatus = "-";
+                    String afterStatus = "NEW" ;
+
+                    this.updateActionHistory(request, caRecords, businessUnit, module, agingMemo, deptResp, revision, beforeStatus, afterStatus );
+                } 
+            }
+        }else{
+            response.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            isSuccess = false;
+        } 
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
+    
+    private void initializeOrUpdateCA(CaCreateOrUpdateRequestDTO req, Correct caRecord) throws SQLException{
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        String parentBusinessUnit = gBusinessUnit.getParentBu();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        businessUnitList.add(parentBusinessUnit);
+        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev());  
+        if(req.isIsCaCreating()){
+            caRecord.setCaStatus("NEW");
+            String caNumber = req.getCaType() + getPaddedCasn(req.getTypeRev());
+            caRecord.setCanumber(caNumber);
+            caRecord.setCaWhoResp(req.getLoginId());
+            caRecord.setCaPn("0");
+            caRecord.setCaDateCreat(dateUtils.getCurrentDBDate());
+            caRecord.setCaInspector(req.getLoginId());
+            caRecord.setCaFlwOk("F");
+            caRecord.setPopupCompleteFlw("F");
+            
+            //Set next escalation date
+            if(caType.getEscNotifyNew() != null){
+            Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew());
+            caRecord.setNextEscDate(nextEscDate);
+            }
+            caRecord.setBusinessUnit(req.getBusinessUnit());
+            caRecord.setIsFollowupTextRevised("F");
+            caRecord.setTaskPlanComplete("F");
+            caRecord.setIsIdentPopupRevised("F");
+            caRecord.setIsFollowupPopupRevised("F");
+            caRecord.setIsFollowupAttachmentRevised("F");
+            caRecord.setIsFollowupTextRevised("F");
+            caRecord.setIsApprovalTextRevised("F");
+            caRecord.setIsApprovalAttachmentRevised("F");
+            caRecord.setEffectVerified("F");
+            caRecord.setIsEffectTextRevised("F");
+            caRecord.setIsEffectAttachmentRevised("F");
+            caRecord.setPcaEffectivityVerified("F");
+            caRecord.setCaRev(req.getCaRev());
+            caRecord.setEscsn(Long.parseLong("1"));
+            caRecord.setFirstPassYield("U");
+            caRecord.setAttachGrpFlw(0);
+            caRecord.setPopupCompleteFlw("F");
+            caRecord.setPopupCompleteIdn("F");
+            caRecord.setAttachGrpAppr(0);
+            caRecord.setTaskPlanComplete("F");
+            caRecord.setIsIdentPopupRevised("F");
+            caRecord.setIsFollowupAttachmentRevised("F");
+            caRecord.setIsFollowupPopupRevised("F");
+            caRecord.setIsApprovalTextRevised("F");
+            caRecord.setIsApprovalAttachmentRevised("F");
+            caRecord.setEffectAttachmentGrp(0);
+            caRecord.setIsEffectTextRevised("F");
+            caRecord.setIsEffectAttachmentRevised("F");
+            caRecord.setPcaEffectivityVerified("F");
+            caRecord.setEffectVerified("F");
+            caRecord.setRepeatDiscrepancy("F");
+            caRecord.setFirstPassYield("U");
+            //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
+        }
+            caRecord.setWhoModified(req.getLoginId());
+            caRecord.setDateModified(dateUtils.getCurrentDBDate());
+            caRecord.setRevision(caRecord.getRevision() + 1); 
+    }
+    
+    // This function will record each Corrective Action as the progression of actions through the status steps within the CA processing flow.
+    // It stores what the status was, who processed it to the next status and when it was processed.
+    private void updateActionHistory(CaCreateOrUpdateRequestDTO req,Correct caRecords,String businessUnit,String module,String agingMemo,String deptResp,String revision,String beforeStatus,String afterStatus ) throws SQLException, Exception{
+       
+        Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
+        Date prevActionDate = agingDAO.getPreviousActionDate(module, req.getCasn(), businessUnit);
+        
+        if (Objects.isNull(prevActionDate)) {
+            prevActionDate = actionDate;
+        }
+        
+        long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
+        long mtsn = 0;
+        
+        if (!StringHelper.isNullorEmpty(agingMemo)) {
+            mtsn = memoService.saveMemo(module, businessUnit, agingMemo, Long.valueOf(0));
+        }
+        
+        agingDAO.saveAgingInfo(module, req.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp, 
+                                revision, req.getLoginId(), businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
+        
+        }
+    
+    public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
+        if (isNull(aPrevActionDate) || isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {
+            return 0;
+        }
+        return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
+    }
+    
+    private Date addDates(Date currentDBDate, Integer escNotifyNew) {
+        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(currentDBDate, escNotifyNew);
+        GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
+        return (Date) calanderDate.getCalendarDate();
+    }
+    
+    private String getPaddedCasn(long aCasn) {
+        String casn = String.valueOf(aCasn);
+        String paddedCasn = "00000000".substring(casn.length()) + casn;
+        return paddedCasn;
+    }
+    
 }

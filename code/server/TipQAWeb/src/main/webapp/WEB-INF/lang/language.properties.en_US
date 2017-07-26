@@ -16,6 +16,11 @@ AUDIT_MANAGEMENT = Audit Management
 AUDIT_TYPE = Audit Type
 AUDIT_STATUS = Status
 SEQUENCE_NUMBER = Sequence Number
+UI_CONFIG = UI Configuration
+
+#auditTypeList.html
+TYPE_REV = Type Revision
+TYPE_DESC = Type Description
 
 #auditList.html
 DATE_AUDIT_DUE = Date Audit Due
@@ -679,3 +684,5 @@ TYPE = Type
 CA_NUMBER = CA Number
 STATUS = Status
 CREATE = Create
+CORRECTIVE_ACTION_NOT_FOUND = Corrective Action Not Found
+CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CAType or CARevesion or CASupplier should not be blank.

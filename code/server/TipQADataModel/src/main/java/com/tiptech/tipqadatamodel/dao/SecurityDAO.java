@@ -51,6 +51,17 @@ public class SecurityDAO extends BaseDAO {
         return consolidatedAdmin;        
     }
     
+    //Returns generic object of any module's Pwadmin record
+    public <T> T getPwadmin(List securityGroupList, String businessUnit, Class<T> classType) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(classType);
+        cr.add(Restrictions.in("securityGroup", securityGroupList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<T> pwAdminObjList = (List<T>) cr.list();
+        T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
+        return consolidatedAdmin;        
+    }
+    
     public List<AcSecurityGroup> getSecurityGroups(String loginId, String businessUnit) {
 
         StringBuilder sb = new StringBuilder(2000);
@@ -89,7 +100,7 @@ public class SecurityDAO extends BaseDAO {
      */
     public MenuAccessDataDTO getMenuAccess(List securityGroupList, String businessUnit) {
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID ");
+        sb.append("SELECT MA.ACCESS_TYPE, MNU.MENU_ITEM, MA.MODULE_TYPE, MNU.PARENT_MENU_ID ");
         sb.append("FROM AC_MODULE_ACCESS MA, AC_MENU MNU ");
         sb.append("WHERE MA.MENU_ID = MNU.MENU_ID ");
         sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
@@ -97,6 +108,8 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND BUSINESS_UNIT = MA.BUSINESS_UNIT ");
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
+        //Add new modules as we go long in WEB
+        sb.append("AND (MA.MODULE_TYPE in ('SR', 'PS', 'AM', 'CA', 'NC', 'RI')) ");
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
         

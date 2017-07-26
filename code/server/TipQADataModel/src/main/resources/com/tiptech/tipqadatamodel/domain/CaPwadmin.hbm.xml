@@ -148,11 +148,6 @@
     <property name="allowFirstPassYield" type="string">
       <column length="1" name="ALLOW_FIRST_PASS_YIELD" not-null="true"/>
     </property>
-    <property name="allowEditDueDates" type="string">
-      <column length="1" name="ALLOW_EDIT_DUE_DATES" not-null="true">
-        <comment>Default = True.When false, several due dates in the CA Process screen will be set to read only.</comment>
-      </column>
-    </property>
     <property name="allowEditCaAssocDocs" type="string">
       <column length="1" name="ALLOW_EDIT_CA_ASSOC_DOCS" not-null="true"/>
     </property>

@@ -204,12 +204,18 @@ public class SupplierCategoryService {
                 }
             }
         }else if(request.isIsCategoryCreating()){
-            boolean isSrCategoryValid = this.validateNewSupplierCategory(request, response);
-            if(isSrCategoryValid){
-                srCategory = new SrSetup();
-                BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
-                //Fill not nullable fields on create only
-                this.fillNotNullableFields(srCategory);
+            SrSetup existingCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+            if(existingCategory == null){
+                boolean isSrCategoryValid = this.validateNewSupplierCategory(request, response);
+                if(isSrCategoryValid){
+                    srCategory = new SrSetup();
+                    BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+                    //Fill not nullable fields on create only
+                    this.fillNotNullableFields(srCategory);
+                }
+            }else{
+                response.setMessage("ACTIVE_CATEGORY_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
         }
         if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
@@ -361,7 +367,7 @@ public class SupplierCategoryService {
     }
     
     /** 
-    * We do not use this fields, but those fields are not nullable in database, we need to fill them.
+    * We do not use this fields, but those fields are not null able in database, we need to fill them.
     **/
     private void fillNotNullableFields(SrSetup srSetup){
         srSetup.setUseNcCcaCode("F");
