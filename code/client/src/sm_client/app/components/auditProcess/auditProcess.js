@@ -9,6 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
 import auditList from './auditList/auditList';
+import auditTypeList from './auditTypeList/auditTypeList';
 import auditIdentification from './auditIdentification/auditIdentification';
 import auditResult from './auditResult/auditResult';
 import offlineAudit from './offlineAudit/offlineAudit';
@@ -21,6 +22,7 @@ let auditProcess = angular.module('app.auditprocess', [
     'ui.router',
     'ui.bootstrap',
     auditList.name,
+    auditTypeList.name,
     auditIdentification.name,
     auditResult.name,
     offlineAudit.name

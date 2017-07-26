@@ -920,6 +920,10 @@ class DataService {
         return this.doPut('audit/getAuditList', params);
     }
 
+    getAuditTypeList(params){
+        return this.doPut('audit/getAvailableAuditTypes', params);
+    }
+
     getAuditIdentificationData(params){
         return this.doPut('audit/getAuditIdentification', params);
     }

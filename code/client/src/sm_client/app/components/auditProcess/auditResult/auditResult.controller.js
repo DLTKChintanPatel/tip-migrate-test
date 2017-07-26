@@ -8,9 +8,6 @@ class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
 
-        $("#auditIdentification").removeClass("active");
-        $("#auditList").removeClass("active");
-        $("#auditResults").addClass("active");
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
         this.gridConfig = null;
@@ -19,10 +16,10 @@ class AuditResultController extends AuditProcessController {
         var self = this;
         this.activate(self);
         this.params = this.domain.getAuditIdentificationParams();
-        this.offlineStatus(this.params);
+        
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;
         this.isRecordViewOnly = this.params.isAuditViewOnly? true : false;
-        this.loadCriteria(this.params);
+        
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {
@@ -91,6 +88,13 @@ class AuditResultController extends AuditProcessController {
                 }).join(', ');
                 console.log('After: ' + logEntry3);
             }
+        }
+        //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
+        if(!this.params.auditTypeCode){
+            this.offlineStatus(this.params);
+            this.loadCriteria(this.params);
+        }else{
+            this.loadUILayout(this.params.auditTypeCode);
         }
     }   
    
@@ -176,11 +180,11 @@ class AuditResultController extends AuditProcessController {
                 this.resultAttachSettings.isViewOnly = false;
             }else{
                 if(this.lookUpUIElementById){
-                this.lookUpUIElementById[2].isReadOnly = true;
-                this.resultAttachSettings.isViewOnly = true;
+                    this.lookUpUIElementById[2].isReadOnly = true;
+                    this.resultAttachSettings.isViewOnly = true;
+                }
             }
         }
-    }
     }
 
     defaultUiFields() {
@@ -421,7 +425,8 @@ class AuditResultController extends AuditProcessController {
     }    
 
     saveConfiguration() {
-        this.saveUILayout(this.uiDataSource.auditType);
+        let auditType = this.uiDataSource.auditType? this.uiDataSource.auditType : this.params.auditTypeCode;
+        this.saveUILayout(auditType);
     }
         
     reassignAudit(){

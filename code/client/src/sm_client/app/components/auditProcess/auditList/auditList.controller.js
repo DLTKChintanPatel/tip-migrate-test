@@ -8,10 +8,6 @@ class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
         
-        //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
-        $("#auditIdentification").removeClass("active");
-        $("#auditList").addClass("active");
-        $("#auditResults").removeClass("active");
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
         this.gridConfig = null;

@@ -14,20 +14,16 @@ class SurveyApprovalController extends CodeMaintenanceController {
         this.surveyApprovalService = surveyApprovalService;
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();     //Load default config from Grid Component
-        // if(this.dataService.getUser().getUserData().isAdmin == true){
-        //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
-        //     $("tipadminuidrawer").removeAttr("ui-sortable");
-        // }
 
         /*Based on menu item access set following flag*/
-        if(!this.userData.menuAccessMap.frmGApprClass){
+        if(!this.userData.menuAccessMap.SRfrmGApprClass){
             this.gridCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Approval Codes";
             this.$state.go('error', { data: this.warningMessage });
         }
-        else if(this.userData.menuAccessMap.frmGApprClass.accessType == "E"){
+        else if(this.userData.menuAccessMap.SRfrmGApprClass.accessType == "E"){
             this.gridCanEdit = true;
-        } else if(this.userData.menuAccessMap.frmGApprClass.accessType == "V"){
+        } else if(this.userData.menuAccessMap.SRfrmGApprClass.accessType == "V"){
             this.gridCanEdit = false;
         }
 

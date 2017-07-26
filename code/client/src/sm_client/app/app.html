@@ -92,50 +92,42 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
                             <li>
-                                <a href="#"> Access Control </a>
-                            </li>
-                            <li>
                                 <a href="#" ng-click="vm.enableLanguage()"> Enable Language </a>
                             </li>
                             <li>
                                 <a href="#" ng-click="vm.changeLANG()"> Change Language </a>
                             </li>
-                            <li>
-                                <a ui-sref="processcodes"> Process Codes </a>
-                            </li>
-                            <li>
-                                <a ui-sref="communitycodes"> Community Codes </span>
-                                </a>
-                            </li>
-                            <li class="dropdown-submenu pull-left">
+                            <!-- If none of the child menu is visible then there is no need to display list item-->
+                            <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus && !vm.userData.menuAccessMap.SRfrmSrVendorType && !vm.userData.menuAccessMap.SRfrmSrStatus && !vm.userData.menuAccessMap.SRfrmGApprClass && !vm.userData.menuAccessMap.SRfrmSrSetup}">
                                 <a tabindex="-1" href="#">Administration</a>
-                                <ul class="dropdown-menu">                                    
-                                    <li class="dropdown-submenu pull-left">
+                                <ul class="dropdown-menu">  
+                                    <!-- If none of the child menu is visible then there is no need to display list item-->                                  
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus && !vm.userData.menuAccessMap.SRfrmSrVendorType && !vm.userData.menuAccessMap.SRfrmSrStatus && !vm.userData.menuAccessMap.SRfrmGApprClass }">
                                         <a href="#">Code Maintenance</a>
                                         <ul class="dropdown-menu">
-                                            <!--<li><a ng-show="vm.userData.menuAccessMap.frmSrPCodeStatus.accessType != 'N'" ui-sref="app.codemaintenance.capabilitycode">Capability Code</a></li>-->
-                                            <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus}">
-                                                <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus}">
+                                                <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
                                             </li>
                                             <li>
                                                 <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
                                             </li>
-                                            <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus}">
-                                                <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType}">
+                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
                                             </li>
-                                            <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus}">
-                                                <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus}">
+                                                <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
                                             </li>
-                                            <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrPCodeStatus }">
-                                                <a ng-click="!vm.userData.menuAccessMap.frmSrPCodeStatus || vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass }">
+                                                <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
                                             </li>
                                         </ul>
                                     </li>
-                                    <li class="dropdown-submenu pull-left">
+                                    <!-- If none of the child menu is visible then there is no need to display list item-->
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup }">
                                         <a href="#">Set Up</a>
                                         <ul class="dropdown-menu">
-                                            <li ng-class="{'disabled': !vm.userData.menuAccessMap.frmSrSetup }">
-                                                <a ng-click="!vm.userData.menuAccessMap.frmSrSetup || vm.setURL('app.suppliercategory')">Supplier Category</a>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup }">
+                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup || vm.setURL('app.suppliercategory')">Supplier Category</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -143,10 +135,6 @@
                             </li>
                             <li>
                                 <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#"> Settings </span>
                                 </a>
                             </li>
                             <li>
@@ -166,7 +154,7 @@
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
         <div class="page-sidebar-wrapper ng-scope " id="stickySidebar"> 
-            <div class="page-sidebar navbar-collapse ng-scope collapse">
+            <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;">
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
                 <!-- DOC: Apply "page-sidebar-menu-hover-submenu" class right after "page-sidebar-menu" to enable hoverable(hover vs accordion) sub menu mode -->
@@ -204,113 +192,29 @@
                             <span class="title">Dashboard</span>
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a ui-sref="inspection">
-                            <i class="fa fa-search"></i>
-                            <span class="title">Source Inspection</span>
-                            <!--<span class="arrow"></span>-->
-                        </a>
-                        <!--<ul class="sub-menu">
-                        </ul>-->
-                    </li>
-                    <li class="start nav-item">
-                        <a ui-sref="app.auditprocess.auditlist">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmAMAudit && !vm.userData.menuAccessMap.AMfrmAmType }">
+                        <a ui-sref="{{ vm.userData.menuAccessMap.PSfrmAMAudit? 'app.auditprocess.auditlist' : 'app.auditprocess.audittypelist'}}">
+                        <!--<a ui-sref="app.auditprocess.auditlist">-->
                             <i class="fa fa-search-plus"></i>
                             <span class="title">Audit Management</span>
                         </a>
                     </li>
-                    <li class="start nav-item">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmCaProcess && !vm.userData.menuAccessMap.CAfrmCaType}">
+                        <a ui-sref="app.correctiveaction.calist">
+                            <i class="fa fa-thumbs-o-down"></i>
+                            <span class="title">Corrective Action</span>
+                        </a>
+                    </li>
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmNcProcess && !vm.userData.menuAccessMap.NCfrmNcType }">
                         <a ui-sref="conformance">
                             <i class="icon-wrench"></i>
                             <span class="title">Non-Conformance</span>
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a href="javascript:;" class="nav-link nav-toggle">
-                            <i class="glyphicon glyphicon-floppy-disk"></i>
-                            <span class="title">Saved Filters</span>
-                            <span class="arrow "></span>
-                        </a>
-                        <ul class="sub-menu">
-                            <li>
-                                <a ui-sref="savedfilter">Saved Filter 1</a>
-                            </li>
-                            <li>
-                                <a href="#">Saved Filter 2</a>
-                            </li>
-                            <li>
-                                <a href="#">Saved Filter 3</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="start nav-item">
-                        <a ui-sref="app.correctiveaction.calist">
-                            <i class="fa fa-search-plus"></i>
-                            <span class="title">Corrective Action</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="javascript:;" class="nav-link nav-toggle">
-                            <i class="fa fa-file-o"></i>
-                            <span class="title">Document Management</span>
-                            <span class="arrow"></span>
-                        </a>
-                        <ul class="sub-menu">
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a href="javascript:;" class="nav-link nav-toggle">
-                            <i class="glyphicon glyphicon-print"></i>
-                            <span class="title">Reporting</span>
-                            <span class="arrow "></span>
-                        </a>
-                        <ul class="sub-menu">
-                            <li class="nav-item">
-                                <a href="javascript:;" class="nav-link nav-toggle">
-                                <span class="title">Suppleier Reporting</span>
-                                <span class="arrow "></span>
-                                </a>
-                                <ul class="sub-menu">
-                                    <li>
-                                        <a href="#">Rating History</a>
-                                    </li>
-                                    <li>
-                                        <a href="#">Approved Supplier Listing</a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="nav-item">
-                                <a href="javascript:;" class="nav-link nav-toggle">
-                                <span class="title">Corrective Action</span>
-                                <span class="arrow "></span>
-                                </a>
-                                <ul class="sub-menu">
-                                    <li>
-                                        <a href="#">Report1</a>
-                                    </li>
-                                    <li>
-                                        <a href="#">Report2</a>
-                                    </li>
-                                    <li>
-                                        <a href="#">Report3</a>
-                                    </li>
-                                    <li>
-                                        <a href="#">Report4</a>
-                                    </li>
-                                    <li>
-                                        <a href="#">Report5</a>
-                                    </li>
-                                    <li>
-                                        <a href="#">Report6</a>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a ui-sref="blank">
-                            <i class="icon-refresh"></i>
-                            <span class="title">Blank Page</span>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect && !vm.userData.menuAccessMap.RIfrmRiSetup }">
+                        <a ui-sref="inspection">
+                            <i class="fa fa-search"></i>
+                            <span class="title">Source Inspection</span>
                         </a>
                     </li>
                 </ul>

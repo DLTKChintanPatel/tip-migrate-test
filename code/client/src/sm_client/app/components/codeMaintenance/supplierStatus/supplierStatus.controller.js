@@ -14,19 +14,15 @@ class SupplierStatusController extends CodeMaintenanceController {
         this.supplierStatusService = supplierStatusService;
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();      //Load default config from Grid Component
-        // if(this.dataService.getUser().getUserData().isAdmin == true){
-        //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
-        //     $("tipadminuidrawer").removeAttr("ui-sortable");
-        // }
 
         /*Based on menu item access set following flag*/
-        if(!this.userData.menuAccessMap.frmSrStatus){
+        if(!this.userData.menuAccessMap.SRfrmSrStatus){
             this.gridCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Status Codes";
             this.$state.go('error', { data: this.warningMessage });  
-        } else if(this.userData.menuAccessMap.frmSrStatus.accessType == "E"){
+        } else if(this.userData.menuAccessMap.SRfrmSrStatus.accessType == "E"){
             this.gridCanEdit = true;
-        } else if(this.userData.menuAccessMap.frmSrStatus.accessType == "V"){
+        } else if(this.userData.menuAccessMap.SRfrmSrStatus.accessType == "V"){
             this.gridCanEdit = false;
         }
 

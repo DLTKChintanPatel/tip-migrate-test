@@ -7,7 +7,6 @@ class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
 
-        this.setActiveTabs();
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
@@ -15,28 +14,30 @@ class AuditIdentificationController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.params = this.domain.getAuditIdentificationParams();
         this.isAuditReadOnly = this.params.isAuditViewOnly? true : false;
-        this.lookUp = {}; this.activate();
-        // if(this.dataService.getUser().getUserData().isAdmin == true){
-        //     $(".tipitem .margin-betn-divs").removeAttr("ui-sortable");
-        //     $("tipadminuidrawer").removeAttr("ui-sortable");
-        // }
+        this.lookUp = {};
+
+		//Check if fromState is Ui configuration state, if it is, load data without data
+        if(this.auditParams && this.auditParams.auditTypeCode){
+            this.loadUILayout(this.auditParams.auditTypeCode);
+            this.domain.setAuditIdentificationParams(this.auditParams);
+        }else{
+            this.loadUILayout(this.domain.getAuditIdentificationParams().auditTypeCode);
+        }
+        this.activate();
     }
-    /* This code sets the tabs active and inactive.  Move to a common routine or make a tab component. */
-    setActiveTabs() {
-        $("#auditList").removeClass("active");
-        $("#auditIdentification").addClass("active");
-        $("#auditResults").removeClass("active");
-    }
+
     activate() {
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-
-        if (this.auditParams) {
-            this.loadAuditIdentificationData(this.auditParams);
-            this.domain.setAuditIdentificationParams(this.auditParams);
-        } else {
-            this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
+		//Do not load data if fromState is UI config
+        if(!this.domain.getAuditIdentificationParams().auditTypeCode){
+            if (this.auditParams) {
+                this.loadAuditIdentificationData(this.auditParams);
+                this.domain.setAuditIdentificationParams(this.auditParams);
+            } else {
+                this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
+            }
         }
         this.setProcessCodeListGridAndData();
         this.setCommodityCodeListGridAndData();
@@ -115,6 +116,18 @@ class AuditIdentificationController extends AuditProcessController {
                 //  console.log('After: ' + logEntry);
             }
         }
+		//Disable drag and drop when accessType is 'N' or 'V'
+        if(!this.userData.menuAccessMap.AMfrmAmType || this.userData.menuAccessMap.AMfrmAmType.accessType == 'V'){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsCriticalView = {
+                disabled : true
+            }
+            this.sortableOptionsStandardView = {
+                disabled : true
+            }
+        }
     }
     /** loadUILayout will attempt to load any custom layout from the server and apply it to the 3 ui areas.  If no result is found on the server then
      * the layout is set to the default layout.        
@@ -187,7 +200,9 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     saveConfiguration() {
-        this.saveUILayout(this.auditIdentificationData.amRecord.auditType);
+		//Get auditType eigther from audit record or domain
+        let auditType = this.auditIdentificationData.amRecord? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
+        this.saveUILayout(auditType);
     }
     defaultUiFields() {
         this.adminDrawerView = [
