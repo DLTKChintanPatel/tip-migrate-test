@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmTypeDTO;
+import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
@@ -54,6 +56,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -209,6 +212,20 @@ public class AuditService {
         return response;
     }
     
+    public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit){
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+        List<AmType> auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+        List<AmTypeDTO> amTypesResp = new ArrayList<>();
+        AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
+        for(AmType amType : auditTypes){
+            AmTypeDTO amTypeDto = new AmTypeDTO();
+            BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
+            amTypesResp.add(amTypeDto);
+        }
+        resposne.setAmTypes(amTypesResp);
+        return resposne;
+    }
     
     private List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
         
@@ -345,11 +362,22 @@ public class AuditService {
             amRecordAndDesc.setWhoApproved((String)temp[48]);
             amRecordAndDesc.setDateApproved((Date)temp[49]);
             amRecordAndDesc.setVName((String)temp[51]);
-            amRecordAndDesc.setContract((String)temp[52]);
-            amRecordAndDesc.setPriorityRating((String)temp[53]);
-            amRecordAndDesc.setAssignedToName((String)temp[54]);
-            amRecordAndDesc.setCompletedByName((String)temp[55]);
-            amRecordAndDesc.setAuditPerformedByName((String)temp[56]);
+            amRecordAndDesc.setVOverall((BigDecimal)temp[52]);
+            amRecordAndDesc.setVOverall3((BigDecimal)temp[53]);
+            amRecordAndDesc.setVOverall6((BigDecimal)temp[54]);
+            amRecordAndDesc.setVOverall12((BigDecimal)temp[55]);
+            amRecordAndDesc.setVQuality((BigDecimal)temp[56]);
+            amRecordAndDesc.setVQuality3((BigDecimal)temp[57]);
+            amRecordAndDesc.setVQuality6((BigDecimal)temp[58]);
+            amRecordAndDesc.setVQuality12((BigDecimal)temp[59]);
+            amRecordAndDesc.setLocateCodeDesc((String)temp[60]);
+            amRecordAndDesc.setFactoryDesc((String)temp[61]);
+            amRecordAndDesc.setAdd1((String)temp[62]);
+            amRecordAndDesc.setContract((String)temp[63]);
+            amRecordAndDesc.setPriorityRating((String)temp[64]);
+            amRecordAndDesc.setAssignedToName((String)temp[65]);
+            amRecordAndDesc.setCompletedByName((String)temp[66]);
+            amRecordAndDesc.setAuditPerformedByName((String)temp[67]);
         return amRecordAndDesc;
     
     }

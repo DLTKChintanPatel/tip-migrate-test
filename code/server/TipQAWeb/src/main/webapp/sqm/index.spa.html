@@ -36,19 +36,11 @@
     <link rel="stylesheet" href="styles/app.css">
 
 </head>
-<body>
-    <div class="container-like" style="margin:0 auto;" id="root">
-        <div class="row">
-            <div class="col-md-12">
-				<!--  source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
-                <div class="dx-theme-generic dx-theme-generic-typography dx-color-scheme-light">
-                    <div id="app-container" style="margin:0 auto; width:990px; height:710px;" class="well well-xsm">
-						<app></app>
-					</div>
-                </div>
-            </div>
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white" style="overflow-y:hidden">
+        <div id="app-container">
+            <app></app>
         </div>
-    </div>
+        <script src="scripts/jszip.min.js"></script>
 	<script src="scripts/globalize.js"></script>
 	<script src="app.min.js"></script>
 </body>

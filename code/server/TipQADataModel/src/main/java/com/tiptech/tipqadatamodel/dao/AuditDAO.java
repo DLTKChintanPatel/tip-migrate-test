@@ -55,7 +55,18 @@ public class AuditDAO {
         
         String sql = 
             "SELECT AM_RECORD.*,\n" +
-            " G_VENDOR.V_NAME,\n" +
+            " G_VENDOR.V_NAME,\n" +  
+            " G_VENDOR.V_OVERALL,\n" +
+            " G_VENDOR.V_OVERALL3,\n" +
+            " G_VENDOR.V_OVERALL6,\n" +
+            " G_VENDOR.V_OVERALL12,\n" +
+            " G_VENDOR.V_QUALITY,\n" +
+            " G_VENDOR.V_QUALITY3,\n" +
+            " G_VENDOR.V_QUALITY6,\n" +
+            " G_VENDOR.V_QUALITY12,\n" +
+            " G_LOCATION_CODES.LOCATE_CODE_DESC,\n" +
+            " G_FACTORY_CODE.FACTORY_DESC,\n" +
+            " G_VENDOR_SITES.ADD1,\n" +
             " G_CONTRACT.CONTRACT,\n" +
             " G_CONTRACT.PRIORITY_RATING,\n "+
             " (SELECT FIRSTNAME "+addOp+" ' ' "+addOp+" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.ASSIGNED_TO) AS ASSIGNED_TO_NAME, \n"+
@@ -65,6 +76,16 @@ public class AuditDAO {
             " LEFT JOIN G_VENDOR ON\n" +
             "  (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
             "   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT)\n" +
+            " LEFT JOIN G_LOCATION_CODES ON\n" +
+            "  (AM_RECORD.LOCATION = G_LOCATION_CODES.LOCATE_CODE)\n" +
+            "   AND (AM_RECORD.BUSINESS_UNIT = G_LOCATION_CODES.BUSINESS_UNIT)\n" +
+            " LEFT JOIN G_FACTORY_CODE ON\n" +
+            "  (AM_RECORD.FACTORY_CODE = G_FACTORY_CODE.FACTORY_CODE)\n" +
+            "   AND (AM_RECORD.BUSINESS_UNIT = G_FACTORY_CODE.BUSINESS_UNIT)\n" +
+            " LEFT JOIN G_VENDOR_SITES ON\n" +
+            "  (AM_RECORD.SUPPLIER = G_VENDOR_SITES.V_NUMBER)\n" +
+            "   AND (AM_RECORD.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT)\n" +
+            "   AND (AM_RECORD.SITE_CODE = G_VENDOR_SITES.SITE_CODE)\n" +
             "  LEFT JOIN G_CONTRACT ON\n" +
             "   (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n" +
             "   AND (AM_RECORD.BUSINESS_UNIT = G_CONTRACT.BUSINESS_UNIT)\n" +
@@ -100,6 +121,17 @@ public class AuditDAO {
         List<AmType> amTypeRecord = cr.list();
         return amTypeRecord; 
     }
+    
+    public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmType.class);
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
+        List<AmType> amTypeRecord = cr.list();
+        return amTypeRecord; 
+    }
+    
     public List<Object[]> getAmAuditToPartNumTab(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT AMSN,\n"

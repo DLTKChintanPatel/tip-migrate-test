@@ -16,6 +16,11 @@ AUDIT_MANAGEMENT = Audit Management
 AUDIT_TYPE = Audit Type
 AUDIT_STATUS = Status
 SEQUENCE_NUMBER = Sequence Number
+UI_CONFIG = UI Configuration
+
+#auditTypeList.html
+TYPE_REV = Type Revision
+TYPE_DESC = Type Description
 
 #auditList.html
 DATE_AUDIT_DUE = Date Audit Due
