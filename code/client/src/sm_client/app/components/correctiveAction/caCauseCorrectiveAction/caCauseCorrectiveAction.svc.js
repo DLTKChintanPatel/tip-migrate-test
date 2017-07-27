@@ -5,11 +5,8 @@ class caCauseCorrectiveActionService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-
-
-
-
-      static factory(dataService) {
+    
+    static factory(dataService) {
         return new caCauseCorrectiveActionService(dataService);
     }
 }
