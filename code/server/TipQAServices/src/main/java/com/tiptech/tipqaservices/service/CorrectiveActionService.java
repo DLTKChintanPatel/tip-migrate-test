@@ -47,6 +47,9 @@ import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
+import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
+import com.tiptech.tipqaservices.dto.CalineClsListDTO;
+import com.tiptech.tipqaservices.dto.CalineDListDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import java.math.BigDecimal;
@@ -392,5 +395,45 @@ public class CorrectiveActionService {
         String paddedCasn = "00000000".substring(casn.length()) + casn;
         return paddedCasn;
     }
+    
+    public CalineDListDTO saveDescripancy(CalineDListDTO req) throws Exception{
+        List<CalineD> calineDList = req.getCaLineDList();
+        Boolean isSuccess = false;
+        isSuccess = correctiveActionDAO.saveCalineD(calineDList);
+        CalineDListDTO response = new CalineDListDTO();
+        response.setCaLineDList(calineDList);
+        if(!isSuccess){
+            response.setMessage("Discrepancy saving failed");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        return response;
+    }
+    
+    public CalineCaCoListDTO saveCauseCorrectiveAction(CalineCaCoListDTO req) throws Exception{
+        List<CalineCaCo> calineCaCoList = req.getCalineCaCoList();
+        Boolean isSuccess = false;
+        isSuccess = correctiveActionDAO.saveCalineCaCo(calineCaCoList);
+        CalineCaCoListDTO response = new CalineCaCoListDTO();
+        response.setCalineCaCoList(calineCaCoList);
+        if(!isSuccess){
+            response.setMessage("Cause/Corrective Action saving failed");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        return response;
+    }
+    
+    public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception{
+        List<CalineCls> calineClsList = req.getCalineClsList();
+        Boolean isSuccess = false;
+        isSuccess = correctiveActionDAO.saveCalineCls(calineClsList);
+        CalineClsListDTO response = new CalineClsListDTO();
+        response.setCalineClsList(calineClsList);
+        if(!isSuccess){
+            response.setMessage("Cause/Corrective Action saving failed");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        return response;
+    }
+    
     
 }

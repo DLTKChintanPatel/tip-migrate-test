@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
@@ -17,6 +18,8 @@ import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
+import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
+import com.tiptech.tipqaservices.dto.CalineDListDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
@@ -103,5 +106,34 @@ public class CorrectiveActionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ca/saveDiscrepancy", method = RequestMethod.PUT)
+    public @ResponseBody CalineDListDTO saveDiscrepancy(@RequestBody CalineDListDTO req){
+        CalineDListDTO response = null;
+        try {
+            response = correctiveActionService.saveDiscrepancy(req);
+        } catch (Exception e) {
+            response = new CalineDListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/saveCauseCorrectiveAction", method = RequestMethod.PUT)
+    public @ResponseBody CalineCaCoListDTO saveCauseCorrectiveAction(@RequestBody CalineCaCoListDTO req){
+        CalineCaCoListDTO response = null;
+        try {
+            response = correctiveActionService.saveCauseCorrectiveAction(req);
+        } catch (Exception e) {
+            response = new CalineCaCoListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
     
 }
