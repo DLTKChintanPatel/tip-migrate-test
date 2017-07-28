@@ -10,8 +10,11 @@ import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
+import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
+import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineD;
+import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -23,11 +26,14 @@ import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -242,5 +248,106 @@ public class CorrectiveActionDAO {
         return isSuccess;
     }
     
-     
+    public Boolean saveCalineD(List<CalineD> calineDList) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            calineDList.forEach((caLineD) -> {
+                CalineDHist caLineDHist = new CalineDHist();
+                try {
+                    BeanUtils.copyProperties(caLineDHist, caLineD);
+                } catch (IllegalAccessException ex) {
+                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (InvocationTargetException ex) {
+                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                session.saveOrUpdate(caLineD); 
+                session.save(caLineDHist);
+            });
+            
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    
+    public Boolean saveCalineCaCo(List<CalineCaCo> calineCaCoList) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            calineCaCoList.forEach((caLineCaCo) -> {
+                CalineCaCoHist caLineCaCoHist = new CalineCaCoHist();
+                try {
+                    BeanUtils.copyProperties(caLineCaCoHist, caLineCaCo);
+                } catch (IllegalAccessException ex) {
+                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (InvocationTargetException ex) {
+                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                session.saveOrUpdate(caLineCaCo); 
+                session.save(caLineCaCoHist);
+            });
+            
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public Boolean saveCalineCls(List<CalineCls> calineClsList) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            calineClsList.forEach((caLineCls) -> {
+                CalineClsHist caLineClsHist = new CalineClsHist();
+                try {
+                    BeanUtils.copyProperties(caLineClsHist, caLineCls);
+                } catch (IllegalAccessException ex) {
+                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (InvocationTargetException ex) {
+                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                session.saveOrUpdate(caLineCls); 
+                session.save(caLineClsHist);
+            });
+            
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
 }

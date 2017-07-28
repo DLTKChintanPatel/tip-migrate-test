@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -34,20 +38,64 @@ public class CaCreateOrUpdateRequestDTO {
     private BigDecimal caLotQty;
     private BigDecimal caQtyInsp;
     private BigDecimal caQtyNc;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateIdentified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date caDateReq;
     private String caDrawNum;
     private String caBuyer;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateResponseReceived;
     private String caDrawRev;
     private String caInspector;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date caExtension;
     private String caPartCriticality;
     private String caType;
     private String caSupplier;
     private String caRev;
     private String caWhoResp;
-
+    
+    //followup request
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caFlwActionDue;
+    private String caFlwOk;
+    private String caFlwWho;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caFlwDate;
+    private BigDecimal caReinOh;    
+    private BigDecimal caReinAcc;
+    private BigDecimal caReinDiscr;  
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date caDateEff;
+    private BigDecimal caEffectQty;
+    private String caEffectUnit;
+    private String pcaVerifiedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date datePcaVerified;
+    private String pcaEffectivityVerified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateEffectVerified;
+    private String effectVerifiedBy;
+    private String effectVerified;
+    private Long effectMtsn;
+    private long effectAttachmentGrp;
+    private String isEffectTextRevised;
+    private String isEffectAttachmentRevised;
+    private Long followupMtsn;
+    private String isFollowupTextRevised;
+    private String isFollowupAttachmentRevised;
+    
+    
     public long getTypeRev() {
         return typeRev;
     }
@@ -64,11 +112,11 @@ public class CaCreateOrUpdateRequestDTO {
         this.caWhoResp = caWhoResp;
     }
     
-    public Long getCasn() {
+    public long getCasn() {
         return casn;
     }
 
-    public void setCasn(Long casn) {
+    public void setCasn(long casn) {
         this.casn = casn;
     }
 
@@ -136,11 +184,11 @@ public class CaCreateOrUpdateRequestDTO {
         this.caSupplier = caSupplier;
     }
 
-    public Long getCaLn() {
+    public long getCaLn() {
         return caLn;
     }
 
-    public void setCaLn(Long caLn) {
+    public void setCaLn(long caLn) {
         this.caLn = caLn;
     }
 
@@ -295,4 +343,189 @@ public class CaCreateOrUpdateRequestDTO {
     public void setCaCommodity(String caCommodity) {
         this.caCommodity = caCommodity;
     }
+
+    public Date getCaDateEff() {
+        return caDateEff;
+    }
+
+    public void setCaDateEff(Date caDateEff) {
+        this.caDateEff = caDateEff;
+    }
+
+    public Date getCaFlwActionDue() {
+        return caFlwActionDue;
+    }
+
+    public void setCaFlwActionDue(Date caFlwActionDue) {
+        this.caFlwActionDue = caFlwActionDue;
+    }
+
+    public String getCaFlwOk() {
+        return caFlwOk;
+    }
+
+    public void setCaFlwOk(String caFlwOk) {
+        this.caFlwOk = caFlwOk;
+    }
+
+    public String getCaFlwWho() {
+        return caFlwWho;
+    }
+
+    public void setCaFlwWho(String caFlwWho) {
+        this.caFlwWho = caFlwWho;
+    }
+
+    public Date getCaFlwDate() {
+        return caFlwDate;
+    }
+
+    public void setCaFlwDate(Date caFlwDate) {
+        this.caFlwDate = caFlwDate;
+    }
+
+    public BigDecimal getCaReinOh() {
+        return caReinOh;
+    }
+
+    public void setCaReinOh(BigDecimal caReinOh) {
+        this.caReinOh = caReinOh;
+    }
+
+    public BigDecimal getCaReinAcc() {
+        return caReinAcc;
+    }
+
+    public void setCaReinAcc(BigDecimal caReinAcc) {
+        this.caReinAcc = caReinAcc;
+    }
+
+    public BigDecimal getCaReinDiscr() {
+        return caReinDiscr;
+    }
+
+    public void setCaReinDiscr(BigDecimal caReinDiscr) {
+        this.caReinDiscr = caReinDiscr;
+    }
+
+    public BigDecimal getCaEffectQty() {
+        return caEffectQty;
+    }
+
+    public void setCaEffectQty(BigDecimal caEffectQty) {
+        this.caEffectQty = caEffectQty;
+    }
+
+    public String getCaEffectUnit() {
+        return caEffectUnit;
+    }
+
+    public void setCaEffectUnit(String caEffectUnit) {
+        this.caEffectUnit = caEffectUnit;
+    }
+
+    public String getPcaVerifiedBy() {
+        return pcaVerifiedBy;
+    }
+
+    public void setPcaVerifiedBy(String pcaVerifiedBy) {
+        this.pcaVerifiedBy = pcaVerifiedBy;
+    }
+
+    public Date getDatePcaVerified() {
+        return datePcaVerified;
+    }
+
+    public void setDatePcaVerified(Date datePcaVerified) {
+        this.datePcaVerified = datePcaVerified;
+    }
+
+    public String getPcaEffectivityVerified() {
+        return pcaEffectivityVerified;
+    }
+
+    public void setPcaEffectivityVerified(String pcaEffectivityVerified) {
+        this.pcaEffectivityVerified = pcaEffectivityVerified;
+    }
+
+    public Date getDateEffectVerified() {
+        return dateEffectVerified;
+    }
+
+    public void setDateEffectVerified(Date dateEffectVerified) {
+        this.dateEffectVerified = dateEffectVerified;
+    }
+
+    public String getEffectVerifiedBy() {
+        return effectVerifiedBy;
+    }
+
+    public void setEffectVerifiedBy(String effectVerifiedBy) {
+        this.effectVerifiedBy = effectVerifiedBy;
+    }
+
+    public String getEffectVerified() {
+        return effectVerified;
+    }
+
+    public void setEffectVerified(String effectVerified) {
+        this.effectVerified = effectVerified;
+    }
+
+    public Long getEffectMtsn() {
+        return effectMtsn;
+    }
+
+    public void setEffectMtsn(Long effectMtsn) {
+        this.effectMtsn = effectMtsn;
+    }
+
+    public long getEffectAttachmentGrp() {
+        return effectAttachmentGrp;
+    }
+
+    public void setEffectAttachmentGrp(long effectAttachmentGrp) {
+        this.effectAttachmentGrp = effectAttachmentGrp;
+    }
+
+    public String getIsEffectTextRevised() {
+        return isEffectTextRevised;
+    }
+
+    public void setIsEffectTextRevised(String isEffectTextRevised) {
+        this.isEffectTextRevised = isEffectTextRevised;
+    }
+
+    public String getIsEffectAttachmentRevised() {
+        return isEffectAttachmentRevised;
+    }
+
+    public void setIsEffectAttachmentRevised(String isEffectAttachmentRevised) {
+        this.isEffectAttachmentRevised = isEffectAttachmentRevised;
+    }
+
+    public Long getFollowupMtsn() {
+        return followupMtsn;
+    }
+
+    public void setFollowupMtsn(Long followupMtsn) {
+        this.followupMtsn = followupMtsn;
+    }
+
+    public String getIsFollowupTextRevised() {
+        return isFollowupTextRevised;
+    }
+
+    public void setIsFollowupTextRevised(String isFollowupTextRevised) {
+        this.isFollowupTextRevised = isFollowupTextRevised;
+    }
+
+    public String getIsFollowupAttachmentRevised() {
+        return isFollowupAttachmentRevised;
+    }
+
+    public void setIsFollowupAttachmentRevised(String isFollowupAttachmentRevised) {
+        this.isFollowupAttachmentRevised = isFollowupAttachmentRevised;
+    }
+
 }
