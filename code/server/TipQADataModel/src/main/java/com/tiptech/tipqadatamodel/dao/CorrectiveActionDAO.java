@@ -245,74 +245,75 @@ public class CorrectiveActionDAO {
         } 
         return isSuccess;
     }
+     
+    public void saveCalineD(CalineD calineD) throws Exception{
+        writeCalineD(calineD, true);
+    }
     
-    public Boolean saveCalineD(List<CalineD> calineDList) throws Exception{
+    public void updateCalineD(CalineD calineD) throws Exception{
+        writeCalineD(calineD, false);
+    }
+        
+    private void writeCalineD(CalineD calineD, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            calineDList.forEach((caLineD) -> {
-                CalineDHist caLineDHist = new CalineDHist();
-                try {
-                    BeanUtils.copyProperties(caLineDHist, caLineD);
-                } catch (IllegalAccessException ex) {
-                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
-                } catch (InvocationTargetException ex) {
-                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                session.saveOrUpdate(caLineD); 
-                session.save(caLineDHist);
-            });
             
+            CalineDHist caLineDHist = new CalineDHist();
+            BeanUtils.copyProperties(caLineDHist, calineD);
+            if(isNewRecord){
+                session.save(calineD);
+            } 
+            else{
+                session.update(calineD);
+            }
+            session.save(caLineDHist);
             tx.commit(); 
             session.close(); 
-            isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
             } 
             session.close(); 
-            isSuccess = false;
             throw e; 
         } 
-        return isSuccess;
     }
     
     
-    public Boolean saveCalineCaCo(List<CalineCaCo> calineCaCoList) throws Exception{
+    public void saveCalineCaCo(CalineCaCo calineCaCo) throws Exception{
+        writeCalineCaCo(calineCaCo, true);
+    }
+    
+    public void updateCalineCaCo(CalineCaCo calineCaCo) throws Exception{
+        writeCalineCaCo(calineCaCo, false);
+    }
+        
+    private void writeCalineCaCo(CalineCaCo calineCaCo, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            calineCaCoList.forEach((caLineCaCo) -> {
-                CalineCaCoHist caLineCaCoHist = new CalineCaCoHist();
-                try {
-                    BeanUtils.copyProperties(caLineCaCoHist, caLineCaCo);
-                } catch (IllegalAccessException ex) {
-                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
-                } catch (InvocationTargetException ex) {
-                    Logger.getLogger(CorrectiveActionDAO.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                session.saveOrUpdate(caLineCaCo); 
-                session.save(caLineCaCoHist);
-            });
-            
+            CalineDHist caLineCaCoHist = new CalineDHist();
+            BeanUtils.copyProperties(caLineCaCoHist, calineCaCo);
+            if(isNewRecord){
+                session.save(calineCaCo);
+            } 
+            else{
+                session.update(calineCaCo);
+            }
+            session.save(caLineCaCoHist);
             tx.commit(); 
             session.close(); 
-            isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
             } 
             session.close(); 
-            isSuccess = false;
             throw e; 
         } 
-        return isSuccess;
     }
     
     public Boolean saveCalineCls(List<CalineCls> calineClsList) throws Exception{
@@ -348,4 +349,78 @@ public class CorrectiveActionDAO {
         } 
         return isSuccess;
     }
+    
+    
+    public List<CalineD> getCalineDList(long casn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CalineD.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        List<CalineD> calineDList = (List<CalineD>) ca.list();
+        if(calineDList.isEmpty() || calineDList == null){
+            return null;
+        }
+        else{
+            return calineDList;
+        }
+    }
+    
+    
+    public Boolean deleteCaLetter(CalineD calineD) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(calineD); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    } 
+    
+    public List<CalineCaCo> getCalineCaCoList(long casn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CalineCaCo.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        List<CalineCaCo> calineCaCoList = (List<CalineCaCo>) ca.list();
+        if(calineCaCoList.isEmpty() || calineCaCoList == null){
+            return null;
+        }
+        else{
+            return calineCaCoList;
+        }
+    }
+    
+    public Boolean deleteCaCoLetter(CalineCaCo calineCaCo) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(calineCaCo); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    } 
 }
