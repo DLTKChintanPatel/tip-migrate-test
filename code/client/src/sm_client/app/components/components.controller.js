@@ -264,9 +264,9 @@ class ComponentController {
     }
 
     /** createAndLoadLookUpMap allows lookup by "id" of UI Layout element so properties can be directly modified. For example the isReadOnly property. */
-    createAndLoadLookUpMap(primary, secondary, adminUi){
+    createAndLoadLookUpMap(allSections){
         this.lookUpMap = {};
-        this.tempLayoutArray  = [primary, secondary, adminUi] ;
+        this.tempLayoutArray  = allSections;
         for(let j = 0 ; j < this.tempLayoutArray.length; j++){
             for  (let  i  =  0, temp = this.tempLayoutArray[j], len  =  temp.length;  i  <  len;  i++) {
                 this.lookUpMap[ temp[i].id] =  temp[i];

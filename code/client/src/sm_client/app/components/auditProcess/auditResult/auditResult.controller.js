@@ -351,7 +351,8 @@ class AuditResultController extends AuditProcessController {
                 }
             }
             this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);            
+            let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);            
             if(this.isRecordViewOnly){
                 this.lookUpUIElementById[5].isReadOnly = true;
                 this.auditorsRemarksAttachSettings.isViewOnly = true;

@@ -164,7 +164,8 @@ class AuditIdentificationController extends AuditProcessController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.lookUp = super.createAndLoadLookUpMap(this.criticalView, this.standardView, this.adminDrawerView);
+            let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
+            this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
         });
     }
