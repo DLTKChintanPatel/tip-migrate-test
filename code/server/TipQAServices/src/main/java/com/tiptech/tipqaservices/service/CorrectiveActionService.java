@@ -158,29 +158,37 @@ public class CorrectiveActionService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempList = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
-        List<CAListResultDTO> resultList = new ArrayList<>();
-   
-          
-//        HashMap<String, String> CATypesAvailableToViewOnly = new HashMap<>();
-//        
-//        //CATypes which are available to view and/or edit
-//        for(String key: caTypesToView){
-//            CATypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-//        }
-//        
-//        //Keep CATypes which are available to view only(not available for edit)
-//        for(String key: caTypesToEdit){
-//            CATypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//        for(CAListResultDTO caRecord : resultList){
-//            if (CATypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-//                caRecord.setIsCAViewOnly(Boolean.TRUE); 
-//            }else{
-//                caRecord.setIsCAViewOnly(Boolean.FALSE);
-//            }
-//        }
-        response.setCAResponseDTO(tempList); 
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> caRecords = new ArrayList<>();
+        
+        //Filtering with export license
+        for(CAListResultDTO caRecord : tempCaRecords){
+            if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
+                caRecords.add(caRecord);
+            }
+        }
+        
+        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
+        
+        //CATypes which are available to view and/or edit
+        for(String key: caTypesToView){
+            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+        
+        //Keep CATypes which are available to view only(not available for edit)
+        for(String key: caTypesToEdit){
+            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+        
+        //Mark flag in read only CAs.
+        for(CAListResultDTO caRecord : caRecords){
+            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
+                caRecord.setIsCAViewOnly(Boolean.TRUE); 
+            }else{
+                caRecord.setIsCAViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setCAResponseDTO(caRecords); 
         
         return response;
     }
