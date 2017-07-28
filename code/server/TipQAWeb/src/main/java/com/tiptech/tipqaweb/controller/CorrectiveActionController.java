@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
+import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
@@ -128,6 +129,20 @@ public class CorrectiveActionController {
             response = correctiveActionService.saveCauseCorrectiveAction(req);
         } catch (Exception e) {
             response = new CalineCaCoListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/saveClosure", method = RequestMethod.PUT)
+    public @ResponseBody CalineClsListDTO saveClosure(@RequestBody CalineClsListDTO req){
+        CalineClsListDTO response = null;
+        try {
+            response = correctiveActionService.saveClosure(req);
+        } catch (Exception e) {
+            response = new CalineClsListDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

@@ -396,7 +396,7 @@ public class CorrectiveActionService {
         return paddedCasn;
     }
     
-    public CalineDListDTO saveDescripancy(CalineDListDTO req) throws Exception{
+    public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception{
         List<CalineD> calineDList = req.getCaLineDList();
         Boolean isSuccess = false;
         isSuccess = correctiveActionDAO.saveCalineD(calineDList);
