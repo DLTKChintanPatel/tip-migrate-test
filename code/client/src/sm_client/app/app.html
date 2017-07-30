@@ -193,8 +193,15 @@
                         </a>
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmAMAudit && !vm.userData.menuAccessMap.AMfrmAmType }">
-                        <a ui-sref="{{ vm.userData.menuAccessMap.PSfrmAMAudit? 'app.auditprocess.auditlist' : 'app.auditprocess.audittypelist'}}">
-                        <!--<a ui-sref="app.auditprocess.auditlist">-->
+                        <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
+                            <i class="fa fa-search-plus"></i>
+                            <span class="title">Audit Management</span>
+                        </a>-->
+                        <a ng-if="vm.userData.restrictSupplier" ui-sref="app.auditprocess.auditlist">
+                            <i class="fa fa-search-plus"></i>
+                            <span class="title">Audit Management</span>
+                        </a>
+                        <a ng-if="!vm.userData.restrictSupplier" ui-sref="app.auditprocess.audittypelist">
                             <i class="fa fa-search-plus"></i>
                             <span class="title">Audit Management</span>
                         </a>

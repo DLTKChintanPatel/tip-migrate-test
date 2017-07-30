@@ -17,10 +17,10 @@ class AuditIdentificationController extends AuditProcessController {
         this.lookUp = {};
 
 		//Check if fromState is Ui configuration state, if it is, load data without data
-        if(this.auditParams && this.auditParams.auditTypeCode){
-            this.loadUILayout(this.auditParams.auditTypeCode);
+        if(this.auditParams){
             this.domain.setAuditIdentificationParams(this.auditParams);
-        }else{
+        }
+        if(this.domain.getAuditIdentificationParams().auditTypeCode){
             this.loadUILayout(this.domain.getAuditIdentificationParams().auditTypeCode);
         }
         this.activate();

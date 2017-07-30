@@ -330,7 +330,7 @@ class ComponentController {
         if(dataSource) {
             element.dataSource = dataSource;
         } else {
-            $log.warn('assignUILayoutDataBindSource has missing dataSource. ',element);
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ',element);
         }
     }
     assignUILayoutAttachmentBarSettings(element) {
@@ -338,7 +338,7 @@ class ComponentController {
         if(attachmentSettings) {
             element.attachmentSettings = attachmentSettings;
         } else {
-            $log.warn('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ',element);
+            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ',element);
         }
     }
     /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
