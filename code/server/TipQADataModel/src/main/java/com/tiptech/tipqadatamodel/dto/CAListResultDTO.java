@@ -157,4 +157,20 @@ public class CAListResultDTO {
     public void setCaPn(String caPn) {
         this.caPn = caPn;
     }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public void setCaWhoResp(String caWhoResp) {
+        this.caWhoResp = caWhoResp;
+    }
 }
