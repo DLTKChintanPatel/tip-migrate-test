@@ -138,9 +138,12 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCaCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCauseCodes.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CalineD.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CalineDHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CalineCaCo.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CalineCaCoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaTaskPlan.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CalineCls.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CalineClsHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkDays.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CorrectHist.hbm.xml"/>
   </session-factory>
