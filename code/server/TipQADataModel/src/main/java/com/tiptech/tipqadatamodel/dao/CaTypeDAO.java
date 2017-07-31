@@ -27,11 +27,12 @@ public class CaTypeDAO {
     @Autowired
     private SessionFactory sessionFactory;
      
-    public CaType getCaTypes (List<String> businessUnitList,long typeRev ){
+    public CaType getCaTypes (List<String> businessUnitList,long typeRev, String type ){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("typeRev", typeRev));
+        ca.add(Restrictions.eq("type", type));
         CaType caTypes = (CaType) ca.uniqueResult();   
         return caTypes;
     }

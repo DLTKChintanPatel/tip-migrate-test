@@ -26,8 +26,8 @@ import java.util.List;
  * @author Anand
  */
 public class CorrectiveActionResponseDTO extends BaseDTO {
-    private List<Correct> caResults;
-    private List<CaType> caTypes;
+    private Correct caResults;
+    private CaType caTypes;
     private List<CaLinkedDocuments> caDocuments;
     private List<CaCategory> CaCategories;
     private List<GProcessCodes> caProcessCodes;
@@ -38,6 +38,22 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<CalineCaCo> calineCaCo;
     private List<CaTaskPlan> caTaskPlan;
     private List<CalineCls> CaClosure;
+
+    public Correct getCaResults() {
+        return caResults;
+    }
+
+    public void setCaResults(Correct caResults) {
+        this.caResults = caResults;
+    }
+
+    public CaType getCaTypes() {
+        return caTypes;
+    }
+
+    public void setCaTypes(CaType caTypes) {
+        this.caTypes = caTypes;
+    }
 
     public List<CalineCls> getCaClosure() {
         return CaClosure;
@@ -117,24 +133,6 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
 
     public void setCaDocuments(List<CaLinkedDocuments> caDocuments) {
         this.caDocuments = caDocuments;
-    }
-
-    public List<CaType> getCaTypes() {
-        return caTypes;
-    }
-
-    public void setCaTypes(List<CaType> caTypes) {
-        this.caTypes = caTypes;
-    }
-
-    public List<Correct> getCaResults() {
-        return caResults;
-    }
-
-    public void setCaResults(List<Correct> caResults) {
-        this.caResults = caResults;
-    }
-
-   
+    } 
     
 }

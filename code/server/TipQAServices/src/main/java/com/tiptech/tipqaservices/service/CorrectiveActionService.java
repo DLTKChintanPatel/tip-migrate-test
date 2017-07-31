@@ -199,7 +199,7 @@ public class CorrectiveActionService {
         businessUnitList.add(request.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev());
+        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev(), request.getCaType());
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
        
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList);
@@ -223,8 +223,8 @@ public class CorrectiveActionService {
         response.setCaCategories(caCategory);
        
         response.setCaDocuments(caDocuments);
-        response.setCaTypes((List<CaType>) caTypes);
-        response.setCaResults((List<Correct>) caRecords);
+        response.setCaTypes(caTypes);
+        response.setCaResults(caRecords);
         return response;
     }
     
@@ -300,7 +300,7 @@ public class CorrectiveActionService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
-        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev());  
+        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
             String caNumber = req.getCaType() + getPaddedCasn(req.getTypeRev());

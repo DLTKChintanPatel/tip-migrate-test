@@ -14,6 +14,15 @@ public class CorrectiveActionRequestDTO {
      private String businessUnit;
      private long casn;
      private long typeRev;
+     private String caType;
+
+    public String getCaType() {
+        return caType;
+    }
+
+    public void setCaType(String caType) {
+        this.caType = caType;
+    }
 
     public long getTypeRev() {
         return typeRev;

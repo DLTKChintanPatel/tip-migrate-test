@@ -32,6 +32,27 @@ public class CAListResultDTO {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateReq;
      private Long caTypeRev;
+     private long revision;
+     private String whoModified;
+     private Date dateModified;
+     private String caWhoResp;
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public String getCaWhoResp() {
+        return caWhoResp;
+    }
+     
      
     public Long getCasn() {
         return casn;
