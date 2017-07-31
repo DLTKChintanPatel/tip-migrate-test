@@ -6,14 +6,13 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CalineD;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class CalineDListDTO extends BaseDTO{
+public class CalineDListDTO extends CaBaseDTO{
     private List<CalineD> caLineDList;
 
     public List<CalineD> getCaLineDList() {

@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class CalineCaCoListDTO extends BaseDTO{
+public class CalineCaCoListDTO extends CaBaseDTO{
     private List<CalineCaCo> calineCaCoList;
 
     public List<CalineCaCo> getCalineCaCoList() {
