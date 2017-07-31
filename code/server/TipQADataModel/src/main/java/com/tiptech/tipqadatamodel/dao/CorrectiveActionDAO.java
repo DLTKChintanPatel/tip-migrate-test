@@ -174,9 +174,9 @@ public class CorrectiveActionDAO {
  
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV \n" +                
+        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN \n" +                
                 " FROM  CORRECT CORRECT \n" +
-                " WHERE (CORRECT.CA_TYPE IN ('CA','EN','JA'))\n" +
+                " WHERE (CORRECT.CA_TYPE IN (:caTypes))\n" +
                 " AND (CORRECT.CA_STATUS <> 'VD') \n" +
                 " AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n" +
                 " AND (CORRECT.CA_SUPPLIER = :caSupplier) \n" +
@@ -185,6 +185,7 @@ public class CorrectiveActionDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("caSupplier", supplier);
+        query.setParameterList("caTypes", caTypes);
         query.setParameter("businessUnit", businessUnit);
         //query.setParameterList("caTypes", caTypes);// need to update 
        
@@ -204,6 +205,7 @@ public class CorrectiveActionDAO {
             ca.setCaSummary((String)item[8]);
             long casn = ((BigDecimal)item[9]).longValue();
             long typeRev = ((BigDecimal)item[10]).longValue();
+            ca.setCaPn((String)item[11]);
             ca.setCasn(casn);
             ca.setCaTypeRev(typeRev);
             response.add(ca);
@@ -217,8 +219,8 @@ public class CorrectiveActionDAO {
         Criteria ca = session.createCriteria(Correct.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
-        Correct CaRecords = (Correct) ca.uniqueResult();
-        return CaRecords;
+        Correct caRecords = (Correct) ca.uniqueResult();
+        return caRecords;
      }
       
      public Boolean updateCaRecord(Correct caRecord) throws Exception{

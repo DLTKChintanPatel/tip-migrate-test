@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,6 +28,8 @@ public class Correct  implements java.io.Serializable {
      private BigDecimal caQtyNc;
      private BigDecimal caLotQty;
      private BigDecimal caQtyInsp;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateCreat;
      private String caPo;
      private Long caLn;
@@ -32,9 +38,17 @@ public class Correct  implements java.io.Serializable {
      private String caSupPn;
      private String caDrawNum;
      private String caDrawRev;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateReq;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateEff;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDAnswer;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caFlwActionDue;
      private String caType;
      private String caActionReq;
@@ -46,7 +60,11 @@ public class Correct  implements java.io.Serializable {
      private String caPoOrMo;
      private String caRev;
      private String caRefNcr;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caActionBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caEffectivity;
      private String caEffectUnit;
      private BigDecimal caEffectQty;
@@ -54,9 +72,13 @@ public class Correct  implements java.io.Serializable {
      private BigDecimal caReinAcc;
      private BigDecimal caReinDiscr;
      private String caFlwOk;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caFlwDate;
      private String caFlwWho;
      private Long followupMtsn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caExtension;
      private String caNcrFlag;
      private String caNcnumber;
@@ -67,22 +89,40 @@ public class Correct  implements java.io.Serializable {
      private String caProgramcode;
      private Long typeRev;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String flwWhoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date flwDateModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateDis;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateCca;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateAppr;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateFlw;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date processDateCls;
      private String modLinkFrom;
      private Long modLinkSn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String planner;
      private long attachGrpFlw;
      private String popupCompleteIdn;
      private String popupCompleteFlw;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateIdentified;
      private String businessUnit;
      private long revision;
@@ -97,6 +137,8 @@ public class Correct  implements java.io.Serializable {
      private String caModelNumber;
      private String workCenter;
      private String fracasIdentifier;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateResponseReceived;
      private String isIdentPopupRevised;
      private String isFollowupPopupRevised;
@@ -104,9 +146,13 @@ public class Correct  implements java.io.Serializable {
      private String isApprovalTextRevised;
      private String isApprovalAttachmentRevised;
      private String pcaVerifiedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datePcaVerified;
      private String effectVerified;
      private String effectVerifiedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateEffectVerified;
      private Long effectMtsn;
      private long effectAttachmentGrp;
@@ -118,12 +164,18 @@ public class Correct  implements java.io.Serializable {
      private String customerCanumber;
      private String caPartCriticality;
      private String mfgPartNumber;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date customerDueDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateSubmitToCust;
      private String productGroup;
      private String productSubgroup;
      private Long escsn;
      private String firstPassYield;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date firstPassApprovalDate;
      private String workSupervisor;
      private String caDocumentPriority;

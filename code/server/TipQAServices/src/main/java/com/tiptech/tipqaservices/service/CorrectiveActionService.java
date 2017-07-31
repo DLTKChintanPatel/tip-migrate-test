@@ -164,29 +164,37 @@ public class CorrectiveActionService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempList = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
-        List<CAListResultDTO> resultList = new ArrayList<>();
-   
-          
-//        HashMap<String, String> CATypesAvailableToViewOnly = new HashMap<>();
-//        
-//        //CATypes which are available to view and/or edit
-//        for(String key: caTypesToView){
-//            CATypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-//        }
-//        
-//        //Keep CATypes which are available to view only(not available for edit)
-//        for(String key: caTypesToEdit){
-//            CATypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//        for(CAListResultDTO caRecord : resultList){
-//            if (CATypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-//                caRecord.setIsCAViewOnly(Boolean.TRUE); 
-//            }else{
-//                caRecord.setIsCAViewOnly(Boolean.FALSE);
-//            }
-//        }
-        response.setCAResponseDTO(tempList); 
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> caRecords = new ArrayList<>();
+        
+        //Filtering with export license
+        for(CAListResultDTO caRecord : tempCaRecords){
+            if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
+                caRecords.add(caRecord);
+            }
+        }
+        
+        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
+        
+        //CATypes which are available to view and/or edit
+        for(String key: caTypesToView){
+            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+        
+        //Keep CATypes which are available to view only(not available for edit)
+        for(String key: caTypesToEdit){
+            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+        
+        //Mark flag in read only CAs.
+        for(CAListResultDTO caRecord : caRecords){
+            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
+                caRecord.setIsCAViewOnly(Boolean.TRUE); 
+            }else{
+                caRecord.setIsCAViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setCAResponseDTO(caRecords); 
         
         return response;
     }
@@ -199,7 +207,7 @@ public class CorrectiveActionService {
         businessUnitList.add(request.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev());
+        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev(), request.getCaType());
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
        
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList);
@@ -223,8 +231,8 @@ public class CorrectiveActionService {
         response.setCaCategories(caCategory);
        
         response.setCaDocuments(caDocuments);
-        response.setCaTypes((List<CaType>) caTypes);
-        response.setCaResults((List<Correct>) caRecords);
+        response.setCaTypes(caTypes);
+        response.setCaResults(caRecords);
         return response;
     }
     
@@ -300,7 +308,7 @@ public class CorrectiveActionService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
-        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev());  
+        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
             String caNumber = req.getCaType() + getPaddedCasn(req.getTypeRev());
