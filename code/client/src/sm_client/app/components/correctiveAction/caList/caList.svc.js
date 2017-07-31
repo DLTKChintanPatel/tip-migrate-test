@@ -66,6 +66,17 @@ class caListService {
         return columns;
     }
 
+     getCaData(param) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplier": userData.restrictSupplier,
+            "businessUnit": userData.businessUnit,
+            "casn": param.data.casn,
+            "typeRev": param.data.caTypeRev
+
+        }
+        return this.dataService.getCaRecord(request).then(result => result.data);
+    }
 
       static factory(dataService) {
         return new caListService(dataService);

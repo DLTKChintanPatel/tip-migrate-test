@@ -1072,6 +1072,10 @@ class DataService {
     getCAList(params){
         return this.doPut('ca/list', params);
     }
+
+    getCaRecord(params){
+        return this.doPut('ca/get', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

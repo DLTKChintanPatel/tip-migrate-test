@@ -6,6 +6,7 @@ class CorrectiveActionDomain {
     constructor(){
         AP.set(this,{});
          this.caResults = [];
+         this.caRecords = [];
         // this.auditListGridState = "";
          this.caIdentificationTabParams = "";
         // this.auditResultsTabParams = "";
@@ -28,6 +29,13 @@ class CorrectiveActionDomain {
         return this.caResults;
     }
 
+    setCaRecord(result){
+        this.caRecords = result;
+    }
+
+    getCaRecord(){
+        return this.caRecords;
+    }
     // setAuditListState(state) {
     //     this.auditListGridState = state;
     // } 

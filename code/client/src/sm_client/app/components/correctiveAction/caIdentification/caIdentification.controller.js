@@ -8,7 +8,9 @@ class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
-        this.lookUp = {}; this.activate();
+        this.lookUp = {}; 
+        this.caRecord = {};
+        this.activate();
         this.location =  $location;
     }
     
@@ -57,10 +59,20 @@ class CaIdentificationController extends CorrectiveActionController {
             }
         }
     }
-    loadUILayout() {  
-            this.defaultUiFields();
-            this.lookUp = super.createAndLoadLookUpMap(this.criticalView, this.quantityView, this.standardView, this.CADrawerView);           
-        }
+    loadUILayout() {
+
+        this.defaultUiFields();
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.CADrawerView];
+        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);      
+    }
+
+    assingViewDataSources(criticalView, quantityView, standardView, CADrawerView) {
+        this.assignUILayoutDataSources(criticalView);
+         this.assignUILayoutDataSources(standardView)
+        this.assignUILayoutDataSources(quantityView);
+        this.assignUILayoutDataSources(CADrawerView);
+    }
 
     defaultUiFields() {
         this.CADrawerView = [
@@ -74,15 +86,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: true,
-                //dataSourceName: "auditIdentificationData.amRecord",
-                //bindValue: "summary",
+                dataSourceName: "caRecord",
+                bindValue: "caSummary",
             },           
             {
                 id: 2,
                 elementType: "input",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caPn",
             },
             {
                 id: 3,
@@ -90,6 +104,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 displayLabelID: "PO_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caPo",
             },
             {
                 id: 4,
@@ -97,131 +113,158 @@ class CaIdentificationController extends CorrectiveActionController {
                 displayLabelID: "PART_REVISION",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caPnRev",
             },
             {
                 id: 5,
                 elementType: "input",
-                displayLabelID: "PART_DESCRIPTION",
+                displayLabelID: "PO_LINE_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caLn",
             },
             {
                 id: 6,
                 elementType: "input",
-                displayLabelID: "PO_LINE_NUMBER",
+                displayLabelID: "MFG_PART_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "mfgPartNumber",
             },
             {
                 id: 7,
                 elementType: "input",
-                displayLabelID: "MFG_PART_NUMBER",
+                displayLabelID: "SUPPLIER_PART_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caSupPn",
             },
             {
                 id: 8,
                 elementType: "input",
-                displayLabelID: "SUPPLIER_PART_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-            },
-            {
-                id: 9,
-                elementType: "input",
                 displayLabelID: "COMMODITY_CODE",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caCommodity",
             },
 
         ];
         this.quantityView = [
             {
-                id: 10,
+                id: 9,
                 elementType: "input",
                 displayLabelID: "LOT",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caLotQty",
             },
             {
-                id: 11,
+                id: 10,
                 elementType: "input",
                 displayLabelID: "INSPECTED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caQtyInsp",
             },
             {
-                id: 12,
+                id: 11,
                 elementType: "input",
                 displayLabelID: "NONCONFORMING",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caQtyNc",
             },
             {
-                id: 13,
+                id: 12,
                 elementType: "input",
                 displayLabelID: "DATE_IDENTIFIED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "dateIdentified",
             },   
            
         ];
         this.standardView = [
             {
-                id: 14,
+                id: 13,
                 elementType: "input",
                 displayLabelID: "DATE_RESPONSE_DUE",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caDateReq",
             },
             {
-                id: 15,
+                id: 14,
                 elementType: "input",
                 displayLabelID: "DRAWING_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caDrawNum",
             },
             {
-                id: 16,
+                id: 15,
                 elementType: "input",
                 displayLabelID: "BUYER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caBuyer",
             },
             {
-                id: 17,
+                id: 16,
                 elementType: "input",
                 displayLabelID: "DATE_RESPONSE_RECEIVED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "dateResponseReceived",
             }, 
              {
-                id: 18,
+                id: 17,
                 elementType: "input",
                 displayLabelID: "DRAWING_REVISION",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caDrawRev",
             },   
              {
-                id: 19,
+                id: 18,
                 elementType: "input",
                 displayLabelID: "AUTHOR",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caInspector",
             }, 
              {
-                id: 20,
+                id: 19,
                 elementType: "input",
                 displayLabelID: "DATE_EXTENDED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caInspector",
             },
             {
-                id: 21,
+                id: 20,
                 elementType: "input",
                 displayLabelID: "PART_CRITICALITY",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caPartCriticality",
             }, 
            
         ];
@@ -238,8 +281,14 @@ class CaIdentificationController extends CorrectiveActionController {
 
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
+        this.caIdentificationData = this.domain.getCaRecord();
+        this.caRecord = this.caIdentificationData.caResults;
         this.loadUILayout()
         
+    }
+
+    navigateToIdentification(params) {
+        this.$state.go('app.auditprocess.auditidentification', params);
     }
     
 }

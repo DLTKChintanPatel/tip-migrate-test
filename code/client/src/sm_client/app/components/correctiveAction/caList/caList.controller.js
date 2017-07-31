@@ -9,7 +9,7 @@ class CaListController extends CorrectiveActionController {
         super('caList', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
         this.location =  $location;
-
+        this.fromState = $stateParams.fromState;
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
         this.caListGridConfig = this.listGetGridConfig();
@@ -42,7 +42,20 @@ class CaListController extends CorrectiveActionController {
             $log.info('onSelectionChanged', e);           
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);           
+            $log.info('onRowClick', e);
+            this.caListData = this.caListService.getCaData(e)
+            .then(data => {
+                $log.info('Received Selected Row Data: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.caListData = data;
+                if(this.caListData){
+                    this.domain.setCaRecord(this.caListData);
+                }
+                $log.info('RESULTS: ', this.caListData);
+            });
+            this.navigateToIdentificationTab(e.data);        
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
@@ -71,7 +84,13 @@ class CaListController extends CorrectiveActionController {
     CreateCA(path){
         this.location.path( path );   
     };
-    
+
+    navigateToIdentificationTab(rowData) {
+        var params = {auditDTO: rowData, fromState: this.fromState};
+        $log.info('navigateToCaIdentification', params);
+        //TODO super.setHeaderInfo(rowData.caDateCreat, rowData.caDateReq, rowData.caStatus, rowData.caSummary, rowData.caType, rowData.caTypeRev, rowData.canumber,rowData.casn, this.dataService.getUser().getUserData().businessUnit);
+        this.navigateToIdentification(params);
+    }
 }
 
 export default CaListController;
