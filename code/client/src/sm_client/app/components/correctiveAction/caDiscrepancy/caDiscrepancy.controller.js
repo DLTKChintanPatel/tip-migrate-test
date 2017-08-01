@@ -10,13 +10,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         
         this.lookUp = {}; this.activate();
         this.location =  $location;
-        //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
-        $("#caDiscrepancy").addClass("active");
-        $("#caIdentification").removeClass("active");
-        $("#caCauseCorrectiveAction").removeClass("active");
-        $("#caFollowUp").removeClass("active");
-        $("#caClosure").removeClass("active");
-        $("#caList").removeClass("active");
     }
     
     activate() {
@@ -277,7 +270,7 @@ class caDiscrepancyController extends CorrectiveActionController {
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen() {
         this.loadUILayout()
-        
+
     }
     
 }
