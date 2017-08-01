@@ -12,6 +12,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caIdentificationData = this.domain.getCaRecord();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
+        this.scope = {};
         this.location =  $location; 
         this.activate();
     }
@@ -123,16 +124,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "defectLocation",
 
             },
-            // {
-            //     id: 4,
-            //     elementType: "dropdown",
-            //     displayLabelID: "CATEGORY_CODE",
-            //     isVisible: true,
-            //     isReadOnly: true,
-            //        dataSourceName: "caLineItem",
-            //        bindValue: "defectLocation",
-            //        dropdownselection:
-            // },
+            {
+                id: 4,
+                elementType: "dropdown",
+                displayLabelID: "CATEGORY_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "caCategory",
+                dropdownselection: "caCategoryCode"
+            },
             {
                 id: 5,
                 elementType: "input",
@@ -140,13 +141,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
             },
-            // {
-            //     id: 6,
-            //     elementType: "dropdown",
-            //     displayLabelID: "PROCESS_CODE",
-            //     isVisible: true,
-            //     isReadOnly: true,
-            // },
+            {
+                id: 6,
+                elementType: "dropdown",
+                displayLabelID: "PROCESS_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "processCode",
+                dropdownselection: "caProcessCode"
+                
+            },
             {
                 id: 7,
                 elementType: "input",
@@ -329,6 +334,14 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.scope.currentNumber = 0;
             this.scope.letterHighest = this.getHighestCALine().caLetter;
             this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        }
+        this.caLineItem.caCategoryCode = [];
+        for(var i=0; i < this.caDiscrepancyData.calineD.length; i++){
+            this.caLineItem.caCategoryCode.push(this.caDiscrepancyData.calineD[i].caCategory);
+        }
+        this.caLineItem.caProcessCode = [];
+        for(var i=0; i < this.caDiscrepancyData.calineD.length; i++){
+            this.caLineItem.caProcessCode.push(this.caDiscrepancyData.calineD[i].processCode);
         }
         this.loadUILayout()
     }
