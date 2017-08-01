@@ -164,29 +164,37 @@ public class CorrectiveActionService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempList = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
-        List<CAListResultDTO> resultList = new ArrayList<>();
-   
-          
-//        HashMap<String, String> CATypesAvailableToViewOnly = new HashMap<>();
-//        
-//        //CATypes which are available to view and/or edit
-//        for(String key: caTypesToView){
-//            CATypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-//        }
-//        
-//        //Keep CATypes which are available to view only(not available for edit)
-//        for(String key: caTypesToEdit){
-//            CATypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//        for(CAListResultDTO caRecord : resultList){
-//            if (CATypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-//                caRecord.setIsCAViewOnly(Boolean.TRUE); 
-//            }else{
-//                caRecord.setIsCAViewOnly(Boolean.FALSE);
-//            }
-//        }
-        response.setCAResponseDTO(tempList); 
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> caRecords = new ArrayList<>();
+        
+        //Filtering with export license
+        for(CAListResultDTO caRecord : tempCaRecords){
+            if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
+                caRecords.add(caRecord);
+            }
+        }
+        
+        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
+        
+        //CATypes which are available to view and/or edit
+        for(String key: caTypesToView){
+            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+        
+        //Keep CATypes which are available to view only(not available for edit)
+        for(String key: caTypesToEdit){
+            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+        
+        //Mark flag in read only CAs.
+        for(CAListResultDTO caRecord : caRecords){
+            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
+                caRecord.setIsCAViewOnly(Boolean.TRUE); 
+            }else{
+                caRecord.setIsCAViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setCAResponseDTO(caRecords); 
         
         return response;
     }
@@ -441,7 +449,8 @@ public class CorrectiveActionService {
             if (isNew) {
                 canSave = true;
                 calineDUpdate = updatesCalineD;
-                //SET DEFAULT PEOPERTIES                
+                //SET DEFAULT PEOPERTIES     
+                setDeafultCalineDFields(calineD, calineDUpdate);
             } else {
                 updatesCalineD.setRevision(fetchedCalineD.getRevision());
                 canSave = PropertyHelper.isModified(fetchedCalineD, updatesCalineD, true, PropertyHelper.getAllPropertyNames(calineD)) || ("T".equalsIgnoreCase(calineD.getIsTextRevised()));
@@ -470,7 +479,49 @@ public class CorrectiveActionService {
         return response;
     }
     
-    
+    private void setDeafultCalineDFields(CalineD calineD, CalineD calineDUpdate){
+        calineDUpdate.setPopupComplete("F");
+        calineDUpdate.setIsPopupRevised("F");
+        if(StringHelper.isNullorEmpty(calineD.getEraImplemented())){
+            calineDUpdate.setEraImplemented("F");
+        }
+        if(isNull(calineD.getEraAttachmentGrp())){
+            calineDUpdate.setEraAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsEraTextRevised())){
+            calineDUpdate.setIsEraTextRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsEraAttachmentRevised())){
+            calineDUpdate.setIsEraAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getContainImplemented())){
+            calineDUpdate.setContainImplemented("F");
+        }
+        if(isNull(calineD.getContainAttachmentGrp())){
+            calineDUpdate.setContainAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineD.getIsContainTextRevised())){
+            calineDUpdate.setIsContainTextRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineD.getIsContainAttachmentRevised())){
+            calineDUpdate.setIsContainAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineD.getD2ProblemDefined())){
+            calineDUpdate.setD2ProblemDefined("F");
+        }
+        if(StringHelper.isNullorEmpty(calineD.getRiskCompleted())){
+            calineDUpdate.setRiskCompleted("F");
+        }
+        if(isNull(calineD.getRiskAttachmentGrp())){
+            calineDUpdate.setRiskAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineD.getIsRiskTextRevised())){
+            calineDUpdate.setIsRiskTextRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineD.getIsRiskAttachmentRevised())){
+            calineDUpdate.setIsRiskAttachmentRevised("F");
+        }
+    }
     
     public CalineCaCoListDTO saveCauseCorrectiveAction(CalineCaCoListDTO req) throws Exception{
         List<CalineCaCo> calineCaCoList = req.getCalineCaCoList();
@@ -510,11 +561,12 @@ public class CorrectiveActionService {
             CalineCaCo updatesCalineCaCo = new CalineCaCo();
             BeanUtils.copyProperties(calineCaCo, updatesCalineCaCo, PropertyHelper.getNullPropertyNames(calineCaCo));
 
-            String[] excludedProperties = {"calineDPk", "popupComplete", "isPopupRevised", "isAttachmentRevised", "revision"};
+            String[] excludedProperties = {"calineCaCoPk", "popupComplete", "isPopupRevised", "isAttachmentRevised", "revision"};
             if (isNew) {
                 canSave = true;
                 calineCaCoUpdate = updatesCalineCaCo;
-                //SET DEFAULT PEOPERTIES                
+                //SET DEFAULT PEOPERTIES
+                setDeafultValuesCalineCaCo(calineCaCo, calineCaCoUpdate);
             } else {
                 updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
                 canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, true, PropertyHelper.getAllPropertyNames(calineCaCo)) || ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()));
@@ -543,17 +595,136 @@ public class CorrectiveActionService {
         return response;
     }
     
+    private void setDeafultValuesCalineCaCo(CalineCaCo calineCaCo, CalineCaCo calineCaCoUpdate){
+        if(StringHelper.isNullorEmpty(calineCaCo.getPopupComplete())){
+            calineCaCoUpdate.setPopupComplete("F");
+        }
+        if(isNull(calineCaCo.getPreventMtsn())){
+            calineCaCoUpdate.setPreventMtsn(0);
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getIsPopupRevised())){
+            calineCaCoUpdate.setIsPopupRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getIsCauseAttachmentRevised())){
+            calineCaCoUpdate.setIsCauseAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getIsCaAttachmentRevised())){
+            calineCaCoUpdate.setIsCaAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getIsPaAttachmentRevised())){
+            calineCaCoUpdate.setIsPaAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getRcaDefined())){
+            calineCaCoUpdate.setRcaDefined("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getPcaDefined())){
+            calineCaCoUpdate.setPcaDefined("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getDetailTaskPlanReq())){
+            calineCaCoUpdate.setDetailTaskPlanReq("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getPreventiveAction())){
+            calineCaCoUpdate.setPreventiveAction("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getCorrectiveAction())){
+            calineCaCoUpdate.setCorrectiveAction("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getIsLetterDeleted())){
+            calineCaCoUpdate.setIsLetterDeleted("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getFirstPassYield())){
+            calineCaCoUpdate.setFirstPassYield("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCo.getHumanFactorContribution())){
+            calineCaCoUpdate.setHumanFactorContribution("F");
+        }
+    }
+    
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception{
         List<CalineCls> calineClsList = req.getCalineClsList();
-        Boolean isSuccess = false;
-        isSuccess = correctiveActionDAO.saveCalineCls(calineClsList);
+        List<CalineCls> calineClsListFromDb = correctiveActionDAO.getCalineClsList(req.getCasn(), req.getBusinessUnit());
+        if(!isNull(calineClsListFromDb)){
+            calineClsListFromDb.forEach((calineClsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < calineClsList.size() && !found; i++) {
+                    found = calineClsList.get(i).getCaLetter().equals(calineClsFromDb.getCaLetter());
+                }
+                if (!found) {
+                    try {
+                        correctiveActionDAO.deleteClsLetter(calineClsFromDb);
+                    } catch (Exception ex) {
+                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            });
+        }
+        
+        for(CalineCls calineCls: calineClsList){
+            CalineCls calineClsUpdate = null;
+            CalineCls fetchedCalineCls = null;
+            calineCls.setCasn(req.getCasn());
+            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+            boolean found = false;
+            for(int i = 0; i < calineClsListFromDb.size() && !found; i++) {
+                if (calineClsListFromDb.get(i).getCaLetter().equals(calineCls.getCaLetter())) {
+                    fetchedCalineCls = calineClsListFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean isNew = isNull(fetchedCalineCls);
+            boolean canSave = false;
+            
+            CalineCls updatesCalineCls = new CalineCls();
+            BeanUtils.copyProperties(calineCls, updatesCalineCls, PropertyHelper.getNullPropertyNames(calineCls));
+
+            String[] excludedProperties = {"calineClsPk", "isAttachmentRevised", "revision"};
+            if (isNew) {
+                canSave = true;
+                calineClsUpdate = updatesCalineCls;
+                //SET DEFAULT PEOPERTIES       
+                setDefaultValuesCalineCls(calineCls ,calineClsUpdate);
+            } else {
+                updatesCalineCls.setRevision(fetchedCalineCls.getRevision());
+                canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, true, PropertyHelper.getAllPropertyNames(calineCls)) || ("T".equalsIgnoreCase(calineCls.getIsTextRevised()));
+                calineClsUpdate = fetchedCalineCls;
+            }
+            
+            if (!canSave) {
+                continue;
+            }
+
+            calineClsUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
+           
+            if (isNew) {
+                calineClsUpdate.setRevision(1);
+                correctiveActionDAO.saveCalineCls(calineClsUpdate);
+            } else {
+                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCls));
+                BeanUtils.copyProperties(updatesCalineCls, calineClsUpdate, excludedProperties);
+                calineClsUpdate.setRevision(calineClsUpdate.getRevision() + 1);    
+                correctiveActionDAO.updateCalineCls(calineClsUpdate);
+            }
+            BeanUtils.copyProperties(calineClsUpdate, calineCls, PropertyHelper.getNullPropertyNames(calineClsUpdate));
+        }
         CalineClsListDTO response = new CalineClsListDTO();
         response.setCalineClsList(calineClsList);
-        if(!isSuccess){
-            response.setMessage("Cause/Corrective Action saving failed");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
         return response;
+    }
+    
+    private void setDefaultValuesCalineCls(CalineCls calineCls, CalineCls calineClsUpdate){
+        if(StringHelper.isNullorEmpty(calineCls.getIsAttachmentRevised())){
+            calineClsUpdate.setIsAttachmentRevised("F");
+        }
+        if(isNull(calineCls.getAttachmentGrp())){
+            calineClsUpdate.setAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineCls.getTeamRecognized())){
+            calineClsUpdate.setTeamRecognized("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCls.getIsLetterDeleted())){
+            calineClsUpdate.setIsLetterDeleted("F");
+        }
     }
     
     
