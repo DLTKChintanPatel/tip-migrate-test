@@ -9,6 +9,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
         this.lookUp = {}; this.activate();
+        this.caDisRecord = {};
         this.location =  $location;
         //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
         $("#caDiscrepancy").addClass("active");
@@ -76,12 +77,22 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     loadUILayout() {  
             this.defaultUiFields();
-            this.lookUp = super.createAndLoadLookUpMap(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);           
+            let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+            this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
         }
 
-        defaultUiFields() {
+        assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(responseActionView)
+        this.assignUILayoutDataSources(containmentActionView);
+        this.assignUILayoutDataSources(riskAssessmentView);
+        this.assignUILayoutDataSources(CADrawerView);
+    }
+
+    defaultUiFields() {
         this.CADrawerView = [
-                            
+
         ];
         this.generalView = [
             {
@@ -90,8 +101,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "LETTER",
                 isVisible: true,
                 isReadOnly: true,
-                //dataSourceName: "auditIdentificationData.amRecord",
-                //bindValue: "summary",
+                dataSourceName: "caDisRecord",
+                bindValue: "caLetter",
             },           
             {
                 id: 2,
@@ -99,6 +110,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "HIGHEST_LETTER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "caLetter",
+                //TODO Count latter base on array size.
             },
             {
                 id: 3,
@@ -106,14 +120,20 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DEFECT_LOCATION",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "defectLocation",
+
             },
-            {
-                id: 4,
-                elementType: "dropdown",
-                displayLabelID: "CATEGORY_CODE",
-                isVisible: true,
-                isReadOnly: true,
-            },
+            // {
+            //     id: 4,
+            //     elementType: "dropdown",
+            //     displayLabelID: "CATEGORY_CODE",
+            //     isVisible: true,
+            //     isReadOnly: true,
+                //    dataSourceName: "caDisRecord",
+                //    bindValue: "defectLocation",
+                //    dropdownselection:
+            // },
             {
                 id: 5,
                 elementType: "input",
@@ -121,13 +141,13 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
             },
-            {
-                id: 6,
-                elementType: "dropdown",
-                displayLabelID: "PROCESS_CODE",
-                isVisible: true,
-                isReadOnly: true,
-            },
+            // {
+            //     id: 6,
+            //     elementType: "dropdown",
+            //     displayLabelID: "PROCESS_CODE",
+            //     isVisible: true,
+            //     isReadOnly: true,
+            // },
             {
                 id: 7,
                 elementType: "input",
@@ -141,6 +161,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "PROBLEM_DEFINED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "d2ProblemDefined",
             },
             {
                 id: 9,
@@ -148,6 +170,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DISCREPANCY_DESCRIPTION",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "",
+                bindValue: "",
             },
 
 
@@ -159,8 +183,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "ERA_IMPLEMENTED",
                 isVisible: true,
                 isReadOnly: false,
-                //dataSourceName: "auditIdentificationData.amRecord",
-                //bindValue: "summary",
+                dataSourceName: "caDisRecord",
+                bindValue: "eraImplemented",
             },           
             {
                 id: 11,
@@ -175,6 +199,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_ERA_COMPLETE",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "eraPerformedBy",
+                
             },
             {
                 id: 13,
@@ -182,6 +209,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "ERA_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caDisRecord",
+                bindValue: "",
             },
            
         ];
@@ -192,8 +221,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "CONTAINMENT_IMPLEMENTED",
                 isVisible: true,
                 isReadOnly: false,
-                //dataSourceName: "auditIdentificationData.amRecord",
-                //bindValue: "summary",
+                dataSourceName: "caDisRecord",
+                bindValue: "containImplemented",
             },           
             {
                 id: 15,
@@ -201,6 +230,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "CONTAINMENT_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "containPerformedBy",
             },
             {
                 id: 16,
@@ -208,6 +239,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_CONTAINMENT_COMPLETE",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "dateContainComplete",         
             },
              {
                 id: 17,
@@ -215,6 +248,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_CONTAINMENT_DUE",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "dateContainmentDue",  
             },
             {
                 id: 18,
@@ -222,6 +257,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "CONTAINMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caDisRecord",
+                bindValue: "", 
             },
            
         ];
@@ -233,6 +270,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caDisRecord",
+                bindValue: "riskCompleted", 
             },
              {
                 id: 20,
@@ -240,6 +279,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "riskCompletedBy", 
             },
             {
                 id: 21,
@@ -247,6 +288,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "dateRiskCompleted",
             },
              {
                 id: 22,
@@ -254,6 +297,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_LEVEL",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "riskAssessmentLevel",
             },
              {
                 id: 23,
@@ -261,6 +306,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caDisRecord",
+                bindValue: "",
             },
         ];
     }
@@ -276,6 +323,8 @@ class caDiscrepancyController extends CorrectiveActionController {
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen() {
+        this.caDiscrepancyData = this.domain.getCaRecord();
+        this.caDisRecord = this.caDiscrepancyData.calineD[0];
         this.loadUILayout()
         
     }
