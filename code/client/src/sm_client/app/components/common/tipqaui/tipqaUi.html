@@ -18,7 +18,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
             <label>{{vm.lang[vm.element.displayLabelID]}}</label>
-            <select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in {{vm.element.dropdownselection}}" ng-disabled="vm.element.isDisabled" ></select>
+            <select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isDisabled" ></select>
         </div>
 	</div>	
 </div>

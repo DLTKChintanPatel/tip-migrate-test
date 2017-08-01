@@ -8,8 +8,9 @@ class caDiscrepancyController extends CorrectiveActionController {
     constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
-        this.lookUp = {}; this.activate();
+        this.lookUp = {}; 
         this.caDisRecord = {};
+        this.scope = {};
         this.location =  $location;
         //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
         $("#caDiscrepancy").addClass("active");
@@ -18,6 +19,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $("#caFollowUp").removeClass("active");
         $("#caClosure").removeClass("active");
         $("#caList").removeClass("active");
+        this.activate();
     }
     
     activate() {
@@ -124,16 +126,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "defectLocation",
 
             },
-            // {
-            //     id: 4,
-            //     elementType: "dropdown",
-            //     displayLabelID: "CATEGORY_CODE",
-            //     isVisible: true,
-            //     isReadOnly: true,
-                //    dataSourceName: "caDisRecord",
-                //    bindValue: "defectLocation",
-                //    dropdownselection:
-            // },
+            {
+                id: 4,
+                elementType: "dropdown",
+                displayLabelID: "CATEGORY_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "caCategory",
+                dropdownselection: "caCategoryCode"
+            },
             {
                 id: 5,
                 elementType: "input",
@@ -141,13 +143,17 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
             },
-            // {
-            //     id: 6,
-            //     elementType: "dropdown",
-            //     displayLabelID: "PROCESS_CODE",
-            //     isVisible: true,
-            //     isReadOnly: true,
-            // },
+            {
+                id: 6,
+                elementType: "dropdown",
+                displayLabelID: "PROCESS_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caDisRecord",
+                bindValue: "processCode",
+                dropdownselection: "caProcessCode"
+                
+            },
             {
                 id: 7,
                 elementType: "input",
@@ -325,8 +331,16 @@ class caDiscrepancyController extends CorrectiveActionController {
     bindDataToScreen() {
         this.caDiscrepancyData = this.domain.getCaRecord();
         this.caDisRecord = this.caDiscrepancyData.calineD[0];
-        this.loadUILayout()
-        
+        this.caDisRecord.caCategoryCode = [];
+        for(var i=0; i < this.caDiscrepancyData.calineD.length; i++){
+            this.caDisRecord.caCategoryCode.push(this.caDiscrepancyData.calineD[i].caCategory);
+        }
+        this.caDisRecord.caProcessCode = [];
+        for(var i=0; i < this.caDiscrepancyData.calineD.length; i++){
+            this.caDisRecord.caProcessCode.push(this.caDiscrepancyData.calineD[i].processCode);
+        }
+        this.loadUILayout()  
+
     }
     
 }
