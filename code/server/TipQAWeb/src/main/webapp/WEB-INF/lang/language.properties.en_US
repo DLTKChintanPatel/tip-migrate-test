@@ -561,7 +561,7 @@ Qualitative_Indicator_Code = Qualitative Indicator Code
 Weight = Weight
 
 #SRCAT PO SCREEN
-RECEIVERS_WITH_NO_DATE= Receivers with no Date
+PO_WITH_NO_DATE= PO with no Date
 
 #SRCAT WARNING MESSAGE
 GENERAL_SR_CATEGORY_WARNING_MESSAGE = SR Category is required.
