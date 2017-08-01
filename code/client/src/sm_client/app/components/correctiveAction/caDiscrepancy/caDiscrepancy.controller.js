@@ -12,13 +12,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caDisRecord = {};
         this.scope = {};
         this.location =  $location;
-        //This code sets the tabs active and inactive.  Move to a common routine or make a tab component.         
-        $("#caDiscrepancy").addClass("active");
-        $("#caIdentification").removeClass("active");
-        $("#caCauseCorrectiveAction").removeClass("active");
-        $("#caFollowUp").removeClass("active");
-        $("#caClosure").removeClass("active");
-        $("#caList").removeClass("active");
         this.activate();
     }
     
