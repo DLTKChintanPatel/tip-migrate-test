@@ -52,10 +52,10 @@ class CaListController extends CorrectiveActionController {
                 this.caListData = data;
                 if(this.caListData){
                     this.domain.setCaRecord(this.caListData);
+                    this.navigateToIdentificationTab(e.data);
                 }
                 $log.info('RESULTS: ', this.caListData);
             });
-            this.navigateToIdentificationTab(e.data);        
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            

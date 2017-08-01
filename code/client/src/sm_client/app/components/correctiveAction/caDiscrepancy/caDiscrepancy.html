@@ -1,5 +1,30 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="CADiscrepancyParentId" class="white-bk">
+         <div class="row">
+            <div class="col-sm-7">
+                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickNext()">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickLast()">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.fromIp || vm.recordIsViewOnly" ng-click="vm.clickAdd()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.fromIp || vm.recordIsViewOnly" ng-click="vm.clickDelete()">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.recordIsViewOnly"> 
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div>
         <tipadminuidrawer  sortable-obptions="vm.sortableOptionsCADrawer" elements-array="vm.CADrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
@@ -47,6 +72,19 @@
             </div>   
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processDiscrepancy('app/correctiveaction/cacausecorrectiveaction')">{{vm.vari[0].PROCESS}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

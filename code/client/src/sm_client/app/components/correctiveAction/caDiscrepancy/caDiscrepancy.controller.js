@@ -8,15 +8,22 @@ class caDiscrepancyController extends CorrectiveActionController {
     constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
-        this.lookUp = {}; this.activate();
-        this.caDisRecord = {};
-        this.location =  $location;
+        this.lookUp = {};
+        this.caIdentificationData = this.domain.getCaRecord();
+        this.caRecord = this.caIdentificationData.caResults;
+        this.userData = this.dataService.getUser().getUserData();
+        this.location =  $location; 
+        this.activate();
     }
     
     activate() {
         super.activate();
+        this.scope = {};
+        this.caLineItem = {};
+        this.scope.currentNumber = 0;
+        this.scope.letterHighest = 'A';
         this.initUISortingOptions();
-            this.loadCADiscrepancyData();   
+        this.loadCADiscrepancyData();   
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -69,13 +76,13 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     loadUILayout() {  
-            this.defaultUiFields();
-            let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
-            this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
-        }
+        this.defaultUiFields();
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
+    }
 
-        assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
+    assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(responseActionView)
         this.assignUILayoutDataSources(containmentActionView);
@@ -94,7 +101,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "LETTER",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "caLetter",
             },           
             {
@@ -103,17 +110,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "HIGHEST_LETTER",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
-                bindValue: "caLetter",
-                //TODO Count latter base on array size.
+                dataSourceName: "scope",
+                bindValue: "letterHighest",
             },
             {
                 id: 3,
                 elementType: "input",
                 displayLabelID: "DEFECT_LOCATION",
                 isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
                 bindValue: "defectLocation",
 
             },
@@ -123,9 +129,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             //     displayLabelID: "CATEGORY_CODE",
             //     isVisible: true,
             //     isReadOnly: true,
-                //    dataSourceName: "caDisRecord",
-                //    bindValue: "defectLocation",
-                //    dropdownselection:
+            //        dataSourceName: "caLineItem",
+            //        bindValue: "defectLocation",
+            //        dropdownselection:
             // },
             {
                 id: 5,
@@ -154,7 +160,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "PROBLEM_DEFINED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "d2ProblemDefined",
             },
             {
@@ -176,7 +182,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "ERA_IMPLEMENTED",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "eraImplemented",
             },           
             {
@@ -192,7 +198,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_ERA_COMPLETE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "eraPerformedBy",
                 
             },
@@ -202,7 +208,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "ERA_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "",
             },
            
@@ -214,7 +220,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "CONTAINMENT_IMPLEMENTED",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "containImplemented",
             },           
             {
@@ -223,7 +229,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "CONTAINMENT_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "containPerformedBy",
             },
             {
@@ -232,7 +238,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_CONTAINMENT_COMPLETE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "dateContainComplete",         
             },
              {
@@ -241,7 +247,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_CONTAINMENT_DUE",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "dateContainmentDue",  
             },
             {
@@ -250,7 +256,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "CONTAINMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "", 
             },
            
@@ -263,7 +269,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "riskCompleted", 
             },
              {
@@ -272,7 +278,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "riskCompletedBy", 
             },
             {
@@ -281,7 +287,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "dateRiskCompleted",
             },
              {
@@ -290,7 +296,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_LEVEL",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "riskAssessmentLevel",
             },
              {
@@ -299,7 +305,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "RISK_ASSESSMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "caDisRecord",
+                dataSourceName: "caLineItem",
                 bindValue: "",
             },
         ];
@@ -317,11 +323,207 @@ class caDiscrepancyController extends CorrectiveActionController {
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen() {
         this.caDiscrepancyData = this.domain.getCaRecord();
-        this.caDisRecord = this.caDiscrepancyData.calineD[0];
+        // this.caLineItem = this.caDiscrepancyData.calineD[0];
+        this.caLineItem = this.getCALine('A');
+        if(!this.objectIsEmpty(this.caLineItem)){
+            this.scope.currentNumber = 0;
+            this.scope.letterHighest = this.getHighestCALine().caLetter;
+            this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        }
         this.loadUILayout()
+    }
 
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.scope.currentNumber--;
+        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+        this.updateViews();          
     }
     
+    clickNext() {
+        $log.info('clickNext');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.scope.currentNumber++;
+        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+        this.updateViews();
+    }
+    
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.scope.currentNumber = 0;
+        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+        this.updateViews();       
+    }
+
+    clickLast(isDeletingLetter) {
+        $log.info('clickLast');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
+        this.caLineItem = this.getCALine(this.scope.letterHighest);
+        this.updateViews();
+
+        if(isDeletingLetter){
+            if (this.scope.currentNumber == 0) {
+                return;
+            }
+            const index = this.getCALineIndex(this.getHighestCALine().caLetter);
+            this.caDiscrepancyData.calineD.splice(index, 1);
+            this.scope.currentNumber--;
+            this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+            this.scope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
+            this.updateViews();
+        }
+    }
+
+    clickAdd() {
+        $log.info('clickAdd');
+        if (this.letterHighest === 'ZZ') {
+            this.warningMessage = 'You have already created the maximum number of CA Lines. Please delete one and try again.';
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
+        this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
+        this.caLineItem =
+            {
+                "casn": this.caRecord.casn,
+                "caLetter": this.getLetterFromNumber(this.scope.currentNumber),
+                "discrepMtsn": 0,
+                "revisedBy": null,
+                "revisedDate": null,
+                "popupComplete": 'F',
+                "attachmentGrp": 0,
+                "caCategory": '',
+                "businessUnit": this.userData.businessUnit,
+                "revision": 1,
+                "isTextRevised": 'F',
+                "processCode": '',
+                "caLetterOrd": 0,
+                "isPopupRevised": 'F',
+                "isAttachmentRevised": 'F',
+                "eraImplemented": 'F',
+                "eraPerformedBy": '',
+                "dateEraComplete": null,
+                "eraMtsn": 0,
+                "eraAttachmentGrp": 0,
+                "isEraTextRevised": 'F',
+                "isEraAttachmentRevised": 'F',
+                "containImplemented": 'F',
+                "containPerformedBy": '',
+                "dateContainComplete": null,
+                "containMtsn": 0,
+                "containAttachmentGrp": 0,
+                "isContainTextRevised": 'F',
+                "isContainAttachmentRevised": 'F',
+                "d2ProblemDefined": 'F',
+                "dateContainmentDue": null,
+                "isLetterDeleted": 'F',
+                "defectLocation": '',
+                "riskCompleted": 'F',
+                "riskCompletedBy": '',
+                "dateRiskCompleted": null,
+                "riskMtsn": 0,
+                "riskAttachmentGrp": 0,
+                "isRiskTextRevised": 'F',
+                "isRiskAttachmentRevised": 'F',
+                "riskAssessmentLevel": 'F'
+            };
+
+        this.caDiscrepancyData.calineD.push(this.caLineItem);
+        this.scope.letterHighest = this.caLineItem.caLetter;
+        this.updateViews();          
+    }
+
+    clickDelete() {
+        $log.info('clickDelete');
+        this.clickLast(true);
+    }
+
+    clickCancel() {
+        $log.info('clickCancel');
+        this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend(true, {}, this.caLineItemOrig);
+        this.updateViews();
+    }
+
+    getCALine(currentLetter) {
+        if (currentLetter != '') {
+            if (this.caDiscrepancyData.calineD && this.caDiscrepancyData.calineD.length > 0) {
+                for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                    if (this.caDiscrepancyData.calineD[i].caLetter === currentLetter) {
+                        return this.caDiscrepancyData.calineD[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getCALineIndex(currentLetter) {
+        if (this.caDiscrepancyData.calineD && this.caDiscrepancyData.calineD.length > 0) {
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                if (this.caDiscrepancyData.calineD[i].caLetter === currentLetter) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    getNumberFromLetter(letter) {
+        if (letter.length > 1) {
+            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
+        } else {
+            return letter.charCodeAt(0) - 65;
+        }
+    }
+
+    getHighestCALine() {
+        if (this.caDiscrepancyData.calineD && this.caDiscrepancyData.calineD.length > 0) {
+            let largestCALineIndex = 0;
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                if (this.getNumberFromLetter(this.caDiscrepancyData.calineD[i].caLetter) > this.getNumberFromLetter(this.caDiscrepancyData.calineD[largestCALineIndex].caLetter)) {
+                    largestCALineIndex = i;
+                }
+            }
+            return this.caDiscrepancyData.calineD[largestCALineIndex];
+        }
+        return {};
+    }
+
+    objectIsEmpty(obj) {
+        return Object.keys(obj).length <= 0;
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);
+    }
 }
 
 export default caDiscrepancyController;
