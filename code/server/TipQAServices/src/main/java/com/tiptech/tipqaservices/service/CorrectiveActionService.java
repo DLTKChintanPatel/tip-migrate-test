@@ -759,7 +759,7 @@ public class CorrectiveActionService {
             }
             Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
             if(escNotifyWCA != null && date != null){
-                    Date nextEscDate = this.addDates(date, escNotifyWCA);
+                    Date nextEscDate = this.addDates(date, escNotifyWCA, req.getBusinessUnit());
                     correctObj.setNextEscDate(nextEscDate);
             }
             updateCaRecordObjFields(correctObj, "WCA");
@@ -814,14 +814,14 @@ public class CorrectiveActionService {
             if(correctObj.getCaStatus() == "NEW"){
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
                 if(escNotifyNEW != null){
-                    Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyNEW);
+                    Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyNEW, businessUnit);
                     correctObj.setNextEscDate(nextEscDate);
                 }
             }
             if(correctObj.getCaStatus() == "WCL"){
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
                 if(escNotifyWCL != null){
-                    Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyWCL);
+                    Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyWCL, businessUnit);
                     correctObj.setNextEscDate(nextEscDate);
                 }
             }
@@ -830,28 +830,11 @@ public class CorrectiveActionService {
         
     }
     
-    private void calculateESCDateAndUpdateCaRecord(String nextState, Correct correctObj, CaType caTypeObj, CaProcessRequestDTO req) throws SQLException, Exception{
-
-        
-        if(nextState == "WCA"){
-            
-        }
-        else if(nextState == "WA"){
-            
-        }
-        else if(nextState == "WCL"){
-            
-        }
-        
-        
-    }
-    
     private void updateCaRecordObjFields(Correct correctObj, String nextState) throws SQLException{
         correctObj.setCaStatus(nextState);
         correctObj.setDateModified(dateUtils.getCurrentDBDate());
         correctObj.setWhoModified(userInfo.getLoginId());
-        correctObj.setRevision(correctObj.getRevision() + 1);
-        
+        correctObj.setRevision(correctObj.getRevision() + 1);        
     }
     
     private void setFildsInCaCoTemp(CalineCaCo calineCaCoObj, CalineD calineDObj){
