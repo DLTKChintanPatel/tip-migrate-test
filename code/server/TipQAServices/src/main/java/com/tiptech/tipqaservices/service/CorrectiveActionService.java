@@ -315,8 +315,8 @@ public class CorrectiveActionService {
             
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
-                Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew());
-                caRecord.setNextEscDate(nextEscDate);
+            Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit());
+            caRecord.setNextEscDate(nextEscDate);
             }
             caRecord.setBusinessUnit(req.getBusinessUnit());
             caRecord.setIsFollowupTextRevised("F");
@@ -391,8 +391,8 @@ public class CorrectiveActionService {
         return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
     }
     
-    private Date addDates(Date date, Integer escNotifyNew) {
-        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew);
+    private Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
+        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
         GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
         return (Date) calanderDate.getCalendarDate();
     }
