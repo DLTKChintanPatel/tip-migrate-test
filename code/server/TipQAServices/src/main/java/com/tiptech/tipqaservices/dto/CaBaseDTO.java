@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 public class CaBaseDTO {
     public long casn;
     public String businessUnit;
+    public String loginid;
     String message;
     public EnumTypes.MESSAGE_TYPE messageType;
 
@@ -47,6 +48,14 @@ public class CaBaseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
     }
     
     

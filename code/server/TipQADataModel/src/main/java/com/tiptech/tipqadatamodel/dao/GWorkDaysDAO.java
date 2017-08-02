@@ -31,14 +31,14 @@ public class GWorkDaysDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GWorkDays> getdueDates(Date currentDBDate, Integer escNotifyNew){
+     public List<GWorkDays> getdueDates(Date date, Integer escNotifyNew){
          char ch = 'T';
         String value = Character.toString(ch);
         Session session = sessionFactory.getCurrentSession();
         Criteria dt = session.createCriteria(com.tiptech.tipqadatamodel.domain.GWorkDays.class);
         dt.add(Restrictions.eq("businessUnit", "ORA"));
         dt.add(Restrictions.eq("workDay", value));
-        dt.add(Restrictions.gt("calendarDate", currentDBDate));
+        dt.add(Restrictions.gt("calendarDate", date));
         dt.setMaxResults(3);
         dt.addOrder(Order.asc("calendarDate"));
         List <GWorkDays> dueDates =  dt.list();
