@@ -8,21 +8,23 @@ class caDiscrepancyController extends CorrectiveActionController {
     constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
+        this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
         this.caIdentificationData = this.domain.getCaRecord();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
-        this.location =  $location; 
+        this.location =  $location;
+        this.scope = {};
+        this.caLineItem = {};
+        this.scope.currentNumber = 0;
+        this.scope.letterHighest = 'A'; 
         this.activate();
     }
     
     activate() {
         super.activate();
-        this.scope = {};
-        this.caLineItem = {};
-        this.scope.currentNumber = 0;
-        this.scope.letterHighest = 'A';
+        this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadCADiscrepancyData();   
     }
@@ -76,6 +78,58 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
+    initAttachmentBars() {
+        this.discrepancyAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.eraAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.containmentAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.riskAssessmentAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.setupAttachBars(this.discrepancyAttachSettings);
+        this.setupAttachBars(this.eraAttachSettings);
+        this.setupAttachBars(this.containmentAttachSettings);
+        this.setupAttachBars(this.riskAssessmentAttachSettings);
+    }
+
     loadUILayout() {  
         this.defaultUiFields();
         let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
@@ -126,7 +180,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 id: 4,
-                elementType: "dropdown",
+                elementType: "dropdownInputCombo",
                 displayLabelID: "CATEGORY_CODE",
                 isVisible: true,
                 isReadOnly: true,
@@ -173,11 +227,11 @@ class caDiscrepancyController extends CorrectiveActionController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "DISCREPANCY_DESCRIPTION",
                 isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "",
-                bindValue: "",
-                attachmentSettingsName: "",
-                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "descriptionText",
+                attachmentSettingsName: "discrepancyAttachSettings",
+                attachmentSaveEventName: "saveDiscrepancyAttachments" 
             },
 
 
@@ -216,9 +270,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
-                bindValue: "",
-                attachmentSettingsName: "",
-                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
+                bindValue: "eraText",
+                attachmentSettingsName: "eraAttachSettings",
+                attachmentSaveEventName: "saveEraAttachments" //no saving at this time but the method would be: "saveResultAttachments"
             },
            
         ];
@@ -266,9 +320,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
-                bindValue: "",
-                attachmentSettingsName: "",
-                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments" 
+                bindValue: "containmentText",
+                attachmentSettingsName: "containmentAttachSettings",
+                attachmentSaveEventName: "saveContainmentAttachments" //no saving at this time but the method would be: "saveResultAttachments" 
             },
            
         ];
@@ -317,16 +371,15 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
-                bindValue: "",
-                attachmentSettingsName: "",
-                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments" 
+                bindValue: "riskAssessmentText",
+                attachmentSettingsName: "riskAssessmentAttachSettings",
+                attachmentSaveEventName: "saveRiskAssessmentAttachments" //no saving at this time but the method would be: "saveResultAttachments" 
             },
         ];
     }
 
     loadCADiscrepancyData() {   
-        this.bindDataToScreen();
-                
+        this.bindDataToScreen();        
     }
 
     processDiscrepancy(path){
@@ -351,7 +404,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         for(var i=0; i < this.caDiscrepancyData.caProcessCodes.length; i++){
             this.caLineItem.caProcessCode.push(this.caDiscrepancyData.caProcessCodes[i].processCode);
         }
-        this.loadUILayout()
+        this.loadUILayout();
+        this.updateViews();
     }
     
     clickPrevious() {
@@ -408,7 +462,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     clickAdd() {
         $log.info('clickAdd');
-        if (this.letterHighest === 'ZZ') {
+        if (this.scope.letterHighest === 'ZZ') {
             this.warningMessage = 'You have already created the maximum number of CA Lines. Please delete one and try again.';
             angular.element('#warningMess').modal('show');
             return;
@@ -543,7 +597,75 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+        this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
+        this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+        this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+        this.loadMemoTextForLetter();
         this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);
+    }
+
+    loadMemoTextForLetter(){
+        let descriptionMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.discrepMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(descriptionMemoReqDto)
+                .then(data => {
+                    this.caLineItem.descriptionText = data.text;
+                });
+        } else {
+            this.caLineItem.descriptionText = '';
+        }
+
+        let eraMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.eraMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (eraMemoReqDto.mtsn != null && eraMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(eraMemoReqDto)
+                .then(data => {
+                    this.caLineItem.eraText = data.text;
+                });
+        } else {
+            this.caLineItem.eraText = '';
+        }
+
+        let containmentMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.containMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (containmentMemoReqDto.mtsn != null && containmentMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(containmentMemoReqDto)
+                .then(data => {
+                    this.caLineItem.containmentText = data.text;
+                });
+        } else {
+            this.caLineItem.containmentText = '';
+        }
+
+        let riskAssessmentMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.riskMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (riskAssessmentMemoReqDto.mtsn != null && riskAssessmentMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(riskAssessmentMemoReqDto)
+                .then(data => {
+                    this.caLineItem.riskAssessmentText = data.text;
+                });
+        } else {
+            this.caLineItem.riskAssessmentText = '';
+        }
+        
     }
 }
 

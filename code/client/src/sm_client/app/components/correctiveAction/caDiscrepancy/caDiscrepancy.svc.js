@@ -6,6 +6,9 @@ class caDiscrepancyService {
         this.dataService = dataService;
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
 
 
 

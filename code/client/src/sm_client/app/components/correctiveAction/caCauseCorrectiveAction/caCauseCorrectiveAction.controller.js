@@ -165,7 +165,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             {
                 id: 9,
                 elementType: "checkbox",
-                displayLabelID: "PREVENTITAVE_ACTION",
+                displayLabelID: "PREVENTATIVE_ACTION",
                 isVisible: true,
                 isReadOnly: false,
             },
