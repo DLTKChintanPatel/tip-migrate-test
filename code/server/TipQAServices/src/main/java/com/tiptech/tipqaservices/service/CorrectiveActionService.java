@@ -809,8 +809,8 @@ public class CorrectiveActionService {
     }
     
     private void reassignCa(Correct correctObj, String businessUnit, CaType caTypeObj) throws SQLException, Exception{
-        correctObj.setCaWhoResp("");
-        correctObj.setCaDeptResp("");
+        correctObj.setCaWhoResp("DDD");
+        correctObj.setCaDeptResp("DDD");
         if("T".equals(caTypeObj.getResetEscIfReassign())){
             if("NEW".equals(correctObj.getCaStatus())){
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
@@ -828,7 +828,7 @@ public class CorrectiveActionService {
             }
         }
 
-        emailService.createEmailRecord(correctObj.getCaNcnumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
+        emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
                                   userInfo.getLoginId(), businessUnit, null, null, 
                                   null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
                                   correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
