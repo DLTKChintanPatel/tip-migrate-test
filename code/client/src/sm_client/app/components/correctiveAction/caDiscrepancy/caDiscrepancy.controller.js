@@ -178,43 +178,30 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "defectLocation",
 
             },
-            {
+             {
                 id: 4,
                 elementType: "dropdownInputCombo",
                 displayLabelID: "CATEGORY_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
+                dropdownselection: "caCategoryCode",
                 bindValue: "caCategory",
-                dropdownselection: "caCategoryCode"
+                inputBindValue: "",
             },
             {
                 id: 5,
-                elementType: "input",
-                displayLabelID: "NA",
-                isVisible: true,
-                isReadOnly: true,
-            },
-            {
-                id: 6,
-                elementType: "dropdown",
+                elementType: "dropdownInputCombo",
                 displayLabelID: "PROCESS_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
+                dropdownselection: "caProcessCode",
                 bindValue: "processCode",
-                dropdownselection: "caProcessCode"
-                
+                inputBindValue: "",
             },
             {
-                id: 7,
-                elementType: "input",
-                displayLabelID: "NA",
-                isVisible: true,
-                isReadOnly: true,
-            },
-            {
-                id: 8,
+                id: 6,
                 elementType: "checkbox",
                 displayLabelID: "PROBLEM_DEFINED",
                 isVisible: true,
@@ -223,7 +210,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "d2ProblemDefined",
             },
             {
-                id: 9,
+                id: 7,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "DISCREPANCY_DESCRIPTION",
                 isVisible: true,
@@ -238,7 +225,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         ];
         this.responseActionView = [
              {
-                id: 10,
+                id: 8,
                 elementType: "checkbox",
                 displayLabelID: "ERA_IMPLEMENTED",
                 isVisible: true,
@@ -247,14 +234,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "eraImplemented",
             },           
             {
-                id: 11,
+                id: 9,
                 elementType: "input",
                 displayLabelID: "ERA_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
             },
             {
-                id: 12,
+                id: 10,
                 elementType: "input",
                 displayLabelID: "DATA_ERA_COMPLETE",
                 isVisible: true,
@@ -264,7 +251,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 
             },
             {
-                id: 13,
+                id: 11,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "ERA_COMMENTS",
                 isVisible: true,
@@ -278,7 +265,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         ];
         this.containmentActionView = [
             {
-                id: 14,
+                id: 12,
                 elementType: "checkbox",
                 displayLabelID: "CONTAINMENT_IMPLEMENTED",
                 isVisible: true,
@@ -287,7 +274,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "containImplemented",
             },           
             {
-                id: 15,
+                id: 13,
                 elementType: "input",
                 displayLabelID: "CONTAINMENT_PERFORMED_BY",
                 isVisible: true,
@@ -296,7 +283,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "containPerformedBy",
             },
             {
-                id: 16,
+                id: 14,
                 elementType: "input",
                 displayLabelID: "DATA_CONTAINMENT_COMPLETE",
                 isVisible: true,
@@ -305,7 +292,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateContainComplete",         
             },
              {
-                id: 17,
+                id: 15,
                 elementType: "input",
                 displayLabelID: "DATA_CONTAINMENT_DUE",
                 isVisible: true,
@@ -314,7 +301,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateContainmentDue",  
             },
             {
-                id: 18,
+                id: 16,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "CONTAINMENT_COMMENTS",
                 isVisible: true,
@@ -329,7 +316,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.riskAssessmentView = [
             {
-                id: 19,
+                id: 17,
                 elementType: "checkbox",
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
@@ -338,7 +325,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "riskCompleted", 
             },
              {
-                id: 20,
+                id: 18,
                 elementType: "input",
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
                 isVisible: true,
@@ -347,7 +334,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "riskCompletedBy", 
             },
             {
-                id: 21,
+                id: 19,
                 elementType: "input",
                 displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
@@ -356,7 +343,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateRiskCompleted",
             },
              {
-                id: 22,
+                id: 20,
                 elementType: "input",
                 displayLabelID: "RISK_ASSESSMENT_LEVEL",
                 isVisible: true,
@@ -365,7 +352,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "riskAssessmentLevel",
             },
              {
-                id: 23,
+                id: 21,
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "RISK_ASSESSMENT_COMMENTS",
                 isVisible: true,
