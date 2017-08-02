@@ -31,7 +31,7 @@ public class GWorkDaysDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GWorkDays> getdueDates(Date currentDBDate, Integer escNotifyNew, String businessUnit){
+     public List<GWorkDays> getdueDates(Date date, Integer escNotifyNew, String businessUnit){
         char ch = 'T';
         String value = Character.toString(ch);
         Session session = sessionFactory.getCurrentSession();
@@ -39,11 +39,11 @@ public class GWorkDaysDAO {
         dt.add(Restrictions.eq("businessUnit", businessUnit));
         dt.add(Restrictions.eq("workDay", value));
         if(escNotifyNew < 0){
-            dt.add(Restrictions.lt("calendarDate", currentDBDate));
+            dt.add(Restrictions.lt("calendarDate", date));
             dt.addOrder(Order.desc("calendarDate"));
             dt.setMaxResults(Math.abs(escNotifyNew));
         }else{
-            dt.add(Restrictions.gt("calendarDate", currentDBDate));
+            dt.add(Restrictions.gt("calendarDate", date));
             dt.addOrder(Order.asc("calendarDate"));
             dt.setMaxResults(escNotifyNew);
         }
