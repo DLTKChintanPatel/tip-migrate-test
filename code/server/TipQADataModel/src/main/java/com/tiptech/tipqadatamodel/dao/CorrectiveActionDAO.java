@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
@@ -215,16 +216,16 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
      
-     public Correct getCaRecords(String businessUnit,Long casn){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(Correct.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        Correct caRecords = (Correct) ca.uniqueResult();
-        return caRecords;
-     }
+    public Correct getCaRecords(String businessUnit,Long casn){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(Correct.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("casn", casn));
+       Correct caRecords = (Correct) ca.uniqueResult();
+       return caRecords;
+    }
       
-     public Boolean updateCaRecord(Correct caRecord) throws Exception{
+    public Boolean updateCaRecord(Correct caRecord) throws Exception{
         Transaction tx = null;
          ZNextId zNextIdNonconform = null;
         if(caRecord.getCasn() == 0){
@@ -451,5 +452,28 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e; 
         } 
     }
+    
+    public Boolean insertCaAgingRecord(CaAging caAging){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.save(caAging);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
     
 }
