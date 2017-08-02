@@ -149,7 +149,18 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.CADrawerView = [
 
         ];
-        this.generalView = [
+        this.generalView = [  
+            {
+                id: 7,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "DISCREPANCY_DESCRIPTION",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "descriptionText",
+                attachmentSettingsName: "discrepancyAttachSettings",
+                attachmentSaveEventName: "saveDiscrepancyAttachments" 
+            },
             {
                 id: 1,
                 elementType: "input",
@@ -158,27 +169,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "caLetter",
-            },           
-            {
-                id: 2,
-                elementType: "input",
-                displayLabelID: "HIGHEST_LETTER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "scope",
-                bindValue: "letterHighest",
             },
             {
-                id: 3,
-                elementType: "input",
-                displayLabelID: "DEFECT_LOCATION",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "defectLocation",
-
-            },
-             {
                 id: 4,
                 elementType: "dropdownInputCombo",
                 displayLabelID: "CATEGORY_CODE",
@@ -188,6 +180,15 @@ class caDiscrepancyController extends CorrectiveActionController {
                 dropdownselection: "caCategoryCode",
                 bindValue: "caCategory",
                 inputBindValue: "",
+            },          
+            {
+                id: 2,
+                elementType: "input",
+                displayLabelID: "HIGHEST_LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "scope",
+                bindValue: "letterHighest",
             },
             {
                 id: 5,
@@ -201,6 +202,15 @@ class caDiscrepancyController extends CorrectiveActionController {
                 inputBindValue: "",
             },
             {
+                id: 3,
+                elementType: "input",
+                displayLabelID: "DEFECT_LOCATION",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "defectLocation",
+            },            
+            {
                 id: 6,
                 elementType: "checkbox",
                 displayLabelID: "PROBLEM_DEFINED",
@@ -208,21 +218,9 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "d2ProblemDefined",
-            },
-            {
-                id: 7,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "DISCREPANCY_DESCRIPTION",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "descriptionText",
-                attachmentSettingsName: "discrepancyAttachSettings",
-                attachmentSaveEventName: "saveDiscrepancyAttachments" 
-            },
-
-
+            },            
         ];
+
         this.responseActionView = [
              {
                 id: 8,

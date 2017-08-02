@@ -2,8 +2,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"
-			/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>
@@ -19,17 +18,15 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]"
-			 ng-disabled="vm.element.isDisabled"></select>
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isDisabled"></select>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'checkbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
-		<div class="col-sm-12">
+		<div class="col-sm-12" style="height:40px;margin-top:19px;">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled"
-			 ng-true-value="'T'" ng-false-value="'F'" />
+			<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-true-value="'T'" ng-false-value="'F'" />
 		</div>
 	</div>
 </div>
@@ -45,8 +42,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="radio" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value"
-			/>{{temp.label}}
+			<input type="radio" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value"/>{{temp.label}}
 		</div>
 	</div>
 </div>
@@ -54,8 +50,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" style="height:58px;">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"
-			 ng-disabled="vm.element.isDisabled"></attachmentbar>
+			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isDisabled"></attachmentbar>
 		</div>
 	</div>
 </div>
@@ -68,8 +63,7 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-12" style="height:24px;">
-			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"
-			 ng-disabled="vm.element.isDisabled"></attachmentbar>
+			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isDisabled"></attachmentbar>
 		</div>
 	</div>
 </div>
@@ -91,8 +85,7 @@
 <div ng-if="vm.element.elementType == 'date'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"
-			/>
+			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>
