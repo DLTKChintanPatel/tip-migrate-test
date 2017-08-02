@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -156,6 +157,20 @@ public class CorrectiveActionController {
         CaProcessRequestDTO response = null;
         try {
             response = correctiveActionService.processToNextCaState(req);
+        } catch (Exception e) {
+            response = new CaProcessRequestDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/reassignCa", method = RequestMethod.PUT)
+    public @ResponseBody CaProcessRequestDTO reassignCorrectiveAction(@RequestBody CaProcessRequestDTO req){
+        CaProcessRequestDTO response = null;
+        try {
+            response = correctiveActionService.reassignCorrectiveAction(req);
         } catch (Exception e) {
             response = new CaProcessRequestDTO();
             System.out.println(req.toString());

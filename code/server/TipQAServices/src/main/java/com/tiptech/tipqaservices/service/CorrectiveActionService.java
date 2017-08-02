@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
@@ -132,6 +133,9 @@ public class CorrectiveActionService {
     @Autowired 
     MemoService memoService;
     
+    @Autowired
+    private EmailService emailService;
+        
     @Autowired 
     private GWorkDaysDAO gWorkDaysDAO;
     
@@ -458,7 +462,7 @@ public class CorrectiveActionService {
             }
 
             calineDUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
-           
+            calineDUpdate.setRevisedBy(req.getLoginid());
             if (isNew) {
                 calineDUpdate.setRevision(1);
                 correctiveActionDAO.saveCalineD(calineDUpdate);
@@ -574,7 +578,7 @@ public class CorrectiveActionService {
             }
 
             calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
-           
+            calineCaCoUpdate.setRevisedBy(req.getLoginid());
             if (isNew) {
                 calineCaCoUpdate.setRevision(1);
                 correctiveActionDAO.saveCalineCaCo(calineCaCoUpdate);
@@ -691,7 +695,7 @@ public class CorrectiveActionService {
             }
 
             calineClsUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
-           
+            calineClsUpdate.setRevisedBy(req.getLoginid());
             if (isNew) {
                 calineClsUpdate.setRevision(1);
                 correctiveActionDAO.saveCalineCls(calineClsUpdate);
@@ -767,7 +771,7 @@ public class CorrectiveActionService {
             beforeStatus = "NEW";
         }
         else if("WA".equals(req.getNextState())){
-            reassignCa(correctObj, correctObj.getCasn(), req.getBusinessUnit(), caTypeObj);
+            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj);
             updateCaRecordObjFields(correctObj, "WA");
             afterStatus = "WA";
             beforeStatus = "WCA";
@@ -800,25 +804,22 @@ public class CorrectiveActionService {
         if(isCaUpdated){
             updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), afterStatus, beforeStatus);
         }
-        
+   
         return req;
     }
     
-    private void reassignCa(Correct correctObj, long casn, String businessUnit, CaType caTypeObj) throws SQLException{
-        if(correctObj == null){
-            correctObj = correctiveActionDAO.getCaRecords(businessUnit, casn);
-        }
+    private void reassignCa(Correct correctObj, String businessUnit, CaType caTypeObj) throws SQLException, Exception{
         correctObj.setCaWhoResp("");
         correctObj.setCaDeptResp("");
-        if(caTypeObj.getResetEscIfReassign() == "T"){
-            if(correctObj.getCaStatus() == "NEW"){
+        if("T".equals(caTypeObj.getResetEscIfReassign())){
+            if("NEW".equals(correctObj.getCaStatus())){
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
                 if(escNotifyNEW != null){
                     Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyNEW, businessUnit);
                     correctObj.setNextEscDate(nextEscDate);
                 }
             }
-            if(correctObj.getCaStatus() == "WCL"){
+            if("WCL".equals(correctObj.getCaStatus())){
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
                 if(escNotifyWCL != null){
                     Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyWCL, businessUnit);
@@ -826,8 +827,12 @@ public class CorrectiveActionService {
                 }
             }
         }
-//        DO THE EMAIL CRON THING HERE
-        
+
+        emailService.createEmailRecord(correctObj.getCaNcnumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
+                                  userInfo.getLoginId(), businessUnit, null, null, 
+                                  null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
+                                  correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
+                                  false);
     }
     
     private void updateCaRecordObjFields(Correct correctObj, String nextState) throws SQLException{
@@ -852,7 +857,25 @@ public class CorrectiveActionService {
         calineCls.setCasn(calineCaCo.getCasn());
         calineCls.setCaLetter(calineCaCo.getCaLetter());
         calineCls.setBusinessUnit(calineCaCo.getBusinessUnit());
+        calineCls.setRevision(1);
         setDefaultValuesCalineCls(calineCls);
     }
     
+    
+    public CaProcessRequestDTO reassignCorrectiveAction(CaProcessRequestDTO req) throws SQLException, Exception{
+        Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        String parentBusinessUnit = gBusinessUnit.getParentBu();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        businessUnitList.add(parentBusinessUnit);
+        CaType caTypeObj = caTypeDAO.getCaTypes(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj); 
+        Boolean isCaUpdated = false;
+        isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
+        if(isCaUpdated){
+            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), req.getNextState(), req.getCurrentState());
+        }
+        return null;
+    }
 }
