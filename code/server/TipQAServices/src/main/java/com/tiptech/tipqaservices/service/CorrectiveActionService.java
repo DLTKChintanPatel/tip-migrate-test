@@ -311,7 +311,7 @@ public class CorrectiveActionService {
         CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
-            String caNumber = req.getCaType() + getPaddedCasn(req.getTypeRev());
+            String caNumber = req.getCaType() + getPaddedCasn(req.getCasn());
             caRecord.setCanumber(caNumber);
             caRecord.setCaWhoResp(req.getLoginId());
             caRecord.setCaPn("0");

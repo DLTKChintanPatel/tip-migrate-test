@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -53,7 +54,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "CorrectiveActionDAO")
 @Transactional
-public class CorrectiveActionDAO {
+public class CorrectiveActionDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
    
@@ -225,6 +226,11 @@ public class CorrectiveActionDAO {
       
      public Boolean updateCaRecord(Correct caRecord) throws Exception{
         Transaction tx = null;
+         ZNextId zNextIdNonconform = null;
+        if(caRecord.getCasn() == 0){
+            zNextIdNonconform = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");   
+            caRecord.setCasn(zNextIdNonconform.getNextId());
+        }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
