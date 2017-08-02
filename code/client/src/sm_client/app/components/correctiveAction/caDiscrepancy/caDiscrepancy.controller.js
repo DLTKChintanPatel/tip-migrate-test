@@ -170,12 +170,14 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 id: 9,
-                elementType: "textarea",
+                elementType: "attachmentbarWithTextarea",
                 displayLabelID: "DISCREPANCY_DESCRIPTION",
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "",
                 bindValue: "",
+                attachmentSettingsName: "",
+                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
             },
 
 
@@ -209,12 +211,14 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 id: 13,
-                elementType: "textarea",
+                elementType: "attachmentbarWithTextarea",
                 displayLabelID: "ERA_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
                 bindValue: "",
+                attachmentSettingsName: "",
+                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
             },
            
         ];
@@ -257,12 +261,14 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 id: 18,
-                elementType: "textarea",
+                elementType: "attachmentbarWithTextarea",
                 displayLabelID: "CONTAINMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
-                bindValue: "", 
+                bindValue: "",
+                attachmentSettingsName: "",
+                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments" 
             },
            
         ];
@@ -306,12 +312,14 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
              {
                 id: 23,
-                elementType: "textarea",
+                elementType: "attachmentbarWithTextarea",
                 displayLabelID: "RISK_ASSESSMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
                 bindValue: "",
+                attachmentSettingsName: "",
+                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments" 
             },
         ];
     }
@@ -336,16 +344,16 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
         }
         this.caLineItem.caCategoryCode = [];
-        for(var i=0; i < this.caDiscrepancyData.calineD.length; i++){
-            this.caLineItem.caCategoryCode.push(this.caDiscrepancyData.calineD[i].caCategory);
+        for(var i=0; i < this.caDiscrepancyData.caCategories.length; i++){
+            this.caLineItem.caCategoryCode.push(this.caDiscrepancyData.caCategories[i].caCategory);
         }
         this.caLineItem.caProcessCode = [];
-        for(var i=0; i < this.caDiscrepancyData.calineD.length; i++){
-            this.caLineItem.caProcessCode.push(this.caDiscrepancyData.calineD[i].processCode);
+        for(var i=0; i < this.caDiscrepancyData.caProcessCodes.length; i++){
+            this.caLineItem.caProcessCode.push(this.caDiscrepancyData.caProcessCodes[i].processCode);
         }
         this.loadUILayout()
     }
-
+    
     clickPrevious() {
         $log.info('clickPrevious');
         if (this.scope.currentNumber <= 0) {
