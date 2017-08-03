@@ -9,12 +9,14 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -48,7 +50,7 @@ public class EmailService {
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
                                   boolean canActivateReleaseNotification) throws Exception {
-        
+
         String messageText = "";
         boolean canSendPrimaryEmail = false;
         boolean canSendCCEmail = false;
@@ -163,7 +165,12 @@ public class EmailService {
         if ("NC".equalsIgnoreCase(module)) {
             messageText = generateNcEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
+        }else if("CA".equalsIgnoreCase(module)){
+            messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
+                                                whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, dateResponseDue,
+                                   dateExtended, dateActionDue);
         }
+        
         
         if (canSendPrimaryEmail || canSendCCEmail) {
             writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "");
@@ -236,6 +243,42 @@ public class EmailService {
     
     private boolean isApprovalGroup(String aValue) {
         return aValue.equals(aValue.toUpperCase());
+    }
+    
+    private String generateCaEmailText(String documentNumber, String status, String businessUnit, 
+                                        String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
+                                        String whoByEmail, String memoText, Date dateResponseDue,
+                                    Date dateExtended, Date dateActionDue ) throws SQLException{
+        String emailText = "CA document" + " " + documentNumber;
+
+        emailText = emailText + " is at Status " + status +
+          " in Business Unit " +  businessUnit +
+          " was assigned to " +  whoResp +
+          " ( " + whoRespFormattedName;
+        
+        if (!StringHelper.isNullorEmpty(whoRespEmail)) {
+            emailText = emailText + " - " + whoRespEmail;
+        }
+        
+        emailText = emailText + " ) ";
+        
+        emailText = emailText + " by " + loginId + " ( " + whoByFormattedName;
+        
+        if (!StringHelper.isNullorEmpty(whoByEmail)) {
+            emailText = emailText + " - " + whoByEmail;
+        }        
+        
+        emailText = emailText + " ) ";
+        
+        emailText = emailText + " on " + dateUtils.getCurrentDBDate().toString();
+        
+        emailText = emailText + " with Date Response Due = " + dateResponseDue;
+        
+        emailText = emailText + " and Date Extended = " + dateExtended;
+
+        emailText = emailText + " and Date Action Due = " + dateActionDue;
+        
+        return emailText;
     }
     
     private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 
