@@ -694,6 +694,14 @@ SOURCE_INSPECTION_NUMBER = Source Inspection Number
 PO_LINE = Po Line
 ASSIGNED_TO = Assigned To
 INSPECTED_BY = Inspected By
-VARIOUS_QTY_COL = Various Quantity Columns
-DATES = Dates
-
+RISN = RISN
+DATE_SOURCE_INSERTED = Date Source Inserted
+DATE_INSPECTION_STARTED = Date Inspection Started
+QUANTITY_OPEN = Quantity Open
+QUANTITY_ACCEPTED = Quantity Accepted
+QUANTITY_RTV = Quantity RTV
+QUANTITY_NCR = Quantity NCR
+QUANTITY_SCRAPPED = Quantity Screpped
+QUANTITY_DESTROYED_IN_TEST = Quantity Destroyed In Test
+SERIALIZED_RECEIPT = Serialized Receipt
+REINSPECTION = Re-Inspection
