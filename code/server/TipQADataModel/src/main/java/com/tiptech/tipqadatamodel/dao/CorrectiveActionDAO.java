@@ -209,7 +209,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             long typeRev = ((BigDecimal)item[10]).longValue();
             ca.setCaPn((String)item[11]);
             ca.setCasn(casn);
-            ca.setCaTypeRev(typeRev);
+            ca.setTypeRev(typeRev);
             response.add(ca);
         }
         return  response; 

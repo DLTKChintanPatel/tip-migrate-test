@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
@@ -26,7 +27,7 @@ import java.util.List;
  */
 public class CorrectiveActionResponseDTO extends BaseDTO {
     private Correct caResults;
-    private CaType caTypes;
+    private CaTypeHist caTypes;
     private List<CaLinkedDocuments> caDocuments;
     private List<CaCategory> CaCategories;
     private List<GProcessCodes> caProcessCodes;
@@ -46,11 +47,11 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
         this.caResults = caResults;
     }
 
-    public CaType getCaTypes() {
+    public CaTypeHist getCaTypes() {
         return caTypes;
     }
 
-    public void setCaTypes(CaType caTypes) {
+    public void setCaTypes(CaTypeHist caTypes) {
         this.caTypes = caTypes;
     }
 

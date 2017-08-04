@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
@@ -219,7 +220,7 @@ public class CorrectiveActionService {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev(), request.getCaType());
+        CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
        
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList);
@@ -354,7 +355,7 @@ public class CorrectiveActionService {
     
     private void initializeOrUpdateCA(CaCreateOrUpdateRequestDTO req, Correct caRecord) throws SQLException{
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev(), req.getCaType());  
+        CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
             String caNumber = req.getCaType() + getPaddedCasn(req.getCasn());
@@ -794,7 +795,7 @@ public class CorrectiveActionService {
         Correct correctObj = new Correct();
         correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CaType caTypeObj = caTypeDAO.getCaTypes(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
         Date date = null;
         String afterStatus = "";
         String beforeStatus = "";
@@ -866,7 +867,7 @@ public class CorrectiveActionService {
         return req;
     }
     
-    private void reassignCa(Correct correctObj, String businessUnit, CaType caTypeObj) throws SQLException, Exception{
+    private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj) throws SQLException, Exception{
         correctObj.setCaWhoResp("DDD");
         correctObj.setCaDeptResp("DDD");
         if("T".equals(caTypeObj.getResetEscIfReassign())){
@@ -923,13 +924,13 @@ public class CorrectiveActionService {
     public CaProcessRequestDTO reassignCorrectiveAction(CaProcessRequestDTO req) throws SQLException, Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CaType caTypeObj = caTypeDAO.getCaTypes(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj); 
         Boolean isCaUpdated = false;
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
         if(isCaUpdated){
             updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), req.getNextState(), req.getCurrentState());
-}
+        }
         return null;
     }
 }

@@ -581,6 +581,12 @@ SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do y
 NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
 
 #CORRECTIVE ACTION
+#caList.html
+CA_TYPE = CA Type
+CA_TYPE_DESCRIPTION = Description
+TYPE_CLASSIFICATION = Type Classification
+TYPE_STYLE = Type Style
+
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From
