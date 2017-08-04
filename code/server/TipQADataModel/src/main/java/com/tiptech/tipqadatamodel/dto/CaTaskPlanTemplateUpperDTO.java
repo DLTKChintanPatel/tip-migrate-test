@@ -1,0 +1,72 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+import java.math.BigDecimal;
+import java.util.Date;
+
+/**
+ *
+ * @author rs
+ */
+public class CaTaskPlanTemplateUpperDTO {
+    
+    private BigDecimal templateULSN;
+    private String templateName;
+    private String templateDesc;
+    private String businessUnit;
+    private String whoModified;
+    private Date dateModified;
+      
+
+    public BigDecimal getTemplateULSN(){
+        return templateULSN;
+    }
+
+    public void setTemplateULSN(BigDecimal templateULSN) {
+        this.templateULSN = templateULSN;
+    }
+    
+    public String getTemplateName(){
+        return templateName;
+    }
+    
+    public void setTemplateName(String templateName){
+        this.templateName = templateName;
+    }
+    
+    public String getTemplateDesc(){
+        return templateDesc;
+    }
+    
+    public void setTemplateDesc(String templateDesc){
+        this.templateDesc = templateDesc;
+    }
+    
+    public String getBusinessUnit(){
+        return businessUnit;
+    }
+    
+    public void setBusinessUnit(String businessUnit){
+        this.businessUnit = businessUnit;
+    }
+    
+    public String getWhoModified(){
+        return whoModified;
+    }
+    
+    public void setWhoModified(String whoModified){
+        this.whoModified = whoModified;
+    }
+    
+    public Date getDateModified(){
+        return dateModified;
+    }
+    
+    public void setDateModified(Date dateModified){
+        this.dateModified = dateModified;
+    }
+    
+}

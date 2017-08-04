@@ -11,6 +11,7 @@ package com.tiptech.tipqaservices.dto;
  */
 public class CaProcessRequestDTO extends CaBaseDTO{
     private String nextState;
+    private String currentState;
 
     public String getNextState() {
         return nextState;
@@ -18,6 +19,14 @@ public class CaProcessRequestDTO extends CaBaseDTO{
 
     public void setNextState(String nextState) {
         this.nextState = nextState;
+    }
+
+    public String getCurrentState() {
+        return currentState;
+    }
+
+    public void setCurrentState(String currentState) {
+        this.currentState = currentState;
     }
     
     
