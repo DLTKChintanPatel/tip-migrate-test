@@ -1,37 +1,10 @@
-<div class="container">
-    <div class="row">
-        <div class=" col-xs-9 h3 margin2" style="height: 28px" ng-attr-title="{{vm.vari[0].NONCONFORMANCE_STATUS }}" ><p class="fixed-length" style="width:340px;">{{ vm.vari[0].NONCONFORMANCE_STATUS }}</p></div>
-        <div class="col-xs-3">
-            <div id="createNC" style="margin:12px 50px;" class="btn btn-default" ng-click="vm.clickCreateNonconformance()" ng-disabled="vm.isDisabledCreateNonconformance" ng-attr-title="{{vm.vari[0].CREATE_NC }}"><div class="fixed-length" style="width: 65px;">{{ vm.vari[0].CREATE_NC }}</div></div>
-        </div>
-    </div>
-    <div class="row">
-        <div class='col-xs-12'>
-            <hr>
-        </div>
-    </div>
-    <div class='row'>
-        <div class="form-inline" id="staticDataHeader">
-            <div class='col-sm-6'>
-                <label for="txtPartNumber" ng-attr-title="{{vm.vari[0].PART_NUMBER }}"><div class="fixed-length-label">{{ vm.vari[0].PART_NUMBER }}</div></label>
-                <input type="text" class="form-control" readonly id="txtPartNumber" ng-model="vm.selectedPartNumber">
-            </div>
-            <div class='col-sm-6'>
-                <label for="txtDescription" ng-attr-title="{{vm.vari[0].DESCRIPTION }}"><div class="fixed-length-label">{{ vm.vari[0].DESCRIPTION }}</div></label>
-                <input type="text" class="form-control" readonly id="txtDescription" ng-model="vm.selectedDescription">
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="" class="white-bk">
+         <tipgrid gridcontainer="vm.ncListGridContainer" gridconfig="vm.ncListGridConfig" results="vm.ncListGridData" gridcanedit="vm.ncListgridCanEdit"></tipgrid> 
+        <div class="fixed-footer-button">
+           <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.CreateNc('app/nonconformance/ncidentification')">{{vm.vari[0].CREATE}}</button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class='col-xs-12'>
-            <hr>
-        </div>
-    </div>
-    <div class="row">
-        <div class='col-xs-12'>
-            <!--<div id="gridContainer" dx-data-grid="vm.gridConfig"></div>-->
-            <!--Injecting Grid Directive-->
-            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.results"></tipgrid>     
-        </div>
-    </div>
-</div>
+</div>  

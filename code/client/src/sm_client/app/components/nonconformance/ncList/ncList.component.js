@@ -1,5 +1,4 @@
 'use strict';
-
 import template from './ncList.html!text';
 import controller from './ncList.controller';
 
