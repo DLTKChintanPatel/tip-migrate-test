@@ -1,0 +1,37 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import sourceInspectionComponent from './sourceInspection.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+// import auditProcessService from './auditProcess.svc';
+import sourceList from './sourceList/sourceList';
+import sourceIdentification from './sourceIdentification/sourceIdentification';
+import sourceResult from './sourceResults/sourceResults';
+import sourceInspectionDomain from './sourceInspection.domain';
+import 'angular-ui-sortable';
+
+let sourceInspection = angular.module('app.sourceinspection', [
+    'ui.router',
+    'ui.bootstrap',
+    sourceList.name,
+    sourceIdentification.name,
+    sourceResult.name
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.sourceinspection', {
+                abstract: true,
+                url: '/sourceinspection',
+                template: '<sourceinspection></sourceinspection>'
+            });
+    })
+.directive('sourceinspection', sourceInspectionComponent)
+// .factory('auditProcessService', auditProcessService.factory)
+.factory('sourceinspectiondomain', sourceInspectionDomain.factory);
+export default sourceInspection;
