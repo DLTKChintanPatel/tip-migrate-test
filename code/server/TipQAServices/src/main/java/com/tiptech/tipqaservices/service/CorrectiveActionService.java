@@ -20,6 +20,9 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -52,6 +55,14 @@ import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
+import com.tiptech.tipqaservices.dto.SaveTaskPlanDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -206,11 +217,11 @@ public class CorrectiveActionService {
         List<GCauseCodes> caCauseCodes = gCauseCodesDAO.getCaCauseCodesForCa(businessUnitList);
         List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
-        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
+//        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
         
         response.setCaClosure(CaClosure);
-        response.setCaTaskPlan(caTaskPlan);
+//        response.setCaTaskPlan(caTaskPlan);
         response.setCalineCaCo(calineCaCo);
         response.setCalineD(calineD);
         response.setCaCauseCodes(caCauseCodes);
@@ -224,6 +235,64 @@ public class CorrectiveActionService {
         response.setCaResults((List<Correct>) caRecords);
         return response;
     }
+    
+    public CaTaskPlanResponseDTO getCaTaskPlan (CaTaskPlanRequestDTO request)throws Exception {
+         CaTaskPlanResponseDTO response = new CaTaskPlanResponseDTO();
+         List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn(), request.getLetters());
+         response.setCaTaskPlan(caTaskPlan);
+         return response;
+    }
+    
+    public List<CaTaskPlanTemplateResponseDTO> getTaskPlanTemplate (CaTaskPlanTemplateRequestDTO request)throws Exception {       
+        
+        List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), request.getBusinessUnit());
+        
+        List<CaTaskPlanTemplateResponseDTO> response = new ArrayList();
+        
+        
+        if(CaTypeTaskPlanTemplateDTO.size() > 0){
+            
+            for(CaTypeTaskPlanTemplateDTO CaTypeTaskPlanTemplateDTO1 : CaTypeTaskPlanTemplateDTO){
+                List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(CaTypeTaskPlanTemplateDTO1.getTemplateName(),CaTypeTaskPlanTemplateDTO1.getBusinessUnit());
+                for(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO){
+                    CaTaskPlanTemplateResponseDTO temp = new CaTaskPlanTemplateResponseDTO();
+                    List<List<CaTaskPlanTemplateLowerDTO>>CaTaskPlanTemplateLowerDTOList = new ArrayList();
+                    List<CaTaskPlanTemplateLowerDTO> TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(),CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                    temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
+                    temp.setTaskPlanTemplateLower(TaskPlanLower);
+                    response.add(temp);
+                }
+                
+            }
+        }else{
+
+            List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null,"ORA");
+            for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
+                CaTaskPlanTemplateResponseDTO temp = new CaTaskPlanTemplateResponseDTO();
+                List<CaTaskPlanTemplateLowerDTO> TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                System.out.println(CaTaskPlanTemplateUpperDTO1.getTemplateULSN());
+                temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
+                temp.setTaskPlanTemplateLower(TaskPlanLower);
+                response.add(temp);
+            }
+            
+            
+            
+        }
+        
+       
+        
+
+        
+        
+        
+        
+        
+   
+        return response;
+    }
+    
+    
     
     public CaTypesResponseDTO getCaTypes (CaTypesRequestDTO request)throws Exception {       
         CaTypesResponseDTO response = new CaTypesResponseDTO();
@@ -428,6 +497,20 @@ public class CorrectiveActionService {
         isSuccess = correctiveActionDAO.saveCalineCls(calineClsList);
         CalineClsListDTO response = new CalineClsListDTO();
         response.setCalineClsList(calineClsList);
+        if(!isSuccess){
+            response.setMessage("Cause/Corrective Action saving failed");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        return response;
+    }
+    
+     public SaveTaskPlanDTO saveTaskPlan(SaveTaskPlanDTO req) throws Exception{
+        List<CaTaskPlan> saveTask = req.getCaTaskPlan();
+        System.out.print(req);
+        Boolean isSuccess = false;
+        isSuccess = caTaskPlanDAO.saveTaskPlan(saveTask);
+        SaveTaskPlanDTO response = new SaveTaskPlanDTO();
+        response.setCaTaskPlan(saveTask);
         if(!isSuccess){
             response.setMessage("Cause/Corrective Action saving failed");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
