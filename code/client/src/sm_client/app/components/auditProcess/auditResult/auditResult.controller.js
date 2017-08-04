@@ -458,6 +458,7 @@ class AuditResultController extends AuditProcessController {
             auditTypeCode : params.auditType,
             lockRecord : !this.isRecordViewOnly
         }
+        if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
         this.auditResultService.getCriteria(request)
             .then(data => {
                 $log.info('Received: ', data);
@@ -478,6 +479,7 @@ class AuditResultController extends AuditProcessController {
                 this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                 this.setAttachmentBars();
             });
+        }
     }
 
     updateCriteriaSection(rowData){
@@ -608,6 +610,7 @@ class AuditResultController extends AuditProcessController {
             var db = e.target.result;
             var tx = db.transaction("offlineAudit", "readwrite");
             var store = tx.objectStore("offlineAudit");
+            if(params && params.amSn) {
             var getStatus = store.get(params.amSn);
             getStatus.onsuccess = function(){
                 if(getStatus.result == params.amSn){
@@ -618,6 +621,7 @@ class AuditResultController extends AuditProcessController {
                 }
                 
             }
+            } 
         }   
     }
 
@@ -642,6 +646,7 @@ class AuditResultController extends AuditProcessController {
             auditTypeCode : params.auditType,
             lockRecord : !this.isRecordViewOnly
         }
+        if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
         this.auditResultService.getCriteria(request)
             .then(data => {
                 $log.info('Received: ', data);
@@ -661,6 +666,7 @@ class AuditResultController extends AuditProcessController {
                 this.getAuditRemarksIndexeddb(this.auditCriteriaAndDetails.auditRecord.businessUnit,this.auditCriteriaAndDetails.auditRecord.inspMtsn);
                
             });
+        }
     }
 
     getAuditRemarksIndexeddb(businessUnit,inspMtsn){
@@ -739,6 +745,7 @@ class AuditResultController extends AuditProcessController {
             auditTypeCode: auditParams.auditType,
             lockRecord: !this.isAuditReadOnly
         }
+        if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
         this.auditResultService.getAuditIdentificationData(request)
             .then(data => {
                 $log.info('Received: ', data);
@@ -756,7 +763,7 @@ class AuditResultController extends AuditProcessController {
                     this.storeIdentificationIndexeddb(data,userData);
                 }
             });
-        
+        }
 }
 
     storeCriteriaIndexeddb(criteria){

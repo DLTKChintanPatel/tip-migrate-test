@@ -549,6 +549,7 @@ class AuditIdentificationController extends AuditProcessController {
             auditTypeCode: auditParams.auditType,
             lockRecord: !this.isAuditReadOnly
         }
+        if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
         this.auditIdentificationService.getAuditIdentificationData(request)
             .then(data => {
                 $log.info('Received: ', data);
@@ -565,6 +566,7 @@ class AuditIdentificationController extends AuditProcessController {
                     this.bindDataToScreen(data);
                 }
             });
+        }
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
