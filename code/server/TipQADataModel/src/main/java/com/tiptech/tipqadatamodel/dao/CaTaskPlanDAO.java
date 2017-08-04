@@ -6,6 +6,15 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.CalineCls;
+import com.tiptech.tipqadatamodel.domain.CalineClsHist;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -14,6 +23,16 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import java.lang.reflect.InvocationTargetException;
+import org.hibernate.SQLQuery;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.beanutils.BeanUtils;
+import org.hibernate.Transaction;
 
 /**
  *
@@ -26,12 +45,152 @@ public class CaTaskPlanDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<CaTaskPlan> getCaTaskPlanForCa (String businessUnit, Long casn){
+     public List<CaTaskPlan> getCaTaskPlanForCa (String businessUnit, Long casn,List<String> letters ){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaTaskPlan.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.in("caLetter", letters));
         List<CaTaskPlan> CaTaskPlan = ca.list();   
         return CaTaskPlan;
       }
+     
+    
+    public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(BigDecimal ULSN, String businessUnit){
+        
+        String sql = 
+                "SELECT CA_TASK_PLAN_TEMPLATE_LOWER.* \n" +
+                "FROM CA_TASK_PLAN_TEMPLATE_LOWER \n" +
+                "WHERE \n" +
+                "   CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN =:ULSN \n" +
+                "   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit)";
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ULSN", ULSN);
+        query.setParameter("businessUnit", businessUnit);
+        List<CaTaskPlanTemplateLowerDTO> response = new ArrayList<CaTaskPlanTemplateLowerDTO>();
+        List<Object[]> queryResponse = query.list();
+        for(Object item[] : queryResponse){
+            CaTaskPlanTemplateLowerDTO task = new CaTaskPlanTemplateLowerDTO();
+            task.setTemplateLLSN((BigDecimal)item[0]);
+            task.setBusinessUnit((String)item[1]);
+            task.setTemplateULSN((BigDecimal)item[2]);
+            task.setCorrectCode((String)item[3]);
+            task.setCorrectLongDesc((String)item[4]);
+            task.setTaskPlanMTSN((BigDecimal)item[5]);
+            task.setAttachGRPTaskPlan((item[6] != null)?((BigDecimal)item[6]).longValueExact() : null);
+            task.setWhoModified((String)item[7]);
+            task.setDateModified((Date)item[8]);
+            task.setTaskSequence((BigDecimal)item[9]);
+            task.setAssignedTo((String)item[10]);
+            response.add(task);
+        }
+        return response;
+        
+    }
+    
+    public List<CaTaskPlanTemplateUpperDTO> getTaskPlanTemplateUpper(String templateName, String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(
+                "SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
+                "FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
+                "WHERE \n" +
+                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT = :businessUnit \n");
+                if(templateName!=null){
+                  sql.append("AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME =:templateName");  
+                }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        if(templateName!=null){
+            query.setParameter("templateName", templateName);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        List<CaTaskPlanTemplateUpperDTO> response = new ArrayList<CaTaskPlanTemplateUpperDTO>();
+        
+        for(Object item[] : queryResponse){
+                CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
+                task.setTemplateULSN((BigDecimal)item[0]);
+                task.setTemplateName((String)item[1]);
+                task.setTemplateDesc((String)item[1]);
+                task.setBusinessUnit((String)item[3]);
+                task.setWhoModified((String)item[4]);
+                task.setDateModified((Date)item[5]);
+                response.add(task);
+            }
+        
+        return response;
+    }
+    
+    public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, String businessUnit){
+        
+        String sql = 
+                "SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
+                "FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
+                "Where \n" +
+                "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType)\n" +
+                "   AND (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = :businessUnit)";
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("caType", caType);
+        query.setParameter("businessUnit", businessUnit); 
+        List<Object[]> queryResponse = query.list();
+        List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<CaTypeTaskPlanTemplateDTO>();
+                   
+            for(Object item[] : queryResponse){
+                CaTypeTaskPlanTemplateDTO task = new CaTypeTaskPlanTemplateDTO();
+                task.setCaType((String)item[0]);
+                task.setTemplateName((String)item[1]);
+                task.setBusinessUnit((String)item[2]);
+                response.add(task);
+            }
+           
+   
+        return response;
+        
+    }
+    
+     public Boolean saveTaskPlan(List<CaTaskPlan> saveTask) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            
+            
+             saveTask.forEach((CaTaskPlan) -> {
+                CaTaskPlanHist caTaskPlanHist = new CaTaskPlanHist();
+                try {
+                    BeanUtils.copyProperties(caTaskPlanHist, CaTaskPlan);
+                } catch (IllegalAccessException ex) {
+                    Logger.getLogger(CaTaskPlanDAO.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (InvocationTargetException ex) {
+                    Logger.getLogger(CaTaskPlanDAO.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                session.saveOrUpdate(CaTaskPlan); 
+                session.save(caTaskPlanHist);
+            });
+            
+            
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+  
+    
+         
 }
