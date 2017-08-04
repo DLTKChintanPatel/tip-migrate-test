@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
@@ -73,6 +75,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.lang.ArrayUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -139,6 +144,9 @@ public class CorrectiveActionService {
     @Autowired 
     MemoService memoService;
     
+    @Autowired
+    private EmailService emailService;
+        
     @Autowired 
     private GWorkDaysDAO gWorkDaysDAO;
     
@@ -172,29 +180,37 @@ public class CorrectiveActionService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempList = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
-        List<CAListResultDTO> resultList = new ArrayList<>();
-   
-          
-//        HashMap<String, String> CATypesAvailableToViewOnly = new HashMap<>();
-//        
-//        //CATypes which are available to view and/or edit
-//        for(String key: caTypesToView){
-//            CATypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-//        }
-//        
-//        //Keep CATypes which are available to view only(not available for edit)
-//        for(String key: caTypesToEdit){
-//            CATypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//        for(CAListResultDTO caRecord : resultList){
-//            if (CATypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-//                caRecord.setIsCAViewOnly(Boolean.TRUE); 
-//            }else{
-//                caRecord.setIsCAViewOnly(Boolean.FALSE);
-//            }
-//        }
-        response.setCAResponseDTO(tempList); 
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> caRecords = new ArrayList<>();
+        
+        //Filtering with export license
+        for(CAListResultDTO caRecord : tempCaRecords){
+            if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
+                caRecords.add(caRecord);
+            }
+        }
+        
+        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
+        
+        //CATypes which are available to view and/or edit
+        for(String key: caTypesToView){
+            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+        
+        //Keep CATypes which are available to view only(not available for edit)
+        for(String key: caTypesToEdit){
+            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+        
+        //Mark flag in read only CAs.
+        for(CAListResultDTO caRecord : caRecords){
+            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
+                caRecord.setIsCAViewOnly(Boolean.TRUE); 
+            }else{
+                caRecord.setIsCAViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setCAResponseDTO(caRecords); 
         
         return response;
     }
@@ -207,7 +223,7 @@ public class CorrectiveActionService {
         businessUnitList.add(request.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev());
+        CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev(), request.getCaType());
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
        
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList);
@@ -231,8 +247,8 @@ public class CorrectiveActionService {
         response.setCaCategories(caCategory);
        
         response.setCaDocuments(caDocuments);
-        response.setCaTypes((List<CaType>) caTypes);
-        response.setCaResults((List<Correct>) caRecords);
+        response.setCaTypes(caTypes);
+        response.setCaResults(caRecords);
         return response;
     }
     
@@ -340,15 +356,7 @@ public class CorrectiveActionService {
                 isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
                 if(isSuccess && (request.isIsCaCreating())){ 
                     Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-                    String businessUnit = request.getBusinessUnit();
-                    String module = "CA";
-                    String agingMemo = null;
-                    String deptResp = caRecords.getCaDeptResp();
-                    String revision = caRecords.getCaRev();
-                    String beforeStatus = "-";
-                    String afterStatus = "NEW" ;
-
-                    this.updateActionHistory(request, caRecords, businessUnit, module, agingMemo, deptResp, revision, beforeStatus, afterStatus );
+                    this.updateActionHistory(caRecords, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
                 } 
             }
         }else{
@@ -366,10 +374,10 @@ public class CorrectiveActionService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(req.getBusinessUnit());
         businessUnitList.add(parentBusinessUnit);
-        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev());  
+        CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
-            String caNumber = req.getCaType() + getPaddedCasn(req.getTypeRev());
+            String caNumber = req.getCaType() + getPaddedCasn(req.getCasn());
             caRecord.setCanumber(caNumber);
             caRecord.setCaWhoResp(req.getLoginId());
             caRecord.setCaPn("0");
@@ -380,7 +388,7 @@ public class CorrectiveActionService {
             
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
-            Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew());
+            Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit());
             caRecord.setNextEscDate(nextEscDate);
             }
             caRecord.setBusinessUnit(req.getBusinessUnit());
@@ -425,10 +433,14 @@ public class CorrectiveActionService {
     
     // This function will record each Corrective Action as the progression of actions through the status steps within the CA processing flow.
     // It stores what the status was, who processed it to the next status and when it was processed.
-    private void updateActionHistory(CaCreateOrUpdateRequestDTO req,Correct caRecords,String businessUnit,String module,String agingMemo,String deptResp,String revision,String beforeStatus,String afterStatus ) throws SQLException, Exception{
-       
+    private void updateActionHistory(Correct caRecords, String businessUnit, String loginId, String afterStatus, String beforeStatus) throws SQLException, Exception{
+        String module = "CA";
+        String agingMemo = null;
+        String deptResp = caRecords.getCaDeptResp();
+        String revision = caRecords.getCaRev();
+
         Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date prevActionDate = agingDAO.getPreviousActionDate(module, req.getCasn(), businessUnit);
+        Date prevActionDate = agingDAO.getPreviousActionDate(module, caRecords.getCasn(), businessUnit);
         
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
@@ -441,9 +453,8 @@ public class CorrectiveActionService {
             mtsn = memoService.saveMemo(module, businessUnit, agingMemo, Long.valueOf(0));
         }
         
-        agingDAO.saveAgingInfo(module, req.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp, 
-                                revision, req.getLoginId(), businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
-        
+        agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp, 
+                                revision, loginId, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
         }
     
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
@@ -453,8 +464,8 @@ public class CorrectiveActionService {
         return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
     }
     
-    private Date addDates(Date currentDBDate, Integer escNotifyNew) {
-        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(currentDBDate, escNotifyNew);
+    private Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
+        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
         GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
         return (Date) calanderDate.getCalendarDate();
     }
@@ -467,43 +478,323 @@ public class CorrectiveActionService {
     
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception{
         List<CalineD> calineDList = req.getCaLineDList();
-        Boolean isSuccess = false;
-        isSuccess = correctiveActionDAO.saveCalineD(calineDList);
+        List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+        if(!isNull(calineDListFromDb)){
+            calineDListFromDb.forEach((calineDFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < calineDList.size() && !found; i++) {
+                    found = calineDList.get(i).getCaLetter().equals(calineDFromDb.getCaLetter());
+                }
+                if (!found) {
+                    try {
+                        correctiveActionDAO.deleteCaLetter(calineDFromDb);
+                    } catch (Exception ex) {
+                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            });
+        }
+        
+        for(CalineD calineD: calineDList){
+            CalineD calineDUpdate = null;
+            CalineD fetchedCalineD = null;
+            calineD.setCasn(req.getCasn());
+            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+            boolean found = false;
+            for(int i = 0; i < calineDListFromDb.size() && !found; i++) {
+                if (calineDListFromDb.get(i).getCaLetter().equals(calineD.getCaLetter())) {
+                    fetchedCalineD = calineDListFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean isNew = isNull(fetchedCalineD);
+            boolean canSave = false;
+            
+            CalineD updatesCalineD = new CalineD();
+            BeanUtils.copyProperties(calineD, updatesCalineD, PropertyHelper.getNullPropertyNames(calineD));
+
+            String[] excludedProperties = {"calineDPk", "popupComplete", "isPopupRevised", "isAttachmentRevised", "revision"};
+            if (isNew) {
+                canSave = true;
+                calineDUpdate = updatesCalineD;
+                //SET DEFAULT PEOPERTIES     
+                setDeafultCalineDFields(calineDUpdate);
+            } else {
+                updatesCalineD.setRevision(fetchedCalineD.getRevision());
+                canSave = PropertyHelper.isModified(fetchedCalineD, updatesCalineD, true, PropertyHelper.getAllPropertyNames(calineD)) || ("T".equalsIgnoreCase(calineD.getIsTextRevised()));
+                calineDUpdate = fetchedCalineD;
+            }
+            
+            if (!canSave) {
+                continue;
+            }
+
+            calineDUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
+            calineDUpdate.setRevisedBy(req.getLoginid());
+            if (isNew) {
+                calineDUpdate.setRevision(1);
+                correctiveActionDAO.saveCalineD(calineDUpdate);
+            } else {
+                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineD));
+                BeanUtils.copyProperties(updatesCalineD, calineDUpdate, excludedProperties);
+                calineDUpdate.setRevision(calineDUpdate.getRevision() + 1);    
+                correctiveActionDAO.updateCalineD(calineDUpdate);
+            }
+            BeanUtils.copyProperties(calineDUpdate, calineD, PropertyHelper.getNullPropertyNames(calineDUpdate));
+        }
         CalineDListDTO response = new CalineDListDTO();
         response.setCaLineDList(calineDList);
-        if(!isSuccess){
-            response.setMessage("Discrepancy saving failed");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
         return response;
+    }
+    
+    private void setDeafultCalineDFields(CalineD calineDUpdate){
+        calineDUpdate.setPopupComplete("F");
+        calineDUpdate.setIsPopupRevised("F");
+        if(StringHelper.isNullorEmpty(calineDUpdate.getEraImplemented())){
+            calineDUpdate.setEraImplemented("F");
+        }
+        if(isNull(calineDUpdate.getEraAttachmentGrp())){
+            calineDUpdate.setEraAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsEraTextRevised())){
+            calineDUpdate.setIsEraTextRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsEraAttachmentRevised())){
+            calineDUpdate.setIsEraAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getContainImplemented())){
+            calineDUpdate.setContainImplemented("F");
+        }
+        if(isNull(calineDUpdate.getContainAttachmentGrp())){
+            calineDUpdate.setContainAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsContainTextRevised())){
+            calineDUpdate.setIsContainTextRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsContainAttachmentRevised())){
+            calineDUpdate.setIsContainAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getD2ProblemDefined())){
+            calineDUpdate.setD2ProblemDefined("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getRiskCompleted())){
+            calineDUpdate.setRiskCompleted("F");
+        }
+        if(isNull(calineDUpdate.getRiskAttachmentGrp())){
+            calineDUpdate.setRiskAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsRiskTextRevised())){
+            calineDUpdate.setIsRiskTextRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineDUpdate.getIsRiskAttachmentRevised())){
+            calineDUpdate.setIsRiskAttachmentRevised("F");
+        }
     }
     
     public CalineCaCoListDTO saveCauseCorrectiveAction(CalineCaCoListDTO req) throws Exception{
         List<CalineCaCo> calineCaCoList = req.getCalineCaCoList();
-        Boolean isSuccess = false;
-        isSuccess = correctiveActionDAO.saveCalineCaCo(calineCaCoList);
+        List<CalineCaCo> calineCaCoListFromDb = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
+        if(!isNull(calineCaCoListFromDb)){
+            calineCaCoListFromDb.forEach((calineCaCoFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < calineCaCoList.size() && !found; i++) {
+                    found = calineCaCoList.get(i).getCaLetter().equals(calineCaCoFromDb.getCaLetter());
+                }
+                if (!found) {
+                    try {
+                        correctiveActionDAO.deleteCaCoLetter(calineCaCoFromDb);
+                    } catch (Exception ex) {
+                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            });
+        }
+        
+        for(CalineCaCo calineCaCo: calineCaCoList){
+            CalineCaCo calineCaCoUpdate = null;
+            CalineCaCo fetchedCalineCaCo = null;
+            calineCaCo.setCasn(req.getCasn());
+            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+            boolean found = false;
+            for(int i = 0; i < calineCaCoListFromDb.size() && !found; i++) {
+                if (calineCaCoListFromDb.get(i).getCaLetter().equals(calineCaCo.getCaLetter())) {
+                    fetchedCalineCaCo = calineCaCoListFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean isNew = isNull(fetchedCalineCaCo);
+            boolean canSave = false;
+            
+            CalineCaCo updatesCalineCaCo = new CalineCaCo();
+            BeanUtils.copyProperties(calineCaCo, updatesCalineCaCo, PropertyHelper.getNullPropertyNames(calineCaCo));
+
+            String[] excludedProperties = {"calineCaCoPk", "popupComplete", "isPopupRevised", "isAttachmentRevised", "revision"};
+            if (isNew) {
+                canSave = true;
+                calineCaCoUpdate = updatesCalineCaCo;
+                //SET DEFAULT PEOPERTIES
+                setDeafultValuesCalineCaCo(calineCaCoUpdate);
+            } else {
+                updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
+                canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, true, PropertyHelper.getAllPropertyNames(calineCaCo)) || ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()));
+                calineCaCoUpdate = fetchedCalineCaCo;
+            }
+            
+            if (!canSave) {
+                continue;
+            }
+
+            calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
+            calineCaCoUpdate.setRevisedBy(req.getLoginid());
+            if (isNew) {
+                calineCaCoUpdate.setRevision(1);
+                correctiveActionDAO.saveCalineCaCo(calineCaCoUpdate);
+            } else {
+                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCaCo));
+                BeanUtils.copyProperties(updatesCalineCaCo, calineCaCoUpdate, excludedProperties);
+                calineCaCoUpdate.setRevision(calineCaCoUpdate.getRevision() + 1);    
+                correctiveActionDAO.updateCalineCaCo(calineCaCoUpdate);
+            }
+            BeanUtils.copyProperties(calineCaCoUpdate, calineCaCo, PropertyHelper.getNullPropertyNames(calineCaCoUpdate));
+        }
         CalineCaCoListDTO response = new CalineCaCoListDTO();
         response.setCalineCaCoList(calineCaCoList);
-        if(!isSuccess){
-            response.setMessage("Cause/Corrective Action saving failed");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
         return response;
+    }
+    
+    private void setDeafultValuesCalineCaCo(CalineCaCo calineCaCoUpdate){
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getPopupComplete())){
+            calineCaCoUpdate.setPopupComplete("F");
+        }
+        if(isNull(calineCaCoUpdate.getPreventMtsn())){
+            calineCaCoUpdate.setPreventMtsn(0);
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getIsPopupRevised())){
+            calineCaCoUpdate.setIsPopupRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getIsCauseAttachmentRevised())){
+            calineCaCoUpdate.setIsCauseAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getIsCaAttachmentRevised())){
+            calineCaCoUpdate.setIsCaAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getIsPaAttachmentRevised())){
+            calineCaCoUpdate.setIsPaAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getRcaDefined())){
+            calineCaCoUpdate.setRcaDefined("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getPcaDefined())){
+            calineCaCoUpdate.setPcaDefined("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getDetailTaskPlanReq())){
+            calineCaCoUpdate.setDetailTaskPlanReq("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getPreventiveAction())){
+            calineCaCoUpdate.setPreventiveAction("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getCorrectiveAction())){
+            calineCaCoUpdate.setCorrectiveAction("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getIsLetterDeleted())){
+            calineCaCoUpdate.setIsLetterDeleted("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getFirstPassYield())){
+            calineCaCoUpdate.setFirstPassYield("F");
+        }
+        if(StringHelper.isNullorEmpty(calineCaCoUpdate.getHumanFactorContribution())){
+            calineCaCoUpdate.setHumanFactorContribution("F");
+        }
     }
     
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception{
         List<CalineCls> calineClsList = req.getCalineClsList();
-        Boolean isSuccess = false;
-        isSuccess = correctiveActionDAO.saveCalineCls(calineClsList);
+        List<CalineCls> calineClsListFromDb = correctiveActionDAO.getCalineClsList(req.getCasn(), req.getBusinessUnit());
+        if(!isNull(calineClsListFromDb)){
+            calineClsListFromDb.forEach((calineClsFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < calineClsList.size() && !found; i++) {
+                    found = calineClsList.get(i).getCaLetter().equals(calineClsFromDb.getCaLetter());
+                }
+                if (!found) {
+                    try {
+                        correctiveActionDAO.deleteClsLetter(calineClsFromDb);
+                    } catch (Exception ex) {
+                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            });
+        }
+        
+        for(CalineCls calineCls: calineClsList){
+            CalineCls calineClsUpdate = null;
+            CalineCls fetchedCalineCls = null;
+            calineCls.setCasn(req.getCasn());
+            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+            boolean found = false;
+            for(int i = 0; i < calineClsListFromDb.size() && !found; i++) {
+                if (calineClsListFromDb.get(i).getCaLetter().equals(calineCls.getCaLetter())) {
+                    fetchedCalineCls = calineClsListFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean isNew = isNull(fetchedCalineCls);
+            boolean canSave = false;
+            
+            CalineCls updatesCalineCls = new CalineCls();
+            BeanUtils.copyProperties(calineCls, updatesCalineCls, PropertyHelper.getNullPropertyNames(calineCls));
+
+            String[] excludedProperties = {"calineClsPk", "isAttachmentRevised", "revision"};
+            if (isNew) {
+                canSave = true;
+                calineClsUpdate = updatesCalineCls;
+                //SET DEFAULT PEOPERTIES       
+                setDefaultValuesCalineCls(calineClsUpdate);
+            } else {
+                updatesCalineCls.setRevision(fetchedCalineCls.getRevision());
+                canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, true, PropertyHelper.getAllPropertyNames(calineCls)) || ("T".equalsIgnoreCase(calineCls.getIsTextRevised()));
+                calineClsUpdate = fetchedCalineCls;
+            }
+            
+            if (!canSave) {
+                continue;
+            }
+
+            calineClsUpdate.setRevisedDate(dateUtils.getCurrentDBDate());
+            calineClsUpdate.setRevisedBy(req.getLoginid());
+            if (isNew) {
+                calineClsUpdate.setRevision(1);
+                correctiveActionDAO.saveCalineCls(calineClsUpdate);
+            } else {
+                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCls));
+                BeanUtils.copyProperties(updatesCalineCls, calineClsUpdate, excludedProperties);
+                calineClsUpdate.setRevision(calineClsUpdate.getRevision() + 1);    
+                correctiveActionDAO.updateCalineCls(calineClsUpdate);
+            }
+            BeanUtils.copyProperties(calineClsUpdate, calineCls, PropertyHelper.getNullPropertyNames(calineClsUpdate));
+        }
         CalineClsListDTO response = new CalineClsListDTO();
         response.setCalineClsList(calineClsList);
-        if(!isSuccess){
-            response.setMessage("Cause/Corrective Action saving failed");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        }
         return response;
     }
     
+    private void setDefaultValuesCalineCls(CalineCls calineClsUpdate){
+        if(StringHelper.isNullorEmpty(calineClsUpdate.getIsAttachmentRevised())){
+            calineClsUpdate.setIsAttachmentRevised("F");
+        }
+        if(isNull(calineClsUpdate.getAttachmentGrp())){
+            calineClsUpdate.setAttachmentGrp(0);
+        }
+        if(StringHelper.isNullorEmpty(calineClsUpdate.getTeamRecognized())){
+            calineClsUpdate.setTeamRecognized("F");
+        }
+        if(StringHelper.isNullorEmpty(calineClsUpdate.getIsLetterDeleted())){
+            calineClsUpdate.setIsLetterDeleted("F");
+        }
+    }
      public SaveTaskPlanDTO saveTaskPlan(SaveTaskPlanDTO req) throws Exception{
         List<CaTaskPlan> saveTask = req.getCaTaskPlan();
         System.out.print(req);
@@ -518,5 +809,155 @@ public class CorrectiveActionService {
         return response;
     }
     
+    public CaProcessRequestDTO processToNextCaState(CaProcessRequestDTO req) throws Exception{
+//        CaProcessRequestDTO response = new CaProcessRequestDTO();
+        Correct correctObj = new Correct();
+        correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        String parentBusinessUnit = gBusinessUnit.getParentBu();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        businessUnitList.add(parentBusinessUnit);
+        CaType caTypeObj = caTypeDAO.getCaTypes(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        Date date = null;
+        String afterStatus = "";
+        String beforeStatus = "";
+        if(correctObj.getCaExtension() != null){
+            date = correctObj.getCaExtension();
+        }
+        else if(correctObj.getCaDateReq() != null){
+            date = correctObj.getCaDateReq();
+        }
+        
+        if("WCA".equals(req.getNextState())){
+            List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+            if(calineDList == null || calineDList.isEmpty()){
+                req.setMessage("No Discrepancy records found associated to CA: "+req.getCasn());
+                req.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return req;
+            }
+            else{
+                for(CalineD calineD: calineDList){
+                    CalineCaCo calineCaCoTemp = new CalineCaCo();
+                    setFildsInCaCoTemp(calineCaCoTemp, calineD);
+                    correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
+                }           
+            }
+            Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
+            if(escNotifyWCA != null && date != null){
+                    Date nextEscDate = this.addDates(date, escNotifyWCA, req.getBusinessUnit());
+                    correctObj.setNextEscDate(nextEscDate);
+            }
+            updateCaRecordObjFields(correctObj, "WCA");
+            afterStatus = "WCA";
+            beforeStatus = "NEW";
+        }
+        else if("WA".equals(req.getNextState())){
+            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj);
+            updateCaRecordObjFields(correctObj, "WA");
+            afterStatus = "WA";
+            beforeStatus = "WCA";
+        }
+        else if("WCL".equals(req.getNextState())){
+            List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
+            if(calineCaCoList == null || calineCaCoList.isEmpty()){
+                req.setMessage("No Cause/Corrrective Action records found associated to CA: "+req.getCasn());
+                req.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return req;
+            }
+            else{
+                for(CalineCaCo calineCaCo: calineCaCoList){
+                    CalineCls calineClsTemp = new CalineCls();
+                    setFildsInClsTemp(calineClsTemp, calineCaCo);
+                    correctiveActionDAO.saveCalineCls(calineClsTemp);
+                }           
+            }
+            updateCaRecordObjFields(correctObj, "WCL");
+            afterStatus = "WCL";
+            beforeStatus = "WFL";
+        }else if("CLS".equals(req.getNextState())){
+            updateCaRecordObjFields(correctObj, "CLS");
+            afterStatus = "CLS";
+            beforeStatus = "WCL";
+        }
+
+        Boolean isCaUpdated = false;
+        isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
+        if(isCaUpdated){
+            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), afterStatus, beforeStatus);
+        }
+   
+        return req;
+    }
     
+    private void reassignCa(Correct correctObj, String businessUnit, CaType caTypeObj) throws SQLException, Exception{
+        correctObj.setCaWhoResp("DDD");
+        correctObj.setCaDeptResp("DDD");
+        if("T".equals(caTypeObj.getResetEscIfReassign())){
+            if("NEW".equals(correctObj.getCaStatus())){
+                Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
+                if(escNotifyNEW != null){
+                    Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyNEW, businessUnit);
+                    correctObj.setNextEscDate(nextEscDate);
+                }
+            }
+            if("WCL".equals(correctObj.getCaStatus())){
+                Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
+                if(escNotifyWCL != null){
+                    Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), escNotifyWCL, businessUnit);
+                    correctObj.setNextEscDate(nextEscDate);
+                }
+            }
+        }
+
+        emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
+                                  userInfo.getLoginId(), businessUnit, null, null, 
+                                  null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
+                                  correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
+                                  false);
+    }
+    
+    private void updateCaRecordObjFields(Correct correctObj, String nextState) throws SQLException{
+        correctObj.setCaStatus(nextState);
+        correctObj.setDateModified(dateUtils.getCurrentDBDate());
+        correctObj.setWhoModified(userInfo.getLoginId());
+        correctObj.setRevision(correctObj.getRevision() + 1);        
+    }
+    
+    private void setFildsInCaCoTemp(CalineCaCo calineCaCoObj, CalineD calineDObj){
+        calineCaCoObj.setCasn(calineDObj.getCasn());
+        calineCaCoObj.setCaLetter(calineDObj.getCaLetter());
+        calineCaCoObj.setAttachGrpCause(0);
+        calineCaCoObj.setAttachGrpCa(0);
+        calineCaCoObj.setAttachGrpPa(0);
+        calineCaCoObj.setBusinessUnit(calineDObj.getBusinessUnit());
+        calineCaCoObj.setRevision(1);
+        setDeafultValuesCalineCaCo(calineCaCoObj);
+    }
+    
+    private void setFildsInClsTemp(CalineCls calineCls, CalineCaCo calineCaCo){
+        calineCls.setCasn(calineCaCo.getCasn());
+        calineCls.setCaLetter(calineCaCo.getCaLetter());
+        calineCls.setBusinessUnit(calineCaCo.getBusinessUnit());
+        calineCls.setRevision(1);
+        setDefaultValuesCalineCls(calineCls);
+    }
+    
+    
+    public CaProcessRequestDTO reassignCorrectiveAction(CaProcessRequestDTO req) throws SQLException, Exception{
+        Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        String parentBusinessUnit = gBusinessUnit.getParentBu();
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(req.getBusinessUnit());
+        businessUnitList.add(parentBusinessUnit);
+        CaType caTypeObj = caTypeDAO.getCaTypes(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj); 
+        Boolean isCaUpdated = false;
+        isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
+        if(isCaUpdated){
+            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), req.getNextState(), req.getCurrentState());
+        }
+        return null;
+    }
 }

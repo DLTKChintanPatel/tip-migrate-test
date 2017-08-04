@@ -56,6 +56,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -69,6 +71,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "AuditService")
 @Scope("singleton")
 public class AuditService {
+    
+    final static Logger logger = LogManager.getLogger(AuditService.class);
     
     @Autowired
     private AuditDAO auditDAO;
@@ -303,81 +307,85 @@ public class AuditService {
     
     private AmRecordAndDescriptionDTO setDataIntoAuditIdentificationDTO(Object[] temp){
 
-            AmRecordAndDescriptionDTO amRecordAndDesc =  new AmRecordAndDescriptionDTO();
-            amRecordAndDesc.setAmsn(((BigDecimal)temp[0]).longValueExact());
-            amRecordAndDesc.setAuditType((String)temp[1]);
-            amRecordAndDesc.setScheduledDate((Date)temp[2]);
-            amRecordAndDesc.setDateStarted((Date)temp[3]);
-            amRecordAndDesc.setDateCompleted((Date)temp[4]);
-            amRecordAndDesc.setAuditStatus((String)temp[5]);
-            amRecordAndDesc.setSupplier((String)temp[6]);
-            amRecordAndDesc.setProject((String)temp[7]);
+        AmRecordAndDescriptionDTO amRecordAndDesc =  new AmRecordAndDescriptionDTO();
+        if (temp != null && temp.length >= 68) {
+            amRecordAndDesc.setAmsn(((BigDecimal) temp[0]).longValueExact());
+            amRecordAndDesc.setAuditType((String) temp[1]);
+            amRecordAndDesc.setScheduledDate((Date) temp[2]);
+            amRecordAndDesc.setDateStarted((Date) temp[3]);
+            amRecordAndDesc.setDateCompleted((Date) temp[4]);
+            amRecordAndDesc.setAuditStatus((String) temp[5]);
+            amRecordAndDesc.setSupplier((String) temp[6]);
+            amRecordAndDesc.setProject((String) temp[7]);
             amRecordAndDesc.setLocation((String) temp[8]);
             amRecordAndDesc.setFactoryCode((String) temp[9]);
-            amRecordAndDesc.setProcess((String)temp[10]);
-            amRecordAndDesc.setRStatus((String)temp[11]);
-            amRecordAndDesc.setPassFail((String)temp[12]);
-            amRecordAndDesc.setInspBy((String)temp[13]);
-            amRecordAndDesc.setInspMtsn((temp[14] != null)?((BigDecimal)temp[14]).longValueExact() : null);
-            amRecordAndDesc.setAuditTypeRev((temp[15] != null)?((BigDecimal)temp[15]).longValueExact() : null);
-            amRecordAndDesc.setTotalPossible((BigDecimal)temp[16]);
-            amRecordAndDesc.setTotalScore((BigDecimal)temp[17]);
-            amRecordAndDesc.setTotalWeighted((BigDecimal)temp[18]);
-            amRecordAndDesc.setTotalPosWeighted((BigDecimal)temp[19]);
-            amRecordAndDesc.setPcntMaxWeighted((BigDecimal)temp[20]);
-            amRecordAndDesc.setTotalPassed((temp[21] != null)?((BigDecimal)temp[21]).longValueExact() : null);
-            amRecordAndDesc.setTotalFailed((temp[22] != null)?((BigDecimal)temp[22]).longValueExact() : null);
-            amRecordAndDesc.setPcntPassed((BigDecimal)temp[23]);
-            amRecordAndDesc.setAssignedTo((String)temp[24]);
-            amRecordAndDesc.setAttachmentGrp((temp[25] != null)?((BigDecimal)temp[25]).longValueExact() : null);
-            amRecordAndDesc.setToBeAudited((String)temp[26]);
-            amRecordAndDesc.setAssigneeNotified((String)temp[27]);
-            amRecordAndDesc.setAuditedNotified((String)temp[28]);
-            amRecordAndDesc.setNextEscDate((Date)temp[29]);
-            amRecordAndDesc.setLastEscLoginid((String)temp[30]);
-            amRecordAndDesc.setBusinessUnit((String)temp[31]);
-            amRecordAndDesc.setStartedBy((String)temp[32]);
-            amRecordAndDesc.setWhoModified((String)temp[33]);
-            amRecordAndDesc.setDateModified((Date)temp[34]);
-            amRecordAndDesc.setAttachmentGrp2((temp[35] != null)?((BigDecimal)temp[35]).longValueExact() : null);
-            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                amRecordAndDesc.setRevision((temp[36] != null)?((BigDecimal)temp[36]).longValueExact() : null);
-                amRecordAndDesc.setIsTextRevised((String)temp[37]);
-                amRecordAndDesc.setAuditPerformedBy((String)temp[38]);
-            }else{
+            amRecordAndDesc.setProcess((String) temp[10]);
+            amRecordAndDesc.setRStatus((String) temp[11]);
+            amRecordAndDesc.setPassFail((String) temp[12]);
+            amRecordAndDesc.setInspBy((String) temp[13]);
+            amRecordAndDesc.setInspMtsn((temp[14] != null) ? ((BigDecimal) temp[14]).longValueExact() : null);
+            amRecordAndDesc.setAuditTypeRev((temp[15] != null) ? ((BigDecimal) temp[15]).longValueExact() : null);
+            amRecordAndDesc.setTotalPossible((BigDecimal) temp[16]);
+            amRecordAndDesc.setTotalScore((BigDecimal) temp[17]);
+            amRecordAndDesc.setTotalWeighted((BigDecimal) temp[18]);
+            amRecordAndDesc.setTotalPosWeighted((BigDecimal) temp[19]);
+            amRecordAndDesc.setPcntMaxWeighted((BigDecimal) temp[20]);
+            amRecordAndDesc.setTotalPassed((temp[21] != null) ? ((BigDecimal) temp[21]).longValueExact() : null);
+            amRecordAndDesc.setTotalFailed((temp[22] != null) ? ((BigDecimal) temp[22]).longValueExact() : null);
+            amRecordAndDesc.setPcntPassed((BigDecimal) temp[23]);
+            amRecordAndDesc.setAssignedTo((String) temp[24]);
+            amRecordAndDesc.setAttachmentGrp((temp[25] != null) ? ((BigDecimal) temp[25]).longValueExact() : null);
+            amRecordAndDesc.setToBeAudited((String) temp[26]);
+            amRecordAndDesc.setAssigneeNotified((String) temp[27]);
+            amRecordAndDesc.setAuditedNotified((String) temp[28]);
+            amRecordAndDesc.setNextEscDate((Date) temp[29]);
+            amRecordAndDesc.setLastEscLoginid((String) temp[30]);
+            amRecordAndDesc.setBusinessUnit((String) temp[31]);
+            amRecordAndDesc.setStartedBy((String) temp[32]);
+            amRecordAndDesc.setWhoModified((String) temp[33]);
+            amRecordAndDesc.setDateModified((Date) temp[34]);
+            amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : null);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : null);
+                amRecordAndDesc.setIsTextRevised((String) temp[37]);
+                amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
+            } else {
                 //MSSQL db has different column order than oracle db
-                amRecordAndDesc.setAuditPerformedBy((String)temp[36]);
-                amRecordAndDesc.setRevision((temp[37] != null)?((BigDecimal)temp[37]).longValueExact() : null);
-                amRecordAndDesc.setIsTextRevised((String)temp[38]);
+                amRecordAndDesc.setAuditPerformedBy((String) temp[36]);
+                amRecordAndDesc.setRevision((temp[37] != null) ? ((BigDecimal) temp[37]).longValueExact() : null);
+                amRecordAndDesc.setIsTextRevised((String) temp[38]);
             }
-            amRecordAndDesc.setProgramCode((String)temp[39]);
-            amRecordAndDesc.setCustomerNumber((String)temp[40]);
-            amRecordAndDesc.setSiteCode((String)temp[41]);
-            amRecordAndDesc.setObjCommentMtsn((temp[42] != null)?((BigDecimal)temp[42]).longValueExact() : null);
-            amRecordAndDesc.setFracasIdentifier((String)temp[43]);
-            amRecordAndDesc.setEscsn((temp[44] != null)?((BigDecimal)temp[44]).longValueExact() : null);
-            amRecordAndDesc.setSummary((String)temp[45]);
-            amRecordAndDesc.setScheduleComments((String)temp[46]);
-            amRecordAndDesc.setAuditApproved((String)temp[47]);
-            amRecordAndDesc.setWhoApproved((String)temp[48]);
-            amRecordAndDesc.setDateApproved((Date)temp[49]);
-            amRecordAndDesc.setVName((String)temp[51]);
-            amRecordAndDesc.setVOverall((BigDecimal)temp[52]);
-            amRecordAndDesc.setVOverall3((BigDecimal)temp[53]);
-            amRecordAndDesc.setVOverall6((BigDecimal)temp[54]);
-            amRecordAndDesc.setVOverall12((BigDecimal)temp[55]);
-            amRecordAndDesc.setVQuality((BigDecimal)temp[56]);
-            amRecordAndDesc.setVQuality3((BigDecimal)temp[57]);
-            amRecordAndDesc.setVQuality6((BigDecimal)temp[58]);
-            amRecordAndDesc.setVQuality12((BigDecimal)temp[59]);
-            amRecordAndDesc.setLocateCodeDesc((String)temp[60]);
-            amRecordAndDesc.setFactoryDesc((String)temp[61]);
-            amRecordAndDesc.setAdd1((String)temp[62]);
-            amRecordAndDesc.setContract((String)temp[63]);
-            amRecordAndDesc.setPriorityRating((String)temp[64]);
-            amRecordAndDesc.setAssignedToName((String)temp[65]);
-            amRecordAndDesc.setCompletedByName((String)temp[66]);
-            amRecordAndDesc.setAuditPerformedByName((String)temp[67]);
+            amRecordAndDesc.setProgramCode((String) temp[39]);
+            amRecordAndDesc.setCustomerNumber((String) temp[40]);
+            amRecordAndDesc.setSiteCode((String) temp[41]);
+            amRecordAndDesc.setObjCommentMtsn((temp[42] != null) ? ((BigDecimal) temp[42]).longValueExact() : null);
+            amRecordAndDesc.setFracasIdentifier((String) temp[43]);
+            amRecordAndDesc.setEscsn((temp[44] != null) ? ((BigDecimal) temp[44]).longValueExact() : null);
+            amRecordAndDesc.setSummary((String) temp[45]);
+            amRecordAndDesc.setScheduleComments((String) temp[46]);
+            amRecordAndDesc.setAuditApproved((String) temp[47]);
+            amRecordAndDesc.setWhoApproved((String) temp[48]);
+            amRecordAndDesc.setDateApproved((Date) temp[49]);
+            amRecordAndDesc.setVName((String) temp[51]);
+            amRecordAndDesc.setVOverall((BigDecimal) temp[52]);
+            amRecordAndDesc.setVOverall3((BigDecimal) temp[53]);
+            amRecordAndDesc.setVOverall6((BigDecimal) temp[54]);
+            amRecordAndDesc.setVOverall12((BigDecimal) temp[55]);
+            amRecordAndDesc.setVQuality((BigDecimal) temp[56]);
+            amRecordAndDesc.setVQuality3((BigDecimal) temp[57]);
+            amRecordAndDesc.setVQuality6((BigDecimal) temp[58]);
+            amRecordAndDesc.setVQuality12((BigDecimal) temp[59]);
+            amRecordAndDesc.setLocateCodeDesc((String) temp[60]);
+            amRecordAndDesc.setFactoryDesc((String) temp[61]);
+            amRecordAndDesc.setAdd1((String) temp[62]);
+            amRecordAndDesc.setContract((String) temp[63]);
+            amRecordAndDesc.setPriorityRating((String) temp[64]);
+            amRecordAndDesc.setAssignedToName((String) temp[65]);
+            amRecordAndDesc.setCompletedByName((String) temp[66]);
+            amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
+        } else {
+            logger.debug("Audit identification information fetched from database is null or empty.");
+        }
         return amRecordAndDesc;
     
     }

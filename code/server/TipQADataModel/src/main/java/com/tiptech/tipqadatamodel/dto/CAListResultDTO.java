@@ -32,6 +32,28 @@ public class CAListResultDTO {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date caDateReq;
      private Long caTypeRev;
+     private String caPn;
+     private long revision;
+     private String whoModified;
+     private Date dateModified;
+     private String caWhoResp;
+     
+    public long getRevision() {
+        return revision;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public String getCaWhoResp() {
+        return caWhoResp;
+    }
+     
      
     public Long getCasn() {
         return casn;
@@ -126,5 +148,29 @@ public class CAListResultDTO {
 
     public void setCaTypeRev(Long caTypeRev) {
         this.caTypeRev = caTypeRev;
+    }
+
+    public String getCaPn() {
+        return caPn;
+    }
+
+    public void setCaPn(String caPn) {
+        this.caPn = caPn;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public void setCaWhoResp(String caWhoResp) {
+        this.caWhoResp = caWhoResp;
     }
 }
