@@ -17,13 +17,10 @@ import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.lang.reflect.InvocationTargetException;
-import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
@@ -822,52 +819,6 @@ public class NonconformanceDAO extends BaseDAO {
         return (String)query.uniqueResult();    
     }
     
-    public List<NcSQMListDTO> getNcSQMList(String supplier, String businessUnit, List<String> ncTypes){
-        
-        StringBuilder sql = new StringBuilder(512);
-
-        sql.append("Select SITE_CODE, NCNUMBER, NC_TYPE, NC_STATUS, NC_PN, NC_DATE_CREAT, NC_DATE_CLS, NC_SUMMARY, NC_PO, NC_LN, NCSN, NC_TYPE_REV From (SELECT DISTINCT NONCONFORM.* \n" +
-                    " FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON  (NONCONFORM.NCSN=NCLINE_D.NCSN) \n" +
-                    " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT) \n" +
-                    " LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) \n" +
-                    " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) \n" +
-                    " WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )\n" +
-                    " and  (NONCONFORM.NC_TYPE in (:ncTypes))\n" +
-                    " and  (NONCONFORM.NC_SUPPLIER =  :supplier )\n" +
-                    " order by NONCONFORM.ncsn\n" +
-                    ") Where ROWNUM <=  9999");
-        
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("supplier", supplier);
-        query.setParameterList("ncTypes", ncTypes);
-        query.setParameter("businessUnit", businessUnit);
-        //query.setParameterList("caTypes", caTypes);// need to update 
-       
-        List<Object[]> queryResponse = query.list();
-        List<NcSQMListDTO> response = new ArrayList<>();
-        
-         for(Object item[] : queryResponse){
-            NcSQMListDTO ncRecord = new NcSQMListDTO();
-            ncRecord.setSiteCode((String)item[0]);
-            ncRecord.setNcNumber((String)item[1]);
-            ncRecord.setNcType((String)item[2]);
-            ncRecord.setNcStatus((String)item[3]);
-            ncRecord.setNcPartNumber((String)item[4]);
-            ncRecord.setNcDateCreated((Date)item[5]);
-            ncRecord.setNcDateClosed((Date)item[6]);
-            ncRecord.setNcSummary((String)item[7]);
-            ncRecord.setNcPo((String)item[8]);
-            ncRecord.setNcLn(((BigDecimal)item[9]).longValue());
-            long ncsn = ((BigDecimal)item[10]).longValue();
-            long typeRev = ((BigDecimal)item[11]).longValue();
-            ncRecord.setNcsn(ncsn);
-            ncRecord.setNcTypeRev(typeRev);
-            response.add(ncRecord);
-        }
-        return  response; 
-
-    }
 }
 
     

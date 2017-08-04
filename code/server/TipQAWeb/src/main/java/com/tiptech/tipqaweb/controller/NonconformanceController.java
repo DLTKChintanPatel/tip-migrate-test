@@ -12,6 +12,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
+import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
@@ -281,5 +284,18 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+     
+    @RequestMapping(value = "/nc/createOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req){
+        NcCreateAndUpdateRequestDTO response = null;
+        try {
+            response = nonconformanceService.createOrUpdateNc(req);
+        } catch (Exception e) {
+            response = new NcCreateAndUpdateRequestDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
 }
