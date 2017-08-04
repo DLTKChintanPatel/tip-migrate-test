@@ -15,6 +15,26 @@ class caListService {
         return this.dataService.getCAList(request).then(result => result.data);
     }
 
+    getCaTypeList() {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            businessUnit: userData.businessUnit
+        }
+        return this.dataService.getCaTypeList(request).then(result => result.data);
+    }
+
+    getCaData(data) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            supplier: userData.restrictSupplier,
+            businessUnit: userData.businessUnit,
+            casn: data.casn,
+            typeRev: data.typeRev,
+            caType : data.caType
+        }
+        return this.dataService.getCaRecord(request).then(result => result.data);
+    }
+
     getListGridColumns(lang){
          let columns = [
             {            
@@ -66,16 +86,30 @@ class caListService {
         return columns;
     }
 
-     getCaData(param) {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "supplier": userData.restrictSupplier,
-            "businessUnit": userData.businessUnit,
-            "casn": param.data.casn,
-            "typeRev": param.data.caTypeRev
-
-        }
-        return this.dataService.getCaRecord(request).then(result => result.data);
+    getCaTypeListGridColumns(lang){
+         let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'type',
+                caption: lang.CA_TYPE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'typeDesc',
+                caption: lang.CA_TYPE_DESCRIPTION
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'typeStyle',
+                caption: lang.TYPE_STYLE
+            },
+            {
+                alignment: 'center',
+                dataField: 'caTypeClass',
+                caption: lang.TYPE_CLASSIFICATION
+            } 
+        ];
+        return columns;
     }
 
       static factory(dataService) {

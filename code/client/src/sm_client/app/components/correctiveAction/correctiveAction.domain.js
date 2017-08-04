@@ -5,19 +5,17 @@ const AP = new WeakMap();
 class CorrectiveActionDomain {
     constructor(){
         AP.set(this,{});
-         this.caResults = [];
-         this.caRecords = [];
-        // this.auditListGridState = "";
-         this.caIdentificationTabParams = "";
-        // this.auditResultsTabParams = "";
+         this.caResults = {};
+         this.caRecords = {};
+    }
+
+    clear() {
+        AP.set(this, {});
+        this.setCAList({});
+        this.setCaRecord({});
     }
 
     dumpToLog(){
-        /*
-        angular.forEach(this.getTcData(), (value,key) => {
-            $log.info('ipDomain [',key,'] [',value,']');
-        });
-        */
         $log.info('apDomain ',AP.get(this));
     }
 
@@ -33,32 +31,13 @@ class CorrectiveActionDomain {
         this.caRecords = result;
     }
 
+    setCaType(caType) {
+        this.caRecords.caTypes = caType;
+    }
+
     getCaRecord(){
         return this.caRecords;
     }
-    // setAuditListState(state) {
-    //     this.auditListGridState = state;
-    // } 
-
-    // getAuditListState(){
-    //     return this.auditListGridState;
-    // }
-
-    // setAuditIdentificationParams(params) {
-    //     this.auditIdentificationTabParams = params;
-    // } 
-
-    // getAuditIdentificationParams(){
-    //     return this.auditIdentificationTabParams;
-    // }
-
-    // setAuditResultsParams(params) {
-    //     AP.set(this, params);
-    // } 
-
-    // getAuditResultsParams(){
-    //     return AP.get(this);
-    // }
 
     static factory () {
         return new CorrectiveActionDomain();
