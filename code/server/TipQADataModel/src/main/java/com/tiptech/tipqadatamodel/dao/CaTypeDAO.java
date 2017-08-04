@@ -36,10 +36,11 @@ public class CaTypeDAO {
         CaType caTypes = (CaType) ca.uniqueResult();   
         return caTypes;
     }
-    public List<CaType> getCaTypesForCa (List<String> caTypesToView){
+    public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("type", caTypesToView));
+        ca.add(Restrictions.in("type", caTypesToCreate));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
         List<CaType> CaTypesForCa = ca.list();   
         return CaTypesForCa;
     }
