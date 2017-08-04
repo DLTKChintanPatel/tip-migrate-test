@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -33,7 +32,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<GProcessCodes> caProcessCodes;
     private List<GDefectLocation> caDefectLocation;
     private List<GCaCode> caCode;
-    private  List<GCauseCodes> caCauseCodes;
+    private List<GCauseCodes> caCauseCodes;
     private List<CalineD> calineD;
     private List<CalineCaCo> calineCaCo;
     private List<CaTaskPlan> caTaskPlan;

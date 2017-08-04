@@ -71,7 +71,7 @@ public class CorrectiveActionController {
     public @ResponseBody CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req){
         CaTypesResponseDTO response = null;
         try {
-            response = correctiveActionService.getCaTypes(req);
+            response = correctiveActionService.getCaTypesToCreate(req);
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
             System.out.println(req.toString());

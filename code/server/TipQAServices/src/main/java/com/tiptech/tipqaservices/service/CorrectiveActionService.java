@@ -121,7 +121,7 @@ public class CorrectiveActionService {
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
-    private BusinessUnitDAO businessUnitDao;
+    private BusinessUnitService businessUnitService;
     
     @Autowired
     DateUtils dateUtils;
@@ -202,11 +202,7 @@ public class CorrectiveActionService {
     
     public CorrectiveActionResponseDTO getCorrectiveAction(CorrectiveActionRequestDTO request)throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
-        String parentBusinessUnit = gBusinessUnit.getParentBu();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-        businessUnitList.add(parentBusinessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         CaType caTypes = caTypeDAO.getCaTypes(businessUnitList, request.getTypeRev(), request.getCaType());
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
@@ -237,23 +233,21 @@ public class CorrectiveActionService {
         return response;
     }
     
-    public CaTypesResponseDTO getCaTypes (CaTypesRequestDTO request)throws Exception {       
+    public CaTypesResponseDTO getCaTypesToCreate(CaTypesRequestDTO request)throws Exception {       
         CaTypesResponseDTO response = new CaTypesResponseDTO();
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToView = allowDenyMap.get("CATypesView");
-        List<CaType> CaTypesForCa = caTypeDAO.getCaTypesForCa(caTypesToView);
         
-        response.setCaTypes(CaTypesForCa);
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList);
+        
+        response.setCaTypes(caTypes);
         return response;
     }
     
     public CaPartNumberResponseDTO getCaPartNumber (CaPartNumbertRequestDTO request)throws Exception {
         CaPartNumberResponseDTO response = new CaPartNumberResponseDTO();
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
-        String parentBusinessUnit = gBusinessUnit.getParentBu();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-        businessUnitList.add(parentBusinessUnit); 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GItemMaster> caParts = itemDAO.getCaParts(businessUnitList, request.getPartNumber());
          
         response.setCaParts(caParts);
@@ -281,6 +275,9 @@ public class CorrectiveActionService {
                 this.initializeOrUpdateCA(request, caRecord);
                 // Insert/update record into CORRECT/history table.
                 isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
+                if(isSuccess){
+                    response.setCaRecord(caRecord);
+                }
                 if(isSuccess && (request.isIsCaCreating())){ 
                     Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
                     this.updateActionHistory(caRecords, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
@@ -296,11 +293,7 @@ public class CorrectiveActionService {
     }
     
     private void initializeOrUpdateCA(CaCreateOrUpdateRequestDTO req, Correct caRecord) throws SQLException{
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
-        String parentBusinessUnit = gBusinessUnit.getParentBu();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
-        businessUnitList.add(parentBusinessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaType caType = caTypeDAO.getCaTypes(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
@@ -727,11 +720,7 @@ public class CorrectiveActionService {
 //        CaProcessRequestDTO response = new CaProcessRequestDTO();
         Correct correctObj = new Correct();
         correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
-        String parentBusinessUnit = gBusinessUnit.getParentBu();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(req.getBusinessUnit());
-        businessUnitList.add(parentBusinessUnit);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaType caTypeObj = caTypeDAO.getCaTypes(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
         Date date = null;
         String afterStatus = "";
