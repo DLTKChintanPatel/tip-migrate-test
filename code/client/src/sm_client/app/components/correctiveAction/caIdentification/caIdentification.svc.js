@@ -6,10 +6,11 @@ class caIdentificationService {
         this.dataService = dataService;
     }
 
+    saveCaIdentification(caIdntificationData) {
+        return this.dataService.saveCaIdentification(request).then(result => result.data);
+    }
 
-
-
-      static factory(dataService) {
+    static factory(dataService) {
         return new caIdentificationService(dataService);
     }
 }

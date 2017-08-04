@@ -7,6 +7,7 @@ import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
+import './sourceInspection/sourceInspection'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -19,6 +20,7 @@ export default angular.module('app.components', [
     'app.codemaintenance',
     'app.correctiveaction',
     'app.nonconformance',
+    'app.sourceinspection',
     'ui.bootstrap',
     error.name
     ])

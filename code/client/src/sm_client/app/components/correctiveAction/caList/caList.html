@@ -3,7 +3,32 @@
         <tipgrid gridcontainer="vm.caListGridContainer" gridconfig="vm.caListGridConfig" results="vm.caListGridData" gridcanedit="vm.caListgridCanEdit"></tipgrid>
         <div class="fixed-footer-button">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.CreateCA('app/correctiveaction/caidentification')">{{vm.vari[0].CREATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createCA()">{{vm.vari[0].CREATE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- CA Type Select -->
+<div class="modal" id="CaTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select a CA Type</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.caTypeListGridContainer" gridconfig="vm.caTypeListGridConfig" results="vm.caTypeListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">OK</button>
             </div>
         </div>
     </div>

@@ -1,0 +1,48 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.sourceinspection.sourcelist">{{vm.vari[0].SOURCE_INSPECTION}}</a>
+        </li>
+    </ul>
+</div>
+<span class="page-title"><i class="fa fa-search-plus"></i></span>
+<h3 class="page-title">Source Inspection
+    <span id="headerAuditType" class="blue-text"></span>
+    <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
+    <div class="header-menu detail-wrapper collapse">
+        <p>{{vm.vari[0].STATUS}}<span id="headerStatus" class="blue-text"></span></p>
+        <p>{{vm.vari[0].REVISED_BY}}<span id="headerRevisedBy" class="blue-text"></span></p>
+        <p>{{vm.vari[0].DATE_REVISED}}<span id="headerDateRevised" class="blue-text"></span></p>
+        <p>{{vm.vari[0].ASSIGNED_TO}} <span id="headerAssignedTo" class="blue-text"></span></p>
+        <p>{{vm.vari[0].BUSINESS_UNIT}} <span id="headerBusinessUnit" class="blue-text"></span></p>
+    </div>
+</h3>
+<div class="audit-process-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active">
+            <!--<li id="auditList" role="presentation">-->
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.sourceinspection.sourcelist"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].LIST}}
+                    
+                </a>
+        </li>
+        <li id="auditIdentification" role="presentation" ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" style="width:180px;" ui-sref="app.sourceinspection.sourceidentification"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].IDENTIFICATION}}
+                </a>
+        </li>
+        <li id="auditResults" role="presentation" ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.sourceinspection.sourceresults"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].RESULTS}}
+                </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>

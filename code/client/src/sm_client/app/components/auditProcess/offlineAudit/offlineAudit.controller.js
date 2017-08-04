@@ -191,6 +191,7 @@ class OfflineAuditController extends AuditProcessController {
                             auditTypeCode: getIdentification.result.amRecord.auditType,
                             lockRecord: false
                         }
+                        if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
                         _this.offlineAuditService.getAuditIdentificationData(request)
                             .then(data => {
                                 $log.info('Received: ', data);
@@ -215,6 +216,7 @@ class OfflineAuditController extends AuditProcessController {
                                     }
                                 }
                             });
+                        }
 
                     }
             }
