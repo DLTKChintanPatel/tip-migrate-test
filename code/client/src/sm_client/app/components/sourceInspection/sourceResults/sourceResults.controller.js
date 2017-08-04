@@ -12,10 +12,40 @@ class SourceResultsController extends SourceInspectionController {
         this.fromState = $stateParams.fromState;
         this.sourceResultsService = sourceResultsService;
         this.sourceResultsGridContainer = 'sourceResultsGridContainer';
-        //this.sourceResultsGridConfig = this.listGetGridConfig();
+        this.sourceResultsGridConfig = this.listGridConfig();
         this.ssourceResultsgridCanEdit = this.gridCanEdit;
     }
 
+    
+    listGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.sourceResultsService.getListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': 'vm.gridcanedit', 
+            'editing.allowAdding': 'vm.gridcanedit', 
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);         
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);            
+        }
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);            
+        }
+        return gridConfig;   
+    }
 
 }
 
