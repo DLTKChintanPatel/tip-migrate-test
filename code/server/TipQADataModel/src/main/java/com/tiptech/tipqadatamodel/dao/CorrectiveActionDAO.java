@@ -231,6 +231,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(caRecord.getCasn() == 0){
             zNextIdNonconform = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");   
             caRecord.setCasn(zNextIdNonconform.getNextId());
+            String caNumber = caRecord.getCaType() + getPaddedCasn(caRecord.getCasn());
+            caRecord.setCanumber(caNumber);
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -475,5 +477,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         return isSuccess;
     }
     
-    
+      private String getPaddedCasn(long aCasn) {
+        String casn = String.valueOf(aCasn);
+        String paddedCasn = "00000000".substring(casn.length()) + casn;
+        return paddedCasn;
+    }
 }

@@ -587,6 +587,9 @@ CA_TYPE_DESCRIPTION = Description
 TYPE_CLASSIFICATION = Type Classification
 TYPE_STYLE = Type Style
 
+#caIdentification.html
+PART_NOT_FOUND = PO number and PO line combination is invalid.
+
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From

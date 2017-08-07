@@ -51,7 +51,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
+import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
@@ -65,6 +65,7 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
+import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveTaskPlanDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -303,15 +304,14 @@ public class CorrectiveActionService {
         return response;
     }
     
-    
-    
-    
-    public CaPartNumberResponseDTO getCaPartNumber (CaPartNumbertRequestDTO request)throws Exception {
-        CaPartNumberResponseDTO response = new CaPartNumberResponseDTO();
+    public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GItemMaster> caParts = itemDAO.getCaParts(businessUnitList, request.getPartNumber());
-         
-        response.setCaParts(caParts);
+        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum());
+        if(response == null){
+            response = new PartNumberResponseDTO();
+            response.setMessage("PART_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
+        }
         return response;
     }
     
@@ -320,7 +320,7 @@ public class CorrectiveActionService {
         //CaCreateOrUpdateRequestDTO req = new CaCreateOrUpdateRequestDTO();
         boolean isSuccess = false;
 
-        if(!StringHelper.isNullorEmpty(request.getCaType()) && !StringHelper.isNullorEmpty(request.getCaRev()) && !StringHelper.isNullorEmpty(request.getCaSupplier())){
+        if(!StringHelper.isNullorEmpty(request.getCaType()) && request.getTypeRev() != 0 && !StringHelper.isNullorEmpty(request.getCaSupplier())){
             Correct caRecord = null;
             if(request.isIsCaUpdating()){
                 caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
@@ -358,10 +358,7 @@ public class CorrectiveActionService {
         CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());  
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
-            String caNumber = req.getCaType() + getPaddedCasn(req.getCasn());
-            caRecord.setCanumber(caNumber);
             caRecord.setCaWhoResp(req.getLoginId());
-            caRecord.setCaPn("0");
             caRecord.setCaDateCreat(dateUtils.getCurrentDBDate());
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
@@ -369,8 +366,8 @@ public class CorrectiveActionService {
             
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
-            Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit());
-            caRecord.setNextEscDate(nextEscDate);
+                Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit());
+                caRecord.setNextEscDate(nextEscDate);
             }
             caRecord.setBusinessUnit(req.getBusinessUnit());
             caRecord.setIsFollowupTextRevised("F");
@@ -385,7 +382,11 @@ public class CorrectiveActionService {
             caRecord.setIsEffectTextRevised("F");
             caRecord.setIsEffectAttachmentRevised("F");
             caRecord.setPcaEffectivityVerified("F");
-            caRecord.setCaRev(req.getCaRev());
+            caRecord.setCaRev("A");
+            caRecord.setCaLn(null);
+            caRecord.setFollowupMtsn(new Long(0)); 
+            caRecord.setApprovalMtsn(new Long(0)); 
+            caRecord.setEffectMtsn(new Long(0));
             caRecord.setEscsn(Long.parseLong("1"));
             caRecord.setFirstPassYield("U");
             caRecord.setAttachGrpFlw(0);
@@ -449,12 +450,6 @@ public class CorrectiveActionService {
         List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
         GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
         return (Date) calanderDate.getCalendarDate();
-    }
-    
-    private String getPaddedCasn(long aCasn) {
-        String casn = String.valueOf(aCasn);
-        String paddedCasn = "00000000".substring(casn.length()) + casn;
-        return paddedCasn;
     }
     
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception{

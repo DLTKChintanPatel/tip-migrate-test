@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.CaPartNumbertRequestDTO;
+import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
@@ -116,12 +117,12 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/validateAndGetPart", method = RequestMethod.PUT)
-    public @ResponseBody CaPartNumberResponseDTO getCaPartNumber(@RequestBody CaPartNumbertRequestDTO req){
-        CaPartNumberResponseDTO response = null;
+    public @ResponseBody PartNumberResponseDTO getCaPartNumber(@RequestBody PartNumberRequestDTO req){
+        PartNumberResponseDTO response = null;
         try {
-            response = correctiveActionService.getCaPartNumber(req);
+            response = correctiveActionService.getPartNumber(req);
         } catch (Exception e) {
-            response = new CaPartNumberResponseDTO();
+            response = new PartNumberResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
