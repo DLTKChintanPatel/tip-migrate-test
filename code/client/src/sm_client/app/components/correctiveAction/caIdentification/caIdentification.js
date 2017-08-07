@@ -21,7 +21,10 @@ let caIdentification = angular.module('caIdentification', [
         $stateProvider
             .state('app.correctiveaction.caidentification', {
                 url: '/caidentification',
-                template: '<caidentification></caidentification>'
+                template: '<caidentification></caidentification>',
+                params: { 
+                    caType : null   //Used on create of new CA
+                },
             });
     })
 .directive('caidentification', caIdentificationComponent)

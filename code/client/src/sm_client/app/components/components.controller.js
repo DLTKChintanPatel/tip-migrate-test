@@ -275,6 +275,21 @@ class ComponentController {
         return this.lookUpMap;
 	}
 
+    /** Create ui layout string to store into database */
+    generateUiLayoutString(allSections) {
+        let uiLayout = {};
+        for(let j = 0 ; j < allSections.length; j++){
+            uiLayout[allSections[j]] =  this.getViewWithoutDataSources(allSections[j]);
+        }
+        // let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        // let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        // let standardView = this.getViewWithoutDataSources(this.standardView);
+        // let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        // let uiLayout = {criticalView: criticalView, quantityView: quantityView, standardView: standardView, adminDrawerView: adminDrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        return uiLayoutString;
+    }
     /*
     * loadUILayout and saveUILayout load and save non-grid tipqaUI html field components - critical, standard, and adminDrawer for a particular screen, type, and BU.
     * If these two methods get more complex than a few lines, please refactor into their own service.
@@ -318,6 +333,12 @@ class ComponentController {
                 }
                 if (element.attachmentSaveEventName) {
                     element.attachmentSaveEvent = (attachmentGrp) => {this[element.attachmentSaveEventName](attachmentGrp)};
+                }
+                if (element.ngChangeEventName) {
+                    element.ngChangeEvent = () => {this[element.ngChangeEventName]()};
+                }
+                if (element.ngBlurEventName) {
+                    element.ngBlurEvent = () => {this[element.ngBlurEventName]()};
                 }
             });
         }

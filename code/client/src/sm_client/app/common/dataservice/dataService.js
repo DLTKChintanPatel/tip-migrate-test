@@ -1069,17 +1069,39 @@ class DataService {
         return this.doPut('memo', params)
     }
 
+    //Corrective Action
     getCAList(params){
         return this.doPut('ca/list', params);
     }
 
-    getSIList(params){
+	getCaTypeList(params){
+        return this.doPut('ca/getCaTypes', params);
+    }    getSIList(params){
         return this.doPut('si/list', params);
     }
 
     getCaRecord(params){
         return this.doPut('ca/get', params);
     }
+
+    getNcList(params){
+        return this.doPut('nc/list', params);
+    }
+
+    getNcRecord(params){
+        return this.doPut('nc/get', params);
+    }
+
+
+    saveCaIdentification(params){
+        return this.doPut('ca/createOrUpdate', params);
+    }
+
+    validatePO(params){
+        return this.doPut('ca/validateAndGetPart', params);
+    }
+
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

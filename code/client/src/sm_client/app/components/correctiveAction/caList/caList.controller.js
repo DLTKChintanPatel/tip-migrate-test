@@ -12,49 +12,62 @@ class CaListController extends CorrectiveActionController {
         this.fromState = $stateParams.fromState;
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
-        this.caListGridConfig = this.listGetGridConfig();
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
+        this.caListGridConfig = this.getListGridConfig();
         this.caListgridCanEdit = this.gridCanEdit;
 
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
         }else{
             this.loadCAListGrid();
-    }
-    
+        }
 }
     
-  listGetGridConfig(){
+  getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.caListService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
-}
+        }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowDeleting': false, 
+            'editing.allowAdding': false, 
         }
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.caListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.caRowData = e.component.getSelectedRowsData(0)[0];
+                if(this.caRowData){
+                    let defer = this.getCA(this.caRowData);
+                    defer.then(data => {
+                        if (!data.message) {
+                            this.domain.setCaRecord(data);
+                        }
+                    });
+                }
+            }         
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);           
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.caListData = this.caListService.getCaData(e)
-            .then(data => {
+            let defer = this.getCA(e.data);
+            defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                if (data.message) {                    
+                    this.$state.go('error', { data: data.message }); 
+                }else{
+                    if(data){
+                        this.domain.setCaRecord(data);
+                        this.navigateToIdentificationTab();
+                    }
                 }
-                this.caListData = data;
-                if(this.caListData){
-                    this.domain.setCaRecord(this.caListData);
-                    this.navigateToIdentificationTab(e.data);
-                }
-                $log.info('RESULTS: ', this.caListData);
             });
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -66,23 +79,67 @@ class CaListController extends CorrectiveActionController {
         return gridConfig;   
     }
 
+    getCaTypeListGrid() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.caListService.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.caTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }         
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        return gridConfig;
+    }
+
      loadCAListGrid() {
         this.caListGridData = this.caListService.getCAListData()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
-                }
-                this.caListGridData = data.caresponseDTO;
-                if(this.caListGridData){
+                }else{
+                    this.caListGridData = data.caresponseDTO;
                     this.domain.setCAList(this.caListGridData);
                 }
-                $log.info('RESULTS: ', this.caListGridData);
             });
     }
 
-    CreateCA(path){
-        this.location.path( path );   
+    //**Get all the data to process CA and store into domain for use in another tabs*/
+    getCA(rowData){
+        return this.caListService.getCaData(rowData); 
+    }
+
+    createCA(){
+        //Clear domain data
+        this.caTypeListGridConfig = this.getCaTypeListGrid();
+        this.caListService.getCaTypeList()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.caTypeListGridData = data.caTypes;
+                    // this.domain.setCAList(this.caListGridData);
+                }
+            });
+        angular.element('#CaTypeSelect').modal('show');
+        // this.domain.setCaRecord([]);
+        // this.navigateToIdentificationTab();  
     };
 
     navigateToIdentificationTab(rowData) {
@@ -90,6 +147,20 @@ class CaListController extends CorrectiveActionController {
         $log.info('navigateToCaIdentification', params);
         //TODO super.setHeaderInfo(rowData.caDateCreat, rowData.caDateReq, rowData.caStatus, rowData.caSummary, rowData.caType, rowData.caTypeRev, rowData.canumber,rowData.casn, this.dataService.getUser().getUserData().businessUnit);
         this.navigateToIdentification(params);
+    }
+
+    caTypeSelectOKClick() {
+        $log.info('Submit CA type');
+        let dataGrid = getGridInstance(this.caTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        angular.element('#CaTypeSelect').modal('hide');
+        if(selectedRows.length > 0){
+            let caType = selectedRows[0];
+            this.domain.clear();
+            this.domain.setCaType(caType);
+
+            this.navigateToIdentification();
+        }
     }
 }
 

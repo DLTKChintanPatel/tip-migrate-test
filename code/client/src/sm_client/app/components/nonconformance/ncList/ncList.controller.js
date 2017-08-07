@@ -1,219 +1,96 @@
 'use strict';
 import $log from 'hlog';
-import NonConformanceController from '../nonconformance.controller';
+import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import lodash from 'lodash';
-const REST = new WeakMap();
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
-class NcListController extends NonConformanceController {
-    constructor(dataService, ncListService, $state, $q, ncdomain, $scope) {
-        super('ncList', dataService, $state, $q, $scope);
-
-        REST.set(this, dataService); 
+class NcListController extends NonconformanceController {
+    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
+        super('ncList', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
+        
+        this.location =  $location;
+        this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
-        this.dataservice = dataService;
-        this.domain = ncdomain;
-        this.domain.clear();
-        this.gridContainer = 'gridContainer';
-        this.results = null;
-        this.gridInstance = null;
-        this.selectedPartNumber = null;
-        this.selectedDescription = null;
-        this.gridConfig = null;
-        this.flag = false;
-        this.isDisabledCreateNonconformance = true;
-        this.unallocatedSerialNumbers = null;
-        this.atRework = null;
-        this.isSerailized = super.getUser().getIsSerialized();
-        this.navigateBasedOnStatus = (nonconformanceListDto) => {
-            var status = nonconformanceListDto.ncStatus.toLowerCase();
-            switch (status) {
-                case 'new':
-                    this.navigateToCreate(null, nonconformanceListDto, null, null);
-                    break;
-                case 'wcl':
-                    this.navigateToClosure(nonconformanceListDto, null);
-                    break;
-                case 'wd':
-                    if (nonconformanceListDto.activateDispositionManager == 'T') {
-                        this.navigateToDispositionManager(nonconformanceListDto, null, false, null, null);
-                    } else{
-                        $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
-                    }
-                    break;     
-                case 'cls':
-                    this.navigateToClosure(nonconformanceListDto, null);
-                    break;
-                default:
-                    $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the nonconformance has no associated business rules for navigation");
-                    break;
-            }
-        };
+        this.ncListGridContainer = 'ncListGridContainer';
+        this.ncListGridConfig = this.listGetGridConfig();
+        this.ncListgridCanEdit = this.gridCanEdit;
 
-        this.vari;
-        var self = this;
-        $scope.$parent.$on('UPDATE_LANG',function(event,arg){
-            self.vari = self.dataService.returnLanguage();
-        }); 
-        this.activate();
-    }
+        if(this.domain.getNcList().length > 0){
+            this.ncListGridData = this.domain.getNcList();
+        }else{
+            this.loadCAListGrid();
+        }
     
-    activate() {
-        super.activate();
-        this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['bindingOptions'] = {       //Set uncommon properties in Grid Config
-                dataSource: 'vm.results'
-            };
-        this.gridConfig['columns'] = [
-                {
-                    alignment: 'center',
-                    dataField: 'sn',
-                    caption: 'Serial Number',
-                    visible: this.isSerailized
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncnumber',
-                    caption: 'NC Number'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncStatus',
-                    caption: 'Status'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncQtyNc',
-                    caption: 'Quantity'
-                }, {                    
-                    alignment: 'center',
-                    dataField: 'stepOrder',
-                    caption: 'Operation'
-                }, {
-                    alignment: 'center',
-                    dataField: 'operationCode',
-                    caption: 'Operation Code'
-                }, {
-                    alignment: 'center',
-                    dataField: 'subStepOrder',
-                    caption: 'Sub Step Order'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCreat',
-                    dataType: 'string',
-                    caption: 'Date Started'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncInspector',
-                    caption: 'Started By'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncDateCls',
-                    dataType: 'string',
-                    caption: 'Date Completed'
-                }, {
-                    alignment: 'center',
-                    dataField: 'ncWhoResp',
-                    caption: 'Assigned To'
-                }
-            ];
-        this.gridConfig['onRowClick'] = (e) => {
-            this.navigateBasedOnStatus(e.data);
-        }, 
-        this.gridConfig['onContentReady'] = (e) => {
-            e.component.selectRowsByIndexes(0);
-            var selectedRowKey = e.component.getKeyByRowIndex(0);
-            $log.info('Selected row keys are : ', selectedRowKey);
-            }
-        this.gridConfig['onRowClick'] = (e) => {
-            this.navigateBasedOnStatus(e.data);
+}
+    
+  listGetGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncListService.getListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+}
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': 'vm.gridcanedit', 
+            'editing.allowAdding': 'vm.gridcanedit', 
         }
-        this.gridConfig['onInitialized'] = (e) => {
-            $log.info('Setting gridInstance to ', e.component);
-            this.gridInstance = e.component;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);         
         }
-        this.gridConfig['onSelectionChanged'] = (selectedItems) => {
-            // currently the rowclick is doing nav
-            var data = selectedItems.selectedRowsData[0];
-            this.selectedPartNumber = data.ncPn;
-            this.selectedDescription = data.partDesc;
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
         }
-        this.gridConfig['onCellPrepared'] = (e) => {
-           //JPC 3/9/16 ID#31952 Add NC Summary tool tip 
-            e.cellElement.mousemove( () => {
-                if (e.rowType == 'data') {
-                    let tooltip = e.data.ncSummary;
-                    e.cellElement.attr('title', tooltip );
-                }
-            })
-        }
-		this.gridConfig['stateStoring'] = {
-                enabled: true,
-                savingTimeout: 5000,
-                type: 'custom',
-                customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'nclist');
-                },
-                customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'nclist',e);
-                }
-            },
-        this.getGridAndData();       
-
-    }
-
-    getGridAndData() { 
-        return this.ncListService.getData()
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.ncListData = this.ncListService.getNcData(e)
             .then(data => {
-                $log.info('Received: ', data);
-                // filter out all status that aren't new, wcl or cls
-                if (data.nonconformanceList) {
-                    $log.info('data.nonconformanceList length before filtering', data.nonconformanceList.length);
-                } else {
-                    $log.warn('data.nonconformanceList is null');
-                }
+                $log.info('Received Selected Row Data: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }
-                //Server does the filter now.  Server is also querying without using Operation code if atRework = Y.
-                // // filter the results from the server based on ncstatus
-                this.atRework = this.dataservice.getUser().getAtRework().toLowerCase();
-                this.results = data.nonconformanceList;
-                $log.info('RESULTS: ', this.results);
-
-                // Rework Operation.  Y
-                //      Indicates nonconformance is being launched from the rework 0997 Operation
-                //      The Operation code is ignored
-                //      Create NC Button is disabled
-                //      display NCs from any Operation at a status of WCL.
-                // Rework Operation.  N
-                //      Not a rework.  Normal display or create functionality.
-
-                if (this.atRework === 'y') {  //mob 3/29/16 # 31271: Removed the serial number already allocated condition.
-                    $log.info("atRework is 'y' so create nc is not allowed");
-                    // button is disabled
-                    this.isDisabledCreateNonconformance = true;
-                } else {
-                    // button is enabled
-                    this.isDisabledCreateNonconformance = false;
+                this.ncListData = data;
+                if(this.ncListData){
+                    this.domain.setNcRecord(this.ncListData);
+                    // this.navigateToIdentificationTab(e.data);
                 }
-                this.vari = REST.get(this).returnLanguage();
-                // console.log(this.vari);
+                $log.info('RESULTS: ', this.ncListData);
+            });
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);            
+        }
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);            
+        }
+        return gridConfig;   
+    }
+
+     loadCAListGrid() {
+        this.ncListGridData = this.ncListService.getNcListData()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.ncListGridData = data.ncList;
+                if(this.caListGridData){
+                    this.domain.setNcList(this.ncListGridData);
+                }
+                $log.info('RESULTS: ', this.ncListGridData);
             });
     }
 
-    clickCreateNonconformance() {
-        if (this.isDisabledCreateNonconformance) {
-            $log.info('isDisabledCreateNonconformance');
-        } else {
-            $log.info('not isDisabledCreateNonconformance');            
-            this.NavToCreateNC(this.isSerailized, this.unallocatedSerialNumbers);
-        }
-    }
-    NavToCreateNC(serialized, serialnumbersHost) {
-        if (serialized) {
-            this.navigateToSerialNumbersAssign(serialnumbersHost); //User picks serial numbers.
-        } else { 
-            this.navigateToQtySelect(); 
-        }                            
-    }    
+//     CreateCA(path){
+//         this.location.path( path );   
+//     };
+
+//     navigateToIdentificationTab(rowData) {
+//         var params = {auditDTO: rowData, fromState: this.fromState};
+//         $log.info('navigateToCaIdentification', params);
+//         //TODO super.setHeaderInfo(rowData.caDateCreat, rowData.caDateReq, rowData.caStatus, rowData.caSummary, rowData.caType, rowData.caTypeRev, rowData.canumber,rowData.casn, this.dataService.getUser().getUserData().businessUnit);
+//         this.navigateToIdentification(params);
+//     }
 }
 
 export default NcListController;
