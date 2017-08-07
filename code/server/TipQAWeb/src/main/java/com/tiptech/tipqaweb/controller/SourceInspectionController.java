@@ -1,0 +1,47 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.SiListRequestDTO;
+import com.tiptech.tipqaservices.dto.SiListResponseDTO;
+import com.tiptech.tipqaservices.service.SourceInspectionService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author Anand
+ */
+
+@RestController(value = "SourceInspectionController")
+public class SourceInspectionController {
+    
+    @Autowired
+    private SourceInspectionService sourceInspectionService;
+    
+    final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
+    
+     @RequestMapping(value = "/si/list", method = RequestMethod.PUT)
+    public @ResponseBody SiListResponseDTO getSiList(@RequestBody SiListRequestDTO req){
+        SiListResponseDTO response = null;
+        try {
+            response = sourceInspectionService.getSiList(req);
+        } catch (Exception e) {
+            response = new SiListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+}

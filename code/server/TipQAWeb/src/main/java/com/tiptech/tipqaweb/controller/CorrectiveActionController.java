@@ -31,11 +31,12 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
-import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.ArrayList;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 
 /**
@@ -44,6 +45,8 @@ import java.util.ArrayList;
  */
 @RestController(value = "CorrectiveActionController")
 public class CorrectiveActionController {
+    
+    final static Logger logger = LogManager.getLogger(CorrectiveActionController.class);
     
     @Autowired
     private CorrectiveActionService correctiveActionService;
