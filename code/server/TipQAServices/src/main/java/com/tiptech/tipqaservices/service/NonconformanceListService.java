@@ -2,11 +2,16 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
+import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
+import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -20,6 +25,9 @@ public class NonconformanceListService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         String atRework = request.getAtRework();
@@ -77,5 +85,44 @@ public class NonconformanceListService {
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
         response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnit, masterBusinessUnit));
         return response;
+    }
+    
+    public NcSQMListResponseDTO getListNc(NcSQMListRequestDTO request) {
+       NcSQMListResponseDTO response = new NcSQMListResponseDTO();
+       Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+       List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+       List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
+       List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(request.getSupplier(), request.getBusinessUnit(), ncTypesToView);
+       List<NcSQMListDTO> ncRecords = new ArrayList<>();
+
+       //Filtering with export license
+       for(NcSQMListDTO ncRecord : tempNcRecords){
+           if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
+               ncRecords.add(ncRecord);
+           }
+       }
+
+       HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
+
+       //NcTypes which are available to view and/or edit
+       for(String key: ncTypesToView){
+           ncTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+       }
+
+       //Keep NcTypes which are available to view only(not available for edit)
+       for(String key: ncTypesToEdit){
+           ncTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+       }
+
+       //Mark flag in read only CAs.
+       for(NcSQMListDTO ncRecord : ncRecords){
+           if (ncTypesAvailableToViewOnly.containsKey(ncRecord.getNcType())) {
+               ncRecord.setIsNcViewOnly(Boolean.TRUE); 
+           }else{
+               ncRecord.setIsNcViewOnly(Boolean.FALSE);
+           }
+       }
+       response.setNcList(ncRecords); 
+       return response;
     }
 }

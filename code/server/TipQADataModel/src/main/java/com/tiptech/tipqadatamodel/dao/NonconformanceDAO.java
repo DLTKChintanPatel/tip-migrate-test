@@ -818,6 +818,7 @@ public class NonconformanceDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         return (String)query.uniqueResult();    
     }
+    
 }
 
     
