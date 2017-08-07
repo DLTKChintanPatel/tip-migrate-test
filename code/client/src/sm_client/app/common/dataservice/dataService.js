@@ -1073,6 +1073,10 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
+    getSIList(params){
+        return this.doPut('si/list', params);
+    }
+
     getCaRecord(params){
         return this.doPut('ca/get', params);
     }
