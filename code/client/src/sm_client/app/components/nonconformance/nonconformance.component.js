@@ -1,12 +1,15 @@
 'use strict';
 import template from './nonconformance.html!text';
-import controller from './nonconformance.controller';
+import controller from './nonconformanceState.controller';
 
 let nonconformanceComponent = function(){
 	return {
 		template,
+		controller,
 		restrict: 'E',
-		scope: {}
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
 	};
 };
 

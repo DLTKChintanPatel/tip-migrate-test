@@ -1,108 +1,69 @@
-﻿
+'use strict';
 import $log from 'hlog';
 
 const NC = new WeakMap();
-
 class NonconformanceDomain {
-    constructor() {
-        NC.set(this, {});
-    }
-    clear() {
-        this.setNcCreateObj(null);
-        this.setNonconformCloseResponseDto(null);
-        this.setNonconformanceListDto(null);
-        this.setFromWOStatus(false);  //mob 7/14/16 #32597
-        this.setDispositionManagerResponseDto(null);
+    constructor(){
+        NC.set(this,{});
+         this.ncResults = [];
+         this.ncRecords = [];
+        // this.auditListGridState = "";
+         this.ncIdentificationTabParams = "";
+        // this.auditResultsTabParams = "";
     }
 
-    addNcData(ndData) {
-        NC.set(this, angular.merge(NC.get(this), ndData));
-        this.dumpToLog();
-    }
-    getNcData() {
-        return NC.get(this);
-    }
-
-    get ncCreateObj() {
-        let val = this.getNcData()['ncCreateObj'];
-        if (!val) {
-            this.addNcData({ ncCreateObj: null });
-            val = this.getNcData()['ncCreateObj'];
-        }
-        return val;
-    }
-    setNcCreateObj(dto) {
-        this.addNcData({ ncCreateObj: null });
-        this.addNcData({ ncCreateObj: dto });
-        $log.info('ncDomain::ncCreateObj', dto);
+    dumpToLog(){
+        /*
+        angular.forEach(this.getTcData(), (value,key) => {
+            $log.info('ipDomain [',key,'] [',value,']');
+        });
+        */
+        $log.info('ncDomain ',NC.get(this));
     }
 
-    get nonconformCloseResponseDto() {
-        let val = this.getNcData()['nonconformCloseResponseDto'];
-        if (!val) {
-            this.addNcData({ nonconformCloseResponseDto: null });
-            val = this.getNcData()['nonconformCloseResponseDto'];
-        }
-        return val;
-    }
-    setNonconformCloseResponseDto(dto) {
-        this.addNcData({ nonconformCloseResponseDto: null });
-        this.addNcData({ nonconformCloseResponseDto: dto });
-        $log.info('ncDomain::setNonconformCloseResponseDto', dto);
+    setNcList(ncList) {
+        this.ncResults = ncList;
+    } 
+
+    getNcList(){
+        return this.ncResults;
     }
 
-    get nonconformanceListDto() {
-        let val = this.getNcData()['nonconformanceListDto'];
-        if (!val) {
-            this.addNcData({ nonconformanceListDto: null });
-            val = this.getNcData()['nonconformanceListDto'];
-        }
-        return val;
+    setNcRecord(result){
+        this.ncRecords = result;
     }
 
-    setNonconformanceListDto(dto) {
-        this.addNcData({ nonconformanceListDto: null });
-        this.addNcData({ nonconformanceListDto: dto });
-        $log.info('ncDomain::nonconformanceListDto', dto);
+    getNcRecord(){
+        return this.ncRecords;
     }
 
-    //mob 7/14/16 #32597
-    get fromWOStatus() {
-        let val = this.getNcData()['fromWOStatus'];
-        if (!val) {
-            this.addNcData({ fromWOStatus: false });
-            val = this.getNcData()['fromWOStatus'];
-        }
-        return val;
-    }
-    
-    //mob 7/14/16 #32597
-    setFromWOStatus(woStatus) {
-        this.addNcData({ fromWOStatus: false });
-        this.addNcData({ fromWOStatus: woStatus });
-        $log.info('ncDomain::fromWOStatus', woStatus);
-    }
-    
-    get dispositionManagerResponseDto() {
-        let val = this.getNcData()['dispositionManagerResponseDto'];
-        if (!val) {
-            this.addNcData({ dispositionManagerResponseDto: null });
-            val = this.getNcData()['dispositionManagerResponseDto'];
-        }
-        return val;
-    }
-    setDispositionManagerResponseDto(dto) {
-        this.addNcData({ dispositionManagerResponseDto: null });
-        this.addNcData({ dispositionManagerResponseDto: dto });
-        $log.info('ncDomain::setDispositionManagerResponseDto', dto);
-    }
+    // setAuditListState(state) {
+    //     this.auditListGridState = state;
+    // } 
 
-    dumpToLog() {
-        $log.info('ncDomain', NC.get(this));
-    }
+    // getAuditListState(){
+    //     return this.auditListGridState;
+    // }
+
+    // setAuditIdentificationParams(params) {
+    //     this.auditIdentificationTabParams = params;
+    // } 
+
+    // getAuditIdentificationParams(){
+    //     return this.auditIdentificationTabParams;
+    // }
+
+    // setAuditResultsParams(params) {
+    //     AP.set(this, params);
+    // } 
+
+    // getAuditResultsParams(){
+    //     return AP.get(this);
+    // }
+
     static factory () {
         return new NonconformanceDomain();
     }
 }
 
-export default NonconformanceDomain
+export default NonconformanceDomain;
