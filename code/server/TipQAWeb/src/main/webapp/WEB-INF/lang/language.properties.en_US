@@ -251,6 +251,12 @@ REWORK_OR_REPAIR = Rework/Repair
 #nclist.html 
 NONCONFORMANCE_STATUS = Nonconformance Status
 CREATE_NC = Create NC
+NC_NUMBER = NC Number
+NC_DATE_CLOSED = NC Date Closed
+NC_SUMMARY = NC Summary
+NC_PO = NC PO
+NC_PO_LN = NC PO Line
+
 
 
 #ncQtySelect.html
@@ -581,6 +587,15 @@ SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do y
 NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
 
 #CORRECTIVE ACTION
+#caList.html
+CA_TYPE = CA Type
+CA_TYPE_DESCRIPTION = Description
+TYPE_CLASSIFICATION = Type Classification
+TYPE_STYLE = Type Style
+
+#caIdentification.html
+PART_NOT_FOUND = PO number and PO line combination is invalid.
+
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From

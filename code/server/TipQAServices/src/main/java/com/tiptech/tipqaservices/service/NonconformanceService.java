@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -1527,5 +1528,34 @@ public class NonconformanceService {
              
         return response;
     }
-}
-                
+    
+    
+    public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO request){
+        NcCreateAndUpdateRequestDTO response = new NcCreateAndUpdateRequestDTO();
+        if(!StringHelper.isNullorEmpty(request.getNcType()) && !StringHelper.isNullorEmpty(request.getNcSupplier())){
+            Nonconform ncRecord = null;
+            if(request.isIsNcUpdating()){
+                ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(),request.getBusinessUnit());
+                if(ncRecord == null){
+                    response.setMessage("NONCONFORMANCE_NOT_FOUND");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
+            }else if(request.isIsNcCreating()){
+                ncRecord = new Nonconform(); 
+            }
+            if(StringHelper.isNullorEmpty(response.getMessage())){
+                BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
+//                this.initializeOrUpdateNc(request, ncRecord);
+                // Insert/update record into CORRECT/history table.
+//                isSuccess = nonconformanceDAO.updateNcRecord(ncRecord);
+                if(request.isIsNcCreating()){ 
+//                    this.updateNcHistory(ncRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
+                } 
+            }
+        }else{
+            response.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } 
+        return null;
+    }
+}            
