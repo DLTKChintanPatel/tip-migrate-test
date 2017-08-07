@@ -2,7 +2,15 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+	</div>
+</div>
+<div ng-if="vm.element.elementType == 'number'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+			<input type="number" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>
@@ -10,7 +18,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" style="height:107px" ng-readonly="vm.element.isReadOnly"></textarea>
+			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 </div>
@@ -83,8 +91,9 @@
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'date'" ng-show="vm.element.isVisible">
-	<div class="row form-inline">
+	<div class="row">
 		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
 			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
