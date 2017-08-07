@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -27,13 +28,13 @@ public class CaTypeDAO {
     @Autowired
     private SessionFactory sessionFactory;
      
-    public CaType getCaTypes (List<String> businessUnitList,long typeRev, String type ){
+    public CaTypeHist getCaType(List<String> businessUnitList,long typeRev, String type ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
+        Criteria ca = session.createCriteria(CaTypeHist.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("typeRev", typeRev));
         ca.add(Restrictions.eq("type", type));
-        CaType caTypes = (CaType) ca.uniqueResult();   
+        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();   
         return caTypes;
     }
     public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList){
