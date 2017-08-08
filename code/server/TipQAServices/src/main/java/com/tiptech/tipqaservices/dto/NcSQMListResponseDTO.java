@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import java.util.List;
 
@@ -14,6 +16,7 @@ import java.util.List;
  */
 public class NcSQMListResponseDTO extends NcBaseDTO{
     private List<NcSQMListDTO> ncList;
+    private NcPwadmin ncPwadmin;
 
     public List<NcSQMListDTO> getNcList() {
         return ncList;
@@ -21,6 +24,14 @@ public class NcSQMListResponseDTO extends NcBaseDTO{
 
     public void setNcList(List<NcSQMListDTO> ncList) {
         this.ncList = ncList;
+    }
+
+    public NcPwadmin getNcPwadmin() {
+        return ncPwadmin;
+    }
+
+    public void setNcPwadmin(NcPwadmin ncPwadmin) {
+        this.ncPwadmin = ncPwadmin;
     }
 
 }

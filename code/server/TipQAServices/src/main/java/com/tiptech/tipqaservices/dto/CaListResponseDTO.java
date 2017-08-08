@@ -16,8 +16,8 @@ import java.util.List;
  */
 public class CaListResponseDTO extends BaseDTO {
     
-    List<CAListResultDTO> correctiveActionResponseDTO;
-    CaPwadmin caPwadmin;
+    private List<CAListResultDTO> correctiveActionResponseDTO;
+    private CaPwadmin caPwadmin;
     
     public List<CAListResultDTO> getCAResponseDTO() {
         return correctiveActionResponseDTO;

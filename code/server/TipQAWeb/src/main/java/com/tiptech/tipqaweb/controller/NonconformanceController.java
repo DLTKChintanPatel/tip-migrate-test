@@ -12,11 +12,13 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
@@ -292,6 +294,33 @@ public class NonconformanceController {
             response = nonconformanceService.createOrUpdateNc(req);
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        try {
+            return nonconformanceService.getNcRecord(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
+    public @ResponseBody NcTypesResponseDTO getCaTypes(@RequestBody NcBaseDTO req){
+        NcTypesResponseDTO response = null;
+        try {
+            response = nonconformanceService.getNcTypesToCreate(req);
+        } catch (Exception e) {
+            response = new NcTypesResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

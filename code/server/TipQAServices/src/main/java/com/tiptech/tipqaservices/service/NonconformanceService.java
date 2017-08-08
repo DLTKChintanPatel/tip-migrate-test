@@ -52,9 +52,11 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
@@ -1535,7 +1537,6 @@ public class NonconformanceService {
     
     
     public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
-        NcCreateAndUpdateRequestDTO response = new NcCreateAndUpdateRequestDTO();
         Nonconform request = req.getNonconformance();
         if(!StringHelper.isNullorEmpty(request.getNcType()) && !StringHelper.isNullorEmpty(request.getNcSupplier())){
             Nonconform ncRecord = null;
@@ -1549,13 +1550,13 @@ public class NonconformanceService {
                 ncPkTemp = ncRecord.getNonconformPk();
                 request.setRevision(ncRecord.getRevision()+1);
                 if(ncRecord == null){
-                    response.setMessage("NONCONFORMANCE_NOT_FOUND");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    req.setMessage("NONCONFORMANCE_NOT_FOUND");
+                    req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 }
             }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform(); 
             }
-            if(StringHelper.isNullorEmpty(response.getMessage())){
+            if(StringHelper.isNullorEmpty(req.getMessage())){
                 BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
                 this.initializeOrUpdateNc(req, ncRecord);
                 if(ncPkTemp != 0){
@@ -1583,11 +1584,13 @@ public class NonconformanceService {
                             null, userInfo.getLoginId(), ncRecord.getBusinessUnit());
                     }
                 }
+                req.setNonconformance(ncRecord);
             }
         }else{
-            response.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            req.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
+        
         return null;
     }
     
@@ -1626,5 +1629,49 @@ public class NonconformanceService {
             ncRecord.setWhoModified(request.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
+    }
+    
+    public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
+        NonconformanceDTO ncResponse = new NonconformanceDTO();
+//        Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
+        Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
+        PropertyHelper.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
+        
+        List<NcLineDTO> nclines = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        
+        syncSerials(nclines, traceableElements, serialCreates);
+        
+        ncResponse.setNcline(nclines);
+        ncResponse.setSerialMaster(traceableElements);
+        ncResponse.setSerialCreate(serialCreates);
+
+        ncResponse.setLoginId(aRequest.getLoginId());
+        ncResponse.setSeralized(("T").equals(nonconformance.getNcSerials()));
+        ncResponse.setLotControlled(("T").equals(nonconformance.getNcLotControlled()));
+        
+        setupNcType(ncResponse);
+        setupNcPwadmin(ncResponse);
+        
+        ncResponse.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+        
+        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
+        if (!lockResponse.isSuccess()) {
+            ncResponse.setMessage(lockResponse.getMessage());
+            ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
+        return ncResponse;
+    }
+    
+    public NcTypesResponseDTO getNcTypesToCreate(NcBaseDTO request)throws Exception {       
+        NcTypesResponseDTO response = new NcTypesResponseDTO();
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToCreate = allowDenyMap.get("NCTypesCreate");
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(caTypesToCreate, businessUnitList);
+        response.setNcTypeList(ncTypeList);
+        return response;
     }
 }            

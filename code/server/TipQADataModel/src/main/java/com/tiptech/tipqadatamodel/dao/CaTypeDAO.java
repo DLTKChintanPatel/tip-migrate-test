@@ -37,6 +37,7 @@ public class CaTypeDAO {
         CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();   
         return caTypes;
     }
+    
     public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);

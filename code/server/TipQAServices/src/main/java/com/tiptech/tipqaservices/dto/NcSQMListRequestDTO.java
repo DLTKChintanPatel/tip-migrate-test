@@ -15,6 +15,7 @@ import java.util.List;
 public class NcSQMListRequestDTO extends NcBaseDTO{
     private String supplier;
     private List<String> ncTypeList;
+    private List<String> securityGroups;
 
     public String getSupplier() {
         return supplier;
@@ -31,6 +32,13 @@ public class NcSQMListRequestDTO extends NcBaseDTO{
     public void setNcTypeList(List<String> ncTypeList) {
         this.ncTypeList = ncTypeList;
     }
-    
+
+    public List<String> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<String> securityGroups) {
+        this.securityGroups = securityGroups;
+    }
     
 }
