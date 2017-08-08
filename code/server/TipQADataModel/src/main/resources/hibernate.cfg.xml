@@ -149,5 +149,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaPwadmin.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
