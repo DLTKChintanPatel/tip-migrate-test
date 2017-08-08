@@ -6,9 +6,13 @@ class ncIdentificationService {
         this.dataService = dataService;
     }
 
-    // saveNcIdentification(ncIdntificationData) {
-    //     return this.dataService.saveCaIdentification(request).then(result => result.data);
-    // }
+    saveNcIdentification(ncIdntificationData) {
+        return this.dataService.saveCaIdentification(request).then(result => result.data);
+    }
+
+    validatePO(params) {
+        return this.dataService.validatePO(params).then(result => result.data);
+    }
 
     static factory(dataService) {
         return new ncIdentificationService(dataService);

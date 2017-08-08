@@ -11,269 +11,237 @@ class NcIdentificationController extends NonconformanceController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.ncIdentificationService = ncIdentificationService;
-        // this.activate();
-        // this.initUISortingOptions();
-        // this.loadCAIdentificationData();
+        this.activate();
+        this.initUISortingOptions();
+         this.loadUILayout();
+        // this.loadNcIdentificationData();
+
 
     }
     
-    //  activate() {
-    //     super.activate();
-    //     this.userData = this.dataService.getUser().getUserData();
-    //     this.lookUp = {};
-    //     this.caRecord = {};
-    //     this.caIdentificationData = this.domain.getCaRecord();
-    // }
+     activate() {
+        super.activate();
+        this.userData = this.dataService.getUser().getUserData();
+        this.lookUp = {};
+        this.ncRecord = {};
+        this.ncIdentificationData = this.domain.getNcRecord();
+    }
 
-    //  /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    // initUISortingOptions() {
-    //     this.sortableOptionsCADrawer = {
-    //         connectWith: '#CAIdentificationParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.CADrawerView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //     this.sortableOptionsCriticalView = {
-    //         connectWith: '#CAIdentificationParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.criticalView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //      this.sortableOptionsQuantityView = {
-    //         connectWith: '#CAIdentificationParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.quantityView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //     this.sortableOptionsStandardView = {
-    //         connectWith: '#CAIdentificationParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.standardView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    // }
-    // loadUILayout() {
+     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableOptionsCADrawer = {
+            connectWith: '#NCIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.NcDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsCriticalView = {
+            connectWith: '#NCIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.criticalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsQuantityView = {
+            connectWith: '#NCIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.quantityView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsStandardView = {
+            connectWith: '#NCIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.standardView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+    }
+    
+    loadUILayout() {
+        this.defaultUiFields();
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.NcDrawerView];
+        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.NcDrawerView);      
+    }
 
-    //     this.defaultUiFields();
-    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.CADrawerView];
-    //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);      
-    // }
+    assingViewDataSources(criticalView, quantityView, standardView, NcDrawerView) {
+        // this.assignUILayoutDataSources(criticalView);
+        // this.assignUILayoutDataSources(standardView)
+        // this.assignUILayoutDataSources(quantityView);
+        // this.assignUILayoutDataSources(CADrawerView);
+    }
 
-    // assingViewDataSources(criticalView, quantityView, standardView, CADrawerView) {
-    //     this.assignUILayoutDataSources(criticalView);
-    //     this.assignUILayoutDataSources(standardView)
-    //     this.assignUILayoutDataSources(quantityView);
-    //     this.assignUILayoutDataSources(CADrawerView);
-    // }
-
-    // defaultUiFields() {
-    //     this.CADrawerView = [
+    defaultUiFields() {
+        this.NcDrawerView = [
                             
-    //     ];
-    //     this.criticalView = [
-    //         {
-    //             id: 1,
-    //             elementType: "textarea",
-    //             displayLabelID: "CA_SUMMARY",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             isRequired: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caSummary",
-    //         },           
-    //         {
-    //             id: 3,
-    //             elementType: "input",
-    //             displayLabelID: "PO_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caPo",
-    //         },
-    //         {
-    //             id: 2,
-    //             elementType: "input",
-    //             displayLabelID: "PART_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caPn",
-    //         },
-    //         {
-    //             id: 5,
-    //             elementType: "input",
-    //             displayLabelID: "PO_LINE_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caLn",
-    //         },
-    //         {
-    //             id: 6,
-    //             elementType: "input",
-    //             displayLabelID: "MFG_PART_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "mfgPartNumber",
-    //         },
-    //         {
-    //             id: 4,
-    //             elementType: "input",
-    //             displayLabelID: "PART_REVISION",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caPnRev",
-    //         },   
-    //         {
-    //             id: 7,
-    //             elementType: "input",
-    //             displayLabelID: "SUPPLIER_PART_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caSupPn",
-    //         },
-    //         {
-    //             id: 8,
-    //             elementType: "input",
-    //             displayLabelID: "COMMODITY_CODE",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caCommodity",
-    //         },
+        ];
+        this.criticalView = [
+            {
+                id: 1,
+                elementType: "textarea",
+                displayLabelID: "NC_SUMMARY",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: true,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncSummary",
+            },
+            {
+                id: 5,
+                elementType: "input",
+                displayLabelID: "PART_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncPn",
+            },
+            {
+                id: 4,
+                elementType: "input",
+                displayLabelID: "PART_REVISION",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncPnRev",
+            },         
+            {
+                id: 3,
+                elementType: "input",
+                displayLabelID: "PO_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncPo",
+            },   
+            {
+                id: 8,
+                elementType: "input",
+                displayLabelID: "COMMODITY_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncCommodity",
+            },
+            {
+                id: 2,
+                elementType: "number",
+                displayLabelID: "PO_LINE_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncLn",
+            },
+            {
+                id: 7,
+                elementType: "input",
+                displayLabelID: "SUPPLIER_PART_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"ncSupPn",
+            },
+            {
+                id: 6,
+                elementType: "input",
+                displayLabelID: "MFG_PART_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: //"ncRecord",
+                // bindValue: //"mfgPartNumber",
+            }
+            
 
-    //     ];
-    //     this.quantityView = [
-    //         {
-    //             id: 9,
-    //             elementType: "input",
-    //             displayLabelID: "LOT",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caLotQty",
-    //         },
-    //         {
-    //             id: 10,
-    //             elementType: "input",
-    //             displayLabelID: "INSPECTED",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caQtyInsp",
-    //         },
-    //         {
-    //             id: 11,
-    //             elementType: "input",
-    //             displayLabelID: "NONCONFORMING",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caQtyNc",
-    //         },
-    //         {
-    //             id: 12,
-    //             elementType: "input",
-    //             displayLabelID: "DATE_IDENTIFIED",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "dateIdentified",
-    //         },   
+        ];
+        this.quantityView = [
+            {
+                id: 8,
+                elementType: "input",
+                displayLabelID: "LOT",
+                isVisible: true,
+                isReadOnly: false,
+                // dataSourceName: "caRecord",
+                // bindValue: "caLotQty",
+            },
+            {
+                id: 9,
+                elementType: "input",
+                displayLabelID: "INSPECTED",
+                isVisible: true,
+                isReadOnly: false,
+                // dataSourceName: "caRecord",
+                // bindValue: "caQtyInsp",
+            },
+            {
+                id: 10,
+                elementType: "input",
+                displayLabelID: "NONCONFORMING",
+                isVisible: true,
+                isReadOnly: false,
+                // dataSourceName: "caRecord",
+                // bindValue: "caQtyNc",
+            }
            
-    //     ];
-    //     this.standardView = [
-    //         {
-    //             id: 13,
-    //             elementType: "input",
-    //             displayLabelID: "DATE_RESPONSE_DUE",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caDateReq",
-    //         },
-    //         {
-    //             id: 14,
-    //             elementType: "input",
-    //             displayLabelID: "DRAWING_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caDrawNum",
-    //         },
-    //         {
-    //             id: 15,
-    //             elementType: "input",
-    //             displayLabelID: "BUYER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caBuyer",
-    //         },
-    //         {
-    //             id: 16,
-    //             elementType: "input",
-    //             displayLabelID: "DATE_RESPONSE_RECEIVED",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "dateResponseReceived",
-    //         }, 
-    //          {
-    //             id: 17,
-    //             elementType: "input",
-    //             displayLabelID: "DRAWING_REVISION",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caDrawRev",
-    //         },   
-    //          {
-    //             id: 18,
-    //             elementType: "input",
-    //             displayLabelID: "AUTHOR",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caInspector",
-    //         }, 
-    //          {
-    //             id: 19,
-    //             elementType: "input",
-    //             displayLabelID: "DATE_EXTENDED",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caInspector",
-    //         },
-    //         {
-    //             id: 20,
-    //             elementType: "input",
-    //             displayLabelID: "PART_CRITICALITY",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "caRecord",
-    //             bindValue: "caPartCriticality",
-    //         }, 
+        ];
+        this.standardView = [
+               
+             {
+                id: 11,
+                elementType: "input",
+                displayLabelID: "AUTHOR",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: "caRecord",
+                // bindValue: "caInspector",
+            },
+            {
+                id: 12,
+                elementType: "number",
+                displayLabelID: "DRAWING_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: "caRecord",
+                // bindValue: "caDrawNum",
+            },
+            {
+                id: 13,
+                elementType: "date",
+                displayLabelID: "DATE_CREATED",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: "caRecord",
+                // bindValue: "caBuyer",
+            },
+            {
+                id: 14,
+                elementType: "input",
+                displayLabelID: "DRAWING_REVISION",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: "caRecord",
+                // bindValue: "caDrawRev",
+            },
+            {
+                id: 15,
+                elementType: "input",
+                displayLabelID: "BUYER",
+                isVisible: true,
+                isReadOnly: true,
+                // dataSourceName: "caRecord",
+                // bindValue: "caBuyer",
+            }
            
-    //     ];
-    // }
+        ];
+    }
 
     // loadCAIdentificationData() {   
     //     this.bindDataToScreen();
@@ -293,6 +261,36 @@ class NcIdentificationController extends NonconformanceController {
     // navigateToIdentification(params) {
     //     this.$state.go('app.auditprocess.auditidentification', params);
     // }
+
+     lookUpPart() {
+        console.log('ngblur');
+        let params = {
+            supplierNum: this.userData.restrictSupplier,
+            businessUnit: this.userData.businessUnit,
+            poNumber: this.ncRecord.ncPo,
+            poLine: this.ncRecord.ncLn
+        }
+        if(params.poNumber && params.poLine){
+            this.ncIdentificationService.validatePO(params)
+                .then(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.ncRecord.ncPn = data.partNumber;
+                        this.ncRecord.mfgPartNumber = data.mfgPartNumber;
+                        this.ncRecord.ncCommodity = data.commRefNum;
+                        this.ncRecord.ncPnRev = data.partRevision;
+                        // this.domain.setCAList(this.caListGridData);
+                    }
+                });
+        }
+    }
 
     // saveData() {
     //     this.caRecord.caSupplier = 10;

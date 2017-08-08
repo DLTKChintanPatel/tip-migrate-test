@@ -9,10 +9,30 @@ class ncListService {
     getNcListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplier": userData.restrictSupplier,
-            "businessUnit": "JJ1"//userData.businessUnit
+            supplier: "DEMO-SUPPLIER-1",
+            businessUnit: userData.businessUnit,
+            securityGroups: userData.securityGroups
         }
         return this.dataService.getNcList(request).then(result => result.data);
+    }
+
+    getNcTypeList() {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            businessUnit: userData.businessUnit
+        }
+        return this.dataService.getNcTypeList(request).then(result => result.data);
+    }
+
+     getNcData(data) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            loginId: userData.loginId,
+            businessUnit: userData.businessUnit,
+            ncsn: data.ncsn,
+            ncnumber: data.ncNumber
+        }
+        return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
     getListGridColumns(lang){
@@ -76,19 +96,28 @@ class ncListService {
         return columns;
     }
 
-    //  getCaData(param) {
-    //     let userData = this.dataService.getUser().getUserData();
-    //     let request = {
-    //         "supplier": userData.restrictSupplier,
-    //         "businessUnit": userData.businessUnit,
-    //         "casn": param.data.casn,
-    //         "typeRev": param.data.caTypeRev
-
-    //     }
-    //     return this.dataService.getCaRecord(request).then(result => result.data);
-    // }
-
-      static factory(dataService) {
+     getNcTypeListGridColumns(lang){
+         let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'typeCode',
+                caption: lang.CA_TYPE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'typeDesc',
+                caption: lang.CA_TYPE_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'typeSrClass',
+                caption: lang.TYPE_CLASSIFICATION
+            } 
+        ];
+        return columns;
+    }
+    
+    static factory(dataService) {
         return new ncListService(dataService);
     }
 }

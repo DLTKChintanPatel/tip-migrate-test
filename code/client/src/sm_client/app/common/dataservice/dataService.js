@@ -1086,15 +1086,6 @@ class DataService {
         return this.doPut('ca/get', params);
     }
 
-    getNcList(params){
-        return this.doPut('nc/list', params);
-    }
-
-    getNcRecord(params){
-        return this.doPut('nc/get', params);
-    }
-
-
     saveCaIdentification(params){
         return this.doPut('ca/createOrUpdate', params);
     }
@@ -1103,6 +1094,17 @@ class DataService {
         return this.doPut('ca/validateAndGetPart', params);
     }
 
+    getNcList(params){
+        return this.doPut('nc/list', params);
+    }
+
+    getNcRecord(params){
+        return this.doPut('nc/get', params);
+    }
+
+    getNcTypeList(params){
+        return this.doPut('nc/getNcTypes', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
