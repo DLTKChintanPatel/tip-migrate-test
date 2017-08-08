@@ -16,6 +16,7 @@ public class CaListRequestDTO {
     private String supplier;
     private String businessUnit;
     private List<String> caTypes;
+    private List<String> securityGroups;
 
     public List<String> getCaTypes() {
         return caTypes;
@@ -39,6 +40,14 @@ public class CaListRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public List<String> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<String> securityGroups) {
+        this.securityGroups = securityGroups;
     }
     
 }

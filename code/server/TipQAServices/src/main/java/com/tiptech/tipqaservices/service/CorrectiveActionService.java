@@ -17,9 +17,11 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
@@ -152,6 +154,9 @@ public class CorrectiveActionService {
     @Autowired 
     private GWorkDaysDAO gWorkDaysDAO;
     
+    @Autowired
+    private SecurityDAO securityDAO;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -212,8 +217,12 @@ public class CorrectiveActionService {
                 caRecord.setIsCAViewOnly(Boolean.FALSE);
             }
         }
-        response.setCAResponseDTO(caRecords); 
         
+        //Set Pwadmin object for CA in response
+        CaPwadmin caPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
+        
+        response.setCAResponseDTO(caRecords); 
+        response.setCaPwadmin(caPwAdmin);
         return response;
     }
     
