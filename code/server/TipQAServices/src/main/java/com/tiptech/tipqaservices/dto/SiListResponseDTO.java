@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -15,7 +16,16 @@ import java.util.List;
  */
 public class SiListResponseDTO extends BaseDTO{
     
-    private List<RiRecord> siRecords; 
+    private List<RiRecord> siRecords;
+    RiPwadmin riPwadmin;
+
+    public RiPwadmin getRiPwadmin() {
+        return riPwadmin;
+    }
+
+    public void setRiPwadmin(RiPwadmin riPwadmin) {
+        this.riPwadmin = riPwadmin;
+    }
 
     public List<RiRecord> getSiRecords() {
         return siRecords;

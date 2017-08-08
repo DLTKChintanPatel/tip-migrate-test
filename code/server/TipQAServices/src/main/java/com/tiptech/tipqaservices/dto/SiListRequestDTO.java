@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Anand
@@ -15,6 +17,15 @@ public class SiListRequestDTO {
     private String businessUnit;
     private String siteCode;
     private String inspOrigin;
+    private List<String> securityGroups;
+
+    public List<String> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<String> securityGroups) {
+        this.securityGroups = securityGroups;
+    }
 
     public String getSiteCode() {
         return siteCode;

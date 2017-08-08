@@ -30,7 +30,7 @@ public class SourceInspectionController {
     
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
     
-     @RequestMapping(value = "/si/list", method = RequestMethod.PUT)
+    @RequestMapping(value = "/si/list", method = RequestMethod.PUT)
     public @ResponseBody SiListResponseDTO getSiList(@RequestBody SiListRequestDTO req){
         SiListResponseDTO response = null;
         try {
