@@ -36,6 +36,7 @@ public class UserInfo implements Serializable {
     private Map securityGroupMap;
     private Map menuAccessMap;
     private Map allowDenyMap;
+    private String deptResp;
     
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -142,4 +143,14 @@ public class UserInfo implements Serializable {
     public void setAllowDenyMap(Map allowDenyMap) {
         this.allowDenyMap = allowDenyMap;
     }
+
+    public String getDeptResp() {
+        return deptResp;
+    }
+
+    public void setDeptResp(String deptResp) {
+        this.deptResp = deptResp;
+    }
+    
+    
 }

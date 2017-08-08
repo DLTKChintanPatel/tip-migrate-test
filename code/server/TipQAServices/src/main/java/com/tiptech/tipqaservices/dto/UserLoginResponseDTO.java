@@ -35,6 +35,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String defaultBU;
     private String projectAccess;
     private long loginSessionID;
+    private String deptResp;
     
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
@@ -268,4 +269,14 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setCanEnableLanguages(Boolean canEnableLanguages) {
         this.canEnableLanguages = canEnableLanguages;
     }
+
+    public String getDeptResp() {
+        return deptResp;
+    }
+
+    public void setDeptResp(String deptResp) {
+        this.deptResp = deptResp;
+    }
+    
+    
 }

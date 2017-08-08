@@ -62,6 +62,7 @@ import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -153,6 +154,9 @@ public class NonconformanceService {
     
     @Autowired
     private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -1530,32 +1534,97 @@ public class NonconformanceService {
     }
     
     
-    public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO request){
+    public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         NcCreateAndUpdateRequestDTO response = new NcCreateAndUpdateRequestDTO();
+        Nonconform request = req.getNonconformance();
         if(!StringHelper.isNullorEmpty(request.getNcType()) && !StringHelper.isNullorEmpty(request.getNcSupplier())){
             Nonconform ncRecord = null;
-            if(request.isIsNcUpdating()){
-                ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(),request.getBusinessUnit());
+            String previousResp ="";
+            String previousStatus ="";
+            long ncPkTemp = 0;
+            if(req.isIsNcUpdating()){
+                ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
+                previousResp = ncRecord.getNcWhoResp();
+                previousStatus = ncRecord.getNcStatus();
+                ncPkTemp = ncRecord.getNonconformPk();
+                request.setRevision(ncRecord.getRevision()+1);
                 if(ncRecord == null){
                     response.setMessage("NONCONFORMANCE_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 }
-            }else if(request.isIsNcCreating()){
+            }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform(); 
             }
             if(StringHelper.isNullorEmpty(response.getMessage())){
                 BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
-//                this.initializeOrUpdateNc(request, ncRecord);
-                // Insert/update record into CORRECT/history table.
-//                isSuccess = nonconformanceDAO.updateNcRecord(ncRecord);
-                if(request.isIsNcCreating()){ 
-//                    this.updateNcHistory(ncRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
-                } 
+                this.initializeOrUpdateNc(req, ncRecord);
+                if(ncPkTemp != 0){
+                    ncRecord.setNonconformPk(ncPkTemp);
+                }
+                if(req.isIsNcCreating()){
+//                    if("T".equals(ncType.getUseSerialFromSn()) && "T".equals(ncType.getForceSerialUse()) && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() <= 0)){
+//                        if("T".equals(part.getTraceBySerialNumber())){
+//                            logger.error("Serial Numbers are forced and none associated");
+//                            aRequest.setMessage("Serial Numbers are forced and none associated");
+//                            aRequest.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
+//                            return aRequest;
+//                        }  
+//                    }
+                    nonconformanceDAO.saveNonconformance(ncRecord);
+                    agingService.saveAgingInfo("NC", request.getNcsn(), "-", request.getNcStatus(), 
+                            ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
+                            null, userInfo.getLoginId(), userInfo.getBusinessUnit());
+                }
+                else if(req.isIsNcUpdating()){
+                    nonconformanceDAO.updateNonconformance(ncRecord);
+                    if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
+                        agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(), 
+                            ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
+                            null, userInfo.getLoginId(), ncRecord.getBusinessUnit());
+                    }
+                }
             }
         }else{
             response.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
         return null;
+    }
+    
+    private void initializeOrUpdateNc(NcCreateAndUpdateRequestDTO request, Nonconform ncRecord) throws SQLException{
+        Nonconform req = request.getNonconformance();
+        NcType ncType = ncTypeDAO.getNcType(req.getNcType(), req.getNcTypeRev(), request.getBusinessUnit());  
+        if(request.isIsNcCreating()){
+            ncRecord.setNcStatus("NEW");
+            ncRecord.setNcSerials(booleanToSimpleString(request.isIsSerialized()));
+            ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
+            ncRecord.setRevision(0);
+            BigDecimal cost =BigDecimal.valueOf(0);
+            ncRecord.setPartExtendedCost(cost);
+            ncRecord.setNcLotControlled(booleanToSimpleString(request.isIsLotControlled()));
+            
+            //Default Values
+            ncRecord.setNcRev("A");
+            ncRecord.setEditSerials("T");
+            ncRecord.setModLinkBroken("F");
+            ncRecord.setPopupComplete("F");
+            ncRecord.setAttachGrpAppr(0);
+            ncRecord.setIsIdentPopupRevised("F");
+            ncRecord.setIsApprovalAttachmentRevised("F");
+            ncRecord.setIsKeyDataModified("F");
+            ncRecord.setTaskPlanComplete("F");
+            ncRecord.setAssocWorkOrderAdded("F");
+            ncRecord.setAssocReceiverAdded("F");
+            ncRecord.setNcInspector(request.getLoginId());
+            ncRecord.setNcWhoResp(request.getLoginId());
+            ncRecord.setTypeSrClass(ncType.getTypeSrClass());
+            ncRecord.setCheckedStatus("o");
+            ncRecord.setIsApprovalTextRevised("F");
+            ncRecord.setRevision(ncRecord.getRevision() + 1); 
+        }
+            //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
+            ncRecord.setWhoModified(request.getLoginId());
+            ncRecord.setDateModified(dateUtils.getCurrentDBDate());
+            ncRecord.setNcDeptResp(userInfo.getDeptResp());
     }
 }            
