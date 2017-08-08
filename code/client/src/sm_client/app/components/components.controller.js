@@ -263,6 +263,17 @@ class ComponentController {
         this.removeOrAddListeners(true);
     }
 
+    /** Set the screen in view only mode */
+    setScreenViewOnly(allSections){
+        let lookUpMap = {};
+        let tempLayoutArray  = allSections;
+        for(let j = 0 ; j < tempLayoutArray.length; j++){
+            for  (let  i  =  0, temp = tempLayoutArray[j], len  =  temp.length;  i  <  len;  i++) {
+                temp[i].isReadOnly = true;
+            } 
+		}
+	}
+
     /** createAndLoadLookUpMap allows lookup by "id" of UI Layout element so properties can be directly modified. For example the isReadOnly property. */
     createAndLoadLookUpMap(allSections){
         this.lookUpMap = {};
