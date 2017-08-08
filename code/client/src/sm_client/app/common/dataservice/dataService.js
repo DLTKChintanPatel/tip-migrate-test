@@ -1074,8 +1074,12 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
-    getCaTypeList(params){
+	getCaTypeList(params){
         return this.doPut('ca/getCaTypes', params);
+    }
+     
+    getSIList(params){
+        return this.doPut('si/list', params);
     }
 
     getCaRecord(params){
@@ -1094,6 +1098,11 @@ class DataService {
     saveCaIdentification(params){
         return this.doPut('ca/createOrUpdate', params);
     }
+
+    validatePO(params){
+        return this.doPut('ca/validateAndGetPart', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

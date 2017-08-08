@@ -5,11 +5,8 @@ const AP = new WeakMap();
 class SourceInspectionDomain {
     constructor(){
         AP.set(this,{});
-        this.auditResults = [];
-        this.auditListGridState = "";
-        this.auditTypeListGridState = "";
-        this.auditIdentificationTabParams = "";
-        this.auditResultsTabParams = "";
+        this.siResults = [];
+        
     }
 
     dumpToLog(){
@@ -21,14 +18,14 @@ class SourceInspectionDomain {
         $log.info('apDomain ',AP.get(this));
     }
 
-    setAuditList(auditList) {
-        this.auditResults = auditList;
+    setSIList(siList) {
+        this.siResults = siList;
     } 
 
-    getAuditList(){
-        return this.auditResults;
+    getSIList(){
+        return this.siResults;
     }
-
+  
     static factory () {
         return new SourceInspectionDomain();
     }

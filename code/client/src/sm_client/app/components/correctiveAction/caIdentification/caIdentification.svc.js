@@ -7,7 +7,11 @@ class caIdentificationService {
     }
 
     saveCaIdentification(caIdntificationData) {
-        return this.dataService.saveCaIdentification(request).then(result => result.data);
+        return this.dataService.saveCaIdentification(caIdntificationData).then(result => result.data);
+    }
+
+    validatePO(params) {
+        return this.dataService.validatePO(params).then(result => result.data);
     }
 
     static factory(dataService) {
