@@ -226,7 +226,7 @@ public class NonconformanceListDAO extends BaseDAO{
             ncRecord.setNcDateClosed((Date)item[6]);
             ncRecord.setNcSummary((String)item[7]);
             ncRecord.setNcPo((String)item[8]);
-            ncRecord.setNcLn(((BigDecimal)item[9]).longValue());
+            ncRecord.setNcLn((item[9] != null)?((BigDecimal)item[9]).longValue(): null);
             long ncsn = ((BigDecimal)item[10]).longValue();
             long typeRev = ((BigDecimal)item[11]).longValue();
             ncRecord.setNcsn(ncsn);
