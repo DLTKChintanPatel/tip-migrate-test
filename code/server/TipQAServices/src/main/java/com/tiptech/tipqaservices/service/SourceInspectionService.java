@@ -6,6 +6,8 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
@@ -26,9 +28,15 @@ public class SourceInspectionService {
     @Autowired
     private RiRecordDAO riRecordDAO;
     
+    @Autowired
+    private SecurityDAO securityDAO;
+    
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception{
         SiListResponseDTO response = new SiListResponseDTO();
         List<RiRecord> siResults = riRecordDAO.getSiRecords(request.getBusinessUnit(),request.getSupplier());
+        //Set Pwadmin object for SI in response
+        RiPwadmin riPwadmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), RiPwadmin.class);
+        response.setRiPwadmin(riPwadmin);
         response.setSiRecords(siResults);
         return response;
     }
