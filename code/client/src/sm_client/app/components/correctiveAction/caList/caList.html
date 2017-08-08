@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="" class="white-bk">
         <tipgrid gridcontainer="vm.caListGridContainer" gridconfig="vm.caListGridConfig" results="vm.caListGridData" gridcanedit="vm.caListgridCanEdit"></tipgrid>
-        <div class="fixed-footer-button">
+        <div class="fixed-footer-button" ng-show="vm.caPwadmin.allowDocumentCreation == 'T'">
            <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createCA()">{{vm.vari[0].CREATE}}</button>
             </div>
