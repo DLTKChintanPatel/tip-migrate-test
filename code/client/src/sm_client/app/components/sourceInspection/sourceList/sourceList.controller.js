@@ -14,8 +14,10 @@ class SourceListController extends SourceInspectionController {
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.sourceListGridConfig = this.listGridConfig();
         this.sourceListgridCanEdit = this.gridCanEdit;
-
-          if(this.domain.getSIList().length > 0){
+        if(this.domain.getSIAuth()){
+            this.siUserAuth = this.domain.getSIAuth();
+        }
+        if(this.domain.getSIList().length > 0){
             this.siListGridData = this.domain.getSIList();
         }else{
             this.loadSIListGrid();
@@ -63,12 +65,19 @@ class SourceListController extends SourceInspectionController {
                     this.$state.go('error', { data: data.message });                    
                 }
                 this.siListGridData = data.siRecords;
+                this.riPwadmin = data.riPwadmin;
+                this.domain.setSIAuth(this.riPwadmin);
                 if(this.siListGridData){
                     this.domain.setSIList(this.siListGridData);
                 }
+                this.siUserAuth = this.domain.getSIAuth();
                 $log.info('RESULTS: ', this.siListGridData);
             });
     }
+
+     createSI(){
+        angular.element('#SiCreate').modal('show');     
+    };
 
 }
 

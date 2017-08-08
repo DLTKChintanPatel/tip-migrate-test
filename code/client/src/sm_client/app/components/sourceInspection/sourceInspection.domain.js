@@ -6,6 +6,7 @@ class SourceInspectionDomain {
     constructor(){
         AP.set(this,{});
         this.siResults = [];
+        this.siAuth = {};
         
     }
 
@@ -16,6 +17,13 @@ class SourceInspectionDomain {
         });
         */
         $log.info('apDomain ',AP.get(this));
+    }
+    setSIAuth(riPwadmin){
+        this.siAuth = riPwadmin;
+    }
+
+    getSIAuth(){
+        return this.siAuth;
     }
 
     setSIList(siList) {
