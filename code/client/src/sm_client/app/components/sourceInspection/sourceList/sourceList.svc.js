@@ -10,7 +10,8 @@ class sourceListService {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "supplier": userData.restrictSupplier,
-            "businessUnit": userData.businessUnit
+            "businessUnit": userData.businessUnit,
+            "securityGroups": userData.securityGroups
         }
         return this.dataService.getSIList(request).then(result => result.data);
     }
