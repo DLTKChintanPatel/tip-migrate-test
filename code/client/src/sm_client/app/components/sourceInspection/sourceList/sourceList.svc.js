@@ -6,126 +6,150 @@ class sourceListService {
         this.dataService = dataService;
     }
 
+    getSIListData() {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplier": userData.restrictSupplier,
+            "businessUnit": userData.businessUnit
+        }
+        return this.dataService.getSIList(request).then(result => result.data);
+    }
+
      getListGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'supplier',
                 caption: lang.SUPPLIER_NUMBER
             }, 
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'siteCode',
                 caption: lang.SITE_CODE
             }, 
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'inspStatus',
                 caption: lang.STATUS
             }, 
              {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'risn',
                 caption: lang.RISN
             }, 
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'lineNumber',
                 caption: lang.SOURCE_INSPECTION_NUMBER
             }, 
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'poNumber',
                 caption: lang.PO_NUMBER
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'lineNumber',
                 caption: lang.PO_LINE
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'whoResp',
                 caption: lang.ASSIGNED_TO
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'startedBy',
                 caption: lang.STARTED_BY
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'inspBy',
                 caption: lang.INSPECTED_BY
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'dateInsp',
                 caption: lang.DATE_SOURCE_INSERTED
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'dateCompleted',
                 caption: lang.DATE_COMPLETED
+            },
+             {            
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_INSP_STARTED
+            },
+             {            
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_MRP_NEEDED
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'lotQty',
                 caption: lang.LOT_QUANTITY
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'qtyOpen',
                 caption: lang.QUANTITY_OPEN
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'qtyAccepted',
                 caption: lang.QUANTITY_ACCEPTED
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'qtyRejected',
                 caption: lang.QUANTITY_DESTROYED_IN_TEST
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'qtyScrap',
+                caption: lang.QUANTITY_SCRAPPED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'location',
                 caption: lang.LOCATION_CODE
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'warehouse',
                 caption: lang.WAREHOUSE
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'partRevision',
                 caption: lang.PART_REVISION
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'commRefNum',
                 caption: lang.COMMODITY_CODE
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'isSerialized',
                 caption: lang.SERIALIZED_RECEIPT
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'whoModified',
                 caption: lang.REVISED_BY
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'reinspect',
                 caption: lang.REINSPECTION
             },
         ];

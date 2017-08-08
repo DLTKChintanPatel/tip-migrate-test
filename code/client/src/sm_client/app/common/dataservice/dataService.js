@@ -1074,8 +1074,12 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
-    getCaTypeList(params){
+	getCaTypeList(params){
         return this.doPut('ca/getCaTypes', params);
+    }
+     
+    getSIList(params){
+        return this.doPut('si/list', params);
     }
 
     getCaRecord(params){
