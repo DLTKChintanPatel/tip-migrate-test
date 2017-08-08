@@ -25,7 +25,7 @@ class ncListService {
             {
                 alignment: 'center',
                 dataField: 'ncNumber',
-                caption: ""
+                caption: lang.NC_NUMBER
             }, 
             {
                 alignment: 'center',
@@ -50,22 +50,22 @@ class ncListService {
             {            
                 alignment: 'center',
                 dataField: 'ncDateClosed',
-                caption: ""
+                caption: lang.NC_DATE_CLOSED
             },
             {            
                 alignment: 'center',
                 dataField: 'ncSummary',
-                caption: ""
+                caption: lang.NC_SUMMARY
             },
             {            
                 alignment: 'center',
                 dataField: 'ncPo',
-                caption: ""
+                caption: lang.NC_PO
             },
             {            
                 alignment: 'center',
                 dataField: 'ncLn',
-                caption: ""
+                caption: lang.NC_PO_LN
             },
             {            
                 alignment: 'center',

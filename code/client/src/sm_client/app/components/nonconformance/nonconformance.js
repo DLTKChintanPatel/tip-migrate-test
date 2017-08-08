@@ -8,7 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import ncList from './ncList/ncList';
-// import caIdentification from './caIdentification/caIdentification';
+import ncIdentification from './ncIdentification/ncIdentification';
 // import caCauseCorrectiveAction from './caCauseCorrectiveAction/caCauseCorrectiveAction';
 // import caClosure from './caClosure/caClosure';
 // import caDiscrepancy from './caDiscrepancy/caDiscrepancy';
@@ -21,8 +21,8 @@ import 'angular-ui-sortable';
 let nonconformance = angular.module('app.nonconformance', [
     'ui.router',
     'ui.bootstrap',
-     ncList.name
-    //  caIdentification.name,
+     ncList.name,
+     ncIdentification.name,
     //  caCauseCorrectiveAction.name,
     //  caClosure.name,
     //  caDiscrepancy.name,
