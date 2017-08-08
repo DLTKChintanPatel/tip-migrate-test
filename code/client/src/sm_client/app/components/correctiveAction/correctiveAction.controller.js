@@ -17,14 +17,14 @@ class CorrectiveActionController extends ComponentController{
                           
     }
     //Set the header information using jQuery. 
-    setHeaderInfo(auditType, auditStatus, amSn, businessUnit) { // need to update the params ::::::::::::::::
-        $("#headerRevision").text(auditType);
-        $("#headerStatus").text(auditStatus);
-        $("#headerRevisedBy").text(amSn);
-        $("#headerDateRevised").text(businessUnit);
-        $("#headerAssignedTo").text(auditType);
-        $("#headerBusinessUnit").text(auditType);
-        $("#headerGeneratedFrom").text(auditType);
+    setHeaderInfo(revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber) { // need to update the params ::::::::::::::::
+        $("#headerRevision").text(revision);
+        $("#headerStatus").text(caStatus);
+        $("#headerRevisedBy").text(whoModified);
+        $("#headerDateRevised").text(dateModified);
+        $("#headerAssignedTo").text(caWhoResp);
+        $("#headerBusinessUnit").text(businessUnit);
+        $("#headerGeneratedFrom").text(canumber);
     }
     navigateToIdentification(params) {
         this.$state.go('app.correctiveaction.caidentification', params);

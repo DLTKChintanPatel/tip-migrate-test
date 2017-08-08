@@ -47,6 +47,9 @@ class CaListController extends CorrectiveActionController {
                     defer.then(data => {
                         if (!data.message) {
                             this.domain.setCaRecord(data);
+                            let rowData = data.caResults;
+                            super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+
                         }
                     });
                 }
@@ -65,7 +68,7 @@ class CaListController extends CorrectiveActionController {
                 }else{
                     if(data){
                         this.domain.setCaRecord(data);
-                        this.navigateToIdentificationTab();
+                        this.navigateToIdentificationTab(data.caResults);
                     }
                 }
             });
@@ -114,7 +117,8 @@ class CaListController extends CorrectiveActionController {
                     this.$state.go('error', { data: data.message });                    
                 }else{
                     this.caListGridData = data.caresponseDTO;
-                    this.domain.setCAList(this.caListGridData);
+                    this.caPwadmin = data.caPwadmin;
+                    // this.domain.setCAList(this.caListGridData);
                 }
             });
     }
@@ -145,7 +149,7 @@ class CaListController extends CorrectiveActionController {
     navigateToIdentificationTab(rowData) {
         var params = {auditDTO: rowData, fromState: this.fromState};
         $log.info('navigateToCaIdentification', params);
-        //TODO super.setHeaderInfo(rowData.caDateCreat, rowData.caDateReq, rowData.caStatus, rowData.caSummary, rowData.caType, rowData.caTypeRev, rowData.canumber,rowData.casn, this.dataService.getUser().getUserData().businessUnit);
+        super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
         this.navigateToIdentification(params);
     }
 
