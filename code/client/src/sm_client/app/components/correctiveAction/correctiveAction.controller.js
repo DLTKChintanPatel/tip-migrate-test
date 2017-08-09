@@ -29,6 +29,13 @@ class CorrectiveActionController extends ComponentController{
     navigateToIdentification(params) {
         this.$state.go('app.correctiveaction.caidentification', params);
     }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        return frmtDate;
+    }
 }
 
 export default CorrectiveActionController;
