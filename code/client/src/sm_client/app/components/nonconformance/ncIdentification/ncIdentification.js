@@ -1,0 +1,33 @@
+'use strict';
+import 'angular-ui';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import ncIdentificationComponent from './ncIdentification.component';
+import ncIdentificationService from './ncIdentification.svc';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
+
+let ncIdentification = angular.module('ncIdentification', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.nonconformance.ncidentification', {
+                url: '/ncidentification',
+                template: '<ncidentification></ncidentification>',
+                params: { 
+                    ncType : null   //Used on create of new CA
+                },
+            });
+    })
+.directive('ncidentification', ncIdentificationComponent)
+.factory('ncIdentificationService', ncIdentificationService.factory);
+
+export default ncIdentification;

@@ -26,6 +26,7 @@ class CorrectiveActionController extends ComponentController{
         $("#headerBusinessUnit").text(businessUnit);
         $("#headerGeneratedFrom").text(canumber);
     }
+    
     navigateToIdentification(params) {
         this.$state.go('app.correctiveaction.caidentification', params);
     }

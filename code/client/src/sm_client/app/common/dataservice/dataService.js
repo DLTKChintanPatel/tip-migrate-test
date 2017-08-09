@@ -1086,6 +1086,14 @@ class DataService {
         return this.doPut('ca/get', params);
     }
 
+    saveCaIdentification(params){
+        return this.doPut('ca/createOrUpdate', params);
+    }
+
+    validatePO(params){
+        return this.doPut('ca/validateAndGetPart', params);
+    }
+
     getNcList(params){
         return this.doPut('nc/list', params);
     }
@@ -1094,9 +1102,8 @@ class DataService {
         return this.doPut('nc/get', params);
     }
 
-
-    saveCaIdentification(params){
-        return this.doPut('ca/createOrUpdate', params);
+    getNcTypeList(params){
+        return this.doPut('nc/getNcTypes', params);
     }
 
     validatePO(params){

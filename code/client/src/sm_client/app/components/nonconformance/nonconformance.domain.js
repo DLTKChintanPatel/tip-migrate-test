@@ -7,6 +7,7 @@ class NonconformanceDomain {
         NC.set(this,{});
          this.ncResults = [];
          this.ncRecords = [];
+         this.ncType = {};
         // this.auditListGridState = "";
          this.ncIdentificationTabParams = "";
         // this.auditResultsTabParams = "";
@@ -19,6 +20,13 @@ class NonconformanceDomain {
         });
         */
         $log.info('ncDomain ',NC.get(this));
+    }
+
+    clear() {
+        NC.set(this, {});
+        this.setNcList({});
+        this.setNcRecord({});
+        this.ncType = {};
     }
 
     setNcList(ncList) {
@@ -35,6 +43,14 @@ class NonconformanceDomain {
 
     getNcRecord(){
         return this.ncRecords;
+    }
+
+    setNcType(type){
+        this.ncType = type;
+    }
+
+    getNcRecord(){
+        return this.ncType;
     }
 
     // setAuditListState(state) {
