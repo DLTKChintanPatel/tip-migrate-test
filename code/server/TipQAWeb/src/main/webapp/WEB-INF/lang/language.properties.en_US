@@ -3,6 +3,7 @@ HOME = Home
 BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
+ENTER_REQUIRED_FIELDS = Please enter all required fields.
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
