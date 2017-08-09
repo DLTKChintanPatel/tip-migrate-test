@@ -80,7 +80,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     initAttachmentBars() {
         this.discrepancyAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: false,
             moduleType: "CA",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
@@ -91,7 +91,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             viewingDoc: false
         };
         this.eraAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: false,
             moduleType: "CA",
             canInsertAttachment: true,
             maxAttachmentSize: 0,
@@ -221,8 +221,28 @@ class caDiscrepancyController extends CorrectiveActionController {
             },            
         ];
 
-        this.responseActionView = [
-             {
+        this.responseActionView = [            
+            {
+                id: 11,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "ERA_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "eraText",
+                attachmentSettingsName: "eraAttachSettings",
+                attachmentSaveEventName: "saveEraAttachments" //no saving at this time but the method would be: "saveResultAttachments"
+            },
+            {
+                id: 10,
+                elementType: "input",
+                displayLabelID: "DATA_ERA_COMPLETE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateEraComplete",
+            },
+            {
                 id: 8,
                 elementType: "checkbox",
                 displayLabelID: "ERA_IMPLEMENTED",
@@ -237,40 +257,31 @@ class caDiscrepancyController extends CorrectiveActionController {
                 displayLabelID: "ERA_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
-            },
-            {
-                id: 10,
-                elementType: "input",
-                displayLabelID: "DATA_ERA_COMPLETE",
-                isVisible: true,
-                isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "eraPerformedBy",
-                
-            },
-            {
-                id: 11,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "ERA_COMMENTS",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "eraText",
-                attachmentSettingsName: "eraAttachSettings",
-                attachmentSaveEventName: "saveEraAttachments" //no saving at this time but the method would be: "saveResultAttachments"
-            },
-           
+            },           
         ];
         this.containmentActionView = [
             {
-                id: 12,
-                elementType: "checkbox",
-                displayLabelID: "CONTAINMENT_IMPLEMENTED",
+                id: 16,
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "CONTAINMENT_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
-                bindValue: "containImplemented",
-            },           
+                bindValue: "containmentText",
+                attachmentSettingsName: "containmentAttachSettings",
+                attachmentSaveEventName: "saveContainmentAttachments" //no saving at this time but the method would be: "saveResultAttachments" 
+            },
+             {
+                id: 15,
+                elementType: "input",
+                displayLabelID: "DATA_CONTAINMENT_DUE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateContainmentDue",  
+            },         
             {
                 id: 13,
                 elementType: "input",
@@ -289,66 +300,18 @@ class caDiscrepancyController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 bindValue: "dateContainComplete",         
             },
-             {
-                id: 15,
-                elementType: "input",
-                displayLabelID: "DATA_CONTAINMENT_DUE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "dateContainmentDue",  
-            },
             {
-                id: 16,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "CONTAINMENT_COMMENTS",
+                id: 12,
+                elementType: "checkbox",
+                displayLabelID: "CONTAINMENT_IMPLEMENTED",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
-                bindValue: "containmentText",
-                attachmentSettingsName: "containmentAttachSettings",
-                attachmentSaveEventName: "saveContainmentAttachments" //no saving at this time but the method would be: "saveResultAttachments" 
-            },
-           
+                bindValue: "containImplemented",
+            },  
         ];
 
         this.riskAssessmentView = [
-            {
-                id: 17,
-                elementType: "checkbox",
-                displayLabelID: "RISK_ASSESSMENT_COMPLETED",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "riskCompleted", 
-            },
-             {
-                id: 18,
-                elementType: "input",
-                displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "riskCompletedBy", 
-            },
-            {
-                id: 19,
-                elementType: "input",
-                displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "dateRiskCompleted",
-            },
-             {
-                id: 20,
-                elementType: "input",
-                displayLabelID: "RISK_ASSESSMENT_LEVEL",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "riskAssessmentLevel",
-            },
              {
                 id: 21,
                 elementType: "attachmentbarWithTextarea",
@@ -359,6 +322,42 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "riskAssessmentText",
                 attachmentSettingsName: "riskAssessmentAttachSettings",
                 attachmentSaveEventName: "saveRiskAssessmentAttachments" //no saving at this time but the method would be: "saveResultAttachments" 
+            },
+             {
+                id: 18,
+                elementType: "input",
+                displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "riskCompletedBy", 
+            },
+             {
+                id: 20,
+                elementType: "input",
+                displayLabelID: "RISK_ASSESSMENT_LEVEL",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "riskAssessmentLevel",
+            },
+            {
+                id: 19,
+                elementType: "input",
+                displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateRiskCompleted",
+            },
+            {
+                id: 17,
+                elementType: "checkbox",
+                displayLabelID: "RISK_ASSESSMENT_COMPLETED",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "riskCompleted", 
             },
         ];
     }
@@ -381,6 +380,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.scope.letterHighest = this.getHighestCALine().caLetter;
             this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
         }
+        this.loadUILayout();
+        this.updateViews();
+    }
+
+    populateCodes() {
         this.caLineItem.caCategoryCode = [];
         for(var i=0; i < this.caDiscrepancyData.caCategories.length; i++){
             this.caLineItem.caCategoryCode.push(this.caDiscrepancyData.caCategories[i].caCategory);
@@ -389,8 +393,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         for(var i=0; i < this.caDiscrepancyData.caProcessCodes.length; i++){
             this.caLineItem.caProcessCode.push(this.caDiscrepancyData.caProcessCodes[i].processCode);
         }
-        this.loadUILayout();
-        this.updateViews();
     }
     
     clickPrevious() {
@@ -582,6 +584,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.populateCodes();
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;

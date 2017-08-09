@@ -26,28 +26,28 @@
             </div>
         </div>
         <tipadminuidrawer  sortable-obptions="vm.sortableOptionsCADrawer" elements-array="vm.CADrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.generalView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.responseActionView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsResponseActionView" ng-model="vm.responseActionView">
              <b>{{vm.vari[0].DO_EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.responseActionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.containmentActionView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContainmentActionView" ng-model="vm.containmentActionView">
             <b>{{vm.vari[0].D3_CONTAINMENT_ACTION}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.containmentActionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.riskAssessmentView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView">
             <b>{{vm.vari[0].RISK_ASSESSMENT}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.riskAssessmentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
