@@ -2,6 +2,8 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
@@ -22,6 +24,9 @@ public class NonconformanceListService {
     
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -87,7 +92,7 @@ public class NonconformanceListService {
         return response;
     }
     
-    public NcSQMListResponseDTO getListNc(NcSQMListRequestDTO request) {
+    public NcSQMListResponseDTO getListNc(NcSQMListRequestDTO request) throws Exception {
        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
@@ -122,6 +127,10 @@ public class NonconformanceListService {
                ncRecord.setIsNcViewOnly(Boolean.FALSE);
            }
        }
+       
+       //Set Pwadmin object for CA in response
+       NcPwadmin ncPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), NcPwadmin.class);
+       response.setNcPwadmin(ncPwAdmin);
        response.setNcList(ncRecords); 
        return response;
     }
