@@ -24,7 +24,8 @@
                                     <label>Supplier</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled>
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -32,25 +33,26 @@
                                     <label>Site Code</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled>
+                                    <br/>
                                 </div>
                             </div>
-                            <br/>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
                                     <label>PO Number</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.poNumber" ng-blur="vm.populateData()" class="form-control uppercase">
+                                    <br/>
                                 </div>
                             </div>
-                            <br/>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
                                     <label>PO Line Number</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateData()" class="form-control uppercase">
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -58,7 +60,8 @@
                                     <label>Part Number</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.siPoRecord.partNumber" class="form-control uppercase" disabled>
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -66,7 +69,8 @@
                                     <label>Part Revision</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.siPoRecord.partRevision" class="form-control uppercase">
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -74,7 +78,8 @@
                                     <label>Insprection Quantity</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="number" class="form-control">
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -82,7 +87,8 @@
                                     <label>Manufacturer</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <select ng-options="" class="form-control"></select>
+                                    <select type="text" class="form-control"></select>
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -90,7 +96,8 @@
                                     <label>Serialized Receipt</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="checkbox"  id="" class="sqm-checkbox">
+                                    <input type="checkbox" ng-model="vm.siPartRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                                    <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
@@ -98,7 +105,7 @@
                                     <label>Assigned To</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  id="" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.userData.loginId" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -107,7 +114,7 @@
             </div>
         <div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">Assign to Internal Contact</button>
+                <button type="button" class="btn-sm" ng-click="vm.getInternalContact()">Assign to Internal Contact</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">Create SI</button>
                 <button type="button" class="btn-sm" data-dismiss="modal">Cancle</button>
             </div>

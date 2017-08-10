@@ -7,6 +7,7 @@ class SourceInspectionDomain {
         AP.set(this,{});
         this.siResults = [];
         this.siAuth = {};
+        this.vendorDetail = {};
         
     }
 
@@ -32,6 +33,14 @@ class SourceInspectionDomain {
 
     getSIList(){
         return this.siResults;
+    }
+
+    setVendorDetail(Vendor) {
+        this.vendorDetail = Vendor;
+    } 
+
+    getVendorDetail(){
+        return this.vendorDetail;
     }
   
     static factory () {

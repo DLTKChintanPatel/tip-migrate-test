@@ -1103,6 +1103,13 @@ class DataService {
         return this.doPut('ca/validateAndGetPart', params);
     }
 
+    getSIRecord(params){
+        return this.doPut('si/getSIRecords', params);
+    }
+
+    getSIVendor(params){
+        return this.doPut('si/getSIRecords', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
