@@ -26,6 +26,7 @@ class NonconformanceController extends ComponentController{
     //     $("#headerBusinessUnit").text(auditType);
     //     $("#headerGeneratedFrom").text(auditType);
     // }
+    
     navigateToIdentification(params) {
         this.$state.go('app.nonconformance.ncidentification', params);
     }

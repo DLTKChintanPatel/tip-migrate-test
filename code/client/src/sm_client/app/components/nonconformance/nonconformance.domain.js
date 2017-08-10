@@ -5,11 +5,11 @@ const NC = new WeakMap();
 class NonconformanceDomain {
     constructor(){
         NC.set(this,{});
-         this.ncResults = [];
-         this.ncRecords = [];
-        // this.auditListGridState = "";
+         this.ncResults = {};
+         this.ncData = {};
+         this.ncType = {};
          this.ncIdentificationTabParams = "";
-        // this.auditResultsTabParams = "";
+
     }
 
     dumpToLog(){
@@ -21,6 +21,13 @@ class NonconformanceDomain {
         $log.info('ncDomain ',NC.get(this));
     }
 
+    clear() {
+        NC.set(this, {});
+        this.setNcList({});
+        this.setNcData({});
+        this.ncType = {};
+    }
+
     setNcList(ncList) {
         this.ncResults = ncList;
     } 
@@ -29,12 +36,20 @@ class NonconformanceDomain {
         return this.ncResults;
     }
 
-    setNcRecord(result){
-        this.ncRecords = result;
+    setNcData(result){
+        this.ncData = result;
     }
 
-    getNcRecord(){
-        return this.ncRecords;
+    getNcData(){
+        return this.ncData;
+    }
+
+    setNcType(type){
+        this.ncType = type;
+    }
+
+    getNcType(){
+        return this.ncType;
     }
 
     // setAuditListState(state) {

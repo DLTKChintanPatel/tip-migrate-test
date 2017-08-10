@@ -1086,15 +1086,6 @@ class DataService {
         return this.doPut('ca/get', params);
     }
 
-    getNcList(params){
-        return this.doPut('nc/list', params);
-    }
-
-    getNcRecord(params){
-        return this.doPut('nc/get', params);
-    }
-
-
     saveCaIdentification(params){
         return this.doPut('ca/createOrUpdate', params);
     }
@@ -1103,7 +1094,29 @@ class DataService {
         return this.doPut('ca/validateAndGetPart', params);
     }
 
-    getSIRecord(params){
+    getNcList(params){
+        return this.doPut('nc/list', params);
+    }
+
+    getNcRecord(params){
+        return this.doPut('nc/get', params);
+    }
+
+    getNcTypeList(params){
+        return this.doPut('nc/getNcTypes', params);
+    }
+
+    saveNcIdentification(params){
+        return this.doPut('nc/createOrUpdate', params);
+    }
+
+    validatePO(params){
+        return this.doPut('ca/validateAndGetPart', params);
+    }
+
+	saveCaDiscrepancy(params) {
+        return this.doPut('ca/saveDiscrepancy', params);
+    }    getSIRecord(params){
         return this.doPut('si/getSIRecords', params);
     }
 

@@ -10,7 +10,9 @@ class caDiscrepancyService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-
+    saveCaDiscrepancy(request) {
+        return this.dataService.saveCaDiscrepancy(request).then(result => result.data);
+    }
 
       static factory(dataService) {
         return new caDiscrepancyService(dataService);

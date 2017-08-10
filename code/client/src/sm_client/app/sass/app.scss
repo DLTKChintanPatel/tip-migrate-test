@@ -2499,6 +2499,10 @@ $screen-md-min: 992px !default;
 
 
 /* red boarder and validation styles.*/
+.required {
+  color: red;   
+}
+
 .required-field {
   border-color: red !important;
   border-width: 1px !important;    

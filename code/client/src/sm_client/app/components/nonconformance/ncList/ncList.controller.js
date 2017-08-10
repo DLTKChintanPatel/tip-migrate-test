@@ -12,13 +12,14 @@ class NcListController extends NonconformanceController {
         this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
+        this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGridConfig = this.listGetGridConfig();
         this.ncListgridCanEdit = this.gridCanEdit;
-
+        
         if(this.domain.getNcList().length > 0){
             this.ncListGridData = this.domain.getNcList();
         }else{
-            this.loadCAListGrid();
+            this.loadNcListGrid();
         }
     
 }
@@ -28,7 +29,7 @@ class NcListController extends NonconformanceController {
         gridConfig['columns'] = this.ncListService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
-}
+        }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,  
@@ -36,25 +37,41 @@ class NcListController extends NonconformanceController {
             'editing.allowAdding': 'vm.gridcanedit', 
         }
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.ncListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.ncRowData = e.component.getSelectedRowsData(0)[0];
+                if(this.ncRowData){
+                    let defer = this.getNc(this.ncRowData);
+                    defer.then(data => {
+                        if (!data.message) {
+                            this.domain.setNcData(data);
+                            let rowData = data
+                            // super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+
+                        }
+                    });
+                }
+            }            
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);           
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.ncListData = this.ncListService.getNcData(e)
-            .then(data => {
+            let defer = this.getNc(e.data);
+            defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                if (data.message) {                    
+                    this.$state.go('error', { data: data.message }); 
+                }else{
+                    if(data){
+                        this.domain.setNcData(data);
+                        this.navigateToIdentificationTab(data);
+                    }
                 }
-                this.ncListData = data;
-                if(this.ncListData){
-                    this.domain.setNcRecord(this.ncListData);
-                    // this.navigateToIdentificationTab(e.data);
-                }
-                $log.info('RESULTS: ', this.ncListData);
             });
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -66,31 +83,91 @@ class NcListController extends NonconformanceController {
         return gridConfig;   
     }
 
-     loadCAListGrid() {
+     getNcTypeListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncListService.getNcTypeListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.ncTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }         
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        return gridConfig;
+    }
+
+    loadNcListGrid() {
         this.ncListGridData = this.ncListService.getNcListData()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
-                }
-                this.ncListGridData = data.ncList;
-                if(this.caListGridData){
+                }else{
+                    this.ncListGridData = data.ncList;
+                    this.ncPwAdmin = data.ncPwadmin;
                     this.domain.setNcList(this.ncListGridData);
                 }
-                $log.info('RESULTS: ', this.ncListGridData);
+                $log.info('RESULTS: ', data);
             });
     }
 
-//     CreateCA(path){
-//         this.location.path( path );   
-//     };
+    getNc(rowData){
+        return this.ncListService.getNcData(rowData); 
+    }
 
-//     navigateToIdentificationTab(rowData) {
-//         var params = {auditDTO: rowData, fromState: this.fromState};
-//         $log.info('navigateToCaIdentification', params);
-//         //TODO super.setHeaderInfo(rowData.caDateCreat, rowData.caDateReq, rowData.caStatus, rowData.caSummary, rowData.caType, rowData.caTypeRev, rowData.canumber,rowData.casn, this.dataService.getUser().getUserData().businessUnit);
-//         this.navigateToIdentification(params);
-//     }
+    createNc(){
+            //Clear domain data
+            this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+            this.ncListService.getNcTypeList()
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.ncTypeListGridData = data.ncTypeList;
+                        // this.domain.setCAList(this.caListGridData);
+                    }
+                });
+            angular.element('#NcTypeSelect').modal('show');
+            // this.domain.setCaRecord([]);
+            // this.navigateToIdentificationTab();  
+    };
+
+    
+    ncTypeSelectOkClick() {
+        $log.info('Submit NC type');
+        let dataGrid = getGridInstance(this.ncTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        
+        if(selectedRows.length > 0){
+            let ncType = selectedRows[0];
+            this.domain.clear();
+            this.domain.setNcType(ncType);
+            this.navigateToIdentification();
+            angular.element('#NcTypeSelect').modal('hide');
+        }
+    }
+
+    navigateToIdentificationTab(rowData) {
+        var params = {ncDTO: rowData, fromState: this.fromState};
+        $log.info('navigateToCaIdentification', params);
+        // super.setHeaderInfo(rowData.revision, rowData.ncStatus, rowData.whoModified, rowData.ncWhoResp, rowData.businessUnit, rowData.ncnumber);
+        this.navigateToIdentification(params);
+    }
 }
 
 export default NcListController;
