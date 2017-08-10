@@ -14,6 +14,9 @@ class SourceListController extends SourceInspectionController {
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.sourceListGridConfig = this.listGridConfig();
         this.sourceListgridCanEdit = this.gridCanEdit;
+        this.userData = this.dataService.getUser().getUserData();
+        this.poNumber = null;
+        this.poLineNumber = null;
         if(this.domain.getSIAuth()){
             this.siUserAuth = this.domain.getSIAuth();
         }
@@ -71,14 +74,43 @@ class SourceListController extends SourceInspectionController {
                     this.domain.setSIList(this.siListGridData);
                 }
                 this.siUserAuth = this.domain.getSIAuth();
-                $log.info('RESULTS: ', this.siListGridData);
+                $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
             });
     }
 
      createSI(){
         angular.element('#SiCreate').modal('show');     
     };
+    
+     populateData(){
+        if(this.poNumber != null && this.poLineNumber != null){
 
+            let requestData = {
+            "poNumber": this.poNumber,
+            "poLineNumber": this.poLineNumber
+        }
+            this.siPoRecord = this.sourceListService.getSIRecordData(requestData)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                 this.siPoRecord = data.siRecord;
+                 this.siPartRecord = data.siPartRecord;
+                 this.vendorDetail = data.vendorDetails;
+                 this.domain.setVendorDetail(this.vendorDetail);
+                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord,this.vendorDetail);
+            });
+
+        }
+
+    }
+
+    getInternalContact(){
+        this.internalContact = this.domain.getVendorDetail();
+        this.userData.loginId = this.internalContact.contact1;
+        
+    }
 }
 
 export default SourceListController;
