@@ -6,8 +6,8 @@ class ncIdentificationService {
         this.dataService = dataService;
     }
 
-    saveNcIdentification(ncIdntificationData) {
-        return this.dataService.saveCaIdentification(request).then(result => result.data);
+    saveNcIdentification(request) {
+        return this.dataService.saveNcIdentification(request).then(result => result.data);
     }
 
     validatePO(params) {

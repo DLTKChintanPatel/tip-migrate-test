@@ -47,7 +47,7 @@ class NcListController extends NonconformanceController {
                     let defer = this.getNc(this.ncRowData);
                     defer.then(data => {
                         if (!data.message) {
-                            this.domain.setNcRecord(data);
+                            this.domain.setNcData(data);
                             let rowData = data
                             // super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
 
@@ -68,7 +68,7 @@ class NcListController extends NonconformanceController {
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
-                        this.domain.setNcRecord(data);
+                        this.domain.setNcData(data);
                         this.navigateToIdentificationTab(data);
                     }
                 }
