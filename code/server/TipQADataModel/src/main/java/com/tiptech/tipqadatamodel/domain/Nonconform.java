@@ -153,6 +153,7 @@ public class Nonconform  implements java.io.Serializable {
      private String reworkOperationCode;//Added for issue 31427.
      private Long reworkStepOrder;//Added for issue 31427.
      private Long reworkStepOrderSub;//Added for issue 31427.
+     private String ncPnDesc;
 
     public Nonconform() {
     }
@@ -1098,9 +1099,14 @@ public class Nonconform  implements java.io.Serializable {
         this.reworkStepOrderSub = reworkStepOrderSub;
     }
 
+    public String getNcPnDesc() {
+        return ncPnDesc;
+    }
 
-
-
+    public void setNcPnDesc(String ncPnDesc) {
+        this.ncPnDesc = ncPnDesc;
+    }
+    
 }
 
 

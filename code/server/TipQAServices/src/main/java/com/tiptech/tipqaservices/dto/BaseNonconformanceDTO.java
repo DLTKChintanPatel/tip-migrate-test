@@ -23,12 +23,14 @@ public class BaseNonconformanceDTO extends BaseDTO {
     protected String businessUnit;
     private String whoModified;
     protected String ncType;
-    protected long ncTypeRev;
+    protected Long ncTypeRev;
     protected String ncStatus;
     protected String modLinkFrom;
-    protected long modLinkSn;
+    protected Long modLinkSn;
     protected long revision;
     protected String ncPn;
+    protected String ncPo;
+    protected Long ncLn;
     protected String ncPnDesc;
     protected String ncPnRev;
     protected String workOrder;
@@ -46,6 +48,8 @@ public class BaseNonconformanceDTO extends BaseDTO {
     protected String ncProgramcode;
     protected String ncPartCriticality;
     protected String ncSupPn;
+    protected String siteCode;
+    protected String ncSupplier;
     protected String ncBuyer;
     protected String ncSummary;
     protected String customerNumber;
@@ -101,11 +105,11 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.ncType = ncType;
     }
 
-    public long getNcTypeRev() {
+    public Long getNcTypeRev() {
         return ncTypeRev;
     }
 
-    public void setNcTypeRev(long ncTypeRev) {
+    public void setNcTypeRev(Long ncTypeRev) {
         this.ncTypeRev = ncTypeRev;
     }
 
@@ -125,11 +129,11 @@ public class BaseNonconformanceDTO extends BaseDTO {
         this.modLinkFrom = modLinkFrom;
     }
 
-    public long getModLinkSn() {
+    public Long getModLinkSn() {
         return modLinkSn;
     }
 
-    public void setModLinkSn(long modLinkSn) {
+    public void setModLinkSn(Long modLinkSn) {
         this.modLinkSn = modLinkSn;
     }
     
@@ -450,6 +454,39 @@ public class BaseNonconformanceDTO extends BaseDTO {
     public void setNcInspector(String ncInspector) {
         this.ncInspector = ncInspector;
     }
+
+    public String getNcPo() {
+        return ncPo;
+    }
+
+    public void setNcPo(String ncPo) {
+        this.ncPo = ncPo;
+    }
+
+    public Long getNcLn() {
+        return ncLn;
+    }
+
+    public void setNcLn(Long ncLn) {
+        this.ncLn = ncLn;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getNcSupplier() {
+        return ncSupplier;
+    }
+
+    public void setNcSupplier(String ncSupplier) {
+        this.ncSupplier = ncSupplier;
+    }
+    
 
     @Override
     public String toString() {

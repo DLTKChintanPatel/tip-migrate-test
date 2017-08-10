@@ -22,6 +22,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<NcSerialCreateDTO> serialCreate;
     private NcType ncTypeObject; 
     private NcPwadmin ncPwadminObject;
+    private Nonconform ncRecord;
 
 
     public List<TraceableElementDTO> getSerialMaster() {
@@ -62,6 +63,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setNcPwadminObject(NcPwadmin ncPwadminObject) {
         this.ncPwadminObject = ncPwadminObject;
+    }
+
+    public Nonconform getNcRecord() {
+        return ncRecord;
+    }
+
+    public void setNcRecord(Nonconform ncRecord) {
+        this.ncRecord = ncRecord;
     }
 
     @Override
