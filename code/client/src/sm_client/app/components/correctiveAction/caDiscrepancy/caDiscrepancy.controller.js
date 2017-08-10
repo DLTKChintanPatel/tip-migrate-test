@@ -18,7 +18,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.scope = {};
         this.caLineItem = {};
         this.scope.currentNumber = 0;
-        this.scope.letterHighest = 'A'; 
+        this.scope.letterHighest = 'A';
+        this.isCaViewOnly = false; 
         this.activate();
     }
     
@@ -75,6 +76,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                     return i.id;
                 }).join(', ');
             }
+        }
+
+        this.sortableOptionsResponseActionView = {
+            disabled : true
+        }
+        this.sortableOptionsContainmentActionView = {
+            disabled : true
+        }
+        this.sortableOptionsRiskAssessmentView = {
+            disabled : true
         }
     }
 
@@ -133,9 +144,15 @@ class caDiscrepancyController extends CorrectiveActionController {
     loadUILayout() {  
         this.defaultUiFields();
         let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
-        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
-    }
+        if(this.caRecord){
+            if(this.caRecord.caStatus !== 'NEW'){
+                this.isCaViewOnly = true;
+                this.setScreenViewOnly();
+            } 
+        }
+}
 
     assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
         this.assignUILayoutDataSources(generalView);
@@ -151,7 +168,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         ];
         this.generalView = [  
             {
-                id: 7,
+                id: "descriptionText",
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "DISCREPANCY_DESCRIPTION",
                 isVisible: true,
@@ -163,7 +180,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "updateDiscrepancyText", 
             },
             {
-                id: 1,
+                id: "caLetter",
                 elementType: "input",
                 displayLabelID: "LETTER",
                 isVisible: true,
@@ -172,18 +189,18 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "caLetter",
             },
             {
-                id: 4,
+                id: "caCategory",
                 elementType: "dropdownInputCombo",
                 displayLabelID: "CATEGORY_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "caLineItem",
                 dropdownselection: "caCategoryCode",
                 bindValue: "caCategory",
                 inputBindValue: "",
             },          
             {
-                id: 2,
+                id: "letterHighest",
                 elementType: "input",
                 displayLabelID: "HIGHEST_LETTER",
                 isVisible: true,
@@ -192,27 +209,28 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "letterHighest",
             },
             {
-                id: 5,
+                id: "processCode",
                 elementType: "dropdownInputCombo",
                 displayLabelID: "PROCESS_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "caLineItem",
                 dropdownselection: "caProcessCode",
                 bindValue: "processCode",
                 inputBindValue: "",
             },
             {
-                id: 3,
-                elementType: "input",
+                id: "defectLocation",
+                elementType: "dropdown",
                 displayLabelID: "DEFECT_LOCATION",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
                 bindValue: "defectLocation",
+                dropdownselection: "caLocationCode"
             },            
             {
-                id: 6,
+                id: "d2ProblemDefined",
                 elementType: "checkbox",
                 displayLabelID: "PROBLEM_DEFINED",
                 isVisible: true,
@@ -224,7 +242,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.responseActionView = [            
             {
-                id: 11,
+                id: "eraText",
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "ERA_COMMENTS",
                 isVisible: true,
@@ -236,7 +254,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "updateEraText", 
             },
             {
-                id: 10,
+                id: "dateEraComplete",
                 elementType: "input",
                 displayLabelID: "DATA_ERA_COMPLETE",
                 isVisible: true,
@@ -245,7 +263,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateEraComplete",
             },
             {
-                id: 8,
+                id: "eraImplemented",
                 elementType: "checkbox",
                 displayLabelID: "ERA_IMPLEMENTED",
                 isVisible: true,
@@ -255,7 +273,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "setResetEra",
             },           
             {
-                id: 9,
+                id: "eraPerformedBy",
                 elementType: "input",
                 displayLabelID: "ERA_PERFORMED_BY",
                 isVisible: true,
@@ -266,7 +284,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         ];
         this.containmentActionView = [
             {
-                id: 16,
+                id: "containmentText",
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "CONTAINMENT_COMMENTS",
                 isVisible: true,
@@ -278,7 +296,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "updateContainmentText", 
             },
              {
-                id: 15,
+                id: "dateContainmentDue",
                 elementType: "input",
                 displayLabelID: "DATA_CONTAINMENT_DUE",
                 isVisible: true,
@@ -287,7 +305,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateContainmentDue",  
             },         
             {
-                id: 13,
+                id: "containPerformedBy",
                 elementType: "input",
                 displayLabelID: "CONTAINMENT_PERFORMED_BY",
                 isVisible: true,
@@ -296,7 +314,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "containPerformedBy",
             },
             {
-                id: 14,
+                id: "dateContainComplete",
                 elementType: "input",
                 displayLabelID: "DATA_CONTAINMENT_COMPLETE",
                 isVisible: true,
@@ -305,7 +323,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateContainComplete",         
             },
             {
-                id: 12,
+                id: "containImplemented",
                 elementType: "checkbox",
                 displayLabelID: "CONTAINMENT_IMPLEMENTED",
                 isVisible: true,
@@ -318,7 +336,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.riskAssessmentView = [
              {
-                id: 21,
+                id: "riskAssessmentText",
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "RISK_ASSESSMENT_COMMENTS",
                 isVisible: true,
@@ -330,7 +348,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "updateRiskAssessmentText", 
             },
              {
-                id: 18,
+                id: "riskCompletedBy",
                 elementType: "input",
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
                 isVisible: true,
@@ -339,7 +357,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "riskCompletedBy", 
             },
              {
-                id: 20,
+                id: "riskAssessmentLevel",
                 elementType: "input",
                 displayLabelID: "RISK_ASSESSMENT_LEVEL",
                 isVisible: true,
@@ -348,7 +366,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "riskAssessmentLevel",
             },
             {
-                id: 19,
+                id: "dateRiskCompleted",
                 elementType: "input",
                 displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
@@ -357,7 +375,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 bindValue: "dateRiskCompleted",
             },
             {
-                id: 17,
+                id: "riskCompleted",
                 elementType: "checkbox",
                 displayLabelID: "RISK_ASSESSMENT_COMPLETED",
                 isVisible: true,
@@ -392,7 +410,17 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.clickAdd();
         }
         this.loadUILayout();
+        this.showHideFieldsBasedOnCaType();
         this.updateViews();
+    }
+
+    showHideFieldsBasedOnCaType(){
+        let caType = this.caIdentificationData.caTypes;
+        if(caType.typeStyle === 'T'){
+            this.lookUpUIElementById["d2ProblemDefined"].isVisible = true;
+        }else{
+            this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
+        }
     }
 
     populateCodes() {
@@ -406,6 +434,12 @@ class caDiscrepancyController extends CorrectiveActionController {
         if(this.caDiscrepancyData.caProcessCodes){
             for(var i=0; i < this.caDiscrepancyData.caProcessCodes.length; i++){
                 this.caLineItem.caProcessCode.push(this.caDiscrepancyData.caProcessCodes[i].processCode);
+            }
+        }
+        this.caLineItem.caLocationCode = [];
+        if(this.caDiscrepancyData.caDefectLocation){
+            for(var i=0; i < this.caDiscrepancyData.caDefectLocation.length; i++){
+                this.caLineItem.caLocationCode.push(this.caDiscrepancyData.caDefectLocation[i].defectLocation);
             }
         }
     }
@@ -769,6 +803,39 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.caDiscrepancyData.calineD[i].isContainAttachmentRevised = 'F';
                 this.caDiscrepancyData.calineD[i].isRiskAttachmentRevised = 'F';
             }
+        }
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    process() {
+        this.validateCaLines();
+    }
+
+    validateCaLines() {
+        this.warningMessage = '';
+        let caType = this.caIdentificationData.caTypes;
+        if(caType.typeStyle === 'T'){
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
+                    this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
+                }
+                if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
+                    this.warningMessage = this.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
+                }
+                if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
+                    this.warningMessage = this.vari[0].WARN_ERA_IMPLEMENTED;
+                }
+                if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
+                    this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
+                }
+            }
+        }
+        if(this.warningMessage){
+            angular.element('#warningMess').modal('show');
         }
     }
 }

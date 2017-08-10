@@ -23,10 +23,10 @@
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'dropdown'" ng-show="vm.element.isVisible">
-	<div class="row form-inline">
+	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isDisabled"></select>
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
@@ -58,7 +58,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" style="height:58px;">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isDisabled"></attachmentbar>
+			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></attachmentbar>
 		</div>
 	</div>
 </div>
@@ -66,12 +66,12 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" style="height:83px;" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 	<div class="row">
 		<div class="col-sm-12" style="height:24px;">
-			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isDisabled"></attachmentbar>
+			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></attachmentbar>
 		</div>
 	</div>
 </div>
@@ -104,10 +104,10 @@
 	<div class="row no-gutters">
 		<div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
 			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]"
-			 ng-disabled="vm.element.isDisabled"></select>
+			 ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 		<div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-			<input type="text" ng-model="vm.element.dataSource[vm.element.inputBindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.inputBindValue]" class="form-control" ng-readonly="true"/>
 		</div>
 	</div>
 </div>

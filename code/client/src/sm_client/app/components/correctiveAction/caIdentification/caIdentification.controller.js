@@ -409,6 +409,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
+        this.isCaViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
@@ -513,8 +514,13 @@ class CaIdentificationController extends CorrectiveActionController {
             }
             this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);            
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
+            if(this.caRecord){
+                if(this.caRecord.caStatus !== 'NEW'){
+                    this.setScreenViewOnly();
+                } 
+            }
             this.drawAsterisks();
         });
     }
