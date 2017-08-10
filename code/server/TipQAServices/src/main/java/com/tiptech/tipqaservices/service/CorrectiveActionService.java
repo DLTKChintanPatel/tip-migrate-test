@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveTaskPlanDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -802,10 +803,10 @@ public class CorrectiveActionService {
         return response;
     }
     
-    public CaProcessRequestDTO processToNextCaState(CaProcessRequestDTO req) throws Exception{
+    public CaProcessResponseDTO processToNextCaState(CaProcessRequestDTO req) throws Exception{
 //        CaProcessRequestDTO response = new CaProcessRequestDTO();
-        Correct correctObj = new Correct();
-        correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
         Date date = null;
@@ -821,38 +822,37 @@ public class CorrectiveActionService {
         if("WCA".equals(req.getNextState())){
             List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
             if(calineDList == null || calineDList.isEmpty()){
-                req.setMessage("No Discrepancy records found associated to CA: "+req.getCasn());
-                req.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return req;
+                response.setMessage("DISCREPANCY"+req.getCasn());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return response;
             }
             else{
+                List<CalineCaCo> calineCaCoList = new ArrayList<>();
                 for(CalineD calineD: calineDList){
                     CalineCaCo calineCaCoTemp = new CalineCaCo();
                     setFildsInCaCoTemp(calineCaCoTemp, calineD);
                     correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
-                }           
+                    calineCaCoList.add(calineCaCoTemp);
+                }
+                response.setCalineCaCo(calineCaCoList);
             }
             Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
             if(escNotifyWCA != null && date != null){
                     Date nextEscDate = this.addDates(date, escNotifyWCA, req.getBusinessUnit());
                     correctObj.setNextEscDate(nextEscDate);
             }
-            updateCaRecordObjFields(correctObj, "WCA");
-            afterStatus = "WCA";
-            beforeStatus = "NEW";
+            updateCaRecordObjFields(correctObj, req.getNextState());
         }
         else if("WA".equals(req.getNextState())){
             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj);
-            updateCaRecordObjFields(correctObj, "WA");
-            afterStatus = "WA";
-            beforeStatus = "WCA";
+            updateCaRecordObjFields(correctObj, req.getNextState());
         }
         else if("WCL".equals(req.getNextState())){
             List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
             if(calineCaCoList == null || calineCaCoList.isEmpty()){
-                req.setMessage("No Cause/Corrrective Action records found associated to CA: "+req.getCasn());
-                req.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return req;
+                response.setMessage("WARN_DISCREPANCY_LETTER");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return response;
             }
             else{
                 for(CalineCaCo calineCaCo: calineCaCoList){
@@ -861,22 +861,19 @@ public class CorrectiveActionService {
                     correctiveActionDAO.saveCalineCls(calineClsTemp);
                 }           
             }
-            updateCaRecordObjFields(correctObj, "WCL");
-            afterStatus = "WCL";
-            beforeStatus = "WFL";
+            updateCaRecordObjFields(correctObj, req.getNextState());
         }else if("CLS".equals(req.getNextState())){
-            updateCaRecordObjFields(correctObj, "CLS");
-            afterStatus = "CLS";
-            beforeStatus = "WCL";
+            updateCaRecordObjFields(correctObj, req.getNextState());
         }
 
         Boolean isCaUpdated = false;
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
         if(isCaUpdated){
-            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), afterStatus, beforeStatus);
+            response.setCaRecord(correctObj);
+            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginid(), req.getNextState(), req.getCurrentState());
         }
         
-        return req;
+        return response;
     }
     
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj) throws SQLException, Exception{

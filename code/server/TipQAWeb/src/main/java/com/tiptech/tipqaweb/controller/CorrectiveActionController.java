@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
@@ -204,12 +205,12 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/processCa", method = RequestMethod.PUT)
-    public @ResponseBody CaProcessRequestDTO processToNextCaState(@RequestBody CaProcessRequestDTO req){
-        CaProcessRequestDTO response = null;
+    public @ResponseBody CaProcessResponseDTO processToNextCaState(@RequestBody CaProcessRequestDTO req){
+        CaProcessResponseDTO response = null;
         try {
             response = correctiveActionService.processToNextCaState(req);
         } catch (Exception e) {
-            response = new CaProcessRequestDTO();
+            response = new CaProcessResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
