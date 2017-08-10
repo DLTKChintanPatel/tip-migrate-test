@@ -141,19 +141,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.setupAttachBars(this.riskAssessmentAttachSettings);
     }
 
-    loadUILayout() {  
-        this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
-        if(this.caRecord){
-            if(this.caRecord.caStatus !== 'NEW'){
-                this.isCaViewOnly = true;
-                this.setScreenViewOnly();
-            } 
-        }
-}
-
     assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(responseActionView)
@@ -410,8 +397,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.clickAdd();
         }
         this.loadUILayout();
-        this.showHideFieldsBasedOnCaType();
-        this.updateViews();
     }
 
     showHideFieldsBasedOnCaType(){
@@ -776,6 +761,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     updateDiscrepancyText() {
+        console.log("updateDiscrepancyText");
         this.caLineItem.isTextRevised = 'T';
     }
 
@@ -837,6 +823,88 @@ class caDiscrepancyController extends CorrectiveActionController {
         if(this.warningMessage){
             angular.element('#warningMess').modal('show');
         }
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let caType = this.caRecord.caType
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: caType,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.responseActionView) {
+                        this.responseActionView = uiLayoutObj.responseActionView;
+                    }
+                    if(uiLayoutObj.containmentActionView) {
+                        this.containmentActionView = uiLayoutObj.containmentActionView;
+                    }
+                    if(uiLayoutObj.riskAssessmentView) {
+                        this.riskAssessmentView = uiLayoutObj.riskAssessmentView;
+                    }
+                    if(uiLayoutObj.CADrawerView) {
+                        this.CADrawerView = uiLayoutObj.CADrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+caType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if(this.caRecord){
+                if(this.caRecord.caStatus !== 'NEW'){
+                    this.isCaViewOnly = true;
+                    this.setScreenViewOnly();
+                } 
+            }
+            this.showHideFieldsBasedOnCaType();
+            this.updateViews();
+        });
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        let caType = this.caIdentificationData.caTypes.type;
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
+        let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
+        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+        let CADrawerView = this.getViewWithoutDataSources(this.CADrawerView);
+
+        let uiLayout = {generalView: generalView, responseActionView: responseActionView, containmentActionView: containmentActionView, riskAssessmentView: riskAssessmentView, CADrawerView: CADrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: caType,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 }
 
