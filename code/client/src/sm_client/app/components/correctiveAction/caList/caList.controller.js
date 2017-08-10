@@ -46,7 +46,7 @@ class CaListController extends CorrectiveActionController {
                     let defer = this.getCA(this.caRowData);
                     defer.then(data => {
                         if (!data.message) {
-                            this.domain.setCaRecord(data);
+                            this.domain.setDomainData(data);
                             let rowData = data.caResults;
                             super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
 
@@ -67,7 +67,7 @@ class CaListController extends CorrectiveActionController {
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
-                        this.domain.setCaRecord(data);
+                        this.domain.setDomainData(data);
                         this.navigateToIdentificationTab(data.caResults);
                     }
                 }
@@ -142,7 +142,7 @@ class CaListController extends CorrectiveActionController {
                 }
             });
         angular.element('#CaTypeSelect').modal('show');
-        // this.domain.setCaRecord([]);
+        // this.domain.setDomainData([]);
         // this.navigateToIdentificationTab();  
     };
 

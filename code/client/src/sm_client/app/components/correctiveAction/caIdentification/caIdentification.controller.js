@@ -22,7 +22,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
         this.caRecord = {};
-        this.caIdentificationData = this.domain.getCaRecord();
+        this.caIdentificationData = this.domain.getDomainData();
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -567,6 +567,30 @@ class CaIdentificationController extends CorrectiveActionController {
         });
     }
 
+    processToWCA(){
+        let params = {
+            nextState: 'WCA',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginid: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caIdentificationData.caResults = data.caRecord;
+                    this.caIdentificationData.calineCaCo = data.calineCaCo;
+                    this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
+                }    
+        }); 
+    }
 
 }
 

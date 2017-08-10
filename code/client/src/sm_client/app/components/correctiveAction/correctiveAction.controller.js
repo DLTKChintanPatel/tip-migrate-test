@@ -37,6 +37,10 @@ class CorrectiveActionController extends ComponentController{
         let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
         return frmtDate;
     }
+
+    processCa(params){
+        return this.dataService.processCa(params).then(result => result.data)
+    }
 }
 
 export default CorrectiveActionController;

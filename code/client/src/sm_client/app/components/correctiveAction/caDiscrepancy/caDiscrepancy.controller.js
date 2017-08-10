@@ -10,7 +10,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
-        this.caIdentificationData = this.domain.getCaRecord();
+        this.caIdentificationData = this.domain.getDomainData();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
@@ -384,7 +384,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen() {
-        this.caDiscrepancyData = this.domain.getCaRecord();
+        this.caDiscrepancyData = this.domain.getDomainData();
         // this.caLineItem = this.caDiscrepancyData.calineD[0];
         this.caLineItem = this.getCALine('A');
         if(!this.objectIsEmpty(this.caLineItem)){
@@ -823,6 +823,31 @@ class caDiscrepancyController extends CorrectiveActionController {
         if(this.warningMessage){
             angular.element('#warningMess').modal('show');
         }
+    }
+
+    processToWCA(){
+        let params = {
+            nextState: 'WCA',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginid: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caIdentificationData.caResults = data.caRecord;
+                    this.caIdentificationData.calineCaCo = data.calineCaCo;
+                    this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
+                }    
+        }); 
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */

@@ -1074,14 +1074,6 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
-	getCaTypeList(params){
-        return this.doPut('ca/getCaTypes', params);
-    }
-     
-    getSIList(params){
-        return this.doPut('si/list', params);
-    }
-
     getCaRecord(params){
         return this.doPut('ca/get', params);
     }
@@ -1094,6 +1086,30 @@ class DataService {
         return this.doPut('ca/validateAndGetPart', params);
     }
 
+	getCaTypeList(params){
+        return this.doPut('ca/getCaTypes', params);
+    }
+    
+    saveCaDiscrepancy(params) {
+        return this.doPut('ca/saveDiscrepancy', params);
+    }
+
+    validatePO(params){
+        return this.doPut('ca/validateAndGetPart', params);
+    }
+
+    processCa(params){
+        return this.doPut('ca/processCa', params);
+    }
+
+
+    //Source Inspection 
+    getSIList(params){
+        return this.doPut('si/list', params);
+    }
+
+
+    //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
     }
@@ -1105,15 +1121,6 @@ class DataService {
     getNcTypeList(params){
         return this.doPut('nc/getNcTypes', params);
     }
-
-    validatePO(params){
-        return this.doPut('ca/validateAndGetPart', params);
-    }
-
-    saveCaDiscrepancy(params) {
-        return this.doPut('ca/saveDiscrepancy', params);
-    }
-
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
