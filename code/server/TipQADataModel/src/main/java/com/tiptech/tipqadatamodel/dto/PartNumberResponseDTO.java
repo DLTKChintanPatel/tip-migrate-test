@@ -17,6 +17,8 @@ public class PartNumberResponseDTO extends BaseDTO{
     private String partDesc;
     private String commRefNum;
     private String partRevision;
+    private String mslLevel;
+    private String partBuyer;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -81,4 +83,21 @@ public class PartNumberResponseDTO extends BaseDTO{
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
     }
+
+    public String getMslLevel() {
+        return mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
+
+    public String getPartBuyer() {
+        return partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+    
 }

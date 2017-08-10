@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import java.util.List;
@@ -21,6 +22,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<NcSerialCreateDTO> serialCreate;
     private NcType ncTypeObject; 
     private NcPwadmin ncPwadminObject;
+    private Nonconform ncRecord;
 
 
     public List<TraceableElementDTO> getSerialMaster() {
@@ -61,6 +63,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
 
     public void setNcPwadminObject(NcPwadmin ncPwadminObject) {
         this.ncPwadminObject = ncPwadminObject;
+    }
+
+    public Nonconform getNcRecord() {
+        return ncRecord;
+    }
+
+    public void setNcRecord(Nonconform ncRecord) {
+        this.ncRecord = ncRecord;
     }
 
     @Override
