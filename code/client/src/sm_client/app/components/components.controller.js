@@ -263,6 +263,17 @@ class ComponentController {
         this.removeOrAddListeners(true);
     }
 
+    /** Set the screen in view only mode */
+    setScreenViewOnly(allSections){
+        let lookUpMap = {};
+        let tempLayoutArray  = allSections;
+        for(let j = 0 ; j < tempLayoutArray.length; j++){
+            for  (let  i  =  0, temp = tempLayoutArray[j], len  =  temp.length;  i  <  len;  i++) {
+                temp[i].isReadOnly = true;
+            } 
+		}
+	}
+
     /** createAndLoadLookUpMap allows lookup by "id" of UI Layout element so properties can be directly modified. For example the isReadOnly property. */
     createAndLoadLookUpMap(allSections){
         this.lookUpMap = {};
@@ -307,7 +318,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }   
 
