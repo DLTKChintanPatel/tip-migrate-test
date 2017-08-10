@@ -5,8 +5,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.SiCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
+import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import com.tiptech.tipqaservices.service.SourceInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,6 +41,34 @@ public class SourceInspectionController {
             response = sourceInspectionService.getSiList(req);
         } catch (Exception e) {
             response = new SiListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+//    @RequestMapping(value = "/si/create", method = RequestMethod.PUT)
+//    public @ResponseBody SiCreateResponseDTO getSiList(@RequestBody SiCreateRequestDTO req){
+//        SiCreateResponseDTO response = null;
+//        try {
+//            response = sourceInspectionService.getSiCreate(req);
+//        } catch (Exception e) {
+//            response = new SiCreateResponseDTO();
+//            System.out.println(req.toString());
+//            logger.error(e.getMessage(), e);
+//            response.setMessage("Service failed due to unexpected exception.");
+//        }
+//        return response;
+//    }
+    
+     @RequestMapping(value = "/si/getSIRecords", method = RequestMethod.PUT)
+    public @ResponseBody SiRecordsResponseDTO getSiList(@RequestBody SiRecordsRequestDTO req){
+        SiRecordsResponseDTO response = null;
+        try {
+            response = sourceInspectionService.getSIRecord(req);
+        } catch (Exception e) {
+            response = new SiRecordsResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
