@@ -3,6 +3,7 @@ HOME = Home
 BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
+ENTER_REQUIRED_FIELDS = Please enter all required fields.
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -595,6 +596,12 @@ TYPE_STYLE = Type Style
 
 #caIdentification.html
 PART_NOT_FOUND = PO number and PO line combination is invalid.
+
+#caDiscrepancy.html
+WARN_D2_PROBLEM_DEFINED = The 'D2 Problem Defined' checkbox must be checked before processing this Corrective Action. 
+WARN_ERA_IMPLEMENTED = The 'ERA Implemented' checkbox must be checked before processing this Corrective Action. 
+WARN_CONTAINMENT_IMPLEMENTED = The 'Containment Implemented' checkbox must be checked before processing this Corrective Action. 
+WARN_RISK_ASSESSMENT_COMPLETE = The 'Risk Assessment Completed' checkbox must be checked before processing this Corrective Action. 
 
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
