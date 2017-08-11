@@ -175,17 +175,19 @@ public class AssetManagementService {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
         for (AssetSaveRequestDTO asset : req.getSaveRequests()) {
             boolean isNewTool = false;
-            if (asset.getGtStatusCode() != null) {
-                if (asset.getGtStatusCode().equals("NEW")) {
-                    isNewTool = true;
-                }
+            String currentToolStatus = asset.getGtStatusCode();
+            if (("NEW").equals(currentToolStatus)) {
+                isNewTool = true;
             }
             if (!isNewTool) {
                 asset.setGtStatusCode("IE");
                 checkInAsset(asset);
             }
-
-            asset.setGtStatusCode("OE");
+			/** 
+			 *  We should not be changing the tool status when the user just updates
+			 *  the location.
+             */
+            asset.setGtStatusCode(currentToolStatus);
             checkOutAssetForUpdateLocation(asset);
         }
 
@@ -482,13 +484,11 @@ public class AssetManagementService {
             gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
             gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
             gtMaster.setEscCalibLoginid(null);
-            gtMaster.setCalDueDate(null);
             gtMaster.setRecalcCalDue("F");
         } else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE) {
             gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
             gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
             gtMaster.setEscCalibLoginid(null);
-//            gtMaster.setCalDueDate(null);
             gtMaster.setRecalcCalDue("F");
         } else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
             gtMaster.setLocation(!isNullorEmpty(asset.getStockRoomLocation()) ? asset.getStockRoomLocation() : gtMaster.getLocation());
