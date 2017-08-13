@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
+import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
@@ -22,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.CaStdLines;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
@@ -69,6 +71,8 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
+import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
+import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveTaskPlanDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -158,6 +162,9 @@ public class CorrectiveActionService {
     @Autowired
     private SecurityDAO securityDAO;
     
+    @Autowired
+    private CaStdLinesDAO caStdLinesDAO;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -243,7 +250,7 @@ public class CorrectiveActionService {
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
-        
+
         response.setCaClosure(CaClosure);
 //        response.setCaTaskPlan(caTaskPlan);
         response.setCalineCaCo(calineCaCo);
@@ -509,12 +516,16 @@ public class CorrectiveActionService {
                 setDeafultCalineDFields(calineDUpdate);
             } else {
                 updatesCalineD.setRevision(fetchedCalineD.getRevision());
-                String[] excludedProperties = {"revisedDate", "dateEraComplete", "dateContainComplete", "dateContainmentDue", "dateRiskCompleted", "descriptionText", "eraText", "containmentText", "riskAssessmentText"};
+                String[] excludedProperties = {"revisedDate", "dateEraComplete", "dateContainComplete", "dateContainmentDue", "dateRiskCompleted", "descriptionText", "eraText", "containmentText", "riskAssessmentText", "isAttachmentRevised", "isEraAttachmentRevised", "isContainAttachmentRevised", "isRiskAttachmentRevised"};
                 canSave = (PropertyHelper.isModified(fetchedCalineD, updatesCalineD, false, excludedProperties) || 
                         ("T".equalsIgnoreCase(calineD.getIsTextRevised()))  ||
                         ("T".equalsIgnoreCase(calineD.getIsContainTextRevised()))  ||
                         ("T".equalsIgnoreCase(calineD.getIsEraTextRevised()))  ||
-                        ("T".equalsIgnoreCase(calineD.getIsRiskTextRevised())));
+                        ("T".equalsIgnoreCase(calineD.getIsRiskTextRevised())) ||
+                        ("T".equalsIgnoreCase(calineD.getIsAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(calineD.getIsEraAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(calineD.getIsContainAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(calineD.getIsRiskAttachmentRevised())));
                 calineDUpdate = fetchedCalineD;
             }
             if (!canSave) {
@@ -588,6 +599,7 @@ public class CorrectiveActionService {
     
     public CalineCaCoListDTO saveCauseCorrectiveAction(CalineCaCoListDTO req) throws Exception{
         List<CalineCaCo> calineCaCoList = req.getCalineCaCoList();
+        List<CalineCaCo> calineCaCoRespList = new ArrayList<>();
         List<CalineCaCo> calineCaCoListFromDb = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
         if(!isNull(calineCaCoListFromDb)){
             calineCaCoListFromDb.forEach((calineCaCoFromDb) -> {
@@ -609,7 +621,6 @@ public class CorrectiveActionService {
             CalineCaCo calineCaCoUpdate = null;
             CalineCaCo fetchedCalineCaCo = null;
             calineCaCo.setCasn(req.getCasn());
-            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
             boolean found = false;
             for(int i = 0; i < calineCaCoListFromDb.size() && !found; i++) {
                 if (calineCaCoListFromDb.get(i).getCaLetter().equals(calineCaCo.getCaLetter())) {
@@ -622,9 +633,9 @@ public class CorrectiveActionService {
             boolean canSave = false;
             
             CalineCaCo updatesCalineCaCo = new CalineCaCo();
-            BeanUtils.copyProperties(calineCaCo, updatesCalineCaCo, PropertyHelper.getNullPropertyNames(calineCaCo));
+            BeanUtils.copyProperties(calineCaCo, updatesCalineCaCo);
 
-            String[] excludedProperties = {"calineCaCoPk", "popupComplete", "isPopupRevised", "isAttachmentRevised", "revision"};
+//            String[] excludedProperties = {"calineCaCoPk", "popupComplete", "isPopupRevised", "isAttachmentRevised", "revision"};
             if (isNew) {
                 canSave = true;
                 calineCaCoUpdate = updatesCalineCaCo;
@@ -632,10 +643,19 @@ public class CorrectiveActionService {
                 setDeafultValuesCalineCaCo(calineCaCoUpdate);
             } else {
                 updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
-                canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, true, PropertyHelper.getAllPropertyNames(calineCaCo)) || ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()));
+                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "dateRcaDefined", "datePcaDefined", "actionDueDate", "firstPassApprovalDate", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised"};
+                canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, false, excludedProperties) || 
+                        ("T".equalsIgnoreCase(calineCaCo.getIsCauseTextRevised()))  ||
+                        ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()))  ||
+                        ("T".equalsIgnoreCase(calineCaCo.getIsPreventTextRevised()))  ||
+                        ("T".equalsIgnoreCase(calineCaCo.getIsCauseAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(calineCaCo.getIsCaAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(calineCaCo.getIsPaAttachmentRevised()));
                 calineCaCoUpdate = fetchedCalineCaCo;
             }
-            
+            if (!canSave) {
+                calineCaCoRespList.add(calineCaCoUpdate);
+            }
             if (!canSave) {
                 continue;
             }
@@ -646,15 +666,16 @@ public class CorrectiveActionService {
                 calineCaCoUpdate.setRevision(1);
                 correctiveActionDAO.saveCalineCaCo(calineCaCoUpdate);
             } else {
-                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCaCo));
-                BeanUtils.copyProperties(updatesCalineCaCo, calineCaCoUpdate, excludedProperties);
+//                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCaCo));
+                BeanUtils.copyProperties(updatesCalineCaCo, calineCaCoUpdate);
                 calineCaCoUpdate.setRevision(calineCaCoUpdate.getRevision() + 1);    
                 correctiveActionDAO.updateCalineCaCo(calineCaCoUpdate);
             }
+            calineCaCoRespList.add(calineCaCoUpdate);
             BeanUtils.copyProperties(calineCaCoUpdate, calineCaCo, PropertyHelper.getNullPropertyNames(calineCaCoUpdate));
         }
         CalineCaCoListDTO response = new CalineCaCoListDTO();
-        response.setCalineCaCoList(calineCaCoList);
+        response.setCalineCaCoList(calineCaCoRespList);
         return response;
     }
     
@@ -956,5 +977,13 @@ public class CorrectiveActionService {
         if(calineDUpdate.getIsRiskAttachmentRevised().equalsIgnoreCase("T")){
             calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getRiskMtsn()));           
         }
+    }
+    
+    public CaStdLinesResponseDTO getStandardText(CaStdLinesRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText());
+        CaStdLinesResponseDTO response = new CaStdLinesResponseDTO();
+        response.setStandardTexts(caStandardTexts);
+        return response;
     }
 }

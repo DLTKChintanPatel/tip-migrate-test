@@ -72,10 +72,6 @@ public class CalineD  implements java.io.Serializable {
     private String eraText;
     private String containmentText;
     private String riskAssessmentText;
-//    private String isDescriptionTextRevised;
-//    private String isEraTextRevised;
-//    private String containmentText;
-//    private String riskAssessmentText;
     
     public CalineD() {
     }
