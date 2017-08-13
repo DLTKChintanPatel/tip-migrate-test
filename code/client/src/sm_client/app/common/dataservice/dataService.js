@@ -1094,12 +1094,20 @@ class DataService {
         return this.doPut('ca/saveDiscrepancy', params);
     }
 
+    saveCauseCorrectiveAction(params) {
+        return this.doPut('ca/saveCauseCorrectiveAction', params);
+    }
+
     validatePO(params){
         return this.doPut('ca/validateAndGetPart', params);
     }
 
     processCa(params){
         return this.doPut('ca/processCa', params);
+    }
+
+    getStandardText(params){
+        return this.doPut('ca/standardText', params);
     }
 
 

@@ -13,6 +13,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caIdentificationData = this.domain.getDomainData();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
+        this.standardTextGridContainer = 'standardTextGridContainer';
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -134,11 +135,23 @@ class caDiscrepancyController extends CorrectiveActionController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.standardTextAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
 
         this.setupAttachBars(this.discrepancyAttachSettings);
         this.setupAttachBars(this.eraAttachSettings);
         this.setupAttachBars(this.containmentAttachSettings);
         this.setupAttachBars(this.riskAssessmentAttachSettings);
+        this.setupAttachBars(this.standardTextAttachSettings);
     }
 
     assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
@@ -376,10 +389,6 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     loadCADiscrepancyData() {   
         this.bindDataToScreen();        
-    }
-
-    processDiscrepancy(path){
-        this.location.path( path );
     }
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -930,6 +939,96 @@ class caDiscrepancyController extends CorrectiveActionController {
                 angular.element('#warningMess').modal('show');
             }
         });
+    }
+
+    showStandardText() {
+        this.standardTextGridConfig = this.geStandardTextGridConfig();
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            caType : this.caIdentificationData.caTypes.type,
+            useCaToStdText : this.caIdentificationData.caTypes.useCaToStdText
+        }
+        this.caDiscrepancyService.getStandardText(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.standardTextGridData = data.standardTexts;
+                    // this.domain.setCAList(this.caListGridData);
+                }
+            });
+        angular.element('#standardTextSelect').modal('show');
+    }
+
+    geStandardTextGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.caDiscrepancyService.getStandardTextGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['paging'] = { 
+            pageSize: 3 
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);    
+            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardTextMemo(e.selectedRowsData[0]);
+            }       
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    getStandardTextMemo(selectedRowData) {
+        $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
+        let standardTextMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: selectedRowData.standMessMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(standardTextMemoReqDto)
+                .then(data => {
+                    this.standardTextModalValue = data.text;
+                });
+        } else {
+            this.standardTextModalValue = '';
+        }
+
+        this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    }
+
+    appendStandardText() {
+        this.caLineItem.descriptionText = (this.caLineItem.descriptionText || '') + '\n' + (this.standardTextModalValue || '');
+        this.updateDiscrepancyText();
+
+        if (this.standardTextAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
+
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+                    this.caLineItem.isAttachmentRevised = 'T';
+                });
+        }
     }
 }
 
