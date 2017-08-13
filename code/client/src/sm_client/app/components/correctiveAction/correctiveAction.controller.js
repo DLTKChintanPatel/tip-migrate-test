@@ -41,6 +41,66 @@ class CorrectiveActionController extends ComponentController{
     processCa(params){
         return this.dataService.processCa(params).then(result => result.data)
     }
+
+    getCALine(lines , currentLetter) {
+        if (currentLetter != '') {
+            if (lines && lines.length > 0) {
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].caLetter === currentLetter) {
+                        return lines[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getCALineIndex(lines, currentLetter) {
+        if (lines && lines.length > 0) {
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].caLetter === currentLetter) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    getNumberFromLetter(letter) {
+        if (letter.length > 1) {
+            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
+        } else {
+            return letter.charCodeAt(0) - 65;
+        }
+    }
+
+    getHighestCALine(lines) {
+        if (lines && lines.length > 0) {
+            let largestCALineIndex = 0;
+            for (let i = 0; i < lines.length; i++) {
+                if (this.getNumberFromLetter(lines[i].caLetter) > this.getNumberFromLetter(lines[largestCALineIndex].caLetter)) {
+                    largestCALineIndex = i;
+                }
+            }
+            return lines[largestCALineIndex];
+        }
+        return {};
+    }
 }
 
 export default CorrectiveActionController;
