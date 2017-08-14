@@ -232,7 +232,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             {
                 id: "d2ProblemDefined",
                 elementType: "checkbox",
-                displayLabelID: "PROBLEM_DEFINED",
+                displayLabelID: "DISCREPANCY_DEFINED",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
@@ -412,6 +412,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.loadUILayout();
     }
 
+    /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
         let caType = this.caIdentificationData.caTypes;
         if(caType.typeStyle === 'T'){
@@ -419,7 +420,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         }else{
             this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
         }
-        this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;  
+        this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;
+        caType.typeStyle === 'T'? this.lookUpUIElementById["descriptionText"].displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById["descriptionText"].displayLabelID = "DISCREPANCY_DESCRIPTION";
     }
 
     populateCodes() {
