@@ -65,7 +65,12 @@ public class CalineCaCo  implements java.io.Serializable {
      private BigDecimal costOfQuality;
      private String humanFactorCategory;
      private String humanFactorContribution;
-
+     private String subtierSupplier;
+     //These are not database fields
+     private String causeDescription;
+     private String correctiveActionDescription;
+     private String preventiveActionDescription;
+     
     public CalineCaCo() {
     }
 
@@ -418,9 +423,37 @@ public class CalineCaCo  implements java.io.Serializable {
         this.humanFactorContribution = humanFactorContribution;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
 
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
 
+    public String getCauseDescription() {
+        return causeDescription;
+    }
 
+    public void setCauseDescription(String causeDescription) {
+        this.causeDescription = causeDescription;
+    }
+
+    public String getCorrectiveActionDescription() {
+        return correctiveActionDescription;
+    }
+
+    public void setCorrectiveActionDescription(String correctiveActionDescription) {
+        this.correctiveActionDescription = correctiveActionDescription;
+    }
+
+    public String getPreventiveActionDescription() {
+        return preventiveActionDescription;
+    }
+
+    public void setPreventiveActionDescription(String preventiveActionDescription) {
+        this.preventiveActionDescription = preventiveActionDescription;
+    }
 }
 
 

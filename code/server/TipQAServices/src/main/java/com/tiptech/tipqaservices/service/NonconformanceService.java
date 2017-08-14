@@ -2,10 +2,13 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -15,11 +18,13 @@ import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -95,6 +100,18 @@ public class NonconformanceService {
     private NcTypeDAO ncTypeDAO;
     
     @Autowired
+    private GProcessCodesDAO gProcessCodesDAO;
+    
+    @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
+    
+    @Autowired
+    private DefectLocationDAO  defectLocationDAO;
+    
+    @Autowired
+    private DefectCodesDAO  defectCodesDAO;
+    
+    @Autowired
     private UserInfo userInfo;
     
     @Autowired
@@ -111,15 +128,9 @@ public class NonconformanceService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
-    @Autowired
-    DefectCodesDAO defectCodesDAO;
-    
+     
     @Autowired
     DispositionCodesDAO dispositionCodesDAO;
-    
-    @Autowired
-    DefectLocationDAO defectLocationDAO;
     
     @Autowired
     MemoService memoService;
@@ -1572,7 +1583,8 @@ public class NonconformanceService {
 //                        }  
 //                    }
                     nonconformanceDAO.saveNonconformance(ncRecord);
-                    agingService.saveAgingInfo("NC", request.getNcsn(), "-", request.getNcStatus(), 
+                    saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
+                    agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(), 
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
                 }
@@ -1633,6 +1645,8 @@ public class NonconformanceService {
     
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
+        String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
 //        Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
         Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         BeanUtils.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
@@ -1653,7 +1667,12 @@ public class NonconformanceService {
         
         setupNcType(ncResponse);
         setupNcPwadmin(ncResponse);
-        
+        List<GProcessCodes> ncProcessCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
+        ncResponse.setProcessCodes(ncProcessCodes);
+        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList);
+        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodes("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+        List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+        List<GDispCodes> ncDispoCodes =  dispositionCodesDAO.getAllDispositionCodes(aRequest.getBusinessUnit(), parentBusinessUnit);
         nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
         ncResponse.setNcRecord(nonconformance);
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
@@ -1673,5 +1692,32 @@ public class NonconformanceService {
         List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(caTypesToCreate, businessUnitList);
         response.setNcTypeList(ncTypeList);
         return response;
+    }
+    
+    private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn) throws IllegalAccessException, InvocationTargetException{
+        for (TraceableElementDTO element: elements) {
+            boolean isNew = false;
+            NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+            
+            if (isNull(serialRecord)) {
+                serialRecord = new NcSerialMaster();
+                isNew = true;
+            }
+            serialRecord.setBusinessUnit(element.getBusinessUnit());
+            serialRecord.setNcsn(ncsn);
+            serialRecord.setModLinkFrom(element.getModLinkFrom());
+            serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
+            serialRecord.setSn(element.getSerialNumber());
+            serialRecord.setQuantity(element.getQuantity());
+            
+            if (isNew) {
+                nonconformanceDAO.saveNcSerialMaster(serialRecord);
+            } else {
+                nonconformanceDAO.updateNcSerialMaster(serialRecord);
+            }
+            
+            BeanUtils.copyProperties(serialRecord, element, PropertyHelper.getNullPropertyNames(serialRecord));
+            element.setTransactSn(serialRecord.getNcTransactSn());
+        }
     }
 }            
