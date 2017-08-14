@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class NonconformanceGetRequestDTO extends BaseDTO {
     private long ncsn;
     private String ncnumber; 
+    private Long ncTypeRev;
     private String loginId;
     private String businessUnit;
 
@@ -48,5 +49,23 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     public void setncnumber(String ncnumber) {
         this.ncnumber = ncnumber;
     }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
+
+    public Long getNcTypeRev() {
+        return ncTypeRev;
+    }
+
+    public void setNcTypeRev(Long ncTypeRev) {
+        this.ncTypeRev = ncTypeRev;
+    }
+    
+    
 
 }
