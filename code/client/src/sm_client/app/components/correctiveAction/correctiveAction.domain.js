@@ -12,7 +12,7 @@ class CorrectiveActionDomain {
     clear() {
         AP.set(this, {});
         this.setCAList({});
-        this.setCaRecord({});
+        this.setDomainData({});
     }
 
     dumpToLog(){
@@ -27,7 +27,7 @@ class CorrectiveActionDomain {
         return this.caResults;
     }
 
-    setCaRecord(result){
+    setDomainData(result){
         this.caRecords = result;
     }
 
@@ -35,8 +35,16 @@ class CorrectiveActionDomain {
         this.caRecords.caTypes = caType;
     }
 
-    getCaRecord(){
+    getDomainData(){
         return this.caRecords;
+    }
+
+    setCaRecord(caRecord){
+        this.caRecords.caResults = caRecord;
+    }
+
+    getCaRecord(){
+        return this.caRecords.caResults;
     }
 
     static factory () {

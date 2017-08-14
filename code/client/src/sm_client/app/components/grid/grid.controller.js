@@ -22,7 +22,7 @@ class GridController{
             bindingOptions: {
                 dataSource: 'vm.results'
             },
-            "export": {
+            export: {
                 enabled: true,
                 fileName: "DataFile",
                 allowExportSelectedData: true

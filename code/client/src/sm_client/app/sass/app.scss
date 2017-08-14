@@ -1274,6 +1274,7 @@ $screen-md-min: 992px !default;
 
 .inner-scroll 
 {
+  overflow-x:hidden;
   overflow-y:scroll;
   height:calc(100vh - 8vh);
 }
