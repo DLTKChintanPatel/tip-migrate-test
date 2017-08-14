@@ -504,7 +504,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.caRecord){
-                if((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
+                if((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW')){
                     this.setScreenViewOnly();
                 } 
             }
