@@ -5,12 +5,17 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,13 +31,21 @@ public class GProcessCodesDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GProcessCodes> getCaProcessCodes (List<String> businessUnitList){
+     public List<GProcessCodes>  getCaProcessCodes (List<String> businessUnitList, String caType, String useCaToProcess){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GProcessCodes.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("appliesToCa", 'T'));
-        List<GProcessCodes> caProcessCodes = ca.list();   
-        return caProcessCodes;
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        if(useCaToProcess.equalsIgnoreCase("T")){
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeProcessCdRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.eq("caType", caType));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("processCode")));
+            cr.add(Subqueries.propertyIn("processCode", detachedCr));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("appliesToCa", "T"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GProcessCodes> CaProcessCodes = cr.list();   
+        return CaProcessCodes;
       }
      
       public List<GProcessCodes> getProcessCodesForNc (List<String> businessUnitList){
