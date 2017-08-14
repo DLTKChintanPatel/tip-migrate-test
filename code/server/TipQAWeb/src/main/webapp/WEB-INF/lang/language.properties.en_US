@@ -735,3 +735,9 @@ CREATE_SOURCE_INSP = Create Source Inspection
 #NC
 MOSITURE = Moisture Sensitivity
 RECEIVER_NUMBER = Receiver Number
+LOT_QTY_NOT_EMPTY = Quantity Lot cannot not be empty or Zero.
+NC_QTY_NOT_EMPTY = Quantity Nonconforming cannot be empty or Zero.
+NC_QTY_GREATER_THAN_LOT_QTY = Quantity Nonconforming cannot be greater than Quantity Lot.
+SERIAL_NUM_TRACE = Serial Number Tracebility
+LOT_DATE_HEAT_TRACE = Loce, Date and Heat Code Tracebility
+NO_TRACE = No Tracebiltiy

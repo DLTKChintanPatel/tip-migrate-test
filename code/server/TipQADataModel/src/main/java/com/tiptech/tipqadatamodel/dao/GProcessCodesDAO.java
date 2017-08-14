@@ -26,12 +26,22 @@ public class GProcessCodesDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GProcessCodes>  getCaProcessCodes (List<String> businessUnitList){
+     public List<GProcessCodes> getCaProcessCodes (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GProcessCodes.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GProcessCodes> CaProcessCodes = ca.list();   
-        return CaProcessCodes;
+        ca.add(Restrictions.eq("appliesToCa", 'T'));
+        List<GProcessCodes> caProcessCodes = ca.list();   
+        return caProcessCodes;
+      }
+     
+      public List<GProcessCodes> getProcessCodesForNc (List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("appliesToNcCreate", 'T'));
+        List<GProcessCodes> processCodes = cr.list();   
+        return processCodes;
       }
     
 }

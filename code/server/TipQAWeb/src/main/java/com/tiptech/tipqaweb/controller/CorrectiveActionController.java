@@ -65,7 +65,7 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/get", method = RequestMethod.PUT)
-    public @ResponseBody CorrectiveActionResponseDTO getCAList(@RequestBody CorrectiveActionRequestDTO req){
+    public @ResponseBody CorrectiveActionResponseDTO getCA(@RequestBody CorrectiveActionRequestDTO req){
         CorrectiveActionResponseDTO response = null;
         try {
             response = correctiveActionService.getCorrectiveAction(req);

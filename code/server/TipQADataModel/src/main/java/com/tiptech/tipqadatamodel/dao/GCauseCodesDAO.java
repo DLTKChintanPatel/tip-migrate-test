@@ -34,4 +34,13 @@ public class GCauseCodesDAO {
         List<GCauseCodes> CaCauseCodes = ca.list();   
         return CaCauseCodes;
       }
+     
+     public List<GCauseCodes> getCauseCodesForNc(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCauseCodes.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("ncTrace","T"));
+        List<GCauseCodes> causeCodes = ca.list();   
+        return causeCodes;
+      }
 }
