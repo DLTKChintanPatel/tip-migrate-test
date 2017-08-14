@@ -1116,12 +1116,22 @@ class DataService {
 
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
-    }    getSIRecord(params){
+    }    
+    
+    getSIRecord(params){
         return this.doPut('si/getSIRecords', params);
     }
 
     getSIVendor(params){
         return this.doPut('si/getSIRecords', params);
+    }
+
+    setSICreate(params){
+         return this.doPut('/si/create', params);
+    }
+
+    getSIConfig(params){
+         return this.doPut('/si/createBegin', params);
     }
 
     static factory($q, $http, restService) {

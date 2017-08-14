@@ -16,6 +16,16 @@ class sourceListService {
         return this.dataService.getSIList(request).then(result => result.data);
     }
 
+    getSiConfigData(){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplier": userData.restrictSupplier,
+            "businessUnit": userData.businessUnit,
+            "securityGroups": userData.securityGroups
+        }
+        return this.dataService.getSIConfig(request).then(result => result.data);
+    }
+
     getSIRecordData(requestData){
         let userData = this.dataService.getUser().getUserData();
         let request = {
@@ -27,6 +37,26 @@ class sourceListService {
             "siteCode": userData.restrictSupplierSite
         }
         return this.dataService.getSIRecord(request).then(result => result.data);
+    }
+
+    setSICreateData(params){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "supplier": userData.restrictSupplier,
+            "businessUnit": userData.businessUnit,
+            "siteCode": userData.restrictSupplierSite,
+            "whoModified":userData.loginId,
+            "inspOrigin":"S",
+            "poNumber": params.poNumber,
+            "poLineNumber": params.poLineNumber,
+            "partNumber": params.partNumber,
+            "partRevision": params.partRevision,
+            "lotQty": params.lotQty,
+            // "manufacturer":,
+            "isSerialized": params.isSerialized,
+            "whoResp": params.whoResp,
+        }
+        return this.dataService.setSICreate(request).then(result => result.data);
     }
 
      getListGridColumns(lang){

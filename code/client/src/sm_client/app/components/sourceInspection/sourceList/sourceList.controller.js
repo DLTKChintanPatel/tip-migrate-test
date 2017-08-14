@@ -17,6 +17,11 @@ class SourceListController extends SourceInspectionController {
         this.userData = this.dataService.getUser().getUserData();
         this.poNumber = null;
         this.poLineNumber = null;
+        this.siPoPartNumber = null;
+        this.siPoPartRevision = null;
+        this.inspQty = null;
+        this.internalContact = null;
+        this.InspQtyError = false;
         if(this.domain.getSIAuth()){
             this.siUserAuth = this.domain.getSIAuth();
         }
@@ -24,7 +29,7 @@ class SourceListController extends SourceInspectionController {
             this.siListGridData = this.domain.getSIList();
         }else{
             this.loadSIListGrid();
-    }
+        }
     }
 
     listGridConfig(){
@@ -78,8 +83,24 @@ class SourceListController extends SourceInspectionController {
             });
     }
 
-     createSI(){
-        angular.element('#SiCreate').modal('show');     
+    createSI(){
+
+        this.siConfigData = this.sourceListService.getSiConfigData()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                this.siConfigData = data.riSetup;
+                this.domain.setSiConfig(this.siConfigData);
+                if(this.siConfigData.allowModPartRev == "T"){
+                    this.editPartRev = true;
+                }else{
+                    this.editPartRev = false; 
+                }         
+                $log.info('RESULTS: ', this.siConfigData);
+            });
+        angular.element('#siCreate').modal('show');     
     };
     
      populateData(){
@@ -96,9 +117,15 @@ class SourceListController extends SourceInspectionController {
                     this.$state.go('error', { data: data.message });                    
                 }
                  this.siPoRecord = data.siRecord;
+                 this.domain.setPORecord(this.siPoRecord);
                  this.siPartRecord = data.siPartRecord;
+                 this.domain.setPartRecord(this.siPartRecord);
+                 this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
                  this.vendorDetail = data.vendorDetails;
                  this.domain.setVendorDetail(this.vendorDetail);
+                 this.siPoPartNumber = this.siPoRecord.partNumber;
+                 this.siPoPartRevision = this.siPoRecord.partRevision
+                 this.internalContact = this.userData.loginId;
                 $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord,this.vendorDetail);
             });
 
@@ -107,10 +134,77 @@ class SourceListController extends SourceInspectionController {
     }
 
     getInternalContact(){
-        this.internalContact = this.domain.getVendorDetail();
-        this.userData.loginId = this.internalContact.contact1;
+        this.intContact = this.domain.getVendorDetail();
+        this.internalContact = this.intContact.contact1; // TODO Need to changeb the field(Internal Contact)
         
     }
+
+    validateInspQty(inspQty){
+         this.siPoRecord = this.domain.getPORecord();
+         this.createdQty = 0;
+         for(var i=0; i< this.siListGridData.length; i++){
+             if(this.poNumber == this.siListGridData[i].poNumber){
+                 this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
+             }
+            
+         }     
+         this.inspectionQty = this.siPoRecord.revision;
+         this.availableQty = this.inspectionQty - this.createdQty;
+         if(this.availableQty < 0){
+            this.zeroQty = true;
+         }else{
+            if(inspQty > this.availableQty){
+                this.InspQtyError = true;
+            }else{
+                this.InspQtyError = false;
+            }
+         }
+         
+    }
+    cancleSI(){
+       this.clearModelFields();
+    }
+
+    siCreate(){
+         let params = {
+            "poNumber": this.poNumber,
+            "lineNumber": this.poLineNumber,
+            "partNumber": this.siPoPartNumber,
+            "partRevision": this.siPoPartRevision,
+            "lotQty": this.inspQty,
+            // "manufacturer":,
+            "isSerialized": this.siPartTraceBySerialNumber,
+            "whoResp": this.internalContact,
+        }
+            this.siCreated = this.sourceListService.setSICreateData(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else {
+                    if(data.isSuccess){
+                        angular.element('#siCreate').modal('hide');
+                        this.loadSIListGrid();
+                        this.clearModelFields();
+                    }
+                }
+                $log.info('SI CREATE RESULTS: ', this.successCreate);
+            });       
+    }
+
+    clearModelFields(){
+            this.poNumber = null;
+            this.poLineNumber = null;
+            this.siPoPartNumber = null;
+            this.siPoPartRevision = null;
+            this.inspQty = null;
+            // "manufacturer":,
+            this.siPartTraceBySerialNumber = null;
+            this.internalContact = null;
+            this.InspQtyError = false;
+            this.zeroQty = false;
+    }
+
 }
 
 export default SourceListController;
