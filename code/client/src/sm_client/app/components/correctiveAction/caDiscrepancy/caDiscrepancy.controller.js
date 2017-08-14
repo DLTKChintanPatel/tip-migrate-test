@@ -297,10 +297,10 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
              {
                 id: "dateContainmentDue",
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "DATA_CONTAINMENT_DUE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "caLineItem",
                 bindValue: "dateContainmentDue",  
             },         
@@ -358,13 +358,15 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
              {
                 id: "riskAssessmentLevel",
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "RISK_ASSESSMENT_LEVEL",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "caLineItem",
+                dropdownselection: "riskAssessmentList",
                 bindValue: "riskAssessmentLevel",
-            },
+                inputBindValue: "",
+            }, 
             {
                 id: "dateRiskCompleted",
                 elementType: "input",
@@ -396,6 +398,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caDiscrepancyData = this.domain.getDomainData();
         // this.caLineItem = this.caDiscrepancyData.calineD[0];
         this.caLineItem = this.getCALine('A');
+        // this.formatDate();
         if(!this.objectIsEmpty(this.caLineItem)){
             this.scope.currentNumber = 0;
             this.scope.letterHighest = this.getHighestCALine().caLetter;
@@ -405,6 +408,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.scope.currentNumber = -1;
             this.clickAdd();
         }
+        // this.formatDate();
         this.loadUILayout();
     }
 
@@ -415,6 +419,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         }else{
             this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
         }
+        this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;  
     }
 
     populateCodes() {
@@ -436,11 +441,21 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.caLineItem.caLocationCode.push(this.caDiscrepancyData.caDefectLocation[i].defectLocation);
             }
         }
+        this.caLineItem.riskAssessmentList = [];
+        if(this.caDiscrepancyData.riskAssessmentLevels){
+            for(var i=0; i < this.caDiscrepancyData.riskAssessmentLevels.length; i++){
+                this.caLineItem.riskAssessmentList.push(this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentLevel);
+            }
+        }
     }
 
     saveData() {
+        let calineDList = angular.copy(this.caDiscrepancyData.calineD);
+        for(var i=0; i < calineDList.length; i++){
+            calineDList[i].dateContainmentDue = this.dateToFrmtDate(calineDList[i].dateContainmentDue);
+        }
         let params = {
-            caLineDList: this.caDiscrepancyData.calineD,
+            caLineDList: calineDList,
             casn:   this.caRecord.casn,
             businessUnit: this.userData.businessUnit,
             loginid: this.userData.loginId
@@ -458,8 +473,6 @@ class caDiscrepancyController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDiscrepancyData.calineD = data.caLineDList;
-                    // this.formatDate();
-                    // this.domain.setCAList(this.caListGridData);
                 }
             });
     }
@@ -561,7 +574,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "isContainTextRevised": 'F',
                 "isContainAttachmentRevised": 'F',
                 "d2ProblemDefined": 'F',
-                "dateContainmentDue": null,
+                "dateContainmentDue": this.caIdentificationData.caTypes.containment == 'T'?this.getNextDateInRange() : null,
                 "isLetterDeleted": 'F',
                 "defectLocation": '',
                 "riskCompleted": 'F',
@@ -658,6 +671,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.formatDate();
         this.populateCodes();
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
@@ -1029,6 +1043,29 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.caLineItem.isAttachmentRevised = 'T';
                 });
         }
+    }
+
+    getNextDateInRange() {
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            indexDate : this.caRecord.caExtension? this.caRecord.caExtension : this.caRecord.caDateCreat,
+            offset : this.caIdentificationData.caTypes.defaultContainDays
+        }
+        if(this.caIdentificationData.caTypes.defaultContainDays){
+            this.caDiscrepancyService.getNextDateInRange(params)
+                .then(data => {
+                    this.caLineItem.dateContainmentDue = data.nextDateInRange;
+                    this.formatDate();
+                });
+        }else{
+            this.caLineItem.dateContainmentDue = new Date();
+        }
+
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(){
+        this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue? this.frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
     }
 }
 

@@ -462,19 +462,6 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caExtension = this.caRecord.caExtension ? this.frmtDateToDate(this.caRecord.caExtension) : null;
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let caType = this.caRecord.caType

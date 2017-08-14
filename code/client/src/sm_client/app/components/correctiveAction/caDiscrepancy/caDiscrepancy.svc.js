@@ -18,6 +18,10 @@ class caDiscrepancyService {
         return this.dataService.getStandardText(request).then(result => result.data);
     }
 
+    getNextDateInRange(request){
+        return this.dataService.getNextDateInRange(request).then(result => result.data);
+    }
+
     getStandardTextGridColumns(lang) {
         let columns = [
             {            

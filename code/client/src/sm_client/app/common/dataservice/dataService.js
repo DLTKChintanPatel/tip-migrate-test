@@ -1110,6 +1110,10 @@ class DataService {
         return this.doPut('ca/standardText', params);
     }
 
+    getNextDateInRange(params){
+        return this.doPut('getNextDateInRange', params);
+    }
+
 
     //Source Inspection 
     getSIList(params){
