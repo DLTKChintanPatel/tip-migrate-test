@@ -6,10 +6,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -21,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "RiRecordDAO")
 @Transactional
-public class RiRecordDAO {
+public class RiRecordDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -35,5 +39,34 @@ public class RiRecordDAO {
        cr.add(Restrictions.eq("RStatus", "A"));
        List<RiRecord> siRecords = (List<RiRecord>)cr.list();
        return siRecords;
+    }
+     
+       public Boolean createSIRecord(RiRecord siRecord) throws Exception{
+        Transaction tx = null;
+         ZNextId zNextIdNonconform = null;
+            zNextIdNonconform = getNext("RI_RECORD", siRecord.getBusinessUnit(), "RISN");   
+            siRecord.setRisn(zNextIdNonconform.getNextId());
+            siRecord.setReceiverNum("SCR" + siRecord.getRisn());
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            RiRecordAudit riRecordAudit = new RiRecordAudit();
+            BeanUtils.copyProperties(riRecordAudit, siRecord);
+            session.saveOrUpdate(siRecord); 
+            session.save(riRecordAudit);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
     }
 }

@@ -9,12 +9,16 @@ import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
+import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
@@ -22,6 +26,7 @@ import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import java.util.List;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -50,6 +55,8 @@ public class SourceInspectionService {
     @Autowired
     private ItemDAO itemDAO;
     
+    @Autowired
+    private RiSetupDAO riSetupDAO;
     
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception{
         SiListResponseDTO response = new SiListResponseDTO();
@@ -61,11 +68,44 @@ public class SourceInspectionService {
         return response;
     }
     
-//    public SiCreateResponseDTO getSiCreate(SiCreateRequestDTO request) throws Exception{
-//        SiCreateResponseDTO response = new SiCreateResponseDTO();
-//        
-//        return response;
-//    }
+    public SiCreateBeginResponseDTO getSiconfig(SiCreateBeginRequestDTO request) throws Exception{
+        SiCreateBeginResponseDTO response = new SiCreateBeginResponseDTO();
+        RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
+        
+        response.setRiSetup(siConfig);
+        return response;
+    }
+    
+    public SiCreateResponseDTO SiCreate(SiCreateRequestDTO request) throws Exception{
+        SiCreateResponseDTO response = new SiCreateResponseDTO();
+        boolean isSuccess = false;
+        RiRecord siRecord = new RiRecord();
+        BeanUtils.copyProperties(request, siRecord);
+        
+        siRecord.setRStatus("A");
+        siRecord.setFromHost("F");
+        siRecord.setInspStatus("W");
+        siRecord.setInspOrigin("S");
+        siRecord.setSerializedFrmHst("F");
+        siRecord.setAttachmentGrp(0);
+        siRecord.setReinspect("F");
+        siRecord.setUsedInZ14Samp("F");
+        siRecord.setUsedInAutoSamp("F");
+        siRecord.setAutoReceiver("F");
+        siRecord.setRevision(1); //TODO need tyo ask
+        siRecord.setIsKeyDataModified("F");
+        siRecord.setHasInspectorAttach("F");
+        siRecord.setIsLotControlled("F");
+        siRecord.setLotControlledFromHost("F");
+        siRecord.setPurchDetailViewed("F");
+        siRecord.setPurchAttachmentGrp(0);
+        siRecord.setSerializedDateCd("F");
+        siRecord.setIsLotSerial("F"); // TODO Need to ask
+ 
+        isSuccess = riRecordDAO.createSIRecord(siRecord);
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
     
      public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception{
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();

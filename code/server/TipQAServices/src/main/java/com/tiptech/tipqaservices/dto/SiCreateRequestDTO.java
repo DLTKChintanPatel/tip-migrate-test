@@ -5,10 +5,122 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author Anand
  */
 public class SiCreateRequestDTO {
+    
+    private String siteCode;
+    private String whoModified;
+    private String inspOrigin;
+    private String businessUnit;
+    private String supplier;
+    private String poNumber;
+    private Long lineNumber;
+    private String partNumber;
+    private String partRevision;
+    private BigDecimal lotQty;
+    private String isSerialized;
+    private String whoResp;
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(Long lineNumber) {
+        this.lineNumber = lineNumber;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public BigDecimal getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(BigDecimal lotQty) {
+        this.lotQty = lotQty;
+    }
+
+    public String getIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(String isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+
+    public String getWhoResp() {
+        return whoResp;
+    }
+
+    public void setWhoResp(String whoResp) {
+        this.whoResp = whoResp;
+    }
+    
     
 }
