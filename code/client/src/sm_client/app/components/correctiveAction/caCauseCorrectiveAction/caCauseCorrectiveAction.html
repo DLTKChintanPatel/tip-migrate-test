@@ -1,60 +1,79 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div id="CADiscrepancyParentId" class="white-bk">
-        <tipadminuidrawer  sortable-obptions="vm.sortableOptionsCADrawer" elements-array="vm.CADrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.generalView">
+    <div id="CACauseParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-7">
+                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickNext()">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickLast()">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly"> 
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div>
+        <tipadminuidrawer  sortable-obptions="vm.sortableOptionsAdminDrawerView" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.subTierSupplierView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSubTierSupplierView" ng-model="vm.subTierSupplierView">
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.subTierSupplierView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.causeDescriptionView">
-            <b>{{vm.vari[0].CAUSE_DESCRIPTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.causeDescriptionView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCauseDescriptionView" ng-model="vm.causeDescriptionView">
+            <div class="form-group col-md-12" ng-repeat="element in vm.causeDescriptionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.correctiveActionDescView">
-            <b>{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.correctiveActionDescView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCorrectiveActionDescView" ng-model="vm.correctiveActionDescView">
+            <div class="form-group col-md-12" ng-repeat="element in vm.correctiveActionDescView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.preventativeActionDescView">
-            <b>{{vm.vari[0].PREVENTIVE_ACTION_DESCRIPTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.preventativeActionDescView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPreventiveActionDescView" ng-model="vm.preventiveActionDescView">
+            <div class="form-group col-md-12" ng-repeat="element in vm.preventiveActionDescView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.d4RootCauseView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRootCauseView" ng-model="vm.rootCauseView">
             <b>{{vm.vari[0].D4_ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.d4RootCauseView">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.rootCauseView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.d5PermanentView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPermanentView" ng-model="vm.permanentView">
             <b>{{vm.vari[0].D5_PERMANENT_CORRECTIVE_ACTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.d5PermanentView">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.permanentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
           <div class="fixed-footer-button">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+            </div>
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
@@ -63,7 +82,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processCauseCA('app/correctiveaction/cafollowup')">{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
             </div>
         </div>
     </div>

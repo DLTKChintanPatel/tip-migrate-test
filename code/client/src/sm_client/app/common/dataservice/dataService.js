@@ -1074,14 +1074,6 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
-	getCaTypeList(params){
-        return this.doPut('ca/getCaTypes', params);
-    }
-     
-    getSIList(params){
-        return this.doPut('si/list', params);
-    }
-
     getCaRecord(params){
         return this.doPut('ca/get', params);
     }
@@ -1094,6 +1086,50 @@ class DataService {
         return this.doPut('ca/validateAndGetPart', params);
     }
 
+	getCaTypeList(params){
+        return this.doPut('ca/getCaTypes', params);
+    }
+     
+    saveCaDiscrepancy(params) {
+        return this.doPut('ca/saveDiscrepancy', params);
+    }
+
+    saveCauseCorrectiveAction(params) {
+        return this.doPut('ca/saveCauseCorrectiveAction', params);
+    }
+
+    validatePO(params){
+        return this.doPut('ca/validateAndGetPart', params);
+    }
+
+    processCa(params){
+        return this.doPut('ca/processCa', params);
+    }
+
+    getStandardText(params){
+        return this.doPut('ca/standardText', params);
+    }
+
+    getNextDateInRange(params){
+        return this.doPut('getNextDateInRange', params);
+    }
+
+
+    //Source Inspection 
+    getSIList(params){
+        return this.doPut('si/list', params);
+    }
+
+	getSIRecord(params){
+        return this.doPut('si/getSIRecords', params);
+    }
+
+    getSIVendor(params){
+        return this.doPut('si/getSIRecords', params);
+    }
+
+
+    //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
     }
@@ -1110,9 +1146,6 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
-    validatePO(params){
-        return this.doPut('ca/validateAndGetPart', params);
-    }
 
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
@@ -1124,9 +1157,7 @@ class DataService {
 
     getSIVendor(params){
         return this.doPut('si/getSIRecords', params);
-    }
-
-    setSICreate(params){
+    }    setSICreate(params){
          return this.doPut('/si/create', params);
     }
 

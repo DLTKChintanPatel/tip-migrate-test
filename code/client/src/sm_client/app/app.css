@@ -2441,6 +2441,9 @@ page-footer .page-footer-inner {
     background-color: #3f4f62; } }
 
 /* red boarder and validation styles.*/
+.required {
+  color: red; }
+
 .required-field {
   border-color: red !important;
   border-width: 1px !important; }

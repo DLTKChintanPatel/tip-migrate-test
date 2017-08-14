@@ -22,7 +22,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
         this.caRecord = {};
-        this.caIdentificationData = this.domain.getCaRecord();
+        this.caIdentificationData = this.domain.getDomainData();
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -462,19 +462,6 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caExtension = this.caRecord.caExtension ? this.frmtDateToDate(this.caRecord.caExtension) : null;
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let caType = this.caRecord.caType
@@ -517,7 +504,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.caRecord){
-                if(this.caRecord.caStatus !== 'NEW'){
+                if((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
                     this.setScreenViewOnly();
                 } 
             }
@@ -534,7 +521,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caQtyNc"].isReadOnly = caType.lockCaQtyNc === 'T'? true : false;
             this.lookUpUIElementById["caPo"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caLn"].isReadOnly = caType.lockPoLineFld === 'T'? true : false;
-            this.lookUpUIElementById["caSupPn"].isReadOnly = caType.supplierPartValidate === 'D'? true : false;
+            this.lookUpUIElementById["caSupPn"].isVisible = caType.supplierPartValidate === 'D'? false : true;
         }
     }
 
@@ -567,6 +554,30 @@ class CaIdentificationController extends CorrectiveActionController {
         });
     }
 
+    processToWCA(){
+        let params = {
+            nextState: 'WCA',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginid: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caIdentificationData.caResults = data.caRecord;
+                    this.caIdentificationData.calineCaCo = data.calineCaCo;
+                    this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
+                }    
+        }); 
+    }
 
 }
 
