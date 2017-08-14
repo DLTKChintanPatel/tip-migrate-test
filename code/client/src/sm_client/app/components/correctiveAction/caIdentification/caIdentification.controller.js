@@ -517,7 +517,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.caRecord){
-                if(this.caRecord.caStatus !== 'NEW'){
+                if((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
                     this.setScreenViewOnly();
                 } 
             }
@@ -534,7 +534,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caQtyNc"].isReadOnly = caType.lockCaQtyNc === 'T'? true : false;
             this.lookUpUIElementById["caPo"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caLn"].isReadOnly = caType.lockPoLineFld === 'T'? true : false;
-            this.lookUpUIElementById["caSupPn"].isReadOnly = caType.supplierPartValidate === 'D'? true : false;
+            this.lookUpUIElementById["caSupPn"].isVisible = caType.supplierPartValidate === 'D'? false : true;
         }
     }
 

@@ -9,7 +9,7 @@ class ncListService {
     getNcListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            supplier: "2007",
+            supplier: userData.restrictSupplier,
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups
         }
