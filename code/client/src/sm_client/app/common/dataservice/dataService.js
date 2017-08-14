@@ -1114,21 +1114,6 @@ class DataService {
         return this.doPut('getNextDateInRange', params);
     }
 
-
-    //Source Inspection 
-    getSIList(params){
-        return this.doPut('si/list', params);
-    }
-
-	getSIRecord(params){
-        return this.doPut('si/getSIRecords', params);
-    }
-
-    getSIVendor(params){
-        return this.doPut('si/getSIRecords', params);
-    }
-
-
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
@@ -1150,14 +1135,20 @@ class DataService {
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }    
-    
-    getSIRecord(params){
+     //Source Inspection 
+    getSIList(params){
+        return this.doPut('si/list', params);
+    }
+
+	getSIRecord(params){
         return this.doPut('si/getSIRecords', params);
     }
 
     getSIVendor(params){
         return this.doPut('si/getSIRecords', params);
-    }    setSICreate(params){
+    }
+    
+    setSICreate(params){
          return this.doPut('/si/create', params);
     }
 
