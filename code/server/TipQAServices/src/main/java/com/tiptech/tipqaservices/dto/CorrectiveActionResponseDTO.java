@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -34,6 +35,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<GDefectLocation> caDefectLocation;
     private List<GCaCode> caCode;
     private List<GCauseCodes> caCauseCodes;
+    private List<GRiskAssessmentLevel> riskAssessmentLevels;
     private List<CalineD> calineD;
     private List<CalineCaCo> calineCaCo;
     private List<CaTaskPlan> caTaskPlan;
@@ -134,5 +136,12 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setCaDocuments(List<CaLinkedDocuments> caDocuments) {
         this.caDocuments = caDocuments;
     } 
-    
+
+    public List<GRiskAssessmentLevel> getRiskAssessmentLevels() {
+        return riskAssessmentLevels;
+    }
+
+    public void setRiskAssessmentLevels(List<GRiskAssessmentLevel> riskAssessmentLevels) {
+        this.riskAssessmentLevels = riskAssessmentLevels;
+    }  
 }

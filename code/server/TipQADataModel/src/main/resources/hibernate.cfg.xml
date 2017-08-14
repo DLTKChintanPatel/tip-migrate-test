@@ -51,6 +51,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransDisp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDefectCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeDefectLocationRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialMaster.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/Ncline.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCreate.hbm.xml"/>
@@ -135,8 +136,12 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaLinkedDocuments.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaCategory.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GProcessCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeProcessCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCaCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeCaCdRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeCategoryCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCauseCodes.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeCcCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CalineD.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CalineDHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CalineCaCo.hbm.xml"/>
@@ -155,5 +160,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSites.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaStdLines.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeStdLnRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GRiskAssessmentLevel.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
