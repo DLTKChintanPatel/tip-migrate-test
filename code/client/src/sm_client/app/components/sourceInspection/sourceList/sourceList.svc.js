@@ -48,11 +48,11 @@ class sourceListService {
             "whoModified":userData.loginId,
             "inspOrigin":"S",
             "poNumber": params.poNumber,
-            "poLineNumber": params.poLineNumber,
+            "lineNumber": params.lineNumber,
             "partNumber": params.partNumber,
             "partRevision": params.partRevision,
             "lotQty": params.lotQty,
-            // "manufacturer":,
+            "manufacturer":params.manufacturer,
             "isSerialized": params.isSerialized,
             "whoResp": params.whoResp,
         }

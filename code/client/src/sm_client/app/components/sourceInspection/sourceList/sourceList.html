@@ -52,6 +52,9 @@
                                 </div>
                                 <div class="col-sm-8">    
                                     <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateData()" class="form-control uppercase">
+                                <div ng-show="vm.invalidPO" class="alert alert-danger">
+                                    <strong>Please enter valid PO and PO Line Number.</strong>
+                                </div>
                                     <br/>
                                 </div>
                             </div>
@@ -93,7 +96,8 @@
                                     <label>Manufacturer</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <select type="text" class="form-control"></select>
+                                     <!--<input type="text"  ng-model="vm.siPomfgPartNumber" class="form-control">-->
+                                    <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer"></select>
                                     <br/>
                                 </div>
                             </div>
@@ -121,7 +125,7 @@
         <div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" ng-click="vm.getInternalContact()">Assign to Internal Contact</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.siCreate()">Create SI</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.siCreate()" ng-disabled="vm.invalidInput">Create SI</button>
                 <button type="button" class="btn-sm" ng-click="vm.cancleSI()" data-dismiss="modal">Cancle</button>
             </div>
         </div>
