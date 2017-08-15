@@ -25,6 +25,16 @@ public class SiCreateRequestDTO {
     private BigDecimal lotQty;
     private String isSerialized;
     private String whoResp;
+    private String manufacturer;
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+    
 
     public String getSiteCode() {
         return siteCode;
