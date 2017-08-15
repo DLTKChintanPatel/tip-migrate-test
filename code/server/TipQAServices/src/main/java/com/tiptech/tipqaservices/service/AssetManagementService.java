@@ -183,12 +183,12 @@ public class AssetManagementService {
                 asset.setGtStatusCode("IE");
                 checkInAsset(asset);
             }
-			/** 
-			 *  We should not be changing the tool status when the user just updates
-			 *  the location.
+	    /**
+             * We should not be changing the tool status when the user just
+             * updates the location.
              */
             asset.setGtStatusCode(currentToolStatus);
-            checkOutAssetForUpdateLocation(asset);
+            UpdateAssetRecordsForUpdateLocationAction(asset);
         }
 
         /**
@@ -223,7 +223,7 @@ public class AssetManagementService {
         return assetSave;
     }
 
-    private void checkOutAssetForUpdateLocation(AssetSaveRequestDTO asset) throws Exception {
+    private void UpdateAssetRecordsForUpdateLocationAction(AssetSaveRequestDTO asset) throws Exception {
         GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
         String toolType = gtMaster.getGtype();
         String stockRoom = gtMaster.getStockRoom();
@@ -231,9 +231,13 @@ public class AssetManagementService {
         if (isNullorEmpty(asset.getStockRoomLocation())) {
             asset.setStockRoomLocation(gtMaster.getLocation());
         }
-
-        //CheckOut = Insert
-        insertOrUpdateGtToolUse(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
+        
+        ASSET_TRANSACTION_TYPE assetTransactType = EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE;
+        if (asset.getGtStatusCode() != null && asset.getGtStatusCode().startsWith("O")) {
+            assetTransactType = EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE;
+        }
+        
+        insertOrUpdateGtToolUse(asset, toolType, stockRoom, assetTransactType);
 
         updateGtMaster(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE);
     }
