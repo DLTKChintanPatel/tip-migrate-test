@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
@@ -321,6 +322,20 @@ public class NonconformanceController {
             response = nonconformanceService.getNcTypesToCreate(req);
         } catch (Exception e) {
             response = new NcTypesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveDiscrepancy", method = RequestMethod.PUT)
+    public @ResponseBody NclineListDTO saveDescripancyForNc(@RequestBody NclineListDTO req){
+        NclineListDTO response = null;
+        try {
+            response = nonconformanceService.saveDiscrepancyForNc(req);
+        } catch (Exception e) {
+            response = new NclineListDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

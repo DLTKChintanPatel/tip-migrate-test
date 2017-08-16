@@ -5,8 +5,17 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.NclineC;
+import com.tiptech.tipqadatamodel.domain.NclineCls;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
@@ -23,6 +32,15 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private NcType ncTypeObject; 
     private NcPwadmin ncPwadminObject;
     private Nonconform ncRecord;
+    private List<GProcessCodes> processCodes;
+    private List<GDefectLocation> ncDefectLocation;
+    private List<GDefectCodes> ncDefectCodes;
+    private List<GCauseCodes> ncCauseCodes;
+    private List<GDispCodes> ncPreDispCodes;
+    private List<NclineD> nclineD;
+    private List<NclineC> nclineCaCo;
+    private List<NcTaskPlan> ncTaskPlan;
+    private List<NclineCls> ncClosure;
 
 
     public List<TraceableElementDTO> getSerialMaster() {
@@ -73,6 +91,81 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.ncRecord = ncRecord;
     }
 
+    public List<GProcessCodes> getProcessCodes() {
+        return processCodes;
+    }
+
+    public void setProcessCodes(List<GProcessCodes> processCodes) {
+        this.processCodes = processCodes;
+    }
+
+    public List<GCauseCodes> getNcCauseCodes() {
+        return ncCauseCodes;
+    }
+
+    public void setNcCauseCodes(List<GCauseCodes> ncCauseCodes) {
+        this.ncCauseCodes = ncCauseCodes;
+    }
+
+    public List<NclineD> getNclineD() {
+        return nclineD;
+    }
+
+    public void setNclineD(List<NclineD> nclineD) {
+        this.nclineD = nclineD;
+    }
+
+    public List<NclineC> getNclineCaCo() {
+        return nclineCaCo;
+    }
+
+    public void setNclineCaCo(List<NclineC> nclineCaCo) {
+        this.nclineCaCo = nclineCaCo;
+    }
+
+    public List<NcTaskPlan> getNcTaskPlan() {
+        return ncTaskPlan;
+    }
+
+    public void setNcTaskPlan(List<NcTaskPlan> ncTaskPlan) {
+        this.ncTaskPlan = ncTaskPlan;
+    }
+
+    public List<NclineCls> getNcClosure() {
+        return ncClosure;
+    }
+
+    public void setNcClosure(List<NclineCls> ncClosure) {
+        this.ncClosure = ncClosure;
+    }
+
+    public List<GDefectLocation> getNcDefectLocation() {
+        return ncDefectLocation;
+    }
+
+    public void setNcDefectLocation(List<GDefectLocation> ncDefectLocation) {
+        this.ncDefectLocation = ncDefectLocation;
+    }
+
+    public List<GDefectCodes> getNcDefectCodes() {
+        return ncDefectCodes;
+    }
+
+    public void setNcDefectCodes(List<GDefectCodes> ncDefectCodes) {
+        this.ncDefectCodes = ncDefectCodes;
+    }
+
+    public List<GDispCodes> getNcPreDispCodes() {
+        return ncPreDispCodes;
+    }
+
+    public void setNcPreDispCodes(List<GDispCodes> ncPreDispCodes) {
+        this.ncPreDispCodes = ncPreDispCodes;
+    }
+    
+    
+    
+    
     @Override
     public String toString() {
         return super.toString(); //To change body of generated methods, choose Tools | Templates.

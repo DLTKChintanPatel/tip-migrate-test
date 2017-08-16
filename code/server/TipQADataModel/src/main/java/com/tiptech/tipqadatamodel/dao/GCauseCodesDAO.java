@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -46,5 +47,22 @@ public class GCauseCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GCauseCodes> CaCauseCodes = cr.list();   
         return CaCauseCodes;
+      }
+     
+     public List<GCauseCodes> getCauseCodesForNc(String businessUnit, String ncType, String useNcToCc){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCauseCodes.class);
+        if(useNcToCc.equalsIgnoreCase("T")){
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypeCcCdRel.class);
+            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.eq("ncType", ncType));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("causeCode")));
+            cr.add(Subqueries.propertyIn("causeCode", detachedCr));
+        }
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncTrace","T"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GCauseCodes> causeCodesForNc = cr.list();   
+        return causeCodesForNc;
       }
 }

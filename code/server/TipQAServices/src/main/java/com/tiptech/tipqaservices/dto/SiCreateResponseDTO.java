@@ -13,4 +13,14 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class SiCreateResponseDTO extends BaseDTO {
     
+    private boolean isSuccess; 
+
+    public boolean isIsSuccess() {
+        return isSuccess;
+    }
+
+    public void setIsSuccess(boolean isSuccess) {
+        this.isSuccess = isSuccess;
+    }
+    
 }

@@ -47,5 +47,14 @@ public class GProcessCodesDAO {
         List<GProcessCodes> CaProcessCodes = cr.list();   
         return CaProcessCodes;
       }
+     
+      public List<GProcessCodes> getProcessCodesForNc (List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("appliesToNcCreate", "T"));
+        List<GProcessCodes> processCodes = cr.list();   
+        return processCodes;
+      }
     
 }
