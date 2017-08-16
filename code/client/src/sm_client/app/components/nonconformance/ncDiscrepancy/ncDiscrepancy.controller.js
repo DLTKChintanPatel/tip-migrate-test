@@ -190,7 +190,7 @@ class ncDiscrepancyController extends NonconformanceController {
             //     isReadOnly: true,
             //     dataSourceName: "ncLineItem",
             //     bindValue: "letterHighest",
-            },
+            // },
             // {
             //     id: "refNum",
             //     elementType: "input",
@@ -420,14 +420,14 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dispPn":'',
                 "dispPnSn":'',
                 "childDocNcsn":0,
-                "processCode":
+                "processCode": '',
                 "discrepMtsn": 0,
                 "revisedBy": null,
                 "revisedDate": null,
                 "popupComplete": 'F',
                 "attachmentGrp": 0,
                 "caCategory": '',
-                "businessUnit": 
+                "businessUnit": '',
                 "revision": 1,
                 "isTextRevised": 'F',
                 "processCode": '',
