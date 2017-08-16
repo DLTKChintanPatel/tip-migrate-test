@@ -10,6 +10,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caCauseCorrectiveActionService = caCauseCorrectiveActionService;
         this.lookUp = {};
         this.caIdentificationData = this.domain.getDomainData();
+        this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
@@ -181,7 +182,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 id: "actionDueDate",
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "ACTION_DUE_DATE",
                 isVisible: true,
                 isReadOnly: false,
@@ -431,8 +432,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     saveData() {
+        let caLineList = angular.copy(this.caDomainData.calineCaCo);
+        for(var i=0; i < caLineList.length; i++){
+            caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
+        }
         let params = {
-            calineCaCoList: this.caDomainData.calineCaCo,
+            calineCaCoList: caLineList,
             casn:   this.caRecord.casn,
             businessUnit: this.userData.businessUnit,
             loginid: this.userData.loginId
@@ -461,11 +466,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if (this.scope.currentNumber <= 0) {
             return;
         }
-        // this.saveData().then(data => {
+        this.saveData().then(data => {
             this.scope.currentNumber--;
             this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
             this.updateViews();          
-        // });     
+        });     
     }
     
     clickNext() {
@@ -473,11 +478,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
             return;
         }
-        // this.saveData().then(data => {
+        this.saveData().then(data => {
             this.scope.currentNumber++;
             this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
             this.updateViews();        
-        // });
+        });
     }
     
     clickFirst() {
@@ -513,6 +518,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.formatDate();
         this.populateCodes();
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
@@ -768,6 +774,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     //     });
     // }
     
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(){
+        this.caLineItem.actionDueDate = this.caLineItem.actionDueDate? this.frmtDateToDate(this.caLineItem.actionDueDate) : null;
+    }
+
+    openTaskPlanning() {
+        let params = {
+
+        }
+        this.$state.go('app.correctiveaction.cataskplan', params);
+    }
 }
 
 export default caCauseCorrectiveActionController;

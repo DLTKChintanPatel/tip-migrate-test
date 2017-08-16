@@ -1089,7 +1089,7 @@ class DataService {
 	getCaTypeList(params){
         return this.doPut('ca/getCaTypes', params);
     }
-     
+    
     saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
@@ -1114,6 +1114,17 @@ class DataService {
         return this.doPut('getNextDateInRange', params);
     }
 
+    getCaTaskPlans(params){
+        return this.doPut('ca/getCaTaskPlan', params);
+    }
+
+    getCaTaskPlanTemplate(params){
+        return this.doPut('ca/getCaTaskPlanTemplate', params);
+    }
+
+    saveTaskPlans(params){
+        return this.doPut('ca/saveTaskPlans', params);
+    }
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
@@ -1131,11 +1142,14 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
+    saveNcDiscrepancy(params){
+        return this.doPut('nc/saveDiscrepancy', params);
+    }
 
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }    
-     //Source Inspection 
+    //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
     }
@@ -1147,7 +1161,7 @@ class DataService {
     getSIVendor(params){
         return this.doPut('si/getSIRecords', params);
     }
-    
+
     setSICreate(params){
          return this.doPut('/si/create', params);
     }

@@ -11,6 +11,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
         this.caIdentificationData = this.domain.getDomainData();
+        this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.standardTextGridContainer = 'standardTextGridContainer';
@@ -406,6 +407,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         }else{
             //Create one if no letter exist
             this.scope.currentNumber = -1;
+            this.caDiscrepancyData.calineD = [];
             this.clickAdd();
         }
         // this.formatDate();
@@ -823,7 +825,9 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     process() {
-        this.validateCaLines();
+        if(this.validateCaLines()){
+            this.processToWCA();
+        }
     }
 
     validateCaLines() {
@@ -847,7 +851,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         if(this.warningMessage){
             angular.element('#warningMess').modal('show');
+            return false;
         }
+        return true;
     }
 
     processToWCA(){
@@ -919,7 +925,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.caRecord){
-                if(this.caRecord.caStatus !== 'NEW'){
+                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
                     this.isCaViewOnly = true;
                     this.setScreenViewOnly();
                 } 

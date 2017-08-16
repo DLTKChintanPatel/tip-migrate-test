@@ -2440,14 +2440,6 @@ page-footer .page-footer-inner {
   .page-header.navbar .top-menu .navbar-nav > li.dropdown-user .dropdown-toggle:hover {
     background-color: #3f4f62; } }
 
-/* red boarder and validation styles.*/
-.required {
-  color: red; }
-
-.required-field {
-  border-color: red !important;
-  border-width: 1px !important; }
-
 .panel-heading a:after {
   font-family: 'Glyphicons Halflings';
   content: "\e113";
@@ -2707,14 +2699,3 @@ textarea {
 .row.no-gutters > [class*=" col-"] {
   padding-right: 0;
   padding-left: 0; }
-
-.make-columns {
-  -moz-column-width: 19em;
-  -webkit-column-width: 19em;
-  -moz-column-gap: 1em;
-  -webkit-column-gap: 1em; }
-
-.make-columns > div {
-  display: inline-block;
-  padding: .5rem;
-  width: 100%; }

@@ -7,6 +7,7 @@ class CorrectiveActionDomain {
         AP.set(this,{});
          this.caResults = {};
          this.caRecords = {};
+         this.caPwadmin = {};
     }
 
     clear() {
@@ -17,6 +18,14 @@ class CorrectiveActionDomain {
 
     dumpToLog(){
         $log.info('apDomain ',AP.get(this));
+    }
+
+    setCaPwadmin(caPwadmin) {
+        this.caPwadmin = caPwadmin;
+    } 
+
+    getCaPwadmin(){
+        return this.caPwadmin;
     }
 
     setCAList(caList) {
