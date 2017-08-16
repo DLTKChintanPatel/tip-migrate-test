@@ -36,7 +36,7 @@ class NcIdentificationController extends NonconformanceController {
             {
                 "businessUnit": this.userData.businessUnit,
                 "transactSn": 0,
-                "serialNumber":DDD1001,
+                "serialNumber":"DDD1001",
                 "dateCode": null,
                 "heatCode": null,
                 "lotCode": null,
@@ -90,53 +90,65 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if(this.validateRequiredFields()){
             if(this.validateQtyInfo()){
-                // if(this.popUpTracebilityModal()){
-
-                // }
-                this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
-                this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
-                this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-                this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
-                if(this.ncRecord.ncDateCreat){
-                    this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
-                }else{
-                    this.ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
-                }
-                let ncRecordParams = {};
-                ncRecordParams.nonconformance = angular.copy(this.ncRecord);
-                ncRecordParams.loginId = this.userData.loginId;
-                ncRecordParams.businessUnit = this.userData.businessUnit;
-                ncRecordParams.isNcCreating = this.isNcCreating;
-                ncRecordParams.isNcUpdating = this.isNcUpdating;
-                ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
-                ncRecordParams.isSerialized = this.ncIdentificationData.seralized;
-                ncRecordParams.isLotControlled = this.ncIdentificationData.lotControlled;
-                ncRecordParams.serialMaster = this.serialMasterList;
-                this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-                    .then(data => {
-                        $log.info('Received: ', data);
-                        let message = data.message;
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
-                            angular.element('#warningMess').modal('show');
-                        } else {
-                            this.ncRecord = data.nonconformance;
-                            this.formatDate();
-                            this.eraseRedBorders();
-                            this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                            // this.domain.setCAList(this.caListGridData);
-                    }
-                });
-            }else{
-
+                this.popUpTracebilityModal()
             }
         }else{
             this.drawRedBorders();
         }
+    }
+
+    saveNcDataToDb(){
+        this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
+        this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
+        this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+        if(this.ncRecord.ncDateCreat){
+            this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
+        }else{
+            this.ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
+        }
+        let ncRecordParams = {};
+        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+        ncRecordParams.loginId = this.userData.loginId;
+        ncRecordParams.businessUnit = this.userData.businessUnit;
+        ncRecordParams.isNcCreating = this.isNcCreating;
+        ncRecordParams.isNcUpdating = this.isNcUpdating;
+        ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
+        ncRecordParams.isSerialized = this.ncIdentificationData.seralized;
+        ncRecordParams.isLotControlled = this.ncIdentificationData.lotControlled;
+        ncRecordParams.serialMaster = this.serialMasterList;
+        this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    let reqParams = {
+                        ncnumber:data.nonconformance.ncnumber,
+                        loginId:this.userData.loginId,
+                        businessUnit:this.userData.businessUnit
+                    }
+                    this.ncIdentificationService.getNcRecord(reqParams).
+                        then(ncData => {
+                            if(ncData.message){
+
+                            }else{
+                                this.domain.setNcData(ncData);
+                                this.ncRecord = ncData.ncRecord;
+                            }
+                        })
+                    this.formatDate();
+                    this.eraseRedBorders();
+                    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                    // this.domain.setCAList(this.caListGridData);
+            }
+        });
     }
 
      /**Set scrren in view only mode */
@@ -233,7 +245,25 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     popUpTracebilityModal(){
+        this.isTraceBySerial = false;
+        this.isTraceByLotDateHeat = false;
         angular.element('#tracebility').modal('show');
+        
+    }
+
+    clickOkOnTraceModal(){
+        if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == false){
+            //Modal for Serail Number generation
+        }
+        else if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == true){
+            //Modal for Heat,Lot and Date Code
+        }
+        else if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == true){
+            //Modal for both
+        }
+        else{
+
+        }
     }
 
     noTrace(){
@@ -242,7 +272,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     generateSerialNums(){
-
+        this.serialsList = ["DDD1001","DDD1002","DDD1003","DDD1004"];
         
     }
 

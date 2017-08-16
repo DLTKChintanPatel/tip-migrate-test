@@ -1131,6 +1131,9 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
+    saveNcDiscrepancy(params){
+        return this.doPut('nc/saveDiscrepancy', params);
+    }
 
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);

@@ -11,7 +11,7 @@ import ncList from './ncList/ncList';
 import ncIdentification from './ncIdentification/ncIdentification';
 // import caCauseCorrectiveAction from './caCauseCorrectiveAction/caCauseCorrectiveAction';
 // import caClosure from './caClosure/caClosure';
-// import caDiscrepancy from './caDiscrepancy/caDiscrepancy';
+import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
 // import caFollowUp from './caFollowUp/caFollowUp';
 /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 /// import auditResult from './auditResult/auditResult';
@@ -23,6 +23,7 @@ let nonconformance = angular.module('app.nonconformance', [
     'ui.bootstrap',
      ncList.name,
      ncIdentification.name,
+     ncDiscrepancy.name,
     //  caCauseCorrectiveAction.name,
     //  caClosure.name,
     //  caDiscrepancy.name,
