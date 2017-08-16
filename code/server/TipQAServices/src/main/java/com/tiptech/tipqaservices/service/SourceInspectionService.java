@@ -137,7 +137,7 @@ public class SourceInspectionService {
     
      public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception{
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();
-        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(),request.getSupplier(),request.getPoNumber(),request.getPoLine());
+        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(),request.getSupplier(),request.getPoNumber(),request.getPoLine(), request.getReqPoLineNumSi());
         if(siRecord.getPartNumber()!= null){
          GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(),request.getBusinessUnit(),request.getMasterBusinessUnit());
           response.setSiPartRecord(siItem);
