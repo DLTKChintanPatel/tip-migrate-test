@@ -68,6 +68,7 @@ class NcListController extends NonconformanceController {
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
+                        this.domain.setNcType({});
                         this.domain.setNcData(data);
                         this.navigateToIdentificationTab(data);
                     }

@@ -54,3 +54,24 @@
         </div>
     </div>
 </div>
+
+<!-- Tracebility model -->
+<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;text-align:center">
+                <div style="text-align:center">
+                    <div style="float: left">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial"   ng-change="vm.isTraceByNone = false"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-change="vm.isTraceByNone = false"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone"  ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label> 
+                    </div>  
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

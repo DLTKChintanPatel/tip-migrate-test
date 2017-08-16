@@ -1125,21 +1125,6 @@ class DataService {
     saveTaskPlans(params){
         return this.doPut('ca/saveTaskPlans', params);
     }
-
-    //Source Inspection 
-    getSIList(params){
-        return this.doPut('si/list', params);
-    }
-
-	getSIRecord(params){
-        return this.doPut('si/getSIRecords', params);
-    }
-
-    getSIVendor(params){
-        return this.doPut('si/getSIRecords', params);
-    }
-
-
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
@@ -1157,6 +1142,33 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
+    saveNcDiscrepancy(params){
+        return this.doPut('nc/saveDiscrepancy', params);
+    }
+
+	saveCaDiscrepancy(params) {
+        return this.doPut('ca/saveDiscrepancy', params);
+    }    
+    //Source Inspection 
+    getSIList(params){
+        return this.doPut('si/list', params);
+    }
+
+	getSIRecord(params){
+        return this.doPut('si/getSIRecords', params);
+    }
+
+    getSIVendor(params){
+        return this.doPut('si/getSIRecords', params);
+    }
+
+    setSICreate(params){
+         return this.doPut('/si/create', params);
+    }
+
+    getSIConfig(params){
+         return this.doPut('/si/createBegin', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -9,7 +9,7 @@
     </div>
 </div>    
 <!-- CA Type Select -->
-<div class="modal" id="SiCreate" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="siCreate" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header" style="background-color:#3f4f62;">
@@ -52,6 +52,9 @@
                                 </div>
                                 <div class="col-sm-8">    
                                     <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateData()" class="form-control uppercase">
+                                <div ng-show="vm.invalidPO" class="alert alert-danger">
+                                    <strong>Please enter valid PO and PO Line Number.</strong>
+                                </div>
                                     <br/>
                                 </div>
                             </div>
@@ -60,7 +63,7 @@
                                     <label>Part Number</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.siPoRecord.partNumber" class="form-control uppercase" disabled>
+                                    <input type="text"  ng-model="vm.siPoPartNumber" class="form-control uppercase" disabled>
                                     <br/>
                                 </div>
                             </div>
@@ -69,7 +72,7 @@
                                     <label>Part Revision</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.siPoRecord.partRevision" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.siPoPartRevision" class="form-control uppercase" ng-disabled="!vm.editPartRev">
                                     <br/>
                                 </div>
                             </div>
@@ -78,7 +81,13 @@
                                     <label>Insprection Quantity</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="number" class="form-control">
+                                    <input type="number" class="form-control"  ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
+                                    <div ng-show="vm.InspQtyError" class="alert alert-danger">
+                                    <strong>Insprection Quantity must not be greater than {{vm.availableQty}}.</strong>
+                                    </div>
+                                     <div ng-show="vm.zeroQty" class="alert alert-danger">
+                                    <strong>Quantity is not availabe for Insprection.</strong>
+                                    </div>
                                     <br/>
                                 </div>
                             </div>
@@ -87,7 +96,8 @@
                                     <label>Manufacturer</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <select type="text" class="form-control"></select>
+                                     <!--<input type="text"  ng-model="vm.siPomfgPartNumber" class="form-control">-->
+                                    <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer"></select>
                                     <br/>
                                 </div>
                             </div>
@@ -96,7 +106,7 @@
                                     <label>Serialized Receipt</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="checkbox" ng-model="vm.siPartRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                                    <input type="checkbox" ng-model="vm.siPartTraceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
                                     <br/>
                                 </div>
                             </div>
@@ -105,7 +115,7 @@
                                     <label>Assigned To</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.userData.loginId" class="form-control">
+                                    <input type="text"  ng-model="vm.internalContact" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -115,8 +125,8 @@
         <div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" ng-click="vm.getInternalContact()">Assign to Internal Contact</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">Create SI</button>
-                <button type="button" class="btn-sm" data-dismiss="modal">Cancle</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.siCreate()" ng-disabled="vm.invalidInput">Create SI</button>
+                <button type="button" class="btn-sm" ng-click="vm.cancleSI()" data-dismiss="modal">Cancle</button>
             </div>
         </div>
         </div>

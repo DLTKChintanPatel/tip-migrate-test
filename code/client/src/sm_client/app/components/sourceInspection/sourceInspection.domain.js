@@ -8,6 +8,9 @@ class SourceInspectionDomain {
         this.siResults = [];
         this.siAuth = {};
         this.vendorDetail = {};
+        this.siPoRecord = {};
+        this.siPartRecord = {};
+        this.siConfig = {};
         
     }
 
@@ -42,7 +45,31 @@ class SourceInspectionDomain {
     getVendorDetail(){
         return this.vendorDetail;
     }
-  
+    
+    setPORecord(poRecord) {
+        this.siPoRecord = poRecord;
+    } 
+
+    getPORecord(){
+        return this.siPoRecord;
+    }
+    
+    setPartRecord(partRecord) {
+        this.siPartRecord = partRecord;
+    } 
+
+    getPartRecord(){
+        return this.siPartRecord;
+    }
+
+    setSiConfig(siConfigData){
+         this.siConfig = siConfigData;
+    }
+    
+    getPartRecord(){
+        return this.siConfig;
+    }
+
     static factory () {
         return new SourceInspectionDomain();
     }
