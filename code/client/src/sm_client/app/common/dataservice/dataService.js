@@ -1114,6 +1114,17 @@ class DataService {
         return this.doPut('getNextDateInRange', params);
     }
 
+    getCaTaskPlans(params){
+        return this.doPut('ca/getCaTaskPlan', params);
+    }
+
+    getCaTaskPlanTemplate(params){
+        return this.doPut('ca/getCaTaskPlanTemplate', params);
+    }
+
+    saveTaskPlans(params){
+        return this.doPut('ca/saveTaskPlans', params);
+    }
 
     //Source Inspection 
     getSIList(params){
