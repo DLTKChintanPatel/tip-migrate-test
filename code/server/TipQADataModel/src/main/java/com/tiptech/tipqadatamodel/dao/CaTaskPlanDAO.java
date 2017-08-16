@@ -7,11 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
-import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
-import com.tiptech.tipqadatamodel.domain.CalineCls;
-import com.tiptech.tipqadatamodel.domain.CalineClsHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
@@ -23,16 +19,12 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import java.lang.reflect.InvocationTargetException;
 import org.hibernate.SQLQuery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Transaction;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -40,12 +32,12 @@ import org.hibernate.Transaction;
  */
 @Repository(value = "CaTaskPlanDAO")
 @Transactional
-public class CaTaskPlanDAO {
+public class CaTaskPlanDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<CaTaskPlan> getCaTaskPlanForCa (String businessUnit, Long casn,List<String> letters ){
+     public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaTaskPlan.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
@@ -154,29 +146,44 @@ public class CaTaskPlanDAO {
         
     }
     
-     public Boolean saveTaskPlan(List<CaTaskPlan> saveTask) throws Exception{
+    public Boolean deleteTaskPlan(CaTaskPlan caTaskPlan) throws Exception{
         Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(caTaskPlan);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    } 
+    
+     public Boolean saveTaskPlan(CaTaskPlan caTaskPlan) throws Exception{
+        Transaction tx = null;
+        ZNextId zNextIdNonconform = null;
+        if(caTaskPlan.getTpsn()== 0){
+            zNextIdNonconform = getNext("CA_TASK_PLAN", caTaskPlan.getBusinessUnit(), "TPSN");   
+            caTaskPlan.setTpsn(zNextIdNonconform.getNextId());
+        }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            
-            
-             saveTask.forEach((CaTaskPlan) -> {
-                CaTaskPlanHist caTaskPlanHist = new CaTaskPlanHist();
-                try {
-                    BeanUtils.copyProperties(caTaskPlanHist, CaTaskPlan);
-                } catch (IllegalAccessException ex) {
-                    Logger.getLogger(CaTaskPlanDAO.class.getName()).log(Level.SEVERE, null, ex);
-                } catch (InvocationTargetException ex) {
-                    Logger.getLogger(CaTaskPlanDAO.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                session.saveOrUpdate(CaTaskPlan); 
-                session.save(caTaskPlanHist);
-            });
-            
-            
+            CaTaskPlanHist caTaskPlanHist = new CaTaskPlanHist();
+            BeanUtils.copyProperties(caTaskPlan, caTaskPlanHist);
+            session.saveOrUpdate(caTaskPlan); 
+            session.save(caTaskPlanHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;

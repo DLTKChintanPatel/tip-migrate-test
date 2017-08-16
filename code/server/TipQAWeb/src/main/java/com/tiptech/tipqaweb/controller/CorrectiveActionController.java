@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
@@ -25,18 +24,18 @@ import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
 import com.tiptech.tipqaservices.dto.CalineClsListDTO;
 import com.tiptech.tipqaservices.dto.CalineDListDTO;
-import com.tiptech.tipqaservices.dto.SaveTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -96,12 +95,12 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/getCaTaskPlan", method = RequestMethod.PUT)
-    public @ResponseBody CaTaskPlanResponseDTO getCaTaskPlan(@RequestBody CaTaskPlanRequestDTO req){
-        CaTaskPlanResponseDTO response = null;
+    public @ResponseBody CaTaskPlanListDTO getCaTaskPlan(@RequestBody CaTaskPlanRequestDTO req){
+        CaTaskPlanListDTO response = null;
         try {
             response = correctiveActionService.getCaTaskPlan(req);
         } catch (Exception e) {
-            response = new CaTaskPlanResponseDTO();
+            response = new CaTaskPlanListDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(),e);
             response.setMessage("Service failed due to unexpected exception.");
@@ -110,12 +109,14 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/getCaTaskPlanTemplate", method = RequestMethod.PUT)
-    public @ResponseBody List<CaTaskPlanTemplateResponseDTO> getCaTaskPlanTemplate(@RequestBody CaTaskPlanTemplateRequestDTO req){
-        List<CaTaskPlanTemplateResponseDTO> response = null;
+    public @ResponseBody CaTaskPlanTemplateDTO getCaTaskPlanTemplate(@RequestBody CaTaskPlanTemplateRequestDTO req){
+        CaTaskPlanTemplateDTO response = new CaTaskPlanTemplateDTO();
+        List<CaTaskPlanTemplateResponseDTO> taskPlans = null;
         try {
-            response = correctiveActionService.getTaskPlanTemplate(req);
+            taskPlans = correctiveActionService.getTaskPlanTemplate(req);
+            response.setTaskPlanTemplates(taskPlans);
         } catch (Exception e) {
-            response = new ArrayList();
+            response = new CaTaskPlanTemplateDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(),e);
         }
@@ -165,12 +166,12 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/saveTaskPlan", method = RequestMethod.PUT)
-    public @ResponseBody SaveTaskPlanDTO saveTaskPlan(@RequestBody SaveTaskPlanDTO req){
-        SaveTaskPlanDTO response = null;
+    public @ResponseBody CaTaskPlanListDTO saveTaskPlan(@RequestBody CaTaskPlanUpdateDTO req){
+        CaTaskPlanListDTO response = null;
         try {
-            response = correctiveActionService.saveTaskPlan(req);
+            response = correctiveActionService.updateCaTaskPlan(req);
         } catch (Exception e) {
-            response = new SaveTaskPlanDTO();
+            response = new CaTaskPlanListDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

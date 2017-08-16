@@ -1,0 +1,70 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+
+public class CaTaskPlanUpdateDTO extends BaseDTO{
+    
+    private String businessUnit;
+    private long casn;
+    private String loginId;
+    private Integer escNotifyWFL;
+    private List<CaTaskPlanDTO> caTaskPlans;
+    private List<String> letters;
+
+    public Integer getEscNotifyWFL() {
+        return escNotifyWFL;
+    }
+
+    public void setEscNotifyWFL(Integer escNotifyWFL) {
+        this.escNotifyWFL = escNotifyWFL;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public List<String> getLetters() {
+        return letters;
+    }
+
+    public void setLetters(List<String> letters) {
+        this.letters = letters;
+    }
+
+    public List<CaTaskPlanDTO> getCaTaskPlans() {
+        return caTaskPlans;
+    }
+
+    public void setCaTaskPlans(List<CaTaskPlanDTO> caTaskPlans) {
+        this.caTaskPlans = caTaskPlans;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getCasn() {
+        return casn;
+    }
+
+    public void setCasn(long casn) {
+        this.casn = casn;
+    }
+
+}
