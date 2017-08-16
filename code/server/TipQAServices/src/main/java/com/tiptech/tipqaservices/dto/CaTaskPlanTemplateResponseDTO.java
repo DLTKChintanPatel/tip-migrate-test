@@ -17,7 +17,7 @@ import java.util.Set;
  *
  * @author rs
  */
-public class CaTaskPlanTemplateResponseDTO extends BaseDTO{
+public class CaTaskPlanTemplateResponseDTO{
 
     CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpper;
     List<CaTaskPlanTemplateLowerDTO>CaTaskPlanTemplateLower;

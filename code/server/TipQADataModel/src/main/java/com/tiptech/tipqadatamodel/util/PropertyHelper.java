@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.util;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -79,6 +80,17 @@ public final class PropertyHelper {
                     isSame = (srcDecimal.compareTo(updatedDecimal) == 0); //lgh: double checks in case precision differs
                 } else {
                     isSame = false; //lgh: only one is null, since if they were both, we wouldn't be here
+                }
+            }
+            
+            //If we don't use this, It compares timestamp with date which returns incorrect response
+            if (aType.getSimpleName().equals("Date") && !isSame) {
+                Date srcDate = (Date) srcValue;
+                Date updatedDate = (Date) updatedValue;
+                if (srcDate.compareTo(updatedDate) == 0) {
+                    isSame = true; 
+                } else {
+                    isSame = false;
                 }
             }
 

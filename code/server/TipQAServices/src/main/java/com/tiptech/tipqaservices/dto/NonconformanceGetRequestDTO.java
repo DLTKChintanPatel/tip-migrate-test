@@ -50,14 +50,6 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
         this.ncnumber = ncnumber;
     }
 
-    public String getNcnumber() {
-        return ncnumber;
-    }
-
-    public void setNcnumber(String ncnumber) {
-        this.ncnumber = ncnumber;
-    }
-
     public Long getNcTypeRev() {
         return ncTypeRev;
     }
@@ -65,7 +57,4 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     public void setNcTypeRev(Long ncTypeRev) {
         this.ncTypeRev = ncTypeRev;
     }
-    
-    
-
 }

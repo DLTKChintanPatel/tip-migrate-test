@@ -329,7 +329,7 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "/nc/saveDescripancy", method = RequestMethod.PUT)
+    @RequestMapping(value = "/nc/saveDiscrepancy", method = RequestMethod.PUT)
     public @ResponseBody NclineListDTO saveDescripancyForNc(@RequestBody NclineListDTO req){
         NclineListDTO response = null;
         try {
