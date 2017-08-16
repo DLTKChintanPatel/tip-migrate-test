@@ -65,8 +65,8 @@ class SourceInspectionDomain {
     setSiConfig(siConfigData){
          this.siConfig = siConfigData;
     }
-    
-    getPartRecord(){
+
+    getSiConfig(){
         return this.siConfig;
     }
 
