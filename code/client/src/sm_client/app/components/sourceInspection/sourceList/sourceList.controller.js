@@ -209,7 +209,7 @@ class SourceListController extends SourceInspectionController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    // this.$state.go('error', { data: data.message });              
                 }else {
                     if(data.isSuccess){
                         angular.element('#siCreate').modal('hide');
