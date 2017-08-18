@@ -10,10 +10,126 @@ class ncDiscrepancyService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    getNcSerialMaster(request){
+        return this.dataService.getNcSerialMaster(request).then(result => result.data);
+    }
+
     saveNcDiscrepancy(request) {
         return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
     }
 
+    getDefectCodesBasedOnProcCodeForNc(request){
+         return this.dataService.getDefectCodesBasedOnProcCodeForNc(request).then(result => result.data);
+    }
+
+    getDefectCodeBasedOnDefLocationForNc(request){
+        return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
+    }
+
+    getSerialAssignGridColumns(){
+        let columns = [
+           {            
+                alignment: 'center',
+                dataField: 'qty',
+                caption: lang.QUANTITY
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            }
+        ];
+        return columns;
+    }
+
+    getTraceGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'qty',
+                caption: lang.QUANTITY
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            }
+        ];
+        return columns;
+    }
+
+    getAssignGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'qty',
+                caption: lang.QUANTITY
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            }
+        ];
+        return columns;
+    }
     // getStandardText(request){
     //     return this.dataService.getStandardText(request).then(result => result.data);
     // }

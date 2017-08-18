@@ -8,7 +8,7 @@ class NonconformanceDomain {
          this.ncResults = {};
          this.ncData = {};
          this.ncType = {};
-         this.ncIdentificationTabParams = "";
+         this.ncSerailMasterList = {}
 
     }
 
@@ -26,6 +26,7 @@ class NonconformanceDomain {
         this.setNcList({});
         this.setNcData({});
         this.ncType = {};
+        this.ncSerailMasterList = {}
     }
 
     setNcList(ncList) {
@@ -50,6 +51,14 @@ class NonconformanceDomain {
 
     getNcType(){
         return this.ncType;
+    }
+
+    getNcSerialMasterList(){
+        this.ncSerailMasterList;
+    }
+
+    setNcSerialMasterList(list){
+        this.ncSerailMasterList = list;
     }
 
     // setAuditListState(state) {

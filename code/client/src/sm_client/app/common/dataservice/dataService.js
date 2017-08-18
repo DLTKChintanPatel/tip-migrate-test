@@ -1135,9 +1135,22 @@ class DataService {
         return this.doPut('nc/saveDiscrepancy', params);
     }
 
+    getNcSerialMaster(params){
+        return this.doPut('nc/getNcSerialMasterList',params);
+    }
+
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }    
+
+    getDefectCodesBasedOnProcCodeForNc(params){
+        return this.doPut('nc/getDefectCodesFromProcessCode', params);
+    }
+
+    getDefectCodeBasedOnDefLocationForNc(params){
+        return this.doPut('nc/getDefectCodeBasedOnDefLocationForNc', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

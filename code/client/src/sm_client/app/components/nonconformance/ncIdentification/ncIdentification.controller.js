@@ -90,7 +90,8 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if(this.validateRequiredFields()){
             if(this.validateQtyInfo()){
-                this.popUpTracebilityModal()
+                // this.popUpTracebilityModal()
+                this.saveNcDataToDb();
             }
         }else{
             this.drawRedBorders();
