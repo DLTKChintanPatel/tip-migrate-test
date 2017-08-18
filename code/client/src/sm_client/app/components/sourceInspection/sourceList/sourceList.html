@@ -51,7 +51,7 @@
                                     <label>PO Line Number</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateData()" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateData()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
                                 <div ng-show="vm.invalidPO" class="alert alert-danger">
                                     <strong>Please enter valid PO and PO Line Number.</strong>
                                 </div>
@@ -85,7 +85,7 @@
                                     <div ng-show="vm.InspQtyError" class="alert alert-danger">
                                     <strong>Insprection Quantity must not be greater than {{vm.availableQty}}.</strong>
                                     </div>
-                                     <div ng-show="vm.zeroQty" class="alert alert-danger">
+                                    <div ng-show="vm.zeroQty" class="alert alert-danger">
                                     <strong>Quantity is not availabe for Insprection.</strong>
                                     </div>
                                     <br/>
@@ -96,8 +96,10 @@
                                     <label>Manufacturer</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                     <!--<input type="text"  ng-model="vm.siPomfgPartNumber" class="form-control">-->
-                                    <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer"></select>
+                                    <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer" ng-disabled="vm.disManDropDown"></select>
+                                    <div ng-show="vm.manufactureReq" class="alert alert-danger">
+                                    <strong>Manufacturer is required.</strong>
+                                    </div>
                                     <br/>
                                 </div>
                             </div>

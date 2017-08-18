@@ -32,13 +32,19 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.generalView" >
-            <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-repeat="element in vm.standard">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" >
+            <div class="form-group col-xs-12 col-sm-6 col-md-6" >
+               <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
+            </div>
+            <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-repeat="element in vm.standardView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
          <div class="fixed-footer-button">
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+            </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>
@@ -104,3 +110,52 @@
         </div>
     </div>
 </div> --> 
+
+<!--Alllocate/Deallocate Modal  -->
+<div class="modal" id="allocateDeallocate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_TEXT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveTraceToAssign()">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveAssignToTrace()">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.assignGridContainer" gridconfig="vm.assignGridConfig" results="vm.assignGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAllocateDeallocate()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
