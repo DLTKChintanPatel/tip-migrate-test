@@ -606,6 +606,14 @@ WARN_DISCREPANCY_LETTER = Please add at least 1 discrepancy letter associated to
 STANDARD_TEXT = Standard Text
 STANDARD_TEXT_CODE = Standard Text Code
 
+#caTaskPlan.html
+CATEGORY_CODE_DESC = Category Code Description
+CA_LETTER = CA Letter
+TASK_SEQUENCE = Task Sequence
+CORRECT_OR_PREVENT = C/P
+DAYS_REQUIRED = Days Required
+CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
+
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From

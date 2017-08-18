@@ -25,13 +25,15 @@ public class RiPoLineItemDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public RiPoLineItem getSiRecordsForPO(String businessUnit,String supplier,String poNumber,long poLine){
+      public RiPoLineItem getSiRecordsForPO(String businessUnit,String supplier,String poNumber,long poLine, String PoLineNumSi){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiPoLineItem.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("supplier", supplier));
        cr.add(Restrictions.eq("poNumber", poNumber));
+       if("T".equals(PoLineNumSi)){
        cr.add(Restrictions.eq("poLine", poLine));
+       }
        RiPoLineItem siRecords = (RiPoLineItem) cr.uniqueResult();
        return siRecords;
     }
