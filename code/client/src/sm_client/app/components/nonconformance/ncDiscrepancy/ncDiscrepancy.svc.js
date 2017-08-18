@@ -26,16 +26,16 @@ class ncDiscrepancyService {
         return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
     }
 
-    getSerialAssignGridColumns(){
+    getSerialAssignGridColumns(lang){
         let columns = [
-           {            
+          {            
                 alignment: 'center',
                 dataField: 'qty',
                 caption: lang.QUANTITY
             }, 
             {
                 alignment: 'center',
-                dataField: 'businessUnit',
+                dataField: 'serialNumber',
                 caption: lang.SERIAL_NUMBER
             },
             {
@@ -52,6 +52,12 @@ class ncDiscrepancyService {
                 alignment: 'center',
                 dataField: 'dateCode',
                 caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
             }
         ];
         return columns;

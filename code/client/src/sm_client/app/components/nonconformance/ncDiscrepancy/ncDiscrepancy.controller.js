@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
@@ -210,7 +210,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
                 bindValue: "dispPnSn",
-            // },
+            },
             {
                 id: "referenceDesignator",
                 elementType: "input",
@@ -327,6 +327,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.formatDate();
         this.loadUILayout();
+        this.loadSerialAssignGridWithData();
     }
 
     // /**This function will update the properties in UI layout based on setup*/
@@ -948,19 +949,6 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClickForTrace', e);
             this.setDataToGlobalVar(e)
-            // let defer = this.getNc(e.data);
-            // defer.then(data => {
-            //     $log.info('Received Selected Row Data: ', data);
-            //     if (data.message) {                    
-            //         this.$state.go('error', { data: data.message }); 
-            //     }else{
-            //         if(data){
-            //             this.domain.setNcType({});
-            //             this.domain.setNcData(data);
-            //             this.navigateToIdentificationTab(data);
-            //         }
-            //     }
-            // });
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);    
@@ -977,6 +965,16 @@ class ncDiscrepancyController extends NonconformanceController {
     loadTraceGridWithData(){
         this.traceGridConfig = this.getTraceGridConfig();
         this.traceGridData =[
+            
+            {
+                "ncTransactSn":15,
+                "serialNumber":"101",
+                "dateCode": null,
+                "heatCode":null,
+                "lotCode":null,
+                "ncsn":21,
+                "qty":1
+            },
             {
                 "ncTransactSn":14,
                 "serialNumber":"100",
@@ -986,25 +984,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ncsn":21,
                 "qty":1
             },
-            {
-                "ncTransactSn":15,
-                "serialNumber":"101",
-                "dateCode": null,
-                "heatCode":null,
-                "lotCode":null,
-                "ncsn":21,
-                "qty":1
-            }
         ];
     } 
-
-    setDataToGlobalVar(e){
-        this.traceData = e.data
-    }
-
-    moveTraceToAssign(){
-        this.assignGridData.push(this.traceData);
-    }
 
     /* Assign grid */
     getAssignGridConfig() {
@@ -1016,6 +997,10 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         gridConfig['paging'] = { 
             pageSize: 3 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClickForAssign', e);
+            this.setDataToGlobalVar(e)
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);    
@@ -1029,10 +1014,41 @@ class ncDiscrepancyController extends NonconformanceController {
         return gridConfig;
     }
 
+    /* move Tracebility between two grids */ 
     loadAssignGridWithData(){
         this.assignGridConfig = this.getAssignGridConfig();
-        this.assignGridData =[];
+        if(this.assignGridData && this.assignGridData.length != 0){
+            
+        }
+        else{
+            this.assignGridData = [];
+        }
+        
     } 
+
+    setDataToGlobalVar(e){
+        
+        this.moveData = e.data
+        this.eventObjFor = e
+    }
+
+    moveTraceToAssign(){
+        let rowIndex = gridGetRowIndexByKey(this.traceGridContainer, this.eventObjFor.key);
+        console.log("rowIndex for Trace:", rowIndex);
+        this.traceGridData.splice(rowIndex, 1);
+        this.assignGridData.push(this.moveData);
+    }
+
+    moveAssignToTrace(){
+        let rowIndex = gridGetRowIndexByKey(this.traceGridContainer, this.eventObjFor.key);
+        console.log("rowIndex for Trace:", rowIndex);
+        this.traceGridData.push(this.moveData);
+        this.assignGridData.splice(rowIndex, 1);
+    }
+
+    closeAllocateDeallocate(){
+        this.serialAssignGridData = this.assignGridData;
+    }
 
     // showStandardText() {
     //     this.standardTextGridConfig = this.geStandardTextGridConfig();
