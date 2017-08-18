@@ -16,6 +16,15 @@ public class SiRecordsRequestDTO {
     private String masterBusinessUnit;
     private String poNumber;
     private long poLine;
+    private String reqPoLineNumSi;
+
+    public String getReqPoLineNumSi() {
+        return reqPoLineNumSi;
+    }
+
+    public void setReqPoLineNumSi(String reqPoLineNumSi) {
+        this.reqPoLineNumSi = reqPoLineNumSi;
+    }
 
     public String getSiteCode() {
         return siteCode;
