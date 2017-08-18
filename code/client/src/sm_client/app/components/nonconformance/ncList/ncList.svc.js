@@ -92,6 +92,11 @@ class ncListService {
                 dataField: 'ncTypeRev',
                 visible: false
             },
+            {            
+                alignment: 'center',
+                dataField: 'isNcViewOnly',
+                visible: false
+            },
         ];
         return columns;
     }

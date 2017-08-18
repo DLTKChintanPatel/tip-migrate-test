@@ -1117,13 +1117,17 @@ class DataService {
     getCaTaskPlans(params){
         return this.doPut('ca/getCaTaskPlan', params);
     }
-
+    
     getCaTaskPlanTemplate(params){
         return this.doPut('ca/getCaTaskPlanTemplate', params);
     }
 
-    saveTaskPlans(params){
-        return this.doPut('ca/saveTaskPlans', params);
+    saveTaskPlans(params, hideLoadPanel, sync){
+        if(sync){
+            return this.doSyncPut('ca/saveTaskPlans', params, hideLoadPanel);
+        }else{
+            return this.doPut('ca/saveTaskPlans', params, hideLoadPanel);
+        }
     }
     //Nonconformance
     getNcList(params){
@@ -1146,10 +1150,23 @@ class DataService {
         return this.doPut('nc/saveDiscrepancy', params);
     }
 
+    getNcSerialMaster(params){
+        return this.doPut('nc/getNcSerialMasterList',params);
+    }
+
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }    
-    //Source Inspection 
+
+    getDefectCodesBasedOnProcCodeForNc(params){
+        return this.doPut('nc/getDefectCodesFromProcessCode', params);
+    }
+
+    getDefectCodeBasedOnDefLocationForNc(params){
+        return this.doPut('nc/getDefectCodeBasedOnDefLocationForNc', params);
+    }
+
+     //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
     }
