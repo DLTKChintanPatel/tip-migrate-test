@@ -14,6 +14,10 @@ class caTaskPlanService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    saveTaskPlans(request, hideLoadPanel) {
+        return this.dataService.saveTaskPlans(request, hideLoadPanel).then(result => result.data);
+    }
+
     getTaskPlanGridColumns(lang){
          let columns = [
             {            
