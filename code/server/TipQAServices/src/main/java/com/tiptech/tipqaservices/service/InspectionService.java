@@ -387,13 +387,13 @@ public class InspectionService {
                             if ("P".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(ipRecord.getLotQty());
                                 int qtyCompare = quantityCount.compareTo(ipCriteriaIntfc.getQuantity());
-                                if (qtyCompare > 0) {
+                                if (qtyCompare >= 0) {
                                     quantityCount = new BigDecimal(0L);
                                 }
                             } else if ("L".equals(ipCriteriaIntfc.getQuantityType())) {
                                 quantityCount = ipCriteriaIntfc.getQuantityCount().add(new BigDecimal(1L));
                                 int qtyCompare = quantityCount.compareTo(ipCriteriaIntfc.getQuantity());
-                                if (qtyCompare > 0) {
+                                if (qtyCompare >= 0) {
                                     quantityCount = new BigDecimal(0L);
                                 }
                             }
@@ -1100,9 +1100,9 @@ public class InspectionService {
                 qtyCountPlusOne = ipCriteria.getQuantityCount().add(new BigDecimal(1L));
             }
             int qtyCompare = 0;
-            int totalQtyCompare = 0;
-            int qtyPlusOneCompare = 0;
-            if (ipCriteria.getQuantity() != null) {
+            int totalQtyCompare = 1;
+            int qtyPlusOneCompare = 1;
+            if (ipCriteria.getQuantity() != null && ipCriteria.getQuantityCount().intValueExact() != 0) {
                 qtyCompare = ((new BigDecimal(0L)).compareTo(ipCriteria.getQuantity()));
                 totalQtyCompare = totalQuantity.compareTo(ipCriteria.getQuantity());
                 qtyPlusOneCompare = qtyCountPlusOne.compareTo(ipCriteria.getQuantity());
@@ -1121,10 +1121,10 @@ public class InspectionService {
             if (("E".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == 1))) {
                 loadThisCrit = false;
             }
-            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare == -1))) {
+            if (("Q".equals(ipCriteria.getPeriodType()) && ("P".equals(ipCriteria.getQuantityType())) && (totalQtyCompare <=0))) {
                 loadCritHidden = true;
             }
-            if (("Q".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare == -1))) {
+            if (("Q".equals(ipCriteria.getPeriodType()) && ("L".equals(ipCriteria.getQuantityType())) && (qtyPlusOneCompare <=0))) {
                 loadCritHidden = true;
             }
 
