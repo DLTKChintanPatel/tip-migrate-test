@@ -23,6 +23,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.lookUp = {};
         this.caRecord = {};
         this.caIdentificationData = this.domain.getDomainData();
+        this.caPwadmin = this.domain.getCaPwadmin();
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -504,7 +505,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.caRecord){
-                if((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW')){
+                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
                     this.setScreenViewOnly();
                 } 
             }

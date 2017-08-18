@@ -2612,6 +2612,16 @@ tipadminuidrawer .admin-drawer-container{
 }
 
 //Common for all states
+.slimAttachmentBar .well-sm {
+    padding: 0px;
+}
+
+//tipqaUi.html
+.slimAttachmentBar .dropdown-menu {
+    min-width: 300px;
+    padding: 10px;
+}
+
 textarea {
   resize: none;
 }
@@ -2783,6 +2793,19 @@ textarea {
   font-size: 2.0em
 }
 
+//Corrective Action
+//caTaskPlan.html
+//auditResult.html
+cataskplan .dx-datagrid-rowsview td[role=gridcell].readonly {
+    background-color: $tipweb-bg-clr-gray;
+    border-bottom: 1px solid $tipweb-bg-clr-gray;
+    border-top: 1px solid $tipweb-bg-clr-gray;
+}
+
+cataskplan .dx-selection td[role=gridcell].readonly {
+    color: $tipweb-normal-clr;
+    background-color: $tipweb-normal-bg-clr;
+}
 
 //TipGrid missing css
 

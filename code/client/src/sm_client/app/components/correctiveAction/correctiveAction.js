@@ -14,6 +14,7 @@ import caCauseCorrectiveAction from './caCauseCorrectiveAction/caCauseCorrective
 import caClosure from './caClosure/caClosure';
 import caDiscrepancy from './caDiscrepancy/caDiscrepancy';
 import caFollowUp from './caFollowUp/caFollowUp';
+import caTaskPlan from './caTaskPlan/caTaskPlan';
 /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 /// import auditResult from './auditResult/auditResult';
 import correctiveActionDomain from './correctiveAction.domain';
@@ -27,7 +28,8 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caCauseCorrectiveAction.name,
      caClosure.name,
      caDiscrepancy.name,
-     caFollowUp.name
+     caFollowUp.name,
+     caTaskPlan.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

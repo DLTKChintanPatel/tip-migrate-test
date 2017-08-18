@@ -94,15 +94,29 @@ class SourceListController extends SourceInspectionController {
                 }
                 this.siConfigData = data.riSetup;
                 this.domain.setSiConfig(this.siConfigData);
+                if(this.siConfigData.lockPoLineFld == "T"){
+                    this.siPoLineLock = true;
+                }else{
+                    this.siPoLineLock = false; 
+                }
                 if(this.siConfigData.allowModPartRev == "T"){
                     this.editPartRev = true;
                 }else{
                     this.editPartRev = false; 
                 }
                 if(data.gManufacturer.length > 0){
+                    if(this.siConfigData.autofillManWSup == "T"){
+                        this.Gmanufacturer.push("9");
+                    }else{
+                        this.Gmanufacturer.push("");
+                    }
                     for(var i=0; i < data.gManufacturer.length; i++){
                         this.Gmanufacturer.push(data.gManufacturer[i].manufacturer);
                     }
+                    this.siPomfgPartNumber = this.Gmanufacturer[0];
+                }
+                if(this.siConfigData.appliesToSiMan == "F"){
+                    this.disManDropDown = true;
                 }        
                 $log.info('RESULTS: ', this.siConfigData);
             });
@@ -110,11 +124,12 @@ class SourceListController extends SourceInspectionController {
     };
     
      populateData(){
-        if(this.poNumber != null && this.poLineNumber != null){
-
+            this.siConfigData = this.domain.getSiConfig();
+            this.poLineReq = this.siConfigData.reqPoLineNumSi;
             let requestData = {
             "poNumber": angular.uppercase(this.poNumber),
-            "poLineNumber": this.poLineNumber
+            "poLineNumber": this.poLineNumber,
+            "reqPoLineNumSi": this.poLineReq
         }
             this.siPoRecord = this.sourceListService.getSIRecordData(requestData)
             .then(data => {
@@ -133,15 +148,12 @@ class SourceListController extends SourceInspectionController {
                  this.domain.setVendorDetail(this.vendorDetail);
                  this.siPoPartNumber = this.siPoRecord.partNumber;
                  this.siPoPartRevision = this.siPoRecord.partRevision;
-                 //this.siPomfgPartNumber = this.siPoRecord.mfgPartNumber;
                  this.internalContact = this.userData.loginId;
                  this.invalidInput = false;
                  this.invalidPO = false;
                 }
                 $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord,this.vendorDetail);                
             });
-
-        }
 
     }
 
@@ -158,7 +170,7 @@ class SourceListController extends SourceInspectionController {
         this.InspQtyError = false;
         this.zeroQty = false;
         for(var i=0; i< this.siListGridData.length; i++){
-            if(this.poNumber == this.siListGridData[i].poNumber){
+            if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
                 this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
             }
         
@@ -180,6 +192,9 @@ class SourceListController extends SourceInspectionController {
     }
 
     siCreate(){
+        if(this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V"){
+            this.manufactureReq = true;
+        }else{
          let params = {
             "poNumber": angular.uppercase(this.poNumber),
             "lineNumber": this.poLineNumber,
@@ -194,7 +209,7 @@ class SourceListController extends SourceInspectionController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    // this.$state.go('error', { data: data.message });              
                 }else {
                     if(data.isSuccess){
                         angular.element('#siCreate').modal('hide');
@@ -203,7 +218,8 @@ class SourceListController extends SourceInspectionController {
                     }
                 }
                 $log.info('SI CREATE RESULTS: ', this.successCreate);
-            });       
+            });
+        }       
     }
 
     clearModelFields(){
@@ -219,7 +235,8 @@ class SourceListController extends SourceInspectionController {
             this.zeroQty = false;
             this.Gmanufacturer = [];
             this.invalidPO = false;
-            this.invalidInput= false;
+            this.invalidInput = false;
+            this.manufactureReq = false;
     }
 
 }

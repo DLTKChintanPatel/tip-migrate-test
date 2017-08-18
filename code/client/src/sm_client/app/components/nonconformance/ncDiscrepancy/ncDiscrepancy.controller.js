@@ -210,7 +210,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
                 bindValue: "dispPnSn",
-            },
+            // },
             {
                 id: "referenceDesignator",
                 elementType: "input",

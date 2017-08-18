@@ -34,7 +34,8 @@ class sourceListService {
             "masterBusinessUnit": userData.masterBusinessUnit,
             "poNumber": requestData.poNumber,
             "poLine": requestData.poLineNumber,
-            "siteCode": userData.restrictSupplierSite
+            "siteCode": userData.restrictSupplierSite,
+            "reqPoLineNumSi": requestData.reqPoLineNumSi
         }
         return this.dataService.getSIRecord(request).then(result => result.data);
     }
