@@ -17,6 +17,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private Long ncTypeRev;
     private String loginId;
     private String businessUnit;
+    private boolean isNcViewOnly;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -57,4 +58,16 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     public void setNcTypeRev(Long ncTypeRev) {
         this.ncTypeRev = ncTypeRev;
     }
+
+    public boolean isIsNcViewOnly() {
+        return isNcViewOnly;
+    }
+
+    public void setIsNcViewOnly(boolean isNcViewOnly) {
+        this.isNcViewOnly = isNcViewOnly;
+    }
+
+
+    
+    
 }

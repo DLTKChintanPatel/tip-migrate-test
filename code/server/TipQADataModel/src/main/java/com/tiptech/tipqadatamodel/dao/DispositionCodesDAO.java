@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.Level;
@@ -14,7 +15,10 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -80,5 +84,21 @@ public class DispositionCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDispCodes> gDispositionCodes = cr.list();
         return gDispositionCodes;
+    }
+    
+    public List<GDispCodes> getAllDispositionCodesForNc(String businessUnit, String ncType, String useNcToDef) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDispCodes.class);
+        if(useNcToDef.equalsIgnoreCase("T")){
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDisCdRel.class);
+            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.eq("ncType", ncType));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("disCode")));
+            cr.add(Subqueries.propertyIn("disCode", detachedCr));
+        }
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GDispCodes> defectCodeForNc = cr.list();   
+        return defectCodeForNc;
     }
 }

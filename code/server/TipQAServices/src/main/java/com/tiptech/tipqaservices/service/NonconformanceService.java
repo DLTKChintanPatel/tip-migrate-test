@@ -56,10 +56,13 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
+import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcSerialMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
@@ -67,6 +70,8 @@ import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -1669,11 +1674,21 @@ public class NonconformanceService {
            
         setupNcType(ncResponse);
         setupNcPwadmin(ncResponse);
+        List<GDefectCodes> ncDefectCodes = null;
+        List<GDispCodes> ncPreDispoCodes = null;
         List<GProcessCodes> ncProcessCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseCcToTypeRel());
-        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodes("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+        if(ncResponse.getNcTypeObject().getUseDefToTypRel().equals("T")){
+            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDefToTypRel());
+        }
+        else if(!ncResponse.getNcTypeObject().getUseDefectLocRel().equals("T") && !ncResponse.getNcTypeObject().getUseProcessToDefect().equals("T")){
+             ncDefectCodes = defectCodesDAO.getDefectCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), "F");
+        }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
-        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodes(aRequest.getBusinessUnit(), parentBusinessUnit);
+        
+        ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel());
+
+        
         ncResponse.setProcessCodes(ncProcessCodes);
         ncResponse.setNcCauseCodes(ncCauseCodes);
         ncResponse.setNcDefectCodes(ncDefectCodes);
@@ -1681,13 +1696,29 @@ public class NonconformanceService {
         ncResponse.setNcPreDispCodes(ncPreDispoCodes);
         nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
         ncResponse.setNcRecord(nonconformance);
-        RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
-        if (!lockResponse.isSuccess()) {
-            ncResponse.setMessage(lockResponse.getMessage());
-            ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        if(!aRequest.isIsNcViewOnly()){
+            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
+            if (!lockResponse.isSuccess()) {
+                ncResponse.setMessage(lockResponse.getMessage());
+                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
         }
-        
+
         return ncResponse;
+    }
+    
+    public GDefectCodesListDTO getDefectCodesBasedOnProcCodeForNc(GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
+        GDefectCodesListDTO response = new GDefectCodesListDTO();
+        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodesBasedOnProcCodeForNc(req.getBusinessUnit(), req.getProcessCode());
+        response.setDefectCodeList(ncDefectCodes);
+        return response;
+    }
+    
+    public GDefectCodesListDTO getDefectCodeBasedOnDefLocationForNc(GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
+        GDefectCodesListDTO response = new GDefectCodesListDTO();
+        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodesBasedOnDefLocForNc(req.getBusinessUnit(), req.getDefectLocation());
+        response.setDefectCodeList(ncDefectCodes);
+        return response;
     }
     
     public NcTypesResponseDTO getNcTypesToCreate(NcBaseDTO request)throws Exception {       
@@ -1727,7 +1758,73 @@ public class NonconformanceService {
         }
     }
     
-     public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
+    private void saveNcSerialCreate(List<Ncline> nclines, List<NcSerialMaster> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
+        Map<String, NcSerialMaster> serialMasters = new HashMap();
+        Map<String, NcSerialCreateDTO> serialCreates = new HashMap();
+        
+        elements.forEach((element) -> {
+            serialMasters.put(element.getNcTransactSn()+"^"+element.getBusinessUnit(), element);
+        });
+        
+        createRecords.forEach((record) -> {
+            serialCreates.put(record.getNcTransactSn() + "^" + record.getNcLetter(), record);
+        });
+        
+        for (Ncline ncline: nclines) {
+            for (NcSerialCreateDTO ncCreateFromNcline: ncline.getNcSerialCreateFromNcline()) {                 
+                boolean isNew = false;
+                NcSerialMaster element = serialMasters.get(ncCreateFromNcline.getNcTransactSn()+"^"+ncCreateFromNcline.getBusinessUnit());
+                NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(ncsn, ncline.getNcLetter(), element.getNcTransactSn(), element.getBusinessUnit());
+                
+                if (isNull(record)) {
+                    record = new NcSerialCreate();
+                    isNew = true;
+                }
+
+                NcSerialCreateDTO createDTO = serialCreates.get(ncCreateFromNcline.getNcTransactSn() + "^" + ncline.getNcLetter());
+                record.setBusinessUnit(element.getBusinessUnit());
+                record.setNcsn(ncsn);
+                record.setNcTransactSn(element.getNcTransactSn());
+                record.setQuantity(element.getQuantity());
+                record.setNcLetter(ncline.getNcLetter());
+                
+                if (isNew) {
+                    nonconformanceDAO.saveNcSerialCreate(record);
+                } else {
+                    nonconformanceDAO.updateNcSerialCreate(record);
+                }
+                
+                BeanUtils.copyProperties(record, createDTO, PropertyHelper.getNullPropertyNames(record));
+                serialCreates.put(createDTO.getNcTransactSn() + "^" + createDTO.getNcLetter(), createDTO); //add to map so we don't accidentally delete below
+            }
+        }
+        
+        //serial_create deletes
+        List<NcSerialCreate> existingSerialCreates = nonconformanceDAO.getNcSerialCreates(ncsn, businessUnit);
+        
+        for (NcSerialCreate record : existingSerialCreates) {
+            NcSerialCreateDTO createDTO = null;
+            NcSerialMaster master = nonconformanceDAO.getNcSerialMaster(record.getNcTransactSn(), businessUnit);
+            
+            if (nonNull(master)) {
+                createDTO = serialCreates.get(master.getSn() + "^" + record.getNcLetter());
+                
+                //since the record is not in our serialCreates map from the client, but is in the database, delete it.
+                if (isNull(createDTO)) {
+                    nonconformanceDAO.deleteNcSerialCreate(record);
+                }  
+            }
+        }   
+    }
+    
+    public NcSerialMasterResponseDTO getNcSerialMasterList(NcBaseDTO req) throws Exception{
+        NcSerialMasterResponseDTO response = new NcSerialMasterResponseDTO();
+        List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
+        response.setNcSerialMasterList(ncSerialMasterList);
+        return response;
+    }
+    
+    public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
         NclineListDTO response = new NclineListDTO();
         List<Ncline> nclineListResponse = new ArrayList<>();
         List<Ncline> nclineList = req.getNcLineList();
@@ -1795,6 +1892,8 @@ public class NonconformanceService {
             }
             nclineListResponse.add(nclineUpdate);
         }
+        List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
+        saveNcSerialCreate(nclineListResponse, ncSerialMasterList, req.getSerialCreate(),req.getNcsn(), req.getBusinessUnit());
         response.setNcLineList(nclineListResponse);
         return response;
     }
@@ -1809,5 +1908,15 @@ public class NonconformanceService {
         nclineUpdate.setIsLetterDeleted("F");
         nclineUpdate.setAttachmentGrpInvestigation(0);
         nclineUpdate.setInvestigationMtsn(0L);   
+     }
+     
+     public ValidatePartNumberResponseDTO validatePartNumber(ValidatePartNumberRequestDTO req){
+         ValidatePartNumberResponseDTO response = new ValidatePartNumberResponseDTO();
+         GItemMaster record = itemDAO.getItemMaster(req.getPartNumber(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+         if(isNull(record)){
+             response.setMessage("INVALID_PART_NUMBER");
+             response.setIsValidPartNumber(Boolean.FALSE);
+         }
+         return response;
      }
 }            
