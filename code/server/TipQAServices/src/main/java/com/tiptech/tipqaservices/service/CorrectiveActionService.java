@@ -326,21 +326,20 @@ public class CorrectiveActionService {
             if(isNew){
                 canSave = true;
                 caTaskPlanDTO.setRevision(1);
-                updateTaskPlan(caTaskPlanDTO, caTaskPlan, request.getEscNotifyWFL());
+                updateTaskPlan(caTaskPlanDTO, caTaskPlan, request.getEscNotifyWfl());
                 this.updateTaskPlanMemoText(caTaskPlanDTO);
                 BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);
             }else{
                 CaTaskPlan caTaskPlanOrig = caTaskPlansFromDb.get(caTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(caTaskPlanOrig, caTaskPlan);
-                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "isFollowupTextRevised", "isTaskPlanTextRevised"};
-                updateTaskPlan(caTaskPlanDTO, caTaskPlanOrig, request.getEscNotifyWFL());
+                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
+                updateTaskPlan(caTaskPlanDTO, caTaskPlanOrig, request.getEscNotifyWfl());
                 this.updateTaskPlanMemoText(caTaskPlanDTO);
                 BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);
                 canSave = (PropertyHelper.isModified(caTaskPlanOrig, caTaskPlan, false, excludedProperties) || 
                         ("T".equalsIgnoreCase(caTaskPlanDTO.getIsFollowupTextRevised()))  ||
                         ("T".equalsIgnoreCase(caTaskPlanDTO.getIsTaskPlanTextRevised())));
-                
-                caTaskPlan.setRevision(caTaskPlan.getRevision() + 1);
+                caTaskPlan.setRevision(canSave? caTaskPlanOrig.getRevision() + 1 : caTaskPlanOrig.getRevision());
             }
             if (canSave) {
                 caTaskPlan.setWhoModified(request.getLoginId());
@@ -356,7 +355,7 @@ public class CorrectiveActionService {
     
     private void updateTaskPlan(CaTaskPlanDTO caTaskPlanDTO, CaTaskPlan caTaskPlanOrig, Integer escNotifyWFL) throws SQLException {
         //Clear last escalation id on assignedTo field change
-        if(!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())){
+        if((caTaskPlanDTO.getAssignTo() != null && caTaskPlanDTO.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())){
             caTaskPlanDTO.setLastEscLoginid(null);
         }
         //Clear last escalation id on task completion

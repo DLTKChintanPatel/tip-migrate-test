@@ -15,16 +15,16 @@ public class CaTaskPlanUpdateDTO extends BaseDTO{
     private String businessUnit;
     private long casn;
     private String loginId;
-    private Integer escNotifyWFL;
+    private Integer escNotifyWfl;
     private List<CaTaskPlanDTO> caTaskPlans;
     private List<String> letters;
 
-    public Integer getEscNotifyWFL() {
-        return escNotifyWFL;
+    public Integer getEscNotifyWfl() {
+        return escNotifyWfl;
     }
 
-    public void setEscNotifyWFL(Integer escNotifyWFL) {
-        this.escNotifyWFL = escNotifyWFL;
+    public void setEscNotifyWfl(Integer escNotifyWfl) {
+        this.escNotifyWfl = escNotifyWfl;
     }
 
     public String getLoginId() {
