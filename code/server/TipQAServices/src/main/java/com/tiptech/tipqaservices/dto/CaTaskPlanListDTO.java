@@ -6,22 +6,21 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import java.util.List;
 /**
  *
  * @author rs
  */
-public class CaTaskPlanResponseDTO extends BaseDTO{
+public class CaTaskPlanListDTO extends BaseDTO{
     
-    private List<CaTaskPlan> caTaskPlan;
-    
-    public List<CaTaskPlan> getCaTaskPlan() {
-        return caTaskPlan;
+    private List<CaTaskPlanDTO> caTaskPlans;
+
+    public List<CaTaskPlanDTO> getCaTaskPlans() {
+        return caTaskPlans;
     }
 
-    public void setCaTaskPlan(List<CaTaskPlan> caTaskPlan) {
-        this.caTaskPlan = caTaskPlan;
+    public void setCaTaskPlans(List<CaTaskPlanDTO> caTaskPlans) {
+        this.caTaskPlans = caTaskPlans;
     }
     
 }

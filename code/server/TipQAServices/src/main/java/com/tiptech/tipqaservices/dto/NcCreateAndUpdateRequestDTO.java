@@ -1,0 +1,83 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
+    private boolean isNcCreating;
+    private boolean isNcUpdating;
+    private boolean isNcDeleting;
+    private boolean isSerialized;
+    private boolean isLotControlled;
+    private Nonconform nonconformance;
+    private List<TraceableElementDTO> serialMaster;
+
+    public boolean isIsNcCreating() {
+        return isNcCreating;
+    }
+
+    public void setIsNcCreating(boolean isNcCreating) {
+        this.isNcCreating = isNcCreating;
+    }
+
+    public boolean isIsNcUpdating() {
+        return isNcUpdating;
+    }
+
+    public void setIsNcUpdating(boolean isNcUpdating) {
+        this.isNcUpdating = isNcUpdating;
+    }
+
+    public boolean isIsNcDeleting() {
+        return isNcDeleting;
+    }
+
+    public void setIsNcDeleting(boolean isNcDeleting) {
+        this.isNcDeleting = isNcDeleting;
+    }
+
+    public boolean isIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(boolean isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+
+    public boolean isIsLotControlled() {
+        return isLotControlled;
+    }
+
+    public void setIsLotControlled(boolean isLotControlled) {
+        this.isLotControlled = isLotControlled;
+    }
+
+    public Nonconform getNonconformance() {
+        return nonconformance;
+    }
+
+    public void setNonconformance(Nonconform nonconformance) {
+        this.nonconformance = nonconformance;
+    }
+
+    public List<TraceableElementDTO> getSerialMaster() {
+        return serialMaster;
+    }
+
+    public void setSerialMaster(List<TraceableElementDTO> serialMaster) {
+        this.serialMaster = serialMaster;
+    }
+    
+}

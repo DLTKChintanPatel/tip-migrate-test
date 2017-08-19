@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -15,7 +16,8 @@ import java.util.List;
  */
 public class CaListResponseDTO extends BaseDTO {
     
-    List<CAListResultDTO> correctiveActionResponseDTO;
+    private List<CAListResultDTO> correctiveActionResponseDTO;
+    private CaPwadmin caPwadmin;
     
     public List<CAListResultDTO> getCAResponseDTO() {
         return correctiveActionResponseDTO;
@@ -24,5 +26,12 @@ public class CaListResponseDTO extends BaseDTO {
     public void setCAResponseDTO(List<CAListResultDTO> caResponseDTO) {
         this.correctiveActionResponseDTO = caResponseDTO;
     }
-    
+
+    public CaPwadmin getCaPwadmin() {
+        return caPwadmin;
+    }
+
+    public void setCaPwadmin(CaPwadmin caPwadmin) {
+        this.caPwadmin = caPwadmin;
+    }   
 }

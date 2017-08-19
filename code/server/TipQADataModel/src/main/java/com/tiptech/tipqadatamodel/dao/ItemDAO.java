@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -538,13 +539,40 @@ public class ItemDAO extends BaseDAO {
         return (isSucess > 0)? true : false;
     }
     
-    public List<GItemMaster> getCaParts (List<String> businessUnitList, String partNumber){
+    public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GItemMaster.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("partNumber", partNumber));
-        List<GItemMaster> CaParts = ca.list();   
-        return CaParts;
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER ");
+        sql.append("FROM RI_PO_LINE_ITEM RI, G_ITEM_MASTER GI ");
+        sql.append("WHERE RI.PART_NUMBER = GI.PART_NUMBER ");
+        sql.append("AND RI.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
+        sql.append("AND RI.PO_NUMBER = :poNumber ");
+        sql.append("AND RI.PO_LINE = :poLine ");
+        sql.append("AND RI.SUPPLIER = :supplierNumber ");
+        sql.append("AND RI.BUSINESS_UNIT IN (:businessUnitList) ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("poNumber", poNumber);
+        query.setParameter("poLine", poLine);
+        query.setParameter("supplierNumber", supplierNumber);
+        query.setParameterList("businessUnitList", businessUnitList);
+        Object[] queryResult = (Object[]) query.uniqueResult();
+        
+        PartNumberResponseDTO response = null;
+        if(queryResult != null){
+            response = new PartNumberResponseDTO();
+            response.setPoNumber((String)queryResult[0]);
+            response.setPoLine((queryResult[1] != null)?((BigDecimal)queryResult[1]).longValueExact() : null);
+            response.setBusinessUnit((String)queryResult[2]); 
+            response.setPartNumber((String)queryResult[3]);
+            response.setMfgPartNumber((String)queryResult[4]);
+            response.setPartDesc((String)queryResult[5]);
+            response.setCommRefNum((String)queryResult[6]);
+            response.setPartRevision((String)queryResult[7]);
+            response.setMslLevel((String)queryResult[8]);
+            response.setPartBuyer((queryResult[9] != null)? (String)queryResult[9]: null);
+        }
+        return response;
       }
     
 }

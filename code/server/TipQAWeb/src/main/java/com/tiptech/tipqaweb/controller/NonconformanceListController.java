@@ -2,6 +2,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
+import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceListService;
@@ -45,6 +47,20 @@ public class NonconformanceListController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NonconformanceListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/list", method = RequestMethod.PUT)
+    public NcSQMListResponseDTO getListNc(@RequestBody NcSQMListRequestDTO request) {
+        NcSQMListResponseDTO response = null;
+        try {
+            response = nonconformanceListService.getListNc(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcSQMListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

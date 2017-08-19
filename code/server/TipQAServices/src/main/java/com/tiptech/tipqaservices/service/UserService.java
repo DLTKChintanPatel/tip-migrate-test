@@ -130,7 +130,7 @@ public class UserService {
         }
         defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
-        
+        userLoginResponseDTO.setDeptResp(acIdsBum.getDeptNum());
         if (Objects.isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
@@ -344,6 +344,8 @@ public class UserService {
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
         userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
+        userInfo.setDeptResp(userLoginResponseDTO.getDeptResp());
+        
     }
    
     //mob: Added logout to remove GAudit for a loginId

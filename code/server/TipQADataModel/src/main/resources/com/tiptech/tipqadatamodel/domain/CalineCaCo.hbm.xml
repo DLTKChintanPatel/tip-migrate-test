@@ -205,5 +205,8 @@
     <property name="humanFactorContribution" type="string">
       <column length="1" name="HUMAN_FACTOR_CONTRIBUTION" not-null="true"/>
     </property>
+    <property name="subtierSupplier" type="string">
+      <column length="30" name="SUBTIER_SUPPLIER"/>
+    </property>
   </class>
 </hibernate-mapping>

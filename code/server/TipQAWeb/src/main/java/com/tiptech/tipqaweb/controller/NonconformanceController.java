@@ -12,14 +12,23 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
+import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcSerialMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -281,5 +290,115 @@ public class NonconformanceController {
         }
         return response;
     }
+     
+    @RequestMapping(value = "/nc/createOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req){
+        NcCreateAndUpdateRequestDTO response = null;
+        try {
+            response = nonconformanceService.createOrUpdateNc(req);
+        } catch (Exception e) {
+            response = new NcCreateAndUpdateRequestDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        try {
+            return nonconformanceService.getNcRecord(aRequest);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            NonconformanceDTO response = new NonconformanceDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
+    public @ResponseBody NcTypesResponseDTO getNcsTypes(@RequestBody NcBaseDTO req){
+        NcTypesResponseDTO response = null;
+        try {
+            response = nonconformanceService.getNcTypesToCreate(req);
+        } catch (Exception e) {
+            response = new NcTypesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getNcSerialMasterList", method = RequestMethod.PUT)
+    public @ResponseBody NcSerialMasterResponseDTO getNcSerialMasterList(@RequestBody NcBaseDTO req){
+        NcSerialMasterResponseDTO response = null;
+        try {
+            response = nonconformanceService.getNcSerialMasterList(req);
+        } catch (Exception e) {
+            response = new NcSerialMasterResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveDiscrepancy", method = RequestMethod.PUT)
+    public @ResponseBody NclineListDTO saveDescripancyForNc(@RequestBody NclineListDTO req){
+        NclineListDTO response = null;
+        try {
+            response = nonconformanceService.saveDiscrepancyForNc(req);
+        } catch (Exception e) {
+            response = new NclineListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getDefectCodesFromProcessCode", method = RequestMethod.PUT)
+    public @ResponseBody GDefectCodesListDTO getDefectCodesFromProcessCode(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
+        GDefectCodesListDTO response = null;
+        try {
+            response = nonconformanceService.getDefectCodesBasedOnProcCodeForNc(req);
+        } catch (Exception e) {
+            response = new GDefectCodesListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getDefectCodeBasedOnDefLocationForNc", method = RequestMethod.PUT)
+    public @ResponseBody GDefectCodesListDTO getDefectCodeBasedOnDefLocationForNc(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
+        GDefectCodesListDTO response = null;
+        try {
+            response = nonconformanceService.getDefectCodeBasedOnDefLocationForNc(req);
+        } catch (Exception e) {
+            response = new GDefectCodesListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/validatePn", method = RequestMethod.PUT)
+    public @ResponseBody ValidatePartNumberResponseDTO validatePn(@RequestBody ValidatePartNumberRequestDTO req){
+        ValidatePartNumberResponseDTO response = null;
+        try {
+            response = nonconformanceService.validatePartNumber(req);
+        } catch (Exception e) {
+            response = new ValidatePartNumberResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
 }

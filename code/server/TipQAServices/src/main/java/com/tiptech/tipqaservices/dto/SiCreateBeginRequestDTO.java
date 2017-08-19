@@ -9,17 +9,18 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Anand
  */
-public class CaPartNumbertRequestDTO {
+public class SiCreateBeginRequestDTO {
     
-     private String businessUnit;
-     private String partNumber;
+    private String supplier;
+    private String businessUnit;
+    private String siteCode;
 
-    public String getPartNumber() {
-        return partNumber;
+    public String getSupplier() {
+        return supplier;
     }
 
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
     }
 
     public String getBusinessUnit() {
@@ -28,6 +29,14 @@ public class CaPartNumbertRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
     
 }

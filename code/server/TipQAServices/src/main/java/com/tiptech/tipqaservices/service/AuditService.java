@@ -431,7 +431,7 @@ public class AuditService {
         if(request.getResultAttachmentGrp() != 0){
            amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
         }        
-        amResult.setCaRequired(request.getCaRequired()); 
+        amResult.setCaRequired(request.getCaRequired() == null ? "F" : request.getCaRequired()); 
         amResult.setPfCode(request.getPassFailCode());
         amResult.setOperationStatus(request.getOperationStatus());
         amResult.setRevision(amResult.getRevision() + 1);

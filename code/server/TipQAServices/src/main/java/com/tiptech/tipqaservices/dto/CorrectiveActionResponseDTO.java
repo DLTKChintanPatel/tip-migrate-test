@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -26,13 +28,14 @@ import java.util.List;
  */
 public class CorrectiveActionResponseDTO extends BaseDTO {
     private Correct caResults;
-    private CaType caTypes;
+    private CaTypeHist caTypes;
     private List<CaLinkedDocuments> caDocuments;
     private List<CaCategory> CaCategories;
     private List<GProcessCodes> caProcessCodes;
     private List<GDefectLocation> caDefectLocation;
     private List<GCaCode> caCode;
     private List<GCauseCodes> caCauseCodes;
+    private List<GRiskAssessmentLevel> riskAssessmentLevels;
     private List<CalineD> calineD;
     private List<CalineCaCo> calineCaCo;
     private List<CaTaskPlan> caTaskPlan;
@@ -46,11 +49,11 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
         this.caResults = caResults;
     }
 
-    public CaType getCaTypes() {
+    public CaTypeHist getCaTypes() {
         return caTypes;
     }
 
-    public void setCaTypes(CaType caTypes) {
+    public void setCaTypes(CaTypeHist caTypes) {
         this.caTypes = caTypes;
     }
 
@@ -133,5 +136,12 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setCaDocuments(List<CaLinkedDocuments> caDocuments) {
         this.caDocuments = caDocuments;
     } 
-    
+
+    public List<GRiskAssessmentLevel> getRiskAssessmentLevels() {
+        return riskAssessmentLevels;
+    }
+
+    public void setRiskAssessmentLevels(List<GRiskAssessmentLevel> riskAssessmentLevels) {
+        this.riskAssessmentLevels = riskAssessmentLevels;
+    }  
 }

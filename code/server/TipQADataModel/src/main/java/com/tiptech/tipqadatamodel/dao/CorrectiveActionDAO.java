@@ -6,10 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaAging;
-import com.tiptech.tipqadatamodel.domain.CaCategory;
-import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
-import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
-import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -18,32 +14,21 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
-import com.tiptech.tipqadatamodel.domain.GCaCode;
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
-import com.tiptech.tipqadatamodel.domain.GDefectLocation;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
-import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
-import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -209,7 +194,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             long typeRev = ((BigDecimal)item[10]).longValue();
             ca.setCaPn((String)item[11]);
             ca.setCasn(casn);
-            ca.setCaTypeRev(typeRev);
+            ca.setTypeRev(typeRev);
             response.add(ca);
         }
         return  response; 
@@ -231,6 +216,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(caRecord.getCasn() == 0){
             zNextIdNonconform = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");   
             caRecord.setCasn(zNextIdNonconform.getNextId());
+            String caNumber = caRecord.getCaType() + getPaddedCasn(caRecord.getCasn());
+            caRecord.setCanumber(caNumber);
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -238,7 +225,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             CorrectHist caRecordHist = new CorrectHist();
-            BeanUtils.copyProperties(caRecordHist, caRecord);
+            BeanUtils.copyProperties(caRecord, caRecordHist);
             session.saveOrUpdate(caRecord); 
             session.save(caRecordHist);
             tx.commit(); 
@@ -268,10 +255,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
+        CalineDHist calineDHist = new CalineDHist();
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.delete(calineD); 
+            session.delete(calineD);
+            BeanUtils.copyProperties(calineD, calineDHist);
+            calineDHist.setIsLetterDeleted("T"); 
+            calineDHist.setRevision(calineDHist.getRevision() +1); 
+            session.save(calineDHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
@@ -302,7 +294,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx.setTimeout(1000); 
             
             CalineDHist caLineDHist = new CalineDHist();
-            BeanUtils.copyProperties(caLineDHist, calineD);
+            BeanUtils.copyProperties(calineD, caLineDHist);
             if(isNewRecord){
                 session.save(calineD);
             } 
@@ -368,7 +360,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             CalineCaCoHist caLineCaCoHist = new CalineCaCoHist();
-            BeanUtils.copyProperties(caLineCaCoHist, calineCaCo);
+            BeanUtils.copyProperties(calineCaCo, caLineCaCoHist);
             if(isNewRecord){
                 session.save(calineCaCo);
             } 
@@ -434,7 +426,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             CalineClsHist caLineClsHist = new CalineClsHist();
-            BeanUtils.copyProperties(caLineClsHist, calineCls);
+            BeanUtils.copyProperties(calineCls, caLineClsHist);
             if(isNewRecord){
                 session.save(calineCls);
             } 
@@ -475,5 +467,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         return isSuccess;
     }
     
-    
+      private String getPaddedCasn(long aCasn) {
+        String casn = String.valueOf(aCasn);
+        String paddedCasn = "00000000".substring(casn.length()) + casn;
+        return paddedCasn;
+    }
 }

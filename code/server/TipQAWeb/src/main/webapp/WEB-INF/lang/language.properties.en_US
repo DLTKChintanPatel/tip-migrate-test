@@ -3,6 +3,7 @@ HOME = Home
 BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
+ENTER_REQUIRED_FIELDS = Please enter all required fields.
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -251,6 +252,12 @@ REWORK_OR_REPAIR = Rework/Repair
 #nclist.html 
 NONCONFORMANCE_STATUS = Nonconformance Status
 CREATE_NC = Create NC
+NC_NUMBER = NC Number
+NC_DATE_CLOSED = NC Date Closed
+NC_SUMMARY = NC Summary
+NC_PO = NC PO
+NC_PO_LN = NC PO Line
+
 
 
 #ncQtySelect.html
@@ -581,6 +588,32 @@ SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do y
 NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
 
 #CORRECTIVE ACTION
+#caList.html
+CA_TYPE = CA Type
+CA_TYPE_DESCRIPTION = Description
+TYPE_CLASSIFICATION = Type Classification
+TYPE_STYLE = Type Style
+
+#caIdentification.html
+PART_NOT_FOUND = PO number and PO line combination is invalid.
+
+#caDiscrepancy.html
+WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action. 
+WARN_ERA_IMPLEMENTED = The 'ERA Implemented' checkbox must be checked before processing this Corrective Action. 
+WARN_CONTAINMENT_IMPLEMENTED = The 'Containment Implemented' checkbox must be checked before processing this Corrective Action. 
+WARN_RISK_ASSESSMENT_COMPLETE = The 'Risk Assessment Completed' checkbox must be checked before processing this Corrective Action. 
+WARN_DISCREPANCY_LETTER = Please add at least 1 discrepancy letter associated to Corrective Action.
+STANDARD_TEXT = Standard Text
+STANDARD_TEXT_CODE = Standard Text Code
+
+#caTaskPlan.html
+CATEGORY_CODE_DESC = Category Code Description
+CA_LETTER = CA Letter
+TASK_SEQUENCE = Task Sequence
+CORRECT_OR_PREVENT = C/P
+DAYS_REQUIRED = Days Required
+CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
+
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From
@@ -614,7 +647,8 @@ DATA_ERA_COMPLETE = Date ERA Complete
 ERA_PERFORMED_BY = ERA Performed By
 ERA_IMPLEMENTED =  ERA Implemented
 DISCREPANCY_DESCRIPTION = Discrepancy Description
-PROBLEM_DEFINED = Problem Defined
+D2_DISCREPANCY_DESCRIPTION = D2 Discrepancy Description
+DISCREPANCY_DEFINED = D2 Discrepancy Defined
 CATEGORY_CODE = Category Code
 CONTAINMENT_IMPLEMENTED = Containment Implemented
 CONTAINMENT_PERFORMED_BY = Containment Performed By
@@ -626,22 +660,21 @@ RISK_ASSESSMENT_COMPLETED_BY = Risk Assessment Completed By
 DATA_RISK_ASSESSMENT_COMPLETED = Date Risk Assessment Completed
 RISK_ASSESSMENT_LEVEL = Risk Assessment Level
 RISK_ASSESSMENT_COMMENTS = Risk Assessment Comments
-DO_EMERGENCY_RESPONSE_ACTION = DO Emergency Response Action
-D3_CONTAINMENT_ACTION = D3 Containment Action
-D3_CONTAINMENT_ACTION = D3 Containment Action
+EMERGENCY_RESPONSE_ACTION = Emergency Response Action
+CONTAINMENT_ACTION = Containment Action
 RISK_ASSESSMENT= Risk Assessment
 INSERT = Insert
 SUB_TIER_SUPPLIER = Sub-tier Supplier
 CAUSE_DESCRIPTION = Cause Description
 CORRECTIVE_ACTION_DESCRIPTION = Corrective Action Description
-PREVENTIVE_ACTION_DESCRIPTION = Preventative Action Description
+PREVENTIVE_ACTION_DESCRIPTION = Preventive Action Description
 D4_ROOT_CAUSE_ANALYSIS = D4 Root Cause Analysis
 D5_PERMANENT_CORRECTIVE_ACTION = D5 Permanent Corrective Action
 ACTION_DUE_DATE = Action Due Date
 CAUSE_CODE = Cause Code
 CA_CODE = CA Code
 COST_OF_QUALITY = Cost Of Quality
-PREVENTATIVE_ACTION = Preventative Action
+PREVENTIVE_ACTION = Preventive Action
 CORRECTIVE_ACTION = Corrective Action
 DETAIL_TASK_PLAN = Detail Task Planning Required for this Line Item
 RCA_DEFINED = RCA Defined
@@ -679,7 +712,6 @@ DATE_RECOGNITION_COMPLETE = Date Recognition Completed
 RECOGNITION_PERFORMED_BY = Recognition Performed By
 CLOSURE_COMMENTS = Closure Comments
 D8_TEAM_RECOGNITION = D8 Team Recognition
-BUSINESS_UNIT = Business Unit
 TYPE = Type
 CA_NUMBER = CA Number
 STATUS = Status
@@ -687,8 +719,41 @@ CREATE = Create
 CORRECTIVE_ACTION_NOT_FOUND = Corrective Action Not Found
 CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CA type or CA revision or CA supplier should not be blank.
 
+#SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
-SI_LIST = SI List
-SI_IDENTIFICATION = SI Identification
-SI_RESULTS = SI Results
+SUPPLIER_NUMBER = Supplier Number
+SOURCE_INSPECTION_NUMBER = Source Inspection Number
+PO_LINE = Po Line
+ASSIGNED_TO = Assigned To
+INSPECTED_BY = Inspected By
+RISN = RISN
+DATE_SOURCE_INSERTED = Date Source Inserted
+DATE_INSPECTION_STARTED = Date Inspection Started
+QUANTITY_OPEN = Quantity Open
+QUANTITY_ACCEPTED = Quantity Accepted
+QUANTITY_RTV = Quantity RTV
+QUANTITY_NCR = Quantity NCR
+QUANTITY_SCRAPPED = Quantity Screpped
+QUANTITY_DESTROYED_IN_TEST = Quantity Destroyed In Test
+SERIALIZED_RECEIPT = Serialized Receipt
+REINSPECTION = Re-Inspection
+DATE_INSP_STARTED = Date Inspection Started
+DATE_MRP_NEEDED = Date MRP Needed
+QUANTITY_SCRAPPED = Quantity Scrapped
+CREATE_SOURCE_INSP = Create Source Inspection
 
+#NC
+MOSITURE = Moisture Sensitivity
+RECEIVER_NUMBER = Receiver Number
+LOT_QTY_NOT_EMPTY = Quantity Lot cannot not be empty or Zero.
+NC_QTY_NOT_EMPTY = Quantity Nonconforming cannot be empty or Zero.
+NC_QTY_GREATER_THAN_LOT_QTY = Quantity Nonconforming cannot be greater than Quantity Lot.
+SERIAL_NUM_TRACE = Serial Number Tracebility
+LOT_DATE_HEAT_TRACE = Loce, Date and Heat Code Tracebility
+NO_TRACE = No Tracebiltiy
+DEFECT_QTY = Defect Quantity
+PREDISPOSITION = Predisposition
+REFERENCE_NUMBER = Reference Number
+CANUMBER = CA Number
+NC_DESC = NonConformance Description
+INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.

@@ -66,7 +66,13 @@ public class CalineD  implements java.io.Serializable {
      private String isRiskTextRevised;
      private String isRiskAttachmentRevised;
      private String riskAssessmentLevel;
-
+     
+    //These are not database field
+    private String descriptionText;
+    private String eraText;
+    private String containmentText;
+    private String riskAssessmentText;
+    
     public CalineD() {
     }
 
@@ -436,9 +442,39 @@ public class CalineD  implements java.io.Serializable {
         this.riskAssessmentLevel = riskAssessmentLevel;
     }
 
+    public String getDescriptionText() {
+        return descriptionText;
+    }
 
+    public void setDescriptionText(String descriptionText) {
+        this.descriptionText = descriptionText;
+    }
 
+    public String getEraText() {
+        return eraText;
+    }
 
+    public void setEraText(String eraText) {
+        this.eraText = eraText;
+    }
+
+    public String getContainmentText() {
+        return containmentText;
+    }
+
+    public void setContainmentText(String containmentText) {
+        this.containmentText = containmentText;
+    }
+
+    public String getRiskAssessmentText() {
+        return riskAssessmentText;
+    }
+
+    public void setRiskAssessmentText(String riskAssessmentText) {
+        this.riskAssessmentText = riskAssessmentText;
+    }
+
+    
 }
 
 
