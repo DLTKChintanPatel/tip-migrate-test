@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -122,17 +123,24 @@ public class SupplierPerformanceService {
                 request, calcType, startDateOfMonth, endDateOfMonth, businessUnitList);
         
         suppliers.addAll(receivingSuppliers);
-      
-        suppliers.parallelStream().filter(distinctByKey(s -> s.getSupplier())).collect(Collectors.toList());
+        List<SpSupplierSearch> distinctSuppliers = suppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());
         
-        suppliers.stream().map(s->s.getSupplier()).distinct().collect(Collectors.toList());
+//        Map<SpSupplierSearch, String> m = new HashMap<>();
+//        suppliers.stream().forEach((s) -> {
+//            m.putIfAbsent(s, s.getSupplier());
+//        });
+//        receivingSuppliers.stream().forEach((s) -> {
+//            m.putIfAbsent(s, s.getSupplier());
+//        });
+        
+        //suppliers.stream().map(s->s.getSupplier()).distinct().collect(Collectors.toList());
         //suppliers.stream().distinct().sorted.collect(Collectors.toList());
         //Collections.sort(suppliers, (Object leftSupplier, Object rightSupplier) -> {
         //    return (leftSupplier.toString().compareTo(rightSupplier.toString()));
         //});
         
-        if (!Objects.isNull(suppliers)) {
-            for (SpSupplierSearch supplier : suppliers) {
+        if (!Objects.isNull(distinctSuppliers)) {
+            for (SpSupplierSearch supplier : distinctSuppliers) {
                 GVendor gVendor = gVendorDAO.getGVendor(supplier.getSupplier(), request.getBusinessUnit());
                 //Filter to fetch the desired srSetup
                 SrSetup srSetup = srSetupList.stream().filter(setup ->

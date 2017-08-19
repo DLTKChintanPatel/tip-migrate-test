@@ -181,18 +181,7 @@ public class SupplierPerformanceReceivingDAO {
         List<Object[]> qryResponseList = query.list();
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
-            SpSupplierSearch supplierMap = new SpSupplierSearch();
-            supplierMap.setSupplier((String)qryResponse[0]);
-            if (!isNull(qryResponse[1])) {
-                supplierMap.setDistributionGroup((String)qryResponse[1]);
-            }
-            if (!isNull(qryResponse[2])) {
-                supplierMap.setPartNumber((String)qryResponse[2]);
-            }
-            if (!isNull(qryResponse[3])) {
-                supplierMap.setCommodity((String)qryResponse[3]);
-            }
-            response.add(supplierMap);
+            response.add(new SpSupplierSearch(qryResponse, calcType.toString().substring(0, 1)));
         }
         return response;
         

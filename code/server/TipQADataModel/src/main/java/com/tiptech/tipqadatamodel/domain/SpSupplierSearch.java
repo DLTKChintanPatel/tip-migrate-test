@@ -5,15 +5,41 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author mob
  */
 public class SpSupplierSearch {
+    private String calcType;
     private String supplier;
     private String distributionGroup;
     private String partNumber;
     private String commodity;
+
+    public SpSupplierSearch(Object[] queryResult, String calcType){
+        this.calcType = calcType;
+        this.supplier = (String)queryResult[0];
+        if (!isNull(queryResult[1])) {
+            this.distributionGroup = (String)queryResult[1];
+        }
+        if (!isNull(queryResult[2])) {
+            this.partNumber = (String)queryResult[2];
+        }
+        if (!isNull(queryResult[3])) {
+            this.commodity = (String)queryResult[3];
+        }
+    }
+    
+    public String getCalcType() {
+        return calcType;
+    }
+
+    public void setCalcType(String calcType) {
+        this.calcType = calcType;
+    }
 
     public String getSupplier() {
         return supplier;
@@ -47,4 +73,11 @@ public class SpSupplierSearch {
         this.commodity = commodity;
     }
     
+    @Override
+    public String toString() {
+        return this.calcType + this.supplier
+                + (!StringHelper.isNullorEmpty(this.partNumber) ? this.partNumber : "")
+                + (!StringHelper.isNullorEmpty(this.commodity) ? this.commodity : "");
+    }
+
 }
