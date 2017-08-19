@@ -40,4 +40,31 @@ public final class EnumTypes {
         TOOL_USAGE_IP,
         TOOL_USAGE_WO
     };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
+        SUPPLIER,
+        PART_NUMBER,
+        COMMODITY
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_RATING_TYPE {
+        ALL,
+        RECEIVING,
+        PURCHASE_ORDER,
+        NONCONFORM,
+        CORRECTIVE_ACTION,
+        BLENED
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
+        PREVIOUS,
+        SPECIFIC,
+        RANGE
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
+        UI,
+        CRON
+    };
+    
 }

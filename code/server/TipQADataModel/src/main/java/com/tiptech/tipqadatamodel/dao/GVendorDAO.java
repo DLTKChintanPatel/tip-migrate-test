@@ -65,4 +65,15 @@ public class GVendorDAO {
         List<GVendor> suppliers = cr.list();
         return suppliers;
     }
+    
+    public GVendor getGVendor(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GVendor vendor = (GVendor) cr.uniqueResult();
+        return vendor;
+    }
+
 }
