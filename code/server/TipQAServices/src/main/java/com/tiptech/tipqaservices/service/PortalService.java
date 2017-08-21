@@ -6,12 +6,14 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
+import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.PortalCaSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalChartSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalNcSummaryDTO;
@@ -78,10 +80,11 @@ public class PortalService {
         String activity;
         long qtyTotal;
          
-        List<SrVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(req.getSupplier(), 
+        List<BaseVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(
+                EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, req.getSupplier(), 
                 req.getBusinessUnit(), req.getSiteCode(), req.getActivateSupplierBySiteCode(), numberOfYears);
         
-        for(SrVendorRate rate : srVendorRates) {
+        for(BaseVendorRate rate : srVendorRates) {
             PortalChartSummaryDTO dto = new PortalChartSummaryDTO();
             
             dto.setBusinessUnit(rate.getBusinessUnit());
@@ -114,10 +117,11 @@ public class PortalService {
         String activity;
         long qtyAccPlusRej, ncQty, caTotal;
          
-        List<SrVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(req.getSupplier(), 
+        List<BaseVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(
+                EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, req.getSupplier(), 
                 req.getBusinessUnit(), req.getSiteCode(), req.getActivateSupplierBySiteCode(), numberOfYears);
         
-        for(SrVendorRate rate : srVendorRates) {
+        for(BaseVendorRate rate : srVendorRates) {
             PortalChartSummaryDTO dto = new PortalChartSummaryDTO();
             
             dto.setBusinessUnit(rate.getBusinessUnit());

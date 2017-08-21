@@ -165,8 +165,8 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ca/saveTaskPlan", method = RequestMethod.PUT)
-    public @ResponseBody CaTaskPlanListDTO saveTaskPlan(@RequestBody CaTaskPlanUpdateDTO req){
+    @RequestMapping(value = "/ca/saveTaskPlans", method = RequestMethod.PUT)
+    public @ResponseBody CaTaskPlanListDTO saveTaskPlans(@RequestBody CaTaskPlanUpdateDTO req){
         CaTaskPlanListDTO response = null;
         try {
             response = correctiveActionService.updateCaTaskPlan(req);

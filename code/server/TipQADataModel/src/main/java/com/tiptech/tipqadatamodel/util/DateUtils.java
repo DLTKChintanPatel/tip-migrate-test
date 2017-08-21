@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
@@ -28,7 +29,8 @@ public class DateUtils {
     
     // rjh 12/11/2015 : Added db date method getCurrentDBDate.
 
-    //mob 02/25/2016 : Added method getDateHour which returns the Date upto the hour.
+    //mob 02/25/2016: Added method getDateHour which returns the Date upto the hour.
+    //mob 08/05/2017 SQM: Added methods getFirstDateOfMonth and getLastDateOfMonth.
     
     public Date getDateTime() {
         Calendar cal = Calendar.getInstance();
@@ -88,6 +90,87 @@ public class DateUtils {
     
     public static String formatDateTime(Date dateOrNull) {
        return (dateOrNull == null ? null: DateFormat.getDateTimeInstance().format(dateOrNull)); 
+    }
+
+    public static Date getFirstDateOfMonth(int year, int month) {
+        Calendar cal = Calendar.getInstance();
+        cal.set(year, month-1, 1);  //month 0 based; e.g. 0 for jan, 1 for feb and so on.
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMinimum(Calendar.DAY_OF_MONTH));
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+    
+    public static Date getLastDateOfMonth(int year, int month) {
+        Calendar cal = Calendar.getInstance();
+        cal.set(year, month-1, 1);  //month 0 based; e.g. 0 for jan, 1 for feb and so on.
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+        cal.set(Calendar.HOUR_OF_DAY, 23);
+        cal.set(Calendar.MINUTE, 59);
+        cal.set(Calendar.SECOND, 59);
+        cal.set(Calendar.MILLISECOND, 999);
+        return cal.getTime();
+    }
+    
+    public static Date truncate(Date date) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date result = cal.getTime();
+        return result;
+    };
+    
+    public static long differenceInDays(Date fromDate, Date toDate) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(fromDate);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        long msFrom = cal.getTimeInMillis();
+
+        cal.setTime(fromDate);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        long msTo = cal.getTimeInMillis();
+        long diffDays = (msTo - msFrom) / (24 * 60 * 60 * 1000);        
+        return diffDays;
+    };
+    
+    //Add or subtract months to a Date. Add (+)months, Subtract (-)months
+    public static Date addOrSubtractMonths(Date date, int months) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        cal.add(Calendar.MONTH, months);
+        Date result = cal.getTime();
+        return result;        
+    }
+    
+    public static int getYearFromDate(Date date) {
+        int result = -1;
+        if (!Objects.isNull(date)) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(date);
+            result = cal.get(Calendar.YEAR);
+        }
+        return result;
+    }
+
+    public static int getMonthFromDate(Date date) {
+        int result = -1;
+        if (!Objects.isNull(date)) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(date);
+            result = cal.get(Calendar.MONTH);
+        }
+        return result;
     }
 
 }

@@ -87,8 +87,8 @@ public final class PropertyHelper {
             if (aType.getSimpleName().equals("Date") && !isSame) {
                 Date srcDate = (Date) srcValue;
                 Date updatedDate = (Date) updatedValue;
-                if (srcDate.compareTo(updatedDate) == 0) {
-                    isSame = true; 
+                if (!isNull(srcValue) && !isNull(updatedValue)) {
+                    isSame = (srcDate.compareTo(updatedDate) == 0); 
                 } else {
                     isSame = false;
                 }

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Aug 10, 2017 10:29:34 AM  -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateExtn" optimistic-lock="version" table="SR_VENDOR_RATE_EXTN">
+    <comment>Supplier Rating Monthly Calculation Results Extended</comment>
+    <id name="srVendorRateExtnPk" type="long">
+      <column name="SR_VENDOR_RATE_EXTN_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">SR_VENDOR_RATE_EXTN_SEQ</param>
+        </generator>
+    </id>
+    <property name="srVendorRatePk" type="long">
+      <column name="SR_VENDOR_RATE_PK" precision="10" scale="0" not-null="true">
+        <comment>The unique key mapped to SR_VENDOR_RATE</comment>
+      </column>
+    </property>
+    <property name="riActivity" type="string">
+      <column length="1" name="RI_ACTIVITY">
+        <comment>Receving Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
+    <property name="poActivity" type="string">
+      <column length="1" name="PO_ACTIVITY">
+        <comment>PO Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
+    <property name="ncActivity" type="string">
+      <column length="1" name="NC_ACTIVITY">
+        <comment>NC Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
+    <property name="ncOverall" type="big_decimal">
+      <column name="NC_OVERALL" precision="12">
+        <comment>NC Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="poOverall" type="big_decimal">
+      <column name="PO_OVERALL" precision="12">
+        <comment>PO Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="qmiOverall" type="big_decimal">
+      <column name="QMI_OVERALL" precision="12">
+        <comment>QMI Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="dpmoOverall" type="big_decimal">
+      <column name="DPMO_OVERALL" precision="12">
+        <comment>DPMO Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="delivery1Month" type="big_decimal">
+      <column name="DELIVERY_1_MONTH" precision="12">
+        <comment>One Month PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="delivery3Month" type="big_decimal">
+      <column name="DELIVERY_3_MONTH" precision="12">
+        <comment>Three Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="delivery6Month" type="big_decimal">
+      <column name="DELIVERY_6_MONTH" precision="12">
+        <comment>Six Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="delivery12Month" type="big_decimal">
+      <column name="DELIVERY_12_MONTH" precision="12">
+        <comment>Twelve Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>
