@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
@@ -971,11 +972,20 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(tempEscDate);
                 }
             }
+            correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
             updateCaRecordObjFields(correctObj, req.getNextState());
         }
         else if("WA".equals(req.getNextState())){
+            correctObj.setProcessDateCca(dateUtils.getCurrentDBDate());
             updateCaRecordObjFields(correctObj, req.getNextState());
             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj);
+            CaAppr caAppr = new CaAppr();
+            caAppr.setCasn(req.getCasn());
+            caAppr.setPresp(correctObj.getCaWhoResp());
+            caAppr.setRevision(correctObj.getCaRev());
+            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+            caAppr.setAsmntOrder(new Long(0));
+            correctiveActionDAO.saveCaAppr(caAppr);
         }
         else if("WCL".equals(req.getNextState())){
             List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
@@ -991,8 +1001,10 @@ public class CorrectiveActionService {
                     correctiveActionDAO.saveCalineCls(calineClsTemp);
                 }           
             }
+            correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
             updateCaRecordObjFields(correctObj, req.getNextState());
         }else if("CLS".equals(req.getNextState())){
+            correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
             updateCaRecordObjFields(correctObj, req.getNextState());
         }
 
