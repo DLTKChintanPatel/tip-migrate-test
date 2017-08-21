@@ -13,6 +13,8 @@ public class SrVendorRateActivity implements java.io.Serializable {
     private String ratingType;
     private String VNumber;
     private String siteCode;
+    private String partNumber;
+    private String commRef;
     private long RYr;
     private long RMnt;
     private String businessUnit;
@@ -45,6 +47,22 @@ public class SrVendorRateActivity implements java.io.Serializable {
         this.siteCode = siteCode;
     }
 
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getCommRef() {
+        return commRef;
+    }
+
+    public void setCommRef(String commRef) {
+        this.commRef = commRef;
+    }
     public long getRYr() {
         return RYr;
     }

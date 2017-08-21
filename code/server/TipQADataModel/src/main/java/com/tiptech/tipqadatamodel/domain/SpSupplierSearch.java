@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static java.util.Objects.isNull;
 
@@ -13,13 +14,13 @@ import static java.util.Objects.isNull;
  * @author mob
  */
 public class SpSupplierSearch {
-    private String calcType;
+    private SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType;
     private String supplier;
     private String distributionGroup;
     private String partNumber;
     private String commodity;
 
-    public SpSupplierSearch(Object[] queryResult, String calcType){
+    public SpSupplierSearch(Object[] queryResult, SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType){
         this.calcType = calcType;
         this.supplier = (String)queryResult[0];
         if (!isNull(queryResult[1])) {
@@ -33,11 +34,11 @@ public class SpSupplierSearch {
         }
     }
     
-    public String getCalcType() {
+    public SUPPLIER_PERFORMANCE_BY_CALC_TYPE getCalcType() {
         return calcType;
     }
 
-    public void setCalcType(String calcType) {
+    public void setCalcType(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType) {
         this.calcType = calcType;
     }
 
@@ -75,7 +76,7 @@ public class SpSupplierSearch {
     
     @Override
     public String toString() {
-        return this.calcType + this.supplier
+        return this.calcType.toString() + this.supplier
                 + (!StringHelper.isNullorEmpty(this.partNumber) ? this.partNumber : "")
                 + (!StringHelper.isNullorEmpty(this.commodity) ? this.commodity : "");
     }
