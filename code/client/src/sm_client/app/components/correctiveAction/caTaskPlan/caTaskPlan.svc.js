@@ -75,6 +75,16 @@ class caTaskPlanService {
                 dataField: 'dateExtended',
                 caption: lang.DATE_EXTENDED,
                 dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateVerified',
+                caption: lang.DATE_COMPLETED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'verifiedBy',
+                caption: lang.COMPLETED_BY
             }
         ];
         return columns;

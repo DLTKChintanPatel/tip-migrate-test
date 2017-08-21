@@ -27,7 +27,8 @@ class caListService {
     getCaData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            supplier: userData.restrictSupplier,
+            supplierNumber: userData.restrictSupplier,
+            siteCode: data.siteCode,
             businessUnit: userData.businessUnit,
             casn: data.casn,
             typeRev: data.typeRev,
