@@ -25,13 +25,13 @@ public class GVendorSitesDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public GVendorSites getVendorDetails(String businessUnit,String siteCode){
+    public GVendorSites getVendorDetails(String businessUnit,String siteCode){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(GVendorSites.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("siteCode", siteCode));
        GVendorSites vendorRecord = (GVendorSites) cr.uniqueResult();
-           return vendorRecord;
+       return vendorRecord;
     }
-    
+      
 }

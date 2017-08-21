@@ -613,6 +613,7 @@ TASK_SEQUENCE = Task Sequence
 CORRECT_OR_PREVENT = C/P
 DAYS_REQUIRED = Days Required
 CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
+RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID = This task plan can be completed by only assigned to login id/approval group.
 
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number

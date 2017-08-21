@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -72,6 +73,9 @@ public class UserService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private GVendorDAO gVendorDAO;
 
     @Autowired
     private LicenseService licenseService;
@@ -274,6 +278,7 @@ public class UserService {
             userLoginResponseDTO.setIsSupplier(true); 
             userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
             userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
+            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(acIdSupplierRel.getSupplierNumber(), gBusinessUnit.getBusinessUnit()).getVName());
         }else{
             userLoginResponseDTO.setIsSupplier(false);
         }

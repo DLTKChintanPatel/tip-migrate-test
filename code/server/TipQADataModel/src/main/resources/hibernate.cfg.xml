@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
   <session-factory>
-    <property name="hibernate.show_sql">true</property>
+    <!--<property name="hibernate.show_sql">true</property>-->
     <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->

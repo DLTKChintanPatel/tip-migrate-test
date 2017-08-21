@@ -11,10 +11,28 @@ package com.tiptech.tipqaservices.dto;
  */
 public class CorrectiveActionRequestDTO {
     
-     private String businessUnit;
-     private long casn;
-     private long typeRev;
-     private String caType;
+    private String businessUnit;
+    private long casn;
+    private long typeRev;
+    private String caType;
+    private String supplierNumber;
+    private String siteCode;
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSupplierNumber() {
+        return supplierNumber;
+    }
+
+    public void setSupplierNumber(String supplierNumber) {
+        this.supplierNumber = supplierNumber;
+    }
 
     public String getCaType() {
         return caType;
