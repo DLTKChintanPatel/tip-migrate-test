@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -62,7 +63,8 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.NcSerialMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
+import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
@@ -1817,12 +1819,55 @@ public class NonconformanceService {
         }   
     }
     
-    public NcSerialMasterResponseDTO getNcSerialMasterList(NcBaseDTO req) throws Exception{
-        NcSerialMasterResponseDTO response = new NcSerialMasterResponseDTO();
+    public NcSerialMasterListResponseDTO getNcSerialMasterList(NcBaseDTO req) throws Exception{
+        NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
         List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
         response.setNcSerialMasterList(ncSerialMasterList);
         return response;
     }
+    
+    public BaseDTO saveNcSerialCreatePerLetterPerTracebility(NcSerialCreateListDTO req) throws IllegalAccessException, InvocationTargetException{
+        for(NcSerialCreateDTO tempObj: req.getNcSerailCreateList()){
+            NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
+            boolean isNew = false;
+            if (isNull(record)) {
+                record = new NcSerialCreate();
+                isNew = true;
+            }
+
+            record.setBusinessUnit(tempObj.getBusinessUnit());
+            record.setNcLetter(tempObj.getNcLetter());
+            record.setNcsn(tempObj.getNcsn());
+            record.setNcTransactSn(tempObj.getNcTransactSn());
+            record.setQuantity(tempObj.getQuantity());
+            if(isNew){
+                nonconformanceDAO.saveNcSerialCreate(record);
+            }else{
+                nonconformanceDAO.updateNcSerialCreate(record);
+            }
+        }
+        
+        BaseDTO response = new BaseDTO();
+        return response;
+    }
+    
+    public BaseDTO deleteNcSerialCreatePerLetterPerTracebility(NcSerialCreateListDTO req){
+        BaseDTO response = new BaseDTO();
+        for(NcSerialCreateDTO tempObj : req.getNcSerailCreateList()){
+            NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
+            nonconformanceDAO.deleteNcSerialCreate(record);
+        }
+        return response;
+    }
+    
+    public NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialCreate(NcSerialCreateDTO req){
+        NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
+        List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit());
+        response.setNcSerialMasterList(ncSerialMasterList);
+        return response;
+    }
+    
+    
     
     public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
         NclineListDTO response = new NclineListDTO();

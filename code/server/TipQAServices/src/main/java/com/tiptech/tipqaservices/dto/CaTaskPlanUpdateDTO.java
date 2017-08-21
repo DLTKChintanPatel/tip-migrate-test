@@ -16,8 +16,17 @@ public class CaTaskPlanUpdateDTO extends BaseDTO{
     private long casn;
     private String loginId;
     private Integer escNotifyWfl;
+    private String restrictTaskCompletion;
     private List<CaTaskPlanDTO> caTaskPlans;
     private List<String> letters;
+
+    public String getRestrictTaskCompletion() {
+        return restrictTaskCompletion;
+    }
+
+    public void setRestrictTaskCompletion(String restrictTaskCompletion) {
+        this.restrictTaskCompletion = restrictTaskCompletion;
+    }
 
     public Integer getEscNotifyWfl() {
         return escNotifyWfl;

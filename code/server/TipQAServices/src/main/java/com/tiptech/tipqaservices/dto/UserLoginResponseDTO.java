@@ -16,6 +16,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String restrictCustomer;
     private String restrictSupplier;
     private String restrictSupplierSite;
+    private String vendorName;
     private boolean activateSupplierBySiteCode;
     private String loginId;
     private Boolean isAdmin;
@@ -40,6 +41,14 @@ public class UserLoginResponseDTO extends BaseDTO {
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
         overageDelayInSeconds = 0;
+    }
+
+    public String getVendorName() {
+        return vendorName;
+    }
+
+    public void setVendorName(String vendorName) {
+        this.vendorName = vendorName;
     }
     
     public String getBusinessUnit() {

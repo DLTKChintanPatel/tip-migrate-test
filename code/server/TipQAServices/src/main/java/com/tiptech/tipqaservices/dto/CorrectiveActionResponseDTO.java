@@ -40,6 +40,15 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<CalineCaCo> calineCaCo;
     private List<CaTaskPlan> caTaskPlan;
     private List<CalineCls> CaClosure;
+    private List<String> subtierSuppliers;
+
+    public List<String> getSubtierSuppliers() {
+        return subtierSuppliers;
+    }
+
+    public void setSubtierSuppliers(List<String> subtierSuppliers) {
+        this.subtierSuppliers = subtierSuppliers;
+    }
 
     public Correct getCaResults() {
         return caResults;
