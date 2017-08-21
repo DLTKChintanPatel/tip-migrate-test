@@ -14,12 +14,10 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateExtn;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -91,12 +89,12 @@ public class SupplierPerformanceDAO {
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SpSupplierSearch(qryResponse, 
-                    EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.toString().substring(0, 1)));
+                    SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER));
         }
         return response;
     }
 
-    public long saveSrVendorRate(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+    public long saveSrVendorRate(SpSupplierSearch spSupplierSearch, 
             BaseVendorRate baseVendorRate) throws Exception {
 
         Transaction tx = null;
@@ -105,15 +103,21 @@ public class SupplierPerformanceDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            switch (calcType) {
+            switch (spSupplierSearch.getCalcType()) {
                 case PART_NUMBER:
-                    session.save((SrVendorRatePn)baseVendorRate);
-                    rateFk = ((SrVendorRatePn)baseVendorRate).getSrVendorRatePnPk()+1;
+                    SrVendorRatePn vrPn = new SrVendorRatePn();
+                    BeanUtils.copyProperties(baseVendorRate, vrPn);
+                    vrPn.setPartNumber(spSupplierSearch.getPartNumber());
+                    session.save(vrPn);
+                    rateFk = vrPn.getSrVendorRatePnPk()+1;
                     tx.commit();
                     break;
                 case COMMODITY:
-                    session.save((SrVendorRateCc)baseVendorRate);
-                    rateFk = ((SrVendorRateCc)baseVendorRate).getSrVendorRateCcPk()+1;
+                    SrVendorRateCc vrCc = new SrVendorRateCc();
+                    BeanUtils.copyProperties(baseVendorRate, vrCc);
+                    vrCc.setCommRef(spSupplierSearch.getCommodity());
+                    session.save(vrCc);
+                    rateFk = vrCc.getSrVendorRateCcPk()+1;
                     tx.commit();
                     break;
                 default :   //SUPPLIER

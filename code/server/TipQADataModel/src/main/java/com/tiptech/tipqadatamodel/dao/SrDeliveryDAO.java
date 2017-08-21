@@ -11,6 +11,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -48,7 +49,6 @@ public class SrDeliveryDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
             session.save(srDelivery);
             tx.commit();
             session.close();
@@ -60,6 +60,19 @@ public class SrDeliveryDAO extends BaseDAO {
             session.close();
             throw e;
         }      
+    } 
+    
+    public Boolean deleteSrDelivery(String receiverNum, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("delete from SR_DELIVERY ");
+        sql.append("where RECEIVER_NUM = :receiverNum ");
+        sql.append(" and BUSINESS_UNIT = :businessUnit");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("receiverNum", receiverNum);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+        return true;
     } 
     
     

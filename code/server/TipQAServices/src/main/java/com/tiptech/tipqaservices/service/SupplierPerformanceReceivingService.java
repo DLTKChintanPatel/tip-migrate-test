@@ -16,15 +16,13 @@ import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -182,7 +180,7 @@ public class SupplierPerformanceReceivingService {
         
     }
 
-    private Boolean isRIActivityDormant(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+    private Boolean isRIActivityDormant(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             SupplierPerformanceRequestDTO request, SpRIDelivery riDeliveryRating, SrSetup srSetup) {
         Boolean result = false;
         
@@ -231,7 +229,7 @@ public class SupplierPerformanceReceivingService {
         return result;
     }
     
-    public List<SupplierRIDeliveryResponseDTO> calculateReceivingDelivery(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    public List<SupplierRIDeliveryResponseDTO> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRIDelivery riDeliveryRating) throws Exception {
 
         SpDelivery deliveryPieces = riDeliveryRating.getDeliveryPieces();
@@ -241,12 +239,17 @@ public class SupplierPerformanceReceivingService {
                     
         List<SupplierRIDeliveryResponseDTO> resultList = getSupplierRIDeliveryRecords(request, srSetup);
         
+        String prevReceiverNum = "";
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
             List<SrDelivery> deliveryList = new ArrayList<>();
 
             for (SupplierRIDeliveryResponseDTO dto : resultList) {
                 SrDelivery delivery = new SrDelivery();
-
+                
+                if (!prevReceiverNum.equals(dto.getReceiverNum())) {
+                    srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), request.getBusinessUnit());
+                }
+                
                 String excludedProperties = null;
                 if (!request.getIncludeSiteLevelRating()) {
                     excludedProperties = "siteCode";
@@ -299,6 +302,7 @@ public class SupplierPerformanceReceivingService {
 
                     deliveryList.add(delivery);
                 }
+                prevReceiverNum = dto.getReceiverNum();
                 //copy result back to the DTO to send back to UI
                 BeanUtils.copyProperties(delivery, dto);
                 logger.debug(delivery);

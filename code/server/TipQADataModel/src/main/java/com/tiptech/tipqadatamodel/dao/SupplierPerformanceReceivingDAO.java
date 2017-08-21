@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -46,7 +47,7 @@ public class SupplierPerformanceReceivingDAO {
     DateUtils dateUtils;
     
     public List<SpSupplierSearch> getReceivingSuppliersForRating(SupplierPerformanceRequestDTO request, 
-            EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+            SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitList) {
         /** @TODO Select only the relevant fields for each CalcType
          * Need to support for rating PN and CommCode
@@ -63,10 +64,10 @@ public class SupplierPerformanceReceivingDAO {
                 theOtherFields = ", null as partNumber, null as commodity";
                 break;
             case PART_NUMBER:
-                theOtherFields = ", R.PART_NUMBER as partNumber, null as commodity";
+                theOtherFields = ", RI.PART_NUMBER as partNumber, null as commodity";
                 break;
             case COMMODITY:
-                theOtherFields = ", null as partNumber, R.COMM_REF_NUM as commodity";
+                theOtherFields = ", null as partNumber, RI.COMM_REF_NUM as commodity";
                 break;
         }
         //vendor is by default
@@ -181,7 +182,7 @@ public class SupplierPerformanceReceivingDAO {
         List<Object[]> qryResponseList = query.list();
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
-            response.add(new SpSupplierSearch(qryResponse, calcType.toString().substring(0, 1)));
+            response.add(new SpSupplierSearch(qryResponse, calcType));
         }
         return response;
         
@@ -331,7 +332,7 @@ public class SupplierPerformanceReceivingDAO {
             int endYear, 
             int endMonth, 
             String calcByActiveOrCalendar, 
-            EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+            SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             String partNumber, 
             String commodity) {
         

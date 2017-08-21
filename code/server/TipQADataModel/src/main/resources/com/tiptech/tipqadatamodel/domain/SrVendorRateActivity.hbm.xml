@@ -19,6 +19,15 @@
     <property name="siteCode" type="string">
       <column length="15" name="SITE_CODE"/>
     </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="commRef" type="string">
+      <column length="81" name="COMM_REF" not-null="true">
+        <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
+                is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+      </column>
+    </property>
     <property name="RYr" type="long">
       <column name="R_YR" not-null="true" precision="10" scale="0">
         <comment>Year (YYYY) Format</comment>

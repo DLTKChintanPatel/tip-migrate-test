@@ -7,12 +7,11 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateExtn;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
+import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -40,29 +39,13 @@ public class SupplierRatingDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<BaseVendorRate> getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            String VNumber, String businessUnit, String siteCode, Boolean activateBySiteCode) {
-        return getSupplierRating(calcType, VNumber, businessUnit, siteCode, activateBySiteCode, 0);
+    public List<SrVendorRate> getSupplierRating(String VNumber, String businessUnit, String siteCode, Boolean activateBySiteCode) {
+        return getSupplierRating(VNumber, businessUnit, siteCode, activateBySiteCode, 0);
     }
     
-    public List<BaseVendorRate> getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            String VNumber, String businessUnit, String siteCode, Boolean activateBySiteCode, long numberOfYears) {
-        
-        Class vrClass;
-        switch (calcType) {
-            case PART_NUMBER:
-                vrClass = SrVendorRatePn.class;
-                break;
-            case COMMODITY:
-                vrClass = SrVendorRateCc.class;
-                break;
-            default :   //SUPPLIER
-                vrClass = SrVendorRate.class;
-                break;
-        }
-        
+    public List<SrVendorRate> getSupplierRating(String VNumber, String businessUnit, String siteCode, Boolean activateBySiteCode, long numberOfYears) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(vrClass, "SVR");
+        Criteria cr = session.createCriteria(SrVendorRate.class, "SVR");
         cr.add(Restrictions.eq("SVR.VNumber", VNumber));
         cr.add(Restrictions.eq("SVR.businessUnit", businessUnit));
         if (activateBySiteCode) {
@@ -79,7 +62,7 @@ public class SupplierRatingDAO {
             Projection max = Projections.sqlProjection("max(R_YR) - " + years + " as YEARS", new String[] { "YEARS" }, 
                     new Type[] {INTEGER});
             
-            DetachedCriteria maxYears = DetachedCriteria.forClass(vrClass, "sub")
+            DetachedCriteria maxYears = DetachedCriteria.forClass(SrVendorRate.class, "sub")
                 .setProjection(max)
                 .add(Property.forName("sub.VNumber").eqProperty("SVR.VNumber"))
                 .add(Property.forName("sub.businessUnit").eqProperty("SVR.businessUnit"));
@@ -93,7 +76,7 @@ public class SupplierRatingDAO {
         List SrVendorRateList = cr.list();
         return SrVendorRateList;
     }
-    
+
     public SrVendorLetter getChartPeriods(String aBusinessUnit, String aParentBU) {       
         StringBuilder sql = new StringBuilder(2048);
         
@@ -120,53 +103,61 @@ public class SupplierRatingDAO {
         return queryResult;
     }
     
-    public SrVendorRateActivity getSupplierRatingActivity(String ratingType, 
-            String supplier, String siteCode, long rYr, long rMnt, String businessUnit) {
+    public List<BaseVendorRate> getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+            String businessUnit, SpSupplierSearch spSupplierSearch) {
+        
+        Class vrClass;
+        switch (calcType) {
+            case PART_NUMBER:
+                vrClass = SrVendorRatePn.class;
+                break;
+            case COMMODITY:
+                vrClass = SrVendorRateCc.class;
+                break;
+            default :   //SUPPLIER
+                vrClass = SrVendorRate.class;
+                break;
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(vrClass);
+        cr.add(Restrictions.eq("VNumber", spSupplierSearch.getSupplier()));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if (vrClass.equals(SrVendorRatePn.class)  && (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber()))) {
+            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+        }
+        else if (vrClass.equals(SrVendorRateCc.class)  && (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity()))) {
+            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+        }
+        
+        cr.addOrder(Order.desc("RYr"));
+        cr.addOrder(Order.desc("RMnt"));
+        List SrVendorRateList = cr.list();
+        return SrVendorRateList;
+    }
+    
+    public SrVendorRateActivity getSupplierRatingActivity(BaseVendorRate baseVendorRate, 
+            SpSupplierSearch spSupplierSearch) {
+        
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("ratingType", ratingType));
-        cr.add(Restrictions.eq("VNumber", supplier));
-        if (!StringHelper.isNullorEmpty(siteCode)) {
-            cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().toString().substring(0, 1)));
+        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
         }
-        cr.add(Restrictions.eq("RYr", rYr));
-        cr.add(Restrictions.eq("RMnt", rMnt));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+        }
+        if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+        }
+        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
+        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
+        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
         SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
         return queryResult;
     }
-    
-//    public SrVendorRateActivity getSupplierRatingActivity(String ratingType, 
-//            String supplier, String siteCode, long rYr, long rMnt, String businessUnit) {
-//
-//        StringBuilder sql = new StringBuilder(2048);
-//        
-//        sql.append("select * from SR_VENDOR_RATE_ACTIVITY ");
-//        sql.append("where (RATING_TYPE = :ratingType) "); 
-//        sql.append(" and (V_NUMBER = :supplier) ");
-//        if (!StringHelper.isNullorEmpty(siteCode)) {
-//            sql.append(" and (SITE_CODE = :siteCode) ");
-//        }
-////        sql.append(" and (R_YR = :rYr) ");
-////        sql.append(" and (R_MNT = :rMnt) ");
-//        sql.append(" and (BUSINESS_UNIT = :businessUnit) ");
-//        
-//        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sql.toString());
-//        query.addEntity(SrVendorRateActivity.class);
-//        
-//        query.setParameter("ratingType", ratingType);
-//        query.setParameter("supplier", supplier);
-//        if (!StringHelper.isNullorEmpty(siteCode)) {
-//            query.setParameter("siteCode", siteCode);
-//        }
-////        query.setParameter("rYr", Long.toString(rYr));
-////        query.setParameter("rMnt", rMnt);
-//        query.setParameter("businessUnit", businessUnit);
-//        SrVendorRateActivity queryResult = (SrVendorRateActivity) query.uniqueResult();
-//        
-//        return queryResult;
-//    }
     
     public SrVendorRateActivity getSupplierRatingActivity(long rateFk, String ratingType) {
         Session session = sessionFactory.getCurrentSession();
