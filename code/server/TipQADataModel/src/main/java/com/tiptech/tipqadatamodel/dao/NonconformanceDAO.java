@@ -31,7 +31,10 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -433,6 +436,21 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         List<NcSerialCreate> records = cr.list();
         return records;        
+    }
+    
+    public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCreate.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.eq("ncsn", ncsn));
+        detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));
+        cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
+        cr.add(Restrictions.eq("businessUnit",businessUnit));
+        List<NcSerialMaster> ncSerialMasterList = cr.list();   
+        return ncSerialMasterList;
+      
     }
     
     public NcSerialCreate getNcSerialCreate(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {

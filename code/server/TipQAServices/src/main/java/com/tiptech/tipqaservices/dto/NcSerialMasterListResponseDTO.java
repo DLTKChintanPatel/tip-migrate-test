@@ -13,8 +13,8 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class NcSerialMasterResponseDTO extends BaseDTO{
-    List<NcSerialMaster> ncSerialMasterList;
+public class NcSerialMasterListResponseDTO extends BaseDTO{
+    private List<NcSerialMaster> ncSerialMasterList;
 
     public List<NcSerialMaster> getNcSerialMasterList() {
         return ncSerialMasterList;
@@ -23,5 +23,5 @@ public class NcSerialMasterResponseDTO extends BaseDTO{
     public void setNcSerialMasterList(List<NcSerialMaster> ncSerialMasterList) {
         this.ncSerialMasterList = ncSerialMasterList;
     }
-    
+
 }
