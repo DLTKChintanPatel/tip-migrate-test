@@ -14,6 +14,10 @@ class ncDiscrepancyService {
         return this.dataService.getNcSerialMaster(request).then(result => result.data);
     }
 
+    getAllocatedBasedOnLetter(request){
+        return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
+    }
+
     saveNcDiscrepancy(request) {
         return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
     }
@@ -26,11 +30,23 @@ class ncDiscrepancyService {
         return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
     }
 
+    saveNcSerialCreatePerLetterPerTracebility(request){
+        return this.dataService.saveNcSerialCreatePerLetterPerTracebility(request).then(result => result.data);
+    }
+
+    deleteNcSerialCreate(request){
+        return this.dataService.deleteNcSerialCreate(request).then(result => result.data);
+    }
+
+    validatePartNum(request){
+        return this.dataService.validatePartNum(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {            
                 alignment: 'center',
-                dataField: 'qty',
+                dataField: 'quantity',
                 caption: lang.QUANTITY
             }, 
             {
@@ -56,6 +72,18 @@ class ncDiscrepancyService {
             {
                 alignment: 'center',
                 dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncLetter',
                 caption: '',
                 visible: false
             }
@@ -67,7 +95,7 @@ class ncDiscrepancyService {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'qty',
+                dataField: 'quantity',
                 caption: lang.QUANTITY
             }, 
             {
@@ -95,7 +123,20 @@ class ncDiscrepancyService {
                 dataField: 'ncTransactSn',
                 caption: '',
                 visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: '',
+                visible: false
             }
+             
         ];
         return columns;
     }
@@ -104,7 +145,7 @@ class ncDiscrepancyService {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'qty',
+                dataField: 'quantity',
                 caption: lang.QUANTITY
             }, 
             {
@@ -130,6 +171,18 @@ class ncDiscrepancyService {
             {
                 alignment: 'center',
                 dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncLetter',
                 caption: '',
                 visible: false
             }
