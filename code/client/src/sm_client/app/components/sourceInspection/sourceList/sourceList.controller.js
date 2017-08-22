@@ -123,13 +123,21 @@ class SourceListController extends SourceInspectionController {
         angular.element('#siCreate').modal('show');     
     };
     
+    populateFields(){
+        if(!this.siPoLineLock && this.poNumber != null  && this.poLineNumber != null){
+            this.populateData();
+        }else if(this.siPoLineLock && this.poNumber != null){
+            this.populateData();
+        }
+
+    }
      populateData(){
             this.siConfigData = this.domain.getSiConfig();
             this.poLineReq = this.siConfigData.reqPoLineNumSi;
             let requestData = {
-            "poNumber": angular.uppercase(this.poNumber),
-            "poLineNumber": this.poLineNumber,
-            "reqPoLineNumSi": this.poLineReq
+            poNumber: angular.uppercase(this.poNumber),
+            poLineNumber: this.poLineNumber,
+            reqPoLineNumSi: this.poLineReq
         }
             this.siPoRecord = this.sourceListService.getSIRecordData(requestData)
             .then(data => {
@@ -192,24 +200,31 @@ class SourceListController extends SourceInspectionController {
     }
 
     siCreate(){
-        if(this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V"){
+        if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V"){
             this.manufactureReq = true;
-        }else{
+        }else if (!this.siPoLineLock && (this.poNumber == null  || this.poLineNumber == null)){
+            this.invalidPO = true;
+        }
+        else if (this.siPoLineLock && this.poNumber == null){
+            this.invalidPO = true;
+        }else if(this.inspQty == null){
+            this.requiredInspQty = true;
+        } else{
          let params = {
-            "poNumber": angular.uppercase(this.poNumber),
-            "lineNumber": this.poLineNumber,
-            "partNumber": this.siPoPartNumber,
-            "partRevision": this.siPoPartRevision,
-            "lotQty": this.inspQty,
-            "manufacturer": this.siPomfgPartNumber,
-            "isSerialized": this.siPartTraceBySerialNumber,
-            "whoResp": this.internalContact,
+            poNumber: angular.uppercase(this.poNumber),
+            lineNumber: this.poLineNumber,
+            partNumber: this.siPoPartNumber,
+            partRevision: this.siPoPartRevision,
+            lotQty: this.inspQty,
+            manufacturer: this.siPomfgPartNumber,
+            isSerialized: this.siPartTraceBySerialNumber,
+            whoResp: this.internalContact,
         }
             this.siCreated = this.sourceListService.setSICreateData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    // this.$state.go('error', { data: data.message });              
+                        // this.$state.go('error', { data: data.message });              
                 }else {
                     if(data.isSuccess){
                         angular.element('#siCreate').modal('hide');
@@ -237,6 +252,7 @@ class SourceListController extends SourceInspectionController {
             this.invalidPO = false;
             this.invalidInput = false;
             this.manufactureReq = false;
+            this.requiredInspQty = false;
     }
 
 }

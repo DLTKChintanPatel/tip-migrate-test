@@ -14,6 +14,10 @@ class caTaskPlanService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    saveTaskPlans(request, hideLoadPanel) {
+        return this.dataService.saveTaskPlans(request, hideLoadPanel).then(result => result.data);
+    }
+
     getTaskPlanGridColumns(lang){
          let columns = [
             {            
@@ -71,6 +75,16 @@ class caTaskPlanService {
                 dataField: 'dateExtended',
                 caption: lang.DATE_EXTENDED,
                 dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateVerified',
+                caption: lang.DATE_COMPLETED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'verifiedBy',
+                caption: lang.COMPLETED_BY
             }
         ];
         return columns;

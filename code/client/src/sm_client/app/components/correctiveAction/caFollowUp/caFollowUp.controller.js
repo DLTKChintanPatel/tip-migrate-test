@@ -8,14 +8,21 @@ class CaFollowUpController extends CorrectiveActionController {
     constructor(caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caFollowUp', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
-        this.lookUp = {}; this.activate();
+        this.stateParams = $stateParams;
         this.location =  $location;
+        this.caFollowUpService = caFollowUpService;
+        this.activate();
+        this.initUISortingOptions();
+        this.loadCAFollowUpData();
     }
     
     activate() {
         super.activate();
-        this.initUISortingOptions();
-            this.loadCAFollowUpData();   
+        this.initAttachmentBars();
+        this.lookUp = {};
+        this.caRecord = {};
+        this.caDomainData = this.domain.getDomainData();
+        this.caPwadmin = this.domain.getCaPwadmin(); 
     }
     
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -27,7 +34,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 var logEntry = this.CADrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
-}
+            }
         }
         this.sortableOptionsFollowUpView = {
             connectWith: '#CAFollowUpParentId .tipitem',
@@ -76,159 +83,250 @@ class CaFollowUpController extends CorrectiveActionController {
         }
     }
 
-    loadUILayout() {  
-            this.defaultUiFields();
-            this.lookUp = super.createAndLoadLookUpMap(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView);           
-        }
+    initAttachmentBars() {
+        this.followupAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.effectivenessAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
 
-        defaultUiFields() {
+        this.setupAttachBars(this.followupAttachSettings);
+        this.setupAttachBars(this.effectivenessAttachSettings);
+    }
+
+    assingViewDataSources(followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, d7EffectivenessView, CADrawerView) {
+        this.assignUILayoutDataSources(followUpView);
+        this.assignUILayoutDataSources(reinspectionResultView)
+        this.assignUILayoutDataSources(effectivityView);
+        this.assignUILayoutDataSources(d6PermanentCorrectiveView);
+        this.assignUILayoutDataSources(d7EffectivenessView);
+        this.assignUILayoutDataSources(CADrawerView);
+    }
+
+    defaultUiFields() {
         this.CADrawerView = [
                             
         ];
         this.followUpView = [
             {
-                id: 1,
-                elementType: "input",
+                id: "followupText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "FOLLOW_UP_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                attachmentSettingsName: "followupAttachSettings",
+                attachmentSaveEventName: "saveFollowupAttachments",
+                ngChangeEventName: "updateFollowupText",
+                dataSourceName: "caRecord",
+                bindValue: "followupText", 
+            },
+            {
+                id: "caFlwActionDue",
+                elementType: "date",
                 displayLabelID: "DATE_ACTION_DUE",
                 isVisible: true,
-                isReadOnly: true,
-                //dataSourceName: "auditIdentificationData.amRecord",
-                //bindValue: "summary",
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caFlwActionDue"
             },           
             {
-                id: 2,
+                id: "caFlwDate",
                 elementType: "input",
                 displayLabelID: "DATE_VERIFIED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caFlwDate"
             },
             {
-                id: 3,
+                id: "caFlwWho",
                 elementType: "input",
                 displayLabelID: "VERIFIED_BY",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caFlwWho"
             },
             {
-                id: 4,
+                id: "caFlwOk",
                 elementType: "checkbox",
                 displayLabelID: "VERIFIED",
                 isVisible: true,
                 isReadOnly: false,
-            },
-            {
-                id: 5,
-                elementType: "textarea",
-                displayLabelID: "FOLLOW_UP_COMMENTS",
-                isVisible: true,
-                isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "caFlwOk"
             },
         ];
         this.reinspectionResultView = [
             {
-                id: 6,
-                elementType: "input",
+                id: "caReinOh",
+                elementType: "number",
                 displayLabelID: "ON_HAND",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caReinOh"
             },
             {
-                id: 7,
-                elementType: "input",
+                id: "caReinAcc",
+                elementType: "number",
                 displayLabelID: "ACCEPTED",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caReinAcc"
             },
             {
-                id: 8,
-                elementType: "input",
+                id: "caReinDiscr",
+                elementType: "number",
                 displayLabelID: "DISCREPANT",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caReinDiscr"
             },
            
         ];
         this.effectivityView = [
            {
-                id: 9,
-                elementType: "input",
+                id: "caDateEff",
+                elementType: "date",
                 displayLabelID: "DATE_EFFECTIVE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caDateEff"
             },
             {
-                id: 10,
-                elementType: "input",
+                id: "caEffectQty",
+                elementType: "number",
                 displayLabelID: "QUANTITY_EFFECTIVE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caEffectQty"
             },
             {
-                id: 11,
+                id: "caEffectUnit",
                 elementType: "input",
                 displayLabelID: "UNIT_EFFECTIVE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caEffectUnit"
             },
            
         ];
 
         this.d6PermanentCorrectiveView = [
              {
-                id: 12,
+                id: "pcaEffectivityVerified",
                 elementType: "checkbox",
                 displayLabelID: "PCA_EFFECTIVITY_VERI",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "pcaEffectivityVerified",
+                ngChangeEventName: "setResetPca"
             },
             {
-                id: 13,
+                id: "pcaVerifiedBy",
                 elementType: "input",
                 displayLabelID: "PCA_VERIFIED_BY",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "pcaVerifiedBy"
             },
             {
-                id: 14,
+                id: "datePcaVerified",
                 elementType: "input",
                 displayLabelID: "DATE_PCA_VERIFIED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "datePcaVerified"
             },
 
         ];
 
          this.d7EffectivenessView = [
              {
-                id: 15,
+                id: "effectVerified",
                 elementType: "checkbox",
                 displayLabelID: "PCA_EFFECTIVITY_VERIFIED",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "effectVerified",
+                ngChangeEventName: "setResetEffectiveness"
             },
             {
-                id: 16,
-                elementType: "input",
-                displayLabelID: "DATE_EFFECTIVITY_VERIFIED",
-                isVisible: true,
-                isReadOnly: true,
-            },
-            {
-                id: 17,
+                id: "effectVerifiedBy",
                 elementType: "input",
                 displayLabelID: "EFFECTIVENESS_VERIFIED_BY",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "effectVerifiedBy"
             },
             {
-                id: 18,
-                elementType: "textarea",
-                displayLabelID: "EFFECTIVENESS_COMMENTS",
+                id: "dateEffectVerified",
+                elementType: "input",
+                displayLabelID: "DATE_EFFECTIVITY_VERIFIED",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "dateEffectVerified"
+            },
+            {
+                id: "effectivenessText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "EFFECTIVENESS_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                attachmentSettingsName: "effectivenessAttachSettings",
+                attachmentSaveEventName: "saveEffectivenessAttachments",
+                ngChangeEventName: "updateEffectivenessText",
+                bindValue: "effectivenessText",
             },
            
         ];
+    }
+
+    loadUILayout() {  
+        this.defaultUiFields();
+        this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView);            
+        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        if(this.caRecord){
+            if(this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL'){
+                this.isCaViewOnly = true;
+                this.setScreenViewOnly();
+            } 
+        }
+        this.loadMemoText();
+        this.resetMemoTextFlags();
+        // this.showHideFieldsBasedOnCaType();
+        // this.updateViews();
     }
 
     loadCAFollowUpData() {   
@@ -236,15 +334,344 @@ class CaFollowUpController extends CorrectiveActionController {
                 
     }
 
-     processFollowUp( path ) {
-        this.location.path( path );
-    };
-
-     /** bindDataToScreen binds the CAFollowUp information to the UI: Fields, grids and the CAFollowUp Objective attachment bar. */
+     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
-        this.loadUILayout()
-        
+        this.caRecord = this.caDomainData.caResults? this.caDomainData.caResults : this.caRecord;
+        this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
+        this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
+        this.formatDate();
+        this.loadUILayout();
     }
+
+    /**This function will update the properties in UI layout based on setup*/
+    showHideFieldsBasedOnCaType(){
+        let caType = this.caIdentificationData.caTypes;
+        if(caType.typeStyle === 'T'){
+            this.lookUpUIElementById["d2ProblemDefined"].isVisible = true;
+        }else{
+            this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
+        }
+        this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;
+        caType.typeStyle === 'T'? this.lookUpUIElementById["descriptionText"].displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById["descriptionText"].displayLabelID = "DISCREPANCY_DESCRIPTION";
+    }
+
+    saveData() {
+        // if(this.validateRequiredField()){
+        //     this.caRecord.caSupplier = this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier;
+        //     this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
+        //     this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caDomainData.caTypes.type;
+        //     this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caDomainData.caTypes.typeRev;
+        //     let coRecordParams = angular.copy(this.caRecord);
+        //     if(coRecordParams.dateIdentified){
+        //         coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
+        //     }else{
+        //         coRecordParams.dateIdentified = $('#dateIdentified').val()? $('#dateIdentified').val() : null;
+        //     }
+        //     coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
+        //     coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
+        //     coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
+        //     coRecordParams.loginId = this.userData.loginId;
+        //     coRecordParams.isCaCreating = coRecordParams.casn? false : true;
+        //     coRecordParams.isCaUpdating = coRecordParams.isCaCreating? false : true;
+        //     this.caFollowUpService.saveCaIdentification(coRecordParams)
+        //         .then(data => {
+        //             $log.info('Received: ', data);
+        //             let message = data.message;
+        //             if (message) {
+        //                 if (message.indexOf("exception") >= 0) {
+        //                     this.warningMessage = message;
+        //                 } else {
+        //                     this.warningMessage = this.vari[0][message];
+        //                 }
+        //                 angular.element('#warningMess').modal('show');
+        //             } else {
+        //                 this.caRecord = this.caDomainData.caResults = angular.copy(data.caRecord);
+        //                 this.formatDate();
+        //                 this.eraseRedBorders();
+        //                 this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        //                 // this.domain.setCAList(this.caListGridData);
+        //             }
+        //         });
+        // }else{
+        //     this.drawRedBorders();
+        // }
+    }
+
+    /**Set scrren in view only mode */
+    setScreenViewOnly() {
+        this.isCaViewOnly = true;
+        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);   
+    }
+
+    /**Validate required fields */
+    validateRequiredField() {
+        let caType = this.caDomainData.caTypes;
+        let isValid = true;
+        if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
+            isValid = isValid ? false : isValid;
+        }
+        if(!isValid){
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+        }
+
+        return isValid;
+    }
+
+    /**Draw red borders around required fields. */
+    drawRedBorders() {
+        let caType = this.caDomainData.caTypes;
+        if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
+            this.lookUpUIElementById["caSummary"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["caSummary"].drawRedBorder = false;
+        }
+    }
+
+    /**Draw red borders around required fields. */
+    eraseRedBorders() {
+        this.lookUpUIElementById["caSummary"].drawRedBorder = false;
+    }
+
+    /**Draw red asterisk after field label */
+    drawAsterisks() {
+        let caType = this.caDomainData.caTypes;
+        if(caType.forceCaSummary === 'T'){
+            this.lookUpUIElementById["caSummary"].isRequired = true;
+        }else{
+            this.lookUpUIElementById["caSummary"].isRequired = false;
+        }
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(){
+        this.caRecord.caDateEff = this.caRecord.caDateEff? this.frmtDateToDate(this.caRecord.caDateEff) : null;
+        this.caRecord.caFlwActionDue = this.caRecord.caFlwActionDue ? this.frmtDateToDate(this.caRecord.caFlwActionDue) : null;
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    // loadUILayout(){
+    //     let caType = this.caRecord.caType
+    //     let params = {
+    //         loginId : this.userData.loginId,
+    //         screenName : 'caIdentification',
+    //         typeCode: caType,
+    //         businessUnit: this.userData.businessUnit
+    //     }
+    //     super.loadUILayout(params).then(result =>{
+    //         if(result && angular.isString(result.layoutObject)){
+    //             let uiLayoutObj = angular.fromJson(result.layoutObject);
+    //             if(uiLayoutObj) {
+    //                 $log.info("Loading custom layout from server");
+    //                 if(uiLayoutObj.criticalView) {
+    //                     this.criticalView = uiLayoutObj.criticalView;
+    //                 }
+    //                 if(uiLayoutObj.quantityView) {
+    //                     this.quantityView = uiLayoutObj.quantityView;
+    //                 }
+    //                 if(uiLayoutObj.standardView) {
+    //                     this.standardView = uiLayoutObj.standardView;
+    //                 }
+    //                 if(uiLayoutObj.adminDrawerView) {
+    //                     this.adminDrawerView = uiLayoutObj.adminDrawerView;
+    //                 }
+    //             } else {
+    //                 this.defaultUiFields();                
+    //             }
+    //         }
+    //         else{
+    //             this.defaultUiFields();
+    //             $log.info("using default UI Layout for screen:"+params.screenName+" type:"+caType);
+    //             if (result && result.message) {
+    //                 $log.warn("Error from server on uiLoad: ", result.message);
+    //             }
+    //         }
+    //         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+    //         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+    //         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    //         this.enableDisableField();
+    //         if(this.caRecord){
+    //             if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
+    //                 this.setScreenViewOnly();
+    //             } 
+    //         }
+    //         this.drawAsterisks();
+    //     });
+    // }
+    
+    /** Disable and enable field based on CA type */
+    // enableDisableField(){
+    //     let caType = this.caDomainData.caTypes;
+    //     if(caType) {
+    //         this.lookUpUIElementById["caLotQty"].isReadOnly = caType.lockCaLotQty === 'T'? true : false;
+    //         this.lookUpUIElementById["caQtyInsp"].isReadOnly = caType.lockCaQtyInsp === 'T'? true : false;
+    //         this.lookUpUIElementById["caQtyNc"].isReadOnly = caType.lockCaQtyNc === 'T'? true : false;
+    //         this.lookUpUIElementById["caPo"].isReadOnly = caType.lockPoFld === 'T'? true : false;
+    //         this.lookUpUIElementById["caLn"].isReadOnly = caType.lockPoLineFld === 'T'? true : false;
+    //         this.lookUpUIElementById["caSupPn"].isVisible = caType.supplierPartValidate === 'D'? false : true;
+    //     }
+    // }
+
+
+    /** Save UI layout configuration into the database */
+    // saveConfiguration() {
+    //     let caType = this.caRecord.caType
+
+    //     let criticalView = this.getViewWithoutDataSources(this.criticalView);
+    //     let quantityView = this.getViewWithoutDataSources(this.quantityView);
+    //     let standardView = this.getViewWithoutDataSources(this.standardView);
+    //     let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+    //     let uiLayout = {criticalView: criticalView, quantityView: quantityView, standardView: standardView, adminDrawerView: adminDrawerView};
+    //     let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        
+    //     let params = {
+    //         loginId : this.userData.loginId,
+    //         screenName : this.name,
+    //         typeCode: caType,
+    //         businessUnit: this.userData.businessUnit,
+    //         layoutObject: uiLayoutString
+    //     }
+    //     $log.info("UI Layout save obj:", params);
+    //     super.saveUILayout(params).then(result =>{
+    //         if(result.message){
+    //             this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+    //             angular.element('#warningMess').modal('show');
+    //         }
+    //     });
+    // }
+
+    // processToWCA(){
+    //     let params = {
+    //         nextState: 'WCA',
+    //         currentState: this.caRecord.caStatus,
+    //         casn: this.caRecord.casn,
+    //         businessUnit: this.userData.businessUnit,   
+    //         loginid: this.userData.loginId
+    //     }
+    //     this.processCa(params).then(data => {
+    //             let message = data.message;
+    //             if (message) {
+    //                 if (message.indexOf("exception") >= 0) {
+    //                     this.warningMessage = message;
+    //                 } else {
+    //                     this.warningMessage = this.vari[0][message];
+    //                 }
+    //                 angular.element('#warningMess').modal('show');
+    //             } else {
+    //                 this.caDomainData.caResults = data.caRecord;
+    //                 this.caDomainData.calineCaCo = data.calineCaCo;
+    //                 this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
+    //             }    
+    //     }); 
+    // }
+
+    loadMemoText(){
+        let followupMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caRecord.followupMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (followupMemoReqDto.mtsn != null && followupMemoReqDto.mtsn != 0) {
+            this.caFollowUpService.getMemoText(followupMemoReqDto)
+                .then(data => {
+                    this.caRecord.followupText = data.text;
+                });
+        } else {
+            this.caRecord.followupText = '';
+        }
+
+        let effectivenessMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caRecord.effectMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (effectivenessMemoReqDto.mtsn != null && effectivenessMemoReqDto.mtsn != 0) {
+            this.caFollowUpService.getMemoText(effectivenessMemoReqDto)
+                .then(data => {
+                    this.caRecord.effectivenessText = data.text;
+                });
+        } else {
+            this.caRecord.effectivenessText = '';
+        }
+    }
+
+    saveFollowupAttachments(attachmentGrp) {
+        this.caRecord.attachGrpFlw = attachmentGrp;
+        this.caRecord.isFollowupAttachmentRevised = 'T';
+    }
+
+    saveEffectivenessAttachments(attachmentGrp) {
+        this.caRecord.effectAttachmentGrp = attachmentGrp;
+        this.caRecord.isEffectAttachmentRevised = 'T';
+    }
+
+    setResetPca() {
+        let today = new Date();
+        this.caRecord.pcaEffectivityVerified === 'T'? this.caRecord.datePcaVerified = this.dateToFrmtDate(today) : this.caRecord.datePcaVerified = null;
+        this.caRecord.pcaEffectivityVerified === 'T'? this.caRecord.pcaVerifiedBy = this.userData.loginId : this.caRecord.pcaVerifiedBy = null;
+    }
+
+    setResetEffectiveness() {
+        let today = new Date();
+        this.caRecord.effectVerified === 'T'? this.caRecord.dateEffectVerified = this.dateToFrmtDate(today) : this.caRecord.dateEffectVerified = null;
+        this.caRecord.effectVerified === 'T'? this.caRecord.effectVerifiedBy = this.userData.loginId : this.caRecord.effectVerifiedBy = null;
+    }
+
+    updateFollowupText() {
+        this.caRecord.isFollowupTextRevised = 'T';
+    }
+
+    updateEffectivenessText(){
+        this.caRecord.isEffectTextRevised = 'T';
+    }
+
+    resetMemoTextFlags() {
+        this.caRecord.isFollowupTextRevised = 'F';
+        this.caRecord.isEffectTextRevised = 'F';
+        this.caRecord.isFollowupAttachmentRevised = 'F';
+        this.caRecord.isEffectAttachmentRevised = 'F';
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    // process() {
+    //     if(this.validateCaLines()){
+    //         this.processToWCA();
+    //     }
+    // }
+
+    // validateCaLines() {
+    //     this.warningMessage = '';
+    //     let caType = this.caIdentificationData.caTypes;
+    //     if(caType.typeStyle === 'T'){
+    //         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+    //             if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
+    //             }
+    //             if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
+    //             }
+    //             if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_ERA_IMPLEMENTED;
+    //             }
+    //             if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
+    //             }
+    //         }
+    //     }
+    //     if(this.warningMessage){
+    //         angular.element('#warningMess').modal('show');
+    //         return false;
+    //     }
+    //     return true;
+    // }
     
 }
 

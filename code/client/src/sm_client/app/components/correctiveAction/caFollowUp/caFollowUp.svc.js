@@ -6,10 +6,11 @@ class caFollowUpService {
         this.dataService = dataService;
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
 
-
-
-      static factory(dataService) {
+    static factory(dataService) {
         return new caFollowUpService(dataService);
     }
 }
