@@ -134,6 +134,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 attachmentSettingsName: "followupAttachSettings",
                 attachmentSaveEventName: "saveFollowupAttachments",
                 ngChangeEventName: "updateFollowupText",
+                dataSourceName: "caRecord",
                 bindValue: "followupText", 
             },
             {
@@ -242,7 +243,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
-                bindValue: "pcaEffectivityVerified"
+                bindValue: "pcaEffectivityVerified",
+                ngChangeEventName: "setResetPca"
             },
             {
                 id: "pcaVerifiedBy",
@@ -273,7 +275,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
-                bindValue: "effectVerified"
+                bindValue: "effectVerified",
+                ngChangeEventName: "setResetEffectiveness"
             },
             {
                 id: "effectVerifiedBy",
@@ -320,6 +323,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.setScreenViewOnly();
             } 
         }
+        this.loadMemoText();
+        this.resetMemoTextFlags();
         // this.showHideFieldsBasedOnCaType();
         // this.updateViews();
     }
@@ -395,7 +400,7 @@ class CaFollowUpController extends CorrectiveActionController {
     /**Set scrren in view only mode */
     setScreenViewOnly() {
         this.isCaViewOnly = true;
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
 
@@ -562,13 +567,111 @@ class CaFollowUpController extends CorrectiveActionController {
     //     }); 
     // }
 
-    saveFollowupAttachments(attachmentGrp) {
+    loadMemoText(){
+        let followupMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caRecord.followupMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (followupMemoReqDto.mtsn != null && followupMemoReqDto.mtsn != 0) {
+            this.caFollowUpService.getMemoText(followupMemoReqDto)
+                .then(data => {
+                    this.caRecord.followupText = data.text;
+                });
+        } else {
+            this.caRecord.followupText = '';
+        }
 
+        let effectivenessMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caRecord.effectMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (effectivenessMemoReqDto.mtsn != null && effectivenessMemoReqDto.mtsn != 0) {
+            this.caFollowUpService.getMemoText(effectivenessMemoReqDto)
+                .then(data => {
+                    this.caRecord.effectivenessText = data.text;
+                });
+        } else {
+            this.caRecord.effectivenessText = '';
+        }
+    }
+
+    saveFollowupAttachments(attachmentGrp) {
+        this.caRecord.attachGrpFlw = attachmentGrp;
+        this.caRecord.isFollowupAttachmentRevised = 'T';
     }
 
     saveEffectivenessAttachments(attachmentGrp) {
-
+        this.caRecord.effectAttachmentGrp = attachmentGrp;
+        this.caRecord.isEffectAttachmentRevised = 'T';
     }
+
+    setResetPca() {
+        let today = new Date();
+        this.caRecord.pcaEffectivityVerified === 'T'? this.caRecord.datePcaVerified = this.dateToFrmtDate(today) : this.caRecord.datePcaVerified = null;
+        this.caRecord.pcaEffectivityVerified === 'T'? this.caRecord.pcaVerifiedBy = this.userData.loginId : this.caRecord.pcaVerifiedBy = null;
+    }
+
+    setResetEffectiveness() {
+        let today = new Date();
+        this.caRecord.effectVerified === 'T'? this.caRecord.dateEffectVerified = this.dateToFrmtDate(today) : this.caRecord.dateEffectVerified = null;
+        this.caRecord.effectVerified === 'T'? this.caRecord.effectVerifiedBy = this.userData.loginId : this.caRecord.effectVerifiedBy = null;
+    }
+
+    updateFollowupText() {
+        this.caRecord.isFollowupTextRevised = 'T';
+    }
+
+    updateEffectivenessText(){
+        this.caRecord.isEffectTextRevised = 'T';
+    }
+
+    resetMemoTextFlags() {
+        this.caRecord.isFollowupTextRevised = 'F';
+        this.caRecord.isEffectTextRevised = 'F';
+        this.caRecord.isFollowupAttachmentRevised = 'F';
+        this.caRecord.isEffectAttachmentRevised = 'F';
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    // process() {
+    //     if(this.validateCaLines()){
+    //         this.processToWCA();
+    //     }
+    // }
+
+    // validateCaLines() {
+    //     this.warningMessage = '';
+    //     let caType = this.caIdentificationData.caTypes;
+    //     if(caType.typeStyle === 'T'){
+    //         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+    //             if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
+    //             }
+    //             if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
+    //             }
+    //             if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_ERA_IMPLEMENTED;
+    //             }
+    //             if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
+    //                 this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
+    //             }
+    //         }
+    //     }
+    //     if(this.warningMessage){
+    //         angular.element('#warningMess').modal('show');
+    //         return false;
+    //     }
+    //     return true;
+    // }
     
 }
 
