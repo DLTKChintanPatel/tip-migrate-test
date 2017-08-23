@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaAging;
+import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -467,9 +468,31 @@ public class CorrectiveActionDAO extends BaseDAO {
         return isSuccess;
     }
     
-      private String getPaddedCasn(long aCasn) {
+    private String getPaddedCasn(long aCasn) {
         String casn = String.valueOf(aCasn);
         String paddedCasn = "00000000".substring(casn.length()) + casn;
         return paddedCasn;
     }
+      
+    public Boolean saveCaAppr(CaAppr caAppr) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(caAppr);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }  
 }
