@@ -189,7 +189,7 @@ public class SupplierPerformanceReceivingDAO {
     }
 
     public List<SupplierRIDeliveryResponseDTO> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, SrSetup srSetup,
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitList, GBusinessUnit gBusinessUnit) {    
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitList) {    
         
         StringBuilder sql = new StringBuilder(2048);
 
@@ -237,10 +237,6 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_LIST)))) ");
 
-        if ((request.getIncludeSiteLevelRating()) && (("T").equals(gBusinessUnit.getActivateSupplierBySiteCode())) && !StringHelper.isNullorEmpty(request.getSiteCode())) {
-            sql.append(" AND (R.SITE_CODE = :SITE_CODE) ");
-        }
-        
         if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
             sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
         }
@@ -273,10 +269,6 @@ public class SupplierPerformanceReceivingDAO {
 
         if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
             query.setParameter("COMM_REF_NUM", request.getCommodityCode());
-        }
-        
-        if ((request.getIncludeSiteLevelRating()) && (("T").equals(gBusinessUnit.getActivateSupplierBySiteCode())) && !StringHelper.isNullorEmpty(request.getSiteCode())) {
-            query.setParameter("SITE_CODE", request.getSiteCode());
         }
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
@@ -326,7 +318,6 @@ public class SupplierPerformanceReceivingDAO {
     public Boolean isSupplerDormant(String supplier, 
             String businessUnit, 
             String siteCode, 
-            Boolean activateBySiteCode, 
             int startYear, 
             int startMonth,
             int endYear, 
@@ -334,13 +325,14 @@ public class SupplierPerformanceReceivingDAO {
             String calcByActiveOrCalendar, 
             SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             String partNumber, 
-            String commodity) {
+            String commodity,
+            Boolean bySiteCode) {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorRate.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if (activateBySiteCode) {
+        if (bySiteCode) {
             if (StringHelper.isNullorEmpty(siteCode)) {
                 cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
             } 

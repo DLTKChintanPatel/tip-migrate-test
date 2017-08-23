@@ -30,14 +30,11 @@ public class SrDeliveryDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(SrDeliveryDAO.class);
 
      public SrDelivery getSrDelivery(String receverNum, long srReceiverId,
-             String siteCode, String businessUnit) {
+             String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrDelivery.class);
         cr.add(Restrictions.eq("receiverNum", receverNum));
         cr.add(Restrictions.eq("srReceiverId", srReceiverId));
-        if (!StringHelper.isNullorEmpty(siteCode)) {
-            cr.add(Restrictions.eq("siteCode", siteCode));
-        }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         SrDelivery srDelivery = (SrDelivery) cr.uniqueResult();
         return srDelivery;
