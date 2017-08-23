@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeCcCdRel;
-import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import java.util.List;

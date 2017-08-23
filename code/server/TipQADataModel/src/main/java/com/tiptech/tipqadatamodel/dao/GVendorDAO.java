@@ -6,8 +6,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
@@ -65,4 +68,37 @@ public class GVendorDAO {
         List<GVendor> suppliers = cr.list();
         return suppliers;
     }
+    
+    public GVendor getGVendor(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("RStatus", "A"));
+        GVendor vendor = (GVendor) cr.uniqueResult();
+        return vendor;
+    }
+    
+    public List<String> getSubtierSuppliers(String primarySupplier, String siteCode, String businessUnit){
+        List<String> subtierSuppliers = new ArrayList<>();
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("select gv.V_NUMBER from G_VENDOR gv, G_VENDOR_SUBTIERS sub, G_VENDOR_SITES sites \n" +
+                    "  where sites.BUSINESS_UNIT = :businessUnit and \n" +
+                    "  sites.V_NUMBER = :primarySupplier and \n" +
+                    "  sites.SITE_CODE = :siteCode and \n" +
+                    "  sites.G_VENDOR_SITES_PK = sub.G_VENDOR_SITES_PK and\n" +
+                    "  sub.G_VENDOR_PK = gv.G_VENDOR_PK");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("primarySupplier", primarySupplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> gVendorSites = query.list();   
+        for (Object obj : gVendorSites) {
+            subtierSuppliers.add((String) obj);
+        }
+        return subtierSuppliers;
+    }
+
 }

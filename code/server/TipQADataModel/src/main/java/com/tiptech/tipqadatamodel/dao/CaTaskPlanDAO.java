@@ -42,7 +42,10 @@ public class CaTaskPlanDAO extends BaseDAO{
         Criteria ca = session.createCriteria(CaTaskPlan.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
-        ca.add(Restrictions.in("caLetter", letters));
+        //If there is no letter in list, then return task plan for all letter
+        if(letters != null){
+            ca.add(Restrictions.in("caLetter", letters));
+        }
         List<CaTaskPlan> CaTaskPlan = ca.list();   
         return CaTaskPlan;
       }

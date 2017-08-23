@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -25,13 +26,23 @@ public class GVendorSitesDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public GVendorSites getVendorDetails(String businessUnit,String siteCode){
+    public GVendorSites getVendorDetails(String businessUnit,String siteCode){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(GVendorSites.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("siteCode", siteCode));
        GVendorSites vendorRecord = (GVendorSites) cr.uniqueResult();
-           return vendorRecord;
+       return vendorRecord;
+    }
+      
+    public List<GVendorSites> getVendorSites(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorSites.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List vendorSites = cr.list();
+        return vendorSites;
     }
     
+
 }

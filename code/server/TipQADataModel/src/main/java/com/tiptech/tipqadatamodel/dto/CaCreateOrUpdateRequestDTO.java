@@ -92,9 +92,11 @@ public class CaCreateOrUpdateRequestDTO {
     private String isEffectTextRevised;
     private String isEffectAttachmentRevised;
     private Long followupMtsn;
+    private long attachGrpFlw;
     private String isFollowupTextRevised;
     private String isFollowupAttachmentRevised;
-    
+    private String followupText;
+    private String effectivenessText; 
     
     public long getTypeRev() {
         return typeRev;
@@ -526,6 +528,30 @@ public class CaCreateOrUpdateRequestDTO {
 
     public void setIsFollowupAttachmentRevised(String isFollowupAttachmentRevised) {
         this.isFollowupAttachmentRevised = isFollowupAttachmentRevised;
+    }
+
+    public String getFollowupText() {
+        return followupText;
+    }
+
+    public void setFollowupText(String followupText) {
+        this.followupText = followupText;
+    }
+
+    public String getEffectivenessText() {
+        return effectivenessText;
+    }
+
+    public void setEffectivenessText(String effectivenessText) {
+        this.effectivenessText = effectivenessText;
+    }
+
+    public long getAttachGrpFlw() {
+        return attachGrpFlw;
+    }
+
+    public void setAttachGrpFlw(long attachGrpFlw) {
+        this.attachGrpFlw = attachGrpFlw;
     }
 
 }

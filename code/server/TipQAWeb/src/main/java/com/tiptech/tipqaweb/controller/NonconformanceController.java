@@ -6,6 +6,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -16,7 +18,8 @@ import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestD
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.NcSerialMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
+import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
@@ -333,12 +336,12 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/getNcSerialMasterList", method = RequestMethod.PUT)
-    public @ResponseBody NcSerialMasterResponseDTO getNcSerialMasterList(@RequestBody NcBaseDTO req){
-        NcSerialMasterResponseDTO response = null;
+    public @ResponseBody NcSerialMasterListResponseDTO getNcSerialMasterList(@RequestBody NcBaseDTO req){
+        NcSerialMasterListResponseDTO response = null;
         try {
             response = nonconformanceService.getNcSerialMasterList(req);
         } catch (Exception e) {
-            response = new NcSerialMasterResponseDTO();
+            response = new NcSerialMasterListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
@@ -401,4 +404,48 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/nc/saveNcSerialCreate", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO saveNcSerialCreate(@RequestBody NcSerialCreateListDTO req){
+        BaseDTO response = null;
+        try {
+            response = nonconformanceService.saveNcSerialCreatePerLetterPerTracebility(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/deleteNcSerialCreate", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteNcSerialCreate(@RequestBody NcSerialCreateListDTO req){
+        BaseDTO response = null;
+        try {
+            response = nonconformanceService.deleteNcSerialCreatePerLetterPerTracebility(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getNcSerialMasterFromNcSerialCreate", method = RequestMethod.PUT)
+    public @ResponseBody NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialCreate(@RequestBody NcSerialCreateDTO req){
+        NcSerialMasterListResponseDTO response = null;
+        try {
+            response = nonconformanceService.getNcSerialMasterFromNcSerialCreate(req);
+        } catch (Exception e) {
+            response = new NcSerialMasterListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    
 }

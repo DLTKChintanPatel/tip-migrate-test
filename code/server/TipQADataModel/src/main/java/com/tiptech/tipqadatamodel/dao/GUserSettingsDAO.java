@@ -55,7 +55,10 @@ public class GUserSettingsDAO extends BaseDAO{
         String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("loginid", loginId));
+        //No need to query by login id for Global settings
+        if(!settingType.equals("7")){
+            cr.add(Restrictions.eq("loginid", loginId));
+        }
         cr.add(Restrictions.eq("module", MODULE));
 //        cr.add(Restrictions.eq("version", VERSION));
         cr.add(Restrictions.eq("specificName", specificName));

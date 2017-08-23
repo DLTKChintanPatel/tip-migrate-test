@@ -8,9 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
@@ -50,5 +53,31 @@ public class GWorkDaysDAO {
         List <GWorkDays> dueDates =  dt.list();
         return dueDates;
      }
+ 
+    public long getNoOfWorkDays(Date startDate, Date endDate, String businessUnit){
+
+        Date sDate = DateUtils.truncate(startDate);
+        Date eDate = DateUtils.truncate(endDate);
+        StringBuilder sb = new StringBuilder(1024);
+        String lgRelation = " and (CALENDAR_DATE %s :START_DATE) ";  //< or >
+        String lgEqRelation = " and (CALENDAR_DATE %s :END_DATE) ";  //>= or <=
+
+        sb.append("select count(*) ");
+        sb.append("from G_WORK_DAYS ");
+        sb.append("where (WORK_DAY = 'T') ");
+        sb.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
+        sb.append(String.format(lgRelation, eDate.before(sDate) ? "<" : ">"));
+        sb.append(String.format(lgEqRelation, eDate.before(sDate) ? ">=" : "<="));
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("START_DATE", sDate);
+        query.setParameter("END_DATE", eDate);
+        Object result = (Number)query.uniqueResult();
+        long count = Long.parseLong(result.toString());
+
+        return count;
+    }
  
 }
