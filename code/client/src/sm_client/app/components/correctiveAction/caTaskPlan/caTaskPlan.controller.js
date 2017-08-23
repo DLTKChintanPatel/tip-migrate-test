@@ -161,11 +161,21 @@ class CaTaskPlanController extends CorrectiveActionController {
             this.caTaskPlanGridData = this.caTaskPlanService.caTaskPlanGridData(params)
                 .then(data => {
                     $log.info('Received: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
-                    }else{
+                    let message = data.message;
+                    if (message && messageType === 'ERROR') {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
                         this.caTaskPlanGridData = data.caTaskPlans;
                         this.resetRevisionFlag();
+                        if(message && messageType === 'INFO'){
+                            this.warningMessage = this.vari[0][message];
+                            angular.element('#warningMess').modal('show');
+                        }
                     }
                 });
         }

@@ -32,7 +32,7 @@
 </div>
 <div ng-if="vm.element.elementType == 'checkbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
-		<div class="col-sm-12" style="height:40px;margin-top:19px;">
+		<div class="col-sm-12" style="margin-top:32px;">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
 			<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" />
 		</div>

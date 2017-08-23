@@ -1,36 +1,36 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="CAFollowUpParentId" class="white-bk">
         <tipadminuidrawer  sortable-obptions="vm.sortableOptionsCADrawer" elements-array="vm.CADrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.followUpView">
-            <b>{{vm.vari[0].FOLLOW_UP}}</b><br/><br/>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFollowUpView" ng-model="vm.followUpView">
+            <b><span ng-show="vm.caType.typeStyle === 'T'">D7 </span>{{vm.vari[0].FOLLOW_UP}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.followUpView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.reinspectionResultView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsReinspectionResultView" ng-model="vm.reinspectionResultView">
              <b>{{vm.vari[0].REINSPECTION_RESULTS}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.reinspectionResultView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.effectivityView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsEffectivityView" ng-model="vm.effectivityView">
             <b>{{vm.vari[0].EFFECTIVITY}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.effectivityView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.d6PermanentCorrectiveView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsD6PermanentCorrectiveView" ng-model="vm.d6PermanentCorrectiveView" ng-show="vm.caType.typeStyle === 'T' && vm.caType.effectiveness === 'T'">
             <b>{{vm.vari[0].D6_PERMANENT_CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.d6PermanentCorrectiveView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.d7EffectivenessView">
-            <b>{{vm.vari[0].D7_EFFECTIVENESS}}</b><br/><br/>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsD7EffectivenessView" ng-model="vm.d7EffectivenessView" ng-show="vm.caType.effectiveness === 'T'">
+            <b><span ng-show="vm.caType.typeStyle === 'T'">D7 </span>{{vm.vari[0].EFFECTIVENESS}}</b><br/><br/>
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.d7EffectivenessView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
@@ -38,10 +38,10 @@
         </div>
            <div class="fixed-footer-button">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
@@ -50,7 +50,20 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processFollowUp('app/correctiveaction/caclosure')">{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()">{{vm.vari[0].PROCESS}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

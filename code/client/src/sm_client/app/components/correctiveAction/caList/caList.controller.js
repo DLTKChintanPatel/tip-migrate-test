@@ -118,6 +118,7 @@ class CaListController extends CorrectiveActionController {
                 }else{
                     this.caListGridData = data.caresponseDTO;
                     this.caPwadmin = data.caPwadmin;
+                    this.domain.setCaPwadmin(this.caPwadmin);
                     // this.domain.setCAList(this.caListGridData);
                 }
             });

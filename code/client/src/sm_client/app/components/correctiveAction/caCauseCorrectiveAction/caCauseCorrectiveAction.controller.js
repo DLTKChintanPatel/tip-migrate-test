@@ -13,6 +13,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
+        this.caType = this.caIdentificationData.caTypes;
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -253,13 +254,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.subTierSupplierView = [
               {
                 id: "subtierSupplier",
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "SUB_TIER_SUPPLIER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "caLineItem",
+                dropdownselection: "subtierSupplierList",
                 bindValue: "subtierSupplier",
-            },
+            }
            
         ];
         this.causeDescriptionView = [
@@ -392,29 +394,28 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         
     }
 
-    loadUILayout() {  
-        this.defaultUiFields();
-        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);            
-        let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        if(this.caRecord){
-            if(this.caRecord.caStatus !== 'WCA'){
-                this.isCaViewOnly = true;
-                this.setScreenViewOnly();
-            } 
-        }
-        // this.showHideFieldsBasedOnCaType();
-        this.updateViews();
-    }
-
-    // showHideFieldsBasedOnCaType(){
-    //     let caType = this.caIdentificationData.caTypes;
-    //     if(caType.typeStyle === 'T'){
-    //         this.lookUpUIElementById["d2ProblemDefined"].isVisible = true;
-    //     }else{
-    //         this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
+    // loadUILayout() {  
+    //     this.defaultUiFields();
+    //     this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);            
+    //     let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
+    //     this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    //     if(this.caRecord){
+    //         if(this.caRecord.caStatus !== 'WCA'){
+    //             this.isCaViewOnly = true;
+    //             this.setScreenViewOnly();
+    //         } 
     //     }
+    //     this.showHideFieldsBasedOnCaType();
+    //     this.updateViews();
     // }
+
+    showHideFieldsBasedOnCaType(){
+        if(this.caType.disableTaskPlan === 'T'){
+            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+        }else{
+            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = true;
+        }
+    }
 
     populateCodes() {
         this.caLineItem.causeCodeList = [];
@@ -427,6 +428,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if(this.caDomainData.caCode){
             for(var i=0; i < this.caDomainData.caCode.length; i++){
                 this.caLineItem.correctCodeList.push(this.caDomainData.caCode[i].correctCode);
+            }
+        }
+        this.caLineItem.subtierSupplierList = [];
+        if(this.caDomainData.subtierSuppliers){
+            this.caLineItem.subtierSupplierList.push("");
+            for(var i=0; i < this.caDomainData.subtierSuppliers.length; i++){
+                this.caLineItem.subtierSupplierList.push(this.caDomainData.subtierSuppliers[i]);
             }
         }
     }
@@ -639,9 +647,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         super.setScreenViewOnly(combinedArrayOfAllSection);  
     }
 
-    // process() {
-    //     this.validateCaLines();
-    // }
+    process() {
+        //TODO: Validate CA line
+        this.processToWA();
+    }
 
     // validateCaLines() {
     //     this.warningMessage = '';
@@ -667,112 +676,122 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     //     }
     // }
 
-    // processToWCA(){
-    //     let params = {
-    //         nextState: 'WCA',
-    //         currentState: this.caRecord.caStatus,
-    //         casn: this.caRecord.casn,
-    //         businessUnit: this.userData.businessUnit,   
-    //         loginid: this.userData.loginId
-    //     }
-    //     this.processCa(params).then(data => {
-    //             let message = data.message;
-    //             if (message) {
-    //                 if (message.indexOf("exception") >= 0) {
-    //                     this.warningMessage = message;
-    //                 } else {
-    //                     this.warningMessage = this.vari[0][message];
-    //                 }
-    //                 angular.element('#warningMess').modal('show');
-    //             } else {
-    //                 this.caIdentificationData.caResults = data.caRecord;
-    //                 this.caIdentificationData.calineCaCo = data.calineCaCo;
-    //                 this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
-    //             }    
-    //     }); 
-    // }
+    processToWA(){
+        let params = {
+            nextState: 'WA',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginid: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caIdentificationData.caResults = data.caRecord;
+                    this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: true});
+                }    
+        }); 
+    }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    // loadUILayout(){
-    //     let caType = this.caRecord.caType
-    //     let params = {
-    //         loginId : this.userData.loginId,
-    //         screenName : this.name,
-    //         typeCode: caType,
-    //         businessUnit: this.userData.businessUnit
-    //     }
-    //     super.loadUILayout(params).then(result =>{
-    //         if(result && angular.isString(result.layoutObject)){
-    //             let uiLayoutObj = angular.fromJson(result.layoutObject);
-    //             if(uiLayoutObj) {
-    //                 $log.info("Loading custom layout from server");
-    //                 if(uiLayoutObj.generalView) {
-    //                     this.generalView = uiLayoutObj.generalView;
-    //                 }
-    //                 if(uiLayoutObj.responseActionView) {
-    //                     this.responseActionView = uiLayoutObj.responseActionView;
-    //                 }
-    //                 if(uiLayoutObj.containmentActionView) {
-    //                     this.containmentActionView = uiLayoutObj.containmentActionView;
-    //                 }
-    //                 if(uiLayoutObj.riskAssessmentView) {
-    //                     this.riskAssessmentView = uiLayoutObj.riskAssessmentView;
-    //                 }
-    //                 if(uiLayoutObj.CADrawerView) {
-    //                     this.CADrawerView = uiLayoutObj.CADrawerView;
-    //                 }
-    //             } else {
-    //                 this.defaultUiFields();                
-    //             }
-    //         }
-    //         else{
-    //             this.defaultUiFields();
-    //             $log.info("using default UI Layout for screen:"+params.screenName+" type:"+caType);
-    //             if (result && result.message) {
-    //                 $log.warn("Error from server on uiLoad: ", result.message);
-    //             }
-    //         }
-    //         this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
-    //         let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
-    //         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //         if(this.caRecord){
-    //             if(this.caRecord.caStatus !== 'NEW'){
-    //                 this.isCaViewOnly = true;
-    //                 this.setScreenViewOnly();
-    //             } 
-    //         }
-    //         this.showHideFieldsBasedOnCaType();
-    //         this.updateViews();
-    //     });
-    // }
+    loadUILayout(){
+        let caType = this.caRecord.caType
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: caType,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                    }
+                    if(uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.subTierSupplierView) {
+                        this.subTierSupplierView = uiLayoutObj.subTierSupplierView;
+                    }
+                    if(uiLayoutObj.causeDescriptionView) {
+                        this.causeDescriptionView = uiLayoutObj.causeDescriptionView;
+                    }
+                    if(uiLayoutObj.correctiveActionDescView) {
+                        this.correctiveActionDescView = uiLayoutObj.correctiveActionDescView;
+                    }
+                    if(uiLayoutObj.preventiveActionDescView) {
+                        this.preventiveActionDescView = uiLayoutObj.preventiveActionDescView;
+                    }
+                    if(uiLayoutObj.rootCauseView) {
+                        this.rootCauseView = uiLayoutObj.rootCauseView;
+                    }
+                    if(uiLayoutObj.permanentView) {
+                        this.permanentView = uiLayoutObj.permanentView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+caType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if(this.caRecord){
+                if(this.caRecord.caStatus !== 'WCA'){
+                    this.isCaViewOnly = true;
+                    this.setScreenViewOnly();
+                } 
+            }
+            this.showHideFieldsBasedOnCaType();
+            this.updateViews();
+        });
+    }
 
     /** Save UI layout configuration into the database */
-    // saveConfiguration() {
-    //     let caType = this.caIdentificationData.caTypes.type;
-    //     let generalView = this.getViewWithoutDataSources(this.generalView);
-    //     let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
-    //     let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
-    //     let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
-    //     let CADrawerView = this.getViewWithoutDataSources(this.CADrawerView);
+    saveConfiguration() {
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let subTierSupplierView = this.getViewWithoutDataSources(this.subTierSupplierView);
+        let causeDescriptionView = this.getViewWithoutDataSources(this.causeDescriptionView);
+        let correctiveActionDescView = this.getViewWithoutDataSources(this.correctiveActionDescView);
+        let preventiveActionDescView = this.getViewWithoutDataSources(this.preventiveActionDescView);
+        let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
+        let permanentView = this.getViewWithoutDataSources(this.permanentView);
 
-    //     let uiLayout = {generalView: generalView, responseActionView: responseActionView, containmentActionView: containmentActionView, riskAssessmentView: riskAssessmentView, CADrawerView: CADrawerView};
-    //     let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        let uiLayout = {adminDrawerView: adminDrawerView, generalView: generalView, subTierSupplierView: subTierSupplierView, causeDescriptionView: causeDescriptionView, correctiveActionDescView: correctiveActionDescView, preventiveActionDescView: preventiveActionDescView, rootCauseView: rootCauseView, permanentView: permanentView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         
-    //     let params = {
-    //         loginId : this.userData.loginId,
-    //         screenName : this.name,
-    //         typeCode: caType,
-    //         businessUnit: this.userData.businessUnit,
-    //         layoutObject: uiLayoutString
-    //     }
-    //     $log.info("UI Layout save obj:", params);
-    //     super.saveUILayout(params).then(result =>{
-    //         if(result.message){
-    //             this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-    //             angular.element('#warningMess').modal('show');
-    //         }
-    //     });
-    // }
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: this.caType.type,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
     
     /** Convert all string date into javascript object to display in UI*/
     formatDate(){

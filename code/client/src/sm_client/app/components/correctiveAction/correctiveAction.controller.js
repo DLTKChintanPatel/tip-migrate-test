@@ -31,11 +31,21 @@ class CorrectiveActionController extends ComponentController{
         this.$state.go('app.correctiveaction.caidentification', params);
     }
 
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
+    }
+
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
+        }
     }
 
     processCa(params){
@@ -102,18 +112,18 @@ class CorrectiveActionController extends ComponentController{
         return {};
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
+    getMessageOrException(message) {
+        if (message) {
+            if (message.indexOf("exception") >= 0) {
+                return message;
+            } else {
+                return this.vari[0][message];
+            }
+        } else {
+            return null;
+        }    
     }
 
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
 }
 
 export default CorrectiveActionController;
