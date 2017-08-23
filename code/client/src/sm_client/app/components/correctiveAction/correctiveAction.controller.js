@@ -112,6 +112,18 @@ class CorrectiveActionController extends ComponentController{
         return {};
     }
 
+    getMessageOrException(message) {
+        if (message) {
+            if (message.indexOf("exception") >= 0) {
+                return message;
+            } else {
+                return this.vari[0][message];
+            }
+        } else {
+            return null;
+        }    
+    }
+
 }
 
 export default CorrectiveActionController;

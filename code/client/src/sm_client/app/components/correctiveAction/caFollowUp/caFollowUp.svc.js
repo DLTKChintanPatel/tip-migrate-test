@@ -6,6 +6,10 @@ class caFollowUpService {
         this.dataService = dataService;
     }
 
+    saveCaRecord(caRecord) {
+        return this.dataService.saveCaIdentification(caRecord).then(result => result.data);
+    }
+
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
