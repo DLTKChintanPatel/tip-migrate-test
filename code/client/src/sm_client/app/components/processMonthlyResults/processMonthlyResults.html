@@ -1,0 +1,125 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.processmonthlyresults.receivingDelivery">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}</a>
+        </li>
+    </ul>
+</div>
+<span class="page-title"><i class="fa fa-search-plus"></i></span>
+<h3 class="page-title">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}
+    <span id="headerCANumber" class="blue-text"></span>
+</h3>
+<div class="white-bk">
+    <div class="row form-inline">
+        <div class="col-sm-12">
+          <label for="">Supplier</label>
+          <input type="text" size="30" class="form-control input-sm" id="" placeholder="" ng-model="vm.supplier">
+          <input type="text" size="80" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.supplierDescription">
+          <button class="btn" ng-click="vm.clickCalculate()">Calculate</button>
+        </div>  
+    </div>
+    <div class="row form-inline">
+        <div class="col-sm-12">
+          <label for="">Part Number</label>
+          <input type="text" size="50" class="form-control input-sm" id="" placeholder="" ng-model="vm.partNumber">
+          <label for="">Commodity Code</label>
+          <input type="text" size="81" class="form-control input-sm" id="" placeholder="" ng-model="vm.commodityCode">
+        </div>  
+    </div>
+    <div class="row form-inline">
+        <div class="col-sm-12">
+          <label for="">Distribution Group</label>
+          <input type="text" size="3" class="form-control input-sm" id="" placeholder="" ng-model="vm.distributionGroup">
+          <label for="">Month</label>
+          <input type="number" size="2" min="1" max="12" class="form-control input-sm" id="" placeholder="" ng-model="vm.ratingMonth">
+          <label for="">Year</label>
+          <input type="number" size="4" class="form-control input-sm" id="" placeholder="" ng-model="vm.ratingYear">
+          <label for="">Date =></label>
+          <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.fromDate">
+          <label for="">Date <</label>
+          <input type="text" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.toDate">
+        </div>  
+    </div>
+</div>    
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="receivingDelivery" role="presentation" ui-sref-active="active">
+            <a id="receivingDeliveryTab" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.receivingdelivery"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].RECEIVING_DELIVERY}}
+                </a>
+        </li>
+        <li id="receivingQuality" role="presentation" ui-sref-active="active">
+            <a id="receivingQualityTab" ng-attr-title="{{vm.vari[0].RECEIVING_QUALITY}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.receivingquality"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].RECEIVING_QUALITY}}
+                </a>
+        </li>
+        <li id="poDelivery" role="presentation" ui-sref-active="active">
+            <a id="poDeliveryTab" ng-attr-title="{{vm.vari[0].PO_DELIVERY}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.podelivery"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PO_DELIVERY}}
+                </a>
+        </li>
+        <li id="correctiveAction" role="presentation" ui-sref-active="active">
+            <a id="correctiveActionTab" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.correctiveaction"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CORRECTIVE_ACTION}}
+                </a>
+        </li>
+        <li id="nonconformance" role="presentation" ui-sref-active="active">
+            <a id="nonconformanceTab" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.nonconformance"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].NONCONFORMANCE}}
+                </a>
+        </li>
+        <li id="qualitative" role="presentation" ui-sref-active="active">
+            <a id="qualitativeTab" ng-attr-title="{{vm.vari[0].QUALITATIVE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.qualitative"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].QUALITATIVE}}
+                </a>
+        </li>
+        <li id="oneMonth" role="presentation" ui-sref-active="active">
+            <a id="oneMonthTab" ng-attr-title="{{vm.vari[0].ONE_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.onemonth"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ONE_MONTH}}
+                </a>
+        </li>
+        <li id="threeMonth" role="presentation" ui-sref-active="active">
+            <a id="threeMonthTab" ng-attr-title="{{vm.vari[0].THREE_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.threemonth"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].THREE_MONTH}}
+                </a>
+        </li>
+        <li id="sixMonth" role="presentation" ui-sref-active="active">
+            <a id="sixMonthTab" ng-attr-title="{{vm.vari[0].SIX_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.sixmonth"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SIX_MONTH}}
+                </a>
+        </li>
+        <li id="twelveMonth" role="presentation" ui-sref-active="active">
+            <a id="twelveMonthTab" ng-attr-title="{{vm.vari[0].TWELVE_MONTH}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" ui-sref="app.processmonthlyresults.twelvemonth"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].TWELVE_MONTH}}
+                </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>

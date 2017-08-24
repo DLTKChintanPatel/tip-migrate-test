@@ -1191,6 +1191,10 @@ class DataService {
          return this.doPut('/si/createBegin', params);
     }
 
+    getProcessMonthlyResultsData(params){
+        return this.doPut('SupplierPerformance/calculateSupplierRating', params)
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
