@@ -659,6 +659,7 @@ public class CorrectiveActionService {
                 this.updateCalineDMemoText(calineDUpdate);
                 correctiveActionDAO.saveCalineD(calineDUpdate);
             } else {
+                updatesCalineD.setCalineDPk(calineDUpdate.getCalineDPk());
                 BeanUtils.copyProperties(updatesCalineD, calineDUpdate);
                 this.updateCalineDMemoText(calineDUpdate);
                 calineDUpdate.setRevision(calineDUpdate.getRevision() + 1);    
