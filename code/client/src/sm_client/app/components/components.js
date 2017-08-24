@@ -8,6 +8,7 @@ import './codeMaintenance/codeMaintenance'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
 import './sourceInspection/sourceInspection'
+import './processMonthlyResults/processMonthlyResults'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -21,6 +22,7 @@ export default angular.module('app.components', [
     'app.correctiveaction',
     'app.nonconformance',
     'app.sourceinspection',
+    'app.processmonthlyresults',
     'ui.bootstrap',
     error.name
     ])
