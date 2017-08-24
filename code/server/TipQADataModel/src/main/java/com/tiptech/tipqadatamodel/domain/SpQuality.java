@@ -23,16 +23,7 @@ public class SpQuality {
     private BigDecimal qtyRejected;
     private BigDecimal result;
 
-    public SpQuality() {
 
-    }
-
-    public SpQuality(BigDecimal qtyAccepted, BigDecimal qtyRejected) {
-        this.qtyAccepted = qtyAccepted;
-        this.qtyRejected = qtyRejected;
-    }
-    
-    
     public BigDecimal getQtyAccepted() {
         return qtyAccepted;
     }
@@ -72,4 +63,8 @@ public class SpQuality {
         return result;
     }
     
+    public void calculate() {
+        this.result = SpQuality.calculate(this.qtyAccepted, this.qtyRejected);
+    }
+
 }
