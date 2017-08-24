@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -22,6 +23,7 @@ public class SpRIRate {
     private BigDecimal weightPieces = BigDecimal.ZERO;
     private BigDecimal weightLots = BigDecimal.ZERO;;
     private BigDecimal result = BigDecimal.ZERO;;
+    private EnumTypes.ACTIVITY_TYPE activity = EnumTypes.ACTIVITY_TYPE.NONE; 
     private Boolean defaultCalc;
 
     public SpRIRate() {
@@ -56,6 +58,14 @@ public class SpRIRate {
 
     public void setResult(BigDecimal result) {
         this.result = result;
+    }
+
+    public EnumTypes.ACTIVITY_TYPE getActivity() {
+        return activity;
+    }
+
+    public void setActivity(EnumTypes.ACTIVITY_TYPE activity) {
+        this.activity = activity;
     }
 
     public Boolean getDefaultCalc() {

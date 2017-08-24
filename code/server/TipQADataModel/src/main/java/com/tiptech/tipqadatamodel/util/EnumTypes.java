@@ -67,4 +67,13 @@ public final class EnumTypes {
         CRON
     };
     
+    public static enum ACTIVITY_TYPE {
+        NONE,
+        RECEIVE,
+        QUALITY,
+        PO,
+        NONCONFORM,
+        DORMANT
+    }
+            
 }
