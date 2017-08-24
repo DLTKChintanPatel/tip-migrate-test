@@ -1098,6 +1098,10 @@ class DataService {
         return this.doPut('ca/saveCauseCorrectiveAction', params);
     }
 
+    saveCaClosure(params) {
+        return this.doPut('ca/saveClosure', params);
+    }
+
     validatePO(params){
         return this.doPut('ca/validateAndGetPart', params);
     }
