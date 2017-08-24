@@ -85,6 +85,19 @@ class CaClosureController extends CorrectiveActionController {
                 bindValue: "letterHighest",
                 width: "col-xs-6 col-sm-3 col-md-2"
             },
+            {
+                id: "closureComment",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "CLOSURE_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                attachmentSettingsName: "closureAttachSettings",
+                attachmentSaveEventName: "saveClosureAttachments",
+                dataSourceName: "caLineItem",
+                bindValue: "closureComment",
+                width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
+                ngChangeEventName: "updateClosureComment"
+            }
         ];
         this.teamRecognitionView = [
          {
@@ -114,20 +127,7 @@ class CaClosureController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "teamRecognizedBy"
-            },
-            {
-                id: "closureComment",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "CLOSURE_COMMENTS",
-                isVisible: true,
-                isReadOnly: false,
-                attachmentSettingsName: "closureAttachSettings",
-                attachmentSaveEventName: "saveClosureAttachments",
-                dataSourceName: "caLineItem",
-                bindValue: "closureComment",
-                width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
-                ngChangeEventName: "updateClosureComment"
-            },
+            }
         ];
      }
 
@@ -152,11 +152,6 @@ class CaClosureController extends CorrectiveActionController {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(teamRecognitionView);
     }
-
-    // loadUILayout() {  
-    //     this.defaultUiFields();
-    //     this.lookUpUIElementById = super.createAndLoadLookUpMap(this.CADrawerView, this.generalView, this.teamRecognitionView);           
-    // }
 
     /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
     bindDataToScreen() {
@@ -328,7 +323,9 @@ class CaClosureController extends CorrectiveActionController {
 
     process() {
         if(this.validateCaLines()){
-            this.processToCLS();
+            this.saveData().then(data =>{
+                this.processToCLS();
+            });
         }
     }
 
@@ -346,7 +343,12 @@ class CaClosureController extends CorrectiveActionController {
         return true;
     }
 
-    processToWCL(){
+    /**Draw red asterisk after field label */
+    drawAsterisks() {
+        this.lookUpUIElementById["teamRecognized"].isRequired = this.caType.typeStyle === 'T'? true : false;
+    }
+
+    processToCLS(){
         let params = {
             nextState: 'CLS',
             currentState: this.caRecord.caStatus,
@@ -365,7 +367,7 @@ class CaClosureController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDomainData.caResults = data.caRecord;
-                    this.$state.go('app.correctiveaction.caclosure', {});
+                    this.$state.go('app.correctiveaction.caclosure', {}, {reload: true});
                 }    
         }); 
     }
@@ -413,6 +415,7 @@ class CaClosureController extends CorrectiveActionController {
                 } 
             }
             this.showHideFieldsBasedOnCaType();
+            this.drawAsterisks();
             this.updateViews();
         });
     }

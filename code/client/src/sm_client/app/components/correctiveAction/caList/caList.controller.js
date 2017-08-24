@@ -48,7 +48,7 @@ class CaListController extends CorrectiveActionController {
                         if (!data.message) {
                             this.domain.setDomainData(data);
                             let rowData = data.caResults;
-                            super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+                            super.setHeaderInfo(rowData);
 
                         }
                     });
@@ -150,7 +150,7 @@ class CaListController extends CorrectiveActionController {
     navigateToIdentificationTab(rowData) {
         var params = {auditDTO: rowData, fromState: this.fromState};
         $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+        super.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
     }
 

@@ -510,9 +510,11 @@ class caDiscrepancyController extends CorrectiveActionController {
         if (this.scope.currentNumber <= 0) {
             return;
         }
-        this.scope.currentNumber = 0;
-        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
-        this.updateViews();       
+        this.saveData().then(data => {
+            this.scope.currentNumber = 0;
+            this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews(); 
+        });     
     }
 
     clickLast(isDeletingLetter) {
@@ -524,17 +526,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem = this.getCALine(this.scope.letterHighest);
         this.updateViews();
 
-        if(isDeletingLetter){
-            if (this.scope.currentNumber == 0) {
-                return;
-            }
-            const index = this.getCALineIndex(this.getHighestCALine().caLetter);
-            this.caDiscrepancyData.calineD.splice(index, 1);
-            this.scope.currentNumber--;
-            this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
-            this.scope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
-            this.updateViews();
-        }
     }
 
     clickAdd() {
@@ -544,61 +535,70 @@ class caDiscrepancyController extends CorrectiveActionController {
             angular.element('#warningMess').modal('show');
             return;
         }
-
-        this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
-        this.caLineItem =
-            {
-                "casn": this.caRecord.casn,
-                "caLetter": this.getLetterFromNumber(this.scope.currentNumber),
-                "discrepMtsn": 0,
-                "revisedBy": null,
-                "revisedDate": null,
-                "popupComplete": 'F',
-                "attachmentGrp": 0,
-                "caCategory": '',
-                "businessUnit": this.userData.businessUnit,
-                "revision": 1,
-                "isTextRevised": 'F',
-                "processCode": '',
-                "caLetterOrd": 0,
-                "isPopupRevised": 'F',
-                "isAttachmentRevised": 'F',
-                "eraImplemented": 'F',
-                "eraPerformedBy": '',
-                "dateEraComplete": null,
-                "eraMtsn": 0,
-                "eraAttachmentGrp": 0,
-                "isEraTextRevised": 'F',
-                "isEraAttachmentRevised": 'F',
-                "containImplemented": 'F',
-                "containPerformedBy": '',
-                "dateContainComplete": null,
-                "containMtsn": 0,
-                "containAttachmentGrp": 0,
-                "isContainTextRevised": 'F',
-                "isContainAttachmentRevised": 'F',
-                "d2ProblemDefined": 'F',
-                "dateContainmentDue": this.caIdentificationData.caTypes.containment == 'T'?this.getNextDateInRange() : null,
-                "isLetterDeleted": 'F',
-                "defectLocation": '',
-                "riskCompleted": 'F',
-                "riskCompletedBy": '',
-                "dateRiskCompleted": null,
-                "riskMtsn": 0,
-                "riskAttachmentGrp": 0,
-                "isRiskTextRevised": 'F',
-                "isRiskAttachmentRevised": 'F',
-                "riskAssessmentLevel": ''
-            };
-
-        this.caDiscrepancyData.calineD.push(this.caLineItem);
-        this.scope.letterHighest = this.caLineItem.caLetter;
-        this.updateViews();          
+        this.saveData().then(data => {
+            this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
+            this.caLineItem =
+                {
+                    "casn": this.caRecord.casn,
+                    "caLetter": this.getLetterFromNumber(this.scope.currentNumber),
+                    "discrepMtsn": 0,
+                    "revisedBy": null,
+                    "revisedDate": null,
+                    "popupComplete": 'F',
+                    "attachmentGrp": 0,
+                    "caCategory": '',
+                    "businessUnit": this.userData.businessUnit,
+                    "revision": 1,
+                    "isTextRevised": 'F',
+                    "processCode": '',
+                    "caLetterOrd": 0,
+                    "isPopupRevised": 'F',
+                    "isAttachmentRevised": 'F',
+                    "eraImplemented": 'F',
+                    "eraPerformedBy": '',
+                    "dateEraComplete": null,
+                    "eraMtsn": 0,
+                    "eraAttachmentGrp": 0,
+                    "isEraTextRevised": 'F',
+                    "isEraAttachmentRevised": 'F',
+                    "containImplemented": 'F',
+                    "containPerformedBy": '',
+                    "dateContainComplete": null,
+                    "containMtsn": 0,
+                    "containAttachmentGrp": 0,
+                    "isContainTextRevised": 'F',
+                    "isContainAttachmentRevised": 'F',
+                    "d2ProblemDefined": 'F',
+                    "dateContainmentDue": this.caIdentificationData.caTypes.containment == 'T'?this.getNextDateInRange() : null,
+                    "isLetterDeleted": 'F',
+                    "defectLocation": '',
+                    "riskCompleted": 'F',
+                    "riskCompletedBy": '',
+                    "dateRiskCompleted": null,
+                    "riskMtsn": 0,
+                    "riskAttachmentGrp": 0,
+                    "isRiskTextRevised": 'F',
+                    "isRiskAttachmentRevised": 'F',
+                    "riskAssessmentLevel": ''
+                };
+            this.caDiscrepancyData.calineD.push(this.caLineItem);
+            this.scope.letterHighest = this.caLineItem.caLetter;
+            this.updateViews();          
+        })   
     }
 
     clickDelete() {
         $log.info('clickDelete');
-        this.clickLast(true);
+        if (this.scope.currentNumber !== this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        const index = this.getCALineIndex(this.getHighestCALine().caLetter);
+        this.caDiscrepancyData.calineD.splice(index, 1);
+        this.scope.currentNumber--;
+        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+        this.scope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
+        this.updateViews();
+        this.saveData();
     }
 
     clickCancel() {

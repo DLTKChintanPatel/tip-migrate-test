@@ -13,18 +13,30 @@ class CorrectiveActionController extends ComponentController{
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });          
-                          
+        });               
     }
     //Set the header information using jQuery. 
-    setHeaderInfo(revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber) { // need to update the params ::::::::::::::::
-        $("#headerRevision").text(revision);
-        $("#headerStatus").text(caStatus);
-        $("#headerRevisedBy").text(whoModified);
-        $("#headerDateRevised").text(dateModified);
-        $("#headerAssignedTo").text(caWhoResp);
-        $("#headerBusinessUnit").text(businessUnit);
-        $("#headerGeneratedFrom").text(canumber);
+    setHeaderInfo(caRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        $("#headerRevision").text(caRecord.revision);
+        $("#headerStatus").text(caRecord.caStatus);
+        $("#headerRevisedBy").text(caRecord.whoModified);
+        $("#headerDateRevised").text(caRecord.dateModified);
+        $("#headerAssignedTo").text(caRecord.caWhoResp);
+        $("#headerSupplierNumber").text(caRecord.caSupplier);
+        $("#headerSiteCode").text(caRecord.siteCode);
+        $("#headerBusinessUnit").text(caRecord.businessUnit);
+        $("#headerGeneratedFrom").text(caRecord.modLinkFrom? caRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(caRecord.modLinkSn));
+        $("#headerCaNumber").text(caRecord.canumber);
+    }
+
+    getPaddedSn(casn) {
+        if(casn != null){
+            let padding = "00000000";
+            let paddedCasn = padding.substring(casn.toString().length) + casn;
+            return paddedCasn;
+        }else{
+            return "";
+        }
     }
     
     navigateToIdentification(params) {
