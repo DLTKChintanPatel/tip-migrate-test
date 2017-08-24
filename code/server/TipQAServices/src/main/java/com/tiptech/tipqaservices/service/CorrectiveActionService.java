@@ -845,6 +845,7 @@ public class CorrectiveActionService {
     
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception{
         List<CalineCls> calineClsList = req.getCalineClsList();
+        List<CalineCls> calineClsListResponse = new ArrayList<>();
         List<CalineCls> calineClsListFromDb = correctiveActionDAO.getCalineClsList(req.getCasn(), req.getBusinessUnit());
         if(!isNull(calineClsListFromDb)){
             calineClsListFromDb.forEach((calineClsFromDb) -> {
@@ -881,7 +882,6 @@ public class CorrectiveActionService {
             CalineCls updatesCalineCls = new CalineCls();
             BeanUtils.copyProperties(calineCls, updatesCalineCls, PropertyHelper.getNullPropertyNames(calineCls));
 
-            String[] excludedProperties = {"calineClsPk", "isAttachmentRevised", "revision"};
             if (isNew) {
                 canSave = true;
                 calineClsUpdate = updatesCalineCls;
@@ -889,10 +889,16 @@ public class CorrectiveActionService {
                 setDefaultValuesCalineCls(calineClsUpdate);
             } else {
                 updatesCalineCls.setRevision(fetchedCalineCls.getRevision());
-                canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, true, PropertyHelper.getAllPropertyNames(calineCls)) || ("T".equalsIgnoreCase(calineCls.getIsTextRevised()));
+                String[] excludedProperties = {"calineClsPk", "revision", "closureComment"};
+                canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, false, excludedProperties) || 
+                        ("T".equalsIgnoreCase(calineCls.getIsTextRevised())) ||
+                        ("T".equalsIgnoreCase(calineCls.getIsAttachmentRevised()));
                 calineClsUpdate = fetchedCalineCls;
             }
             
+            if (!canSave) {
+                calineClsListResponse.add(calineClsUpdate);
+            }
             if (!canSave) {
                 continue;
             }
@@ -901,17 +907,18 @@ public class CorrectiveActionService {
             calineClsUpdate.setRevisedBy(req.getLoginid());
             if (isNew) {
                 calineClsUpdate.setRevision(1);
+                this.updateCaClosureMemoText(calineClsUpdate);
                 correctiveActionDAO.saveCalineCls(calineClsUpdate);
             } else {
-                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCls));
-                BeanUtils.copyProperties(updatesCalineCls, calineClsUpdate, excludedProperties);
-                calineClsUpdate.setRevision(calineClsUpdate.getRevision() + 1);    
+                BeanUtils.copyProperties(updatesCalineCls, calineClsUpdate);
+                calineClsUpdate.setRevision(calineClsUpdate.getRevision() + 1); 
+                this.updateCaClosureMemoText(calineClsUpdate);
                 correctiveActionDAO.updateCalineCls(calineClsUpdate);
             }
-            BeanUtils.copyProperties(calineClsUpdate, calineCls, PropertyHelper.getNullPropertyNames(calineClsUpdate));
+            calineClsListResponse.add(calineClsUpdate);
         }
         CalineClsListDTO response = new CalineClsListDTO();
-        response.setCalineClsList(calineClsList);
+        response.setCalineClsList(calineClsListResponse);
         return response;
     }
     
@@ -1150,6 +1157,12 @@ public class CorrectiveActionService {
         }
         if(caRecord.getIsEffectTextRevised().equalsIgnoreCase("T")){
             caRecord.setEffectMtsn(memoService.saveMemo("CA", caRecord.getBusinessUnit(), caRecord.getEffectivenessText(), caRecord.getEffectMtsn()));  
+        }
+    }
+    
+    private void updateCaClosureMemoText(CalineCls caLine) {
+        if(caLine.getIsTextRevised().equalsIgnoreCase("T")){
+            caLine.setClosureMtsn(memoService.saveMemo("CA", caLine.getBusinessUnit(), caLine.getClosureComment(), caLine.getClosureMtsn()));  
         }
     }
     

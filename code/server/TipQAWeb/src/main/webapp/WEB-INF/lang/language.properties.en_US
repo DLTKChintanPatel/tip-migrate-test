@@ -615,10 +615,15 @@ DAYS_REQUIRED = Days Required
 CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
 RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID = This task plan can be completed by only assigned to login id/approval group.
 COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed before processing can occur. 
+
+#caFollowUp.html
 CHECK_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
 CHECK_EFFECTIVITY_VERIFIED_WARN = Please mark the Verified checkbox before processing.
 ENTER_EFFECTIVITY_TEXT_WARN = Please enter effectivity comment before continuing.
 CHECK_PCA_VERIFIED_WARN  = Please mark the Corrective Action Effectivity Verified checkbox before processing.
+
+#caClosure.html
+CHECK_TEAM_RECOGNITION_WARN  = Please mark the Team Recognized checkbox before processing.
 
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
