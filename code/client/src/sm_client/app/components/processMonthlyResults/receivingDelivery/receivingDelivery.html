@@ -1,0 +1,129 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="parentId">
+        <div  class="white-bk">
+            <div class="row">
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.receivingDeliveryGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                </div>
+            </div>
+            <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <div class="row form-inline">
+                <div class="col-md-6 col-sm-6" style="border:2px solid #cecece;">
+                    <b>Date Range Window</b><br/>
+                    <label for="">Allowable Days Early</label>
+                    <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.allowDaysEarly">
+                    <label for="">Allowable Days Late</label>
+                    <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.allowDaysLate">
+                </div> 
+                <div class="col-md-3 col-sm-3">
+                    <br/>
+                    <label for="">Activity</label>
+                    <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.activity">
+                </div>
+            </div>
+            <div class="row form-inline">
+                <div class="col-md-6 col-sm-6" style="border:2px solid #cecece;">
+                    <b>Delivery</b><br/>
+                    <div class="row">
+                        <div class="col-md-2 col-sm-2"></div>
+                        <div class="col-md-2 col-sm-2">
+                            <label for="">Pieces</label> 
+                        </div>
+                        <div class="col-md-2 col-sm-2">
+                            <label for="">Lots</label>
+                        </div>
+                        <div class="col-md-2 col-sm-2"></div>
+                        <div class="col-md-2 col-sm-2">
+                            <label for="">Pieces</label> 
+                        </div>
+                        <div class="col-md-2 col-sm-2">
+                            <label for="">Lots</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 col-sm-2"><label for="">Received</label></div>
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.piecesReceived">
+                        </div>    
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.lotsReceived">
+                        </div>
+                        <div class="col-md-2 col-sm-2"><label for="">% On Time</label></div>
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.pctPiecesOnTime">
+                        </div>    
+                        <div class="col-md-2 col-sm-2">    
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.pctLotsOnTime">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 col-sm-2"><label for="">Early</label></div>
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.piecesEarly">
+                        </div>    
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.lotsEarly">
+                        </div>
+                        <div class="col-md-2 col-sm-2"><label for="">% Early</label></div>
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.pctPiecesEarly">
+                        </div>    
+                        <div class="col-md-2 col-sm-2">    
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.pctLotsEarly">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 col-sm-2"><label for="">Late</label></div>
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.piecesLate">
+                        </div>    
+                        <div class="col-md-2 col-sm-2">    
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.lotsLate">
+                        </div>
+                        <div class="col-md-2 col-sm-2"><label for="">% Late</label></div>
+                        <div class="col-md-2 col-sm-2">
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.pctPiecesLate">
+                        </div>    
+                        <div class="col-md-2 col-sm-2">    
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.pctLotsLate">
+                        </div>
+                    <div class="row">
+                        <div class="col-md-3 col-sm-3"></div>
+                        <div class="col-md-6 col-sm-6">
+                            <label for="">RI Delivery Rating</label>
+                            <input type="text" size="4" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.receivingDeliveryRateData.riDeliveryRating"> 
+                        </div>
+                        <div class="col-md-3 col-sm-3"></div>
+                    </div>
+                    </div>
+                </div> 
+                <div class="col-md-3 col-sm-3"> 
+                    <div style="border:2px solid #cecece;">
+                        <b>Date Type</b><br/>
+                        <div class="radio">
+                            <label><input type="radio" name="dateTypeRadio">Date Scheduled</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label><input type="radio" name="dateTypeRadio">Date Promised</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label><input type="radio" name="dateTypeRadio">Date MRP Needed</label>
+                        </div> 
+                    </div>
+                    <div style="border:2px solid #cecece;">
+                        <b>Date Range</b><br/>
+                        <div class="radio">
+                            <label><input type="radio" name="dateRangeRadio">Window</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label><input type="radio" name="dateRangeRadio">Scale</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
