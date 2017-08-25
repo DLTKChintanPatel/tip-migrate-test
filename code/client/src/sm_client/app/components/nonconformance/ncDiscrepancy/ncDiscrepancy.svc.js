@@ -42,6 +42,10 @@ class ncDiscrepancyService {
         return this.dataService.validatePartNum(request).then(result => result.data);
     }
 
+    validateSerialAllotment(request){
+        return this.dataService.validateSerialAllotment(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {            
@@ -186,6 +190,43 @@ class ncDiscrepancyService {
                 caption: '',
                 visible: false
             }
+        ];
+        return columns;
+    }
+
+     getStandardDispoGridColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.STANDARD_TEXT_CODE
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'shortDesc',
+                caption: lang.STANDARD_TEXT_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'standardDispMtsn',
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'attachmentGrp',
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'standardDispMtsn',
+                visible: false
+            }
+
         ];
         return columns;
     }

@@ -55,47 +55,175 @@
     </div>
 </div>
 
-<!-- Tracebility model -->
-<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- For Serial warning model -->
+<div class="modal" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;text-align:center">
-                <div style="text-align:center">
-                    <div style="float: left">
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial"   ng-change="vm.isTraceByNone = false"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-change="vm.isTraceByNone = false"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone"  ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label> 
-                    </div>  
-                </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessForSerial}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForSerialClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Serial model -->
-<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- For Lot warning model -->
+<div class="modal" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;text-align:center">
-                <div>  
-                    <input type="text" class="form-control" ng-model="vm.defaultLotCode"><label ng-attr-title="{{vm.vari[0].LOT_CODE}}" >{{vm.vari[0].LOT_CODE}}</label> 
-                    <input type="text" class="form-control" ng-model="vm.defaultHeatCode"><label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" >{{vm.vari[0].HEAT_CODE}}</label> 
-                    <input type="text" class="form-control" ng-model="vm.defaultDateCode"><label ng-attr-title="{{vm.vari[0].DATE_CODE}}" >{{vm.vari[0].DATE_CODE}}</label> 
-                </div>
-               <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
-                    </div>
-                </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessForLot}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForLotClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForLotClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Tracebility model -->
+<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 "> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial"  ng-change="vm.traceBySerialClick()"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label> 
+                    </div>
+                    <div class="col-sm-12 "> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-change="vm.traceByLotClick()"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label> 
+                    </div>
+                    <div class="col-sm-12 "> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone"  ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label> 
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE }}" ng-click="vm.clickOkOnTraceModal()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].SAVE }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Trace by Lot model -->
+<div class="modal" id="traceByLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4 col-sm-4"> 
+                        <!-- <div class="row">
+                            <div class="col-sm-12"> -->
+                                <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
+                                <input type="text" class="form-control" ng-model="vm.defaultLotCode">
+                            <!-- </div>
+                        </div> -->
+                    </div>
+                    <div class="col-md-4 col-sm-4"> 
+                        <!-- <div class="row">
+                            <div class="col-sm-12"> -->
+                                <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
+                                <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode">
+                            <!-- </div>
+                        </div> -->
+                    </div>
+                    <div class="col-md-4 col-sm-4"> 
+                        <!-- <div class="row">
+                            <div class="col-sm-12"> -->
+                                <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
+                                <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode">
+                            <!-- </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 20px; margin-bottom: 20px">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-default" ng-click="" ng-attr-title="{{vm.vari[0].DEFAULT_ALL }}"><div class="fixed-length" style="width: 75px;">{{vm.vari[0].DEFAULT_ALL}}</button> 
+                    </div>
+                </div>
+               <div class="row">
+                    <div class="col-sm-12">
+                         <tipgrid gridcontainer="vm.traceByLotGridContainer" gridconfig="vm.traceByLotGridConfig" results="vm.traceByLotGridData" gridcanedit="vm.traceByLotGridCanEdit"></tipgrid> 
+                    </div>
+               </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceByLotOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Trace by Serial model -->
+<div class="modal" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-7 col-sm-7">  
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly> 
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  > 
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label ng-attr-title="{{vm.vari[0].LOT_QTY}}" >{{vm.vari[0].LOT_QTY}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control input-width"  readonly> 
+                            </div>
+                            <div class="col-sm-3">
+                                <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}" >{{vm.vari[0].TOTAL_SNS}}</label> 
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control input-width"  readonly> 
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  > 
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearTraceBySerialFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
+                            </div>
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}" ng-click="vm.generateSerialNums()"><div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div></button>
+                            </div>
+                        </div>
+                   </div>
+                   <div class="col-md-5 col-sm-5">
+                        <tipgrid gridcontainer="vm.traceBySerialGridContainer" gridconfig="vm.traceBySerialGridConfig" results="vm.traceBySerialGridData" gridcanedit="vm.traceBySerialGridCanEdit"></tipgrid> 
+                   </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceBySerialOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+

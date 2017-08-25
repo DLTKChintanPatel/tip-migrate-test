@@ -1182,6 +1182,10 @@ class DataService {
         return this.doPut('nc/getDefectCodeBasedOnDefLocationForNc', params);
     }
 
+    validateSerialAllotment(params){
+        return this.doPut('nc/validateSerialAllotment', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

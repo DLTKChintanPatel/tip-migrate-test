@@ -57,7 +57,8 @@ class NcListController extends NonconformanceController {
             }            
         }
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
+            $log.info('onSelectionChanged', e);  
+            this.domain.clear();
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
