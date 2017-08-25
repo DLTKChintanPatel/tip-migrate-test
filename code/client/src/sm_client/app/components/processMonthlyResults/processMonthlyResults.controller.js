@@ -1,0 +1,179 @@
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../components.controller';
+
+class ProcessMonthlyResultsController extends ComponentController{
+    constructor(name, dataService, processmonthlyresultsdomain, $state, $stateParams, $q, $scope){
+        super(name, dataService, $state, $q, $scope);
+        this.domain = processmonthlyresultsdomain;        
+        this.dataService = dataService; 
+        //TODO : The ratingBySupplier, ratingByPartNumber, and ratingByCommodity fields
+        //should be set based on a radio group selection.  IN the legacy product this
+        //radio group comes up as a separate screen when the Process Monthly Results
+        //menu item is selected.  I brought up the possibility to design of having
+        //the radio group added to the header section of processMonthlyResults.
+        //As of 8/24/2017, a decision has not been made.
+        this.ratingBySupplier = false;
+        this.ratingByPartNumber = false;
+        this.ratingByCommodity = true;
+        this.supplier = "";
+        this.siteCode = "";
+        this.partNumber = "";
+        this.commodityCode = "";
+        this.distributionGroup = "";
+        var currDate = new Date();
+        this.ratingMonth = currDate.getMonth() + 1;  
+        this.ratingYear = currDate.getFullYear();
+        this.fromDate = "";
+        this.toDate = ""; 
+        this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();        
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });          
+                          
+    }
+
+    clickCalculate(){
+        if(this.validateRequestData()){
+            this.fromDate = this.ratingMonth.toString() + "/1/" + this.ratingYear.toString();
+            let tmpMonth = this.ratingMonth + 1;
+            let tmpYear = this.ratingYear + 1;
+            this.toDate = tmpMonth.toString() + "/1/" + tmpYear.toString();
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                businessUnit:  userData.businessUnit,
+                ratingBySupplier: this.ratingBySupplier,
+                ratingByPartNumber: this.ratingByPartNumber,
+                ratingByCommodityCode: this.ratingByCommodity,
+                supplier: this.supplier,
+                siteCode: this.siteCode,
+                partNumber: this.partNumber,
+                commodityCode: this.commodityCode,
+                printGroup: this.distributionGroup,
+                ratingMonth: this.ratingMonth, 
+                ratingYear: this.ratingYear,
+                fromDate: this.fromDate,
+                toDate: this.toDate,
+                processType: "UI",
+                debugMode:  false//boolean
+            } 
+            this.dataService.getProcessMonthlyResultsData(params)
+            .then(data => {
+                $log.info('Received: ', data.data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                }
+                this.receivingDeliveryGridData = data.data.riDeliveries;             
+                $log.info('RESULTS - Receiving Delivery Grid Data: ', this.receivingDeliveryGridData);
+                this.receivingDeliveryRateData = data.data.spRatingResult.riDelivery;
+                $log.info('RESULTS - Receiving Delivery Rate Data: ', this.receivingDeliveryRateData);
+            });
+        }
+    }
+
+    validateRequestData(){
+        let isValid = true;
+        if (!this.yearValidation()){
+            isValid = isValid ? false : isValid;
+            angular.element('#warningMess').modal('show');
+        } else {
+            if (!this.monthValidation()){
+                isValid = isValid ? false : isValid;
+                angular.element('#warningMess').modal('show');
+            }
+        } 
+        if (isValid && this.ratingBySupplier) {
+            if (!this.ratingBySupplierValidation()) {
+                isValid = isValid ? false : isValid;
+                angular.element('#warningMess').modal('show');
+            }
+        }
+        if (isValid && this.ratingByPartNumber) {
+            if (!this.ratingByPartNumberValidation()) {
+                isValid = isValid ? false : isValid;
+                angular.element('#warningMess').modal('show');
+            }
+        }
+        if (isValid && this.ratingByCommodity) {
+            if (!this.ratingByCommodityValidation()) {
+                isValid = isValid ? false : isValid;
+                angular.element('#warningMess').modal('show');
+            }
+        }
+                
+        return isValid;
+    }
+
+    yearValidation(){
+        let isValid = true;
+        if (this.ratingYear == null){
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter a valid year.";              
+        } else {
+            if (this.ratingYear.toString().length < 4) {
+                isValid = isValid ? false : isValid;
+                this.warningMessage = "Please enter a 4 digit year.";
+            } else {
+                var currDate = new Date();
+                if(this.ratingYear > currDate.getFullYear()){
+                    isValid = isValid ? false : isValid;
+                    this.warningMessage = "The year cannot be greater than the current year.";
+                }
+            }
+        }
+        return isValid;        
+    }
+
+    monthValidation(){
+        let isValid = true;
+        if (this.ratingMonth == null){
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter a valid month.";              
+        } else {
+            var currDate = new Date();
+            if(this.ratingYear == currDate.getFullYear() && this.ratingMonth > (currDate.getMonth() + 1)){
+                isValid = isValid ? false : isValid;
+                this.warningMessage = "The month and year combination cannot be greater than the current month and year.";
+            }
+        }
+        
+        return isValid;        
+    }
+
+    ratingBySupplierValidation(){
+        let isValid = true;
+        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0){
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter Supplier or Distribution Group.";
+        }
+
+        return isValid;
+    }
+
+    ratingByPartNumberValidation(){
+        let isValid = true;
+        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.partNumber.length > 0){
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter Supplier, Distribution Group, or Part Number.";
+        }
+
+        return isValid;
+    }
+
+    ratingByCommodityValidation(){
+        let isValid = true;
+        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.commodityCode.length > 0){
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter Supplier, Distribution Group, or Commodity Code.";
+        }
+
+        return isValid;
+    }
+    
+    navigateToReceivingDelivery(params) {
+        this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+    }
+}
+
+export default ProcessMonthlyResultsController;

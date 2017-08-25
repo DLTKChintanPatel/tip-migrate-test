@@ -55,6 +55,7 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            this.navigateBasedOnStatus(e.data, this.fromState);
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
@@ -131,7 +132,7 @@ class SourceListController extends SourceInspectionController {
         }
 
     }
-     populateData(){
+    populateData(){
             this.siConfigData = this.domain.getSiConfig();
             this.poLineReq = this.siConfigData.reqPoLineNumSi;
             let requestData = {
@@ -253,6 +254,37 @@ class SourceListController extends SourceInspectionController {
             this.invalidInput = false;
             this.manufactureReq = false;
             this.requiredInspQty = false;
+    }
+
+     navigateBasedOnStatus(rowData) {
+        var status = rowData.inspStatus.toLowerCase();
+        switch (status) {
+            case 'w':
+                this.navigateToIdentificationTab(rowData);
+                break;
+            case 's':
+                this.navigateToIdentificationTab(rowData);
+                break;
+            case 'c':
+                this.navigateToIdentificationTab(rowData);
+                break;
+            default:
+                $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
+                break;
+        }
+    }
+
+navigateToIdentificationTab(rowData) {
+        var params = {auditDTO: rowData, fromState: this.fromState};
+        $log.info('navigateToAuditIdentification', params);
+        //self.domain.setAuditIdetificationParams(rowData);
+        super.setHeaderInfo(rowData.auditType, rowData.auditStatus, rowData.amSn, this.dataService.getUser().getUserData().businessUnit);
+        this.navigateToIdentification(params);
+        //this.$state.go('app.auditprocess.auditidentification', params);
+    }
+
+    navigateToIdentification(params) {
+        this.$state.go('app.sourceinspection.sourceidentification', params);
     }
 
 }

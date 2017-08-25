@@ -390,7 +390,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.scope.letterHighest = this.getHighestCALine(this.caDomainData.calineCaCo).caLetter;
             this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
         }
-        this.loadUILayout()
+        this.loadUILayout();
         
     }
 

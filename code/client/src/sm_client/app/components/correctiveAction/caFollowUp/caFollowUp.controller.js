@@ -13,7 +13,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caFollowUpService = caFollowUpService;
         this.activate();
         this.initUISortingOptions();
-        this.loadCAFollowUpData();
+        this.bindDataToScreen();
     }
     
     activate() {
@@ -22,6 +22,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.lookUp = {};
         this.caRecord = {};
         this.caDomainData = this.domain.getDomainData();
+        this.caType = this.caDomainData.caTypes;
         this.caPwadmin = this.domain.getCaPwadmin(); 
     }
     
@@ -171,7 +172,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
-                bindValue: "caFlwOk"
+                bindValue: "caFlwOk",
+                ngChangeEventName: "setResetVerified"
             },
         ];
         this.reinspectionResultView = [
@@ -314,7 +316,6 @@ class CaFollowUpController extends CorrectiveActionController {
 
     loadUILayout() {  
         this.defaultUiFields();
-        this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView);            
         let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         if(this.caRecord){
@@ -323,78 +324,70 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.setScreenViewOnly();
             } 
         }
-        this.loadMemoText();
-        this.resetMemoTextFlags();
-        // this.showHideFieldsBasedOnCaType();
-        // this.updateViews();
+        this.showHideFieldsBasedOnCaType();
+        this.updateViews();
     }
 
-    loadCAFollowUpData() {   
-        this.bindDataToScreen();
-                
-    }
-
-     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
+    /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
         this.caRecord = this.caDomainData.caResults? this.caDomainData.caResults : this.caRecord;
-        this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
-        this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
-        this.formatDate();
         this.loadUILayout();
     }
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
-        let caType = this.caIdentificationData.caTypes;
-        if(caType.typeStyle === 'T'){
-            this.lookUpUIElementById["d2ProblemDefined"].isVisible = true;
-        }else{
-            this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
-        }
-        this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;
-        caType.typeStyle === 'T'? this.lookUpUIElementById["descriptionText"].displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById["descriptionText"].displayLabelID = "DISCREPANCY_DESCRIPTION";
+        this.caType.typeStyle === 'T'? this.lookUpUIElementById["effectivenessText"].displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById["effectivenessText"].displayLabelID = "EFFECTIVENESS_COMMENTS";
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.caRecordOrig = jQuery.extend(true, {}, this.caRecord);
+        this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
+        this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
+        this.formatDate();
+        this.loadMemoText();
+        this.resetMemoTextFlags();
+        this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView);             
     }
 
     saveData() {
         // if(this.validateRequiredField()){
-        //     this.caRecord.caSupplier = this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier;
-        //     this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
-        //     this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caDomainData.caTypes.type;
-        //     this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caDomainData.caTypes.typeRev;
-        //     let coRecordParams = angular.copy(this.caRecord);
-        //     if(coRecordParams.dateIdentified){
-        //         coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
-        //     }else{
-        //         coRecordParams.dateIdentified = $('#dateIdentified').val()? $('#dateIdentified').val() : null;
-        //     }
-        //     coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
-        //     coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
-        //     coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
-        //     coRecordParams.loginId = this.userData.loginId;
-        //     coRecordParams.isCaCreating = coRecordParams.casn? false : true;
-        //     coRecordParams.isCaUpdating = coRecordParams.isCaCreating? false : true;
-        //     this.caFollowUpService.saveCaIdentification(coRecordParams)
-        //         .then(data => {
-        //             $log.info('Received: ', data);
-        //             let message = data.message;
-        //             if (message) {
-        //                 if (message.indexOf("exception") >= 0) {
-        //                     this.warningMessage = message;
-        //                 } else {
-        //                     this.warningMessage = this.vari[0][message];
-        //                 }
-        //                 angular.element('#warningMess').modal('show');
-        //             } else {
-        //                 this.caRecord = this.caDomainData.caResults = angular.copy(data.caRecord);
-        //                 this.formatDate();
-        //                 this.eraseRedBorders();
-        //                 this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-        //                 // this.domain.setCAList(this.caListGridData);
-        //             }
-        //         });
+            
+            let coRecordParams = angular.copy(this.caRecord);
+            coRecordParams.caFlwActionDue = coRecordParams.caFlwActionDue? this.dateToFrmtDate(coRecordParams.caFlwActionDue) : $('#caFlwActionDue').val()? $('#caFlwActionDue').val() : null;
+            coRecordParams.caDateEff = coRecordParams.caDateEff? this.dateToFrmtDate(coRecordParams.caDateEff) : $('#caDateEff').val()? $('#caDateEff').val() : null;
+            coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
+            coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
+            coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
+            coRecordParams.loginId = this.userData.loginId;
+            coRecordParams.isCaCreating = false;
+            coRecordParams.isCaUpdating = true;
+            return this.caFollowUpService.saveCaRecord(coRecordParams)
+                .then(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.caRecord = this.caDomainData.caResults = angular.copy(data.caRecord);
+                        this.updateViews();
+                        // this.eraseRedBorders();
+                        // this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.CADrawerView);            
+                        // this.domain.setCAList(this.caListGridData);
+                    }
+                });
         // }else{
         //     this.drawRedBorders();
         // }
+    }
+
+    clickCancel() {
+        this.caRecord = this.caDomainData.caResults = angular.copy(this.caRecordOrig);
+        this.updateViews();
     }
 
     /**Set scrren in view only mode */
@@ -542,30 +535,25 @@ class CaFollowUpController extends CorrectiveActionController {
     //     });
     // }
 
-    // processToWCA(){
-    //     let params = {
-    //         nextState: 'WCA',
-    //         currentState: this.caRecord.caStatus,
-    //         casn: this.caRecord.casn,
-    //         businessUnit: this.userData.businessUnit,   
-    //         loginid: this.userData.loginId
-    //     }
-    //     this.processCa(params).then(data => {
-    //             let message = data.message;
-    //             if (message) {
-    //                 if (message.indexOf("exception") >= 0) {
-    //                     this.warningMessage = message;
-    //                 } else {
-    //                     this.warningMessage = this.vari[0][message];
-    //                 }
-    //                 angular.element('#warningMess').modal('show');
-    //             } else {
-    //                 this.caDomainData.caResults = data.caRecord;
-    //                 this.caDomainData.calineCaCo = data.calineCaCo;
-    //                 this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
-    //             }    
-    //     }); 
-    // }
+    processToWCL(){
+        let params = {
+            nextState: 'WCL',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginid: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message && data.messageType === 'ERROR') {
+                    this.warningMessage = this.getMessageOrException(message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caDomainData.caResults = data.caRecord;
+                    this.$state.go('app.correctiveaction.caclosure', {});
+                }    
+        }); 
+    }
 
     loadMemoText(){
         let followupMemoReqDto = {
@@ -609,6 +597,12 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caRecord.isEffectAttachmentRevised = 'T';
     }
 
+    setResetVerified() {
+        let today = new Date();
+        this.caRecord.caFlwOk === 'T'? this.caRecord.caFlwDate = this.dateToFrmtDate(today) : this.caRecord.caFlwDate = null;
+        this.caRecord.caFlwOk === 'T'? this.caRecord.caFlwWho = this.userData.loginId : this.caRecord.caFlwWho = null;
+    }
+
     setResetPca() {
         let today = new Date();
         this.caRecord.pcaEffectivityVerified === 'T'? this.caRecord.datePcaVerified = this.dateToFrmtDate(today) : this.caRecord.datePcaVerified = null;
@@ -636,43 +630,34 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caRecord.isEffectAttachmentRevised = 'F';
     }
 
-    setScreenViewOnly() {
-        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    process() {
+        if(this.validateCaFlw()){
+            this.saveData().then(data => {
+                this.processToWCL();
+            });
+        }
     }
 
-    // process() {
-    //     if(this.validateCaLines()){
-    //         this.processToWCA();
-    //     }
-    // }
-
-    // validateCaLines() {
-    //     this.warningMessage = '';
-    //     let caType = this.caIdentificationData.caTypes;
-    //     if(caType.typeStyle === 'T'){
-    //         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
-    //             if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
-    //                 this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
-    //             }
-    //             if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
-    //                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
-    //             }
-    //             if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
-    //                 this.warningMessage = this.vari[0].WARN_ERA_IMPLEMENTED;
-    //             }
-    //             if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
-    //                 this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
-    //             }
-    //         }
-    //     }
-    //     if(this.warningMessage){
-    //         angular.element('#warningMess').modal('show');
-    //         return false;
-    //     }
-    //     return true;
-    // }
-    
+    validateCaFlw() {
+        this.warningMessage = '';
+        if(this.caRecord.caFlwOk === 'F'){
+            this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
+        }
+        if(this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T'){
+            this.warningMessage = this.vari[0].CHECK_EFFECTIVITY_VERIFIED_WARN;
+        }
+        if(this.caRecord.pcaEffectivityVerified === 'F' && this.caType.typeStyle === 'T' && this.caType.effectiveness === 'T'){
+            this.warningMessage = this.vari[0].CHECK_PCA_VERIFIED_WARN;
+        }
+        if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T'){
+            this.warningMessage = this.vari[0].ENTER_EFFECTIVITY_TEXT_WARN;
+        }
+        if(this.warningMessage){
+            angular.element('#warningMess').modal('show');
+            return false;
+        }
+        return true;
+    }
 }
 
 export default CaFollowUpController;

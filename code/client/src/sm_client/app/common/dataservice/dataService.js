@@ -1098,6 +1098,10 @@ class DataService {
         return this.doPut('ca/saveCauseCorrectiveAction', params);
     }
 
+    saveCaClosure(params) {
+        return this.doPut('ca/saveClosure', params);
+    }
+
     validatePO(params){
         return this.doPut('ca/validateAndGetPart', params);
     }
@@ -1205,6 +1209,10 @@ class DataService {
 
     getSIConfig(params){
          return this.doPut('/si/createBegin', params);
+    }
+
+    getProcessMonthlyResultsData(params){
+        return this.doPut('SupplierPerformance/calculateSupplierRating', params)
     }
 
     static factory($q, $http, restService) {
