@@ -181,6 +181,9 @@ public class Correct  implements java.io.Serializable {
      private String caDocumentPriority;
      private String salesOrderNumber;
      private String salesOrderLineNumber;
+     //These is not database field
+     private String partDescription;
+     private String mslLevel;
 
     public Correct() {
     }
@@ -1158,9 +1161,21 @@ public class Correct  implements java.io.Serializable {
         this.salesOrderLineNumber = salesOrderLineNumber;
     }
 
+    public String getPartDescription() {
+        return partDescription;
+    }
 
+    public void setPartDescription(String partDescription) {
+        this.partDescription = partDescription;
+    }
 
+    public String getMslLevel() {
+        return mslLevel;
+    }
 
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
+    }
 }
 
 

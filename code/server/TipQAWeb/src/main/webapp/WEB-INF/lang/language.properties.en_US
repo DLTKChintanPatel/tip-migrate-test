@@ -597,6 +597,8 @@ TYPE_STYLE = Type Style
 
 #caIdentification.html
 PART_NOT_FOUND = PO number and PO line combination is invalid.
+CA_MODEL_NUMBER = End Use Part/Model Number
+MOISTURE_SENSITIVITY = Moisture Sensitivity
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action. 
