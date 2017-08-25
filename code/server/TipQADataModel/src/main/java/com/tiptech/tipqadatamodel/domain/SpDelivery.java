@@ -26,16 +26,6 @@ public class SpDelivery {
     private BigDecimal resultLate = BigDecimal.ZERO;
     private BigDecimal resultOnTime = BigDecimal.ZERO;
 
-//    public SpDelivery() {
-//
-//    }
-//
-//    public SpDelivery(BigDecimal qtyTotal, BigDecimal qtyEarly, BigDecimal qtyLate) {
-//        this.qtyTotal = qtyTotal;
-//        this.qtyEarly = qtyEarly;
-//        this.qtyLate = qtyLate;
-//    }
-
     
     public BigDecimal getQtyTotal() {
         return qtyTotal;

@@ -487,6 +487,7 @@ DELIEVERY_WINDOW = Delivery Window
 ALLOWABLE_DAYS_EARLY = Allowable days Early
 ALLOWABLE_LATE = Allowable Late
 DAYS_EARLY_LATE = Days(Early/Late)
+ENTER_PURCHASE_SEP_SEMI_S_O = Enter Purchase Types separated with semicolon e.g. S;O
 
 
 #SRCAT NC screen
@@ -596,6 +597,8 @@ TYPE_STYLE = Type Style
 
 #caIdentification.html
 PART_NOT_FOUND = PO number and PO line combination is invalid.
+CA_MODEL_NUMBER = End Use Part/Model Number
+MOISTURE_SENSITIVITY = Moisture Sensitivity
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action. 
@@ -614,6 +617,16 @@ CORRECT_OR_PREVENT = C/P
 DAYS_REQUIRED = Days Required
 CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
 RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID = This task plan can be completed by only assigned to login id/approval group.
+COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed before processing can occur. 
+
+#caFollowUp.html
+CHECK_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
+CHECK_EFFECTIVITY_VERIFIED_WARN = Please mark the Verified checkbox before processing.
+ENTER_EFFECTIVITY_TEXT_WARN = Please enter effectivity comment before continuing.
+CHECK_PCA_VERIFIED_WARN  = Please mark the Corrective Action Effectivity Verified checkbox before processing.
+
+#caClosure.html
+CHECK_TEAM_RECOGNITION_WARN  = Please mark the Team Recognized checkbox before processing.
 
 CORRECTIVE_ACTION = Corrective Action
 CA_NUMBER = CA Number
@@ -705,9 +718,10 @@ PCA_EFFECTIVITY_VERIFIED = PCA Effectivity Verified
 DATE_EFFECTIVITY_VERIFIED = Date Effectivity Verified
 EFFECTIVENESS_VERIFIED_BY = Effectiveness Verified By
 EFFECTIVENESS_COMMENTS = Effectiveness Comments
+D7_EFFECTIVENESS_COMMENTS = D7 Effectiveness Comments
 EFFECTIVITY = Effectivity
 D6_PERMANENT_CORRECTIVE_ACTION_EFFECTIVITY = D6 Permanent Corrective Action Effectivity
-D7_EFFECTIVENESS = D7 Effectiveness
+EFFECTIVENESS = Effectiveness
 TEAM_RECOGNIZED = Team Recognized
 DATE_RECOGNITION_COMPLETE = Date Recognition Completed
 RECOGNITION_PERFORMED_BY = Recognition Performed By
@@ -742,6 +756,17 @@ DATE_INSP_STARTED = Date Inspection Started
 DATE_MRP_NEEDED = Date MRP Needed
 QUANTITY_SCRAPPED = Quantity Scrapped
 CREATE_SOURCE_INSP = Create Source Inspection
+ENTER_VALID_PO_POLINE = Please enter valid PO and PO Line Number
+INSPQTY = Insprection Quantity
+INSPQTY_NOT_GT = Insprection Quantity must not be greater than
+QTY_NOT_AVAILABLE_FOR_INSP = Quantity is not availabe for Insprection
+INSP_QTY_REQ = Insprection Quantity is required
+MANUFACTURER = Manufacturer
+MANUFACTURER_REQ = Manufacturer is required
+SERIALIZED_REC = Serialized Receipt
+ASSI_INT_CONT = Assign to Internal Contact
+CREATE_SI = Create SI
+CANCLE = Cancle
 
 #NC
 MOSITURE = Moisture Sensitivity
@@ -786,3 +811,13 @@ ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code tacebility
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
 NCNUMBER = NC Number
+#SRProcessMonthlyResults
+PROCESS_MONTHLY_RESULTS = Process Monthly Results
+RECEIVING_DELIVERY = Receiving Delivery
+RECEIVING_QUALITY = Receiving Quality
+PO_DELIVERY = PO Delivery
+ONE_MONTH = 1 Month
+THREE_MONTH = 3 Month
+SIX_MONTH = 6 Month
+TWELVE_MONTH = 12 Month
+

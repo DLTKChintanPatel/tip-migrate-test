@@ -149,4 +149,30 @@ public class BusinessUnitDAO extends BaseDAO {
         return response;
         
     }
+    
+    //If businessUnit is standalone or Local Business Unit, it returns back the same businessUnit
+    //If businessUnit is MBU, it returns all the childrens of the MBU and not the MBU.
+    public List<String> getChildBusinessUnits(String businessUnit) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        String selectSql = "select BUSINESS_UNIT from G_BUSINESS_UNIT ";
+        String whereSql = "where (R_STATUS = 'A') ";
+
+        sql.append(selectSql);
+        sql.append(whereSql);
+        sql.append("  and (BUSINESS_UNIT = :businessUnit) ");
+        sql.append("  and ((PARENT_BU is null) or (PARENT_BU = '') or (PARENT_BU <> BUSINESS_UNIT)) ");
+        sql.append("union ");
+        sql.append(selectSql);
+        sql.append(whereSql);
+        sql.append("  and (PARENT_BU = :businessUnit) ");
+        sql.append("  and (BUSINESS_UNIT <> PARENT_BU) ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        List<String> response = query.list();
+        return response;
+    }
+    
 }
+

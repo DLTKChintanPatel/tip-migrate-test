@@ -14,7 +14,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: RIQuality
-public class SpRIQuality {
+public class SpRIQuality extends SpRIRate {
     
     final static Logger logger = LogManager.getLogger(SpRIQuality.class);
     

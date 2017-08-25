@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,14 +43,18 @@ public class SupplierPerformanceController {
      */
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRating", method = RequestMethod.PUT)
     public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req){
+        SupplierPerformanceResponseDTO response;
         try {
-            return supplierPerformanceService.calculateSupplierRating(req);
+            response = supplierPerformanceService.calculateSupplierRating(req);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("Supplier Performance Results");
+            return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             //List<SupplierRIDeliveryResponseDTO> response = new ArrayList();
             //response.add(new SupplierRIDeliveryResponseDTO());
             //response.get(0).setMessage("Service failed due to unexpected exception.");
-            SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
+            response = new SupplierPerformanceResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
