@@ -28,28 +28,28 @@
         <tipadminuidrawer  sortable-obptions="vm.sortableOptionsCADrawer" elements-array="vm.CADrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.generalView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsResponseActionView" ng-model="vm.responseActionView" ng-show="vm.caIdentificationData.caTypes.emergencyResponse == 'T'" >
              <b><span ng-show="vm.caIdentificationData.caTypes.typeStyle === 'T'">D0 </span>{{vm.vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.responseActionView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.responseActionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContainmentActionView" ng-model="vm.containmentActionView" ng-show="vm.caIdentificationData.caTypes.containment == 'T'">
             <b><span ng-show="vm.caIdentificationData.caTypes.typeStyle === 'T'">D3 </span>{{vm.vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.containmentActionView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.containmentActionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView" ng-show="vm.caIdentificationData.caTypes.useRiskAssessment == 'T'">
             <b>{{vm.vari[0].RISK_ASSESSMENT}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.riskAssessmentView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.riskAssessmentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
