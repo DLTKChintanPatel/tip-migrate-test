@@ -12,78 +12,88 @@ import java.math.BigDecimal;
  *
  * @author mob
  */
-public class SrVendorRateExtn implements java.io.Serializable {
-    private long srVendorRateExtnPk;
-    private long srVendorRatePk;
-    private String riActivity;
-    private String poActivity;
-    private String ncActivity;
+public class SrVendorRateQm implements java.io.Serializable {
+    private String ratingType;
+    private String VNumber;
+    private String siteCode;
+    private String partNumber;
+    private String commRef;
+    private long RYr;
+    private long RMnt;
+    private String businessUnit;
     private BigDecimal ncOverall;
     private BigDecimal poOverall;
     private BigDecimal qmiOverall;
     private BigDecimal dpmoOverall;
+    private BigDecimal dpmoPercent;
     private BigDecimal delivery1Month;
     private BigDecimal delivery3Month;
     private BigDecimal delivery6Month;
     private BigDecimal delivery12Month;
+    private long rateFk;
 
-    public SrVendorRateExtn() {
+    public String getRatingType() {
+        return ratingType;
     }
 
-    public SrVendorRateExtn(long srVendorRateExtnPk, long srVendorRatePk, String riActivity, String poActivity, String ncActivity, BigDecimal ncQty, BigDecimal ncQtyPcs, BigDecimal ncOverall, BigDecimal poOverall, BigDecimal qmiOverall, BigDecimal dpmoOverall, BigDecimal delivery1Month, BigDecimal delivery3Month, BigDecimal delivery6Month, BigDecimal delivery12Month) {
-        this.srVendorRateExtnPk = srVendorRateExtnPk;
-        this.srVendorRatePk = srVendorRatePk;
-        this.riActivity = riActivity;
-        this.poActivity = poActivity;
-        this.ncActivity = ncActivity;
-        this.ncOverall = ncOverall;
-        this.poOverall = poOverall;
-        this.qmiOverall = qmiOverall;
-        this.dpmoOverall = dpmoOverall;
-        this.delivery1Month = delivery1Month;
-        this.delivery3Month = delivery3Month;
-        this.delivery6Month = delivery6Month;
-        this.delivery12Month = delivery12Month;
+    public void setRatingType(String ratingType) {
+        this.ratingType = ratingType;
     }
 
-    public long getSrVendorRateExtnPk() {
-        return srVendorRateExtnPk;
+    public String getVNumber() {
+        return VNumber;
     }
 
-    public void setSrVendorRateExtnPk(long srVendorRateExtnPk) {
-        this.srVendorRateExtnPk = srVendorRateExtnPk;
+    public void setVNumber(String VNumber) {
+        this.VNumber = VNumber;
     }
 
-    public long getSrVendorRatePk() {
-        return srVendorRatePk;
+    public String getSiteCode() {
+        return siteCode;
     }
 
-    public void setSrVendorRatePk(long srVendorRatePk) {
-        this.srVendorRatePk = srVendorRatePk;
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 
-    public String getRiActivity() {
-        return riActivity;
+    public String getPartNumber() {
+        return partNumber;
     }
 
-    public void setRiActivity(String riActivity) {
-        this.riActivity = riActivity;
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 
-    public String getPoActivity() {
-        return poActivity;
+    public String getCommRef() {
+        return commRef;
     }
 
-    public void setPoActivity(String poActivity) {
-        this.poActivity = poActivity;
+    public void setCommRef(String commRef) {
+        this.commRef = commRef;
     }
 
-    public String getNcActivity() {
-        return ncActivity;
+    public long getRYr() {
+        return RYr;
     }
 
-    public void setNcActivity(String ncActivity) {
-        this.ncActivity = ncActivity;
+    public void setRYr(long RYr) {
+        this.RYr = RYr;
+    }
+
+    public long getRMnt() {
+        return RMnt;
+    }
+
+    public void setRMnt(long RMnt) {
+        this.RMnt = RMnt;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public BigDecimal getNcOverall() {
@@ -118,6 +128,15 @@ public class SrVendorRateExtn implements java.io.Serializable {
         this.dpmoOverall = dpmoOverall;
     }
 
+
+    public BigDecimal getDpmoPercent() {
+        return dpmoPercent;
+    }
+
+    public void setDpmoPercent(BigDecimal dpmoPercent) {
+        this.dpmoPercent = dpmoPercent;
+    }
+
     public BigDecimal getDelivery1Month() {
         return delivery1Month;
     }
@@ -149,5 +168,15 @@ public class SrVendorRateExtn implements java.io.Serializable {
     public void setDelivery12Month(BigDecimal delivery12Month) {
         this.delivery12Month = delivery12Month;
     }
-    
+
+    public long getRateFk() {
+        return rateFk;
+    }
+
+    public void setRateFk(long rateFk) {
+        this.rateFk = rateFk;
+    }
+
+
+
 }

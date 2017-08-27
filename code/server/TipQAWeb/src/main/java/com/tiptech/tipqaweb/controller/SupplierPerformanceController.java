@@ -7,7 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import java.util.ArrayList;
@@ -33,8 +33,8 @@ public class SupplierPerformanceController {
     SupplierPerformanceService supplierPerformanceService;
     
     /** @TODO Need to return a list or an array of multiple DTOs-
-     * SupplierRIDeliveryResponseDTO, 
-     * SupplierRIQualityResponseDTO,
+     * SupplierRIDelivery, 
+     * SupplierRIQuality,
      * SupplierPODeliveryResponseDTO, 
      * SupplierNonConformanceResponseDTO, 
      * SupplierCorrectiveActionResponseDTO,
@@ -51,8 +51,8 @@ public class SupplierPerformanceController {
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            //List<SupplierRIDeliveryResponseDTO> response = new ArrayList();
-            //response.add(new SupplierRIDeliveryResponseDTO());
+            //List<SupplierRIDelivery> response = new ArrayList();
+            //response.add(new SupplierRIDelivery());
             //response.get(0).setMessage("Service failed due to unexpected exception.");
             response = new SupplierPerformanceResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");

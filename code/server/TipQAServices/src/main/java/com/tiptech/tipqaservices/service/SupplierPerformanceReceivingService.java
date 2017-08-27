@@ -21,9 +21,9 @@ import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateExtn;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
@@ -70,11 +70,11 @@ public class SupplierPerformanceReceivingService {
     @Autowired
     SrSetupDAO srSetupDao;
     
-    public List<SupplierRIDeliveryResponseDTO> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, 
+    public List<SupplierRIDelivery> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {
         
-        List<SupplierRIDeliveryResponseDTO> resultList = supplierPerformanceReceivingDAO.getSupplierRIDeliveryRecords(
+        List<SupplierRIDelivery> resultList = supplierPerformanceReceivingDAO.getSupplierRIDeliveryRecords(
              request, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList);
         
         return resultList;
@@ -131,14 +131,14 @@ public class SupplierPerformanceReceivingService {
     }
     
     private void calculateRIDeliveryResult(SrSetup srSetup, SpRIDelivery riDeliveryRating, 
-            List<SrDelivery> srDeliveryList, List<SupplierRIDeliveryResponseDTO> riDeliveryList) {
+            List<SrDelivery> srDeliveryList, List<SupplierRIDelivery> riDeliveryList) {
         
         SpDelivery deliveryPieces = riDeliveryRating.getDeliveryPieces();
         SpDelivery deliveryLots = riDeliveryRating.getDeliveryLots();
 
-        //Pieces Qty Total = Sum of srLotQty in riDeliveryList (List<SupplierRIDeliveryResponseDTO>)
+        //Pieces Qty Total = Sum of srLotQty in riDeliveryList (List<SupplierRIDelivery>)
         deliveryPieces.setQtyTotal(riDeliveryList.stream()
-                                    .map(SupplierRIDeliveryResponseDTO::getSrLotQty)
+                                    .map(SupplierRIDelivery::getSrLotQty)
                                     .reduce(BigDecimal.ZERO, BigDecimal::add));
         
         //Pieces Qty Early = Sum of qtyEarly in srDeliveryList (List<SrDelivery>)
@@ -155,7 +155,7 @@ public class SupplierPerformanceReceivingService {
         deliveryPieces.calculateLate();
         deliveryPieces.calculateOnTime();
 
-        //Lots Qty Total = size of riDeliveryList (List<SupplierRIDeliveryResponseDTO>)
+        //Lots Qty Total = size of riDeliveryList (List<SupplierRIDelivery>)
         deliveryLots.setQtyTotal(new BigDecimal(riDeliveryList.stream().count()));
         
         //Lots Qty Early = Sum of lotEarly in srDeliveryList (List<SrDelivery>)
@@ -185,7 +185,7 @@ public class SupplierPerformanceReceivingService {
 
     public Boolean isRIActivityDormant(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, Boolean bySiteCode, 
-            EnumTypes.ACTIVITY_TYPE activityType) {
+            EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {
         
         Boolean result = false;
         
@@ -234,7 +234,7 @@ public class SupplierPerformanceReceivingService {
         return result;
     }
     
-    public List<SupplierRIDeliveryResponseDTO> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    public List<SupplierRIDelivery> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, 
             List<String> businessUnitMBUList,Date startDateOfMonth, Date endDateOfMonth) throws Exception {
@@ -246,13 +246,13 @@ public class SupplierPerformanceReceivingService {
 
         List<SrDelScale> delScales = srSetupDao.getRecDeliveryScale(srSetup.getSrCategory(), request.getBusinessUnit());
                     
-        List<SupplierRIDeliveryResponseDTO> resultList = getSupplierRIDeliveryRecords(request, 
+        List<SupplierRIDelivery> resultList = getSupplierRIDeliveryRecords(request, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         String prevReceiverNum = "";
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
 
-            for (SupplierRIDeliveryResponseDTO dto : resultList) {
+            for (SupplierRIDelivery dto : resultList) {
                 SrDelivery delivery = new SrDelivery();
                 
                 if (!prevReceiverNum.equals(dto.getReceiverNum())) {
@@ -336,25 +336,25 @@ public class SupplierPerformanceReceivingService {
         }    
 
         if (resultList.size() > 0) {
-            riDeliveryRating.setActivity(EnumTypes.ACTIVITY_TYPE.RECEIVE);
+            riDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
         }
-        else if (isRIActivityDormant(calcType, request, srSetup, false, EnumTypes.ACTIVITY_TYPE.RECEIVE)) {
-            riDeliveryRating.setActivity(EnumTypes.ACTIVITY_TYPE.RECEIVE);
+        else if (isRIActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
+            riDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
         }
         else {
-            riDeliveryRating.setActivity(EnumTypes.ACTIVITY_TYPE.NONE);
+            riDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
         }
             
         return resultList;
     }
 
-    public List<SupplierRIDeliveryResponseDTO> executeRIDeliveryRating(SupplierPerformanceRequestDTO request, 
+    public List<SupplierRIDelivery> executeRIDeliveryRating(SupplierPerformanceRequestDTO request, 
             SrSetup srSetup, SpSupplierSearch spSupplierSearch, SpRatingResult spSupplierRatingResult, 
             List<SrDelivery> srDeliveries, List<GVendorSites> supplierSites,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
                 
-        List<SupplierRIDeliveryResponseDTO> riDeliveries = calculateReceivingDelivery(
+        List<SupplierRIDelivery> riDeliveries = calculateReceivingDelivery(
                 spSupplierSearch.getCalcType(), request, srSetup, spSupplierRatingResult, 
                 srDeliveries, childBusinessUnitList, businessUnitMBUList,
                 startDateOfMonth, endDateOfMonth);
@@ -364,26 +364,26 @@ public class SupplierPerformanceReceivingService {
     
     public SpRatingResult executeRISiteDeliveryRating (
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpSupplierSearch spSupplierSearch, 
-            List<SupplierRIDeliveryResponseDTO> riDeliveries, List<SrDelivery> srDeliveries, 
+            List<SupplierRIDelivery> riDeliveries, List<SrDelivery> srDeliveries, 
             String supplierSite) throws Exception {
         
             SpRatingResult spSiteRatingResult = new SpRatingResult();
             SpRIDelivery riSiteDeliveryRating = spSiteRatingResult.getRiDelivery();
             //Resuse the riDeliveries from the parent and filter for each supplier site
-            List<SupplierRIDeliveryResponseDTO> riSiteDeliveries = riDeliveries.stream().filter(del ->
+            List<SupplierRIDelivery> riSiteDeliveries = riDeliveries.stream().filter(del ->
                                     del.getSiteCode().equals(supplierSite))
                                     .collect(Collectors.toList());
             if ((!isNull(riSiteDeliveries)) && (riSiteDeliveries.size() > 0)) {
                 calculateRIDeliveryResult(srSetup, riSiteDeliveryRating, srDeliveries, riSiteDeliveries);
 
                 if (riSiteDeliveries.size() > 0) {
-                    riSiteDeliveryRating.setActivity(EnumTypes.ACTIVITY_TYPE.RECEIVE);
+                    riSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
                 }
-                else if (isRIActivityDormant(spSupplierSearch.getCalcType(), request, srSetup, true, EnumTypes.ACTIVITY_TYPE.RECEIVE)) {
-                    riSiteDeliveryRating.setActivity(EnumTypes.ACTIVITY_TYPE.DORMANT);
+                else if (isRIActivityDormant(spSupplierSearch.getCalcType(), request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
+                    riSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
                 }
                 else {
-                    riSiteDeliveryRating.setActivity(EnumTypes.ACTIVITY_TYPE.NONE);
+                    riSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
                 }
             }
         

@@ -5,7 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dao.SupplierRIQualityResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
+import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import java.util.List;
 
@@ -15,8 +16,8 @@ import java.util.List;
  */
 public class SupplierPerformanceResponseDTO extends BaseDTO {
     private SpRatingResult spRatingResult;
-    private List<SupplierRIDeliveryResponseDTO> riDeliveries;
-    private List<SupplierRIQualityResponseDTO> riQualities;
+    private List<SupplierRIDelivery> riDeliveries;
+    private List<SupplierRIQuality> riQualities;
 
 
     public SpRatingResult getSpRatingResult() {
@@ -27,19 +28,19 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
         this.spRatingResult = spRatingResult;
     }
 
-    public List<SupplierRIDeliveryResponseDTO> getRiDeliveries() {
+    public List<SupplierRIDelivery> getRiDeliveries() {
         return riDeliveries;
     }
 
-    public void setRiDeliveries(List<SupplierRIDeliveryResponseDTO> riDeliveries) {
+    public void setRiDeliveries(List<SupplierRIDelivery> riDeliveries) {
         this.riDeliveries = riDeliveries;
     }
 
-    public List<SupplierRIQualityResponseDTO> getRiQualities() {
+    public List<SupplierRIQuality> getRiQualities() {
         return riQualities;
     }
 
-    public void setRiQualities(List<SupplierRIQualityResponseDTO> riQualities) {
+    public void setRiQualities(List<SupplierRIQuality> riQualities) {
         this.riQualities = riQualities;
     }
 

@@ -3,23 +3,25 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dao;
+package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  *
  * @author mob
  */
-public class SupplierRIQualityResponseDTO extends BaseDTO {
+public class SupplierRIQuality {
+    
+    final static Logger logger = LogManager.getLogger(SupplierRIQuality.class);
     
     private String businessUnit;
     private String receiverNum;
@@ -41,9 +43,11 @@ public class SupplierRIQualityResponseDTO extends BaseDTO {
     private BigDecimal qtyRejected;
     private BigDecimal qtyScrap;
     private BigDecimal lotQty;
+    private BigDecimal receiverOpportunityCount;
+    private BigDecimal defectQty = BigDecimal.ZERO;
+
     
-    
-    public SupplierRIQualityResponseDTO(Object[] queryResult) {
+    public SupplierRIQuality(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
         this.receiverNum = (String)queryResult[1];
         this.supplier = (String)queryResult[2];
@@ -61,6 +65,8 @@ public class SupplierRIQualityResponseDTO extends BaseDTO {
         this.qtyRejected = (BigDecimal)queryResult[11];
         this.qtyScrap = (BigDecimal)queryResult[12];
         this.lotQty = (BigDecimal)queryResult[13];
+        this.receiverOpportunityCount = (BigDecimal)queryResult[14];
+        this.defectQty = (BigDecimal)queryResult[15];
     }
     
     
@@ -137,11 +143,11 @@ public class SupplierRIQualityResponseDTO extends BaseDTO {
         this.dateCompleted = dateCompleted;
     }
 
-    public Date getDateOrgPromised() {
+    public Date getDueDate() {
         return dueDate;
     }
 
-    public void setDateOrgPromised(Date dueDate) {
+    public void setDueDate(Date dueDate) {
         this.dueDate = dueDate;
     }
 
@@ -177,4 +183,69 @@ public class SupplierRIQualityResponseDTO extends BaseDTO {
         this.lotQty = lotQty;
     }
 
+    public BigDecimal getReceiverOpportunityCount() {
+        return receiverOpportunityCount;
+    }
+
+    public void setReceiverOpportunityCount(BigDecimal receiverOpportunityCount) {
+        this.receiverOpportunityCount = receiverOpportunityCount;
+    }
+
+    public BigDecimal getDefectQty() {
+        return defectQty;
+    }
+
+    public void setDefectQty(BigDecimal defectQty) {
+        this.defectQty = defectQty;
+    }
+    
+    /* formula: result = (DefectQty * 1 million) / (LotQty * OpportunityCount) */
+    public BigDecimal getDPMO() {
+        BigDecimal result = BigDecimal.ZERO;
+        
+        try {
+            if ((!isNull(defectQty)) && (defectQty.compareTo(result) > 0) && (lotQty.compareTo(result) > 0) && (receiverOpportunityCount.compareTo(result) > 0)) {
+                result = (defectQty.multiply(BigDecimal.valueOf(1e6))).divide(lotQty.multiply(receiverOpportunityCount));
+            }
+        }    
+        catch (ArithmeticException e) {
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance Quality DPMO");
+        }
+
+        return result;
+    }
+
+    /* formula: result = (DefectQty / (LotQty * OpportunityCount)) * 100 */
+    public BigDecimal getDPMOPercent() {
+        BigDecimal result = BigDecimal.ZERO;
+        
+        try {
+            if ((!isNull(defectQty)) && (defectQty.compareTo(result) > 0) && (lotQty.compareTo(result) > 0) && (receiverOpportunityCount.compareTo(result) > 0)) {
+                result = (defectQty.divide(lotQty.multiply(receiverOpportunityCount))).multiply(BigDecimal.valueOf(100L));
+            }
+        }
+        catch (ArithmeticException e) {
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance Quality DPMOPercent");
+        }
+        
+        return result;
+    }
+    
+    /* formula: result = 100 - DPMOPercent */
+    public BigDecimal getDPMOYield() {
+        BigDecimal result = BigDecimal.ZERO;
+        
+        try {
+            result = (new BigDecimal(100L)).subtract(getDPMOPercent());
+        }
+        catch (ArithmeticException e) {
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance Quality DPMOYield");
+        }
+       
+        return result;
+    }
+    
 }

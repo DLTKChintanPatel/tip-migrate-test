@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -48,17 +49,23 @@ public class SpQuality {
         this.result = result;
     }
 
+    /* formula: result = ((qtyAccepted / (qtyAccepted + qtyRejected)) * 100); */
     public static BigDecimal calculate(BigDecimal qtyAccepted, BigDecimal qtyRejected) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            BigDecimal tmpQty = qtyAccepted.add(qtyRejected);
-            if ((qtyAccepted.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
-                //result = ((qtyAccepted / (qtyAccepted + qtyRejected)) * 100);
-                result = (qtyAccepted.divide(tmpQty)).multiply(BigDecimal.valueOf(100L));
+            if (!isNull(qtyAccepted)) {
+                BigDecimal tmpQty = qtyAccepted;
+                if (!isNull(qtyRejected)) {
+                    tmpQty = tmpQty.add(qtyRejected);
+                }
+                if ((qtyAccepted.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
+                    result = (qtyAccepted.divide(tmpQty)).multiply(BigDecimal.valueOf(100L));
+                }
             }
         }
         catch (ArithmeticException e) {
-            //
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance Quality Calculation");
         }
         return result;
     }
