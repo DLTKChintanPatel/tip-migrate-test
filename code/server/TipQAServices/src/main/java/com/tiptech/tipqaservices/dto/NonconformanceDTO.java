@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
@@ -37,6 +38,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GDefectCodes> ncDefectCodes;
     private List<GCauseCodes> ncCauseCodes;
     private List<GDispCodes> ncPreDispCodes;
+    private List<Ncline> nclines;
     private List<NclineD> nclineD;
     private List<NclineC> nclineCaCo;
     private List<NcTaskPlan> ncTaskPlan;
@@ -158,6 +160,16 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public List<GDispCodes> getNcPreDispCodes() {
         return ncPreDispCodes;
     }
+
+    public List<Ncline> getNclines() {
+        return nclines;
+    }
+
+    public void setNclines(List<Ncline> nclines) {
+        this.nclines = nclines;
+    }
+    
+    
 
     public void setNcPreDispCodes(List<GDispCodes> ncPreDispCodes) {
         this.ncPreDispCodes = ncPreDispCodes;

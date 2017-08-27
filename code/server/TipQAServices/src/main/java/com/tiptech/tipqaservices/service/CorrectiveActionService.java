@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
@@ -79,6 +80,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.lang.ArrayUtils;
@@ -138,6 +140,9 @@ public class CorrectiveActionService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private UserService userService;
     
     @Autowired
     DateUtils dateUtils;
@@ -257,6 +262,13 @@ public class CorrectiveActionService {
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
 
+        if(!isNull(caRecords.getCaPn())){
+            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), caRecords.getBusinessUnit(), userService.getParentBusinessUnit(caRecords.getBusinessUnit()));
+            if(gItem != null){
+                caRecords.setPartDescription(gItem.getPartDesc());
+                caRecords.setMslLevel(gItem.getMslLevel());
+            }
+        }
         response.setCaClosure(CaClosure);
 //        response.setCaTaskPlan(caTaskPlan);
         response.setCalineCaCo(calineCaCo);
@@ -571,7 +583,7 @@ public class CorrectiveActionService {
         
         agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp, 
                                 revision, loginId, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
-        }
+    }
     
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
         if (isNull(aPrevActionDate) || isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {
@@ -660,7 +672,8 @@ public class CorrectiveActionService {
                 correctiveActionDAO.saveCalineD(calineDUpdate);
             } else {
                 updatesCalineD.setCalineDPk(calineDUpdate.getCalineDPk());
-                BeanUtils.copyProperties(updatesCalineD, calineDUpdate);
+                String[] exclude = {"calineDPk", "revisedBy", "revisedDate", "revision"};
+                BeanUtils.copyProperties(updatesCalineD, calineDUpdate, exclude);
                 this.updateCalineDMemoText(calineDUpdate);
                 calineDUpdate.setRevision(calineDUpdate.getRevision() + 1);    
                 correctiveActionDAO.updateCalineD(calineDUpdate);
@@ -786,7 +799,8 @@ public class CorrectiveActionService {
                 correctiveActionDAO.saveCalineCaCo(calineCaCoUpdate);
             } else {
 //                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCaCo));
-                BeanUtils.copyProperties(updatesCalineCaCo, calineCaCoUpdate);
+                String[] exclude = {"calineDPk", "revisedBy", "revisedDate", "revision"};
+                BeanUtils.copyProperties(updatesCalineCaCo, calineCaCoUpdate, exclude);
                 calineCaCoUpdate.setRevision(calineCaCoUpdate.getRevision() + 1);  
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);
                 correctiveActionDAO.updateCalineCaCo(calineCaCoUpdate);

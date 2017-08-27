@@ -438,15 +438,23 @@ public class NonconformanceDAO extends BaseDAO {
         return records;        
     }
     
-    public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit){
+    public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit, boolean forAssigned){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCreate.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
-        detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        if(aLetter != null){
+            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        }
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));
-        cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
+        if(forAssigned){
+            cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
+        }else{
+            cr.add(Subqueries.propertyNotIn("ncTransactSn", detachedCr));
+        }
+        
+        cr.add(Restrictions.eq("ncsn",ncsn));
         cr.add(Restrictions.eq("businessUnit",businessUnit));
         List<NcSerialMaster> ncSerialMasterList = cr.list();   
         return ncSerialMasterList;
