@@ -88,10 +88,10 @@ public class SpRIRate {
                 result = result.add(percentLots.multiply(weightLots));
             }
             if (result.compareTo(BigDecimal.ZERO) > 0) {
-                result = result.divide(BigDecimal.valueOf(100L));
+                result = result.divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
             }
             
-            //result = ((percentPieces.multiply(weightPieces)).add(percentLots.multiply(weightLots))).divide(BigDecimal.valueOf(100L));
+            //result = ((percentPieces.multiply(weightPieces)).add(percentLots.multiply(weightLots))).divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
         }
         catch (ArithmeticException e) {
             e.printStackTrace();
