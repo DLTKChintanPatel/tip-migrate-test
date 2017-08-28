@@ -825,7 +825,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     openTaskPlanning() {
         let params = {
-
+            currentLetter: this.caLineItem.caLetter,
+            fromState: this.$state.current.name
         }
         this.$state.go('app.correctiveaction.cataskplan', params);
     }

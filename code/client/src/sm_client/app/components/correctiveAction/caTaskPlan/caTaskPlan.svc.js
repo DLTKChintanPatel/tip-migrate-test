@@ -18,7 +18,7 @@ class caTaskPlanService {
         return this.dataService.saveTaskPlans(request, hideLoadPanel).then(result => result.data);
     }
 
-    getTaskPlanGridColumns(lang){
+    getTaskPlanGridColumns(lang, caPwadmin){
          let columns = [
             {            
                 alignment: 'center',
@@ -45,6 +45,7 @@ class caTaskPlanService {
                 alignment: 'center',
                 dataField: 'taskSequence',
                 caption: lang.TASK_SEQUENCE,
+                allowEditing: caPwadmin.allowTaskPlanSequence === 'T'? true:false,
                 sortOrder: 'asc'
             }, 
             {
