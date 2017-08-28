@@ -88,6 +88,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.BeanUtils;
+import org.springframework.util.StringUtils;
 
 @Service(value = "CorrectiveActionService")
 @Scope("singleton")
@@ -367,7 +368,7 @@ public class CorrectiveActionService {
             }
             BeanUtils.copyProperties(caTaskPlan, caTaskPlanDTO);
             responseList.add(caTaskPlanDTO);
-            response.setCaTaskPlans(caTaskPlans);
+            response.setCaTaskPlans(responseList);
         }
         return response;
     }
@@ -375,12 +376,18 @@ public class CorrectiveActionService {
     private void updateTaskPlan(CaTaskPlanDTO caTaskPlanDTO, CaTaskPlan caTaskPlanOrig, CaTaskPlanUpdateDTO request, CaTaskPlanListDTO response) throws SQLException {
         Date dateToday = dateUtils.getCurrentDBDate();
         //Clear last escalation id on assignedTo field change
-        if((caTaskPlanDTO.getAssignTo() != null && caTaskPlanDTO.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())){
+        if((caTaskPlanDTO.getAssignTo() != null && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())){
             caTaskPlanDTO.setLastEscLoginid(null);
+        }
+        //Clear escalation fields on clear of assigned to field
+        if(StringHelper.isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !StringHelper.isNullorEmpty(caTaskPlanOrig.getAssignTo())){
+            caTaskPlanDTO.setLastEscLoginid(null);
+            caTaskPlanDTO.setNextEscDate(null); 
         }
         //Clear last escalation id on task completion
         if(caTaskPlanDTO.isIsTaskCompleting()){
             caTaskPlanDTO.setLastEscLoginid(null);
+            caTaskPlanDTO.setNextEscDate(null); 
             if("T".equals(request.getRestrictTaskCompletion())){
                 response.setMessage("RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -403,7 +410,7 @@ public class CorrectiveActionService {
         if(caTaskPlanDTO.isIsTaskReopening()){
             caTaskPlanDTO.setDateVerified(null);
             caTaskPlanDTO.setVerifiedBy(null);
-            if(request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null) {
+            if(request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null && !StringHelper.isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
                 Date indexDate = caTaskPlanDTO.getDateExtended()!= null? caTaskPlanDTO.getDateExtended():caTaskPlanDTO.getDateActionDue();
                 Date tempEscDate = nextDateInRange.getNextDateInRange(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit());
                 if (tempEscDate.compareTo(indexDate) == 0) {
