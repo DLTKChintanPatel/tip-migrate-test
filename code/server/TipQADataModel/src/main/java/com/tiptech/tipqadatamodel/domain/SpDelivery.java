@@ -82,7 +82,7 @@ public class SpDelivery {
         try {
             if (!isNull(qtyTotal) && isNull(qtyEarlyOrLate)) {
                 if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (qtyEarlyOrLate.compareTo(BigDecimal.ZERO) > 0) ) {
-                    result = (qtyEarlyOrLate.divide(qtyTotal)).multiply(BigDecimal.valueOf(100L));
+                    result = (qtyEarlyOrLate.divide(qtyTotal, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
             }    
         }
@@ -123,7 +123,7 @@ public class SpDelivery {
                 }
                 //BigDecimal tmpQty = qtyTotal.subtract(qtyEarly.add(qtyLate));
                 if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
-                    result = (tmpQty.divide(qtyTotal)).multiply(BigDecimal.valueOf(100L));
+                    result = (tmpQty.divide(qtyTotal, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
             }    
         }

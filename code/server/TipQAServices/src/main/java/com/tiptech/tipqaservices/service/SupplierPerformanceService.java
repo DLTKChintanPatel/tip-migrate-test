@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -325,6 +326,8 @@ public class SupplierPerformanceService {
         srVendorRateQm.setRYr(baseVendorRate.getRYr());
         srVendorRateQm.setRMnt(baseVendorRate.getRMnt());
         srVendorRateQm.setBusinessUnit(baseVendorRate.getBusinessUnit());
+        srVendorRateQm.setDpmoPercent(riQualityRating.getYieldPercent());
+        srVendorRateQm.setDpmoOverall(riQualityRating.getDPMO());
         srVendorRateQm.setRateFk(rateFk);
         supplierPerformanceDAO.saveSrVendorRateQm(srVendorRateQm);
     }

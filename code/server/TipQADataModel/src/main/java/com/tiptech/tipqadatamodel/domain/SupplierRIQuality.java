@@ -199,53 +199,70 @@ public class SupplierRIQuality {
         this.defectQty = defectQty;
     }
     
-    /* formula: result = (DefectQty * 1 million) / (LotQty * OpportunityCount) */
-    public BigDecimal getDPMO() {
+    public BigDecimal getTotalOpportunityCount() {
         BigDecimal result = BigDecimal.ZERO;
         
         try {
-            if ((!isNull(defectQty)) && (defectQty.compareTo(result) > 0) && (lotQty.compareTo(result) > 0) && (receiverOpportunityCount.compareTo(result) > 0)) {
-                result = (defectQty.multiply(BigDecimal.valueOf(1e6))).divide(lotQty.multiply(receiverOpportunityCount));
+            if ((!isNull(lotQty)) && (lotQty.compareTo(result) > 0) && (!isNull(receiverOpportunityCount))  && (receiverOpportunityCount.compareTo(result) > 0)) {
+                result = lotQty.multiply(receiverOpportunityCount);
             }
         }    
         catch (ArithmeticException e) {
             e.printStackTrace();
-            logger.error("Error on calculating Supplier Performance Quality DPMO");
+            logger.error("Error on calculating Supplier Performance Quality Total Opportunity Count");
         }
 
         return result;
     }
 
-    /* formula: result = (DefectQty / (LotQty * OpportunityCount)) * 100 */
-    public BigDecimal getDPMOPercent() {
-        BigDecimal result = BigDecimal.ZERO;
-        
-        try {
-            if ((!isNull(defectQty)) && (defectQty.compareTo(result) > 0) && (lotQty.compareTo(result) > 0) && (receiverOpportunityCount.compareTo(result) > 0)) {
-                result = (defectQty.divide(lotQty.multiply(receiverOpportunityCount))).multiply(BigDecimal.valueOf(100L));
-            }
-        }
-        catch (ArithmeticException e) {
-            e.printStackTrace();
-            logger.error("Error on calculating Supplier Performance Quality DPMOPercent");
-        }
-        
-        return result;
-    }
-    
-    /* formula: result = 100 - DPMOPercent */
-    public BigDecimal getDPMOYield() {
-        BigDecimal result = BigDecimal.ZERO;
-        
-        try {
-            result = (new BigDecimal(100L)).subtract(getDPMOPercent());
-        }
-        catch (ArithmeticException e) {
-            e.printStackTrace();
-            logger.error("Error on calculating Supplier Performance Quality DPMOYield");
-        }
-       
-        return result;
-    }
+//    
+//    /* formula: result = (DefectQty * 1 million) / (LotQty * OpportunityCount) */
+//    public BigDecimal getDPMO() {
+//        BigDecimal result = BigDecimal.ZERO;
+//        
+//        try {
+//            if ((!isNull(defectQty)) && (defectQty.compareTo(result) > 0) && (lotQty.compareTo(result) > 0) && (receiverOpportunityCount.compareTo(result) > 0)) {
+//                result = (defectQty.multiply(BigDecimal.valueOf(1e6))).divide(lotQty.multiply(receiverOpportunityCount), 2, BigDecimal.ROUND_HALF_UP);
+//            }
+//        }    
+//        catch (ArithmeticException e) {
+//            e.printStackTrace();
+//            logger.error("Error on calculating Supplier Performance Quality DPMO");
+//        }
+//
+//        return result;
+//    }
+//
+//    /* formula: result = (DefectQty / (LotQty * OpportunityCount)) * 100 */
+//    public BigDecimal getDPMOPercent() {
+//        BigDecimal result = BigDecimal.ZERO;
+//        
+//        try {
+//            if ((!isNull(defectQty)) && (defectQty.compareTo(result) > 0) && (lotQty.compareTo(result) > 0) && (receiverOpportunityCount.compareTo(result) > 0)) {
+//                result = (defectQty.divide(lotQty.multiply(receiverOpportunityCount)), 2, BigDecimal.ROUND_HALF_UP).multiply(BigDecimal.valueOf(100L));
+//            }
+//        }
+//        catch (ArithmeticException e) {
+//            e.printStackTrace();
+//            logger.error("Error on calculating Supplier Performance Quality DPMOPercent");
+//        }
+//        
+//        return result;
+//    }
+//    
+//    /* formula: result = 100 - DPMOPercent */
+//    public BigDecimal getDPMOYield() {
+//        BigDecimal result = BigDecimal.ZERO;
+//        
+//        try {
+//            result = (new BigDecimal(100L)).subtract(getDPMOPercent());
+//        }
+//        catch (ArithmeticException e) {
+//            e.printStackTrace();
+//            logger.error("Error on calculating Supplier Performance Quality DPMOYield");
+//        }
+//       
+//        return result;
+//    }
     
 }

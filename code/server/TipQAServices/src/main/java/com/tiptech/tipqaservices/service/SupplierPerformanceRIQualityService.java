@@ -62,6 +62,7 @@ public class SupplierPerformanceRIQualityService {
     private void calculateRIQualityResult(SrSetup srSetup, SpRIQuality riQualityRating, 
             List<SupplierRIQuality> riQualityList) {
         
+        /**********RI Quality Base Calculations********************************/
         SpQuality qualityPieces = riQualityRating.getQualityPieces();
         SpQuality qualityLots = riQualityRating.getQualityLots();
 
@@ -96,6 +97,32 @@ public class SupplierPerformanceRIQualityService {
             riQualityRating.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
             riQualityRating.calculate(qualityPieces.getResult(), qualityLots.getResult());
         }
+        /***********************************************************************/
+        
+
+        /**********RI Quality DPMO Calculations********************************/
+        //Total Defect Qty = Sum of defectQty in riQualityList (List<SupplierRIQuality>)
+        BigDecimal totalDefectQty = riQualityList.stream()
+                                .map(SupplierRIQuality::getDefectQty)
+                                .filter(Objects::nonNull)
+                                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        riQualityRating.setTotalDefects(totalDefectQty);
+
+        //Total Opportunity Count = Sum of TotalOpportunityCount in riQualityList (List<SupplierRIQuality>)
+        BigDecimal totalOpportunityCount = riQualityList.stream()
+                                .map(SupplierRIQuality::getTotalOpportunityCount)
+                                .filter(Objects::nonNull)
+                                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        riQualityRating.setTotalOpportunityCount(totalOpportunityCount);
+        
+        //Total Qty = Sum of totalQty in riQualityList (List<SupplierRIQuality>)
+        BigDecimal totalQty = riQualityList.stream()
+                                .map(SupplierRIQuality::getLotQty)
+                                .filter(Objects::nonNull)
+                                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        riQualityRating.setTotalQty(totalQty);
+
+        /***********************************************************************/
         
     }
 
@@ -116,67 +143,75 @@ public class SupplierPerformanceRIQualityService {
 
             calculateRIQualityResult(srSetup, riQualityRating, resultList);
             
+            /* Base Quality Calc results */
             logger.debug("QTY_ACC: " + qualityPieces.getQtyAccepted());
             logger.debug("QTY_REJ: " + qualityPieces.getQtyRejected());
             logger.debug("Pieces>QTY_PERCENT_ACC: " + qualityPieces.getResult());
-
             logger.debug("LOT_ACC: " + qualityLots.getQtyAccepted());
             logger.debug("LOT_REJ: " + qualityLots.getQtyRejected());
             logger.debug("Lots>LOT_PERCENT_ACC: " + qualityLots.getResult());
-
             logger.debug("FinalRating>RI_QUALITY: " + riQualityRating.getResult());
 
-            //Total Defect Qty = Sum of defectQty in resultList (List<SupplierRIQuality>)
-            BigDecimal totalDefectQty = resultList.stream()
-                                    .map(SupplierRIQuality::getDefectQty)
-                                    .filter(Objects::nonNull)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            logger.debug("Total DefectQty: " + totalDefectQty);
-
-            //Total Opportunity Count = Sum of receiverOpportunityCount (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
-            BigDecimal totalOC = resultList.stream()
-                                    .filter(d -> !isNull(d.getDefectQty()))
-                                    .map(SupplierRIQuality::getReceiverOpportunityCount)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            logger.debug("Total OpportunityCount (where DefectQty > 0): " + totalOC);
-
-            //Total Lot Qty = Sum of lotQty (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
-            BigDecimal totalLotQty = resultList.stream()
-                                    .filter(d -> !isNull(d.getDefectQty()))
-                                    .map(SupplierRIQuality::getLotQty)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            logger.debug("Total LotQty (where DefectQty > 0): " + totalLotQty);
-            BigDecimal dpu = totalDefectQty.divide(totalLotQty.multiply(totalOC));
-            BigDecimal defectPercent = dpu.multiply(BigDecimal.valueOf(100L));
-            logger.debug("Defects per Unit: " + dpu);
-            logger.debug("Defect Percentage: " + defectPercent);
-            logger.debug("Yield Percentage: " + (new BigDecimal(100L)).subtract(defectPercent));
-            logger.debug("DPMO: " + dpu.multiply(BigDecimal.valueOf(1e6)));
+            /* DPMO Quality Calc results */
+            //logger.debug("Defects per Unit: " + dpu);
+            logger.debug("Total DefectQty: " + riQualityRating.getTotalDefects());
+            logger.debug("Total OpportunityCount: " + riQualityRating.getTotalOpportunityCount());
+            logger.debug("Total Qty: " + riQualityRating.getTotalQty());
+            logger.debug("Defect Percentage: " + riQualityRating.getDefectPercent());
+            logger.debug("Yield Percentage: " + riQualityRating.getYieldPercent());
+            logger.debug("DPMO: " + riQualityRating.getDPMO());
             
-            
-            //Defct Count = Receiver Count (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
-            Long defectCount = resultList.stream()
-                                    .map(SupplierRIQuality::getDefectQty)
-                                    .filter(Objects::nonNull).count();
-            logger.debug("Receiver Count (where DefectQty > 0): " + defectCount);
-            
-            //Total DPMO = Sum of calculated DPMO in resultList (List<SupplierRIQuality>)
-            BigDecimal dpmo = resultList.stream()
-                                    .map(SupplierRIQuality::getDPMO)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            logger.debug("Total DPMO: " + dpmo);
-
-            //Total DPMOPercent = Sum of calculated DPMO in resultList (List<SupplierRIQuality>)
-            BigDecimal dpmoPercent = resultList.stream()
-                                    .map(SupplierRIQuality::getDPMOPercent)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            logger.debug("Total DPMO Percentage: " + dpmoPercent);
-
-            //Total DPMO = Sum of calculated DPMO Yield in resultList (List<SupplierRIQuality>)
-            BigDecimal dpmoYield = resultList.stream()
-                                    .map(SupplierRIQuality::getDPMOYield)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            logger.debug("Total DPMO Yield: " + dpmoYield);
+//            //Total Defect Qty = Sum of defectQty in resultList (List<SupplierRIQuality>)
+//            BigDecimal totalDefectQty = resultList.stream()
+//                                    .map(SupplierRIQuality::getDefectQty)
+//                                    .filter(Objects::nonNull)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+//            logger.debug("Total DefectQty: " + totalDefectQty);
+//
+//            //Total Opportunity Count = Sum of receiverOpportunityCount (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
+//            BigDecimal totalOC = resultList.stream()
+//                                    .filter(d -> !isNull(d.getDefectQty()))
+//                                    .map(SupplierRIQuality::getReceiverOpportunityCount)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+//            logger.debug("Total OpportunityCount (where DefectQty > 0): " + totalOC);
+//
+//            //Total Lot Qty = Sum of lotQty (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
+//            BigDecimal totalLotQty = resultList.stream()
+//                                    .filter(d -> !isNull(d.getDefectQty()))
+//                                    .map(SupplierRIQuality::getLotQty)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+//            logger.debug("Total LotQty (where DefectQty > 0): " + totalLotQty);
+//            BigDecimal dpu = totalDefectQty.divide(totalLotQty.multiply(totalOC), 2, BigDecimal.ROUND_HALF_UP);
+//            BigDecimal defectPercent = dpu.multiply(BigDecimal.valueOf(100L));
+//            logger.debug("Defects per Unit: " + dpu);
+//            logger.debug("Defect Percentage: " + defectPercent);
+//            logger.debug("Yield Percentage: " + (new BigDecimal(100L)).subtract(defectPercent));
+//            logger.debug("DPMO: " + dpu.multiply(BigDecimal.valueOf(1e6)));
+//            
+//            
+//            //Defct Count = Receiver Count (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
+//            Long defectCount = resultList.stream()
+//                                    .map(SupplierRIQuality::getDefectQty)
+//                                    .filter(Objects::nonNull).count();
+//            logger.debug("Receiver Count (where DefectQty > 0): " + defectCount);
+//            
+//            //Total DPMO = Sum of calculated DPMO in resultList (List<SupplierRIQuality>)
+//            BigDecimal dpmo = resultList.stream()
+//                                    .map(SupplierRIQuality::getDPMO)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+//            logger.debug("Total DPMO: " + dpmo);
+//
+//            //Total DPMOPercent = Sum of calculated DPMO in resultList (List<SupplierRIQuality>)
+//            BigDecimal dpmoPercent = resultList.stream()
+//                                    .map(SupplierRIQuality::getDPMOPercent)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+//            logger.debug("Total DPMO Percentage: " + dpmoPercent);
+//
+//            //Total DPMO = Sum of calculated DPMO Yield in resultList (List<SupplierRIQuality>)
+//            BigDecimal dpmoYield = resultList.stream()
+//                                    .map(SupplierRIQuality::getDPMOYield)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+//            logger.debug("Total DPMO Yield: " + dpmoYield);
 
         }    
         
