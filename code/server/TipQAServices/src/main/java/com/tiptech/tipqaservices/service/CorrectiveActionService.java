@@ -590,7 +590,7 @@ public class CorrectiveActionService {
         
         agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp, 
                                 revision, loginId, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
-        }
+    }
     
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
         if (isNull(aPrevActionDate) || isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {

@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateExtn;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -145,14 +145,14 @@ public class SupplierPerformanceDAO {
         return rateFk;
     } 
     
-    public void saveSrVendorRateExtn(SrVendorRateExtn srVendorRateExtn) throws Exception {
+    public void saveSrVendorRateQm(SrVendorRateQm srVendorRateQm) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            session.save(srVendorRateExtn);
+            session.save(srVendorRateQm);
             tx.commit();
             session.close();
             

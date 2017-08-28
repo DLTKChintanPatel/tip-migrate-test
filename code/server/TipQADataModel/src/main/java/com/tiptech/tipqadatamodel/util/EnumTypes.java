@@ -13,7 +13,6 @@ public final class EnumTypes {
         auditReassign
     };
     
-    //mob 11/1/2016 #32049
     public static enum ASSET_TRANSACTION_TYPE {
         NONE,
         CHECK_IN_EMPLOYEE,
@@ -67,7 +66,7 @@ public final class EnumTypes {
         CRON
     };
     
-    public static enum ACTIVITY_TYPE {
+    public static enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
         NONE,
         RECEIVE,
         QUALITY,

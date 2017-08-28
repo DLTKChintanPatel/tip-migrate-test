@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -17,7 +17,7 @@ import static java.util.Objects.isNull;
  *
  * @author mob
  */
-public class SupplierRIDeliveryResponseDTO extends BaseDTO {
+public class SupplierRIDelivery {
     private String businessUnit;
     private String receiverNum;
     private long srReceiverId;
@@ -56,7 +56,7 @@ public class SupplierRIDeliveryResponseDTO extends BaseDTO {
     private long srCategoryRev;
 
     
-    public SupplierRIDeliveryResponseDTO(Object[] queryResult) {
+    public SupplierRIDelivery(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
         this.receiverNum = (String)queryResult[1];
         if (!isNull(queryResult[2])) {
