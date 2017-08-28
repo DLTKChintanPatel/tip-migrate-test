@@ -165,7 +165,9 @@ public class InspectionService {
             inspectionResponseDTO.setMessage("Could not load IP Pwadmin data.");
             inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);            
         }
-
+        IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
+        inspectionResponseDTO.setIpSetup(ipSetup);
+            
         if (inspectionListingRequestDTO.getIpsn() == 0) {
             ipTypeDBObj = inspectionDAO.retrieveLatestIpTypeRevision(
                     inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit());
@@ -209,9 +211,6 @@ public class InspectionService {
             //If ipTypeDBObj == null return error. 
             inspectionResponseDTO.setIpTypeObj(ipTypeDBObj);
 
-            IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
-            inspectionResponseDTO.setIpSetup(ipSetup);
-            
             inspectionResponseDTO = getInspectionRecord(inspectionResponseDTO,
                     inspectionListingRequestDTO,
                     ipTypeDBObj);
@@ -364,7 +363,7 @@ public class InspectionService {
                     inspectionDAO.saveIpResult(ipResult);
                 }
                 if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
-                    Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
+                    Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev(), inspectionResponseDTO.getIpSetup().getReqCritApproval());
                     isHistorical = (Boolean) criteriaMap.get("isHistorical");
                     IpCriteriaIntfc ipCriteriaIntfc = null;
                     ipCriteriaIntfc = (IpCriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
@@ -614,15 +613,16 @@ public class InspectionService {
         }
     }
 
-    private Map getInitialCriteria(Long critSn, String businessUnit, Long critRev) {
+    private Map getInitialCriteria(Long critSn, String businessUnit, Long critRev, String reqCritApprovalIpSetupFlag) {
         Map resultMap = new HashMap();
-        resultMap.put("isHistorical", false);
-        IpCriteriaIntfc ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit);
+        boolean reqCritApproval = ("T".equals(reqCritApprovalIpSetupFlag));
+        resultMap.put("isHistorical", reqCritApproval);
+        IpCriteriaIntfc ipCriteriaIntfc = null;
+        if (reqCritApproval) {
+           ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit, true); 
+        }
         if (ipCriteriaIntfc == null) {
-            ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit, true);
-            if (ipCriteriaIntfc != null) {
-                resultMap.put("isHistorical", true);
-            }
+            ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit);
         }
         resultMap.put("ipCriteriaIntfc", ipCriteriaIntfc);
         return resultMap;
