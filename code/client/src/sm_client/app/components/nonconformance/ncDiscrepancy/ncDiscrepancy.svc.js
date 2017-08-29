@@ -46,6 +46,10 @@ class ncDiscrepancyService {
         return this.dataService.validateSerialAllotment(request).then(result => result.data);
     }
 
+    processToNextNcStatus(request){
+        return this.dataService.processToNextNcStatus(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {            

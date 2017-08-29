@@ -1190,6 +1190,10 @@ class DataService {
         return this.doPut('nc/validateSerialAllotment', params);
     }
 
+    processToNextNcStatus(params){
+        return this.doPut('nc/processToNextNcState', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

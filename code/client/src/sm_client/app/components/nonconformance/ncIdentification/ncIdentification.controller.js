@@ -113,8 +113,20 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.isNcCreating = this.isNcCreating;
             ncRecordParams.isNcUpdating = this.isNcUpdating;
             ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
-            ncRecordParams.isSerialized = this.ncIdentificationData.seralized;
-            ncRecordParams.isLotControlled = this.ncIdentificationData.lotControlled;
+            if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'T'){
+                ncRecordParams.isSerialized = true
+            }else if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'F'){
+                ncRecordParams.isSerialized = false
+            }else{
+                ncRecordParams.isSerialized = this.isTraceBySerial
+            }
+            if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'T'){
+                ncRecordParams.isSerialized = true
+            }else if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'F'){
+                ncRecordParams.isSerialized = false
+            }else{
+                ncRecordParams.isSerialized = this.isTraceByLotDateHeat
+            }
             ncRecordParams.serialMaster = this.serialMasterList;
             this.ncIdentificationService.saveNcIdentification(ncRecordParams)
                 .then(data => {
@@ -268,6 +280,10 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#traceBySerial').modal('show');
             this.loadTraceBySerialGrid()
         }
+
+        this.domain.setIsNcSerialized(this.isTraceBySerial);
+        this.domain.setIsNcLotControlled(this.isTraceByLotDateHeat);
+        this.domain.setIsNcNonTraceble(this.isTraceByNone);
  
     }
 
