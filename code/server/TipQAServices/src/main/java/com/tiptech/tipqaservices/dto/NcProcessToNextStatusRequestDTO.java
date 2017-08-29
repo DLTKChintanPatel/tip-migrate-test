@@ -10,8 +10,8 @@ package com.tiptech.tipqaservices.dto;
  * @author Dhaivat
  */
 public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
-        private String nextState;
-        private String currentState;
+    private String nextState;
+    private String currentState;
 
     public String getNextState() {
         return nextState;

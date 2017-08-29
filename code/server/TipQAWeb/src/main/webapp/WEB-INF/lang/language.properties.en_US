@@ -615,9 +615,17 @@ CA_LETTER = CA Letter
 TASK_SEQUENCE = Task Sequence
 CORRECT_OR_PREVENT = C/P
 DAYS_REQUIRED = Days Required
+INSERT_TASK = Insert Tasks
+TASK_PLAN_TEMPLATE = Task Plan Templates
+CORRECTIVE_ACTION_CODE = Corrective Action Code
+APPLIES_TO_FRACAS = Applies to FRACAS
+CORRECTIVE_ACTION_CODE_DESC = Description
 CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
 RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID = This task plan can be completed by only assigned to login id/approval group.
 COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed before processing can occur. 
+TASK_PLAN_TEMPLATE_NAME = Task Plan Template Name
+TASK_PLAN_DESCRIPTION = Description
+DELETE_TASKS = Delete Tasks
 
 #caFollowUp.html
 CHECK_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
