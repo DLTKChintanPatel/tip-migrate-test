@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
@@ -11,6 +11,9 @@ class NcIdentificationController extends NonconformanceController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.ncIdentificationService = ncIdentificationService;
+        this.traceByLotGridContainer = 'traceByLotGridContainer';
+        this.traceBySerialGridContainer = 'traceBySerialGridContainer';
+        this.traceByLotGridCanEdit = true;
         this.activate();
         this.initUISortingOptions();
         this.loadNcIdentificationData();
@@ -31,20 +34,8 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUp = {};
         this.ncRecord = {};
         this.ncIdentificationData = this.domain.getNcData();
-
-        this.serialMasterList = [
-            {
-                "businessUnit": this.userData.businessUnit,
-                "transactSn": 0,
-                "serialNumber":"DDD1001",
-                "dateCode": null,
-                "heatCode": null,
-                "lotCode": null,
-                "traceCode": null,
-                "quantity": 1,
-                "modLinkTransactSn": null,
-                "modLinkFrom": null
-            }];
+        this.serialMaster = [];
+        this.serialMasterList = [];
     }
 
      /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -90,8 +81,14 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if(this.validateRequiredFields()){
             if(this.validateQtyInfo()){
-                // this.popUpTracebilityModal()
-                this.saveNcDataToDb();
+                // if(this.isNcCreating){
+                    this.popUpTracebilityModal()
+                // }
+                // else{
+                    // this.saveNcDataToDb();
+                // }
+                
+                // this.saveNcDataToDb();
             }
         }else{
             this.drawRedBorders();
@@ -99,57 +96,72 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcDataToDb(){
-        this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
-        this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
-        this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
-        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
-        if(this.ncRecord.ncDateCreat){
-            this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
-        }else{
-            this.ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
-        }
-        let ncRecordParams = {};
-        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
-        ncRecordParams.loginId = this.userData.loginId;
-        ncRecordParams.businessUnit = this.userData.businessUnit;
-        ncRecordParams.isNcCreating = this.isNcCreating;
-        ncRecordParams.isNcUpdating = this.isNcUpdating;
-        ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
-        ncRecordParams.isSerialized = this.ncIdentificationData.seralized;
-        ncRecordParams.isLotControlled = this.ncIdentificationData.lotControlled;
-        ncRecordParams.serialMaster = this.serialMasterList;
-        this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-            .then(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    let reqParams = {
-                        ncnumber:data.nonconformance.ncnumber,
-                        loginId:this.userData.loginId,
-                        businessUnit:this.userData.businessUnit
-                    }
-                    this.ncIdentificationService.getNcRecord(reqParams).
-                        then(ncData => {
-                            if(ncData.message){
-
-                            }else{
-                                this.domain.setNcData(ncData);
-                                this.ncRecord = ncData.ncRecord;
-                            }
-                        })
-                    this.formatDate();
-                    this.eraseRedBorders();
-                    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                    // this.domain.setCAList(this.caListGridData);
+        if(this.isNcCreating || this.isNcUpdating){
+            this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
+            this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
+            this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+            this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+            if(this.ncRecord.ncDateCreat){
+                this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
+            }else{
+                this.ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
             }
-        });
+            let ncRecordParams = {};
+            ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+            ncRecordParams.loginId = this.userData.loginId;
+            ncRecordParams.businessUnit = this.userData.businessUnit;
+            ncRecordParams.isNcCreating = this.isNcCreating;
+            ncRecordParams.isNcUpdating = this.isNcUpdating;
+            ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
+            if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'T'){
+                ncRecordParams.isSerialized = true
+            }else if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'F'){
+                ncRecordParams.isSerialized = false
+            }else{
+                ncRecordParams.isSerialized = this.isTraceBySerial
+            }
+            if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'T'){
+                ncRecordParams.isSerialized = true
+            }else if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'F'){
+                ncRecordParams.isSerialized = false
+            }else{
+                ncRecordParams.isSerialized = this.isTraceByLotDateHeat
+            }
+            ncRecordParams.serialMaster = this.serialMasterList;
+            this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        let reqParams = {
+                            ncnumber:data.nonconformance.ncnumber,
+                            loginId:this.userData.loginId,
+                            businessUnit:this.userData.businessUnit,
+                            ncsn: data.nonconformance.ncsn,
+                        }
+                        this.ncIdentificationService.getNcRecord(reqParams).
+                            then(ncData => {
+                                if(ncData.message){
+
+                                }else{
+                                    this.domain.setNcData(ncData);
+                                    this.ncRecord = ncData.ncRecord;
+                                }
+                            })
+                        this.formatDate();
+                        this.eraseRedBorders();
+                        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                        // this.domain.setCAList(this.caListGridData);
+                }
+            });
+        }
     }
 
      /**Set scrren in view only mode */
@@ -255,15 +267,65 @@ class NcIdentificationController extends NonconformanceController {
     clickOkOnTraceModal(){
         if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == false){
             //Modal for Serail Number generation
+            angular.element('#traceBySerial').modal('show');
+            this.loadTraceBySerialGrid()
         }
         else if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == true){
             //Modal for Heat,Lot and Date Code
+            angular.element('#traceByLot').modal('show');
+            this.loadTraceByLotGrid()
         }
         else if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == true){
             //Modal for both
+            angular.element('#traceBySerial').modal('show');
+            this.loadTraceBySerialGrid()
         }
-        else{
 
+        this.domain.setIsNcSerialized(this.isTraceBySerial);
+        this.domain.setIsNcLotControlled(this.isTraceByLotDateHeat);
+        this.domain.setIsNcNonTraceble(this.isTraceByNone);
+ 
+    }
+
+    traceByLotOk(){
+        if(this.validateTraceByLot()){
+            if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
+                this.populateNcSerialMaster(this.traceByLotGridData);
+                this.saveNcDataToDb();
+            }
+        }
+    }
+
+    traceBySerialOk(){
+        // validation
+        if(this.validateTraceBySerial()){
+            this.processNextFromSerialModel();
+        }
+    }
+
+    processNextFromSerialModel(){
+        this.ncRecord.ncQtyNc = this.traceBySerialGridData.length
+        if(this.isTraceByLotDateHeat){
+            angular.element('#traceBySerial').modal('hide');
+            angular.element('#traceByLot').modal('show');
+            this.loadTraceByLotGrid();
+        }else{
+            this.populateNcSerialMaster(this.traceBySerialGridData);
+            this.saveNcDataToDb();
+        }
+    }
+
+    traceBySerialClick(){
+        this.isTraceByNone = false;
+        if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == false){
+            this.isTraceByNone = true;
+        }
+    }
+
+    traceByLotClick(){
+        this.isTraceByNone = false;
+        if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == false){
+            this.isTraceByNone = true;
         }
     }
 
@@ -273,8 +335,86 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     generateSerialNums(){
-        this.serialsList = ["DDD1001","DDD1002","DDD1003","DDD1004"];
+        let serialsList = [
+             {
+                serialNumber:"1001"
+            },
+                         {
+                serialNumber:"1002"
+            }
+        ]
+           
+        this.traceBySerialGridData = serialsList;
+        // this.traceBySerialGridData.push(serialsList)
+    }
+
+    validateTraceBySerial(){
+        if(this.traceBySerialGridData.length < this.ncRecord.ncLotQty){
+           this.warningMessForSerial = this.vari[0].SERIAL_NUMS_LESS_THAN_LOT;
+           angular.element('#traceBySerial').modal('hide');
+           angular.element('#warningMessForSerial').modal('show');
+           return false;
+        }
+        else if(this.traceBySerialGridData.length > this.ncRecord.ncLotQty){
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+            angular.element('#traceBySerial').modal('hide');
+            angular.element('#warningMessForSerial').modal('show');
+            return false;
+        }
+        return true;
+         
+    }
+
+    validateTraceByLot(){
+        if(this.traceByLotGridData.length > 0){
+            let quantity = 0;
+            for(let i =0; i<this.traceByLotGridData.length;i++){
+                quantity = quantity + this.this.traceByLotGridData[i].quantity;
+            }
+            if(this.ncRecord.ncQtyNc < quantity){
+                this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
+                angular.element('#traceByLot').modal('hide');
+                angular.element('#warningMessForLot').modal('show');
+                return false;
+            }
+        }
+        else{
+            this.warningMessForLot = this.vari[0].ASSIGN_LOT_TRACEBILLITY;
+            angular.element('#traceByLot').modal('hide');
+            angular.element('#warningMessForLot').modal('show');
+            return false
+        }
+        return true;
         
+    }
+
+    warningMessForLotClickOk(){
+        if(this.traceBySerialGridData.length > this.ncRecord.ncLotQty){
+            angular.element('#warningMessForSerial').modal('hide');
+            angular.element('#traceBySerial').modal('show');
+        }
+        else if(this.traceBySerialGridData.length < this.ncRecord.ncLotQty){
+            angular.element('#warningMessForLot').modal('hide');
+            angular.element('#traceByLot').modal('show');
+        }
+        
+    }
+
+    
+    warningMessForSerialClickCancel(){
+        angular.element('#warningMessForSerial').modal('hide');
+        angular.element('#traceBySerial').modal('show');
+    }
+
+    warningMessForSerialClickOk(){
+        if(this.traceBySerialGridData.length > this.ncRecord.ncLotQty){
+            angular.element('#warningMessForSerial').modal('hide');
+            angular.element('#traceBySerial').modal('show');
+        }
+        else if(this.traceBySerialGridData.length <= this.ncRecord.ncLotQty){
+            angular.element('#warningMessForSerial').modal('hide');
+            this.processNextFromSerialModel();
+        }
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -331,7 +471,7 @@ class NcIdentificationController extends NonconformanceController {
     enableDisableField(){
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType) {
-            this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T'? true : false;
+            this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' || !this.isNcCreating? true : false;
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["ncLn"].isReadOnly = ncType.lockPoLineFld === 'T'? true : false;
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
@@ -355,7 +495,6 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById["ncDrawRev"].isRequired = ncType.forceDrawingRev == 'T'? true: false;
         this.lookUpUIElementById["ncQtyInsp"].isRequired = ncType.forceInspectQty == 'T'? true: false;
         this.lookUpUIElementById["ncQtyNc"].isRequired = true;
-    
     }
 
     assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
@@ -721,6 +860,244 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             }
         });
+    }
+
+    loadTraceByLotGrid(){
+        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
+        this.traceByLotGridData = [];
+        if(this.isTraceBySerial){
+            for(let i=0;i< this.traceBySerialGridData.length; i++){
+                let element = {
+                    serialNumber:this.traceBySerialGridData[i].serialNumber,
+                    lotCode: null,
+                    dateCode: null,
+                    heatCode: null,
+                    quantity: 1
+                }
+                this.traceByLotGridData.push(element);
+            }
+        }
+    }
+
+    getTraceByLotGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+            gridConfig['columns'] = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0],this.isTraceBySerial);
+            gridConfig['editing'] =  {
+                mode: 'cell'
+            }
+            gridConfig['bindingOptions'] =  {
+                dataSource: 'vm.results',
+                'editing.allowUpdating': 'vm.gridcanedit',  
+                'editing.allowDeleting': 'vm.gridcanedit', 
+                'editing.allowAdding': 'vm.gridcanedit', 
+            }
+            // gridConfig['customizeColumns'] = (columns) => {
+			// $.each(columns, function(index, col) {
+            //         if (col.dataField === 'correctOrPrevent') {
+            //             col.lookup = {
+            //                 dataSource: [
+            //                 {key: 'C', value: 'C'},  
+            //                 {key: 'P', value: 'P'},
+            //                 {key: '', value: ''}],
+            //                 valueExpr: 'key',
+            //                 displayExpr: 'value'
+            //             }
+            //         }	  
+            //     }); 
+		    // }
+            gridConfig['onContentReady'] = (e) => {    
+                $log.info('onContentReady', e);
+                // var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
+                // var keys = dataGrid.getSelectedRowKeys();
+                // if(keys.length == 0){
+                //     e.component.selectRowsByIndexes(0);
+                //     this.caRowData = e.component.getSelectedRowsData(0)[0];
+                //     // if(this.caRowData){
+                //     //     let defer = this.getCA(this.caRowData);
+                //     //     defer.then(data => {
+                //     //         if (!data.message) {
+                //     //             this.domain.setDomainData(data);
+                //     //             let rowData = data.caResults;
+                //     //             super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+
+                //     //         }
+                //     //     });
+                //     // }
+                // }         
+            }
+            gridConfig['onEditingStart'] = (e) => {
+                $log.info('onEditingStart', e);  
+                let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
+                if(this.selectedRowIndex !== currentRow){
+                    gridSelectRows(this.traceByLotGridContainer, e.key, false);
+                }
+            }
+            gridConfig['onSelectionChanged'] = (e) => {    
+                $log.info('onSelectionChanged', e);
+                //On grid data update this event is getting fired with null selected data 
+                if(e.selectedRowsData.length > 0){
+                    let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
+                    if(this.selectedRowIndex !== currentRow){
+                        gridSaveEditData(this.traceByLotGridContainer);
+                        // this.saveTaskPlans(true);
+                        // this.updateMemoText(e.selectedRowsData[0]);
+                        // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
+                        // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
+                        this.selectedRowIndex = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);   
+                    }
+                }
+                if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
+                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                }
+            }
+            gridConfig['onRowClick'] = (e) => {
+                $log.info('onRowClick', e);
+                // let defer = this.getCA(e.data);
+                // defer.then(data => {
+                //     $log.info('Received Selected Row Data: ', data);
+                //     if (data.message) {                    
+                //         this.$state.go('error', { data: data.message }); 
+                //     }else{
+                //         if(data){
+                //             this.domain.setDomainData(data);
+                //             this.navigateToIdentificationTab(data.caResults);
+                //         }
+                //     }
+                // });
+            }
+            gridConfig['onRowRemoving'] = (e) => {
+                $log.info('onRowRemoving', e);            
+            }
+            gridConfig['onInitNewRow'] = (e) => {
+                $log.info('onInitNewRow', e);            
+            }
+            gridConfig['onRowUpdating'] =(e) => {
+                $log.info('onRowUpdating');
+            }
+            
+
+            return gridConfig;   
+    }
+
+    loadTraceBySerialGrid(){
+        this.traceBySerialGridConfig = this.getTraceBySerialGridConfig();
+        this.traceBySerialGridData = [];
+    }
+
+    getTraceBySerialGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+            gridConfig['columns'] = this.ncIdentificationService.getTraceBySerialGridColumns(this.vari[0]);
+            gridConfig['editing'] =  {
+                mode: 'cell'
+            }
+            gridConfig['bindingOptions'] =  {
+                dataSource: 'vm.results',
+                'editing.allowUpdating': 'vm.gridcanedit',  
+                'editing.allowDeleting': 'vm.gridcanedit', 
+                'editing.allowAdding': 'vm.gridcanedit', 
+            }
+            // gridConfig['customizeColumns'] = (columns) => {
+			// $.each(columns, function(index, col) {
+            //         if (col.dataField === 'correctOrPrevent') {
+            //             col.lookup = {
+            //                 dataSource: [
+            //                 {key: 'C', value: 'C'},  
+            //                 {key: 'P', value: 'P'},
+            //                 {key: '', value: ''}],
+            //                 valueExpr: 'key',
+            //                 displayExpr: 'value'
+            //             }
+            //         }	  
+            //     }); 
+		    // }
+            gridConfig['onContentReady'] = (e) => {    
+                $log.info('onContentReady', e);
+                // var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
+                // var keys = dataGrid.getSelectedRowKeys();
+                // if(keys.length == 0){
+                //     e.component.selectRowsByIndexes(0);
+                //     this.caRowData = e.component.getSelectedRowsData(0)[0];
+                //     // if(this.caRowData){
+                //     //     let defer = this.getCA(this.caRowData);
+                //     //     defer.then(data => {
+                //     //         if (!data.message) {
+                //     //             this.domain.setDomainData(data);
+                //     //             let rowData = data.caResults;
+                //     //             super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+
+                //     //         }
+                //     //     });
+                //     // }
+                // }         
+            }
+            gridConfig['onEditingStart'] = (e) => {
+                $log.info('onEditingStart', e);  
+                let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.key);
+                if(this.selectedRowIndex !== currentRow){
+                    gridSelectRows(this.traceBySerialGridContainer, e.key, false);
+                }
+            }
+            gridConfig['onSelectionChanged'] = (e) => {    
+                $log.info('onSelectionChanged', e);
+                //On grid data update this event is getting fired with null selected data 
+                if(e.selectedRowsData.length > 0){
+                    let currentRow = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);
+                    if(this.selectedRowIndex !== currentRow){
+                        gridSaveEditData(this.traceBySerialGridContainer);
+                        // this.saveTaskPlans(true);
+                        // this.updateMemoText(e.selectedRowsData[0]);
+                        // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
+                        // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
+                        this.selectedRowIndex = gridGetRowIndexByKey(this.traceBySerialGridContainer, e.selectedRowsData[0]);   
+                    }
+                }
+                if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
+                    e.component.selectRowsByIndexes(this.selectedRowIndex);
+                }
+            }
+            gridConfig['onRowClick'] = (e) => {
+                $log.info('onRowClick', e);
+                // let defer = this.getCA(e.data);
+                // defer.then(data => {
+                //     $log.info('Received Selected Row Data: ', data);
+                //     if (data.message) {                    
+                //         this.$state.go('error', { data: data.message }); 
+                //     }else{
+                //         if(data){
+                //             this.domain.setDomainData(data);
+                //             this.navigateToIdentificationTab(data.caResults);
+                //         }
+                //     }
+                // });
+            }
+            gridConfig['onRowRemoving'] = (e) => {
+                $log.info('onRowRemoving', e);            
+            }
+            gridConfig['onInitNewRow'] = (e) => {
+                $log.info('onInitNewRow', e);            
+            }
+            gridConfig['onRowUpdating'] =(e) => {
+                $log.info('onRowUpdating');
+            }
+            
+            return gridConfig;   
+    }
+
+    populateNcSerialMaster(gridData){
+        for(let i =0;i<gridData.length;i++){
+            let element = {
+                businessUnit: this.userData.businessUnit,
+                transactSn: 0,
+                serialNumber: gridData[i].serialNumber? gridData[i].serialNumber : null,
+                dateCode: gridData[i].dateCode ? gridData[i].dateCode : null,
+                heatCode: gridData[i].heatCode ? gridData[i].heatCode : null,
+                lotCode: gridData[i].lotCode ? gridData[i].lotCode : null,
+                quantity: gridData[i].quantity,
+                modLinkTransactSn: null,
+                modLinkFrom: null
+            }
+            this.serialMasterList.push(element);
+        } 
     }
 
     // saveData() {

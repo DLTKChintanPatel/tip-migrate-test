@@ -1158,6 +1158,22 @@ class DataService {
         return this.doPut('nc/getNcSerialMasterList',params);
     }
 
+    getAllocatedBasedOnLetter(params){
+        return this.doPut('nc/getNcSerialMasterFromNcSerialCreate',params);
+    }
+
+    saveNcSerialCreatePerLetterPerTracebility(params){
+        return this.doPut('nc/saveNcSerialCreate',params);
+    }
+
+    deleteNcSerialCreate(params){
+        return this.doPut('nc/deleteNcSerialCreate',params);
+    }
+
+    validatePartNum(params){
+        return this.doPut('nc/validatePn',params);
+    }
+
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }    
@@ -1168,6 +1184,14 @@ class DataService {
 
     getDefectCodeBasedOnDefLocationForNc(params){
         return this.doPut('nc/getDefectCodeBasedOnDefLocationForNc', params);
+    }
+
+    validateSerialAllotment(params){
+        return this.doPut('nc/validateSerialAllotment', params);
+    }
+
+    processToNextNcStatus(params){
+        return this.doPut('nc/processToNextNcState', params);
     }
 
      //Source Inspection 
