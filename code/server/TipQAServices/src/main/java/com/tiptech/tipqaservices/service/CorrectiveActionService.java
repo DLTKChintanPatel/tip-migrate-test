@@ -397,7 +397,7 @@ public class CorrectiveActionService {
             }
         }
         //Fill in action due date if null
-        if(caTaskPlanDTO.getDateActionDue() == null){
+        if(caTaskPlanDTO.getDateActionDue() == null && request.getEscNotifyWfl() != null){
             Date dateActionDue = nextDateInRange.getNextDateInRange(dateToday, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit());
             if (dateActionDue.compareTo(dateToday) == 0) {
                 dateActionDue = dateUtils.addDay(dateActionDue, request.getEscNotifyWfl());
@@ -447,7 +447,6 @@ public class CorrectiveActionService {
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
                 CaTaskPlanTemplateResponseDTO temp = new CaTaskPlanTemplateResponseDTO();
                 List<CaTaskPlanTemplateLowerDTO> TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
-                System.out.println(CaTaskPlanTemplateUpperDTO1.getTemplateULSN());
                 temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                 temp.setTaskPlanTemplateLower(TaskPlanLower);
                 response.add(temp);
