@@ -93,9 +93,22 @@ class CaIdentificationController extends CorrectiveActionController {
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
+                width: 'col-xs-12 col-sm-12 col-md-12',
+                maxlength: '255',
                 dataSourceName: "caRecord",
                 bindValue: "caSummary",
-            },           
+            }, 
+            {
+                id: "caPn",
+                elementType: "input",
+                displayLabelID: "PART_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "caPn",
+            },          
             {
                 id: "caPo",
                 elementType: "input",
@@ -109,16 +122,27 @@ class CaIdentificationController extends CorrectiveActionController {
                 ngBlurEventName: "lookUpPart",
             },
             {
-                id: "caPn",
+                id: "caPnRev",
                 elementType: "input",
-                displayLabelID: "PART_NUMBER",
+                displayLabelID: "PART_REVISION",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
-                bindValue: "caPn",
+                bindValue: "caPnRev",
             },
+            {
+                id: "partDescription",
+                elementType: "input",
+                displayLabelID: "PART_DESCRIPTION",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "partDescription",
+            }, 
             {
                 id: "caLn",
                 elementType: "number",
@@ -143,16 +167,16 @@ class CaIdentificationController extends CorrectiveActionController {
                 bindValue: "mfgPartNumber",
             },
             {
-                id: "caPnRev",
+                id: "caDateCreat",
                 elementType: "input",
-                displayLabelID: "PART_REVISION",
+                displayLabelID: "DATE_CREATED",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
-                bindValue: "caPnRev",
-            },   
+                bindValue: "caDateCreat",
+            },
             {
                 id: "caSupPn",
                 elementType: "input",
@@ -174,8 +198,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caCommodity",
-            },
-
+            }
         ];
         this.quantityView = [
             {
@@ -210,19 +233,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caQtyNc",
-            },
-            {
-                id: "dateIdentified",
-                elementType: "date",
-                displayLabelID: "DATE_IDENTIFIED",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "caRecord",
-                bindValue: "dateIdentified",
-            },   
-           
+            }  
         ];
         this.standardView = [
             {
@@ -268,17 +279,6 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "dateResponseReceived",
-            }, 
-             {
-                id: "caDrawRev",
-                elementType: "input",
-                displayLabelID: "DRAWING_REVISION",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "caRecord",
-                bindValue: "caDrawRev",
             },   
              {
                 id: "caInspector",
@@ -290,6 +290,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caInspector",
+            },
+             {
+                id: "caDrawRev",
+                elementType: "input",
+                displayLabelID: "DRAWING_REVISION",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "caDrawRev",
             }, 
              {
                 id: "caExtension",
@@ -301,6 +312,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caExtension",
+            }, 
+            {
+                id: "dateIdentified",
+                elementType: "date",
+                displayLabelID: "DATE_IDENTIFIED",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "dateIdentified",
             },
             {
                 id: "caPartCriticality",
@@ -312,8 +334,29 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caPartCriticality",
-            }, 
-           
+            },
+            {
+                id: "mslLevel",
+                elementType: "input",
+                displayLabelID: "MOISTURE_SENSITIVITY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "mslLevel",
+            },
+            {
+                id: "caModelNumber",
+                elementType: "input",
+                displayLabelID: "CA_MODEL_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "caModelNumber",
+            }
         ];
     }
 
@@ -328,7 +371,6 @@ class CaIdentificationController extends CorrectiveActionController {
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
         this.caRecord = this.caIdentificationData.caResults? this.caIdentificationData.caResults : this.caRecord;
-        this.formatDate();
         this.loadUILayout();
     }
 
@@ -337,6 +379,9 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     lookUpPart() {
+        if(this.caIdentificationData.caTypes.poNumberValidate === "O"){
+            return;    
+        }
         console.log('ngblur');
         let params = {
             supplierNum: this.userData.restrictSupplier,
@@ -360,10 +405,20 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caRecord.mfgPartNumber = data.mfgPartNumber;
                         this.caRecord.caCommodity = data.commRefNum;
                         this.caRecord.caPnRev = data.partRevision;
+                        this.caRecord.partDescription = data.partDesc;
+                        this.caRecord.mslLevel = data.mslLevel;
+                        this.caRecord.caBuyer = data.partBuyer;
                         // this.domain.setCAList(this.caListGridData);
                     }
                 });
         }
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.formatDate();
+        this.caRecordOrig = angular.copy(this.caRecord);
+        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
 
     saveData() {
@@ -397,15 +452,19 @@ class CaIdentificationController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                        this.formatDate();
                         this.eraseRedBorders();
-                        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                        this.updateViews();
                         // this.domain.setCAList(this.caListGridData);
                     }
                 });
         }else{
             this.drawRedBorders();
         }
+    }
+
+    clickCancel() {
+        this.caRecord = this.caIdentificationData.caResults = angular.copy(this.caRecordOrig);
+        this.updateViews();
     }
 
     /**Set scrren in view only mode */
@@ -422,6 +481,12 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
             isValid = isValid ? false : isValid;
         }
+        if(this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo){
+            isValid = isValid ? false : isValid;
+        }
+        if(this.lookUpUIElementById["caLn"].isRequired && !this.caRecord.caLn){
+            isValid = isValid ? false : isValid;
+        }
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
@@ -433,11 +498,9 @@ class CaIdentificationController extends CorrectiveActionController {
     /**Draw red borders around required fields. */
     drawRedBorders() {
         let caType = this.caIdentificationData.caTypes;
-        if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
-            this.lookUpUIElementById["caSummary"].drawRedBorder = true;
-        }else{
-            this.lookUpUIElementById["caSummary"].drawRedBorder = false;
-        }
+        this.lookUpUIElementById["caSummary"].drawRedBorder = this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary ? true : false;
+        this.lookUpUIElementById["caPo"].drawRedBorder = this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo ? true : false;
+        this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && !this.caRecord.caLn ? true : false;
     }
 
     /**Draw red borders around required fields. */
@@ -448,11 +511,9 @@ class CaIdentificationController extends CorrectiveActionController {
     /**Draw red asterisk after field label */
     drawAsterisks() {
         let caType = this.caIdentificationData.caTypes;
-        if(caType.forceCaSummary === 'T'){
-            this.lookUpUIElementById["caSummary"].isRequired = true;
-        }else{
-            this.lookUpUIElementById["caSummary"].isRequired = false;
-        }
+        this.lookUpUIElementById["caSummary"].isRequired = caType.forceCaSummary === 'T'? true : false;
+        this.lookUpUIElementById["caPo"].isRequired = caType.poNumberValidate === 'V'? true : false;
+        this.lookUpUIElementById["caLn"].isRequired = caType.poNumberValidate === 'V'? true : false;
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -510,6 +571,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 } 
             }
             this.drawAsterisks();
+            this.updateViews();
         });
     }
     
@@ -523,6 +585,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caPo"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caLn"].isReadOnly = caType.lockPoLineFld === 'T'? true : false;
             this.lookUpUIElementById["caSupPn"].isVisible = caType.supplierPartValidate === 'D'? false : true;
+            this.lookUpUIElementById["caPo"].isVisible = caType.poNumberValidate === 'D'? false : true;
+            this.lookUpUIElementById["caLn"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then PO line is not needed
         }
     }
 

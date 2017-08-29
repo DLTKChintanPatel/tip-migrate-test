@@ -169,6 +169,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 displayLabelID: "LETTER",
                 isVisible: true,
                 isReadOnly: true,
+                width: 'col-xs-6 col-sm-3 col-md-2',
                 dataSourceName: "caLineItem",
                 bindValue: "caLetter",
             },           
@@ -178,8 +179,27 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 displayLabelID: "HIGHEST_LETTER",
                 isVisible: true,
                 isReadOnly: true,
+                width: 'col-xs-6 col-sm-3 col-md-2',
                 dataSourceName: "scope",
                 bindValue: "letterHighest",
+            },
+            {
+                id: "revisedBy",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "revisedBy",
+            },
+            {
+                id: "revisedDate",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "revisedDate",
             },
             {
                 id: "actionDueDate",
@@ -271,6 +291,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 displayLabelID: "CAUSE_DESCRIPTION",
                 isVisible: true,
                 isReadOnly: false,
+                width: 'col-xs-12 col-sm-12 col-md-12',
                 dataSourceName: "caLineItem",
                 bindValue: "causeDescription",
                 attachmentSettingsName: "causeAttachSettings",
@@ -287,6 +308,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 displayLabelID: "CORRECTIVE_ACTION_DESCRIPTION",
                 isVisible: true,
                 isReadOnly: false,
+                width: 'col-xs-12 col-sm-12 col-md-12',
                 dataSourceName: "caLineItem",
                 bindValue: "correctiveActionDescription",
                 attachmentSettingsName: "correctiveActionAttachSettings",
@@ -303,6 +325,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 displayLabelID: "PREVENTIVE_ACTION_DESCRIPTION",
                 isVisible: true,
                 isReadOnly: false,
+                width: 'col-xs-12 col-sm-12 col-md-12',
                 dataSourceName: "caLineItem",
                 bindValue: "preventiveActionDescription",
                 attachmentSettingsName: "preventiveActionAttachSettings",
@@ -463,6 +486,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDomainData.calineCaCo = data.calineCaCoList;
+                    this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+                    this.updateViews();
                     // this.formatDate();
                     // this.domain.setCAList(this.caListGridData);
                 }
@@ -800,7 +825,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     openTaskPlanning() {
         let params = {
-
+            currentLetter: this.caLineItem.caLetter,
+            fromState: this.$state.current.name
         }
         this.$state.go('app.correctiveaction.cataskplan', params);
     }

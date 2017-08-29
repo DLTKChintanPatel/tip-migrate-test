@@ -18,7 +18,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+			<textarea maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 </div>
@@ -66,7 +66,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+			<textarea maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 	<div class="row">

@@ -13,7 +13,7 @@
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].FOLLOW_UP_COMMENTS}}">{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>
-                    <textarea id="" class="form-control" rows="6" ng-model="vm.followupText" ng-change="vm.updateFollowupText()" ng-readonly="vm.caRecord.caStatus !== 'WFL'"></textarea>
+                    <textarea id="" class="form-control" rows="6" ng-model="vm.followupText" ng-change="vm.updateFollowupText()" ng-readonly="vm.caRecord.caStatus !== 'WFL' || !vm.canAddFollowupComments"></textarea>
                     <attachmentbar class="dropdown" settings="vm.followUpAttachSettings" save-parent="vm.saveFollowUpAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -26,7 +26,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">Complete/Reopen</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()" ng-disabled="!vm.canCompleteReopen">Complete/Reopen</button>
             </div>
         </div>
     </div>

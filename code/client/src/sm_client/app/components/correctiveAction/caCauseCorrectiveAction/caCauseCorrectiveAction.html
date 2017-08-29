@@ -22,45 +22,45 @@
         <tipadminuidrawer  sortable-obptions="vm.sortableOptionsAdminDrawerView" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.generalView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSubTierSupplierView" ng-model="vm.subTierSupplierView">
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.subTierSupplierView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.subTierSupplierView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCauseDescriptionView" ng-model="vm.causeDescriptionView">
-            <div class="form-group col-md-12" ng-repeat="element in vm.causeDescriptionView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.causeDescriptionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCorrectiveActionDescView" ng-model="vm.correctiveActionDescView">
-            <div class="form-group col-md-12" ng-repeat="element in vm.correctiveActionDescView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.correctiveActionDescView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPreventiveActionDescView" ng-model="vm.preventiveActionDescView">
-            <div class="form-group col-md-12" ng-repeat="element in vm.preventiveActionDescView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.preventiveActionDescView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRootCauseView" ng-model="vm.rootCauseView">
             <b>{{vm.vari[0].D4_ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.rootCauseView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.rootCauseView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPermanentView" ng-model="vm.permanentView">
             <b>{{vm.vari[0].D5_PERMANENT_CORRECTIVE_ACTION}}</b><br/><br/>
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.permanentView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.permanentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>

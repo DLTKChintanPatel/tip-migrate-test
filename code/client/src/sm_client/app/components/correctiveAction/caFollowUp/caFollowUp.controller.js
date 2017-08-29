@@ -127,26 +127,15 @@ class CaFollowUpController extends CorrectiveActionController {
         ];
         this.followUpView = [
             {
-                id: "followupText",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "FOLLOW_UP_COMMENTS",
-                isVisible: true,
-                isReadOnly: false,
-                attachmentSettingsName: "followupAttachSettings",
-                attachmentSaveEventName: "saveFollowupAttachments",
-                ngChangeEventName: "updateFollowupText",
-                dataSourceName: "caRecord",
-                bindValue: "followupText", 
-            },
-            {
-                id: "caFlwActionDue",
-                elementType: "date",
-                displayLabelID: "DATE_ACTION_DUE",
+                id: "caFlwOk",
+                elementType: "checkbox",
+                displayLabelID: "VERIFIED",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
-                bindValue: "caFlwActionDue"
-            },           
+                bindValue: "caFlwOk",
+                ngChangeEventName: "setResetVerified"
+            },     
             {
                 id: "caFlwDate",
                 elementType: "input",
@@ -164,16 +153,46 @@ class CaFollowUpController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caRecord",
                 bindValue: "caFlwWho"
-            },
-            {
-                id: "caFlwOk",
-                elementType: "checkbox",
-                displayLabelID: "VERIFIED",
+            },  
+             {
+                id: "caFlwActionDue",
+                elementType: "date",
+                displayLabelID: "DATE_ACTION_DUE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
-                bindValue: "caFlwOk",
-                ngChangeEventName: "setResetVerified"
+                bindValue: "caFlwActionDue"
+            },   
+            {
+                id: "whoModified",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "whoModified",
+            }, 
+            {
+                id: "dateModified",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caRecord",
+                bindValue: "dateModified",
+            },
+             {
+                id: "followupText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "FOLLOW_UP_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-xs-12 col-sm-12 col-md-8',
+                attachmentSettingsName: "followupAttachSettings",
+                attachmentSaveEventName: "saveFollowupAttachments",
+                ngChangeEventName: "updateFollowupText",
+                dataSourceName: "caRecord",
+                bindValue: "followupText", 
             },
         ];
         this.reinspectionResultView = [
@@ -304,6 +323,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 displayLabelID: "EFFECTIVENESS_COMMENTS",
                 isVisible: true,
                 isReadOnly: false,
+                width: 'col-xs-12 col-sm-12 col-md-12',
                 dataSourceName: "caRecord",
                 attachmentSettingsName: "effectivenessAttachSettings",
                 attachmentSaveEventName: "saveEffectivenessAttachments",
@@ -325,6 +345,7 @@ class CaFollowUpController extends CorrectiveActionController {
             } 
         }
         this.showHideFieldsBasedOnCaType();
+        this.showHideTaskPlanningButton();
         this.updateViews();
     }
 
@@ -337,6 +358,14 @@ class CaFollowUpController extends CorrectiveActionController {
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
         this.caType.typeStyle === 'T'? this.lookUpUIElementById["effectivenessText"].displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById["effectivenessText"].displayLabelID = "EFFECTIVENESS_COMMENTS";
+    }
+
+    /**Show task plan button if one or more ca line item has task planning enabled*/
+    showHideTaskPlanningButton(){
+        this.hasTaskPlans = false
+        for(var i = 0; i<this.caDomainData.calineCaCo.length && !this.hasTaskPlans; i++){
+            this.hasTaskPlans = this.caDomainData.calineCaCo[i].detailTaskPlanReq === 'T'? true: false; 
+        }
     }
 
     updateViews(){
@@ -657,6 +686,13 @@ class CaFollowUpController extends CorrectiveActionController {
             return false;
         }
         return true;
+    }
+
+    openTaskPlanning() {
+        let params = {
+            fromState: this.$state.current.name
+        }
+        this.$state.go('app.correctiveaction.cataskplan', params);
     }
 }
 

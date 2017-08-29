@@ -18,6 +18,10 @@ let caTaskPlan = angular.module('caTaskPlan', [
         $stateProvider
             .state('app.correctiveaction.cataskplan', {
                 url: '/cataskplan',
+                params: { 
+                    currentLetter : null,
+                    fromState: null
+                },
                 template: '<cataskplan></cataskplan>'
             });
     })

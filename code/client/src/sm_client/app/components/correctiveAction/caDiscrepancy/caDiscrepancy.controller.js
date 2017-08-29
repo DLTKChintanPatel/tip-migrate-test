@@ -169,25 +169,42 @@ class caDiscrepancyController extends CorrectiveActionController {
         ];
         this.generalView = [  
             {
-                id: "descriptionText",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "DISCREPANCY_DESCRIPTION",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "descriptionText",
-                attachmentSettingsName: "discrepancyAttachSettings",
-                attachmentSaveEventName: "saveDiscrepancyAttachments",
-                ngChangeEventName: "updateDiscrepancyText", 
-            },
-            {
                 id: "caLetter",
                 elementType: "input",
                 displayLabelID: "LETTER",
                 isVisible: true,
                 isReadOnly: true,
+                width: 'col-xs-6 col-sm-3 col-md-2',
                 dataSourceName: "caLineItem",
                 bindValue: "caLetter",
+            },        
+            {
+                id: "letterHighest",
+                elementType: "input",
+                displayLabelID: "HIGHEST_LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                width: 'col-xs-6 col-sm-3 col-md-2',
+                dataSourceName: "scope",
+                bindValue: "letterHighest",
+            },   
+            {
+                id: "revisedBy",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "revisedBy",
+            },
+            {
+                id: "revisedDate",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "revisedDate",
             },
             {
                 id: "caCategory",
@@ -199,16 +216,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 dropdownselection: "caCategoryCode",
                 bindValue: "caCategory",
                 inputBindValue: "",
-            },          
-            {
-                id: "letterHighest",
-                elementType: "input",
-                displayLabelID: "HIGHEST_LETTER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "scope",
-                bindValue: "letterHighest",
-            },
+            },  
             {
                 id: "processCode",
                 elementType: "dropdownInputCombo",
@@ -238,7 +246,20 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: false,
                 dataSourceName: "caLineItem",
                 bindValue: "d2ProblemDefined",
-            },            
+            },   
+            {
+                id: "descriptionText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "DISCREPANCY_DESCRIPTION",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "descriptionText",
+                width: "col-xs-12 col-sm-12 col-md-12",
+                attachmentSettingsName: "discrepancyAttachSettings",
+                attachmentSaveEventName: "saveDiscrepancyAttachments",
+                ngChangeEventName: "updateDiscrepancyText", 
+            }         
         ];
 
         this.responseActionView = [            
@@ -477,6 +498,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDiscrepancyData.calineD = data.caLineDList;
+                    this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+                    this.updateViews();
                 }
             });
     }
