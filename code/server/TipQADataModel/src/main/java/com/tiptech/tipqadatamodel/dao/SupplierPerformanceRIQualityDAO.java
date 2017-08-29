@@ -5,10 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -44,7 +44,7 @@ public class SupplierPerformanceRIQualityDAO {
     @Autowired
     DateUtils dateUtils;
     
-    public List<SupplierRIQualityResponseDTO> getSupplierRIQualityRecords(SupplierPerformanceRequestDTO request,
+    public List<SupplierRIQuality> getSupplierRIQualityRecords(SupplierPerformanceRequestDTO request,
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
             Date startDateOfMonth, Date endDateOfMonth) {    
         
@@ -62,10 +62,19 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("  R.QTY_ACCEPTED,");
         sql.append("  R.QTY_REJECTED,");
         sql.append("  R.QTY_SCRAP,");
-        sql.append("  R.LOT_QTY ");
-        sql.append("FROM RI_RECORD R, RI_PO_LINE_ITEM P ");
-        sql.append("WHERE (P.PO_NUMBER = R.PO_NUMBER) and (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
-        sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC < :endDateOfMonth) ");
+        sql.append("  R.LOT_QTY, ");
+        sql.append("  I.RECEIVING_OPPORTUNITY_COUNT, ");
+        sql.append("  (SELECT sum(L.DEFECT_QTY) ");
+        sql.append("     FROM NONCONFORM N, NCLINE L");
+        sql.append("     WHERE (L.NCSN = N.NCSN) ");
+        sql.append("       AND (L.BUSINESS_UNIT = N.BUSINESS_UNIT) ");
+        sql.append("       AND (N.MOD_LINK_SN = R.RISN) ");
+        sql.append("       AND (N.BUSINESS_UNIT = R.BUSINESS_UNIT)");
+        sql.append("       AND (N.MOD_LINK_FROM = 'RI')");
+        sql.append("     GROUP BY N.NCSN) as DEFECT_QTY ");
+        sql.append("FROM RI_RECORD R, RI_PO_LINE_ITEM P, G_ITEM_MASTER I ");
+        sql.append("WHERE (P.PO_NUMBER = R.PO_NUMBER) AND (P.PO_LINE = R.LINE_NUMBER) AND (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("  AND (I.PART_NUMBER = R.PART_NUMBER) AND (I.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
         sql.append("  AND (R.R_STATUS = 'A') ");
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
 
@@ -75,10 +84,10 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append(" AND (R.BUSINESS_UNIT IN (:CHILD_BU_LIST)) ");
 
         if ("T".equals(srSetup.getQualUsesDateRec())) {
-            sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC < :endDateOfMonth) ");
+            sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
         }
         else {
-            sql.append("  AND (R.DATE_COMPLETED >= :startDateOfMonth) AND (R.DATE_COMPLETED < :endDateOfMonth) ");
+            sql.append("  AND (R.DATE_COMPLETED >= :startDateOfMonth) AND (R.DATE_COMPLETED <= :endDateOfMonth) ");
         }
 
         if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
@@ -125,12 +134,12 @@ public class SupplierPerformanceRIQualityDAO {
 
         List<Object[]> qryResponse = query.list();
 
-        List<SupplierRIQualityResponseDTO> resultList = new ArrayList<>();
+        List<SupplierRIQuality> resultList = new ArrayList<>();
         
          for (Object[] item: qryResponse) {
-            SupplierRIQualityResponseDTO dto = new SupplierRIQualityResponseDTO(item);
-            dto.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            dto.setMessage("RI Quality");
+            SupplierRIQuality dto = new SupplierRIQuality(item);
+//            dto.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            dto.setMessage("RI Quality");
             resultList.add(dto);
         }
         return resultList;

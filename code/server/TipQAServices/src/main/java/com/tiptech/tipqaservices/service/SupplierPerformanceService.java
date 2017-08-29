@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO;
-import com.tiptech.tipqadatamodel.dao.SupplierRIQualityResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
@@ -21,18 +21,19 @@ import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateExtn;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -139,8 +140,8 @@ public class SupplierPerformanceService {
         SupplierPerformanceResponseDTO spResponse = new SupplierPerformanceResponseDTO();
         //Note: We can send the rating result for only one vendor to the client
         SpRatingResult spSupplierRatingResult = new SpRatingResult();
-        List<SupplierRIDeliveryResponseDTO> riDeliveries;
-        List<SupplierRIQualityResponseDTO> riQualities = null;
+        List<SupplierRIDelivery> riDeliveries;
+        List<SupplierRIQuality> riQualities = null;
 
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
 
@@ -205,7 +206,7 @@ public class SupplierPerformanceService {
                 else {  //If rating already exists, bypass recalculation and return back the exising results to the client
                     BaseVendorRate baseVendorRate;
                     SrVendorRateActivity srVendorRateActivity;
-                    SrVendorRateExtn srVendorRateExtn;
+                    SrVendorRateQm srVendorRateQm;
 
                     baseVendorRate = srVendorRates.get(0);
                     spSupplierRatingResult.setBaseVendorRate(baseVendorRate);
@@ -213,10 +214,11 @@ public class SupplierPerformanceService {
                             baseVendorRate, spSupplierSearch);
                     spSupplierRatingResult.setSrVendorRateActivity(srVendorRateActivity);
                     
-                    //srVendorRateExtn = supplierRatingDAO.getSupplierRatingExtn(srVendorRate.getSrVendorRatePk());
+                    srVendorRateQm = supplierRatingDAO.getSupplierRatingQm( baseVendorRate, spSupplierSearch);
+                    spSupplierRatingResult.setSrVendorRateQm(srVendorRateQm);
                     riDeliveries = supplierPerformanceReceivingService.getSupplierRIDeliveryRecords(request, 
                             srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-                    for (SupplierRIDeliveryResponseDTO dto : riDeliveries) {
+                    for (SupplierRIDelivery dto : riDeliveries) {
                         //String siteCode = (request.getIncludeSiteLevelRating() ? dto.getSiteCode() : null);
                         SrDelivery delivery = srDeliveryDAO.getSrDelivery(dto.getReceiverNum(), dto.getSrReceiverId(), dto.getBusinessUnit());
                         BeanUtils.copyProperties(delivery, dto);
@@ -227,7 +229,7 @@ public class SupplierPerformanceService {
         
                 }
 
-                //Return only the first rating result back to the client
+                //Return only the first rating result (Only Vendor level, no Site level) back to the client
                 if (!firstResultPopulated && !isNull(spSupplierRatingResult) && !isNull(spSupplierRatingResult.getBaseVendorRate())
                         && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
                     spResponse.setSpRatingResult(spSupplierRatingResult);
@@ -250,7 +252,7 @@ public class SupplierPerformanceService {
 
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
         SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
-        SrVendorRateExtn srVendorRateExtn = spRatingResult.getSrVendorRateExtn();
+        SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
 
         
         baseVendorRate.setVNumber(spSupplierSearch.getSupplier());
@@ -275,14 +277,16 @@ public class SupplierPerformanceService {
         baseVendorRate.setPercentEarly(riDeliveryRating.getDeliveryPieces().getResultEarly());
         baseVendorRate.setPercentLate(riDeliveryRating.getDeliveryPieces().getResultLate());
         baseVendorRate.setRiDelivery(riDeliveryRating.getResult());
+        
+        //Old Activity: not needed anymore
         //baseVendorRate.setActivity(riDeliveryRating.getActivity().toString().substring(0, 1));
 
         //Quality info
         baseVendorRate.setQtyAcc(riQualityRating.getQualityPieces().getQtyAccepted());
-        baseVendorRate.setQtyRej(riQualityRating.getQualityPieces().getQtyAccepted());
+        baseVendorRate.setQtyRej(riQualityRating.getQualityPieces().getQtyRejected());
         baseVendorRate.setQtyPercentAcc(riQualityRating.getQualityPieces().getResult());
         baseVendorRate.setLotAcc(riQualityRating.getQualityLots().getQtyAccepted());
-        baseVendorRate.setLotRej(riQualityRating.getQualityLots().getQtyAccepted());
+        baseVendorRate.setLotRej(riQualityRating.getQualityLots().getQtyRejected());
         baseVendorRate.setLotPercentAcc(riQualityRating.getQualityLots().getResult());
         baseVendorRate.setRiQuality(riQualityRating.getResult());
         
@@ -303,21 +307,28 @@ public class SupplierPerformanceService {
         srVendorRateActivity.setRiActivity(riDeliveryRating.getActivity().toString().substring(0, 1));
         
         /* Delivery Activity takes precedence over Quality */
-        if (riDeliveryRating.getActivity().equals(EnumTypes.ACTIVITY_TYPE.NONE)) {
+        if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
             srVendorRateActivity.setRiActivity(riQualityRating.getActivity().toString().substring(0, 1));
         }
         
         supplierPerformanceDAO.saveSrVendorRateActivity(srVendorRateActivity);
         
-        //logger.debug(assert(srVendorRate.getSrVendorRatePk() == n) : "Primary key mismatch in SR_VENDOR_RATE and SR_VENDOR_RATE_EXTN !");
+        //logger.debug(assert(srVendorRate.getSrVendorRatePk() == n) : "Primary key mismatch in SR_VENDOR_RATE and SR_VENDOR_RATE_QM !");
         //hibernate always returns the actual pk minus one, so added 1 here...
         /** @TODO test pk+1 w/ MSSql */
-        //srVendorRateExtn.setSrVendorRatePk(srVendorRate.getSrVendorRatePk()+1);
-        //if (!StringHelper.isNullorEmpty(siteCode)) {
-        //    srVendorRateExtn.setSiteCode(siteCode);
-        //}
-
-        /** @DONE Enable saving of SrVendorRateExtn once table is created  */
-        //supplierPerformanceDAO.saveSrVendorRateExtn(srVendorRateExtn);
+        srVendorRateQm.setRatingType(spSupplierSearch.getCalcType().toString().substring(0, 1));
+        srVendorRateQm.setVNumber(baseVendorRate.getVNumber());
+        if (!StringHelper.isNullorEmpty(siteCode)) {
+            srVendorRateQm.setSiteCode(siteCode);
+        }
+        srVendorRateQm.setPartNumber(spSupplierSearch.getPartNumber());
+        srVendorRateQm.setCommRef(spSupplierSearch.getCommodity());
+        srVendorRateQm.setRYr(baseVendorRate.getRYr());
+        srVendorRateQm.setRMnt(baseVendorRate.getRMnt());
+        srVendorRateQm.setBusinessUnit(baseVendorRate.getBusinessUnit());
+        srVendorRateQm.setDpmoPercent(riQualityRating.getYieldPercent());
+        srVendorRateQm.setDpmoOverall(riQualityRating.getDPMO());
+        srVendorRateQm.setRateFk(rateFk);
+        supplierPerformanceDAO.saveSrVendorRateQm(srVendorRateQm);
     }
 }

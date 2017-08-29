@@ -12,7 +12,7 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
@@ -88,8 +88,8 @@ public class SupplierPerformanceReceivingDAO {
             sqlCommon.append(" WHERE (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
         }
         /** @TODO use MaxDayBack and QUAL_USES_DATE_REC on dates!!! */
-        sqlCommon.append(" AND (((RI.DATE_REC >= :startDateOfMonth) AND (RI.DATE_REC < :endDateOfMonth)) ");
-        sqlCommon.append("   OR ((RI.DATE_COMPLETED >= :startDateOfMonth) AND (RI.DATE_COMPLETED < :endDateOfMonth))) ");
+        sqlCommon.append(" AND (((RI.DATE_REC >= :startDateOfMonth) AND (RI.DATE_REC <= :endDateOfMonth)) ");
+        sqlCommon.append("   OR ((RI.DATE_COMPLETED >= :startDateOfMonth) AND (RI.DATE_COMPLETED <= :endDateOfMonth))) ");
         sqlCommon.append(" AND (RI.SUPPLIER = V.V_NUMBER) ");
         sqlCommon.append(" AND (RI.R_STATUS = 'A') ");
         sqlCommon.append(" AND (V.R_STATUS = 'A') ");
@@ -195,7 +195,7 @@ public class SupplierPerformanceReceivingDAO {
         
     }
 
-    public List<SupplierRIDeliveryResponseDTO> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, SrSetup srSetup,
+    public List<SupplierRIDelivery> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, SrSetup srSetup,
             Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList) {    
         
         StringBuilder sql = new StringBuilder(2048);
@@ -224,7 +224,7 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  AND (S.R_STATUS = 'A') ");
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
         sql.append("  AND (R.REINSPECT = 'F') ");
-        sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC < :endDateOfMonth) ");
+        sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
         sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) and (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
 
         //To support Multiple Master BU, we MUST limit results to either the current
@@ -288,12 +288,12 @@ public class SupplierPerformanceReceivingDAO {
 
         List<Object[]> qryResponse = query.list();
 
-        List<SupplierRIDeliveryResponseDTO> resultList = new ArrayList<>();
+        List<SupplierRIDelivery> resultList = new ArrayList<>();
         
          for(Object[] item: qryResponse){
-            SupplierRIDeliveryResponseDTO dto = new SupplierRIDeliveryResponseDTO(item);
-            dto.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            dto.setMessage("RI Delivery");
+            SupplierRIDelivery dto = new SupplierRIDelivery(item);
+//            dto.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            dto.setMessage("RI Delivery");
             resultList.add(dto);
         }
         return resultList;
@@ -311,7 +311,7 @@ public class SupplierPerformanceReceivingDAO {
             String partNumber, 
             String commodity,
             Boolean bySiteCode,
-            EnumTypes.ACTIVITY_TYPE activityType) {  //RECEIVE or QUALITY
+            EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {  //RECEIVE or QUALITY
         
         Class vrClass;
         switch (calcType) {
@@ -352,7 +352,7 @@ public class SupplierPerformanceReceivingDAO {
         }
         else {
             List<String> activityList = new ArrayList<>();
-            activityList.add(EnumTypes.ACTIVITY_TYPE.NONE.toString().substring(0, 1));
+            activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.toString().substring(0, 1));
             activityList.add(activityType.toString().substring(0, 1));  //R or Q
             cr.add(Restrictions.in("activity", activityList));
         }
