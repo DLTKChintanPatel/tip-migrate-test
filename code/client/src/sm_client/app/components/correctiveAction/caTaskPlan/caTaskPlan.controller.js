@@ -11,6 +11,9 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.fromState = $stateParams.fromState;
         this.caTaskPlanService = caTaskPlanService;
         this.caTaskPlanGridContainer = 'caTaskPlanGridContainer';
+        this.caCodesGridContainer = 'caCodesGridContainer';
+        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
+        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
         this.gridCanEdit = true;
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;
@@ -23,7 +26,15 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caDomainData = this.domain.getDomainData();
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caDomainData.caResults;
-        this.caTaskPlanGridConfig = this.getTaskPlanGridConfig();
+        this.letterList = [];
+        if(this.caDomainData.caTypes.consolidateTaskPlan === 'T' && this.caRecord.caStatus === 'WCA'){
+            for(var i = 0; i<this.caDomainData.calineD.length; i++){
+                this.letterList.push({
+                    letter: this.caDomainData.calineD[i].caLetter
+                })
+            }
+        }
+        this.caTaskPlanGridConfig = this.getTaskPlanGridConfig(this);
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
         this.applyEditCapabilities();
@@ -56,9 +67,9 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.setupAttachBars(this.followUpAttachSettings);
     }
 
-    getTaskPlanGridConfig(){
+    getTaskPlanGridConfig(self){
             let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-            gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caPwadmin);
+            gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], self);
             gridConfig['editing'] =  {
                 mode: 'cell'
             }
@@ -67,11 +78,31 @@ class CaTaskPlanController extends CorrectiveActionController {
                 'editing.allowUpdating': 'vm.gridcanedit',  
                 'editing.allowAdding': false, 
             }
-            if(this.caPwadmin.allowTaskPlanSequence === "T"){
-                gridConfig.bindingOptions['editing.allowDeleting'] = 'vm.gridcanedit';
+            // if(this.caPwadmin.allowTaskPlanSequence === "T"){
+            //     gridConfig.bindingOptions['editing.allowDeleting'] = 'vm.gridcanedit';
+            // }
+            gridConfig['selection'] = {
+                mode: "multiple"
+            }
+            // gridConfig['scrolling'] = {
+            //     mode: 'virtual',
+            //     showScrollbar: 'always'
+            // }
+            // gridConfig['height'] = 500;
+            gridConfig['paging'] = {
+                pageSize: 5
             }
             gridConfig['customizeColumns'] = (columns) => {
 			$.each(columns, function(index, col) {
+                    if(self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA'){
+                        if (col.dataField === 'caLetter') {
+                            col.lookup = {
+                                dataSource: self.letterList,
+                                valueExpr: 'letter',
+                                displayExpr: 'letter'
+                            }
+                        }
+                    }
                     if (col.dataField === 'correctOrPrevent') {
                         col.lookup = {
                             dataSource: [
@@ -91,24 +122,13 @@ class CaTaskPlanController extends CorrectiveActionController {
                 if(keys.length == 0){
                     e.component.selectRowsByIndexes(0);
                     this.caRowData = e.component.getSelectedRowsData(0)[0];
-                    // if(this.caRowData){
-                    //     let defer = this.getCA(this.caRowData);
-                    //     defer.then(data => {
-                    //         if (!data.message) {
-                    //             this.domain.setDomainData(data);
-                    //             let rowData = data.caResults;
-                    //             super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
-
-                    //         }
-                    //     });
-                    // }
                 }
                 if(this.caPwadmin.allowTaskPlanSequence === "T"){
                     this.initDragging(e.element, this); 
                 }        
             }
             gridConfig['onEditingStart'] = (e) => {
-                $log.info('onSelectionChanged', e);  
+                $log.info('onEditingStart', e);  
                 let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.key);
                 if(this.selectedRowIndex !== currentRow){
                     gridSelectRows(this.caTaskPlanGridContainer, e.key, false);
@@ -122,7 +142,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 //On grid data update this event is getting fired with null selected data 
                 if(e.selectedRowsData.length > 0){
                     let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.selectedRowsData[0]);
-                    if(this.selectedRowIndex !== currentRow){
+                    if((this.selectedRowIndex !== currentRow) && (currentRow != -1)){
                         gridSaveEditData(this.caTaskPlanGridContainer);
                         this.saveTaskPlans(true);
                     }
@@ -131,31 +151,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                     e.component.selectRowsByIndexes(this.selectedRowIndex);
                 }
             }
-            gridConfig['onRowClick'] = (e) => {
-                $log.info('onRowClick', e);
-                // let defer = this.getCA(e.data);
-                // defer.then(data => {
-                //     $log.info('Received Selected Row Data: ', data);
-                //     if (data.message) {                    
-                //         this.$state.go('error', { data: data.message }); 
-                //     }else{
-                //         if(data){
-                //             this.domain.setDomainData(data);
-                //             this.navigateToIdentificationTab(data.caResults);
-                //         }
-                //     }
-                // });
-            }
             gridConfig['onRowRemoved'] = (e) => {
                 $log.info('onRowRemoved', e);    
                 gridSaveEditData(this.caTaskPlanGridContainer);
                 this.saveTaskPlans(true);        
-            }
-            gridConfig['onInitNewRow'] = (e) => {
-                $log.info('onInitNewRow', e);            
-            }
-            gridConfig['onRowUpdating'] =(e) => {
-                $log.info('onRowUpdating');
             }
             gridConfig['forceIsoDateParsing'] = false;
             gridConfig['onRowPrepared'] = (e) => {
@@ -335,7 +334,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
 
         resetRevisionFlag() {
-            for(var i= 0; i<this.caTaskPlanGridData.length; i++){
+            for(var i= 0; this.caTaskPlanGridData && i<this.caTaskPlanGridData.length; i++){
                 this.caTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
                 this.caTaskPlanGridData[i].isFollowupTextRevised = 'F';
             }
@@ -412,6 +411,161 @@ class CaTaskPlanController extends CorrectiveActionController {
                 this.gridCanEdit = false;
             }
             
+        }
+
+        deleteTasks() {
+            let dataGrid = getGridInstance(this.caTaskPlanGridContainer);            
+            let selectedRows = dataGrid.getSelectedRowsData(0);
+            for (var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
+                let selectedRowIndex = this.caTaskPlanGridData.indexOf(selectedRows[dataIndex]);
+                this.caTaskPlanGridData.splice(selectedRowIndex, 1);
+            }
+            this.saveTaskPlans();
+        }
+
+        insertTaskByCaCodes() {
+            $log.info('insertTask');
+            let dataGrid = getGridInstance(this.caCodesGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData(0);
+            angular.element('#CategoryCodeSelect').modal('hide');
+            let lastSequence = this.findLastSequenceNumber();
+            let row = this.getSelectedRow();
+            if(row) {
+                lastSequence = row.taskSequence;
+                let offset = selectedRows.length;
+                for (var dataIndex = 0; dataIndex < this.caTaskPlanGridData.length; dataIndex++) {
+                    if ((this.caTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
+                        this.caTaskPlanGridData[dataIndex].taskSequence += offset;
+                    }
+                }
+            }
+            this.insertTask(selectedRows, lastSequence);
+        }
+
+        insertTasksUsingTemplate() {
+            $log.info('insertTask');
+            angular.element('#TaskPlanTemplateSelect').modal('hide');
+            let lastSequence = this.findLastSequenceNumber();
+            this.insertTask(this.taskPlanTemplateLower, lastSequence);
+        }
+
+        insertTask(selectedRows, lastSequence) {
+            if(!selectedRows){
+                return;
+            }
+
+            for(var i=0; i<selectedRows.length; i++) {
+                let taskObject = {
+                    "index": 0,
+                    "tpsn": 0,
+                    "parentTpsn": 0,
+                    "casn": this.caRecord.casn,
+                    "caLetter": this.currentLetter? this.currentLetter : 'A',
+                    "businessUnit": this.userData.businessUnit,
+                    "correctCode": selectedRows[i].correctCode,
+                    "correctLongDesc": selectedRows[i].correctLongDesc,
+                    "taskPlanMtsn": 0,
+                    "attachGrpTaskPlan": 0,
+                    "isTaskPlanTextRevised": "F",
+                    "correctOrPrevent": "C",
+                    "assignTo": null,
+                    "daysRequired": 0,
+                    "dateActionDue": null,
+                    "dateExtended": null,
+                    "extendedBy": null,
+                    "dateVerified": null,
+                    "verifiedBy": null,
+                    "nextEscDate": null,
+                    "lastEscLoginid": null,
+                    "revision": 1,
+                    "whoModified": this.userData.loginId,
+                    "dateModified": null,
+                    "taskId": 1,
+                    "predecessorId": 0,
+                    "caLetterOrd": null,
+                    "followupMtsn": 0,
+                    "attachGrpFollowup": 0,
+                    "isFollowupTextRevised": "F",
+                    "escsn": 1,
+                    "taskSequence": ++lastSequence,
+                    "followupText": null,
+                    "taskPlanText": null
+                }
+                this.caTaskPlanGridData.push(taskObject);
+            }     
+            this.saveTaskPlans(true);
+        }
+
+        openCorrectiveActionCodeGrid() {
+            this.caCodesGridConfig = this.getCaCodesGridConfig();
+            this.caCodesGridData = this.caDomainData.caCode;
+            angular.element('#CategoryCodeSelect').modal('show');
+        }
+
+        getCaCodesGridConfig() {
+            let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+            gridConfig['columns'] = this.caTaskPlanService.getCaCodesGridColumns(this.vari[0]);
+            gridConfig['onContentReady'] = (e) => {    
+                $log.info('onContentReady', e);    
+            }
+            gridConfig['selection'] = {
+                mode: "multiple"
+            }
+            return gridConfig;
+        }
+
+        findLastSequenceNumber() {
+            let sequences = [];
+            for(var i=0; i<this.caTaskPlanGridData.length; i++){
+                sequences.push(parseInt(this.caTaskPlanGridData[i].taskSequence));
+            }
+            if(sequences.length > 0){
+                return Math.max.apply(null, sequences);
+            }else{
+                return 0;
+            }
+        }
+
+        openTaskPlanTemplatesGrid() {
+             this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+             this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+             let request = {
+                 caType: this.caRecord.caType,
+                 businessUnit: this.userData.businessUnit
+             }
+             this.taskPlanTemplates = this.caTaskPlanService.getTaskPlanTemplate(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.taskPlanTemplates = data.taskPlanTemplates;
+                    }
+                });
+            angular.element('#TaskPlanTemplateSelect').modal('show');
+        }
+
+        getTaskPlanTemplateUpperGridConfig() {
+            let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+            gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+            gridConfig['onRowClick'] = (e) => {
+                $log.info('onRowClick', e);
+                let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
+                this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
+            }
+            gridConfig['paging'] = {
+                pageSize: 5
+            }
+            return gridConfig;
+        }
+
+        getTaskPlanTemplateLowerGridConfig() {
+            let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+            gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+            gridConfig['paging'] = {
+                pageSize: 5
+            }
+            return gridConfig;
         }
 }
 

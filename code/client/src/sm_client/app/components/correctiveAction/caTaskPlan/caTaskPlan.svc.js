@@ -18,7 +18,11 @@ class caTaskPlanService {
         return this.dataService.saveTaskPlans(request, hideLoadPanel).then(result => result.data);
     }
 
-    getTaskPlanGridColumns(lang, caPwadmin){
+    getTaskPlanTemplate(request) {
+        return this.dataService.getCaTaskPlanTemplate(request).then(result => result.data);
+    }
+
+    getTaskPlanGridColumns(lang, self){
          let columns = [
             {            
                 alignment: 'center',
@@ -38,14 +42,14 @@ class caTaskPlanService {
                 alignment: 'center',
                 dataField: 'caLetter',
                 caption: lang.CA_LETTER,
-                allowEditing: false,
-                cssClass: 'readonly'
+                cssClass: (self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA')? '':'readonly',
+                allowEditing: (self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA')? true:false
             }, 
             {
                 alignment: 'center',
                 dataField: 'taskSequence',
                 caption: lang.TASK_SEQUENCE,
-                allowEditing: caPwadmin.allowTaskPlanSequence === 'T'? true:false,
+                allowEditing: self.caPwadmin.allowTaskPlanSequence === 'T'? true:false,
                 sortOrder: 'asc'
             }, 
             {
@@ -62,8 +66,8 @@ class caTaskPlanService {
                 alignment: 'center',
                 dataField: 'daysRequired',
                 caption: lang.DAYS_REQUIRED,
-                allowEditing: false,
-                cssClass: 'readonly'
+                cssClass: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? '' : 'readonly',
+                allowEditing: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? true:false
             },
             {            
                 alignment: 'center',
@@ -91,6 +95,79 @@ class caTaskPlanService {
         return columns;
     }
     
+    getCaCodesGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'correctCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'correctLongDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'appliesToFracas',
+                caption: lang.APPLIES_TO_FRACAS
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateUpperColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskPlanTemplateUpper.templateName',
+                caption: lang.TASK_PLAN_TEMPLATE_NAME
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskPlanTemplateUpper.templateDesc',
+                caption: lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskPlanTemplateUpper.businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateLowerColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'correctCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'correctLongDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
     static factory(dataService) {
         return new caTaskPlanService(dataService);
     }
