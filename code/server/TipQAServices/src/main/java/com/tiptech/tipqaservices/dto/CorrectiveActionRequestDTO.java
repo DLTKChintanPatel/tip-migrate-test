@@ -18,6 +18,18 @@ public class CorrectiveActionRequestDTO {
     private String supplierNumber;
     private String siteCode;
 
+    public CorrectiveActionRequestDTO() {
+    }
+
+    public CorrectiveActionRequestDTO(String businessUnit, long casn, long typeRev, String caType, String supplierNumber, String siteCode) {
+        this.businessUnit = businessUnit;
+        this.casn = casn;
+        this.typeRev = typeRev;
+        this.caType = caType;
+        this.supplierNumber = supplierNumber;
+        this.siteCode = siteCode;
+    }
+
     public String getSiteCode() {
         return siteCode;
     }
