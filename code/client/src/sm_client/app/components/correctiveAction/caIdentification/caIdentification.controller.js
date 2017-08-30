@@ -28,7 +28,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        this.sortableOptionsCADrawer = {
+        this.sortableOptionsAdminDrawer = {
             connectWith: '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
@@ -64,14 +64,23 @@ class CaIdentificationController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-    }
-    // loadUILayout() {
 
-    //     this.defaultUiFields();
-    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-    //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
-    // }
+        //Disable drag and drop when accessType is 'N' or 'V'
+        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsCriticalView = {
+                disabled : true
+            }
+            this.sortableOptionsQuantityView = {
+                disabled : true
+            }
+            this.sortableOptionsStandardView = {
+                disabled : true
+            }
+        }
+    }
 
     assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
@@ -424,6 +433,7 @@ class CaIdentificationController extends CorrectiveActionController {
     saveData() {
         if(this.validateRequiredField()){
             this.caRecord.caSupplier = this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier;
+            this.caRecord.siteCode = this.caRecord.casn? this.caRecord.siteCode : this.userData.restrictSupplierSite;
             this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
             this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
             this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
@@ -452,6 +462,13 @@ class CaIdentificationController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                        this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                        this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                        this.caIdentificationData.caCode = data.caCode;
+                        this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                        this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                        this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                        this.caIdentificationData.caCategories = data.caCategories;
                         this.eraseRedBorders();
                         this.updateViews();
                         // this.domain.setCAList(this.caListGridData);
@@ -472,6 +489,17 @@ class CaIdentificationController extends CorrectiveActionController {
         this.isCaViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsDiscrepancy336){
+            this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
+            this.setScreenViewOnly();
+        }
     }
 
     /**Validate required fields */
@@ -570,6 +598,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.setScreenViewOnly();
                 } 
             }
+            this.applyMenuItemAccess();
             this.drawAsterisks();
             this.updateViews();
         });
