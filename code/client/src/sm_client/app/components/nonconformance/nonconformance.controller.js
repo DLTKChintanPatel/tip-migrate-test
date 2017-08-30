@@ -16,16 +16,28 @@ class NonconformanceController extends ComponentController{
         });          
                           
     }
-    // //Set the header information using jQuery. 
-    // setHeaderInfo(auditType, auditStatus, amSn, businessUnit) { // need to update the params ::::::::::::::::
-    //     $("#headerRevision").text(auditType);
-    //     $("#headerStatus").text(auditStatus);
-    //     $("#headerRevisedBy").text(amSn);
-    //     $("#headerDateRevised").text(businessUnit);
-    //     $("#headerAssignedTo").text(auditType);
-    //     $("#headerBusinessUnit").text(auditType);
-    //     $("#headerGeneratedFrom").text(auditType);
-    // }
+
+    //Set the header information using jQuery. 
+    setHeaderInfo(ncRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        $("#headerRevision").text(ncRecord.revision);
+        $("#headerStatus").text(ncRecord.ncStatus);
+        $("#headerRevisedBy").text(ncRecord.whoModified);
+        $("#headerDateRevised").text(ncRecord.dateModified);
+        $("#headerAssignedTo").text(ncRecord.ncWhoResp);
+        $("#headerBusinessUnit").text(ncRecord.businessUnit);
+        $("#headerGeneratedFrom").text(ncRecord.modLinkFrom? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
+        $("#headerNcNumber").text(ncRecord.ncnumber);
+    }
+
+    getPaddedSn(ncsn) {
+        if(ncsn != null){
+            let padding = "00000000";
+            let paddedNcsn = padding.substring(ncsn.toString().length) + ncsn;
+            return paddedNcsn;
+        }else{
+            return "";
+        }
+    }
     
     navigateToIdentification(params) {
         this.$state.go('app.nonconformance.ncidentification', params);
