@@ -150,8 +150,8 @@ public class BusinessUnitDAO extends BaseDAO {
         
     }
     
-    //If businessUnit is standalone or Local Business Unit, it returns businessUnit
-    //If businessUnit is MBU, it returns all the childrens of the MBU.
+    //If businessUnit is standalone or Local Business Unit, it returns back the same businessUnit
+    //If businessUnit is MBU, it returns all the childrens of the MBU and not the MBU.
     public List<String> getChildBusinessUnits(String businessUnit) {
         
         Session session = sessionFactory.getCurrentSession();

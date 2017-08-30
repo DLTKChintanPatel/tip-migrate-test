@@ -4,7 +4,7 @@ import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateExtn;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
@@ -100,79 +100,6 @@ public class SupplierRatingDAO {
         
         SrVendorLetter queryResult = (SrVendorLetter) query.uniqueResult();
         
-        return queryResult;
-    }
-    
-    public List<BaseVendorRate> getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            String businessUnit, SpSupplierSearch spSupplierSearch) {
-        
-        Class vrClass;
-        switch (calcType) {
-            case PART_NUMBER:
-                vrClass = SrVendorRatePn.class;
-                break;
-            case COMMODITY:
-                vrClass = SrVendorRateCc.class;
-                break;
-            default :   //SUPPLIER
-                vrClass = SrVendorRate.class;
-                break;
-        }
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(vrClass);
-        cr.add(Restrictions.eq("VNumber", spSupplierSearch.getSupplier()));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if (vrClass.equals(SrVendorRatePn.class)  && (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber()))) {
-            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
-        }
-        else if (vrClass.equals(SrVendorRateCc.class)  && (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity()))) {
-            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
-        }
-        
-        cr.addOrder(Order.desc("RYr"));
-        cr.addOrder(Order.desc("RMnt"));
-        List SrVendorRateList = cr.list();
-        return SrVendorRateList;
-    }
-    
-    public SrVendorRateActivity getSupplierRatingActivity(BaseVendorRate baseVendorRate, 
-            SpSupplierSearch spSupplierSearch) {
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().toString().substring(0, 1)));
-        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
-        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
-            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
-        }
-        if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
-            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
-        }
-        if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
-            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
-        }
-        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
-        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
-        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
-        SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
-        return queryResult;
-    }
-    
-    public SrVendorRateActivity getSupplierRatingActivity(long rateFk, String ratingType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("rateFk", rateFk));
-        cr.add(Restrictions.eq("ratingType", ratingType));
-        SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
-        return queryResult;
-    }
-    
-    public SrVendorRateExtn getSupplierRatingExtn(long srVendorRatePk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRateExtn.class);
-        cr.add(Restrictions.eq("srVendorRatePk", srVendorRatePk));
-        SrVendorRateExtn queryResult = (SrVendorRateExtn) cr.uniqueResult();
         return queryResult;
     }
     

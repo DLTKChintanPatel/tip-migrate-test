@@ -5,7 +5,9 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -22,6 +24,7 @@ public class SpRIRate {
     private BigDecimal weightPieces = BigDecimal.ZERO;
     private BigDecimal weightLots = BigDecimal.ZERO;;
     private BigDecimal result = BigDecimal.ZERO;;
+    private EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE; 
     private Boolean defaultCalc;
 
     public SpRIRate() {
@@ -58,6 +61,14 @@ public class SpRIRate {
         this.result = result;
     }
 
+    public EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE getActivity() {
+        return activity;
+    }
+
+    public void setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity) {
+        this.activity = activity;
+    }
+
     public Boolean getDefaultCalc() {
         return defaultCalc;
     }
@@ -66,21 +77,31 @@ public class SpRIRate {
         this.defaultCalc = defaultCalc;
     }
 
+    /* formula: result = (((percentPieces * weightPieces) + (percentLots * weightLots)) / 100); */
     public static BigDecimal calculate(BigDecimal percentPieces, BigDecimal percentLots, BigDecimal weightPieces, BigDecimal weightLots) {
-        BigDecimal res = BigDecimal.ZERO;
+        BigDecimal result = BigDecimal.ZERO;
         try {
-            //result = (((percentPieces * weightPieces) + (percentLots * weightLots)) / 100);
-            res = ((percentPieces.multiply(weightPieces)).add(percentLots.multiply(weightLots))).divide(BigDecimal.valueOf(100L));
+            if (!isNull(percentPieces) && !isNull(weightPieces)) {
+                result = percentPieces.multiply(weightPieces);
+            }
+            if (!isNull(percentLots) && !isNull(weightLots)) {
+                result = result.add(percentLots.multiply(weightLots));
+            }
+            if (result.compareTo(BigDecimal.ZERO) > 0) {
+                result = result.divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
+            }
+            
+            //result = ((percentPieces.multiply(weightPieces)).add(percentLots.multiply(weightLots))).divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
         }
         catch (ArithmeticException e) {
-            //
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance RI Rate Calculation");
         }
-        return res;
+        return result;
     }
     
     public BigDecimal calculate(BigDecimal percentPieces, BigDecimal percentLots) {
-        result = this.calculate(percentPieces, percentLots, this.getWeightPieces(), this.getWeightLots());
-        return result;
+        return SpRIRate.calculate(percentPieces, percentLots, this.getWeightPieces(), this.getWeightLots());
     }
     
 }

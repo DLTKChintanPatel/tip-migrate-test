@@ -9,8 +9,10 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
+import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRIDeliveryResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
@@ -22,6 +24,8 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -40,6 +44,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierPerformanceReceivingDAO")
 @Transactional
 public class SupplierPerformanceReceivingDAO {
+    
+    final static Logger logger = LogManager.getLogger(SupplierPerformanceReceivingDAO.class);
+
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -81,8 +88,8 @@ public class SupplierPerformanceReceivingDAO {
             sqlCommon.append(" WHERE (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
         }
         /** @TODO use MaxDayBack and QUAL_USES_DATE_REC on dates!!! */
-        sqlCommon.append(" AND (((RI.DATE_REC >= :startDateOfMonth) AND (RI.DATE_REC < :endDateOfMonth)) ");
-        sqlCommon.append("   OR ((RI.DATE_COMPLETED >= :startDateOfMonth) AND (RI.DATE_COMPLETED < :endDateOfMonth))) ");
+        sqlCommon.append(" AND (((RI.DATE_REC >= :startDateOfMonth) AND (RI.DATE_REC <= :endDateOfMonth)) ");
+        sqlCommon.append("   OR ((RI.DATE_COMPLETED >= :startDateOfMonth) AND (RI.DATE_COMPLETED <= :endDateOfMonth))) ");
         sqlCommon.append(" AND (RI.SUPPLIER = V.V_NUMBER) ");
         sqlCommon.append(" AND (RI.R_STATUS = 'A') ");
         sqlCommon.append(" AND (V.R_STATUS = 'A') ");
@@ -188,8 +195,8 @@ public class SupplierPerformanceReceivingDAO {
         
     }
 
-    public List<SupplierRIDeliveryResponseDTO> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, SrSetup srSetup,
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitList) {    
+    public List<SupplierRIDelivery> getSupplierRIDeliveryRecords(SupplierPerformanceRequestDTO request, SrSetup srSetup,
+            Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList) {    
         
         StringBuilder sql = new StringBuilder(2048);
 
@@ -217,13 +224,13 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  AND (S.R_STATUS = 'A') ");
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
         sql.append("  AND (R.REINSPECT = 'F') ");
-        sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC < :endDateOfMonth) ");
+        sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
         sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) and (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
 
         //To support Multiple Master BU, we MUST limit results to either the current
         //  LBU when ran from there, or if in the MBU we must find records in itself 
         //  or all child BUs.
-        sql.append(" AND (R.BUSINESS_UNIT IN (:BU_LIST)) ");
+        sql.append(" AND (R.BUSINESS_UNIT IN (:CHILD_BU_LIST)) ");
 
         if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
             sql.append(" AND (R.PART_NUMBER = :PART_NUMBER) ");
@@ -235,7 +242,7 @@ public class SupplierPerformanceReceivingDAO {
         
         sql.append(" AND (R.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
         sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_LIST)))) ");
+        sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
 
         if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
             sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
@@ -258,7 +265,8 @@ public class SupplierPerformanceReceivingDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameterList("BU_LIST", businessUnitList);
+        query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
+        query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
         query.setParameter("SUPPLIER", request.getSupplier());
         query.setParameter("startDateOfMonth", startDateOfMonth);
         query.setParameter("endDateOfMonth", endDateOfMonth);
@@ -280,38 +288,14 @@ public class SupplierPerformanceReceivingDAO {
 
         List<Object[]> qryResponse = query.list();
 
-        List<SupplierRIDeliveryResponseDTO> resultList = new ArrayList<>();
+        List<SupplierRIDelivery> resultList = new ArrayList<>();
         
-         for(Object item[] : qryResponse){
-            SupplierRIDeliveryResponseDTO delivery = new SupplierRIDeliveryResponseDTO();
-            delivery.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            delivery.setMessage("RI Delivery");
-            delivery.setBusinessUnit((String)item[0]);
-            delivery.setReceiverNum((String)item[1]);
-            if (!isNull(item[2])) {
-                long rid = ((BigDecimal)item[2]).longValue();
-                delivery.setSrReceiverId(rid);
-            }
-            delivery.setSupplier((String)item[3]);
-            delivery.setSiteCode((String)item[4]);
-            delivery.setPartNumber((String)item[5]);
-            delivery.setPoNumber((String)item[6]);
-            if (!isNull(item[7])) {
-                long ln = ((BigDecimal)item[7]).longValue();
-                delivery.setLineNumber(ln);
-            }
-            delivery.setDateRec((Date)item[8]);
-            delivery.setDueDate((Date)item[9]);
-            delivery.setDateCompleted((Date)item[10]);
-            delivery.setScheduleDate((Date)item[11]);
-            delivery.setDateOrgPromised((Date)item[12]);
-            delivery.setQtyAccepted(((BigDecimal)item[13]));
-            delivery.setQtyRejected(((BigDecimal)item[14]));
-            delivery.setLotQty(((BigDecimal)item[15]));
-            delivery.setSrLotQty(((BigDecimal)item[16]));
-            resultList.add(delivery);
+         for(Object[] item: qryResponse){
+            SupplierRIDelivery dto = new SupplierRIDelivery(item);
+//            dto.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            dto.setMessage("RI Delivery");
+            resultList.add(dto);
         }
-         
         return resultList;
     }
     
@@ -326,10 +310,24 @@ public class SupplierPerformanceReceivingDAO {
             SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             String partNumber, 
             String commodity,
-            Boolean bySiteCode) {
+            Boolean bySiteCode,
+            EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {  //RECEIVE or QUALITY
         
+        Class vrClass;
+        switch (calcType) {
+            case PART_NUMBER:
+                vrClass = SrVendorRatePn.class;
+                break;
+            case COMMODITY:
+                vrClass = SrVendorRateCc.class;
+                break;
+            default :   //SUPPLIER
+                vrClass = SrVendorRate.class;
+                break;
+        }
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrVendorRate.class);
+        Criteria cr = session.createCriteria(vrClass);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         if (bySiteCode) {
@@ -350,12 +348,12 @@ public class SupplierPerformanceReceivingDAO {
                 break;
         }
         if ("A".equals(calcByActiveOrCalendar)) {
-            cr.add(Restrictions.eq("activity", "R"));
+            cr.add(Restrictions.eq("activity", activityType.toString().substring(0, 1)));
         }
         else {
             List<String> activityList = new ArrayList<>();
-            activityList.add("N");
-            activityList.add("R");
+            activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.toString().substring(0, 1));
+            activityList.add(activityType.toString().substring(0, 1));  //R or Q
             cr.add(Restrictions.in("activity", activityList));
         }
         long sYear = Long.valueOf(startYear); 
