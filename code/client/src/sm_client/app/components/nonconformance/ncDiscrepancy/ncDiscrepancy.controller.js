@@ -579,6 +579,12 @@ class ncDiscrepancyController extends NonconformanceController {
         return false
     }
 
+    process(){
+        this.saveData().then(data =>{
+            
+        })
+    }
+
     validateNclinesData(){
         for(let i =0; i<this.ncDiscrepancyData.nclines.length;i++){
             if(this.lookUpUIElementById["ncDesc"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].ncDesc) ){
@@ -632,6 +638,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.warningMessage = this.vari[0].QTY_DO_NOT_MATCH
                     angular.element('#warningMess').modal('show');
                     return false;
+                }else{
+                    this.processToNextNcStatus();
                 }
             }
             else if(this.ncRecord.ncSerials == 'T'){
@@ -651,16 +659,12 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                     })
             }
+        }else{
+            this.processToNextNcStatus();
         }
-
-        this.processToNextNcStatus();
-        return true;
     }
 
     saveData() {
-        // // if(this.validateNclinesData()){
-        //     alert("saved");
-        // // }
         let ncLineList = angular.copy(this.ncDiscrepancyData.nclines);
         for(var i=0; i < ncLineList.length; i++){
             ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -669,7 +673,7 @@ class ncDiscrepancyController extends NonconformanceController {
             ncLineList: ncLineList,
             ncsn:   this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
         return this.ncDiscrepancyService.saveNcDiscrepancy(params)
             .then(data => {
@@ -705,13 +709,13 @@ class ncDiscrepancyController extends NonconformanceController {
                     let ncData = this.domain.getNcData();
                     ncData.ncRecord = this.ncRecord;
                     this.domain.setNcData(ncData);
+                    super.setHeaderInfo(this.ncRecord);
                     if(this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD'){
                         this.updateViews();
                     }
                     else{
-                        // chnage the state
+                        // change the state
                     }
-                    
                 }
             });
     }
@@ -1113,6 +1117,10 @@ class ncDiscrepancyController extends NonconformanceController {
         angular.element("#allocateDeallocate").modal('show');
         // this.loadTraceGridWithData();
         // this.loadAssignGridWithData();
+    }
+
+    closeAllocateDeallocate(){
+        this.saveData();
     }
 
     getSerialAssignGridConfig() {

@@ -81,18 +81,23 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if(this.validateRequiredFields()){
             if(this.validateQtyInfo()){
-                // if(this.isNcCreating){
+                //  if(this.isNcCreating){
                     this.popUpTracebilityModal()
-                // }
-                // else{
-                    // this.saveNcDataToDb();
-                // }
-                
-                // this.saveNcDataToDb();
+                //  }
+                //  else{
+                    //  this.saveNcDataToDb();
+                //  }
             }
         }else{
             this.drawRedBorders();
         }
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.formatDate();
+        this.ncRecordOrig = angular.copy(this.ncRecord);
+        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
 
     saveNcDataToDb(){
@@ -153,15 +158,27 @@ class NcIdentificationController extends NonconformanceController {
                                 }else{
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
+                                    super.setHeaderInfo(this.ncRecord);
+                                    this.formatDate();
+                                    this.eraseRedBorders();
+                                    if(this.isNcUpdating){
+                                        this.updateViews();
+                                    }
+                                    else{
+                                        this.$state.go('app.nonconformance.ncdiscrepancy');
+                                    }
                                 }
+                            // this.domain.setCAList(this.caListGridData);
                             })
-                        this.formatDate();
-                        this.eraseRedBorders();
-                        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                        // this.domain.setCAList(this.caListGridData);
                 }
             });
         }
+    }
+
+    cancelData() {
+        this.ncRecord = this.ncIdentificationData.ncRecord = angular.copy(this.ncRecordOrig);
+        this.isNcUpdating = false
+        this.updateViews();
     }
 
      /**Set scrren in view only mode */
@@ -369,7 +386,7 @@ class NcIdentificationController extends NonconformanceController {
         if(this.traceByLotGridData.length > 0){
             let quantity = 0;
             for(let i =0; i<this.traceByLotGridData.length;i++){
-                quantity = quantity + this.this.traceByLotGridData[i].quantity;
+                quantity = quantity + this.traceByLotGridData[i].quantity;
             }
             if(this.ncRecord.ncQtyNc < quantity){
                 this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
@@ -384,19 +401,13 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#warningMessForLot').modal('show');
             return false
         }
-        return true;
+        
         
     }
 
     warningMessForLotClickOk(){
-        if(this.traceBySerialGridData.length > this.ncRecord.ncLotQty){
-            angular.element('#warningMessForSerial').modal('hide');
-            angular.element('#traceBySerial').modal('show');
-        }
-        else if(this.traceBySerialGridData.length < this.ncRecord.ncLotQty){
             angular.element('#warningMessForLot').modal('hide');
             angular.element('#traceByLot').modal('show');
-        }
         
     }
 
@@ -464,6 +475,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             this.drawAsterisks();
+            this.updateViews();
         });
     }
 
@@ -761,7 +773,7 @@ class NcIdentificationController extends NonconformanceController {
         this.bindDataToScreen();
     }
 
-     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
+     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen() {
         this.ncRecord = this.ncIdentificationData.ncRecord? this.ncIdentificationData.ncRecord : this.ncRecord;
         if(this.isNcCreating){
@@ -1098,6 +1110,17 @@ class NcIdentificationController extends NonconformanceController {
             }
             this.serialMasterList.push(element);
         } 
+    }
+
+    defaultAll(){
+        alert("Peeep")
+        if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
+            for(let i=0;i<this.traceByLotGridData.length;i++){
+                this.traceByLotGridData[i].dateCode = this.defaultDateCode;
+                this.traceByLotGridData[i].heatCode = this.defaultHeatCode;
+                this.traceByLotGridData[i].lotCode = this.defaultLotCode;
+            }
+        }
     }
 
     // saveData() {

@@ -1216,7 +1216,12 @@ class DataService {
     }
 
     getProcessMonthlyResultsData(params){
-        return this.doPut('SupplierPerformance/calculateSupplierRating', params)
+        return this.doPut('SupplierPerformance/calculateSupplierRating', params);
+    }
+
+    //SupplierMaster
+    getSupplierListData(params){
+        return this.doPut('/supplierMaster/getSupplierList',params);
     }
 
     static factory($q, $http, restService) {
