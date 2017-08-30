@@ -9,6 +9,8 @@ import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
+import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
@@ -77,13 +79,27 @@ public class SourceInspectionController {
         return response;
     }
     
-     @RequestMapping(value = "/si/getSIRecords", method = RequestMethod.PUT)
+    @RequestMapping(value = "/si/getSIRecords", method = RequestMethod.PUT)
     public @ResponseBody SiRecordsResponseDTO getSiList(@RequestBody SiRecordsRequestDTO req){
         SiRecordsResponseDTO response = null;
         try {
             response = sourceInspectionService.getSIRecord(req);
         } catch (Exception e) {
             response = new SiRecordsResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/si/initiation", method = RequestMethod.PUT)
+    public @ResponseBody SiInitiateResponseDTO getSiInitiationParam(@RequestBody SiInitiateRequestDTO req){
+        SiInitiateResponseDTO response = null;
+        try {
+            response = sourceInspectionService.getSiInitiate(req);
+        } catch (Exception e) {
+            response = new SiInitiateResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
