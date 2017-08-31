@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -359,6 +360,16 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }   
     }
+    
+    public List<NclineC> getNclinesCaCo(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineC.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NclineC> nclineCaCoRecords = cr.list();
+        return nclineCaCoRecords;
+    }
+    
     
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();

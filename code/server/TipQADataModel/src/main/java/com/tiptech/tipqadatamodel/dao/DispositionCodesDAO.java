@@ -7,9 +7,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.apache.logging.log4j.Level;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -86,8 +89,18 @@ public class DispositionCodesDAO {
         return gDispositionCodes;
     }
     
-    public List<GDispCodes> getAllDispositionCodesForNc(String businessUnit, String ncType, String useNcToDef) {
+    public List<GDispCodes> getAllDispositionCodesForNc(String businessUnit, String ncType, String useNcToDef, List<String> securityGroups) {
         Session session = sessionFactory.getCurrentSession();
+    
+        Criteria crit = session.createCriteria(GSecToDisCdRel.class);
+        crit.add(Restrictions.eq("businessUnit", businessUnit));
+        crit.add(Restrictions.in("securityGroup", securityGroups));
+        List<GSecToDisCdRel> gSecToDisCdRelRecords = crit.list();
+        Set<String> dispCodesBasedOnSecurity = new HashSet<>();
+        for(GSecToDisCdRel temp:gSecToDisCdRelRecords){
+            dispCodesBasedOnSecurity.add(temp.getDisCode());
+        }
+
         Criteria cr = session.createCriteria(GDispCodes.class);
         if(useNcToDef.equalsIgnoreCase("T")){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDisCdRel.class);
@@ -98,7 +111,16 @@ public class DispositionCodesDAO {
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GDispCodes> defectCodeForNc = cr.list();   
+        List<GDispCodes> defectCodeForNc = cr.list(); 
+        List<GDispCodes> defectCodeForNcFinal = new ArrayList<>();
+        if(!dispCodesBasedOnSecurity.isEmpty()){
+            for(GDispCodes tempGDispCodes: defectCodeForNc){
+                if(dispCodesBasedOnSecurity.contains(tempGDispCodes.getDisCode())){
+                    defectCodeForNcFinal.add(tempGDispCodes);
+                }
+            }
+            return defectCodeForNcFinal;
+        }
         return defectCodeForNc;
     }
 }

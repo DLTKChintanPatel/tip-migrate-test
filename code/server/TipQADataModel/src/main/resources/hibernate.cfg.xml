@@ -176,5 +176,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaAppr.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRatePn.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateCc.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToDisCdRel.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
