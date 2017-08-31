@@ -33,4 +33,13 @@ public class GVendorSurveyDAO {
         List<GVendorSurvey> surveyApproval = cr.list();
         return surveyApproval.size() > 0;
     }
+    
+    public GVendorSurvey getSupplierRecord(String businessUnit,String supplier){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(GVendorSurvey.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("supplier", supplier));
+       GVendorSurvey siSuppRecord = (GVendorSurvey) cr.uniqueResult();
+       return siSuppRecord;
+    }
 }

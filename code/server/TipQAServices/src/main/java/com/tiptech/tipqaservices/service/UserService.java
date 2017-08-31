@@ -725,7 +725,7 @@ public class UserService {
         Map result = new HashMap(200);
         for(MenuItemDTO newMenuItem : menuAccessDataDTO.getMenuItem()) {
             //Same menu item can belongs to many module so use module type and menu item combination for a hashmap key
-            String key = newMenuItem.getModuleType() + newMenuItem.getMenuItem();
+            String key = newMenuItem.getModuleType() + newMenuItem.getMenuItem() + newMenuItem.getParentMenuId();
             if (result.containsKey(key)) {
                 MenuItemDTO currentMenuItem = (MenuItemDTO) result.get(key);
                 AccessPrivilege currentAP = AccessPrivilege.fromString(currentMenuItem.getAccessType());

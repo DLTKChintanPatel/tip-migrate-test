@@ -25,6 +25,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -96,6 +97,116 @@ public class SupplierPerformanceDAO {
         return response;
     }
 
+    public BaseVendorRate getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+            SupplierPerformanceRequestDTO request, SpSupplierSearch spSupplierSearch, String siteCode) {
+        
+        Class vrClass;
+        switch (calcType) {
+            case PART_NUMBER:
+                vrClass = SrVendorRatePn.class;
+                break;
+            case COMMODITY:
+                vrClass = SrVendorRateCc.class;
+                break;
+            default :   //SUPPLIER
+                vrClass = SrVendorRate.class;
+                break;
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(vrClass);
+        cr.add(Restrictions.eq("VNumber", spSupplierSearch.getSupplier()));
+        if (!StringHelper.isNullorEmpty(siteCode)) {
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+        }
+        cr.add(Restrictions.eq("RYr", Long.parseLong(request.getRatingYear())));
+        cr.add(Restrictions.eq("RMnt", Long.parseLong(request.getRatingMonth())));
+            
+        if (vrClass.equals(SrVendorRatePn.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber()))) {
+            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+        }
+        else if (vrClass.equals(SrVendorRateCc.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity()))) {
+            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+        }
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+
+        BaseVendorRate queryResult = (BaseVendorRate) cr.uniqueResult();
+        return queryResult;
+    }
+    
+    public SrVendorRateActivity getSupplierRatingActivity(BaseVendorRate baseVendorRate, 
+            SpSupplierSearch spSupplierSearch) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
+        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().toString().substring(0, 1)));
+        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+        }
+        if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+        }
+        if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+        }
+        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
+        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
+        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
+        SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
+        return queryResult;
+    }
+    
+    public SrVendorRateActivity getSupplierRatingActivity(long rateFk, String ratingType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
+        cr.add(Restrictions.eq("rateFk", rateFk));
+        cr.add(Restrictions.eq("ratingType", ratingType));
+        SrVendorRateActivity queryResult = (SrVendorRateActivity) cr.uniqueResult();
+        return queryResult;
+    }
+    
+    public SrVendorRateQm getSupplierRatingQm(BaseVendorRate baseVendorRate, 
+            SpSupplierSearch spSupplierSearch) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRateQm.class);
+        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().toString().substring(0, 1)));
+        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+        }
+        if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
+        }
+        if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
+        }
+        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
+        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
+        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
+        SrVendorRateQm queryResult = (SrVendorRateQm) cr.uniqueResult();
+        return queryResult;
+    }
+    
+    public SrVendorRateQm getSupplierRatingQm(long rateFk, String ratingType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRateQm.class);
+        cr.add(Restrictions.eq("rateFk", rateFk));
+        cr.add(Restrictions.eq("ratingType", ratingType));
+        SrVendorRateQm queryResult = (SrVendorRateQm) cr.uniqueResult();
+        return queryResult;
+    }
+    
     public long saveSrVendorRate(SpSupplierSearch spSupplierSearch, 
             BaseVendorRate baseVendorRate) throws Exception {
 

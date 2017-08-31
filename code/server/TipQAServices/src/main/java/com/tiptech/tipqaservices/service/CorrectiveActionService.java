@@ -72,6 +72,7 @@ import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import java.sql.Array;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -206,14 +207,34 @@ public class CorrectiveActionService {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
         //Filtering with export license
         for(CAListResultDTO caRecord : tempCaRecords){
             if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
-                caRecords.add(caRecord);
+                caRecordsWithCauseCode.add(caRecord);
             }
         }
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Filter those which doesn't have cause code
+        for(CAListResultDTO caRecord : caRecordsWithCauseCode){
+            CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
+            if("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || request.getLoginId().equals(caRecord.getCaWhoResp())){
+                caRecords.add(caRecord);
+            }else{
+                List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+                boolean hasCauseCode = false; 
+                for(int i=0; i<calineCaCo.size() && !hasCauseCode; i++){
+                    hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                }
+                if(hasCauseCode){
+                    caRecords.add(caRecord);
+                }
+            }
+
+        }
+        
         
         HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
         
@@ -397,7 +418,7 @@ public class CorrectiveActionService {
             }
         }
         //Fill in action due date if null
-        if(caTaskPlanDTO.getDateActionDue() == null){
+        if(caTaskPlanDTO.getDateActionDue() == null && request.getEscNotifyWfl() != null){
             Date dateActionDue = nextDateInRange.getNextDateInRange(dateToday, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit());
             if (dateActionDue.compareTo(dateToday) == 0) {
                 dateActionDue = dateUtils.addDay(dateActionDue, request.getEscNotifyWfl());
@@ -447,7 +468,6 @@ public class CorrectiveActionService {
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
                 CaTaskPlanTemplateResponseDTO temp = new CaTaskPlanTemplateResponseDTO();
                 List<CaTaskPlanTemplateLowerDTO> TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
-                System.out.println(CaTaskPlanTemplateUpperDTO1.getTemplateULSN());
                 temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                 temp.setTaskPlanTemplateLower(TaskPlanLower);
                 response.add(temp);
@@ -495,6 +515,15 @@ public class CorrectiveActionService {
                 if(isSuccess && (request.isIsCaCreating())){ 
                     Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
                     this.updateActionHistory(caRecords, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
+                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecords.getBusinessUnit(), caRecords.getCasn(), caRecords.getTypeRev(), caRecords.getCaType(), caRecords.getCaSupplier(), caRecords.getSiteCode());
+                    CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
+                    response.setCaCauseCodes(caData.getCaCauseCodes());
+                    response.setRiskAssessmentLevels(caData.getRiskAssessmentLevels());
+                    response.setCaCode(caData.getCaCode());
+                    response.setCaDefectLocation(caData.getCaDefectLocation());
+                    response.setCaProcessCodes(caData.getCaProcessCodes());
+                    response.setCaCategories(caData.getCaCategories());
+                    response.setSubtierSuppliers(caData.getSubtierSuppliers());
                 } 
             }
         }else{
