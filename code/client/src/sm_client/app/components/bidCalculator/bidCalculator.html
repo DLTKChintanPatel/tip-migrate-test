@@ -8,43 +8,47 @@
     </ul>
     <div>
         <div class="row form-inline">
-                <div class="col-sm-12">
-                        <div class="col-sm-3">
-                        <label for="">Part Number</label>
-                        </div>
-                        <div class="col-sm-5">
-                            </div>
-                            <div class="col-sm-3">
-                        <label for="">Commondity Code</label>
-                        </div>
-                </div>
-                <div class="col-sm-12">
-                        <div class="col-sm-3">
-                    <input type="text" size="25" class="form-control input-sm" id="" placeholder="" ng-model="vm.partNumber">
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <label for="">Part Number</label>
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" size="45" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.supplierDescription">
                 </div>
-                <div class="col-sm-4">
-                     <input type="text" size="22" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.commodityCode">
-                    <button class="btn" ng-click="vm.clickCalculate()">C</button>
+                <div class="col-sm-3">
+                    <label for="">Commondity Code</label>
                 </div>
-                </div>  
             </div>
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.partNumber">
+                </div>
+                <div class="col-sm-5 ">
+                        <div class="col-sm-2" style="margin: 0; padding: 0px">
+                                <button class="btn" ng-click="vm.loadSupplierList()"><i class="glyphicon glyphicon-search noMargin"></i></button>
+                    </div>
+                    <div class="col-sm-10" style="margin: 0; padding: 0px">
+                                <input type="text" style="width:100%" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.supplierDescription">
+                </div>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" size="25" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.commodityCode">
+                </div>
+            </div>
+        </div>
     </div>
-    <div  class="white-bk">
+    <div class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.receivingQualityData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.supplierBidsAndData" gridcanedit="vm.gridcanedit"></tipgrid>
             </div>
         </div>
         <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
     </div>
     <div class="col-sm-12 right">
-            <div class="col-sm-10">
-            </div>
-            <div class="col-sm-2">
-                <button class="btn" ng-click="vm.clickCalculate()">Clear Grid</button>
-            </div>
+        <div class="col-sm-10">
+        </div>
+        <div class="col-sm-2">
+            <button class="btn" ng-click="vm.clearGrid()">Clear Grid</button>
+        </div>
     </div>
 </div>
