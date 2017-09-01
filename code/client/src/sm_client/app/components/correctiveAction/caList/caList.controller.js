@@ -156,6 +156,19 @@ class CaListController extends CorrectiveActionController {
 
     caTypeSelectOKClick() {
         $log.info('Submit CA type');
+        let newCaRecord = {
+            revision: 1,
+            caStatus: 'NA',
+            whoModified: 'NA',
+            dateModified: 'NA',
+            caWhoResp: this.userData.loginId,
+            caSupplier: this.userData.restrictSupplier,
+            siteCode: this.userData.restrictSupplierSite,
+            businessUnit: this.businessUnit,
+            modLinkFrom: '',
+            canumber: 'CA-NEW'
+        }
+        super.setHeaderInfo(newCaRecord);
         let dataGrid = getGridInstance(this.caTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
         angular.element('#CaTypeSelect').modal('hide');

@@ -98,36 +98,36 @@
                                 <a href="#" ng-click="vm.changeLANG()"> Change Language </a>
                             </li>
                             <!-- If none of the child menu is visible then there is no need to display list item-->
-                            <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus && !vm.userData.menuAccessMap.SRfrmSrVendorType && !vm.userData.menuAccessMap.SRfrmSrStatus && !vm.userData.menuAccessMap.SRfrmGApprClass && !vm.userData.menuAccessMap.SRfrmSrSetup}">
+                            <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467 && !vm.userData.menuAccessMap.SRfrmSrSetup468}">
                                 <a tabindex="-1" href="#">Administration</a>
                                 <ul class="dropdown-menu">  
                                     <!-- If none of the child menu is visible then there is no need to display list item-->                                  
-                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus && !vm.userData.menuAccessMap.SRfrmSrVendorType && !vm.userData.menuAccessMap.SRfrmSrStatus && !vm.userData.menuAccessMap.SRfrmGApprClass }">
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
                                         <a href="#">Code Maintenance</a>
                                         <ul class="dropdown-menu">
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus}">
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
                                             </li>
                                             <li>
                                                 <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
                                             </li>
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType}">
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
                                             </li>
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus}">
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
                                             </li>
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass }">
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
                                                 <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
-                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup }">
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
                                         <a href="#">Set Up</a>
                                         <ul class="dropdown-menu">
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup }">
-                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup || vm.setURL('app.suppliercategory')">Supplier Category</a>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
+                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup468 || vm.setURL('app.suppliercategory')">Supplier Category</a>
                                             </li>
                                         </ul>
                                     </li>
@@ -192,7 +192,7 @@
                             <span class="title">Dashboard</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmAMAudit && !vm.userData.menuAccessMap.AMfrmAmType }">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmAMAudit384 && !vm.userData.menuAccessMap.AMfrmAmType472 }">
                         <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
                             <i class="fa fa-search-plus"></i>
                             <span class="title">Audit Management</span>
@@ -206,13 +206,13 @@
                             <span class="title">Audit Management</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmCaProcess && !vm.userData.menuAccessMap.CAfrmCaType}">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmCaProcess1 && !vm.userData.menuAccessMap.CAfrmCaType416}">
                         <a ui-sref="app.correctiveaction.calist">
                             <i class="fa fa-thumbs-o-down"></i>
                             <span class="title">Corrective Action</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmNcProcess && !vm.userData.menuAccessMap.NCfrmNcType }">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmNcProcess65 && !vm.userData.menuAccessMap.NCfrmNcType372 }">
                         <a ui-sref="app.nonconformance.nclist">
                             <i class="icon-wrench"></i>
                             <span class="title">Non-Conformance</span>
@@ -224,7 +224,7 @@
                             <span class="title">Process Monthly Results</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect && !vm.userData.menuAccessMap.RIfrmRiSetup }">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && !vm.userData.menuAccessMap.RIfrmRiSetup480 }">
                         <a ui-sref="app.sourceinspection.sourcelist">
                             <i class="fa fa-search"></i>
                             <span class="title">Source Inspection</span>

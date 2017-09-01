@@ -1,0 +1,23 @@
+'use strict';
+import $log from 'hlog';
+
+class ncCauseCorrectiveActionService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+    
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    // saveNcCaCoDiscrepancy(request) {
+    //     return this.dataService.saveCauseCorrectiveAction(request).then(result => result.data);
+    // }
+
+    static factory(dataService) {
+        return new ncCauseCorrectiveActionService(dataService);
+    }
+}
+
+ncCauseCorrectiveActionService.factory.$inject = ['dataService'];
+export default ncCauseCorrectiveActionService;

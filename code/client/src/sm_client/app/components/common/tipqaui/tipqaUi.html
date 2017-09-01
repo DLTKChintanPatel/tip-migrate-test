@@ -103,7 +103,7 @@
 	<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div class="row no-gutters">
 		<div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]"
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]"
 			 ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 		<div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">

@@ -50,6 +50,10 @@ class ncDiscrepancyService {
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
 
+    getNcRecord(request) {
+        return this.dataService.getNcRecord(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {            

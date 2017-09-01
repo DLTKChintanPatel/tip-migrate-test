@@ -23,7 +23,7 @@ let ncIdentification = angular.module('ncIdentification', [
                 url: '/ncidentification',
                 template: '<ncidentification></ncidentification>',
                 params: { 
-                    ncType : null   //Used on create of new CA
+                    ncType : null   //Used on create of new NC
                 },
             });
     })
