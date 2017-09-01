@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
+import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
@@ -77,6 +78,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -1009,70 +1011,96 @@ public class CorrectiveActionService {
         else if(correctObj.getCaDateReq() != null){
             date = correctObj.getCaDateReq();
         }
-        
-        if("WCA".equals(req.getNextState())){
-            List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
-            if(calineDList == null || calineDList.isEmpty()){
-                response.setMessage("DISCREPANCY"+req.getCasn());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return response;
-            }
-            else{
-                List<CalineCaCo> calineCaCoList = new ArrayList<>();
-                for(CalineD calineD: calineDList){
-                    CalineCaCo calineCaCoTemp = new CalineCaCo();
-                    setFildsInCaCoTemp(calineCaCoTemp, calineD);
-                    correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
-                    calineCaCoList.add(calineCaCoTemp);
+        switch(req.getNextState()){
+            case "WCA":
+                List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+                if(calineDList == null || calineDList.isEmpty()){
+                    response.setMessage("DISCREPANCY"+req.getCasn());
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    return response;
                 }
-                response.setCalineCaCo(calineCaCoList);
-            }
-            Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
-            if(escNotifyWCA != null && date != null) {
-                Date tempEscDate = nextDateInRange.getNextDateInRange(date, escNotifyWCA, req.getBusinessUnit());
-                if (tempEscDate.compareTo(date) == 0) {
-                    tempEscDate = dateUtils.addDay(tempEscDate, escNotifyWCA);
-                    correctObj.setNextEscDate(tempEscDate);
-                } else {
-                    correctObj.setNextEscDate(tempEscDate);
+                else{
+                    List<CalineCaCo> calineCaCoList = new ArrayList<>();
+                    for(CalineD calineD: calineDList){
+                        CalineCaCo calineCaCoTemp = new CalineCaCo();
+                        setFildsInCaCoTemp(calineCaCoTemp, calineD);
+                        correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
+                        calineCaCoList.add(calineCaCoTemp);
+                    }
+                    response.setCalineCaCo(calineCaCoList);
                 }
-            }
-            correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
-            updateCaRecordObjFields(correctObj, req.getNextState());
-        }
-        else if("WA".equals(req.getNextState())){
-            correctObj.setProcessDateCca(dateUtils.getCurrentDBDate());
-            updateCaRecordObjFields(correctObj, req.getNextState());
-            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj);
-            CaAppr caAppr = new CaAppr();
-            caAppr.setCasn(req.getCasn());
-            caAppr.setPresp(correctObj.getCaWhoResp());
-            caAppr.setRevision(correctObj.getCaRev());
-            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-            caAppr.setAsmntOrder(new Long(0));
-            correctiveActionDAO.saveCaAppr(caAppr);
-        }
-        else if("WCL".equals(req.getNextState())){
-            List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
-            if(!isTaskPlansCompleted(correctObj)){
-                response.setMessage("COMPLETE_TASK_PLAN_WARN");
+                Integer escNotifyWCA = caTypeObj.getEscNotifyWca();
+                if(escNotifyWCA != null && date != null) {
+                    Date tempEscDate = nextDateInRange.getNextDateInRange(date, escNotifyWCA, req.getBusinessUnit());
+                    if (tempEscDate.compareTo(date) == 0) {
+                        tempEscDate = dateUtils.addDay(tempEscDate, escNotifyWCA);
+                        correctObj.setNextEscDate(tempEscDate);
+                    } else {
+                        correctObj.setNextEscDate(tempEscDate);
+                    }
+                }
+                correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
+                updateCaRecordObjFields(correctObj, req.getNextState());
+                break;
+            case "WA":
+                if(hasTaskPlans(correctObj)){
+                    correctObj.setProcessDateCca(dateUtils.getCurrentDBDate());
+                    updateCaRecordObjFields(correctObj, req.getNextState());
+                    if(correctObj.getDateResponseReceived() == null){
+                        correctObj.setDateResponseReceived(dateUtils.getCurrentDBDate());
+                    }
+                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(businessUnitList);
+                    for(int i=0; i<approvalGroups.size(); i++){
+                        //Reassign to fist approval group in list
+                        if(i == 0){
+                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId());
+                        }
+                        CaAppr caAppr = new CaAppr();
+                        caAppr.setCasn(req.getCasn());
+                        caAppr.setPresp(approvalGroups.get(i).getGroupId());
+                        caAppr.setRevision(correctObj.getCaRev());
+                        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                        caAppr.setAsmntOrder(new Long(0));
+                        correctiveActionDAO.saveCaAppr(caAppr);
+                    }
+                    if(approvalGroups.isEmpty()){
+                        //If no approval group exist, reassign to internal contact
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, null);
+                    }
+                }else{
+                    response.setMessage("INSERT_TASK_PLAN_WARN");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }    
+                break;
+            case "WCL":
+                List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
+                if(!isTaskPlansCompleted(correctObj)){
+                    response.setMessage("COMPLETE_TASK_PLAN_WARN");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }else{
+                    for(CalineCaCo calineCaCo: calineCaCoList){
+                        CalineCls calineClsTemp = new CalineCls();
+                        setFildsInClsTemp(calineClsTemp, calineCaCo);
+                        calineClsTemp.setRevisedBy(req.getLoginid());
+                        calineClsTemp.setRevisedDate(dateUtils.getCurrentDBDate());
+                        correctiveActionDAO.saveCalineCls(calineClsTemp);
+                    } 
+                }
+                correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
+                updateCaRecordObjFields(correctObj, req.getNextState());
+                break;
+            case "CLS":
+                correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
+                updateCaRecordObjFields(correctObj, req.getNextState());
+                break;
+            default:
+                response.setMessage("INVALID_STATE");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
-            }else{
-                for(CalineCaCo calineCaCo: calineCaCoList){
-                    CalineCls calineClsTemp = new CalineCls();
-                    setFildsInClsTemp(calineClsTemp, calineCaCo);
-                    calineClsTemp.setRevisedBy(req.getLoginid());
-                    calineClsTemp.setRevisedDate(dateUtils.getCurrentDBDate());
-                    correctiveActionDAO.saveCalineCls(calineClsTemp);
-                } 
-            }
-            correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
-            updateCaRecordObjFields(correctObj, req.getNextState());
-        }else if("CLS".equals(req.getNextState())){
-            correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
-            updateCaRecordObjFields(correctObj, req.getNextState());
         }
+        
 
         Boolean isCaUpdated = false;
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
@@ -1083,9 +1111,14 @@ public class CorrectiveActionService {
         return response;
     }
     
-    private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj) throws SQLException, Exception{
-        correctObj.setCaWhoResp("njp");
-        correctObj.setCaDeptResp("1");
+    private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo) throws SQLException, Exception{
+        if(StringHelper.isNullorEmpty(assignedTo)){
+            correctObj.setCaWhoResp("njp");
+            correctObj.setCaDeptResp("1");
+        }else{
+            correctObj.setCaWhoResp(assignedTo);
+        }
+
         if("T".equals(caTypeObj.getResetEscIfReassign())){
             if("NEW".equals(correctObj.getCaStatus())){
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
@@ -1094,6 +1127,17 @@ public class CorrectiveActionService {
                     Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyNEW, businessUnit);
                     if (nextEscDate.compareTo(dateToday) == 0) {
                         nextEscDate = dateUtils.addDay(nextEscDate, escNotifyNEW);
+                    }
+                    correctObj.setNextEscDate(nextEscDate);
+                }
+            }
+            if("WA".equals(correctObj.getCaStatus())){
+                Integer escNotifyWa = caTypeObj.getEscNotifyWa();
+                if(escNotifyWa != null){
+                    Date dateToday = dateUtils.getCurrentDBDate();
+                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWa, businessUnit);
+                    if (nextEscDate.compareTo(dateToday) == 0) {
+                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWa);
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
@@ -1157,7 +1201,7 @@ public class CorrectiveActionService {
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
-        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj); 
+        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, null); 
         Boolean isCaUpdated = false;
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
         if(isCaUpdated){
@@ -1223,6 +1267,17 @@ public class CorrectiveActionService {
         CaStdLinesResponseDTO response = new CaStdLinesResponseDTO();
         response.setStandardTexts(caStandardTexts);
         return response;
+    }
+    
+    private boolean hasTaskPlans(Correct carecord) throws Exception{
+        HashSet letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
+        List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
+        for(int i=0; i<calineCaCo.size(); i++){
+            if("T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())){
+                return false;
+            }
+        }
+        return true;
     }
     
     private boolean isTaskPlansCompleted(Correct carecord) throws Exception{

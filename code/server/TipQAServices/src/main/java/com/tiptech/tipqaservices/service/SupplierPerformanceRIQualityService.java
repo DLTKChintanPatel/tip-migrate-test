@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceRIQualityDAO;
 import com.tiptech.tipqadatamodel.domain.SpQuality;
@@ -38,13 +37,10 @@ public class SupplierPerformanceRIQualityService {
     final static Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityService.class);
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    @Autowired
     SrSetupDAO srSetupDao;
     
     @Autowired
-    private SupplierPerformanceRIQualityDAO supplierPerformanceRUQualityDAO;
+    private SupplierPerformanceRIQualityDAO supplierPerformanceRIQualityDAO;
     
     @Autowired
     private SupplierPerformanceReceivingService supplierPerformanceReceivingService;
@@ -53,7 +49,7 @@ public class SupplierPerformanceRIQualityService {
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {
         
-        List<SupplierRIQuality> resultList = supplierPerformanceRUQualityDAO.getSupplierRIQualityRecords(
+        List<SupplierRIQuality> resultList = supplierPerformanceRIQualityDAO.getSupplierRIQualityRecords(
              request, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         return resultList;
@@ -126,7 +122,7 @@ public class SupplierPerformanceRIQualityService {
         
     }
 
-    public List<SupplierRIQuality> calculateReceivingQuality(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    private List<SupplierRIQuality> calculateReceivingQuality(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
@@ -161,63 +157,13 @@ public class SupplierPerformanceRIQualityService {
             logger.debug("Yield Percentage: " + riQualityRating.getYieldPercent());
             logger.debug("DPMO: " + riQualityRating.getDPMO());
             
-//            //Total Defect Qty = Sum of defectQty in resultList (List<SupplierRIQuality>)
-//            BigDecimal totalDefectQty = resultList.stream()
-//                                    .map(SupplierRIQuality::getDefectQty)
-//                                    .filter(Objects::nonNull)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-//            logger.debug("Total DefectQty: " + totalDefectQty);
-//
-//            //Total Opportunity Count = Sum of receiverOpportunityCount (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
-//            BigDecimal totalOC = resultList.stream()
-//                                    .filter(d -> !isNull(d.getDefectQty()))
-//                                    .map(SupplierRIQuality::getReceiverOpportunityCount)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-//            logger.debug("Total OpportunityCount (where DefectQty > 0): " + totalOC);
-//
-//            //Total Lot Qty = Sum of lotQty (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
-//            BigDecimal totalLotQty = resultList.stream()
-//                                    .filter(d -> !isNull(d.getDefectQty()))
-//                                    .map(SupplierRIQuality::getLotQty)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-//            logger.debug("Total LotQty (where DefectQty > 0): " + totalLotQty);
-//            BigDecimal dpu = totalDefectQty.divide(totalLotQty.multiply(totalOC), 2, BigDecimal.ROUND_HALF_UP);
-//            BigDecimal defectPercent = dpu.multiply(BigDecimal.valueOf(100L));
-//            logger.debug("Defects per Unit: " + dpu);
-//            logger.debug("Defect Percentage: " + defectPercent);
-//            logger.debug("Yield Percentage: " + (new BigDecimal(100L)).subtract(defectPercent));
-//            logger.debug("DPMO: " + dpu.multiply(BigDecimal.valueOf(1e6)));
-//            
-//            
-//            //Defct Count = Receiver Count (where DefectQty > 0) in resultList (List<SupplierRIQuality>)
-//            Long defectCount = resultList.stream()
-//                                    .map(SupplierRIQuality::getDefectQty)
-//                                    .filter(Objects::nonNull).count();
-//            logger.debug("Receiver Count (where DefectQty > 0): " + defectCount);
-//            
-//            //Total DPMO = Sum of calculated DPMO in resultList (List<SupplierRIQuality>)
-//            BigDecimal dpmo = resultList.stream()
-//                                    .map(SupplierRIQuality::getDPMO)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-//            logger.debug("Total DPMO: " + dpmo);
-//
-//            //Total DPMOPercent = Sum of calculated DPMO in resultList (List<SupplierRIQuality>)
-//            BigDecimal dpmoPercent = resultList.stream()
-//                                    .map(SupplierRIQuality::getDPMOPercent)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-//            logger.debug("Total DPMO Percentage: " + dpmoPercent);
-//
-//            //Total DPMO = Sum of calculated DPMO Yield in resultList (List<SupplierRIQuality>)
-//            BigDecimal dpmoYield = resultList.stream()
-//                                    .map(SupplierRIQuality::getDPMOYield)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-//            logger.debug("Total DPMO Yield: " + dpmoYield);
-
         }    
         
         if (!spSupplierRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
-            if ((qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0) || (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0))
+            if ((!isNull(qualityPieces.getResult()) && (qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0))
+                    || (!isNull(qualityLots.getResult()) && (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
                 riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
+            }
             else if (supplierPerformanceReceivingService.isRIActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY)) {
                 riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
             }
@@ -229,4 +175,45 @@ public class SupplierPerformanceRIQualityService {
         return resultList;
     }
 
+    public List<SupplierRIQuality> executeRIQualityRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+            List<String> childBusinessUnitList, List<String> businessUnitMBUList,
+            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+        
+        List<SupplierRIQuality> riQualities = calculateReceivingQuality(calcType,
+            request, srSetup, spSupplierRatingResult, childBusinessUnitList, 
+            businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        
+        return riQualities;
+    }
+
+    public void executeRISiteQualityRating (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+            SupplierPerformanceRequestDTO request, SrSetup srSetup, List<SupplierRIQuality> riQualities, 
+            String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
+        
+        SpRIQuality riSiteQualityRating = spSiteRatingResult.getRiQuality();
+        SpQuality qualitySitePieces = riSiteQualityRating.getQualityPieces();
+        SpQuality qualitySiteLots = riSiteQualityRating.getQualityLots();
+        //Resuse the riQualities from the parent and filter for each supplier site
+        List<SupplierRIQuality> riSiteQualities = riQualities.stream().filter(q ->
+                                   !isNull(q.getSiteCode()) && q.getSiteCode().equals(supplierSite))
+                               .collect(Collectors.toList());
+        if ((!isNull(riSiteQualities)) && (riSiteQualities.size() > 0)) {
+            calculateRIQualityResult(srSetup, riSiteQualityRating, riSiteQualities);
+
+            if (!spSiteRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
+                if ((!isNull(qualitySitePieces.getResult()) && (qualitySitePieces.getResult().compareTo(BigDecimal.ZERO) > 0))
+                        || (!isNull(qualitySiteLots.getResult()) && (qualitySiteLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
+                    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
+                }
+                else if (supplierPerformanceReceivingService.isRIActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY)) {
+                    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
+                }
+                else {
+                    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
+                }
+           }
+       }
+    }
+    
 }
