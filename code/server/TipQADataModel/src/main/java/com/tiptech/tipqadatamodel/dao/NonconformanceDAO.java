@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineC;
+import com.tiptech.tipqadatamodel.domain.NclineCHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -359,6 +361,50 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }   
     }
+    
+    public List<NclineC> getNclinesCaCo(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineC.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NclineC> nclineCaCoRecords = cr.list();
+        return nclineCaCoRecords;
+    }
+    
+    public void saveNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCaCo(anNclineC, true);
+    }
+    
+    public void updateNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCaCo(anNclineC, false);
+    }
+ 
+    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {    
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NclineCHist ncLineCHist = new NclineCHist();
+            BeanUtils.copyProperties(anNclineC, ncLineCHist);
+            if(isNewRecord){
+                session.save(anNclineC);
+            } 
+            else{
+                session.update(anNclineC);
+            }
+            session.save(ncLineCHist);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
     
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();

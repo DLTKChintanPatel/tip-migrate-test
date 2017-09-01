@@ -87,9 +87,6 @@ public class SupplierPerformanceService {
     SrSetupDAO srSetupDao;
     
     @Autowired
-    SupplierRatingDAO supplierRatingDAO;
-        
-    @Autowired
     SrDeliveryDAO srDeliveryDAO;
 
     @Autowired
@@ -171,10 +168,11 @@ public class SupplierPerformanceService {
                                        .get();
 
                 //Get only vendor rating to check for existence, don't send site code
-                List<BaseVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(
-                        spSupplierSearch.getCalcType(), request.getBusinessUnit(), spSupplierSearch);
+                BaseVendorRate baseVendorRate = supplierPerformanceDAO.getSupplierRating(
+                        spSupplierSearch.getCalcType(), request, spSupplierSearch, null);
                 
-                if (srVendorRates.isEmpty()) {
+                //if (srVendorRates.isEmpty()) {
+                if (isNull(baseVendorRate)) {
                     List<GVendorSites> supplierSites = null;
                     if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                         supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
@@ -189,7 +187,7 @@ public class SupplierPerformanceService {
                             spSupplierSearch.getCalcType(), request, srSetup, spSupplierRatingResult, 
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
 
-                    populateVendorRate(spSupplierSearch, request, spSupplierRatingResult, srSetup, "");
+                    populateVendorRate(spSupplierSearch, request, spSupplierRatingResult, srSetup, null);
                     
                     if ((!isNull(supplierSites)) && (!supplierSites.isEmpty())) {
                         for (GVendorSites supplierSite : supplierSites) {
@@ -204,20 +202,18 @@ public class SupplierPerformanceService {
                     }    
                 }
                 else {  //If rating already exists, bypass recalculation and return back the exising results to the client
-                    BaseVendorRate baseVendorRate;
                     SrVendorRateActivity srVendorRateActivity;
                     SrVendorRateQm srVendorRateQm;
 
-                    baseVendorRate = srVendorRates.get(0);
                     spSupplierRatingResult.setBaseVendorRate(baseVendorRate);
-                    srVendorRateActivity = supplierRatingDAO.getSupplierRatingActivity(
-                            baseVendorRate, spSupplierSearch);
+                    srVendorRateActivity = supplierPerformanceDAO.getSupplierRatingActivity(baseVendorRate, spSupplierSearch);
                     spSupplierRatingResult.setSrVendorRateActivity(srVendorRateActivity);
                     
-                    srVendorRateQm = supplierRatingDAO.getSupplierRatingQm( baseVendorRate, spSupplierSearch);
+                    srVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm( baseVendorRate, spSupplierSearch);
                     spSupplierRatingResult.setSrVendorRateQm(srVendorRateQm);
                     riDeliveries = supplierPerformanceReceivingService.getSupplierRIDeliveryRecords(request, 
                             srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                    
                     for (SupplierRIDelivery dto : riDeliveries) {
                         //String siteCode = (request.getIncludeSiteLevelRating() ? dto.getSiteCode() : null);
                         SrDelivery delivery = srDeliveryDAO.getSrDelivery(dto.getReceiverNum(), dto.getSrReceiverId(), dto.getBusinessUnit());
@@ -247,13 +243,20 @@ public class SupplierPerformanceService {
             SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult,
             SrSetup srSetup, String siteCode) throws Exception {
         
+        long rateFk = saveVendorRate(spSupplierSearch, request, spRatingResult, srSetup, siteCode);
+        
+        saveVendorRateActivity(spSupplierSearch, spRatingResult, siteCode, rateFk);
+        
+        saveVendorRateQm(spSupplierSearch, spRatingResult, siteCode, rateFk);
+    }
+    
+    private long saveVendorRate(SpSupplierSearch spSupplierSearch, 
+            SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult,
+            SrSetup srSetup, String siteCode) throws Exception {
+        
         SpRIDelivery riDeliveryRating = spRatingResult.getRiDelivery();
         SpRIQuality riQualityRating = spRatingResult.getRiQuality();
-
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
-        SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
-        SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
-
         
         baseVendorRate.setVNumber(spSupplierSearch.getSupplier());
         if (!StringHelper.isNullorEmpty(siteCode)) {
@@ -290,7 +293,18 @@ public class SupplierPerformanceService {
         baseVendorRate.setLotPercentAcc(riQualityRating.getQualityLots().getResult());
         baseVendorRate.setRiQuality(riQualityRating.getResult());
         
-        long rateFk = supplierPerformanceDAO.saveSrVendorRate(spSupplierSearch, baseVendorRate);
+        long response = supplierPerformanceDAO.saveSrVendorRate(spSupplierSearch, baseVendorRate);
+        return response;
+    }
+    
+    private void saveVendorRateActivity(SpSupplierSearch spSupplierSearch, 
+            SpRatingResult spRatingResult, String siteCode, long rateFk) throws Exception {
+        
+        SpRIDelivery riDeliveryRating = spRatingResult.getRiDelivery();
+        SpRIQuality riQualityRating = spRatingResult.getRiQuality();
+
+        BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
+        SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
 
         srVendorRateActivity.setRateFk(rateFk);
 
@@ -312,7 +326,16 @@ public class SupplierPerformanceService {
         }
         
         supplierPerformanceDAO.saveSrVendorRateActivity(srVendorRateActivity);
+    }
+    
+    private void saveVendorRateQm(SpSupplierSearch spSupplierSearch, 
+            SpRatingResult spRatingResult, String siteCode, long rateFk) throws Exception {
         
+        SpRIQuality riQualityRating = spRatingResult.getRiQuality();
+
+        BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
+        SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
+
         //logger.debug(assert(srVendorRate.getSrVendorRatePk() == n) : "Primary key mismatch in SR_VENDOR_RATE and SR_VENDOR_RATE_QM !");
         //hibernate always returns the actual pk minus one, so added 1 here...
         /** @TODO test pk+1 w/ MSSql */
@@ -331,4 +354,5 @@ public class SupplierPerformanceService {
         srVendorRateQm.setRateFk(rateFk);
         supplierPerformanceDAO.saveSrVendorRateQm(srVendorRateQm);
     }
+    
 }

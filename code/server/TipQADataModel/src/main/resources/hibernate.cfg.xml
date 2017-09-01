@@ -174,7 +174,15 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeCcCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypDefCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaAppr.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaApprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRatePn.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateCc.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToDisCdRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPgrpToCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineItemClause.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiClauseToCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommToCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCriteria.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

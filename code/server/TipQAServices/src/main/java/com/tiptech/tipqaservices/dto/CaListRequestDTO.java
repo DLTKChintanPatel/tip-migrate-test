@@ -14,6 +14,7 @@ import java.util.List;
 public class CaListRequestDTO {
     
     private String supplier;
+    private String loginId;
     private String businessUnit;
     private List<String> caTypes;
     private List<String> securityGroups;
@@ -48,6 +49,14 @@ public class CaListRequestDTO {
 
     public void setSecurityGroups(List<String> securityGroups) {
         this.securityGroups = securityGroups;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
     
 }

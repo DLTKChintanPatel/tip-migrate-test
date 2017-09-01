@@ -23,6 +23,9 @@ import org.hibernate.SQLQuery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 
@@ -50,6 +53,24 @@ public class CaTaskPlanDAO extends BaseDAO{
         return CaTaskPlan;
       }
      
+    public HashSet getLetterByTaskPlan(String businessUnit, Long casn){
+        String sql = 
+                "select distinct CA_LETTER \n" +
+                "from CA_TASK_PLAN \n" +
+                "where \n" +
+                "CASN = :casn and \n" +
+                "BUSINESS_UNIT = :businessUnit"; 
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("casn", casn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        HashSet letters = new HashSet();
+        for(Object letter : queryResponse){
+            letters.add((String)letter);
+        }
+        return letters;
+  }
     
     public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(BigDecimal ULSN, String businessUnit){
         
@@ -58,7 +79,8 @@ public class CaTaskPlanDAO extends BaseDAO{
                 "FROM CA_TASK_PLAN_TEMPLATE_LOWER \n" +
                 "WHERE \n" +
                 "   CA_TASK_PLAN_TEMPLATE_LOWER.TEMPLATE_ULSN =:ULSN \n" +
-                "   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit)";
+                "   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit) \n" +
+                "ORDER BY CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE";
         
         
         Session session = sessionFactory.getCurrentSession();
@@ -110,7 +132,7 @@ public class CaTaskPlanDAO extends BaseDAO{
                 CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
                 task.setTemplateULSN((BigDecimal)item[0]);
                 task.setTemplateName((String)item[1]);
-                task.setTemplateDesc((String)item[1]);
+                task.setTemplateDesc((String)item[2]);
                 task.setBusinessUnit((String)item[3]);
                 task.setWhoModified((String)item[4]);
                 task.setDateModified((Date)item[5]);
