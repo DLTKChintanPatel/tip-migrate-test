@@ -42,6 +42,103 @@ class NonconformanceController extends ComponentController{
     navigateToIdentification(params) {
         this.$state.go('app.nonconformance.ncidentification', params);
     }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
+        }
+    }
+
+    // processNc(params){
+    //     return this.dataService.processCa(params).then(result => result.data)
+    // }
+
+    objectIsEmpty(obj) {
+        return Object.keys(obj).length <= 0;
+    }
+
+    getNCLine(lines , currentLetter) {
+        if (currentLetter != '') {
+            if (lines && lines.length > 0) {
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].caLetter === currentLetter) {
+                        return lines[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getNCLineIndex(lines, currentLetter) {
+        if (lines && lines.length > 0) {
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].caLetter === currentLetter) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    getNumberFromLetter(letter) {
+        if (letter.length > 1) {
+            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
+        } else {
+            return letter.charCodeAt(0) - 65;
+        }
+    }
+
+    getHighestNcLine(lines) {
+        if (lines && lines.length > 0) {
+            let largestNCLineIndex = 0;
+            for (let i = 0; i < lines.length; i++) {
+                if (this.getNumberFromLetter(lines[i].ncLetter) > this.getNumberFromLetter(lines[largestNCLineIndex].ncLetter)) {
+                    largestNCLineIndex = i;
+                }
+            }
+            return lines[largestNCLineIndex];
+        }
+        return {};
+    }
+
+    getMessageOrException(message) {
+        if (message) {
+            if (message.indexOf("exception") >= 0) {
+                return message;
+            } else {
+                return this.vari[0][message];
+            }
+        } else {
+            return null;
+        }    
+    }
 }
 
 export default NonconformanceController;
