@@ -8,6 +8,7 @@ import './codeMaintenance/codeMaintenance'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
 import './sourceInspection/sourceInspection'
+import './bidCalculator/bidCalculator'
 import './processMonthlyResults/processMonthlyResults'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
@@ -23,6 +24,7 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.sourceinspection',
     'app.processmonthlyresults',
+    'app.bidcalculator',
     'ui.bootstrap',
     error.name
     ])

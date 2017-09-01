@@ -1,0 +1,50 @@
+<p> Bid Calculator </p>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+    </ul>
+    <div>
+        <div class="row form-inline">
+                <div class="col-sm-12">
+                        <div class="col-sm-3">
+                        <label for="">Part Number</label>
+                        </div>
+                        <div class="col-sm-5">
+                            </div>
+                            <div class="col-sm-3">
+                        <label for="">Commondity Code</label>
+                        </div>
+                </div>
+                <div class="col-sm-12">
+                        <div class="col-sm-3">
+                    <input type="text" size="25" class="form-control input-sm" id="" placeholder="" ng-model="vm.partNumber">
+                </div>
+                <div class="col-sm-5">
+                    <input type="text" size="45" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.supplierDescription">
+                </div>
+                <div class="col-sm-4">
+                     <input type="text" size="22" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.commodityCode">
+                    <button class="btn" ng-click="vm.clickCalculate()">C</button>
+                </div>
+                </div>  
+            </div>
+    </div>
+    <div  class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.receivingQualityData" gridcanedit="vm.gridCanEdit"></tipgrid>
+            </div>
+        </div>
+        <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+    </div>
+    <div class="col-sm-12 right">
+            <div class="col-sm-10">
+            </div>
+            <div class="col-sm-2">
+                <button class="btn" ng-click="vm.clickCalculate()">Clear Grid</button>
+            </div>
+    </div>
+</div>
