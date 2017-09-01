@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
 import java.util.List;
 
 /**
@@ -18,6 +19,7 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
     private SpRatingResult spRatingResult;
     private List<SupplierRIDelivery> riDeliveries;
     private List<SupplierRIQuality> riQualities;
+    private List<SupplierCaTransaction> caTransactions;
 
 
     public SpRatingResult getSpRatingResult() {
@@ -42,6 +44,14 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
 
     public void setRiQualities(List<SupplierRIQuality> riQualities) {
         this.riQualities = riQualities;
+    }
+
+    public List<SupplierCaTransaction> getCaTransactions() {
+        return caTransactions;
+    }
+
+    public void setCaTransactions(List<SupplierCaTransaction> caTransactions) {
+        this.caTransactions = caTransactions;
     }
 
 }

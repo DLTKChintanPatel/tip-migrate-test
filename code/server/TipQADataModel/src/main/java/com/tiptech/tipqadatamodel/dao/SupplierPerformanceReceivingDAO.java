@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
@@ -55,10 +54,7 @@ public class SupplierPerformanceReceivingDAO {
     
     public List<SpSupplierSearch> getReceivingSuppliersForRating(SupplierPerformanceRequestDTO request, 
             SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitList) {
-        /** @TODO Select only the relevant fields for each CalcType
-         * Need to support for rating PN and CommCode
-	 * IncludeChildSupplier - UNION SELECT DISTINCT */
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -118,7 +114,7 @@ public class SupplierPerformanceReceivingDAO {
                     sqlCommon.append(" AND (RI.COMM_REF_NUM IS NOT NULL) ");
                 }
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
-                    sqlCommon   .append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
+                    sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
                 }
                 break;
         }
@@ -146,7 +142,7 @@ public class SupplierPerformanceReceivingDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameterList("BU_LIST", businessUnitList);
+        query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
         query.setParameter("startDateOfMonth", startDateOfMonth);
         query.setParameter("endDateOfMonth", endDateOfMonth);
