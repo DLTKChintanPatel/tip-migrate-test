@@ -21,19 +21,53 @@ class SupplierQueryController extends SupplierMasterController {
     
     activate() {
         super.activate();
-       
-        this.gridConfig = new GridController().getGridDefaultConfig();      
-        
-         this.gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumns(this.vari[0]);
-         this.gridConfig['columnResizingMode'] = 'widget';
+        this.getGrid()
+
          
+    }
+    getGrid(){
+        let request = {
+            businessUnit: this.userData.businessUnit
+        }
+        this.supplierQueryService.getSupplierBySiteCode(request)
+        .then(data => {
+            this.setGrid(data);
+        });
+
+    }
+
+    setGrid(data){
+
+               
+        this.gridConfig = new GridController().getGridDefaultConfig();
+        
+
+        if(data.getSupplierBySiteCode == "T"){
+            this.gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
+        }
+        else{
+            this.gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumnsF(this.vari[0]);
+        }
+        
+         this.gridConfig['columnResizingMode'] = 'widget';
+
+         this.gridConfig['bindingOptions'] =  {
+             dataSource: 'vm.results',
+             'editing.allowDeleting': 'vm.gridcanedit', 
+             'editing.allowAdding': 'vm.gridcanedit', 
+         }
+        this.gridConfig['columnAutoWidth'] = true;
+        this.gridConfig['wordWrapEnabled'] = true;
+        //this.gridConfig['scrolling'] = true;
+        this.gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);         
+        }
+
     }
 
     applyQuery(){
-        
 
             this.loadSupplierList();
-        
 
     }
 
@@ -51,6 +85,8 @@ class SupplierQueryController extends SupplierMasterController {
                 }
                 $log.info('RESULTS: ', this.supplierQueryGridData);
             });
+
+            
     }
 }
 
