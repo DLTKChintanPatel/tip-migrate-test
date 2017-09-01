@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
+import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -28,6 +29,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -495,4 +497,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         } 
         return isSuccess;
     }  
+    
+    public List<CaApprovals> getCaApprovalGroups(List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaApprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("asmntOrder"));
+        List<CaApprovals> caApprovals = (List<CaApprovals>) cr.list();
+        return caApprovals;
+    }
 }
