@@ -31,11 +31,11 @@ class CaClosureController extends CorrectiveActionController {
     
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        this.sortableOptionsCADrawer = {
+        this.sortableOptionsAdminDrawer = {
             connectWith: '#CAClosureParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
-                var logEntry = this.CADrawerView.map(function (i) {
+                var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
@@ -58,10 +58,22 @@ class CaClosureController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
+        this.teamRecognitionView = {
+            disabled : true
+        }
+        //Disable drag and drop when accessType is 'N' or 'V'
+        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsGeneralView = {
+                disabled : true
+            }
+        }
     }
 
     defaultUiFields() {
-        this.CADrawerView = [
+        this.adminDrawerView = [
                             
         ];
         this.generalView = [
@@ -147,8 +159,8 @@ class CaClosureController extends CorrectiveActionController {
         this.setupAttachBars(this.closureAttachSettings);
     }
 
-    assingViewDataSources(CADrawerView, generalView, teamRecognitionView) {
-        this.assignUILayoutDataSources(CADrawerView);
+    assingViewDataSources(adminDrawerView, generalView, teamRecognitionView) {
+        this.assignUILayoutDataSources(adminDrawerView);
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(teamRecognitionView);
     }
@@ -272,7 +284,7 @@ class CaClosureController extends CorrectiveActionController {
         this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.assingViewDataSources(this.CADrawerView, this.generalView, this.teamRecognitionView);
+        this.assingViewDataSources(this.adminDrawerView, this.generalView, this.teamRecognitionView);
     }
 
     loadMemoTextForLetter(){
@@ -317,8 +329,21 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     setScreenViewOnly() {
-        let combinedArrayOfAllSection = [this.CADrawerView, this.generalView, this.teamRecognitionView];
+        this.isCaViewOnly = true;    
+        this.closureAttachSettings.isViewOnly = true;    
+        let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView];
         super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsClosure336){
+            this.warningMessage = "You are not authorized to access Corrective Action at status of 'WCL'";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsClosure336.accessType == "V"){
+            this.setScreenViewOnly();
+        }
     }
 
     process() {
@@ -391,8 +416,8 @@ class CaClosureController extends CorrectiveActionController {
                     if(uiLayoutObj.teamRecognitionView) {
                         this.teamRecognitionView = uiLayoutObj.teamRecognitionView;
                     }
-                    if(uiLayoutObj.CADrawerView) {
-                        this.CADrawerView = uiLayoutObj.CADrawerView;
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
                     this.defaultUiFields();                
@@ -405,8 +430,8 @@ class CaClosureController extends CorrectiveActionController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.CADrawerView);            
-            let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.CADrawerView];
+            this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.caRecord){
                 if(this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL'){
@@ -417,6 +442,7 @@ class CaClosureController extends CorrectiveActionController {
             this.showHideFieldsBasedOnCaType();
             this.drawAsterisks();
             this.updateViews();
+            this.applyMenuItemAccess();
         });
     }
 
@@ -424,9 +450,9 @@ class CaClosureController extends CorrectiveActionController {
     saveConfiguration() {
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
-        let CADrawerView = this.getViewWithoutDataSources(this.CADrawerView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = {generalView: generalView, teamRecognitionView: teamRecognitionView, CADrawerView: CADrawerView};
+        let uiLayout = {generalView: generalView, teamRecognitionView: teamRecognitionView, adminDrawerView: adminDrawerView};
         let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         
         let params = {

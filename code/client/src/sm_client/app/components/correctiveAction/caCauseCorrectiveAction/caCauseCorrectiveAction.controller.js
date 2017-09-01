@@ -105,6 +105,35 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
+
+        this.sortableOptionsSubTierSupplierView = {
+            disabled : true
+        }
+        this.sortableOptionsCauseDescriptionView = {
+            disabled : true
+        }
+        this.sortableOptionsCorrectiveActionDescView = {
+            disabled : true
+        }
+        this.sortableOptionsPreventiveActionDescView = {
+            disabled : true
+        }
+        this.sortableOptionsRootCauseView = {
+            disabled : true
+        }
+        this.sortableOptionsPermanentView = {
+            disabled : true
+        }
+        
+        //Disable drag and drop when accessType is 'N' or 'V'
+        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+            this.sortableOptionsAdminDrawerView = {
+                disabled : true
+            }
+            this.sortableOptionsGeneralView = {
+                disabled : true
+            }
+        }
     }
 
     initAttachmentBars() {
@@ -668,8 +697,23 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     setScreenViewOnly() {
+        this.isCaViewOnly = true;      
+        this.causeAttachSettings.isViewOnly = true;
+        this.correctiveActionAttachSettings.isViewOnly = true;
+        this.preventiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsCauseCorrect336){
+            this.warningMessage = "You are not authorized to access Cause/Corrective Action";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsCauseCorrect336.accessType == "V"){
+            this.setScreenViewOnly();
+        }
     }
 
     process() {
@@ -785,6 +829,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
             this.showHideFieldsBasedOnCaType();
             this.updateViews();
+            this.applyMenuItemAccess();
         });
     }
 

@@ -9,6 +9,7 @@ class caListService {
     getCAListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
+            loginId: userData.loginId,
             supplier: userData.restrictSupplier,
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups

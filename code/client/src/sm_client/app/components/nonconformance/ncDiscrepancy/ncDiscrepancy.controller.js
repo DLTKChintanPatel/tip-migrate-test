@@ -1070,7 +1070,7 @@ class ncDiscrepancyController extends NonconformanceController {
             
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'NEW'){
-                    if(this.ncRecord.ncStatus != 'SPR' || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw.accessType == 'V')){
+                    if(this.ncRecord.ncStatus != 'SPR' || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V')){
                         this.setScreenViewOnly();
                     }
                 }

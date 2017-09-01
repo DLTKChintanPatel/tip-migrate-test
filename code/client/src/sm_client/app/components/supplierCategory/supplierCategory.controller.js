@@ -15,15 +15,15 @@ class SupplierCategoryController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         /*Based on menu item access set following flag*/
-        if(!this.userData.menuAccessMap.SRfrmSrSetup){
+        if(!this.userData.menuAccessMap.SRfrmSrSetup468){
             this.gridCanEdit = false;
             this.isSrSetupReadOnly =  true;
             this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.menuAccessMap.SRfrmSrSetup.accessType == "E"){
+        } else if(this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E"){
             this.gridCanEdit = true;
             this.isSrSetupReadOnly =  false;
-        } else if(this.userData.menuAccessMap.SRfrmSrSetup.accessType == "V"){
+        } else if(this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V"){
             this.gridCanEdit = false;
             this.isSrSetupReadOnly =  true;
         }
