@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
+import com.tiptech.tipqadatamodel.domain.NclineCHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -368,6 +369,40 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<NclineC> nclineCaCoRecords = cr.list();
         return nclineCaCoRecords;
+    }
+    
+    public void saveNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCaCo(anNclineC, true);
+    }
+    
+    public void updateNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCaCo(anNclineC, false);
+    }
+ 
+    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {    
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NclineCHist ncLineCHist = new NclineCHist();
+            BeanUtils.copyProperties(anNclineC, ncLineCHist);
+            if(isNewRecord){
+                session.save(anNclineC);
+            } 
+            else{
+                session.update(anNclineC);
+            }
+            session.save(ncLineCHist);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
     }
     
     

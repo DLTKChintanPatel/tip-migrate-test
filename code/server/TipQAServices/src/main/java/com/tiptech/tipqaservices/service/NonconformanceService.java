@@ -2083,9 +2083,9 @@ public class NonconformanceService {
             case SPR: 
                 nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj);
                 break;
-//            case WCA: 
-//                nonconformance = processToWaitingCorrectiveAction(nonconformance);
-//                break;
+            case WCA: 
+                nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response);
+                break;
 //            case WPD: 
 //                nonconformance = processToWaitingPreDisposition(nonconformance);
 //                break;
@@ -2154,4 +2154,59 @@ public class NonconformanceService {
         return aNonconformance;
     } 
    
+    private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response) throws Exception {       
+        //TODO all other tasks to get to SPR
+        List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        if(nclineList == null || nclineList.isEmpty()){
+            response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcsn());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return aNonconformance;
+        }
+        else{
+            
+            for(Ncline ncline: nclineList){
+                NclineC nclineCTemp = new NclineC();
+                setFildsInNclineC(nclineCTemp, ncline);
+                nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
+            }
+        }
+        aNonconformance.setNcStatus("WCA");
+        //TODO all other tasks to get to SPR
+        //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+        return aNonconformance;
+    } 
+    
+    private void setFildsInNclineC(NclineC nclineCObj, Ncline nclineObj) throws SQLException{
+        nclineCObj.setNcsn(nclineObj.getNcsn());
+        nclineCObj.setNcLetter(nclineObj.getNcLetter());
+        nclineCObj.setAttachGrpCause(0);
+        nclineCObj.setAttachGrpCa(0);
+        nclineCObj.setBusinessUnit(nclineObj.getBusinessUnit());
+        nclineCObj.setRevision(1);
+        //Ask Jim about cause code
+        nclineCObj.setNdate(dateUtils.getCurrentDBDate());
+        nclineCObj.setLoginid(userInfo.getLoginId());
+        setDeafultValuesNclineC(nclineCObj);
+    }
+    
+    private void setDeafultValuesNclineC(NclineC nclineCObj){
+//        nclineCObj
+                
+        if(StringHelper.isNullorEmpty(nclineCObj.getPopupComplete())){
+            nclineCObj.setPopupComplete("F");
+        }
+        if(StringHelper.isNullorEmpty(nclineCObj.getIsPopupRevised())){
+            nclineCObj.setIsPopupRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(nclineCObj.getIsCauseAttachmentRevised())){
+            nclineCObj.setIsCauseAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(nclineCObj.getIsCaAttachmentRevised())){
+            nclineCObj.setIsCaAttachmentRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(nclineCObj.getIsLetterDeleted())){
+            nclineCObj.setIsLetterDeleted("F");
+        }
+    
+    }
 }            
