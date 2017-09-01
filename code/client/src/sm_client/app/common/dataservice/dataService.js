@@ -1194,6 +1194,10 @@ class DataService {
         return this.doPut('nc/processToNextNcState', params);
     }
 
+    saveCaCoForNc(params){
+        return this.doPut('nc/saveCaCoForNc', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
