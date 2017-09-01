@@ -802,6 +802,7 @@ DEFECT_QTY_REQUIRED = Defect quantity required and found empty for letter
 DISPOSITION_REQUIRED = Predisposition Code required and found empty for letter
 PROCESS_CODE_REQUIRED = Process Code required and found empty for letter
 DEFECT_LOC_REQUIRED = Defect Location required and found empty for letter
+CORRECTIVE_ACTION_REQUIRED = Corrective Action required and found empty for letter
 STANDARD_DISPOSITION = Standard Disposition
 ASSIGNED = Assigned
 UNASSIGNED = Unassigned
