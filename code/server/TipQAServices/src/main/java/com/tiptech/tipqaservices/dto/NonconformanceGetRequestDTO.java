@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 
 /**
  *
@@ -18,6 +19,9 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     private String loginId;
     private String businessUnit;
     private boolean isNcViewOnly;
+    private String siteCode;
+    private String supplierNumber;
+    private List<String> securityGroups;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -68,6 +72,30 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     }
 
 
+    public List<String> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<String> securityGroups) {
+        this.securityGroups = securityGroups;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSupplierNumber() {
+        return supplierNumber;
+    }
+
+    public void setSupplierNumber(String supplierNumber) {
+        this.supplierNumber = supplierNumber;
+    }
+    
     
     
 }

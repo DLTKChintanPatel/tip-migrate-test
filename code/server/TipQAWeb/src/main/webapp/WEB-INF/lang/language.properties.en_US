@@ -829,6 +829,10 @@ ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code tacebility
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
 NCNUMBER = NC Number
+SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
+ASSIGN_LOT_TRACEBILLITY = Lot Tracebility assignment is required
+SUBTIER_SUPPLIER = Subtier Supplier
+
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
 RECEIVING_DELIVERY = Receiving Delivery
