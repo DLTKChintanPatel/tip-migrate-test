@@ -81,12 +81,12 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if(this.validateRequiredFields()){
             if(this.validateQtyInfo()){
-                //  if(this.isNcCreating){
+                 if(this.isNcCreating){
                     this.popUpTracebilityModal()
-                //  }
-                //  else{
-                    //  this.saveNcDataToDb();
-                //  }
+                 }
+                 else{
+                    this.saveNcDataToDb();
+                 }
             }
         }else{
             this.drawRedBorders();
@@ -150,6 +150,8 @@ class NcIdentificationController extends NonconformanceController {
                             loginId:this.userData.loginId,
                             businessUnit:this.userData.businessUnit,
                             ncsn: data.nonconformance.ncsn,
+                            siteCode: this.userData.restrictSupplierSite,
+                            supplierNumber: this.userData.restrictSupplier
                         }
                         this.ncIdentificationService.getNcRecord(reqParams).
                             then(ncData => {
