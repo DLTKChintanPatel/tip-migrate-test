@@ -107,7 +107,7 @@ public class SupplierPerformanceService {
     GVendorSitesDAO gVendorSitesDAO;
     
 
-    public static <T> Predicate<T> distinctByKey(Function<? super T, Object> keyExtractor) {
+    private static <T> Predicate<T> distinctByKey(Function<? super T, Object> keyExtractor) {
         Map<Object, Boolean> map = new ConcurrentHashMap<>();
         return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
     }
@@ -150,7 +150,7 @@ public class SupplierPerformanceService {
         SpRatingResult spSupplierRatingResult = new SpRatingResult();
         List<SupplierRIDelivery> riDeliveries;
         List<SupplierRIQuality> riQualities;
-        List<SupplierCaTransaction> caTransactions = null;
+        List<SupplierCaTransaction> caTransactions;
 
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
 
@@ -274,63 +274,76 @@ public class SupplierPerformanceService {
         
         long rateFk = saveVendorRate(spSupplierSearch, request, spRatingResult, srSetup, siteCode);
         
-        saveVendorRateActivity(spSupplierSearch, spRatingResult, siteCode, rateFk);
-        
-        saveVendorRateQm(spSupplierSearch, spRatingResult, siteCode, rateFk);
+        if (rateFk > 0L) {
+            saveVendorRateActivity(spSupplierSearch, spRatingResult, siteCode, rateFk);
+            saveVendorRateQm(spSupplierSearch, spRatingResult, siteCode, rateFk);
+        }
     }
     
     private long saveVendorRate(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult,
             SrSetup srSetup, String siteCode) throws Exception {
         
+        long response = 0L;
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
-        SpRIDelivery riDeliveryRating = spRatingResult.getRiDelivery();
-        SpRIQuality riQualityRating = spRatingResult.getRiQuality();
-        SpCaRate caRating = spRatingResult.getCaRate();
         
-        baseVendorRate.setVNumber(spSupplierSearch.getSupplier());
-        if (!StringHelper.isNullorEmpty(siteCode)) {
-            baseVendorRate.setSiteCode(siteCode);
-        }
-        baseVendorRate.setBusinessUnit(request.getBusinessUnit());
-        baseVendorRate.setSrCategory(srSetup.getSrCategory());
-        baseVendorRate.setSrCategoryRev(srSetup.getSrCategoryRev());
-        //if (request.getRatingYear().equalsIgnoreCase("specific")) {
-            baseVendorRate.setRYr(Long.parseLong(request.getRatingYear()));
-            baseVendorRate.setRMnt(Long.parseLong(request.getRatingMonth()));
-        //}
-        
-        //Delivery info
-        baseVendorRate.setQtyTotal(riDeliveryRating.getDeliveryPieces().getQtyTotal());
-        baseVendorRate.setQtyEarly(riDeliveryRating.getDeliveryPieces().getQtyEarly());
-        baseVendorRate.setQtyLate(riDeliveryRating.getDeliveryPieces().getQtyLate());
-        baseVendorRate.setLotTotal(riDeliveryRating.getDeliveryLots().getQtyTotal());
-        baseVendorRate.setLotEarly(riDeliveryRating.getDeliveryLots().getQtyEarly());
-        baseVendorRate.setLotLate(riDeliveryRating.getDeliveryLots().getQtyLate());
-        baseVendorRate.setPercentEarly(riDeliveryRating.getDeliveryPieces().getResultEarly());
-        baseVendorRate.setPercentLate(riDeliveryRating.getDeliveryPieces().getResultLate());
-        baseVendorRate.setRiDelivery(riDeliveryRating.getResult());
-        
-        //Old Activity: not needed anymore
-        //baseVendorRate.setActivity(riDeliveryRating.getActivity().toString().substring(0, 1));
+        if (!isNull(baseVendorRate)) {
+            SpRIDelivery riDeliveryRating = spRatingResult.getRiDelivery();
+            SpRIQuality riQualityRating = spRatingResult.getRiQuality();
+            SpCaRate caRating = spRatingResult.getCaRate();
 
-        //Quality info
-        baseVendorRate.setQtyAcc(riQualityRating.getQualityPieces().getQtyAccepted());
-        baseVendorRate.setQtyRej(riQualityRating.getQualityPieces().getQtyRejected());
-        baseVendorRate.setQtyPercentAcc(riQualityRating.getQualityPieces().getResult());
-        baseVendorRate.setLotAcc(riQualityRating.getQualityLots().getQtyAccepted());
-        baseVendorRate.setLotRej(riQualityRating.getQualityLots().getQtyRejected());
-        baseVendorRate.setLotPercentAcc(riQualityRating.getQualityLots().getResult());
-        baseVendorRate.setRiQuality(riQualityRating.getResult());
-        
-        //CA Rate Info
-        baseVendorRate.setCaLateAction(caRating.getDemerit().getLateAction());
-        baseVendorRate.setCaLateResponse(caRating.getDemerit().getLateResponse());
-        baseVendorRate.setCaTotal(caRating.getDemerit().getQtyTotal());
-        baseVendorRate.setCaPenalty(caRating.getDemerit().getResult());
-        baseVendorRate.setCaRate(caRating.getResult());
-        
-        long response = supplierPerformanceDAO.saveSrVendorRate(spSupplierSearch, baseVendorRate);
+            baseVendorRate.setVNumber(spSupplierSearch.getSupplier());
+            if (!StringHelper.isNullorEmpty(siteCode)) {
+                baseVendorRate.setSiteCode(siteCode);
+            }
+            baseVendorRate.setBusinessUnit(request.getBusinessUnit());
+            baseVendorRate.setSrCategory(srSetup.getSrCategory());
+            baseVendorRate.setSrCategoryRev(srSetup.getSrCategoryRev());
+            //if (request.getRatingYear().equalsIgnoreCase("specific")) {
+                baseVendorRate.setRYr(Long.parseLong(request.getRatingYear()));
+                baseVendorRate.setRMnt(Long.parseLong(request.getRatingMonth()));
+            //}
+
+            //Delivery info
+            if (!isNull(riDeliveryRating)) {
+                baseVendorRate.setQtyTotal(riDeliveryRating.getDeliveryPieces().getQtyTotal());
+                baseVendorRate.setQtyEarly(riDeliveryRating.getDeliveryPieces().getQtyEarly());
+                baseVendorRate.setQtyLate(riDeliveryRating.getDeliveryPieces().getQtyLate());
+                baseVendorRate.setLotTotal(riDeliveryRating.getDeliveryLots().getQtyTotal());
+                baseVendorRate.setLotEarly(riDeliveryRating.getDeliveryLots().getQtyEarly());
+                baseVendorRate.setLotLate(riDeliveryRating.getDeliveryLots().getQtyLate());
+                baseVendorRate.setPercentEarly(riDeliveryRating.getDeliveryPieces().getResultEarly());
+                baseVendorRate.setPercentLate(riDeliveryRating.getDeliveryPieces().getResultLate());
+                baseVendorRate.setRiDelivery(riDeliveryRating.getResult());
+            }
+
+
+            //Quality info
+            if (!isNull(riQualityRating)) {
+                baseVendorRate.setQtyAcc(riQualityRating.getQualityPieces().getQtyAccepted());
+                baseVendorRate.setQtyRej(riQualityRating.getQualityPieces().getQtyRejected());
+                baseVendorRate.setQtyPercentAcc(riQualityRating.getQualityPieces().getResult());
+                baseVendorRate.setLotAcc(riQualityRating.getQualityLots().getQtyAccepted());
+                baseVendorRate.setLotRej(riQualityRating.getQualityLots().getQtyRejected());
+                baseVendorRate.setLotPercentAcc(riQualityRating.getQualityLots().getResult());
+                baseVendorRate.setRiQuality(riQualityRating.getResult());
+            }
+            
+            //CA Rate Info
+            if (!isNull(caRating)) {
+                baseVendorRate.setCaLateAction(caRating.getDemerit().getLateAction());
+                baseVendorRate.setCaLateResponse(caRating.getDemerit().getLateResponse());
+                baseVendorRate.setCaTotal(caRating.getDemerit().getQtyTotal());
+                baseVendorRate.setCaPenalty(caRating.getDemerit().getResult());
+                baseVendorRate.setCaRate(caRating.getResult());
+            }
+
+            //Old Activity: not needed anymore
+            //baseVendorRate.setActivity(riDeliveryRating.getActivity().toString().substring(0, 1));
+
+            response = supplierPerformanceDAO.saveSrVendorRate(spSupplierSearch, baseVendorRate);
+        }    
+
         return response;
     }
     
@@ -343,26 +356,31 @@ public class SupplierPerformanceService {
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
         SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
 
-        srVendorRateActivity.setRateFk(rateFk);
+        if (!isNull(baseVendorRate) && !isNull(srVendorRateActivity)) {
+            srVendorRateActivity.setRateFk(rateFk);
 
-        srVendorRateActivity.setRatingType(spSupplierSearch.getCalcType().toString().substring(0, 1));
-        srVendorRateActivity.setVNumber(baseVendorRate.getVNumber());
-        if (!StringHelper.isNullorEmpty(siteCode)) {
-            srVendorRateActivity.setSiteCode(siteCode);
+            srVendorRateActivity.setRatingType(spSupplierSearch.getCalcType().toString().substring(0, 1));
+            srVendorRateActivity.setVNumber(baseVendorRate.getVNumber());
+            if (!StringHelper.isNullorEmpty(siteCode)) {
+                srVendorRateActivity.setSiteCode(siteCode);
+            }
+            srVendorRateActivity.setPartNumber(spSupplierSearch.getPartNumber());
+            srVendorRateActivity.setCommRef(spSupplierSearch.getCommodity());
+            srVendorRateActivity.setRYr(baseVendorRate.getRYr());
+            srVendorRateActivity.setRMnt(baseVendorRate.getRMnt());
+            srVendorRateActivity.setBusinessUnit(baseVendorRate.getBusinessUnit());
+
+            if (!isNull(riDeliveryRating)) {
+                srVendorRateActivity.setRiActivity(riDeliveryRating.getActivity().toString().substring(0, 1));
+                /* Delivery Activity takes precedence over Quality */
+                if (!isNull(riQualityRating)) {
+                    if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
+                        srVendorRateActivity.setRiActivity(riQualityRating.getActivity().toString().substring(0, 1));
+                    }
+                }
+            }
+            supplierPerformanceDAO.saveSrVendorRateActivity(srVendorRateActivity);
         }
-        srVendorRateActivity.setPartNumber(spSupplierSearch.getPartNumber());
-        srVendorRateActivity.setCommRef(spSupplierSearch.getCommodity());
-        srVendorRateActivity.setRYr(baseVendorRate.getRYr());
-        srVendorRateActivity.setRMnt(baseVendorRate.getRMnt());
-        srVendorRateActivity.setBusinessUnit(baseVendorRate.getBusinessUnit());
-        srVendorRateActivity.setRiActivity(riDeliveryRating.getActivity().toString().substring(0, 1));
-        
-        /* Delivery Activity takes precedence over Quality */
-        if (riDeliveryRating.getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
-            srVendorRateActivity.setRiActivity(riQualityRating.getActivity().toString().substring(0, 1));
-        }
-        
-        supplierPerformanceDAO.saveSrVendorRateActivity(srVendorRateActivity);
     }
     
     private void saveVendorRateQm(SpSupplierSearch spSupplierSearch, 
@@ -373,23 +391,25 @@ public class SupplierPerformanceService {
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
         SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
 
-        //logger.debug(assert(srVendorRate.getSrVendorRatePk() == n) : "Primary key mismatch in SR_VENDOR_RATE and SR_VENDOR_RATE_QM !");
-        //hibernate always returns the actual pk minus one, so added 1 here...
-        /** @TODO test pk+1 w/ MSSql */
-        srVendorRateQm.setRatingType(spSupplierSearch.getCalcType().toString().substring(0, 1));
-        srVendorRateQm.setVNumber(baseVendorRate.getVNumber());
-        if (!StringHelper.isNullorEmpty(siteCode)) {
-            srVendorRateQm.setSiteCode(siteCode);
+        if (!isNull(baseVendorRate) && !isNull(srVendorRateQm)) {
+            //logger.debug(assert(srVendorRate.getSrVendorRatePk() == n) : "Primary key mismatch in SR_VENDOR_RATE and SR_VENDOR_RATE_QM !");
+            //hibernate always returns the actual pk minus one, so added 1 here...
+            /** @TODO test pk+1 w/ MSSql */
+            srVendorRateQm.setRatingType(spSupplierSearch.getCalcType().toString().substring(0, 1));
+            srVendorRateQm.setVNumber(baseVendorRate.getVNumber());
+            if (!StringHelper.isNullorEmpty(siteCode)) {
+                srVendorRateQm.setSiteCode(siteCode);
+            }
+            srVendorRateQm.setPartNumber(spSupplierSearch.getPartNumber());
+            srVendorRateQm.setCommRef(spSupplierSearch.getCommodity());
+            srVendorRateQm.setRYr(baseVendorRate.getRYr());
+            srVendorRateQm.setRMnt(baseVendorRate.getRMnt());
+            srVendorRateQm.setBusinessUnit(baseVendorRate.getBusinessUnit());
+            srVendorRateQm.setDpmoPercent(riQualityRating.getYieldPercent());
+            srVendorRateQm.setDpmoOverall(riQualityRating.getDPMO());
+            srVendorRateQm.setRateFk(rateFk);
+            supplierPerformanceDAO.saveSrVendorRateQm(srVendorRateQm);
         }
-        srVendorRateQm.setPartNumber(spSupplierSearch.getPartNumber());
-        srVendorRateQm.setCommRef(spSupplierSearch.getCommodity());
-        srVendorRateQm.setRYr(baseVendorRate.getRYr());
-        srVendorRateQm.setRMnt(baseVendorRate.getRMnt());
-        srVendorRateQm.setBusinessUnit(baseVendorRate.getBusinessUnit());
-        srVendorRateQm.setDpmoPercent(riQualityRating.getYieldPercent());
-        srVendorRateQm.setDpmoOverall(riQualityRating.getDPMO());
-        srVendorRateQm.setRateFk(rateFk);
-        supplierPerformanceDAO.saveSrVendorRateQm(srVendorRateQm);
     }
     
 }
