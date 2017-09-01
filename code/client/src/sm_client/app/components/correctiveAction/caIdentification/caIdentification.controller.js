@@ -380,6 +380,9 @@ class CaIdentificationController extends CorrectiveActionController {
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
         this.caRecord = this.caIdentificationData.caResults? this.caIdentificationData.caResults : this.caRecord;
+        if(!this.caIdentificationData.caResults){
+            this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
+        } 
         this.loadUILayout();
     }
 
@@ -462,6 +465,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                        super.setHeaderInfo(this.caRecord);
                         this.caIdentificationData.caProcessCodes = data.caProcessCodes;
                         this.caIdentificationData.caDefectLocation = data.caDefectLocation;
                         this.caIdentificationData.caCode = data.caCode;
@@ -594,7 +598,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.caRecord){
-                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
+                if((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)){
                     this.setScreenViewOnly();
                 } 
             }

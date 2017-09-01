@@ -228,7 +228,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 dropdownselection: "caCategoryCode",
                 bindValue: "caCategory",
-                inputBindValue: "",
+                inputBindValue: "caCategoryDescription",
+                ngChangeEventName: "updateCategoryCodeDescription",
             },  
             {
                 id: "processCode",
@@ -239,7 +240,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 dropdownselection: "caProcessCode",
                 bindValue: "processCode",
-                inputBindValue: "",
+                inputBindValue: "processCodeDescription",
+                ngChangeEventName: "updateProcessCodeDescription",
             },
             {
                 id: "defectLocation",
@@ -442,7 +444,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             //Create one if no letter exist
             this.scope.currentNumber = -1;
             this.caDiscrepancyData.calineD = [];
-            this.clickAdd();
+            if(this.caRecord){
+                this.clickAdd();                
+            }
         }
         // this.formatDate();
         this.loadUILayout();
@@ -713,6 +717,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
         this.formatDate();
         this.populateCodes();
+        this.updateCategoryCodeDescription();
+        this.updateProcessCodeDescription();
         this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
@@ -840,6 +846,26 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.isRiskTextRevised = 'T';
     }
 
+    updateCategoryCodeDescription(){
+        if(this.caDiscrepancyData.caCategories){
+            for(var i=0; i < this.caDiscrepancyData.caCategories.length; i++){
+                if(this.caLineItem.caCategory == this.caDiscrepancyData.caCategories[i].caCategory){
+                    this.caLineItem.caCategoryDescription = this.caDiscrepancyData.caCategories[i].caCategoryDesc;
+                }
+            }
+        }
+    }
+
+    updateProcessCodeDescription() {
+        if(this.caDiscrepancyData.caProcessCodes){
+            for(var i=0; i < this.caDiscrepancyData.caProcessCodes.length; i++){
+                if(this.caLineItem.processCode == this.caDiscrepancyData.caProcessCodes[i].processCode){
+                    this.caLineItem.processCodeDescription = this.caDiscrepancyData.caProcessCodes[i].processDesc;
+                }
+            }
+        }
+    }
+
     resetMemoTextFlags() {
         if(this.caDiscrepancyData.calineD){
             for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
@@ -929,6 +955,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.caIdentificationData.caResults = data.caRecord;
                     this.caIdentificationData.calineCaCo = data.calineCaCo;
+                    super.setHeaderInfo(this.caRecord);
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
                 }    
         }); 

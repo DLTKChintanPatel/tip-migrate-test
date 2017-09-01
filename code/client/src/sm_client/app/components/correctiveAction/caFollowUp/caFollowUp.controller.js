@@ -411,6 +411,7 @@ class CaFollowUpController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caDomainData.caResults = angular.copy(data.caRecord);
+                        super.setHeaderInfo(this.caRecord);
                         this.updateViews();
                         // this.eraseRedBorders();
                         // this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);            
@@ -596,6 +597,7 @@ class CaFollowUpController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDomainData.caResults = data.caRecord;
+                    super.setHeaderInfo(this.caDomainData.caResults);
                     this.$state.go('app.correctiveaction.caclosure', {});
                 }    
         }); 

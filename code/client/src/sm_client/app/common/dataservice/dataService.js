@@ -1227,6 +1227,9 @@ class DataService {
     getSupplierListData(params){
         return this.doPut('/supplierMaster/getSupplierList',params);
     }
+    getSupplierBySiteCode(request){
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
