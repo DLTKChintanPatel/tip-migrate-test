@@ -844,4 +844,5 @@
   <table-filter match-name="G_TRANSACTION_AUDIT"/>
   <table-filter match-name="G_UI_LAYOUT"/>
   <table-filter match-name="SR_QIC_CODES"/>
+  <table-filter match-name="G_SEC_TO_DIS_CD_REL"/>
 </hibernate-reverse-engineering>

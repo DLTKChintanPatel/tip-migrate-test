@@ -15,6 +15,24 @@ import java.util.List;
 public class SupplierListResponseDTO {
     
     List<SupplierListResultDTO> supplierListResponseDTO;
+    String businessUnit;
+    String activateSupplierBySiteCode;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(String activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
 
     public List<SupplierListResultDTO> getSupplierListResponseDTO() {
         return supplierListResponseDTO;

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
@@ -40,9 +41,11 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GDispCodes> ncPreDispCodes;
     private List<Ncline> nclines;
     private List<NclineD> nclineD;
-    private List<NclineC> nclineCaCo;
+    private List<NclineC> nclinesCaCo;
     private List<NcTaskPlan> ncTaskPlan;
     private List<NclineCls> ncClosure;
+    private List<String> subtierSuppliers;
+    private List<GCaCode> ncCaCodes;
 
 
     public List<TraceableElementDTO> getSerialMaster() {
@@ -117,14 +120,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.nclineD = nclineD;
     }
 
-    public List<NclineC> getNclineCaCo() {
-        return nclineCaCo;
+    public List<NclineC> getNclinesCaCo() {
+        return nclinesCaCo;
     }
 
-    public void setNclineCaCo(List<NclineC> nclineCaCo) {
-        this.nclineCaCo = nclineCaCo;
+    public void setNclinesCaCo(List<NclineC> nclinesCaCo) {
+        this.nclinesCaCo = nclinesCaCo;
     }
-
+    
     public List<NcTaskPlan> getNcTaskPlan() {
         return ncTaskPlan;
     }
@@ -174,7 +177,22 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setNcPreDispCodes(List<GDispCodes> ncPreDispCodes) {
         this.ncPreDispCodes = ncPreDispCodes;
     }
-    
+
+    public List<String> getSubtierSuppliers() {
+        return subtierSuppliers;
+    }
+
+    public void setSubtierSuppliers(List<String> subtierSuppliers) {
+        this.subtierSuppliers = subtierSuppliers;
+    }
+
+    public List<GCaCode> getNcCaCodes() {
+        return ncCaCodes;
+    }
+
+    public void setNcCaCodes(List<GCaCode> ncCaCodes) {
+        this.ncCaCodes = ncCaCodes;
+    }
     
     
     
