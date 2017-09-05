@@ -7,7 +7,6 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
-import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import java.util.ArrayList;
@@ -35,11 +34,11 @@ public class SupplierPerformanceController {
     /** @TODO Need to return a list or an array of multiple DTOs-
      * SupplierRIDelivery, 
      * SupplierRIQuality,
-     * SupplierPODeliveryResponseDTO, 
-     * SupplierNonConformanceResponseDTO, 
-     * SupplierCorrectiveActionResponseDTO,
+     * SupplierPODelivery, 
+     * SupplierNcTransaction, 
+     * SuppliercaTransaction,
      * SupplierRatingResponseDTO,
-     * SupplierBlendedResponseDTO, and so on
+     * SupplierBlended, and so on
      */
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRating", method = RequestMethod.PUT)
     public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req){

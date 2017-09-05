@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -2151,6 +2152,8 @@ public class NonconformanceService {
         //TODO all other tasks to get to SPR
         aNonconformance.setNcStatus("SPR");
         aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+        aNonconformance.setWhoModified(userInfo.getLoginId());
+        aNonconformance.setDateModified(dateUtils.getCurrentDBDate());
         return aNonconformance;
     } 
    
@@ -2158,7 +2161,7 @@ public class NonconformanceService {
         //TODO all other tasks to get to SPR
         List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineList == null || nclineList.isEmpty()){
-            response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcsn());
+            response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             return aNonconformance;
         }
@@ -2171,6 +2174,8 @@ public class NonconformanceService {
             }
         }
         aNonconformance.setNcStatus("WCA");
+        aNonconformance.setWhoModified(userInfo.getLoginId());
+        aNonconformance.setDateModified(dateUtils.getCurrentDBDate());
         //TODO all other tasks to get to SPR
         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
         return aNonconformance;
@@ -2181,18 +2186,14 @@ public class NonconformanceService {
         nclineCObj.setNcLetter(nclineObj.getNcLetter());
         nclineCObj.setAttachGrpCause(0);
         nclineCObj.setAttachGrpCa(0);
+        nclineCObj.setCauseMtsn(Long.valueOf(0));
+        nclineCObj.setCorrectMtsn(Long.valueOf(0));
         nclineCObj.setBusinessUnit(nclineObj.getBusinessUnit());
         nclineCObj.setRevision(1);
         //Ask Jim about cause code
         nclineCObj.setNdate(dateUtils.getCurrentDBDate());
         nclineCObj.setLoginid(userInfo.getLoginId());
-        setDeafultValuesNclineC(nclineCObj);
-    }
-    
-    private void setDeafultValuesNclineC(NclineC nclineCObj){
-//        nclineCObj
-                
-        if(StringHelper.isNullorEmpty(nclineCObj.getPopupComplete())){
+                if(StringHelper.isNullorEmpty(nclineCObj.getPopupComplete())){
             nclineCObj.setPopupComplete("F");
         }
         if(StringHelper.isNullorEmpty(nclineCObj.getIsPopupRevised())){
@@ -2207,6 +2208,61 @@ public class NonconformanceService {
         if(StringHelper.isNullorEmpty(nclineCObj.getIsLetterDeleted())){
             nclineCObj.setIsLetterDeleted("F");
         }
+    }
     
+    public NclineCListDTO saveCaCoForNc(NclineCListDTO req) throws Exception{
+        NclineCListDTO response = new NclineCListDTO();
+        List<NclineC> nclineCListResponse = new ArrayList<>();
+        List<NclineC> nclineCList = req.getNcLineCList();
+        List<NclineC> nclineCListFromDb = nonconformanceDAO.getNclinesCaCo(req.getNcsn(), req.getBusinessUnit());
+        for(NclineC nclineC: nclineCList){
+            NclineC nclineCUpdate = null;
+            NclineC fetchedNclineC = null;
+            nclineC.setNcsn(req.getNcsn());
+            boolean found = false;
+            for(int i = 0; i < nclineCListFromDb.size() && !found; i++) {
+                if (nclineCListFromDb.get(i).getNcLetter().equals(nclineC.getNcLetter())) {
+                    fetchedNclineC = nclineCListFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean canSave = false;
+            NclineC updatesNclineC = new NclineC();
+            BeanUtils.copyProperties(nclineC, updatesNclineC,PropertyHelper.getNullPropertyNames(nclineC));
+            updatesNclineC.setRevision(fetchedNclineC.getRevision());
+            String[] excludedProperties = {"ndate", "causeDescription", "correctiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isCauseTextRevised", "isCaTextRevised", "nclineCPk", "isPopupRevised","popupComplete"};
+            canSave = (PropertyHelper.isModified(fetchedNclineC, updatesNclineC, false, excludedProperties) || 
+                    ("T".equalsIgnoreCase(nclineC.getIsCauseTextRevised()))  ||
+                    ("T".equalsIgnoreCase(nclineC.getIsCaTextRevised())) ||
+                    ("T".equalsIgnoreCase(nclineC.getIsCaAttachmentRevised())) ||
+                    ("T".equalsIgnoreCase(nclineC.getIsCauseAttachmentRevised())));
+            nclineCUpdate = fetchedNclineC;
+            if (!canSave) {
+                nclineCListResponse.add(nclineCUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+            nclineCUpdate.setNdate(dateUtils.getCurrentDBDate());
+            nclineCUpdate.setLoginid(req.getLoginId());
+            String[] excludedProperties_ = {"ndate", "nclinePk"};
+            BeanUtils.copyProperties(updatesNclineC, nclineCUpdate, excludedProperties_);
+            nclineCUpdate.setRevision(nclineCUpdate.getRevision() + 1); 
+            updateNclineCMemoText(nclineCUpdate);
+            nonconformanceDAO.updateNcLineCaCo(nclineCUpdate);
+            nclineCListResponse.add(nclineCUpdate);
+        }
+        response.setNcLineCList(nclineCListResponse);
+        return response;
+    }
+    
+    private void updateNclineCMemoText(NclineC nclineC) {
+        if(nclineC.getIsCauseTextRevised().equalsIgnoreCase("T")){
+            nclineC.setCauseMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCauseDescription(), nclineC.getCauseMtsn()));  
+        }
+        if(nclineC.getIsCaTextRevised().equalsIgnoreCase("T")){
+            nclineC.setCorrectMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCorrectiveActionDescription(), nclineC.getCorrectMtsn()));  
+        }
     }
 }            
