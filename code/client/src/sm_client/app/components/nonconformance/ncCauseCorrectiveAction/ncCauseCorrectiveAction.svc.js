@@ -14,6 +14,10 @@ class ncCauseCorrectiveActionService {
     //     return this.dataService.saveCauseCorrectiveAction(request).then(result => result.data);
     // }
 
+    saveCaCoForNc(request){
+        return this.dataService.saveCaCoForNc(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new ncCauseCorrectiveActionService(dataService);
     }

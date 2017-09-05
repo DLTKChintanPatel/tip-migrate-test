@@ -47,12 +47,12 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-         <div class="fixed-footer-button">
+         <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcViewOnly || vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-hide="vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" >{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
@@ -61,10 +61,10 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].REASSIGN}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" >{{vm.vari[0].REASSIGN}}</button>
             </div>   
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-disabled="vm.isNcViewOnly">{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" >{{vm.vari[0].PROCESS}}</button>
             </div>
         </div> 
     </div>
