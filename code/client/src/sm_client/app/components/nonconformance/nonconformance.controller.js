@@ -72,7 +72,7 @@ class NonconformanceController extends ComponentController{
         if (currentLetter != '') {
             if (lines && lines.length > 0) {
                 for (let i = 0; i < lines.length; i++) {
-                    if (lines[i].caLetter === currentLetter) {
+                    if (lines[i].ncLetter === currentLetter) {
                         return lines[i];
                     }
                 }
@@ -84,7 +84,7 @@ class NonconformanceController extends ComponentController{
     getNCLineIndex(lines, currentLetter) {
         if (lines && lines.length > 0) {
             for (let i = 0; i < lines.length; i++) {
-                if (lines[i].caLetter === currentLetter) {
+                if (lines[i].ncLetter === currentLetter) {
                     return i;
                 }
             }
@@ -115,7 +115,7 @@ class NonconformanceController extends ComponentController{
         }
     }
 
-    getHighestNcLine(lines) {
+    getHighestNCLine(lines) {
         if (lines && lines.length > 0) {
             let largestNCLineIndex = 0;
             for (let i = 0; i < lines.length; i++) {

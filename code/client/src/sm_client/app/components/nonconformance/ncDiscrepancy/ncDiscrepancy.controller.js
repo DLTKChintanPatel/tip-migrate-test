@@ -439,7 +439,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
         }
-
+        this.isNcNonTraceable = false
         if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
             this.lookUpUIElementById["lineQty"].isReadOnly = false
             this.isNcNonTraceable = true;
@@ -581,8 +581,16 @@ class ncDiscrepancyController extends NonconformanceController {
 
     process(){
         this.saveData().then(data =>{
-            this.validateNclinesData();
+            // this.loadMemoTextForLetter().then(data =>{
+                this.validateNclinesData();
+            // })
         });
+    }
+
+    loadNcDescInRequestObj(){
+         for(let i=0; i<=this.scope.letterHighest;i++){
+            
+         }
     }
 
     validateNclinesData(){
@@ -706,12 +714,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
                 else{
                     let reqParams = {
-                            ncnumber:data.nonconformance.ncnumber,
+                            ncnumber:data.ncRecord.ncnumber,
                             loginId:this.userData.loginId,
                             businessUnit:this.userData.businessUnit,
-                            ncsn: data.nonconformance.ncsn,
+                            ncsn: data.ncRecord.ncsn,
                             siteCode: this.userData.restrictSupplierSite,
-                            supplierNumber: this.userData.restrictSupplier
+                            supplierNumber: this.userData.restrictSupplier,
+                            securityGroups: this.userData.securityGroups
                         }
                         this.ncDiscrepancyService.getNcRecord(reqParams).
                             then(ncData => {
@@ -726,7 +735,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                         this.updateViews();
                                     }
                                     else{
-                                        // change the state
+                                       if(this.ncRecord.ncStatus == 'WCA'){
+                                           this.$state.go('app.nonconformance.nccausecorrectiveaction');
+                                       }
                                     }
                                 }
                             // this.domain.setCAList(this.caListGridData);
@@ -947,7 +958,7 @@ class ncDiscrepancyController extends NonconformanceController {
             businessUnit: this.userData.businessUnit
         };
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-            this.ncDiscrepancyService.getMemoText(descriptionMemoReqDto)
+            return this.ncDiscrepancyService.getMemoText(descriptionMemoReqDto)
                 .then(data => {
                     this.ncLineItem.ncDesc = data.text;
                 });
@@ -981,14 +992,11 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
-         /**Set scrren in view only mode */
+    /**Set scrren in view only mode */
     setScreenViewOnly() {
         this.isNcViewOnly = true;
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);   
-    }
-
-    setScreenViewOnly() {
+        this.discrepancyAttachSettings.isViewOnly = true;
+        this.standardDispoAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);  
     }
@@ -1070,7 +1078,10 @@ class ncDiscrepancyController extends NonconformanceController {
             
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'NEW'){
-                    if(this.ncRecord.ncStatus != 'SPR' || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V')){
+                    if(this.ncRecord.ncStatus == 'SPR' && !this.userData.menuAccessMap.PStsCreatePreSupRvw349){
+                        this.$state.go('error', { data: "User do not have access to the screen: Supervisor Review(SPR)" }); 
+                    }
+                    else if(this.ncRecord.ncStatus != 'SPR' || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V')){
                         this.setScreenViewOnly();
                     }
                 }

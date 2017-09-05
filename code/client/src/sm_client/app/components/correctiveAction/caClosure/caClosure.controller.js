@@ -195,15 +195,18 @@ class CaClosureController extends CorrectiveActionController {
         }
     }
 
-    saveData() {
+    saveData(cleanup) {
         let caClosureList = angular.copy(this.caDomainData.caClosure);
         let params = {
             calineClsList: caClosureList,
             casn:   this.caRecord.casn,
             businessUnit: this.userData.businessUnit,
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
-        return this.caClosureService.saveCaClosure(params)
+        if(cleanup){
+            super.saveAndCleanup(params, cleanup);
+        }else{
+            return this.caClosureService.saveCaClosure(params)
             .then(data => {
                 $log.info('Received: ', data);
                 let message = data.message;
@@ -218,6 +221,7 @@ class CaClosureController extends CorrectiveActionController {
                     this.caDomainData.caClosure = data.calineClsList;
                 }
             });
+        }
     }
     
     clickPrevious() {
@@ -379,7 +383,7 @@ class CaClosureController extends CorrectiveActionController {
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
             businessUnit: this.userData.businessUnit,   
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
         this.processCa(params).then(data => {
                 let message = data.message;
@@ -434,10 +438,9 @@ class CaClosureController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.caRecord){
-                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL'){
-                    this.isCaViewOnly = true;
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
-                } 
+                }
             }
             this.showHideFieldsBasedOnCaType();
             this.drawAsterisks();
@@ -470,7 +473,32 @@ class CaClosureController extends CorrectiveActionController {
             }
         });
     }
-   
+    
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                super.unlockCa(this.caRecord.casn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.closureAttachSettings.viewingDoc) {
+                this.closureAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveData(true);
+            }
+            
+        }
+        return doLogout;
+    }
 }
 
 export default CaClosureController;

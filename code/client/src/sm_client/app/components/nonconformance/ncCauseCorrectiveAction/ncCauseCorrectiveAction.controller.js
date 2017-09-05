@@ -98,7 +98,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 isReadOnly: true,
                 width: 'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
-                bindValue: "caLetter",
+                bindValue: "ncLetter",
             },           
             {
                 id: "letterHighest",
@@ -118,7 +118,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 isReadOnly: true,
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
-                bindValue: "loginId",
+                bindValue: "loginid",
             },
             {
                 id: "ndate",
@@ -210,26 +210,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.scope.letterHighest = this.getHighestNCLine(this.ncDomainData.nclinesCaCo).ncLetter;
             this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         }
-        this.loadUILayout();
-        
-    }
-
-    // // loadUILayout() {  
-    // //     this.defaultUiFields();
-    // //     this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);            
-    // //     let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
-    // //     this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    // //     if(this.caRecord){
-    // //         if(this.caRecord.caStatus !== 'WCA'){
-    // //             this.isCaViewOnly = true;
-    // //             this.setScreenViewOnly();
-    // //         } 
-    // //     }
-    // //     this.showHideFieldsBasedOnCaType();
-    // //     this.updateViews();
-    // // }
-
-}
+        this.loadUILayout();  
     }
 
     populateCodes() {
@@ -254,91 +235,82 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
     }
 
-    // saveData() {
-    //     let caLineList = angular.copy(this.caDomainData.calineCaCo);
-    //     for(var i=0; i < caLineList.length; i++){
-    //         caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
-    //     }
-    //     let params = {
-    //         calineCaCoList: caLineList,
-    //         casn:   this.caRecord.casn,
-    //         businessUnit: this.userData.businessUnit,
-    //         loginid: this.userData.loginId
-    //     }
-    //     return this.caCauseCorrectiveActionService.saveCaDiscrepancy(params)
-    //         .then(data => {
-    //             $log.info('Received: ', data);
-    //             let message = data.message;
-    //             if (message) {
-    //                 if (message.indexOf("exception") >= 0) {
-    //                     this.warningMessage = message;
-    //                 } else {
-    //                     this.warningMessage = this.vari[0][message];
-    //                 }
-    //                 angular.element('#warningMess').modal('show');
-    //             } else {
-    //                 this.caDomainData.calineCaCo = data.calineCaCoList;
-    //                 this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-    //                 this.updateViews();
-    //                 // this.formatDate();
-    //                 // this.domain.setCAList(this.caListGridData);
-    //             }
-    //         });
-    // }
+    saveData() {
+        let ncLineList = angular.copy(this.ncDomainData.nclinesCaCo);
+        let params = {
+            ncLineCList: ncLineList,
+            ncsn:   this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId
+        }
+        return this.ncCaCoService.saveCaCoForNc(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.ncDomainData.nclinesCaCo = data.ncLineCList;
+                    this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+                    this.updateViews();
+                }
+            });
+    }
     
-    // clickPrevious() {
-    //     $log.info('clickPrevious');
-    //     if (this.scope.currentNumber <= 0) {
-    //         return;
-    //     }
-    //     this.saveData().then(data => {
-    //         this.scope.currentNumber--;
-    //         this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-    //         this.updateViews();          
-    //     });     
-    // }
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber--;
+            this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();          
+        });     
+    }
     
-    // clickNext() {
-    //     $log.info('clickNext');
-    //     if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
-    //         return;
-    //     }
-    //     this.saveData().then(data => {
-    //         this.scope.currentNumber++;
-    //         this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-    //         this.updateViews();        
-    //     });
-    // }
+    clickNext() {
+        $log.info('clickNext');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber++;
+            this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();        
+        });
+    }
     
-    // clickFirst() {
-    //     $log.info('clickFirst');
-    //     if (this.scope.currentNumber <= 0) {
-    //         return;
-    //     }
-    //     this.scope.currentNumber = 0;
-    //     this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-    //     this.updateViews();       
-    // }
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.scope.currentNumber = 0;
+        this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+        this.updateViews();       
+    }
 
-    // clickLast() {
-    //     $log.info('clickLast');
-    //     if (this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter(this.scope.letterHighest)) {
-    //         return;
-    //     }
-    //     this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
-    //     this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.scope.letterHighest);
-    //     this.updateViews();
-    // }
+    clickLast() {
+        $log.info('clickLast');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
+        this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.scope.letterHighest);
+        this.updateViews();
+    }
 
-    // clickCancel() {
-    //     $log.info('clickCancel');
-    //     this.caLineItem = this.caDomainData.calineCaCo[this.scope.currentNumber] = jQuery.extend(true, {}, this.caLineItemOrig);
-    //     this.updateViews();
-    // }
-
-    // objectIsEmpty(obj) {
-    //     return Object.keys(obj).length <= 0;
-    // }
+    clickCancel() {
+        $log.info('clickCancel');
+        this.ncLineItem = this.ncDomainData.nclinesCaCo[this.scope.currentNumber] = jQuery.extend(true, {}, this.ncLineItemOrig);
+        this.updateViews();
+    }
 
     updateViews(){
         $log.info('updateViews');
@@ -360,7 +332,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             businessUnit: this.userData.businessUnit
         };
         if (causeMemoReqDto.mtsn != null && causeMemoReqDto.mtsn != 0) {
-            this.ncCauseCorrectiveActionService.getMemoText(causeMemoReqDto)
+            this.ncCaCoService.getMemoText(causeMemoReqDto)
                 .then(data => {
                     this.ncLineItem.causeDescription = data.text;
                 });
@@ -375,7 +347,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             businessUnit: this.userData.businessUnit
         };
         if (correctMemoReqDto.mtsn != null && correctMemoReqDto.mtsn != 0) {
-            this.ncCauseCorrectiveActionService.getMemoText(correctMemoReqDto)
+            this.ncCaCoService.getMemoText(correctMemoReqDto)
                 .then(data => {
                     this.ncLineItem.correctiveActionDescription = data.text;
                 });
@@ -386,24 +358,24 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     saveCauseAttachments(attachmentGrp) {
         console.log("saveCauseAttachments");
-        this.caLineItem.attachGrpCause = attachmentGrp;
-        this.caLineItem.isCauseAttachmentRevised = 'T';
+        this.ncLineItem.attachGrpCause = attachmentGrp;
+        this.ncLineItem.isCauseAttachmentRevised = 'T';
     }
 
     saveCorrectiveActionAttachments(attachmentGrp) {
         console.log("saveCorrectiveActionAttachments");
-        this.caLineItem.attachGrpCa = attachmentGrp;
-        this.caLineItem.isCaAttachmentRevised = 'T';
+        this.ncLineItem.attachGrpCa = attachmentGrp;
+        this.ncLineItem.isCaAttachmentRevised = 'T';
     }
 
     updateCauseDescription() {
         console.log("updateCauseDescription");
-        this.caLineItem.isCauseTextRevised = 'T';
+        this.ncLineItem.isCauseTextRevised = 'T';
     }
 
     updateCorrectiveActionDescription(){
         console.log("updateCorrectiveActionDescription");
-        this.caLineItem.isCaTextRevised = 'T';
+        this.ncLineItem.isCaTextRevised = 'T';
     }
 
     resetMemoTextFlags() {
@@ -419,13 +391,23 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setScreenViewOnly() {
+        this.isNcViewOnly = true;
+        this.causeAttachSettings.isViewOnly = true;
+        this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);  
     }
 
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
     process() {
         if(this.validateNcLinesCaCo()){
-            this.processToWA();
+            this.processToNextNcStatus();
         }
     }
 
@@ -433,17 +415,17 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.warningMessage = '';
         for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
             if(this.lookUpUIElementById["caCode"].isRequired && this.isNullOrEmpty(this.ncDomainData.nclinesCaCo[i].caCode) ){
-                this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED ": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
+                this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED +": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["corrCode"].isRequired && this.isNullOrEmpty(this.ncDomainData.nclinesCaCo[i].corrCode) ){
-                this.warningMessage = this.vari[0].CORRECTIVE_ACTION_REQUIRED ": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
+                this.warningMessage = this.vari[0].CORRECTIVE_ACTION_REQUIRED +": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["subtierSupplier"].isVisible && this.isNullOrEmpty(this.ncDomainData.nclinesCaCo[i].subtierSupplier) && this.ncType.subtierSupplierValidate == 'V'){
-                this.warningMessage = this.vari[0].ENTER_SUBTIER_SUPPLIER_REQUIRED ": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
+                this.warningMessage = this.vari[0].ENTER_SUBTIER_SUPPLIER_REQUIRED +": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
@@ -451,7 +433,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     }
 
-     processToNextNcStatus(){
+    processToNextNcStatus(){
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
@@ -483,7 +465,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                     // this.eraseRedBorders();
                                     // Based on NC status change the state     
                                 }
-                            // this.domain.setCAList(this.caListGridData);
                             })
                 }
             });
@@ -524,8 +505,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.ncRecord){
-                if(this.ncRecord.ncStatus !== 'WCA' || this.userData.menuAccessMap.PStsCauseCorrect349 == "V"){
-                    this.isNcViewOnly = true;
+                if(this.ncRecord.ncStatus != 'WCA' || this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V"){
                     this.setScreenViewOnly();
                 }
                 else if(!this.userData.menuAccessMap.PStsCauseCorrect349){
@@ -538,7 +518,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         });
     }
 
-    showHideFieldsBasedOnCaType(){
+    showHideFieldsBasedOnNcType(){
         if(this.ncType){
             this.lookUpUIElementById["subtierSupplier"].isVisible = true;
             if(this.ncType.subtierSupplierValidate == 'D'){
@@ -550,11 +530,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     drawAsterisks(){
         if(this.ncType){
             this.lookUpUIElementById["caCode"].isRequired = false;
-            if(ncType.fillCcWca == "T"){
+            if(this.ncType.fillCcWca == "T"){
                 this.lookUpUIElementById["caCode"].isRequired = true;
             }
             this.lookUpUIElementById["corrCode"].isRequired = false;
-            if(ncType.fillCaWca == "T"){
+            if(this.ncType.fillCaWca == "T"){
                 this.lookUpUIElementById["corrCode"].isRequired = true;
             }
         }

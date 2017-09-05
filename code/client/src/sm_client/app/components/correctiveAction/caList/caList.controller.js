@@ -45,25 +45,30 @@ class CaListController extends CorrectiveActionController {
                 if(this.caRowData){
                     let defer = this.getCA(this.caRowData);
                     defer.then(data => {
-                        if (!data.message) {
+                        if (!data.message || data.messageType === 'INFO') {
                             this.domain.setDomainData(data);
                             let rowData = data.caResults;
                             super.setHeaderInfo(rowData);
 
                         }
+                        //show record lock msg
                     });
                 }
             }         
         }
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
+            $log.info('onSelectionChanged', e);  
+            //Unlock ca record unselected row
+            if(e.currentDeselectedRowKeys.length > 0){
+                super.unlockCa(e.currentDeselectedRowKeys[0].casn);                  
+            }       
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             let defer = this.getCA(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {                    
+                if (data.message && data.messageType === 'ERROR') {                    
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
@@ -147,11 +152,9 @@ class CaListController extends CorrectiveActionController {
         // this.navigateToIdentificationTab();  
     };
 
-    navigateToIdentificationTab(rowData) {
-        var params = {auditDTO: rowData, fromState: this.fromState};
-        $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData);
-        this.navigateToIdentification(params);
+    navigateToIdentificationTab(caRecord) {
+        super.setHeaderInfo(caRecord);
+        this.navigateToIdentification();
     }
 
     caTypeSelectOKClick() {

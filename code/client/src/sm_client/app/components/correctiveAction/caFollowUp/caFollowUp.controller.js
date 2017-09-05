@@ -387,7 +387,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);             
     }
 
-    saveData() {
+    saveData(cleanup) {
         // if(this.validateRequiredField()){
             
             let coRecordParams = angular.copy(this.caRecord);
@@ -399,7 +399,10 @@ class CaFollowUpController extends CorrectiveActionController {
             coRecordParams.loginId = this.userData.loginId;
             coRecordParams.isCaCreating = false;
             coRecordParams.isCaUpdating = true;
-            return this.caFollowUpService.saveCaRecord(coRecordParams)
+            if(cleanup){
+                super.saveAndCleanup(coRecordParams, cleanup);
+            }else{
+                return this.caFollowUpService.saveCaRecord(coRecordParams)
                 .then(data => {
                     let message = data.message;
                     if (message) {
@@ -418,6 +421,7 @@ class CaFollowUpController extends CorrectiveActionController {
                         // this.domain.setCAList(this.caListGridData);
                     }
                 });
+            }
         // }else{
         //     this.drawRedBorders();
         // }
@@ -542,9 +546,9 @@ class CaFollowUpController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.caRecord){
-                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL'){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
-                } 
+                }
             }
             this.showHideFieldsBasedOnCaType();
             this.showHideTaskPlanningButton();
@@ -588,7 +592,7 @@ class CaFollowUpController extends CorrectiveActionController {
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
             businessUnit: this.userData.businessUnit,   
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
         this.processCa(params).then(data => {
                 let message = data.message;
@@ -597,6 +601,7 @@ class CaFollowUpController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDomainData.caResults = data.caRecord;
+                    this.caDomainData.caClosure = data.calineCls;
                     super.setHeaderInfo(this.caDomainData.caResults);
                     this.$state.go('app.correctiveaction.caclosure', {});
                 }    
@@ -713,6 +718,33 @@ class CaFollowUpController extends CorrectiveActionController {
         }
         this.$state.go('app.correctiveaction.cataskplan', params);
     }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                super.unlockCa(this.caRecord.casn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
+                this.followupAttachSettings.viewingDoc = false;
+                this.effectivenessAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveData(true);
+            }
+            
+        }
+        return doLogout;
+    }  
 }
 
 export default CaFollowUpController;
