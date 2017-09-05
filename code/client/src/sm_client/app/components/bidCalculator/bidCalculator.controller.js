@@ -74,7 +74,7 @@ class BidCalculatorController extends ComponentController{
                  //TODO remove from old from this.supplierList
                  // add new supplierId to this.supplierList
                  // can they change the supplier Id?
-                 var sup = { id = e.newData.supplierId, siteCode = null };
+                 var sup = { id : e.newData.supplierId, siteCode : null };
                  var supData = getSupplierData(e.newData.supplierId, this.partNumber);            
             }
             e.cancel;
