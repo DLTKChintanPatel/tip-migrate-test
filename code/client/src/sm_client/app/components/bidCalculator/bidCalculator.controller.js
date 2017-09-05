@@ -11,6 +11,8 @@ class BidCalculatorController extends ComponentController{
         this.bidCalculatorService = bidCalculatorService;   
         this.vari = this.dataService.returnLanguage();  
         this.partNumber = "";
+        this.partNumberDescription = "";
+        this.commodityCode = "";
         this.supplierList = [];      
         this.supplierBidsAndData = [];
         this.gridContainer = 'gridContainer';
@@ -73,9 +75,20 @@ class BidCalculatorController extends ComponentController{
             if (e.oldData.supplierId != e.newData.supplierId && e.newData.supplierId.length > 0){
                  //TODO remove from old from this.supplierList
                  // add new supplierId to this.supplierList
-                 // can they change the supplier Id?
+                 // can they change the supplier Id? NO, not once siteCode has been selected.
+                 
                  var sup = { id : e.newData.supplierId, siteCode : null };
-                 var supData = getSupplierData(e.newData.supplierId, this.partNumber);            
+                 var supData = getSupplierInfo(sup); 
+                 //Bind data to row.
+
+            }
+            if (e.oldData.siteCode != e.newData.siteCode){
+                // update supplierList
+                var sup = { id : e.newData.supplierId, siteCode : e.newData.siteCode };
+                var supData = getSupplierInfo(sup); 
+            }
+            if (e.oldData.bidPrice != e.newData.bidPrice){
+                //Do the calculations.s
             }
             e.cancel;
         }
@@ -84,23 +97,60 @@ class BidCalculatorController extends ComponentController{
     }
 
     loadSupplierList() {
-        if (this.partNumber && this.partNumber.length > 1){
-            this.supplierBidsAndData = this.bidCalculatorService.getSupplierData(this.supplierList, this.partNumber)
-            /*   .then(data => {
-                   $log.info('Received: ', data);
-                   if (data.message) {
-                       this.$state.go('error', { data: data.message });                    
-                   }
-                   this.supplierBidsAndData = data.amTypes;
-                   $log.info('RESULTS: ', this.supplierBidsAndData);
-               })*/;
-        }
         
+        
+        if (this.partNumber && this.partNumber.length > 1){
+            getSupplierInfo(this.supplierList);
+        } 
     }
+
+    getSupplierInfo(suppliers){
+        let params = this.getParamBase();
+        params.supplierList = this.suppliers;
+        this.supplierBidsAndData = this.bidCalculatorService.getSupplierData(params)
+        /*   .then(data => {
+               $log.info('Received: ', data);
+               if (data.message) {
+                   this.$state.go('error', { data: data.message });                    
+               }
+               this.supplierBidsAndData = data.amTypes;
+               $log.info('RESULTS: ', this.supplierBidsAndData);
+           })*/;
+    }
+
+    loadPartNumber(){
+        
+        let params = this.getParamBase();
+        var part = this.bidCalculatorService.getPartInfo(params)
+        /*   .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }
+            */
+            this.partNumber = part.partNumber;
+            this.partNumberDescription = part.partNumberDescription;
+            this.commodityCode = part.commodityCode;
+            if (this.supplierList.length > 0){
+                loadSupplierList();
+            }
+            /*
+            $log.info('RESULTS: ', part);
+        })*/;
+    }
+
     clearGrid(){
         this.supplierBidsAndData = {};
     }
 
+    getParamBase(){
+        let userData = this.dataService.getUser().getUserData();
+        return {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit,
+                "partNumber" : this.partNumber
+        } 
+    }
     
 }
 

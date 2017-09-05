@@ -9,7 +9,7 @@ class BidCalculatorService {
         this.dataService = dataService;
     }
 
-getSupplierData(supplierSiteCodeList, partNumber) {
+getSupplierData(params) {
 
         //TempData
         var tempList = [ {
@@ -19,7 +19,7 @@ getSupplierData(supplierSiteCodeList, partNumber) {
             siteCodeList: [
                 {name : 'spot1', id : 1 }
             ],
-            partNumber : partNumber,
+            partNumber : params.partNumber,
             certified : true,
             ratingType : 'Supplier',
             rating : 100,
@@ -33,7 +33,7 @@ getSupplierData(supplierSiteCodeList, partNumber) {
                 {name : 'spotB', id : 3 },
                 {name : 'spotC', id : 4 }
             ],
-            partNumber : partNumber,
+            partNumber : params.partNumber,
             certified : false,
             ratingType : 'Supplier',
             rating : 100,
@@ -46,7 +46,7 @@ getSupplierData(supplierSiteCodeList, partNumber) {
                 {name : 'spot1a', id : 6 },
                 {name : 'spot1b', id : 7 }
             ],
-            partNumber : partNumber,
+            partNumber : params.partNumber,
             certified : true,
             ratingType : 'Supplier',
             rating : 70,
@@ -54,7 +54,7 @@ getSupplierData(supplierSiteCodeList, partNumber) {
 
         angular.forEach(tempList, function(value, key){
             value.costFactor = Math.round(10000/value.rating) /100;
-            angular.forEach(supplierSiteCodeList, function(val, k){
+            angular.forEach(params.supplierList, function(val, k){
                 if (value.supplierId = val.supplierId){
                     value.siteCode = val.siteCode;                    
                 }
@@ -63,8 +63,6 @@ getSupplierData(supplierSiteCodeList, partNumber) {
 
         return tempList;
         
-
-        var params = {partNumber, supplierSiteCodeList};
         //Sending List of supplierId s and a partNumber
         //Expecting a list of suppliers with 
             // supplierId
@@ -73,13 +71,14 @@ getSupplierData(supplierSiteCodeList, partNumber) {
             // certified
             // ratingType
             // rating
+            // certified discount value
         var list = this.dataService.getSupplierData(params).then(result => result.data);
         
         
 
         angular.forEach(list, function(value, key){
             value.costFactor = Math.round(10000/value.rating) /100;
-            angular.forEach(supplierSiteCodeList, function(val, k){
+            angular.forEach(params.supplierList, function(val, k){
                 if (value.supplierId = val.supplierId){
                     value.siteCode = val.siteCode;                    
                 }
@@ -89,13 +88,21 @@ getSupplierData(supplierSiteCodeList, partNumber) {
         return list;
     }
 
+    getPartInfo(params){
+        if (this.partNumber == "")
+            return;
+        //sends a part number,
+        // recieves if valid, and if valid gets part number description and commodity code
+        return {"partNumber": params.partNumber, "partNumberDescription" : "This is a test.", "commodityCode": "some code"}
+        return this.dataService.getPartInfo(params).then(result => result.data);
+    }
+
     getGridColumns(){
          let columns = [
             {            
                 alignment: 'center',
                 dataField: 'supplierId',
                 caption: 'Supplier',
-                dataType: 'number',
             }, 
             {
                 alignment: 'center',
