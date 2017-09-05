@@ -1126,6 +1126,20 @@ class DataService {
         return this.doPut('ca/getCaTaskPlanTemplate', params);
     }
 
+    saveAndCleanupCa(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('ca/cleanup', params);
+        }
+    }
+
+    unlockCa(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('ca/unlock', params);
+        } else {
+            return this.doPut('ca/unlock', params);
+        }
+    }
+
     saveTaskPlans(params, hideLoadPanel, sync){
         if(sync){
             return this.doSyncPut('ca/saveTaskPlans', params, hideLoadPanel);

@@ -257,7 +257,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             }
         }
 
-        saveTaskPlans(hideLoadPanel) {
+        saveTaskPlans(hideLoadPanel, cleanup) {
             $log.info('saveTaskPlans');
             this.dateToString();
             this.fillMemoText();
@@ -269,23 +269,27 @@ class CaTaskPlanController extends CorrectiveActionController {
                 caTaskPlans: this.caTaskPlanGridData,
                 letters: this.caDomainData.caTypes.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)
             }
-            return this.caTaskPlanService.saveTaskPlans(request, hideLoadPanel)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
+            if(cleanup){
+                super.saveAndCleanup(request, cleanup);
+            }else{
+                return this.caTaskPlanService.saveTaskPlans(request, hideLoadPanel)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        }else{
+                            this.caTaskPlanGridData = data.caTaskPlans;
+                            this.resetRevisionFlag();
+                            this.updateViews();
                         }
-                        angular.element('#warningMess').modal('show');
-                    }else{
-                        this.caTaskPlanGridData = data.caTaskPlans;
-                        this.resetRevisionFlag();
-                        this.updateViews();
-                    }
-            });
+                });
+            }
         }
 
         clickComplete() {
@@ -567,6 +571,33 @@ class CaTaskPlanController extends CorrectiveActionController {
             }
             return gridConfig;
         }
+
+        cleanup(eventType) {  
+            $log.info("cleanup eventType =" + eventType);
+            var doLogout = true;
+            if (eventType === "stateChange") {
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();            
+                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                    super.unlockCa(this.caRecord.casn);
+                }
+                doLogout = false;
+            }
+            if (eventType === "unloadHandler") {
+                if (this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc) {
+                    this.capaAttachSettings.viewingDoc = false;
+                    this.followUpAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                else {
+                    super.cleanup();
+                    this.saveTaskPlans(true, true);
+                }
+                
+            }
+            return doLogout;
+        }  
 }
 
 export default CaTaskPlanController;

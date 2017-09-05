@@ -491,7 +491,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    saveData() {
+    saveData(cleanup) {
         let calineDList = angular.copy(this.caDiscrepancyData.calineD);
         for(var i=0; i < calineDList.length; i++){
             calineDList[i].dateContainmentDue = this.dateToFrmtDate(calineDList[i].dateContainmentDue);
@@ -500,25 +500,29 @@ class caDiscrepancyController extends CorrectiveActionController {
             caLineDList: calineDList,
             casn:   this.caRecord.casn,
             businessUnit: this.userData.businessUnit,
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
-        return this.caDiscrepancyService.saveCaDiscrepancy(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+        if(cleanup){
+            super.saveAndCleanup(params, cleanup);
+        }else{
+            return this.caDiscrepancyService.saveCaDiscrepancy(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.caDiscrepancyData.calineD = data.caLineDList;
+                        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+                        this.updateViews();
                     }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.caDiscrepancyData.calineD = data.caLineDList;
-                    this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
-                    this.updateViews();
-                }
-            });
+                });
+        }
     }
     
     clickPrevious() {
@@ -941,7 +945,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
             businessUnit: this.userData.businessUnit,   
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
         this.processCa(params).then(data => {
                 let message = data.message;
@@ -955,7 +959,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.caIdentificationData.caResults = data.caRecord;
                     this.caIdentificationData.calineCaCo = data.calineCaCo;
-                    super.setHeaderInfo(this.caRecord);
+                    super.setHeaderInfo(data.caRecord);
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
                 }    
         }); 
@@ -1005,10 +1009,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.caRecord){
-                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
-                    this.isCaViewOnly = true;
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
-                } 
+                }
             }
             this.showHideFieldsBasedOnCaType();
             this.updateViews();
@@ -1156,6 +1159,36 @@ class caDiscrepancyController extends CorrectiveActionController {
     formatDate(){
         this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue? this.frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
     }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                super.unlockCa(this.caRecord.casn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.discrepancyAttachSettings.viewingDoc || this.eraAttachSettings.viewingDoc || this.containmentAttachSettings.viewingDoc || this.riskAssessmentAttachSettings.viewingDoc || this.standardTextAttachSettings.viewingDoc) {
+                this.discrepancyAttachSettings.viewingDoc = false;
+                this.eraAttachSettings.viewingDoc = false;
+                this.containmentAttachSettings.viewingDoc = false;
+                this.riskAssessmentAttachSettings.viewingDoc = false;
+                this.standardTextAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveData(true);
+            }
+            
+        }
+        return doLogout;
+    }  
 }
 
 export default caDiscrepancyController;

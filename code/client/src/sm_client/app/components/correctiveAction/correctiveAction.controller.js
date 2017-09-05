@@ -39,8 +39,8 @@ class CorrectiveActionController extends ComponentController{
         }
     }
     
-    navigateToIdentification(params) {
-        this.$state.go('app.correctiveaction.caidentification', params);
+    navigateToIdentification() {
+        this.$state.go('app.correctiveaction.caidentification', {});
     }
 
     /** Convert string date into javascript object */
@@ -134,6 +134,20 @@ class CorrectiveActionController extends ComponentController{
         } else {
             return null;
         }    
+    }
+
+    saveAndCleanup(request, cleanup) {
+        return this.dataService.saveAndCleanupCa(request, cleanup);
+    }
+
+    unlockCa(casn, cleanup){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: casn,
+            moduleCode: "CA"
+        }
+        this.dataService.unlockCa(params, cleanup);
     }
 
 }
