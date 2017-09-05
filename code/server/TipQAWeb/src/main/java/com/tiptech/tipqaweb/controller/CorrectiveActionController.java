@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -32,12 +33,21 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 
 
 /**
@@ -51,6 +61,15 @@ public class CorrectiveActionController {
     
     @Autowired
     private CorrectiveActionService correctiveActionService;
+    
+    @Autowired
+    ServletContext context;
+    
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
     
     @RequestMapping(value = "/ca/list", method = RequestMethod.PUT)
     public @ResponseBody CaListResponseDTO getCAList(@RequestBody CaListRequestDTO req){
@@ -247,5 +266,96 @@ public class CorrectiveActionController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/ca/unlock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody RecordLockingRequestDTO aRequest) {
+        try {
+            return recordLockingService.unLockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+    
+    @RequestMapping(value = "/ca/cleanup", method = RequestMethod.PUT)
+    public @ResponseBody CaCreateOrUpdateResponseDTO correctiveActionCleanup(@RequestBody CorrectiveActionCleanupRequestDTO aRequest, HttpServletRequest request) {
+        CaCreateOrUpdateResponseDTO response = null;
+        
+        //Do logout
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }  
+        
+        //Save corrective action
+        try {
+            CaCreateOrUpdateRequestDTO caSaveRequest = new CaCreateOrUpdateRequestDTO();
+            BeanUtils.copyProperties(aRequest, caSaveRequest);
+            correctiveActionService.createOrUpdate(caSaveRequest);
+        } catch (Exception e) {
+            response = new CaCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Save discrepancy data
+        try {
+            if(aRequest.getCaLineDList() != null){
+                CalineDListDTO saveDiscripanyRequest = new CalineDListDTO();
+                BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
+                correctiveActionService.saveDiscrepancy(saveDiscripanyRequest);
+            }
+        } catch (Exception e) {
+            response = new CaCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Save cause/corrective action data
+        try {
+            if(aRequest.getCalineCaCoList() != null){
+                CalineCaCoListDTO saveCauseCaRequest = new CalineCaCoListDTO();
+                BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
+                correctiveActionService.saveCauseCorrectiveAction(saveCauseCaRequest);
+            }
+        } catch (Exception e) {
+            response = new CaCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Save closure data
+        try {
+            if(aRequest.getCalineClsList()!= null){
+                CalineClsListDTO saveCaClosureRequest = new CalineClsListDTO();
+                BeanUtils.copyProperties(aRequest, saveCaClosureRequest);
+                correctiveActionService.saveClosure(saveCaClosureRequest);
+            }
+        } catch (Exception e) {
+            response = new CaCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Unlock the CA record
+        try {
+            recordLockingService.unLockRecord(aRequest.getCasn(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } 
+        
+        return response;   
     }
 }

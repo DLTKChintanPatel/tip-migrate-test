@@ -17,17 +17,21 @@ public class CorrectiveActionRequestDTO {
     private String caType;
     private String supplierNumber;
     private String siteCode;
+    private Boolean isCaViewOnly;
+    private String loginId;
 
     public CorrectiveActionRequestDTO() {
     }
 
-    public CorrectiveActionRequestDTO(String businessUnit, long casn, long typeRev, String caType, String supplierNumber, String siteCode) {
+    public CorrectiveActionRequestDTO(String businessUnit, long casn, long typeRev, String caType, String supplierNumber, String siteCode, Boolean isCaViewOnly, String loginId) {
         this.businessUnit = businessUnit;
         this.casn = casn;
         this.typeRev = typeRev;
         this.caType = caType;
         this.supplierNumber = supplierNumber;
         this.siteCode = siteCode;
+        this.isCaViewOnly = isCaViewOnly;
+        this.loginId = loginId;
     }
 
     public String getSiteCode() {
@@ -76,6 +80,22 @@ public class CorrectiveActionRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Boolean getIsCaViewOnly() {
+        return isCaViewOnly;
+    }
+
+    public void setIsCaViewOnly(Boolean isCaViewOnly) {
+        this.isCaViewOnly = isCaViewOnly;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
     
 }

@@ -18,7 +18,7 @@ import java.util.Date;
 public class CAListResultDTO {
      private Long casn;
      private String caType;
-     private Boolean isCAViewOnly;
+     private Boolean isCaViewOnly;
      private String siteCode;
      private String businessUnit;
      private String canumber;
@@ -132,16 +132,15 @@ public class CAListResultDTO {
     public void setCaDateReq(Date caDateReq) {
         this.caDateReq = caDateReq;
     }
-    
-    
-    public Boolean getIsCAViewOnly() {
-        return isCAViewOnly;
+
+    public Boolean getIsCaViewOnly() {
+        return isCaViewOnly;
     }
 
-    public void setIsCAViewOnly(Boolean isCAViewOnly) {
-        this.isCAViewOnly = isCAViewOnly;
+    public void setIsCaViewOnly(Boolean isCaViewOnly) {
+        this.isCaViewOnly = isCaViewOnly;
     }
-
+    
     public Long getTypeRev() {
         return typeRev;
     }
