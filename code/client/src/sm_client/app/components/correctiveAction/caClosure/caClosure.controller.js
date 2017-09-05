@@ -8,28 +8,39 @@ class CaClosureController extends CorrectiveActionController {
     constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
         super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
         
-        this.lookUp = {}; this.activate();
-        this.location =  $location;
+        this.caClosureService = caClosureService;
+        this.lookUp = {};
+        this.caDomainData = this.domain.getDomainData();
+        this.caType = this.caDomainData.caTypes;
+        this.caPwadmin = this.domain.getCaPwadmin();
+        this.caRecord = this.caDomainData.caResults;
+        this.scope = {};
+        this.caLineItem = {};
+        this.scope.currentNumber = 0;
+        this.scope.letterHighest = 'A';
+        this.isCaViewOnly = false; 
+        this.activate();
     }
     
     activate() {
         super.activate();
+        this.initAttachmentBars();
         this.initUISortingOptions();
-            this.loadCAClosureData();   
+        this.bindDataToScreen();   
     }
     
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        this.sortableOptionsCADrawer = {
+        this.sortableOptionsAdminDrawer = {
             connectWith: '#CAClosureParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
-                var logEntry = this.CADrawerView.map(function (i) {
+                var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
-}
+            }
         }
-        this.sortableOptionsGeneralViewView = {
+        this.sortableOptionsGeneralView = {
             connectWith: '#CAClosureParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
@@ -38,93 +49,456 @@ class CaClosureController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-         this.sortableOptionsd3TeamRecognitionView = {
+         this.sortableOptionsTeamRecognitionView = {
             connectWith: '#CAClosureParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
-                var logEntry = this.d3TeamRecognitionView.map(function (i) {
+                var logEntry = this.teamRecognitionView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
         }
-    }
-
-    loadUILayout() {  
-            this.defaultUiFields();
-            this.lookUp = super.createAndLoadLookUpMap(this.generalView, this.d3TeamRecognitionView, this.CADrawerView);           
+        this.teamRecognitionView = {
+            disabled : true
+        }
+        //Disable drag and drop when accessType is 'N' or 'V'
+        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsGeneralView = {
+                disabled : true
+            }
+        }
     }
 
     defaultUiFields() {
-        this.CADrawerView = [
+        this.adminDrawerView = [
                             
         ];
         this.generalView = [
             {
-                id: 1,
+                id: "caLetter",
                 elementType: "input",
                 displayLabelID: "LETTER",
                 isVisible: true,
                 isReadOnly: true,
-                //dataSourceName: "auditIdentificationData.amRecord",
-                //bindValue: "summary",
+                dataSourceName: "caLineItem",
+                bindValue: "caLetter",
+                width: "col-xs-6 col-sm-3 col-md-2"
             },           
             {
-                id: 2,
+                id: "letterHighest",
                 elementType: "input",
                 displayLabelID: "HIGHEST_LETTER",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "scope",
+                bindValue: "letterHighest",
+                width: "col-xs-6 col-sm-3 col-md-2"
             },
+            {
+                id: "closureComment",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "CLOSURE_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                attachmentSettingsName: "closureAttachSettings",
+                attachmentSaveEventName: "saveClosureAttachments",
+                dataSourceName: "caLineItem",
+                bindValue: "closureComment",
+                width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
+                ngChangeEventName: "updateClosureComment"
+            }
         ];
-        this.d3TeamRecognitionView = [
+        this.teamRecognitionView = [
          {
-                id: 3,
+                id: "teamRecognized",
                 elementType: "checkbox",
                 displayLabelID: "TEAM_RECOGNIZED",
                 isVisible: true,
                 isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "teamRecognized",
+                ngChangeEventName: "setResetTeamRecognition",
             },
             {
-                id: 4,
+                id: "dateTeamRecognized",
                 elementType: "input",
                 displayLabelID: "DATE_RECOGNITION_COMPLETE",
                 isVisible: true,
                 isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateTeamRecognized"
             },
             {
-                id: 5,
+                id: "teamRecognizedBy",
                 elementType: "input",
                 displayLabelID: "RECOGNITION_PERFORMED_BY",
                 isVisible: true,
                 isReadOnly: true,
-            },
-            {
-                id: 6,
-                elementType: "textarea",
-                displayLabelID: "CLOSURE_COMMENTS",
-                isVisible: true,
-                isReadOnly: false,
-            },
+                dataSourceName: "caLineItem",
+                bindValue: "teamRecognizedBy"
+            }
         ];
      }
 
-    loadCAClosureData() {   
-        this.bindDataToScreen();
-                
+     initAttachmentBars() {
+        this.closureAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.setupAttachBars(this.closureAttachSettings);
     }
 
-    processClosure( path ) {
-        this.location.path( path );
-    };
+    assingViewDataSources(adminDrawerView, generalView, teamRecognitionView) {
+        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(teamRecognitionView);
+    }
 
-     /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
+    /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
     bindDataToScreen() {
-        this.loadUILayout()
-        
+        this.loadUILayout();
     }    
 
+     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
+    bindDataToScreen() {
+        this.caDomainData = this.domain.getDomainData();
+        this.caLineItem = this.getCALine(this.caDomainData.caClosure, 'A');
+        if(!this.objectIsEmpty(this.caLineItem)){
+            this.scope.currentNumber = 0;
+            this.scope.letterHighest = this.getHighestCALine(this.caDomainData.caClosure).caLetter;
+            this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        }
+        this.loadUILayout();
+    }
 
+    /**This function will update the properties in UI layout based on setup*/
+    showHideFieldsBasedOnCaType(){
+        if(this.caType.typeStyle === 'T'){
+            this.lookUpUIElementById["teamRecognized"].isVisible = true;
+            this.lookUpUIElementById["dateTeamRecognized"].isVisible = true;
+            this.lookUpUIElementById["teamRecognizedBy"].isVisible = true;
+        }else{
+            this.lookUpUIElementById["teamRecognized"].isVisible = false;
+            this.lookUpUIElementById["dateTeamRecognized"].isVisible = false;
+            this.lookUpUIElementById["teamRecognizedBy"].isVisible = false;
+        }
+    }
+
+    saveData(cleanup) {
+        let caClosureList = angular.copy(this.caDomainData.caClosure);
+        let params = {
+            calineClsList: caClosureList,
+            casn:   this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId
+        }
+        if(cleanup){
+            super.saveAndCleanup(params, cleanup);
+        }else{
+            return this.caClosureService.saveCaClosure(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caDomainData.caClosure = data.calineClsList;
+                }
+            });
+        }
+    }
     
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber--;
+            this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();          
+        });     
+    }
+    
+    clickNext() {
+        $log.info('clickNext');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber++;
+            this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();        
+        });
+    }
+    
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber = 0;
+            this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();       
+        });
+    }
+
+    clickLast() {
+        $log.info('clickLast');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
+            this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.scope.letterHighest);
+            this.updateViews();
+        });
+    }
+
+    clickCancel() {
+        $log.info('clickCancel');
+        this.caLineItem = this.caDomainData.caClosure[this.scope.currentNumber] = jQuery.extend(true, {}, this.caLineItemOrig);
+        this.updateViews();
+    }
+
+    objectIsEmpty(obj) {
+        return Object.keys(obj).length <= 0;
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.closureAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+        this.resetMemoTextFlags();
+        this.loadMemoTextForLetter();
+        this.assingViewDataSources(this.adminDrawerView, this.generalView, this.teamRecognitionView);
+    }
+
+    loadMemoTextForLetter(){
+        let closureMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.closureMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (closureMemoReqDto.mtsn != null && closureMemoReqDto.mtsn != 0) {
+            this.caClosureService.getMemoText(closureMemoReqDto)
+                .then(data => {
+                    this.caLineItem.closureComment = data.text;
+                });
+        } else {
+            this.caLineItem.closureComment = '';
+        }
+    }
+
+    saveClosureAttachments(attachmentGrp) {
+        this.caLineItem.attachmentGrp = attachmentGrp;
+        this.caLineItem.isAttachmentRevised = 'T';
+    }
+
+    setResetTeamRecognition() {
+        let today = new Date();
+        this.caLineItem.teamRecognized === 'T'? this.caLineItem.dateTeamRecognized = this.dateToFrmtDate(today) : this.caLineItem.dateTeamRecognized = null;
+        this.caLineItem.teamRecognized === 'T'? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
+    }
+
+    updateClosureComment() {
+        this.caLineItem.isTextRevised = 'T';
+    }
+
+    resetMemoTextFlags() {
+        if(this.caDomainData.caClosure){
+            for (let i = 0; i < this.caDomainData.caClosure.length; i++) {
+                this.caDomainData.caClosure[i].isTextRevised = 'F';
+                this.caDomainData.caClosure[i].isAttachmentRevised = 'F';
+            }
+        }
+    }
+
+    setScreenViewOnly() {
+        this.isCaViewOnly = true;    
+        this.closureAttachSettings.isViewOnly = true;    
+        let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsClosure336){
+            this.warningMessage = "You are not authorized to access Corrective Action at status of 'WCL'";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsClosure336.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    process() {
+        if(this.validateCaLines()){
+            this.saveData().then(data =>{
+                this.processToCLS();
+            });
+        }
+    }
+
+    validateCaLines() {
+        this.warningMessage = '';
+        for (let i = 0; i < this.caDomainData.caClosure.length; i++) {
+            if(this.caDomainData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T'){
+                this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
+            }
+        }
+        if(this.warningMessage){
+            angular.element('#warningMess').modal('show');
+            return false;
+        }
+        return true;
+    }
+
+    /**Draw red asterisk after field label */
+    drawAsterisks() {
+        this.lookUpUIElementById["teamRecognized"].isRequired = this.caType.typeStyle === 'T'? true : false;
+    }
+
+    processToCLS(){
+        let params = {
+            nextState: 'CLS',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginId: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caDomainData.caResults = data.caRecord;
+                    this.$state.go('app.correctiveaction.caclosure', {}, {reload: true});
+                }    
+        }); 
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: this.caType.type,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.teamRecognitionView) {
+                        this.teamRecognitionView = uiLayoutObj.teamRecognitionView;
+                    }
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+this.caType.type);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if(this.caRecord){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
+                    this.setScreenViewOnly();
+                }
+            }
+            this.showHideFieldsBasedOnCaType();
+            this.drawAsterisks();
+            this.updateViews();
+            this.applyMenuItemAccess();
+        });
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = {generalView: generalView, teamRecognitionView: teamRecognitionView, adminDrawerView: adminDrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: this.caType.type,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
+    
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                super.unlockCa(this.caRecord.casn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.closureAttachSettings.viewingDoc) {
+                this.closureAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveData(true);
+            }
+            
+        }
+        return doLogout;
+    }
 }
 
 export default CaClosureController;

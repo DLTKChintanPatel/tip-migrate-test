@@ -1,0 +1,27 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import supplierQueryComponent from './supplierQuery.component';
+import supplierQueryService from './supplierQuery.svc';
+
+let supplierQuery = angular.module('supplierquery', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.suppliermaster.supplierquery', {
+                url: '/supplierquery',
+                template: '<supplierquery></supplierquery>'
+            });
+    })
+.directive('supplierquery', supplierQueryComponent)
+.factory('supplierQueryService', supplierQueryService.factory);
+
+export default supplierQuery;

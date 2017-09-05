@@ -16,19 +16,128 @@ class NonconformanceController extends ComponentController{
         });          
                           
     }
-    // //Set the header information using jQuery. 
-    // setHeaderInfo(auditType, auditStatus, amSn, businessUnit) { // need to update the params ::::::::::::::::
-    //     $("#headerRevision").text(auditType);
-    //     $("#headerStatus").text(auditStatus);
-    //     $("#headerRevisedBy").text(amSn);
-    //     $("#headerDateRevised").text(businessUnit);
-    //     $("#headerAssignedTo").text(auditType);
-    //     $("#headerBusinessUnit").text(auditType);
-    //     $("#headerGeneratedFrom").text(auditType);
-    // }
+
+    //Set the header information using jQuery. 
+    setHeaderInfo(ncRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        $("#headerRevision").text(ncRecord.revision);
+        $("#headerStatus").text(ncRecord.ncStatus);
+        $("#headerRevisedBy").text(ncRecord.whoModified);
+        $("#headerDateRevised").text(ncRecord.dateModified);
+        $("#headerAssignedTo").text(ncRecord.ncWhoResp);
+        $("#headerBusinessUnit").text(ncRecord.businessUnit);
+        $("#headerGeneratedFrom").text(ncRecord.modLinkFrom? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
+        $("#headerNcNumber").text(ncRecord.ncnumber);
+    }
+
+    getPaddedSn(ncsn) {
+        if(ncsn != null){
+            let padding = "00000000";
+            let paddedNcsn = padding.substring(ncsn.toString().length) + ncsn;
+            return paddedNcsn;
+        }else{
+            return "";
+        }
+    }
     
     navigateToIdentification(params) {
         this.$state.go('app.nonconformance.ncidentification', params);
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
+        }
+    }
+
+    // processNc(params){
+    //     return this.dataService.processCa(params).then(result => result.data)
+    // }
+
+    objectIsEmpty(obj) {
+        return Object.keys(obj).length <= 0;
+    }
+
+    getNCLine(lines , currentLetter) {
+        if (currentLetter != '') {
+            if (lines && lines.length > 0) {
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].ncLetter === currentLetter) {
+                        return lines[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getNCLineIndex(lines, currentLetter) {
+        if (lines && lines.length > 0) {
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].ncLetter === currentLetter) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    getNumberFromLetter(letter) {
+        if (letter.length > 1) {
+            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
+        } else {
+            return letter.charCodeAt(0) - 65;
+        }
+    }
+
+    getHighestNCLine(lines) {
+        if (lines && lines.length > 0) {
+            let largestNCLineIndex = 0;
+            for (let i = 0; i < lines.length; i++) {
+                if (this.getNumberFromLetter(lines[i].ncLetter) > this.getNumberFromLetter(lines[largestNCLineIndex].ncLetter)) {
+                    largestNCLineIndex = i;
+                }
+            }
+            return lines[largestNCLineIndex];
+        }
+        return {};
+    }
+
+    getMessageOrException(message) {
+        if (message) {
+            if (message.indexOf("exception") >= 0) {
+                return message;
+            } else {
+                return this.vari[0][message];
+            }
+        } else {
+            return null;
+        }    
     }
 }
 

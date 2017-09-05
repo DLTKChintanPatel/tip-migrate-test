@@ -57,7 +57,8 @@ class NcListController extends NonconformanceController {
             }            
         }
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
+            $log.info('onSelectionChanged', e);  
+            this.domain.clear();
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -158,15 +159,15 @@ class NcListController extends NonconformanceController {
             let ncType = selectedRows[0];
             this.domain.clear();
             this.domain.setNcType(ncType);
-            this.navigateToIdentification();
             angular.element('#NcTypeSelect').modal('hide');
+            this.navigateToIdentification();
         }
     }
 
     navigateToIdentificationTab(rowData) {
         var params = {ncDTO: rowData, fromState: this.fromState};
         $log.info('navigateToCaIdentification', params);
-        // super.setHeaderInfo(rowData.revision, rowData.ncStatus, rowData.whoModified, rowData.ncWhoResp, rowData.businessUnit, rowData.ncnumber);
+        super.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
     }
 }

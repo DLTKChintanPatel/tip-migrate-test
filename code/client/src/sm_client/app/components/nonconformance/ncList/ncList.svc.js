@@ -30,7 +30,11 @@ class ncListService {
             loginId: userData.loginId,
             businessUnit: userData.businessUnit,
             ncsn: data.ncsn,
-            ncnumber: data.ncNumber
+            ncnumber: data.ncNumber,
+            securityGroups: userData.securityGroups,
+            siteCode: userData.restrictSupplierSite,
+            supplierNumber: userData.restrictSupplier
+
         }
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
