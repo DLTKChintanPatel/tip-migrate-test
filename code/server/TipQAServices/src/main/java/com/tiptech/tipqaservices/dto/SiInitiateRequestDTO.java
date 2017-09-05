@@ -11,6 +11,7 @@ package com.tiptech.tipqaservices.dto;
  */
 public class SiInitiateRequestDTO {
     
+    private Long risn;
     private String businessUnit;
     private String masterBusinessUnit;
     private String partNumber;
@@ -21,6 +22,13 @@ public class SiInitiateRequestDTO {
     private Long poLine;
     private String isCriteriaCert;
 
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
     public String getIsCriteriaCert() {
         return isCriteriaCert;
     }

@@ -776,6 +776,16 @@ ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
 CANCLE = Cancle
 
+#SOURCE_INSPECTION_RESULT
+CRITERIA_CODE = Criteria Code
+VARIABLE_ACTUAL = Variable Actual
+TARGET = TARGET
+SAMPLE_QTY = Sample Qty
+PASS_FAIL = Pass/Fail
+PASS_QTY = Pass Qty
+FAIL_QTY = Fail Qty
+ROW_ORDER = Row Order
+
 #NC
 MOSITURE = Moisture Sensitivity
 RECEIVER_NUMBER = Receiver Number
