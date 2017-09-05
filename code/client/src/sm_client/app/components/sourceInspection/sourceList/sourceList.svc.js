@@ -60,6 +60,23 @@ class sourceListService {
         return this.dataService.setSICreate(request).then(result => result.data);
     }
 
+    getSiData(params){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "risn": params.risn,
+            "supplier": userData.restrictSupplier,
+            "businessUnit": userData.businessUnit,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            "partRevision": params.partRevision,
+            "manufacturer":params.manufacturer,
+            
+        }
+        return this.dataService.getSiInitData(request).then(result => result.data);
+        
+    }
+
      getListGridColumns(lang){
          let columns = [
             {            

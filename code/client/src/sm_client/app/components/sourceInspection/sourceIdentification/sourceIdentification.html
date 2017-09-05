@@ -1,130 +1,37 @@
-<div class="container-fluid">
-  <div class="row">
-    <div class="form-inline">
-      <div class="col-sm-12">
-        <label for="txtInspSeqNum" class="input-sm">Inspection Sequence Number:</label>
-        <input type="text"  class="form-control">
-        <label for="txtInspStatus" class="input-sm">Inspection Status:</label>
-        <input type="text"  class="form-control" style="width:40px;">
-        <label for="txtInspQty" class="input-sm">Inspection Qty:</label>
-        <input type="text"  class="form-control" style="width:65px;">
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+  <div id="SIIdentificationParentId" class="white-bk">
+    <div class="row">
+      <div class="col-sm-7">
+        <button class="btn btn-default" ng-click="">
+            <span class="glyphicon glyphicon-step-backward "></span>
+        </button>
+        <button class="btn btn-default" ng-click="">
+            <span class="glyphicon glyphicon-backward "></span>
+        </button>
+        <button class="btn btn-default" ng-click="">
+            <span class="glyphicon glyphicon-forward "></span>
+        </button>
+        <button class="btn btn-default" ng-click="">
+          <span class="glyphicon glyphicon-step-forward "></span>
+        </button>
       </div>
     </div>
-  </div>
-  <div class="row">
-    <div class="col-sm-12">
-      <hr>
+    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+      <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
+        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+      </div>
+      <div style="clear: both;"></div>
+    </div>
+    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
+      <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
+        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+      </div>
+      <div style="clear: both;"></div>
     </div>
   </div>
-<div class="row">
-     <div class="col-sm-12">
-        <div class="col-lg-6">
-        <div style="padding-bottom: 10px;">
-        <div class="col-lg-4">
-          <label>Part Number:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        </div>
-         <div class="col-lg-4">
-          <label>Description:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-         <div class="col-lg-4">
-          <label>PO Number:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>PO Line:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Commodity Code:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Part Criticality Code:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Started By:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Inspected By:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-     </div>
-     <div class="col-lg-6">
-        <div class="col-lg-4">
-          <label>Assigned To:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Inspection Qty:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Part Revision:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Manufacture:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Date Source Inserted:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>Date Inspection Started:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-        <div class="col-lg-4">
-          <label>date Completed:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="text"  class="form-control">
-        </div>
-         <div class="col-lg-4">
-          <label>Reinspection:</label>
-        </div>
-        <div class="col-lg-8">
-          <input type="checkbox"  class="sqm-checkbox">
-        </div>
-     </div>
-     </div>
-</div>
-     <div class="fixed-footer-button">
-           <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">Serial</button>
-            </div>
-        </div> 
+  <div class="fixed-footer-button">
+    <div class="div-display-inline">
+      <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()">Serial</button>
+    </div>
+  </div>
 </div>

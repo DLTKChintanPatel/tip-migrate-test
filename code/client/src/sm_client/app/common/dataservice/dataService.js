@@ -1187,6 +1187,10 @@ class DataService {
          return this.doPut('/si/createBegin', params);
     }
 
+    getSiInitData(params){
+         return this.doPut('/si/initiation', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
