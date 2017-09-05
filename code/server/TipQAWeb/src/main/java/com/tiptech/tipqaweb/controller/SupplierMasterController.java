@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
+import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
@@ -50,6 +52,21 @@ public class SupplierMasterController {
         return response;
     }
     
+    
+            
+    
+    @RequestMapping(value = "/supplierMaster/getSupplierBySiteCode", method = RequestMethod.PUT)
+    public @ResponseBody SupplierBySiteCodeResponseDTO getSupplierBySiteCode(@RequestBody SupplierBySiteCodeRequestDTO req){
+        SupplierBySiteCodeResponseDTO response = new SupplierBySiteCodeResponseDTO();
+        try {
+            response = supplierMasterService.getSupplierBySiteCode(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            //response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
     
     
 }

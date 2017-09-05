@@ -11,6 +11,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -43,6 +44,7 @@ public class CaTypeDAO {
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("type", caTypesToCreate));
         ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.addOrder(Order.asc("typeOrder"));
         List<CaType> CaTypesForCa = ca.list();   
         return CaTypesForCa;
     }

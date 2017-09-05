@@ -1,0 +1,89 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import java.math.BigDecimal;
+import java.math.MathContext;
+import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/**
+ *
+ * @author mob
+ */
+//Supplier Performance: CaRate/Demerit
+public class SpCaDemerit {
+   
+    final static Logger logger = LogManager.getLogger(SpCaDemerit.class);
+    
+    private BigDecimal qtyTotal = BigDecimal.ZERO;
+    private BigDecimal lateAction = BigDecimal.ZERO;
+    private BigDecimal lateResponse = BigDecimal.ZERO;
+    private BigDecimal result = BigDecimal.ZERO;
+
+    public BigDecimal getQtyTotal() {
+        return qtyTotal;
+    }
+
+    public void setTotalQty(BigDecimal qtyTotal) {
+        this.qtyTotal = qtyTotal;
+    }
+
+    public BigDecimal getLateAction() {
+        return lateAction;
+    }
+
+    public void setLateAction(BigDecimal lateAction) {
+        this.lateAction = lateAction;
+    }
+
+    public BigDecimal getLateResponse() {
+        return lateResponse;
+    }
+
+    public void setLateResponse(BigDecimal lateResponse) {
+        this.lateResponse = lateResponse;
+    }
+
+    public BigDecimal getResult() {
+        return result;
+    }
+
+    public void setResult(BigDecimal result) {
+        this.result = result;
+    }
+    
+    /* formula: result = (qtyTotal * pointModCA) + (lateAction * pointModLateAction) + (lateResponse * pointModLateResponse)) */
+    public static BigDecimal calculate(BigDecimal qtyTotal, BigDecimal lateAction, BigDecimal lateResponse,
+            BigDecimal pointModCA, BigDecimal pointModLateAction, BigDecimal pointModLateResponse) {
+        
+        BigDecimal res = BigDecimal.ZERO;
+        try {
+            if (!isNull(qtyTotal) && !isNull(pointModCA)) {
+                res = qtyTotal.multiply(pointModCA);
+            }
+            if (!isNull(lateAction) && !isNull(pointModLateAction)) {
+                res = res.add(lateAction.multiply(pointModLateAction));
+            }
+            if (!isNull(lateResponse) && !isNull(pointModLateResponse)) {
+                res = res.add(lateResponse.multiply(pointModLateResponse));
+            }
+            res = res.setScale(2, BigDecimal.ROUND_HALF_UP);
+        }
+        catch (ArithmeticException e) {
+            logger.error("Error on calculating Supplier Performance CA Demerit Calculation");
+        }
+        return res;
+    }
+
+    public void calculate(BigDecimal pointModCA, BigDecimal pointModLateAction, BigDecimal pointModLateResponse) {
+        this.result = SpCaDemerit.calculate(this.qtyTotal, this.lateAction, this.lateResponse,
+                pointModCA, pointModLateAction, pointModLateResponse);
+    }
+    
+    
+}

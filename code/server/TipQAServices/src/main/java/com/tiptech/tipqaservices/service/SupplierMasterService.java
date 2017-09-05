@@ -6,7 +6,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
+import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import java.util.List;
@@ -32,13 +35,38 @@ public class SupplierMasterService {
     
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
-
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),req.getQueryRequirements());
+        
+        SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),siteCode.getParentBU(),req.getQueryRequirements());
+        
+        for(SupplierListResultDTO result : temp){
+            if(result.getBusinessUnit().equals(req.getBusinessUnit()))
+            {
+                result.setIsSupplierViewOnly(false);
+            }
+            else{
+                result.setIsSupplierViewOnly(true);
+            }
+            
+        }
+        
+        
         SupplierListResponseDTO response = new SupplierListResponseDTO();
         
         response.setSupplierListResponseDTO(temp);
+        response.setBusinessUnit(req.getBusinessUnit());
+        response.setActivateSupplierBySiteCode(siteCode.getActivateSupplierBySiteCode());
+        
         
         return response;
+    }
+    
+    public SupplierBySiteCodeResponseDTO getSupplierBySiteCode(SupplierBySiteCodeRequestDTO req){
+        SupplierBySiteCodeResponseDTO siteCode = new SupplierBySiteCodeResponseDTO();
+        SupplierBySiteCodeDTO  temp = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+        siteCode.setGetSupplierBySiteCode(temp.getActivateSupplierBySiteCode());
+        return siteCode;
+        
     }
     
 }

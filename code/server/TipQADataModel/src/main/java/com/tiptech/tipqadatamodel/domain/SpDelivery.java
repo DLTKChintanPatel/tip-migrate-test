@@ -109,7 +109,7 @@ public class SpDelivery {
         this.resultLate = SpDelivery.calculateEarlyOrLate(this.qtyTotal, this.qtyLate);
     }
 
-    /* formula: result = (((qtyTotal - (qtyEarly + aQtyLate)) / qtyTotal) * 100); */
+    /* formula: result = (((qtyTotal - (qtyEarly + aQtyLate)) / qtyTotal) * 100) */
     public static BigDecimal calculateOnTime(BigDecimal qtyTotal, BigDecimal qtyEarly, BigDecimal qtyLate) {
         BigDecimal result = BigDecimal.ZERO;
         try {

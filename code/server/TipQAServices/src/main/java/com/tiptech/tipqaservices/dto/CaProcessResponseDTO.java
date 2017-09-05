@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
+import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -16,6 +17,7 @@ public class CaProcessResponseDTO extends BaseDTO{
     
     private Correct caRecord;
     private List<CalineCaCo> calineCaCo;
+    private List<CalineCls> calineCls;
 
     public Correct getCaRecord() {
         return caRecord;
@@ -31,6 +33,14 @@ public class CaProcessResponseDTO extends BaseDTO{
 
     public void setCalineCaCo(List<CalineCaCo> calineCaCo) {
         this.calineCaCo = calineCaCo;
+    }
+
+    public List<CalineCls> getCalineCls() {
+        return calineCls;
+    }
+
+    public void setCalineCls(List<CalineCls> calineCls) {
+        this.calineCls = calineCls;
     }
 
 }
