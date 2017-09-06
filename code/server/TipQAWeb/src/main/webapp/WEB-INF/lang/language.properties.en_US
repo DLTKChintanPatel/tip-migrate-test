@@ -71,7 +71,7 @@ COMMODITY_CODE = Commodity Code
 COMMODITY_CODE_DESCRIPTION = Description
 PART_GROUP = Part Group
 PART_GROUP_DESCRIPTION = Description
-PART_NUMBER_DESCRIPTION = Description
+PART_NUMBER_DESCRIPTION  = Description
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -758,3 +758,151 @@ REFERENCE_NUMBER = Reference Number
 CANUMBER = CA Number
 NC_DESC = NonConformance Description
 INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.
+
+#SUPPLIER MASTER
+
+#SupplierMaster.html
+SM_LIST = List
+SM_GENERAL = General
+SM_ADDRESS = Address
+SM_CURRENTRATING = Current Rating
+SM_RATINGHISTORY = Rating History
+SM_PN_CERTS = PN Certs
+SM_PART_STATUS = Part Status
+SM_COMMODITY = Commodity
+SM_DOCUMENTS = Documents
+SM_SUBTIERS = Sub-tiers
+SM_SURVEY_RESULTS = Survey Results
+SM_PROCESS = Process
+SM_STATUS_UPDATE = Status Update
+SM_SUPPLIER_RECOVERY = Supplier Recovery
+SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
+
+
+#smList.html
+SM_SUPPLIER = Supplier
+SM_SUPPLIER_NAME = Supplier Name
+SM_SUPPLIER_STATUS = Supplier Status
+SM_MRP_STATUS = MRP Status
+SM_PARENT_SUPPLIER = Parent Supplier ID
+SM_LAST_RECEIPT = Last Receipt
+SM_BUSINESS_CODE = Business Code
+SM_LABOR_TYPE = Labor Type
+
+#smGeneral.html
+SM_PARENT_SUPPLIER_ID = Parent Supplier ID
+SM_PO_YEAR_TO_DATE = PO Year To Date
+SM_SUBTIER_TYPE = Sub-tier Type
+SM_PAYMENT_YEAR_TO_DATE = Payment Year To Date
+SM_SR_CATEGORY = SR Category
+SM_APPLIES_TO_FRACAS = Applies to FRACAS
+SM_SUPPLIER_TYPE = Supplier Type
+SM_PREVIOUS_YEAR_PO_TOTAL = Previous Year PO Total
+SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY = Supplier Limited to Tool Manufacturing Only
+SM_DATE_SUPPLIER_LAST_LOGGED_IN = Date Supplier Last Logged In
+SM_COMMENTS = Comments
+
+#smAddress.html
+SITE_CODE = Site Code
+HOST_SITE_ID = Host Site ID
+ADDRESS = Address
+CITY = City
+PROVINCE = Province
+COUNTY = County
+STATE = State
+ZIP = Postal Code
+PHONE = Phone Number
+FAX = Fax Number
+CONTACT1 = Purchasing Contact
+CONTACT1_PHONE = Purchasing Contact Phone
+CONTACT1_EMAIL = Purchasing Contact Email
+CONTACT2 = Quality Contact
+CONTACT2_PHONE = Quality Contact Phone
+CONTACT2_EMAIL = Quality Contact Email
+WWW = Web Site Address
+IAC_D_CAGE_CODE = D - Cage Code 
+IAC_LD_DO_DAAC = LD - DoDAAC
+IAC_UN_DUNS = UN - DUNS
+
+#smCurrentRating.html
+RATING_LAST_CALCULATED = Rating Last Calculated
+MONTH = Month
+DAY = Day
+YEAR = Year
+BLENDED_RATING = Blended Year
+OVERALL_1_MONTH = Overall 1 Month
+OVERALL_3_MONTH_AVG = Overall 3 Month Avg
+OVERALL_6_MONTH_AVG = Overall 6 Month Avg
+OVERALL_12_MONTH_AVG = Overall 12 Month Avg
+DELIVERY_1_MONTH = Delivery 1 Month
+DELIVERY_3_MONTH_AVG = Delivery 3 Month Avg
+DELIVERY_6_MONTH_AVG = Delivery 6 Month Avg
+DELIVERY_12_MONTH_AVG = Delivery 12 Month Avg
+QUALITY_1_MONTH = Quality 1 Month
+QUALITY_3_MONTH_AVG = Quality 3 Month Avg
+QUALITY_6_MONTH_AVG = Quality 6 Month Avg
+QUALITY_12_MONTH_AVG = Quality 12 Month Avg
+
+#smRatingHistory.html
+ACTIVITY = Activity
+RI_PIECES_ACCEPTED = RI Pieces Accepted
+RI_PIECES_REJECTED = RI Pieces Rejected
+
+PERCENT_PIECES_ACCEPTED = % Pieces Accepted
+RI_QUALITY_LOTS_ACCEPTED = RI Quality Lots Accepted
+RI_QUALITY_LOTS_REJECTED = RI Quality Lots Rejected
+
+PERCENT_LOTS_ACCEPTED = % Lots Accepted
+
+#smPNCerts.html
+CERTIFIED = Certified
+CERT_REV_CODE = Cert Rev Code
+HOST_ORGANIZATION = Host Organization
+
+#smPartStatus.html
+PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
+PART_STATUS_EFFECTIVE_TO = Part Status Effective To
+BU = BU
+
+#smCommodity.html
+RECEIVED_BY = Received By
+DATE_RECEIVED = Date Received
+
+#smSupplierRecovery.html
+REFERENCE_DOCUMENT = Reference Document
+DOCUMENT_TYPE = Document Type
+ENTERED_BY = Entered By
+ENTERED_BY_NAME = Entered By Name
+DATE_ADDED = Date added
+
+#smStatusUpdate.html
+REASON_STATUS_CHANGED = Reason Status Changed
+
+#smProcess.html
+PROCESS_DESC = Process Desc
+CAPABILITY_DESCRIPTION = Capability Description
+
+#smAssociatedDocuments.html
+DM_NUMBER = DM Number
+DOC_REVISION = Doc Revision
+DOCUMENT = Document
+TITLE = Title 
+DOC_REVISION
+DM_STATUS DM Type
+CATEGORY = Category
+DEPARTMENT = Department
+OWNER = Owner
+
+#smAccociatedTiers.html
+TIER = Tier
+PARENT_TYPE = Parent Type
+
+#Query Builder
+
+QUERY_BUILDER = Query Builder
+SUPPLIER_INFORMATION = Supplier Information
+RELATION INFORMATION = Relation Information
+PART_INFORMATION = Part Information
+NEW_QUERY = New Query
+CLEAR_FILTERS = Clear Filters
+APPLY = Apply
