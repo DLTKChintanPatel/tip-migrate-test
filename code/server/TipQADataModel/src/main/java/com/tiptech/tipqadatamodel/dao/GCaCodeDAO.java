@@ -47,6 +47,15 @@ public class GCaCodeDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GCaCode> CaCode = cr.list();   
         return CaCode;
-      }
+    }
     
+    public List<GCaCode> getCaCodeForNc (List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCaCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("ncTrace","T"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GCaCode> CaCode = cr.list();   
+        return CaCode;
+    }
 }

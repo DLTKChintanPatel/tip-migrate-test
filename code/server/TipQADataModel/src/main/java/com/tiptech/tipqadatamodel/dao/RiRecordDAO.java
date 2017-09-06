@@ -30,16 +30,29 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-     public  List<RiRecord> getSiRecords(String businessUnit,String supplier){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(RiRecord.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("supplier", supplier));
-       cr.add(Restrictions.eq("inspOrigin", "S"));
-       cr.add(Restrictions.eq("RStatus", "A"));
-       List<RiRecord> siRecords = (List<RiRecord>)cr.list();
-       return siRecords;
+    public  List<RiRecord> getSiRecords(String businessUnit,String supplier){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add(Restrictions.eq("businessUnit", businessUnit));
+      cr.add(Restrictions.eq("supplier", supplier));
+      cr.add(Restrictions.eq("inspOrigin", "S"));
+      cr.add(Restrictions.eq("RStatus", "A"));
+      List<RiRecord> siRecords = (List<RiRecord>)cr.list();
+      return siRecords;
     }
+     
+    public  RiRecord getSiRecordByRisn(long risn,String businessUnit,String supplier){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add(Restrictions.eq("risn", risn));
+      cr.add(Restrictions.eq("businessUnit", businessUnit));
+      cr.add(Restrictions.eq("supplier", supplier));
+      cr.add(Restrictions.eq("inspOrigin", "S"));
+      cr.add(Restrictions.eq("RStatus", "A"));
+      RiRecord siRecords = (RiRecord) cr.uniqueResult();
+      return siRecords;
+    }
+     
      
        public Boolean createSIRecord(RiRecord siRecord) throws Exception{
         Transaction tx = null;

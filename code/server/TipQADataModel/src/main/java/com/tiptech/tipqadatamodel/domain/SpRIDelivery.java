@@ -20,18 +20,12 @@ public class SpRIDelivery extends SpRIRate {
     
     private SpDelivery deliveryPieces;
     private SpDelivery deliveryLots;
-    private String activity = "N"; 
 
     public SpRIDelivery() {
         this.deliveryPieces = new SpDelivery();
         this.deliveryLots = new SpDelivery();
     }
 
-    public SpRIDelivery(SpDelivery deliveryPieces, SpDelivery deliveryLots, String activity) {
-        this.deliveryPieces = deliveryPieces;
-        this.deliveryLots = deliveryLots;
-        this.activity = activity;
-    }
 
     public SpDelivery getDeliveryPieces() {
         return deliveryPieces;
@@ -49,12 +43,4 @@ public class SpRIDelivery extends SpRIRate {
         this.deliveryLots = deliveryLots;
     }
 
-    public String getActivity() {
-        return activity;
-    }
-
-    public void setActivity(String activity) {
-        this.activity = activity;
-    }
-    
 }

@@ -28,6 +28,7 @@ import java.util.List;
  */
 public class CorrectiveActionResponseDTO extends BaseDTO {
     private Correct caResults;
+    private boolean recordAlreadyLocked;
     private CaTypeHist caTypes;
     private List<CaLinkedDocuments> caDocuments;
     private List<CaCategory> CaCategories;
@@ -153,4 +154,12 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setRiskAssessmentLevels(List<GRiskAssessmentLevel> riskAssessmentLevels) {
         this.riskAssessmentLevels = riskAssessmentLevels;
     }  
+
+    public boolean isRecordAlreadyLocked() {
+        return recordAlreadyLocked;
+    }
+
+    public void setRecordAlreadyLocked(boolean recordAlreadyLocked) {
+        this.recordAlreadyLocked = recordAlreadyLocked;
+    }
 }

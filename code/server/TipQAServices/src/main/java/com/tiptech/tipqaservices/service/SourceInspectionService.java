@@ -5,34 +5,48 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.domain.SrPnCert;
+import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
+import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.Date;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static oracle.jrockit.jfr.events.Bits.longValue;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,6 +91,18 @@ public class SourceInspectionService {
     
     @Autowired
     EmailService emailService;
+    
+    @Autowired
+    CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    RiPoLineItemClauseDAO riPoLineItemClauseDAO;
+    
+    @Autowired
+    SrPnCertDAO srPnCertDAO;
+    
+    @Autowired
+    GVendorSurveyDAO gVendorSurveyDAO;
     
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception{
         SiListResponseDTO response = new SiListResponseDTO();
@@ -161,4 +187,134 @@ public class SourceInspectionService {
         return response;
     }
     
+     public SiInitiateResponseDTO getSiInitiate(SiInitiateRequestDTO request) throws Exception{
+        SiInitiateResponseDTO response = new SiInitiateResponseDTO();
+         GItemMaster siItem = itemDAO.getItemMaster(request.getPartNumber(),request.getBusinessUnit(),request.getMasterBusinessUnit());
+         RiRecord siRecord = riRecordDAO.getSiRecordByRisn(request.getRisn(),request.getBusinessUnit(),request.getSupplier());
+         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
+         SrPnCert srPnCert= srPnCertDAO.getRecordByPN(request.getBusinessUnit(),request.getPartNumber(), request.getSupplier());
+         GVendorSurvey supplierRecord = gVendorSurveyDAO.getSupplierRecord(request.getBusinessUnit(),request.getSupplier());
+         
+         SourceInspectionCriteriaDTO siCriteriaDTO = new SourceInspectionCriteriaDTO();
+         List<SourceInspectionCriteriaDTO> siCriteriaDTOList = new ArrayList();
+         List<RiCommCrit> riCommCrit = new ArrayList();
+         List<RiCriteria> riCriteria = new ArrayList();
+         
+         if("F".equals(siConfig.getIgnoreCritCert())){      
+            this.checkSuppPNCert(siConfig, srPnCert, supplierRecord, request);
+         }
+         List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPG(siItem.getPartGroup(), request.getBusinessUnit(), request.getIsCriteriaCert());        
+         List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(request.getBusinessUnit(),request.getPoNumber(),request.getPoLine());
+           List clauseCodesList = new ArrayList();
+           for(int i=0; i<clauseCodes.size(); i++){
+              clauseCodesList.add(clauseCodes.get(i).getClauseCode());
+            }
+         List<RiCommCrit>  siComnClauseCrit  = criteriaDAO.getCriteriaByClause( clauseCodesList, request.getBusinessUnit(), request.getIsCriteriaCert());
+         List<RiCommCrit>  siComnCommCrit  = criteriaDAO.getCriteriaByComm( siItem.getCommRefNum(), request.getBusinessUnit(), request.getIsCriteriaCert());
+         List<RiCriteria> siSpecificCrit= criteriaDAO.getSpecificCrit(request.getBusinessUnit(),request.getSupplier(),request.getPartNumber(),request.getPoLine(), request.getPoNumber(),request.getPartRevision() ,siConfig.getIgnorePartRev());
+        
+         riCommCrit.addAll(siComnCommCrit);
+         riCommCrit.addAll(siComnPgrpCrit);
+         riCommCrit.addAll(siComnClauseCrit);        
+         riCommCrit = removeDuplicates(riCommCrit);   
+         
+         for (int i = 0; i < riCommCrit.size(); i++) {
+            siCriteriaDTO = new SourceInspectionCriteriaDTO();
+            BeanUtils.copyProperties(riCommCrit.get(i), siCriteriaDTO);
+            siCriteriaDTO.setClauseGrpOrd(siConfig.getClauseGrpOrd());
+            siCriteriaDTO.setCommGrpOrd(siConfig.getCommGrpOrd());
+            siCriteriaDTO.setPgrpGrpOrd(siConfig.getPgrpGrpOrd());
+            siCriteriaDTO.setSpecGrpOrd(siConfig.getSpecGrpOrd());
+            siCriteriaDTO.setDfltCritStatus(siConfig.getDfltCritStatus());
+            siCriteriaDTOList.add(siCriteriaDTO);
+            
+        }
+         //siCriteriaDTOList = new ArrayList(riCommCrit);
+          riCriteria.addAll(siSpecificCrit);         
+          for (int i = 0; i < riCriteria.size(); i++) {
+            siCriteriaDTO = new SourceInspectionCriteriaDTO();
+            BeanUtils.copyProperties(riCriteria.get(i), siCriteriaDTO);
+            siCriteriaDTO.setClauseGrpOrd(siConfig.getClauseGrpOrd());
+            siCriteriaDTO.setCommGrpOrd(siConfig.getCommGrpOrd());
+            siCriteriaDTO.setPgrpGrpOrd(siConfig.getPgrpGrpOrd());
+            siCriteriaDTO.setSpecGrpOrd(siConfig.getSpecGrpOrd());
+            siCriteriaDTO.setDfltCritStatus(siConfig.getDfltCritStatus());
+            siCriteriaDTOList.add(siCriteriaDTO);
+        }
+          
+         if(siCriteriaDTOList.isEmpty() && "T".equals(siConfig.getUseDefIfnoCrit())){
+            RiCriteria  siDefaultCrit  = criteriaDAO.getDefaultCrit(request.getBusinessUnit());
+            siCriteriaDTO = new SourceInspectionCriteriaDTO();
+            BeanUtils.copyProperties(siDefaultCrit, siCriteriaDTO);
+            siCriteriaDTOList.add(siCriteriaDTO);
+         }
+     
+         
+        siCriteriaDTOList = sortCriteria(siCriteriaDTOList);
+        response.setSiCriteriaDTO(siCriteriaDTOList);
+        response.setRiSetup(siConfig);
+        response.setSiPartRecord(siItem);
+        response.setRiRecord(siRecord);
+        
+     
+        return response;
+    }
+     
+     private void checkSuppPNCert(RiSetup siConfig, SrPnCert srPnCert, GVendorSurvey supplierRecord,SiInitiateRequestDTO request){
+         
+             if("B".equals(siConfig.getUseSupOrPnCert())){
+                 if("T".equals(srPnCert.getCertificationFlag())){
+                     request.setIsCriteriaCert("T");
+                }
+                else if("T".equals(supplierRecord.getCertificationFlag())){
+                     request.setIsCriteriaCert("T");
+                }
+             }else if("P".equals(siConfig.getUseSupOrPnCert())){
+                 if("T".equals(srPnCert.getCertificationFlag())){
+                     request.setIsCriteriaCert("T");
+                }
+             }else if("S".equals(siConfig.getUseSupOrPnCert())){
+                 if("T".equals(supplierRecord.getCertificationFlag())){
+                     request.setIsCriteriaCert("T");
+                 }                
+             }
+     }
+     
+     private List<RiCommCrit> removeDuplicates(List<RiCommCrit> duplicateList) {
+        Map<String, RiCommCrit> criteriaMap = new HashMap();
+        for (RiCommCrit riCommCrit : duplicateList) {
+            StringBuilder sb = new StringBuilder(128);
+            sb.append(riCommCrit.getCritCode());
+            sb.append("-");
+            sb.append(riCommCrit.getBusinessUnit());
+            criteriaMap.put(sb.toString(), riCommCrit);
+        }
+        List<RiCommCrit> cleanList = new ArrayList(criteriaMap.values());
+        return cleanList;
+    }
+     
+     private List<SourceInspectionCriteriaDTO> sortCriteria(List<SourceInspectionCriteriaDTO> criteriaList) {
+        if (criteriaList != null) {
+            Collections.sort(criteriaList, new CriteriaComparator());
+        }
+        return criteriaList;
+    }
+     
+    public class CriteriaComparator implements Comparator<SourceInspectionCriteriaDTO> {
+    public int compare(SourceInspectionCriteriaDTO c1, SourceInspectionCriteriaDTO c2) {
+        int value1 = c1.getSpecGrpOrd().compareTo(c2.getSpecGrpOrd());
+        if (value1 == 0) {
+            int value2 = c1.getCommGrpOrd().compareTo(c2.getCommGrpOrd());
+            if (value2 == 0) {
+                int value3 = c1.getPgrpGrpOrd().compareTo(c2.getPgrpGrpOrd());
+                if (value3 == 0) {
+                    return c1.getClauseGrpOrd().compareTo(c2.getClauseGrpOrd());
+                } else
+                    return value3;                
+            } else
+                return value2;
+        }
+        return value1;
+    }
+}
 }

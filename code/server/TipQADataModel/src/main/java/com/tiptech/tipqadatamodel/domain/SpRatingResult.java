@@ -20,10 +20,11 @@ public class SpRatingResult {
     
     private BaseVendorRate baseVendorRate;
     private SrVendorRateActivity srVendorRateActivity;
-    private SrVendorRateExtn srVendorRateExtn;
+    private SrVendorRateQm srVendorRateQm;
 
     private SpRIDelivery riDelivery;
     private SpRIQuality riQuality;
+    private SpCaRate caRate;
 
     //private SpNCRate ncRate;
     // and so on...
@@ -31,9 +32,10 @@ public class SpRatingResult {
     public SpRatingResult() {
         this.baseVendorRate = new BaseVendorRate();
         this.srVendorRateActivity = new SrVendorRateActivity();
-        this.srVendorRateExtn = new SrVendorRateExtn();
+        this.srVendorRateQm = new SrVendorRateQm();
         this.riDelivery = new SpRIDelivery();
         this.riQuality = new SpRIQuality();
+        this.caRate = new SpCaRate();
     }
 
     public BaseVendorRate getBaseVendorRate() {
@@ -52,12 +54,12 @@ public class SpRatingResult {
         this.srVendorRateActivity = srVendorRateActivity;
     }
 
-    public SrVendorRateExtn getSrVendorRateExtn() {
-        return srVendorRateExtn;
+    public SrVendorRateQm getSrVendorRateQm() {
+        return srVendorRateQm;
     }
 
-    public void setSrVendorRateExtn(SrVendorRateExtn srVendorRateExtn) {
-        this.srVendorRateExtn = srVendorRateExtn;
+    public void setSrVendorRateQm(SrVendorRateQm srVendorRateQm) {
+        this.srVendorRateQm = srVendorRateQm;
     }
 
     public SpRIDelivery getRiDelivery() {
@@ -74,6 +76,14 @@ public class SpRatingResult {
 
     public void setRiQuality(SpRIQuality riQuality) {
         this.riQuality = riQuality;
+    }
+
+    public SpCaRate getCaRate() {
+        return caRate;
+    }
+
+    public void setCaRate(SpCaRate caRate) {
+        this.caRate = caRate;
     }
     
 }

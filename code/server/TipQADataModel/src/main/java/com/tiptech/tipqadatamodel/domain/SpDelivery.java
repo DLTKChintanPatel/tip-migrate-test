@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -25,16 +26,6 @@ public class SpDelivery {
     private BigDecimal resultEarly = BigDecimal.ZERO;
     private BigDecimal resultLate = BigDecimal.ZERO;
     private BigDecimal resultOnTime = BigDecimal.ZERO;
-
-//    public SpDelivery() {
-//
-//    }
-//
-//    public SpDelivery(BigDecimal qtyTotal, BigDecimal qtyEarly, BigDecimal qtyLate) {
-//        this.qtyTotal = qtyTotal;
-//        this.qtyEarly = qtyEarly;
-//        this.qtyLate = qtyLate;
-//    }
 
     
     public BigDecimal getQtyTotal() {
@@ -85,16 +76,19 @@ public class SpDelivery {
         this.resultOnTime = resultOnTime;
     }
 
+    /* formula: result = ((qtyEarlyOrLate /qtyTotal) * 100); */
     public static BigDecimal calculateEarlyOrLate(BigDecimal qtyTotal, BigDecimal qtyEarlyOrLate) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (qtyEarlyOrLate.compareTo(BigDecimal.ZERO) > 0) ) {
-                //result = ((qtyEarlyOrLate /qtyTotal) * 100);
-                result = (qtyEarlyOrLate.divide(qtyTotal)).multiply(BigDecimal.valueOf(100L));
-            }
+            if (!isNull(qtyTotal) && isNull(qtyEarlyOrLate)) {
+                if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (qtyEarlyOrLate.compareTo(BigDecimal.ZERO) > 0) ) {
+                    result = (qtyEarlyOrLate.divide(qtyTotal, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                }
+            }    
         }
         catch (ArithmeticException e) {
-            //
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance RI Delivery Early or Late Quantity %age Calculation");
         }
         return result;
     }
@@ -104,7 +98,7 @@ public class SpDelivery {
     }
 
     public void calculateEarly() {
-        this.resultEarly = this.calculateEarlyOrLate(this.qtyTotal, this.qtyEarly);
+        this.resultEarly = SpDelivery.calculateEarlyOrLate(this.qtyTotal, this.qtyEarly);
     }
 
     public static BigDecimal calculateLate(BigDecimal qtyTotal, BigDecimal qtyLate) {
@@ -112,26 +106,36 @@ public class SpDelivery {
     }
 
     public void calculateLate() {
-        this.resultLate = this.calculateEarlyOrLate(this.qtyTotal, this.qtyLate);
+        this.resultLate = SpDelivery.calculateEarlyOrLate(this.qtyTotal, this.qtyLate);
     }
 
+    /* formula: result = (((qtyTotal - (qtyEarly + aQtyLate)) / qtyTotal) * 100) */
     public static BigDecimal calculateOnTime(BigDecimal qtyTotal, BigDecimal qtyEarly, BigDecimal qtyLate) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            BigDecimal tmpQty = qtyTotal.subtract(qtyEarly.add(qtyLate));
-            if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
-                //result = (((qtyTotal - (qtyEarly + aQtyLate)) / qtyLate) * 100);
-                result = (tmpQty.divide(qtyTotal)).multiply(BigDecimal.valueOf(100L));
-            }
+            if (!isNull(qtyTotal)) {
+                BigDecimal tmpQty = qtyTotal;
+                if (!isNull(qtyEarly)) {
+                    tmpQty = tmpQty.subtract(qtyEarly);
+                }
+                if (!isNull(qtyLate)) {
+                    tmpQty = tmpQty.subtract(qtyLate);
+                }
+                //BigDecimal tmpQty = qtyTotal.subtract(qtyEarly.add(qtyLate));
+                if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
+                    result = (tmpQty.divide(qtyTotal, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                }
+            }    
         }
         catch (ArithmeticException e) {
-            //
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance RI Delivery OnTime Calculation");
         }
         return result;
     }
 
     public void calculateOnTime() {
-        this.resultOnTime = this.calculateOnTime(this.qtyTotal, this.qtyEarly, this.qtyLate);
+        this.resultOnTime = SpDelivery.calculateOnTime(this.qtyTotal, this.qtyEarly, this.qtyLate);
     }
 
 }

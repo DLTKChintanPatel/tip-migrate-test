@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -11,12 +11,13 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 /**
  *
  * @author mob
  */
-public class SupplierRIDeliveryResponseDTO extends BaseDTO {
+public class SupplierRIDelivery {
     private String businessUnit;
     private String receiverNum;
     private long srReceiverId;
@@ -54,6 +55,34 @@ public class SupplierRIDeliveryResponseDTO extends BaseDTO {
     private String srCategory;
     private long srCategoryRev;
 
+    
+    public SupplierRIDelivery(Object[] queryResult) {
+        this.businessUnit = (String)queryResult[0];
+        this.receiverNum = (String)queryResult[1];
+        if (!isNull(queryResult[2])) {
+            long rid = ((BigDecimal)queryResult[2]).longValue();
+            this.srReceiverId = rid;
+        }
+        this.supplier = (String)queryResult[3];
+        this.siteCode = (String)queryResult[4];
+        this.partNumber = (String)queryResult[5];
+        this.poNumber = (String)queryResult[6];
+        if (!isNull(queryResult[7])) {
+            long ln = ((BigDecimal)queryResult[7]).longValue();
+            this.lineNumber = ln;
+        }
+        this.dateRec = (Date)queryResult[8];
+        this.dueDate = (Date)queryResult[9];
+        this.dateCompleted = (Date)queryResult[10];
+        this.scheduleDate = (Date)queryResult[11];
+        this.dateOrgPromised = (Date)queryResult[12];
+        this.qtyAccepted = (BigDecimal)queryResult[13];
+        this.qtyRejected = (BigDecimal)queryResult[14];
+        this.lotQty = (BigDecimal)queryResult[15];
+        this.srLotQty = (BigDecimal)queryResult[16];
+    }
+    
+    
     public String getBusinessUnit() {
         return businessUnit;
     }

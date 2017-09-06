@@ -54,6 +54,8 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeDefectLocationRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialMaster.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/Ncline.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineC.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineCHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCreate.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeHist.hbm.xml"/>
@@ -156,7 +158,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaMemoHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrDelivery.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateActivity.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateExtn.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateQm.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiPwadmin.hbm.xml"/>
@@ -174,7 +176,15 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeCcCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypDefCdRel.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaAppr.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaApprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRatePn.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateCc.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GSecToDisCdRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPgrpToCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineItemClause.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiClauseToCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommToCrit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCriteria.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

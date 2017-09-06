@@ -34,7 +34,9 @@ public class CalineCls  implements java.io.Serializable {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateTeamRecognized;
      private String isLetterDeleted;
-
+     //These is not database fields
+     private String closureComment;
+     
     public CalineCls() {
     }
 
@@ -182,9 +184,13 @@ public class CalineCls  implements java.io.Serializable {
         this.isLetterDeleted = isLetterDeleted;
     }
 
+    public String getClosureComment() {
+        return closureComment;
+    }
 
-
-
+    public void setClosureComment(String closureComment) {
+        this.closureComment = closureComment;
+    }
 }
 
 

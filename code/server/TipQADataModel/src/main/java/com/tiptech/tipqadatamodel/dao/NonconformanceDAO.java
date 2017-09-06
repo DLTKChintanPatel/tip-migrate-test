@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineC;
+import com.tiptech.tipqadatamodel.domain.NclineCHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -360,6 +362,50 @@ public class NonconformanceDAO extends BaseDAO {
         }   
     }
     
+    public List<NclineC> getNclinesCaCo(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineC.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NclineC> nclineCaCoRecords = cr.list();
+        return nclineCaCoRecords;
+    }
+    
+    public void saveNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCaCo(anNclineC, true);
+    }
+    
+    public void updateNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCaCo(anNclineC, false);
+    }
+ 
+    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {    
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NclineCHist ncLineCHist = new NclineCHist();
+            BeanUtils.copyProperties(anNclineC, ncLineCHist);
+            if(isNewRecord){
+                session.save(anNclineC);
+            } 
+            else{
+                session.update(anNclineC);
+            }
+            session.save(ncLineCHist);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
@@ -438,15 +484,23 @@ public class NonconformanceDAO extends BaseDAO {
         return records;        
     }
     
-    public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit){
+    public List<NcSerialMaster> getNcSerialMasterFromNcSerialCreate(long ncsn, String aLetter, String businessUnit, boolean forAssigned){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialMaster.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialCreate.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
-        detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        if(aLetter != null){
+            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        }
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));
-        cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
+        if(forAssigned){
+            cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
+        }else{
+            cr.add(Subqueries.propertyNotIn("ncTransactSn", detachedCr));
+        }
+        
+        cr.add(Restrictions.eq("ncsn",ncsn));
         cr.add(Restrictions.eq("businessUnit",businessUnit));
         List<NcSerialMaster> ncSerialMasterList = cr.list();   
         return ncSerialMasterList;
