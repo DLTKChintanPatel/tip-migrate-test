@@ -1,6 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="CAFollowUpParentId" class="white-bk">
-        <h3>{{vm.vari[0].TASK_PLANNING}}</h3>
         <div class="tipitem margin-betn-divs">
             <tipgrid gridcontainer="vm.caTaskPlanGridContainer" gridconfig="vm.caTaskPlanGridConfig" results="vm.caTaskPlanGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
         </div>
@@ -13,7 +12,7 @@
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].FOLLOW_UP_COMMENTS}}">{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>
-                    <textarea id="" class="form-control" rows="6" ng-model="vm.followupText" ng-change="vm.updateFollowupText()" ng-readonly="vm.caRecord.caStatus !== 'WFL'"></textarea>
+                    <textarea id="" class="form-control" rows="6" ng-model="vm.followupText" ng-change="vm.updateFollowupText()" ng-readonly="vm.caRecord.caStatus !== 'WFL' || !vm.canAddFollowupComments"></textarea>
                     <attachmentbar class="dropdown" settings="vm.followUpAttachSettings" save-parent="vm.saveFollowUpAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -26,7 +25,16 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">Complete/Reopen</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="this.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.openCorrectiveActionCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+            </div>
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="this.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATE}}</button>
+            </div>
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="this.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
+            </div>
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()" ng-disabled="!vm.canCompleteReopen">Complete/Reopen</button>
             </div>
         </div>
     </div>
@@ -44,3 +52,56 @@
         </div>
     </div>
 </div>
+<!-- Insert Task Model -->
+<div class="modal" id="CategoryCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select one or multiple Corrective Action Code</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.caCodesGridContainer" gridconfig="vm.caCodesGridConfig" results="vm.caCodesGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTaskByCaCodes()">Insert</button>
+            </div>
+        </div>
+    </div>
+</div> 
+<!-- Task plan templates model -->
+<div class="modal" id="TaskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select task plan template</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTasksUsingTemplate()">Insert</button>
+            </div>
+        </div>
+    </div>
+</div> 

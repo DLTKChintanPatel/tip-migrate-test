@@ -8,8 +8,15 @@ class SupplierMasterDomain {
          this.smResults = {};
          this.smRecords = {};
          this.smPwadmin = {};
+        this.supplierList = [];
     }
+    setSupplierList(supplierList) {
+        this.supplierList = supplierList;
+    } 
 
+    getSupplierList(){
+        return this.supplierList;
+    }
     clear() {
         AP.set(this, {});
         this.setSMList({});

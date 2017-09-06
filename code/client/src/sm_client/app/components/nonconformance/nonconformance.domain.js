@@ -5,11 +5,13 @@ const NC = new WeakMap();
 class NonconformanceDomain {
     constructor(){
         NC.set(this,{});
-         this.ncResults = {};
-         this.ncData = {};
-         this.ncType = {};
-         this.ncSerailMasterList = {}
-
+        this.ncResults = {};
+        this.ncData = {};
+        this.ncType = {};
+        this.ncSerailMasterList = {}
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
     }
 
     dumpToLog(){
@@ -27,6 +29,9 @@ class NonconformanceDomain {
         this.setNcData({});
         this.ncType = {};
         this.ncSerailMasterList = {}
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
     }
 
     setNcList(ncList) {
@@ -60,6 +65,31 @@ class NonconformanceDomain {
     setNcSerialMasterList(list){
         this.ncSerailMasterList = list;
     }
+
+    setIsNcSerialized(isNcSerialized){
+        this.isNcSerialized = isNcSerialized;
+    }
+
+    getIsNcSerialized(){
+        return this.isNcSerialized;
+    }
+
+    setIsNcLotControlled(isNcLotControlled){
+        this.isNcLotControlled = isNcLotControlled;
+    }
+
+    getIsNcLotControlled(){
+        return this.isNcLotControlled;
+    }
+
+    setIsNcNonTraceble(isNcNonTraceble){
+        this.isNcNonTraceble = isNcNonTraceble;
+    }
+
+    getIsNcNonTraceble(){
+        return this.isNcNonTraceble;
+    }
+
 
     // setAuditListState(state) {
     //     this.auditListGridState = state;

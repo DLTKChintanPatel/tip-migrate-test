@@ -32,7 +32,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+			<textarea maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 </div>
@@ -47,15 +47,15 @@
 <div ng-if="vm.element.elementType == 'dropdown'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp as temp for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'checkbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
-		<div class="col-sm-12" style="height:40px;margin-top:19px;">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+		<div class="col-sm-12" style="margin-top:32px;" ng-class="{'required-field': vm.element.drawRedBorder}" >
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<input type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" />
 		</div>
 	</div>
@@ -63,7 +63,7 @@
 <div ng-if="vm.element.elementType == 'image'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<img data-ng-src="{{vm.element.dataSource[vm.element.bindValue]}}" alt="" style="width:300px; height:100px;">
 		</div>
 	</div>
@@ -71,15 +71,15 @@
 <div ng-if="vm.element.elementType == 'radiogroup'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input type="radio" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value"/>{{temp.label}}
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input type="radio" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-class="{'required-field': vm.element.drawRedBorder}" ng-repeat="temp in vm.element.radioOptions" ng-value="temp.value"/>{{temp.label}}
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'attachmentbar'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" style="height:58px;">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></attachmentbar>
 		</div>
 	</div>
@@ -87,8 +87,8 @@
 <div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<textarea ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<textarea maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 	<div class="row">
@@ -100,7 +100,7 @@
 <div ng-if="vm.element.elementType == 'group'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<hr>
 		</div>
 	</div>
@@ -115,17 +115,17 @@
 <div ng-if="vm.element.elementType == 'date'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
-			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-readonly="vm.element.isReadOnly"/>
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>
 
 <div ng-if="vm.element.elementType == 'dropdownInputCombo'" ng-show="vm.element.isVisible">
-	<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+	<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div class="row no-gutters">
 		<div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]"
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection]"
 			 ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 		<div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">

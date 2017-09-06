@@ -10,63 +10,68 @@ class sourceResultsService {
          let columns = [
             {            
                 alignment: 'center',
-                dataField: '',
-                caption: lang.SUPPLIER_NUMBER
+                dataField: 'critCode',
+                caption: lang.CRITERIA_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'critDesc',
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: '',
-                caption: lang.SITE_CODE
+                caption: lang.SERIAL_NUMBERS
             }, 
             {
+                alignment: 'center',
+                dataField: '',
+                caption: lang.VARIABLE_ACTUAL
+            }, 
+            {
+                alignment: 'center',
+                dataField: '',
+                caption: lang.PASS_FAIL
+            },
+            {            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.TARGET
+            },
+            {            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.SAMPLE_QTY
+            },
+            {            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.PASS_QTY
+            },
+            {            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.FAIL_QTY
+            },
+            {            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.STATUS
-            }, 
-            {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.SOURCE_INSPECTION_NUMBER
-            }, 
-            {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.PART_NUMBER
             },
             {            
                 alignment: 'center',
                 dataField: '',
-                caption: lang.PO_NUMBER
+                caption: lang.DEFECT_CODE
             },
             {            
                 alignment: 'center',
                 dataField: '',
-                caption: lang.PO_LINE
+                caption: lang.ROW_ORDER
             },
             {            
                 alignment: 'center',
                 dataField: '',
-                caption: lang.ASSIGNED_TO
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.STARTED_BY
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.INSPECTED_BY
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.VARIOUS_QTY_COL
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.DATES
+                caption: lang.PIECES
             }
         ];
         return columns;

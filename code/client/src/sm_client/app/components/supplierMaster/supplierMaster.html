@@ -5,110 +5,32 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.correctiveaction.caidentification">{{vm.vari[0].SUPPLIER_MASTER}}</a>
+            <a ui-sref="app.suppliermaster.query">{{vm.vari[0].SUPPLIER_MASTER}}</a>
         </li>
     </ul>
 </div>
-<span class="page-title"><i class="fa fa-search-plus"></i></span>
-<h3 class="page-title">{{vm.vari[0].SM_NUMBER}}
-    <span id="headerSMNumber" class="blue-text"></span>
+
+<h3 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].SUPPLIER}}
+    <span id="headerSupplierMaster" class="blue-text"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
-        <p>{{vm.vari[0].REVISION}}: <span id="headerRevision" class="blue-text"></span></p>
-        <p>{{vm.vari[0].STATUS}}: <span id="headerStatus" class="blue-text"></span></p>
-        <p>{{vm.vari[0].REVISED_BY}}: <span id="headerRevisedBy" class="blue-text"></span></p>
-        <p>{{vm.vari[0].DATE_REVISED}}: <span id="headerDateRevised" class="blue-text"></span></p>
-        <p>{{vm.vari[0].ASSIGNED_TO}}: <span id="headerAssignedTo" class="blue-text"></span></p>
-        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span id="headerBusinessUnit" class="blue-text"></span></p>
-        <p>{{vm.vari[0].GENERATED_FROM}}: <span id="headerGeneratedFrom" class="blue-text"></span></p>
     </div>
 </h3>
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="smList" role="presentation" ui-sref-active="active">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].SM_LIST}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smlist"
+        <li id="supplierQuery" role="presentation"  ui-sref-active="active">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].Query}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.supplierquery"
                 aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_LIST}}
-            </a>
+                    <!-- {{vm.vari[0].Query}} -->Query
+                </a>
         </li>
-        <li id="smGeneral" role="presentation" ui-sref-active="active">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smgeneral"
+        <li id="supplierGeneral" role="presentation"  ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].General}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.suppliergeneral"
                 aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_GENERAL}}
-            </a>
+                    <!-- {{vm.vari[0].General}} -->General
+                </a>
         </li>
-        <li id="smAddress" role="presentation" ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smaddress"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_ADDRESS}}
-            </a>
-        </li>
-        <li id="smCurrentRating" role="presentation" ui-sref-active="active">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].SM_CURRENTRATING}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smcurrentrating"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_CURRENTRATING}}
-            </a>
-        </li>
-        <li id="smRatingHistory" role="presentation" ui-sref-active="active">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smratinghistory"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_RATINGHISTORY}}
-            </a>
-        </li>
-        <li id="smPNCerts" role="presentation" ui-sref-active="active">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].SM_PN_CERTS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smpncerts"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_PN_CERTS}}
-            </a>
-        </li>
-        <li id="smPartStatus" role="presentation" ui-sref-active="active">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smpartstatus"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_PART_STATUS}}
-            </a>
-        </li>
-        <li id="smCommodity" role="presentation" ui-sref-active="active">
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smcommodity"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_COMMODITY}}
-            </a>
-        </li>
-        <li id="smDocuments" role="presentation" ui-sref-active="active">
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].SM_DOCUMENTS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smassociateddocuments"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_DOCUMENTS}}
-            </a>
-        </li>
-         <li id="smSubtiers" role="presentation" ui-sref-active="active">
-            <a id="tab_10" ng-attr-title="{{vm.vari[0].SM_SUBTIERS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smassociatedsubtiers"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SUBTIERS}}
-            </a>
-        </li>
-        <li id="smSurveyResults" role="presentation" ui-sref-active="active">
-            <a id="tab_11" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smsurveyresults"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SURVEY_RESULTS}}
-            </a>
-        </li>
-        <li id="smProcess" role="presentation" ui-sref-active="active">
-            <a id="tab_12" ng-attr-title="{{vm.vari[0].SM_PROCESS}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smprocess"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_PROCESS}}
-            </a>
-        </li>
-        <li id="smStatusUpdate" role="presentation" ui-sref-active="active">
-            <a id="tab_13" ng-attr-title="{{vm.vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smstatusupdate"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_STATUS_UPDATE}}
-            </a>
-        </li>
-        <li id="smSupplierRecovery" role="presentation" ui-sref-active="active">
-            <a id="tab_14" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.suppliermaster.smsupplierrecovery"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
-            </a>
-        </li>
+        
     </ul>
     <ui-view></ui-view>
 </div>

@@ -1098,6 +1098,10 @@ class DataService {
         return this.doPut('ca/saveCauseCorrectiveAction', params);
     }
 
+    saveCaClosure(params) {
+        return this.doPut('ca/saveClosure', params);
+    }
+
     validatePO(params){
         return this.doPut('ca/validateAndGetPart', params);
     }
@@ -1120,6 +1124,20 @@ class DataService {
     
     getCaTaskPlanTemplate(params){
         return this.doPut('ca/getCaTaskPlanTemplate', params);
+    }
+
+    saveAndCleanupCa(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('ca/cleanup', params);
+        }
+    }
+
+    unlockCa(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('ca/unlock', params);
+        } else {
+            return this.doPut('ca/unlock', params);
+        }
     }
 
     saveTaskPlans(params, hideLoadPanel, sync){
@@ -1154,6 +1172,22 @@ class DataService {
         return this.doPut('nc/getNcSerialMasterList',params);
     }
 
+    getAllocatedBasedOnLetter(params){
+        return this.doPut('nc/getNcSerialMasterFromNcSerialCreate',params);
+    }
+
+    saveNcSerialCreatePerLetterPerTracebility(params){
+        return this.doPut('nc/saveNcSerialCreate',params);
+    }
+
+    deleteNcSerialCreate(params){
+        return this.doPut('nc/deleteNcSerialCreate',params);
+    }
+
+    validatePartNum(params){
+        return this.doPut('nc/validatePn',params);
+    }
+
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }    
@@ -1164,6 +1198,18 @@ class DataService {
 
     getDefectCodeBasedOnDefLocationForNc(params){
         return this.doPut('nc/getDefectCodeBasedOnDefLocationForNc', params);
+    }
+
+    validateSerialAllotment(params){
+        return this.doPut('nc/validateSerialAllotment', params);
+    }
+
+    processToNextNcStatus(params){
+        return this.doPut('nc/processToNextNcState', params);
+    }
+
+    saveCaCoForNc(params){
+        return this.doPut('nc/saveCaCoForNc', params);
     }
 
      //Source Inspection 
@@ -1187,6 +1233,21 @@ class DataService {
          return this.doPut('/si/createBegin', params);
     }
 
+	getSiInitData(params){
+         return this.doPut('/si/initiation', params);
+    }
+
+    getProcessMonthlyResultsData(params){
+        return this.doPut('SupplierPerformance/calculateSupplierRating', params);
+    }
+
+    //SupplierMaster
+    getSupplierListData(params){
+        return this.doPut('/supplierMaster/getSupplierList',params);
+    }
+    getSupplierBySiteCode(request){
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
+    }
     //Supplier Master
     getSMList(params){
         return this.doPut('sm/list', params);

@@ -1,1 +1,37 @@
-Source Identification
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+  <div id="SIIdentificationParentId" class="white-bk">
+    <div class="row">
+      <div class="col-sm-7">
+        <button class="btn btn-default" ng-click="">
+            <span class="glyphicon glyphicon-step-backward "></span>
+        </button>
+        <button class="btn btn-default" ng-click="">
+            <span class="glyphicon glyphicon-backward "></span>
+        </button>
+        <button class="btn btn-default" ng-click="">
+            <span class="glyphicon glyphicon-forward "></span>
+        </button>
+        <button class="btn btn-default" ng-click="">
+          <span class="glyphicon glyphicon-step-forward "></span>
+        </button>
+      </div>
+    </div>
+    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+      <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
+        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+      </div>
+      <div style="clear: both;"></div>
+    </div>
+    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
+      <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
+        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+      </div>
+      <div style="clear: both;"></div>
+    </div>
+  </div>
+  <div class="fixed-footer-button">
+    <div class="div-display-inline">
+      <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()">Serial</button>
+    </div>
+  </div>
+</div>

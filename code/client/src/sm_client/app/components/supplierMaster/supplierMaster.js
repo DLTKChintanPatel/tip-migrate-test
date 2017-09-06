@@ -8,6 +8,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
+import supplierQuery from './supplierQuery/supplierQuery';
+
+
+import supplierMasterDomain from './supplierMaster.domain';
 import smList from './smList/smList';
 import smGeneral from './smGeneral/smGeneral';
 import smAddress from './smAddress/smAddress';
@@ -35,6 +39,7 @@ import 'angular-ui-sortable';
 let supplierMaster = angular.module('app.suppliermaster', [
     'ui.router',
     'ui.bootstrap',
+   supplierQuery.name,
     smList.name,
     smGeneral.name,
     smAddress.name,
