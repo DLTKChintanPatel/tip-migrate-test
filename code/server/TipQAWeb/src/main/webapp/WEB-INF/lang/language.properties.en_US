@@ -854,3 +854,31 @@ THREE_MONTH = 3 Month
 SIX_MONTH = 6 Month
 TWELVE_MONTH = 12 Month
 
+#supplierRecovery
+DOCUMENT_TYPE = Document Type
+CLEAR_FILTERS = Clear Filters
+APPLY = Apply
+ITEM_SPECIFIC_REMARKS = Item Specific Remarks:
+DATE_ADDED = Date Added
+ENTERED_BY = Entered By
+ENTERED_BY_NAME = Entered By Name
+LABOR_HOURS = Labor Hours
+LABOR_RATE = Labor Rate
+LABOR_COST = Labor Cost
+OTHER_COST = Other Cost
+MATERIAL_COST = Material Cost
+TOTAL_COST = Total Cost
+RECOVERY_STATUS = Recovery Status
+RECOVERED_AMOUNT = Recovered Amount
+PROCESSED_BY = Processed By
+DATE_PROCESSED = Date Processed
+
+#bidCalculator
+CLEAR_GRID = Clear Grid
+CERTIFIED = Certified
+RATING_TYPE = Rating Type
+RATING = Rating
+COST_FACTOR = Cost Factor
+BID_PRICE = Bid Price
+RELATIVE_COST = Relative Cost
+ADJUSTED_COST = Adjusted Cost
