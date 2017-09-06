@@ -150,6 +150,24 @@ class CorrectiveActionController extends ComponentController{
         this.dataService.unlockCa(params, cleanup);
     }
 
+    printCa() {
+        $('input:text, input[type="date"]').each(function() {
+            $(this).attr('value', $(this).val());
+        });
+        $('input[type="checkbox"]').each(function() {
+            var $this = $(this);
+            if($this.is(':checked')) {
+               $this.attr('checked', true);
+            } else {
+                $this.removeAttr('checked');
+            }
+        });
+        $('#print-view-container').printThis({       
+            printContainer: true,  // preserve the BASE tag, or accept a string for the URL
+            formValues: true,    // copy classes from the html & body tag
+        });
+    }
+
 }
 
 export default CorrectiveActionController;
