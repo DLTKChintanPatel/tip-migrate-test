@@ -1,0 +1,1080 @@
+'use strict';
+import $log from 'hlog';
+import CorrectiveActionController from '../correctiveAction.controller';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+
+class caDiscrepancyController extends CorrectiveActionController {
+    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
+        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+        
+        this.caDiscrepancyService = caDiscrepancyService;
+        this.lookUp = {};
+        this.caIdentificationData = this.domain.getDomainData();
+        this.caPwadmin = this.domain.getCaPwadmin();
+        this.caRecord = this.caIdentificationData.caResults;
+        this.userData = this.dataService.getUser().getUserData();
+        this.standardTextGridContainer = 'standardTextGridContainer';
+        this.scope = {};
+        this.location =  $location;
+        this.scope = {};
+        this.caLineItem = {};
+        this.scope.currentNumber = 0;
+        this.scope.letterHighest = 'A';
+        this.isCaViewOnly = false; 
+        this.activate();
+    }
+    
+    activate() {
+        super.activate();
+        this.initAttachmentBars();
+        this.initUISortingOptions();
+        this.loadCADiscrepancyData();   
+    }
+
+     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableOptionsCADrawer = {
+            connectWith: '#CADiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.CADrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsGeneralView = {
+            connectWith: '#CADiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.generalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsResponseActionView = {
+            connectWith: '#CADiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.responseActionView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsContainmentActionView = {
+            connectWith: '#CADiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.containmentActionView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRiskAssessmentView = {
+            connectWith: '#CADiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.riskAssessmentView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+
+        this.sortableOptionsResponseActionView = {
+            disabled : true
+        }
+        this.sortableOptionsContainmentActionView = {
+            disabled : true
+        }
+        this.sortableOptionsRiskAssessmentView = {
+            disabled : true
+        }
+    }
+
+    initAttachmentBars() {
+        this.discrepancyAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.eraAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.containmentAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.riskAssessmentAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.standardTextAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.setupAttachBars(this.discrepancyAttachSettings);
+        this.setupAttachBars(this.eraAttachSettings);
+        this.setupAttachBars(this.containmentAttachSettings);
+        this.setupAttachBars(this.riskAssessmentAttachSettings);
+        this.setupAttachBars(this.standardTextAttachSettings);
+    }
+
+    assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, CADrawerView) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(responseActionView)
+        this.assignUILayoutDataSources(containmentActionView);
+        this.assignUILayoutDataSources(riskAssessmentView);
+        this.assignUILayoutDataSources(CADrawerView);
+    }
+
+    defaultUiFields() {
+        this.CADrawerView = [
+
+        ];
+        this.generalView = [  
+            {
+                id: "descriptionText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "DISCREPANCY_DESCRIPTION",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "descriptionText",
+                attachmentSettingsName: "discrepancyAttachSettings",
+                attachmentSaveEventName: "saveDiscrepancyAttachments",
+                ngChangeEventName: "updateDiscrepancyText", 
+            },
+            {
+                id: "caLetter",
+                elementType: "input",
+                displayLabelID: "LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "caLetter",
+            },
+            {
+                id: "caCategory",
+                elementType: "dropdownInputCombo",
+                displayLabelID: "CATEGORY_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                dropdownselection: "caCategoryCode",
+                bindValue: "caCategory",
+                inputBindValue: "",
+            },          
+            {
+                id: "letterHighest",
+                elementType: "input",
+                displayLabelID: "HIGHEST_LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "scope",
+                bindValue: "letterHighest",
+            },
+            {
+                id: "processCode",
+                elementType: "dropdownInputCombo",
+                displayLabelID: "PROCESS_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                dropdownselection: "caProcessCode",
+                bindValue: "processCode",
+                inputBindValue: "",
+            },
+            {
+                id: "defectLocation",
+                elementType: "dropdown",
+                displayLabelID: "DEFECT_LOCATION",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "defectLocation",
+                dropdownselection: "caLocationCode"
+            },            
+            {
+                id: "d2ProblemDefined",
+                elementType: "checkbox",
+                displayLabelID: "DISCREPANCY_DEFINED",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "d2ProblemDefined",
+            },            
+        ];
+
+        this.responseActionView = [            
+            {
+                id: "eraText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "ERA_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "eraText",
+                attachmentSettingsName: "eraAttachSettings",
+                attachmentSaveEventName: "saveEraAttachments",
+                ngChangeEventName: "updateEraText", 
+            },
+            {
+                id: "dateEraComplete",
+                elementType: "input",
+                displayLabelID: "DATA_ERA_COMPLETE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateEraComplete",
+            },
+            {
+                id: "eraImplemented",
+                elementType: "checkbox",
+                displayLabelID: "ERA_IMPLEMENTED",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "eraImplemented",
+                ngChangeEventName: "setResetEra",
+            },           
+            {
+                id: "eraPerformedBy",
+                elementType: "input",
+                displayLabelID: "ERA_PERFORMED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "eraPerformedBy",
+            },           
+        ];
+        this.containmentActionView = [
+            {
+                id: "containmentText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "CONTAINMENT_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "containmentText",
+                attachmentSettingsName: "containmentAttachSettings",
+                attachmentSaveEventName: "saveContainmentAttachments",
+                ngChangeEventName: "updateContainmentText", 
+            },
+             {
+                id: "dateContainmentDue",
+                elementType: "date",
+                displayLabelID: "DATA_CONTAINMENT_DUE",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "dateContainmentDue",  
+            },         
+            {
+                id: "containPerformedBy",
+                elementType: "input",
+                displayLabelID: "CONTAINMENT_PERFORMED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "containPerformedBy",
+            },
+            {
+                id: "dateContainComplete",
+                elementType: "input",
+                displayLabelID: "DATA_CONTAINMENT_COMPLETE",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateContainComplete",         
+            },
+            {
+                id: "containImplemented",
+                elementType: "checkbox",
+                displayLabelID: "CONTAINMENT_IMPLEMENTED",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "containImplemented",
+                ngChangeEventName: "setResetContainment",
+            },  
+        ];
+
+        this.riskAssessmentView = [
+             {
+                id: "riskAssessmentText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "RISK_ASSESSMENT_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "riskAssessmentText",
+                attachmentSettingsName: "riskAssessmentAttachSettings",
+                attachmentSaveEventName: "saveRiskAssessmentAttachments",
+                ngChangeEventName: "updateRiskAssessmentText", 
+            },
+             {
+                id: "riskCompletedBy",
+                elementType: "input",
+                displayLabelID: "RISK_ASSESSMENT_COMPLETED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "riskCompletedBy", 
+            },
+             {
+                id: "riskAssessmentLevel",
+                elementType: "dropdown",
+                displayLabelID: "RISK_ASSESSMENT_LEVEL",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                dropdownselection: "riskAssessmentList",
+                bindValue: "riskAssessmentLevel",
+                inputBindValue: "",
+            }, 
+            {
+                id: "dateRiskCompleted",
+                elementType: "input",
+                displayLabelID: "DATA_RISK_ASSESSMENT_COMPLETED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "dateRiskCompleted",
+            },
+            {
+                id: "riskCompleted",
+                elementType: "checkbox",
+                displayLabelID: "RISK_ASSESSMENT_COMPLETED",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caLineItem",
+                bindValue: "riskCompleted",
+                ngChangeEventName: "setResetRiskAssessment", 
+            },
+        ];
+    }
+
+    loadCADiscrepancyData() {   
+        this.bindDataToScreen();        
+    }
+
+     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
+    bindDataToScreen() {
+        this.caDiscrepancyData = this.domain.getDomainData();
+        // this.caLineItem = this.caDiscrepancyData.calineD[0];
+        this.caLineItem = this.getCALine('A');
+        // this.formatDate();
+        if(!this.objectIsEmpty(this.caLineItem)){
+            this.scope.currentNumber = 0;
+            this.scope.letterHighest = this.getHighestCALine().caLetter;
+            this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        }else{
+            //Create one if no letter exist
+            this.scope.currentNumber = -1;
+            this.caDiscrepancyData.calineD = [];
+            this.clickAdd();
+        }
+        // this.formatDate();
+        this.loadUILayout();
+    }
+
+    /**This function will update the properties in UI layout based on setup*/
+    showHideFieldsBasedOnCaType(){
+        let caType = this.caIdentificationData.caTypes;
+        if(caType.typeStyle === 'T'){
+            this.lookUpUIElementById["d2ProblemDefined"].isVisible = true;
+        }else{
+            this.lookUpUIElementById["d2ProblemDefined"].isVisible = false;
+        }
+        this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;
+        caType.typeStyle === 'T'? this.lookUpUIElementById["descriptionText"].displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById["descriptionText"].displayLabelID = "DISCREPANCY_DESCRIPTION";
+    }
+
+    populateCodes() {
+        this.caLineItem.caCategoryCode = [];
+        if(this.caDiscrepancyData.caCategories){
+            for(var i=0; i < this.caDiscrepancyData.caCategories.length; i++){
+                this.caLineItem.caCategoryCode.push(this.caDiscrepancyData.caCategories[i].caCategory);
+            }
+        }
+        this.caLineItem.caProcessCode = [];
+        if(this.caDiscrepancyData.caProcessCodes){
+            for(var i=0; i < this.caDiscrepancyData.caProcessCodes.length; i++){
+                this.caLineItem.caProcessCode.push(this.caDiscrepancyData.caProcessCodes[i].processCode);
+            }
+        }
+        this.caLineItem.caLocationCode = [];
+        if(this.caDiscrepancyData.caDefectLocation){
+            for(var i=0; i < this.caDiscrepancyData.caDefectLocation.length; i++){
+                this.caLineItem.caLocationCode.push(this.caDiscrepancyData.caDefectLocation[i].defectLocation);
+            }
+        }
+        this.caLineItem.riskAssessmentList = [];
+        if(this.caDiscrepancyData.riskAssessmentLevels){
+            for(var i=0; i < this.caDiscrepancyData.riskAssessmentLevels.length; i++){
+                this.caLineItem.riskAssessmentList.push(this.caDiscrepancyData.riskAssessmentLevels[i].riskAssessmentLevel);
+            }
+        }
+    }
+
+    saveData() {
+        let calineDList = angular.copy(this.caDiscrepancyData.calineD);
+        for(var i=0; i < calineDList.length; i++){
+            calineDList[i].dateContainmentDue = this.dateToFrmtDate(calineDList[i].dateContainmentDue);
+        }
+        let params = {
+            caLineDList: calineDList,
+            casn:   this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,
+            loginid: this.userData.loginId
+        }
+        return this.caDiscrepancyService.saveCaDiscrepancy(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caDiscrepancyData.calineD = data.caLineDList;
+                }
+            });
+    }
+    
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber--;
+            this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();          
+        });     
+    }
+    
+    clickNext() {
+        $log.info('clickNext');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.saveData().then(data => {
+            this.scope.currentNumber++;
+            this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+            this.updateViews();        
+        });
+    }
+    
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.scope.currentNumber <= 0) {
+            return;
+        }
+        this.scope.currentNumber = 0;
+        this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+        this.updateViews();       
+    }
+
+    clickLast(isDeletingLetter) {
+        $log.info('clickLast');
+        if (this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter(this.scope.letterHighest)) {
+            return;
+        }
+        this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
+        this.caLineItem = this.getCALine(this.scope.letterHighest);
+        this.updateViews();
+
+        if(isDeletingLetter){
+            if (this.scope.currentNumber == 0) {
+                return;
+            }
+            const index = this.getCALineIndex(this.getHighestCALine().caLetter);
+            this.caDiscrepancyData.calineD.splice(index, 1);
+            this.scope.currentNumber--;
+            this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
+            this.scope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
+            this.updateViews();
+        }
+    }
+
+    clickAdd() {
+        $log.info('clickAdd');
+        if (this.scope.letterHighest === 'ZZ') {
+            this.warningMessage = 'You have already created the maximum number of CA Lines. Please delete one and try again.';
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
+        this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
+        this.caLineItem =
+            {
+                "casn": this.caRecord.casn,
+                "caLetter": this.getLetterFromNumber(this.scope.currentNumber),
+                "discrepMtsn": 0,
+                "revisedBy": null,
+                "revisedDate": null,
+                "popupComplete": 'F',
+                "attachmentGrp": 0,
+                "caCategory": '',
+                "businessUnit": this.userData.businessUnit,
+                "revision": 1,
+                "isTextRevised": 'F',
+                "processCode": '',
+                "caLetterOrd": 0,
+                "isPopupRevised": 'F',
+                "isAttachmentRevised": 'F',
+                "eraImplemented": 'F',
+                "eraPerformedBy": '',
+                "dateEraComplete": null,
+                "eraMtsn": 0,
+                "eraAttachmentGrp": 0,
+                "isEraTextRevised": 'F',
+                "isEraAttachmentRevised": 'F',
+                "containImplemented": 'F',
+                "containPerformedBy": '',
+                "dateContainComplete": null,
+                "containMtsn": 0,
+                "containAttachmentGrp": 0,
+                "isContainTextRevised": 'F',
+                "isContainAttachmentRevised": 'F',
+                "d2ProblemDefined": 'F',
+                "dateContainmentDue": this.caIdentificationData.caTypes.containment == 'T'?this.getNextDateInRange() : null,
+                "isLetterDeleted": 'F',
+                "defectLocation": '',
+                "riskCompleted": 'F',
+                "riskCompletedBy": '',
+                "dateRiskCompleted": null,
+                "riskMtsn": 0,
+                "riskAttachmentGrp": 0,
+                "isRiskTextRevised": 'F',
+                "isRiskAttachmentRevised": 'F',
+                "riskAssessmentLevel": ''
+            };
+
+        this.caDiscrepancyData.calineD.push(this.caLineItem);
+        this.scope.letterHighest = this.caLineItem.caLetter;
+        this.updateViews();          
+    }
+
+    clickDelete() {
+        $log.info('clickDelete');
+        this.clickLast(true);
+    }
+
+    clickCancel() {
+        $log.info('clickCancel');
+        this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend(true, {}, this.caLineItemOrig);
+        this.updateViews();
+    }
+
+    getCALine(currentLetter) {
+        this.resetMemoTextFlags();
+        if (currentLetter != '') {
+            if (this.caDiscrepancyData.calineD && this.caDiscrepancyData.calineD.length > 0) {
+                for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                    if (this.caDiscrepancyData.calineD[i].caLetter === currentLetter) {
+                        return this.caDiscrepancyData.calineD[i];
+                    }
+                }
+            }
+        }
+        return {};
+    }
+
+    getCALineIndex(currentLetter) {
+        if (this.caDiscrepancyData.calineD && this.caDiscrepancyData.calineD.length > 0) {
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                if (this.caDiscrepancyData.calineD[i].caLetter === currentLetter) {
+                    return i;
+                }
+            }
+        }
+        return -1; //Line doesn't exist
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    getNumberFromLetter(letter) {
+        if (letter.length > 1) {
+            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
+        } else {
+            return letter.charCodeAt(0) - 65;
+        }
+    }
+
+    getHighestCALine() {
+        if (this.caDiscrepancyData.calineD && this.caDiscrepancyData.calineD.length > 0) {
+            let largestCALineIndex = 0;
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                if (this.getNumberFromLetter(this.caDiscrepancyData.calineD[i].caLetter) > this.getNumberFromLetter(this.caDiscrepancyData.calineD[largestCALineIndex].caLetter)) {
+                    largestCALineIndex = i;
+                }
+            }
+            return this.caDiscrepancyData.calineD[largestCALineIndex];
+        }
+        return {};
+    }
+
+    objectIsEmpty(obj) {
+        return Object.keys(obj).length <= 0;
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.formatDate();
+        this.populateCodes();
+        this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+        this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
+        this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+        this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+        this.loadMemoTextForLetter();
+        this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);
+    }
+
+    loadMemoTextForLetter(){
+        let descriptionMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.discrepMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(descriptionMemoReqDto)
+                .then(data => {
+                    this.caLineItem.descriptionText = data.text;
+                });
+        } else {
+            this.caLineItem.descriptionText = '';
+        }
+
+        let eraMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.eraMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (eraMemoReqDto.mtsn != null && eraMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(eraMemoReqDto)
+                .then(data => {
+                    this.caLineItem.eraText = data.text;
+                });
+        } else {
+            this.caLineItem.eraText = '';
+        }
+
+        let containmentMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.containMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (containmentMemoReqDto.mtsn != null && containmentMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(containmentMemoReqDto)
+                .then(data => {
+                    this.caLineItem.containmentText = data.text;
+                });
+        } else {
+            this.caLineItem.containmentText = '';
+        }
+
+        let riskAssessmentMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: this.caLineItem.riskMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (riskAssessmentMemoReqDto.mtsn != null && riskAssessmentMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(riskAssessmentMemoReqDto)
+                .then(data => {
+                    this.caLineItem.riskAssessmentText = data.text;
+                });
+        } else {
+            this.caLineItem.riskAssessmentText = '';
+        }
+    }
+
+    saveDiscrepancyAttachments(attachmentGrp) {
+        this.caLineItem.attachmentGrp = attachmentGrp;
+        this.caLineItem.isAttachmentRevised = 'T';
+    }
+
+    saveEraAttachments(attachmentGrp) {
+        this.caLineItem.eraAttachmentGrp = attachmentGrp;
+        this.caLineItem.isEraAttachmentRevised = 'T';
+    }
+
+    saveContainmentAttachments(attachmentGrp) {
+        this.caLineItem.containAttachmentGrp = attachmentGrp;
+        this.caLineItem.isContainAttachmentRevised = 'T';
+    }
+
+    saveRiskAssessmentAttachments(attachmentGrp) {
+        this.caLineItem.riskAttachmentGrp = attachmentGrp;
+        this.caLineItem.isRiskAttachmentRevised = 'T';
+    }
+
+    setResetEra() {
+        let today = new Date();
+        this.caLineItem.eraImplemented === 'T'? this.caLineItem.dateEraComplete = this.dateToFrmtDate(today) : this.caLineItem.dateEraComplete = null;
+        this.caLineItem.eraImplemented === 'T'? this.caLineItem.eraPerformedBy = this.userData.loginId : this.caLineItem.eraPerformedBy = null;
+    }
+
+    setResetContainment() {
+        console.log("setResetContainment");
+        let today = new Date();
+        this.caLineItem.containImplemented === 'T'? this.caLineItem.dateContainComplete = this.dateToFrmtDate(today) : this.caLineItem.dateContainComplete = null;
+        this.caLineItem.containImplemented === 'T'? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
+    }
+
+    setResetRiskAssessment() {
+        console.log("setResetRiskAssessment");
+        let today = new Date();
+        this.caLineItem.riskCompleted === 'T'? this.caLineItem.dateRiskCompleted = this.dateToFrmtDate(today) : this.caLineItem.dateRiskCompleted = null;
+        this.caLineItem.riskCompleted === 'T'? this.caLineItem.riskCompletedBy = this.userData.loginId : this.caLineItem.riskCompletedBy = null;
+    }
+
+    updateDiscrepancyText() {
+        console.log("updateDiscrepancyText");
+        this.caLineItem.isTextRevised = 'T';
+    }
+
+    updateEraText(){
+        this.caLineItem.isEraTextRevised = 'T';
+    }
+
+    updateContainmentText() {
+        this.caLineItem.isContainTextRevised = 'T';
+    }
+
+    updateRiskAssessmentText() {
+        this.caLineItem.isRiskTextRevised = 'T';
+    }
+
+    resetMemoTextFlags() {
+        if(this.caDiscrepancyData.calineD){
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                this.caDiscrepancyData.calineD[i].isTextRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isEraTextRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isContainTextRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isRiskTextRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isAttachmentRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isEraAttachmentRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isContainAttachmentRevised = 'F';
+                this.caDiscrepancyData.calineD[i].isRiskAttachmentRevised = 'F';
+            }
+        }
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
+
+    process() {
+        if(this.validateCaLines()){
+            this.processToWCA();
+        }
+    }
+
+    validateCaLines() {
+        this.warningMessage = '';
+        let caType = this.caIdentificationData.caTypes;
+        if(caType.typeStyle === 'T'){
+            for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
+                if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
+                    this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
+                }
+                if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
+                    this.warningMessage = this.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
+                }
+                if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
+                    this.warningMessage = this.vari[0].WARN_ERA_IMPLEMENTED;
+                }
+                if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
+                    this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
+                }
+            }
+        }
+        if(this.warningMessage){
+            angular.element('#warningMess').modal('show');
+            return false;
+        }
+        return true;
+    }
+
+    processToWCA(){
+        let params = {
+            nextState: 'WCA',
+            currentState: this.caRecord.caStatus,
+            casn: this.caRecord.casn,
+            businessUnit: this.userData.businessUnit,   
+            loginid: this.userData.loginId
+        }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.caIdentificationData.caResults = data.caRecord;
+                    this.caIdentificationData.calineCaCo = data.calineCaCo;
+                    this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
+                }    
+        }); 
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let caType = this.caRecord.caType
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: caType,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.responseActionView) {
+                        this.responseActionView = uiLayoutObj.responseActionView;
+                    }
+                    if(uiLayoutObj.containmentActionView) {
+                        this.containmentActionView = uiLayoutObj.containmentActionView;
+                    }
+                    if(uiLayoutObj.riskAssessmentView) {
+                        this.riskAssessmentView = uiLayoutObj.riskAssessmentView;
+                    }
+                    if(uiLayoutObj.CADrawerView) {
+                        this.CADrawerView = uiLayoutObj.CADrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+caType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.CADrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if(this.caRecord){
+                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
+                    this.isCaViewOnly = true;
+                    this.setScreenViewOnly();
+                } 
+            }
+            this.showHideFieldsBasedOnCaType();
+            this.updateViews();
+        });
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        let caType = this.caIdentificationData.caTypes.type;
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
+        let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
+        let riskAssessmentView = this.getViewWithoutDataSources(this.riskAssessmentView);
+        let CADrawerView = this.getViewWithoutDataSources(this.CADrawerView);
+
+        let uiLayout = {generalView: generalView, responseActionView: responseActionView, containmentActionView: containmentActionView, riskAssessmentView: riskAssessmentView, CADrawerView: CADrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: caType,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
+
+    showStandardText() {
+        this.standardTextGridConfig = this.geStandardTextGridConfig();
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            caType : this.caIdentificationData.caTypes.type,
+            useCaToStdText : this.caIdentificationData.caTypes.useCaToStdText
+        }
+        this.caDiscrepancyService.getStandardText(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.standardTextGridData = data.standardTexts;
+                    // this.domain.setCAList(this.caListGridData);
+                }
+            });
+        angular.element('#standardTextSelect').modal('show');
+    }
+
+    geStandardTextGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.caDiscrepancyService.getStandardTextGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['paging'] = { 
+            pageSize: 3 
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);    
+            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardTextMemo(e.selectedRowsData[0]);
+            }       
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    getStandardTextMemo(selectedRowData) {
+        $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
+        let standardTextMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: selectedRowData.standMessMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
+            this.caDiscrepancyService.getMemoText(standardTextMemoReqDto)
+                .then(data => {
+                    this.standardTextModalValue = data.text;
+                });
+        } else {
+            this.standardTextModalValue = '';
+        }
+
+        this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    }
+
+    appendStandardText() {
+        this.caLineItem.descriptionText = (this.caLineItem.descriptionText || '') + '\n' + (this.standardTextModalValue || '');
+        this.updateDiscrepancyText();
+
+        if (this.standardTextAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
+
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+                    this.caLineItem.isAttachmentRevised = 'T';
+                });
+        }
+    }
+
+    getNextDateInRange() {
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            indexDate : this.caRecord.caExtension? this.caRecord.caExtension : this.caRecord.caDateCreat,
+            offset : this.caIdentificationData.caTypes.defaultContainDays
+        }
+        if(this.caIdentificationData.caTypes.defaultContainDays){
+            this.caDiscrepancyService.getNextDateInRange(params)
+                .then(data => {
+                    this.caLineItem.dateContainmentDue = data.nextDateInRange;
+                    this.formatDate();
+                });
+        }else{
+            this.caLineItem.dateContainmentDue = new Date();
+        }
+
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(){
+        this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue? this.frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
+    }
+}
+
+export default caDiscrepancyController;

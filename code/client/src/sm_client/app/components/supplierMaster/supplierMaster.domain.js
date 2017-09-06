@@ -1,0 +1,64 @@
+'use strict';
+import $log from 'hlog';
+
+const AP = new WeakMap();
+class SupplierMasterDomain {
+    constructor(){
+        AP.set(this,{});
+         this.smResults = {};
+         this.smRecords = {};
+         this.smPwadmin = {};
+    }
+
+    clear() {
+        AP.set(this, {});
+        this.setSMList({});
+        this.setDomainData({});
+    }
+
+    dumpToLog(){
+        $log.info('apDomain ',AP.get(this));
+    }
+
+    setSmPwadmin(smPwadmin) {
+        this.smPwadmin = smPwadmin;
+    } 
+
+    getSmPwadmin(){
+        return this.smPwadmin;
+    }
+
+    setSMList(smList) {
+        this.smResults = smList;
+    } 
+
+    getSMList(){
+        return this.smResults;
+    }
+
+    setDomainData(result){
+        this.smRecords = result;
+    }
+
+    setSmType(smType) {
+        this.smRecords.smTypes = smType;
+    }
+
+    getDomainData(){
+        return this.smRecords;
+    }
+
+    setSmRecord(smRecord){
+        this.smRecords.smResults = smRecord;
+    }
+
+    getSmRecord(){
+        return this.smRecords.smResults;
+    }
+
+    static factory () {
+        return new SupplierMasterDomain();
+    }
+}
+
+export default SupplierMasterDomain;

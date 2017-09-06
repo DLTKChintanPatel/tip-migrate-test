@@ -1187,6 +1187,15 @@ class DataService {
          return this.doPut('/si/createBegin', params);
     }
 
+    //Supplier Master
+    getSMList(params){
+        return this.doPut('sm/list', params);
+    }
+
+    getSMRecord(params){
+        return this.doPut('sm/get', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
