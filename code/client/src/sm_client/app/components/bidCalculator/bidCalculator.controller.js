@@ -16,7 +16,7 @@ class BidCalculatorController extends ComponentController{
         this.supplierList = [];      
         this.supplierBidsAndData = [];
         this.gridContainer = 'gridContainer';
-        this.gridConfig = this.listGridConfig(this);
+        this.gridConfig = this.listGridConfig();
         this.gridcanedit = true;
         
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -25,9 +25,9 @@ class BidCalculatorController extends ComponentController{
                           
     }
 
-    listGridConfig(scope){
+    listGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.bidCalculatorService.getGridColumns();
+        gridConfig['columns'] = this.bidCalculatorService.getGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] =  { mode: 'cell'};
@@ -41,18 +41,6 @@ class BidCalculatorController extends ComponentController{
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit' 
         }
-
-       /* gridConfig['customizeColumns'] = (columns) =>  {
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'siteCode' && scope.siteCodeList) {
-                    col.lookup = {
-                        dataSource: bound.siteCodeList,
-                        valueExpr: 'id',
-                        displayExpr: 'name'
-                    }
-                }
-            });
-        }*/
 
         gridConfig['onEditorPreparing'] = (e) => {
             if(angular.isArray(e.row.data.siteCodeList)){
@@ -100,7 +88,7 @@ class BidCalculatorController extends ComponentController{
         
         
         if (this.partNumber && this.partNumber.length > 1){
-            getSupplierInfo(this.supplierList);
+            this.getSupplierInfo(this.supplierList);
         } 
     }
 

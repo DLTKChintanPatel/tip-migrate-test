@@ -9,7 +9,7 @@ class BidCalculatorService {
         this.dataService = dataService;
     }
 
-getSupplierData(params) {
+    getSupplierData(params) {
 
         //TempData
         var tempList = [ {
@@ -97,46 +97,46 @@ getSupplierData(params) {
         return this.dataService.getPartInfo(params).then(result => result.data);
     }
 
-    getGridColumns(){
+    getGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',
                 dataField: 'supplierId',
-                caption: 'Supplier',
+                caption: lang.SUPPLIER
             }, 
             {
                 alignment: 'center',
                 dataField: 'supplierName',
-                caption: 'Supplier Name',
+                caption: lang.SUPPLIER_NAME,
                 allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption: 'Site Code'
+                caption: lang.SITE_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'certified',
-                caption: 'Certified',
+                caption: lang.CERTIFIED,
                 allowEditing: false
             },          
             {
                 alignment: 'center',
                 dataField: 'ratingType',
-                caption: 'Rating Type',
+                caption: lang.RATING_TYPE,
                 allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'rating',
-                caption: 'Rating',
+                caption: lang.RATING,
                 allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'costFactor',
-                caption: 'Cost Factor',
+                caption: lang.COST_FACTOR,
                 allowEditing: false
             }, 
             {
@@ -144,24 +144,24 @@ getSupplierData(params) {
                 dataField: 'bidPrice',
                 dataType: 'number',
                 format: { type: 'fixedPoint', precision: 2 },
-                caption: 'Bid Price'
+                caption: lang.BID_PRICE
             }, 
             {
                 alignment: 'center',
                 dataField: 'relativeCost',
-                caption: 'Relative Cost',
+                caption: lang.RELATIVE_COST,
                 allowEditing: false
             }, 
             {
                 alignment: 'center',
                 dataField: 'adjustedCost',
-                caption: 'Adjusted Cost',
+                caption: lang.ADJUSTED_COST,
                 allowEditing: false
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: 'Part #',
+                caption: lang.PART_NUMBER,
                 allowEditing: false
             }
         ];

@@ -1,0 +1,58 @@
+<p> Supplier Recovery </p>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+    </ul>
+</div>
+<div class="white-bk">
+    <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
+    <div class="row header-menu collapse">
+        <div class="col-sm-12">
+            <div class="col-sm-6">
+                <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+                <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier">
+            </div>
+            <div class="col-sm-6">
+                <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
+                <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" ng-model="vm.canumber">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-6">
+                <label for="">{{vm.vari[0].REFERENCE_NUMBER}}</label>
+                <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.refNumber">
+            </div>
+            <div class="col-sm-6 ">
+                <label for="">{{vm.vari[0].DOCUMENT_TYPE}}</label>
+                <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.docTypes">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-10">
+                <button class="btn" ng-click="vm.clearGrid()">{{vm.vari[0].CLEAR_FILTERS}}</button>
+            </div>
+            <div class="col-sm-2">
+                <button class="btn-default" ng-click="vm.clearGrid()">{{vm.vari[0].APPLY}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.sqmData" gridcanedit="vm.gridcanedit"></tipgrid>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+                {{vm.vari[0].ITEM_SPECIFIC_REMARKS}}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <textarea ng-model="vm.lineRemarks" rows="4" cols="100" readonly="true"></textarea>
+        </div>
+    </div>
+    <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+</div>
