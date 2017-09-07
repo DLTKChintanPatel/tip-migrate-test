@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -173,6 +175,9 @@ public class NonconformanceService {
     
     @Autowired
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private GWorkDaysDAO gWorkDaysDAO;
     
     @Autowired
     private ContractDAO contractDAO;
@@ -1630,13 +1635,15 @@ public class NonconformanceService {
             long ncPkTemp = 0;
             if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
-                previousResp = ncRecord.getNcWhoResp();
-                previousStatus = ncRecord.getNcStatus();
-                ncPkTemp = ncRecord.getNonconformPk();
-                request.setRevision(ncRecord.getRevision()+1);
                 if(ncRecord == null){
                     req.setMessage("NONCONFORMANCE_NOT_FOUND");
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return req;
+                }else{
+                    previousResp = ncRecord.getNcWhoResp();
+                    previousStatus = ncRecord.getNcStatus();
+                    ncPkTemp = ncRecord.getNonconformPk();
+                    request.setRevision(ncRecord.getRevision()+1);
                 }
             }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform(); 
@@ -1656,6 +1663,7 @@ public class NonconformanceService {
 //                            return aRequest;
 //                        }  
 //                    }
+                    ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
                     nonconformanceDAO.saveNonconformance(ncRecord);
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(), 
@@ -1692,6 +1700,12 @@ public class NonconformanceService {
             ncRecord.setPartExtendedCost(cost);
             ncRecord.setNcLotControlled(booleanToSimpleString(request.isIsLotControlled()));
             
+            
+            //Set next escalation date
+            if(ncType.getEscNotifyNew() != null){
+                Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit());
+                ncRecord.setNextEscDate(nextEscDate);
+            }
             //Default Values
             ncRecord.setNcRev("A");
             ncRecord.setEditSerials("T");
@@ -1715,6 +1729,12 @@ public class NonconformanceService {
             ncRecord.setWhoModified(request.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
+    }
+    
+    private Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
+        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
+        GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
+        return (Date) calanderDate.getCalendarDate();
     }
     
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
@@ -2082,14 +2102,14 @@ public class NonconformanceService {
   
         switch (finalStatus) {
             case SPR: 
-                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj);
+                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, ncTypeHistObj);
                 break;
             case WCA: 
-                nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response);
+                nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
-//            case WPD: 
-//                nonconformance = processToWaitingPreDisposition(nonconformance);
-//                break;
+            case WPD: 
+                nonconformObj = processNcToWPD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                break;
 //            case WD: 
 //                nonconformance = processToWaitingDisposition(nonconformance, responseDTO);
 //                break;
@@ -2106,10 +2126,12 @@ public class NonconformanceService {
                 response.setMessage("Could not process to next status!");
                 return response;
         }            
-
-        Nonconform nonconformRes = updateNc(nonconformObj);        
-        doMrbUploadHold(nonconformRes);   //JPC 12/27/15       
-        response.setNcRecord(nonconformRes);
+        
+        if(isNullorEmpty(response.getMessage())){
+            Nonconform nonconformRes = updateNc(nonconformObj);        
+            doMrbUploadHold(nonconformRes);   //JPC 12/27/15       
+            response.setNcRecord(nonconformRes);
+        }
         return response;
     }
     
@@ -2126,7 +2148,7 @@ public class NonconformanceService {
         String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
         //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
         if (fetched.getRevision() > 0) {
-            ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"ncDateCreat"});
+            ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"ncDateCreat","ncDateCca","ncDateAppr","ncDateCls","ncDateDis"});
         }
 
         BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
@@ -2148,17 +2170,19 @@ public class NonconformanceService {
         return fetched;
     }
     
-    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj) throws Exception {       
+    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcTypeHist ncTypeHistObj) throws Exception {       
         //TODO all other tasks to get to SPR
         aNonconformance.setNcStatus("SPR");
         aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
-        aNonconformance.setWhoModified(userInfo.getLoginId());
-        aNonconformance.setDateModified(dateUtils.getCurrentDBDate());
+        //Set next escalation date
+        if(ncTypeHistObj.getEscNotifySpr()!= null){
+            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit());
+            aNonconformance.setNextEscDate(nextEscDate);
+        }
         return aNonconformance;
     } 
    
-    private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response) throws Exception {       
-        //TODO all other tasks to get to SPR
+    private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
         List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineList == null || nclineList.isEmpty()){
             response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
@@ -2166,7 +2190,6 @@ public class NonconformanceService {
             return aNonconformance;
         }
         else{
-            
             for(Ncline ncline: nclineList){
                 NclineC nclineCTemp = new NclineC();
                 setFildsInNclineC(nclineCTemp, ncline);
@@ -2174,10 +2197,25 @@ public class NonconformanceService {
             }
         }
         aNonconformance.setNcStatus("WCA");
-        aNonconformance.setWhoModified(userInfo.getLoginId());
-        aNonconformance.setDateModified(dateUtils.getCurrentDBDate());
-        //TODO all other tasks to get to SPR
+        //Set next escalation date
+        if(ncTypeHistObj.getEscNotifyWca()!= null){
+            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit());
+            aNonconformance.setNextEscDate(nextEscDate);
+        }
         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+        return aNonconformance;
+    } 
+    
+    private Nonconform processNcToWPD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
+
+        aNonconformance.setNcStatus("WPD");
+//        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+        //Set next escalation date
+        if(ncTypeHistObj.getEscNotifyWpd()!= null){
+            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit());
+            aNonconformance.setNextEscDate(nextEscDate);
+        }
+        aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
         return aNonconformance;
     } 
     
@@ -2190,6 +2228,7 @@ public class NonconformanceService {
         nclineCObj.setCorrectMtsn(Long.valueOf(0));
         nclineCObj.setBusinessUnit(nclineObj.getBusinessUnit());
         nclineCObj.setRevision(1);
+        nclineCObj.setCaCode(nclineObj.getCauseCode());
         //Ask Jim about cause code
         nclineCObj.setNdate(dateUtils.getCurrentDBDate());
         nclineCObj.setLoginid(userInfo.getLoginId());

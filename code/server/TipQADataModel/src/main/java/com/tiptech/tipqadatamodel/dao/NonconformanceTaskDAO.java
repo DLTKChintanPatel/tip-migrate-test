@@ -8,6 +8,7 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -24,7 +25,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
-        //mob 4/7/16 #32249/32250: These are valid non-expred skill levels now, they were being returned as expired skills before.
+        //mob 4/7/16 #32249/32250: These are valid non-expired skill levels now, they were being returned as expired skills before.
         sql.append("SELECT SKILL_LEVEL \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE (LOGINID = :loginId) \n");
@@ -69,7 +70,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanData(String businessUnit, String masterBusinessUnit, Long ncsn, String ncLetter) throws Exception{
+    public List<TaskPlanDataDTO> getTaskPlanData(String businessUnit, String masterBusinessUnit, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
         if (businessUnit == null || ncsn == null){
             return null;//Malformed input.
         }
@@ -97,9 +98,15 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("  AND (NCD.BUSINESS_UNIT = GDC.BUSINESS_UNIT) \n");
         sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
         sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
-        if (ncLetter != null){
-            sql.append("AND (NC_TASK_PLAN.NC_LETTER = :ncLetter) \n");
+        if(isNull(ncLetterList)){
+            if (ncLetter != null){
+                sql.append("AND (NC_TASK_PLAN.NC_LETTER = :ncLetter) \n");
+            }
         }
+        else if(!ncLetterList.isEmpty()){
+            sql.append("AND (NC_TASK_PLAN.NC_LETTER IN (:ncLetterList)) \n");
+        }
+
         sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");
         /*sql.append("SELECT NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.TASK_COMPLETE, NC_TASK_PLAN.INSPECT_COMPLETE, NC_TASK_PLAN.ASSIGN_TO, NC_TASK_PLAN.DATE_ACTION_DUE, NC_TASK_PLAN.DATE_EXTENDED, NC_TASK_PLAN.DATE_COMPLETED, NC_TASK_PLAN.DATE_INSPECTED, NC_TASK_PLAN.INSPECTED_BY, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.ATTACH_GRP_TASK_PLAN, NC_TASK_PLAN.ATTACH_GRP_RESULT, NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, NC_TASK_CODE.TASK_PLAN_TYPE, NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN\n");
         sql.append("FROM NC_TASK_PLAN LEFT JOIN NC_TASK_CODE ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -116,6 +123,11 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
+        }
+        if(ncLetterList != null){
+            if(!ncLetterList.isEmpty()){
+                query.setParameter("ncLetterList", ncLetterList);
+            }
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();

@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
@@ -36,7 +37,13 @@ public class NonconformanceTaskService {
         if ("".equals(loginId)) loginId = null;
         if ("".equals(ncLetter)) ncLetter = null;
         response.setSkillLevels(nonconformanceTaskDAO.getLoginSkillLevels(businessUnit, loginId));
-        response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, ncLetter));
+        if(StringHelper.isNullorEmpty(request.getFromSQM())){
+            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, ncLetter, null));
+        }
+        else{
+            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, null, request.getNcLetterList()));
+        }
+
         response.setApprovalGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
         return response;
     }

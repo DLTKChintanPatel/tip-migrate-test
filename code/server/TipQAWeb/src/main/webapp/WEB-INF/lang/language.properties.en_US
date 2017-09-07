@@ -833,6 +833,9 @@ NCNUMBER = NC Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
 ASSIGN_LOT_TRACEBILLITY = Lot Tracebility assignment is required
 SUBTIER_SUPPLIER = Subtier Supplier
+CAUSE_DESCRIPTION = Cause Description
+DISP_TASK_INSTR = Disposition Task Instruction
+RESULTS = Results
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

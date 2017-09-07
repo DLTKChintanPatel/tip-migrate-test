@@ -37,6 +37,7 @@ public class NclineC  implements java.io.Serializable {
      private String isCauseAttachmentRevised;
      private String isCaAttachmentRevised;
      private String isLetterDeleted;
+     private String subtierSupplier;
      // These are not db fields
      private String causeDescription;
      private String correctiveActionDescription;
@@ -247,6 +248,14 @@ public class NclineC  implements java.io.Serializable {
 
     public void setCorrectiveActionDescription(String correctiveActionDescription) {
         this.correctiveActionDescription = correctiveActionDescription;
+    }
+
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
+
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
     }
 
     
