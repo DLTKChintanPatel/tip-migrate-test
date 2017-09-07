@@ -10,13 +10,11 @@ import * as dx from 'DevExpress';
 import supplierMasterComponent from './supplierMaster.component';
 import supplierMasterDomain from './supplierMaster.domain';
 import supplierQuery from './supplierQuery/supplierQuery';
-import supplierRecovery from './supplierRecovery/supplierRecovery';
 
 let supplierMaster = angular.module('app.suppliermaster', [
     'ui.router',
     'ui.bootstrap',
-    supplierQuery.name,
-    supplierRecovery.name
+    supplierQuery.name
 
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

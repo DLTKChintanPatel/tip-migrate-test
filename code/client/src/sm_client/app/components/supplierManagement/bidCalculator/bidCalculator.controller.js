@@ -1,12 +1,12 @@
 'use strict';
 import $log from 'hlog';
-import GridController from '../grid/grid.controller';
-import ComponentController from '../components.controller';
+import GridController from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 
 class BidCalculatorController extends ComponentController{
-    constructor(dataService, bidCalculatorService, bidcalculatordomain, $state, $stateParams, $q, $scope){
+    constructor(dataService, bidCalculatorService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
         super('bidCalculator', dataService, $state, $q, $scope);
-        this.domain = bidcalculatordomain;        
+        this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.bidCalculatorService = bidCalculatorService;   
         this.vari = this.dataService.returnLanguage();  
@@ -85,8 +85,6 @@ class BidCalculatorController extends ComponentController{
     }
 
     loadSupplierList() {
-        
-        
         if (this.partNumber && this.partNumber.length > 1){
             this.getSupplierInfo(this.supplierList);
         } 
@@ -94,7 +92,7 @@ class BidCalculatorController extends ComponentController{
 
     getSupplierInfo(suppliers){
         let params = this.getParamBase();
-        params.supplierList = this.suppliers;
+        params.supplierList = suppliers;
         this.supplierBidsAndData = this.bidCalculatorService.getSupplierData(params)
         /*   .then(data => {
                $log.info('Received: ', data);

@@ -21,7 +21,7 @@ let supplierRecovery = angular.module('supplierrecovery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.suppliermaster.supplierrecovery', {
+            .state('app.suppliermanagement.supplierrecovery', {
                 url: '/supplierrecovery',
                 template: '<supplierrecovery></supplierrecovery>'
             });
