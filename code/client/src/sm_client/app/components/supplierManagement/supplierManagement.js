@@ -1,0 +1,34 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import 'angular-ui-sortable';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import supplierManagementComponent from './supplierManagement.component';
+import supplierManagementDomain from './supplierManagement.domain';
+import supplierRecovery from './supplierRecovery/supplierRecovery';
+import bidCalculator from './bidCalculator/bidCalculator';
+
+let supplierManagement = angular.module('app.suppliermanagement', [
+    'ui.router',
+    'ui.bootstrap',
+    supplierRecovery.name,
+    bidCalculator.name
+
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.suppliermanagement', {
+                abstract: true,
+                url: '/suppliermanagement',
+                template: '<suppliermanagement></suppliermanagement>'
+            });
+    })
+.directive('suppliermanagement', supplierManagementComponent)
+.factory('suppliermanagementdomain', supplierManagementDomain.factory);
+export default supplierManagement;

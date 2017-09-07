@@ -7,14 +7,13 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import bidCalculatorComponent from './bidCalculator.component';
-import BidCalculatorDomain from './bidCalculator.domain';
 import BidCalculatorService from './bidCalculator.svc';
-import Grid from '../grid/grid';
-import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../common/tipqaUi/tipqaUi';
+import Grid from '../../grid/grid';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 
-let bidCalculator = angular.module('app.bidcalculator', [
+let bidCalculator = angular.module('bidcalculator', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
     'ui.sortable','adminuidrawer','tipqauicomponent'
 ])
@@ -22,12 +21,11 @@ let bidCalculator = angular.module('app.bidcalculator', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.bidcalculator', {
+            .state('app.suppliermanagement.bidcalculator', {
                 url: '/bidcalculator',
                 template: '<bidcalculator></bidcalculator>'
             });
     })
 .directive('bidcalculator', bidCalculatorComponent)
-.factory('bidCalculatorService', BidCalculatorService.factory)
-.factory('bidcalculatordomain', BidCalculatorDomain.factory);
+.factory('bidCalculatorService', BidCalculatorService.factory);
 export default bidCalculator;

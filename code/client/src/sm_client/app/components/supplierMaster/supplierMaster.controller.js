@@ -9,7 +9,7 @@ class SupplierMasterController extends ComponentController{
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;   
-        this.vari = this.dataService.returnLanguage();        
+        this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();

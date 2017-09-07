@@ -2,8 +2,8 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import supplierMasterComponent from './supplierMaster.component';
 import 'angular-sanitize';
+import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
