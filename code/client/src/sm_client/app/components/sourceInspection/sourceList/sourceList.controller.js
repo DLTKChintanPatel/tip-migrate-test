@@ -55,6 +55,18 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            let defer = this.getSiInitiate(e.data);
+            defer.then(data => {
+                $log.info('Received Selected Row Data: ', data);
+                if (data.message) {                    
+                    this.$state.go('error', { data: data.message }); 
+                }else{
+                    if(data){
+                        this.domain.setDomainData(data);
+                        this.navigateToIdentificationTab(data.caResults);
+                    }
+                }
+            });
             this.navigateBasedOnStatus(e.data, this.fromState);
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -83,6 +95,11 @@ class SourceListController extends SourceInspectionController {
                 this.siUserAuth = this.domain.getSIAuth();
                 $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
             });
+    }
+
+    //**Get all the data to Initiate SI and store into domain for use in another tabs*/
+    getSiInitiate(rowData){
+        return this.sourceListService.getSiData(rowData); 
     }
 
     createSI(){
@@ -278,7 +295,7 @@ navigateToIdentificationTab(rowData) {
         var params = {auditDTO: rowData, fromState: this.fromState};
         $log.info('navigateToAuditIdentification', params);
         //self.domain.setAuditIdetificationParams(rowData);
-        super.setHeaderInfo(rowData.auditType, rowData.auditStatus, rowData.amSn, this.dataService.getUser().getUserData().businessUnit);
+        //super.setHeaderInfo(rowData.auditType, rowData.auditStatus, rowData.amSn, this.dataService.getUser().getUserData().businessUnit);
         this.navigateToIdentification(params);
         //this.$state.go('app.auditprocess.auditidentification', params);
     }

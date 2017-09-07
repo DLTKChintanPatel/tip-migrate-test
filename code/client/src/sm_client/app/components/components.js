@@ -11,6 +11,7 @@ import './sourceInspection/sourceInspection'
 import './bidCalculator/bidCalculator'
 import './processMonthlyResults/processMonthlyResults'
 import './supplierMaster/supplierMaster'
+import './supplierMaster/supplierMaster'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -28,6 +29,7 @@ export default angular.module('app.components', [
     'app.suppliermaster',
     'app.bidcalculator',
     'ui.bootstrap',
+    'app.suppliermaster',
     error.name
     ])
     .filter('startFrom', function () {

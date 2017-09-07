@@ -14,6 +14,8 @@ class SourceResultsController extends SourceInspectionController {
         this.sourceResultsGridContainer = 'sourceResultsGridContainer';
         this.sourceResultsGridConfig = this.listGridConfig();
         this.ssourceResultsgridCanEdit = this.gridCanEdit;
+        this.loadSICriteriaGrid();
+        
     }
 
     
@@ -45,6 +47,10 @@ class SourceResultsController extends SourceInspectionController {
             $log.info('onInitNewRow', e);            
         }
         return gridConfig;   
+    }
+
+    loadSICriteriaGrid() {
+        this.siCritGridData = this.domain.getDomainData().siCriteriaDTO;
     }
 
 }

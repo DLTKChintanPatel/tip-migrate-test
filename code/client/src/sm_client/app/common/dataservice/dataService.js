@@ -1233,6 +1233,10 @@ class DataService {
          return this.doPut('/si/createBegin', params);
     }
 
+	getSiInitData(params){
+         return this.doPut('/si/initiation', params);
+    }
+
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
     }
@@ -1243,6 +1247,14 @@ class DataService {
     }
     getSupplierBySiteCode(request){
         return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
+    }
+    //Supplier Master
+    getSMList(params){
+        return this.doPut('sm/list', params);
+    }
+
+    getSMRecord(params){
+        return this.doPut('sm/get', params);
     }
 
     static factory($q, $http, restService) {
