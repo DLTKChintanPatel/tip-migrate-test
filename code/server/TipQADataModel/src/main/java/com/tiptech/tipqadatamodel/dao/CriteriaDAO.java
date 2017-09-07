@@ -1,15 +1,11 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
-import com.tiptech.tipqadatamodel.domain.CalineCaCo;
-import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import java.util.ArrayList;
@@ -149,6 +145,17 @@ public class CriteriaDAO extends BaseDAO{
         cr.add(Restrictions.eq("partRevision", partRevision));
        }
        List<RiCriteria> siSuppRecord =  cr.list();
+       return siSuppRecord;
+    }
+       
+      public RiCriteria getDefaultCrit(String businessUnit){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(RiCriteria.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("critCode", "DFLT"));
+       cr.add(Restrictions.eq("critStatus", "A"));
+       cr.add(Restrictions.eq("sourceInsp", "T"));
+       RiCriteria siSuppRecord =  (RiCriteria) cr.uniqueResult();
        return siSuppRecord;
     }
     

@@ -174,12 +174,12 @@ public class SupplierPerformanceCaDAO {
                     query.setParameter("PART_NUMBER", request.getPartNumber());
                 }
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (request.getSrCategoryPartNumber().equals("<ALL>"))) {
-                    query.setParameter("PART_NUMBER", request.getSrCategoryPartNumber());
+                    query.setParameter("SR_CATEGORY_PN", request.getSrCategoryPartNumber());
                 }
                 break;
             case COMMODITY:
                 if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-                    query.setParameter("SR_CATEGORY_PN", request.getCommodityCode());
+                    query.setParameter("COMM_REF_NUM", request.getCommodityCode());
                 }
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_CC", request.getSrCategoryCommodity());
@@ -187,14 +187,6 @@ public class SupplierPerformanceCaDAO {
                 break;
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-            query.setParameter("PART_NUMBER", request.getPartNumber());
-        }
-
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            query.setParameter("COMM_REF_NUM", request.getCommodityCode());
-        }
-    
         if (bySupplier) {
             query.setParameter("SUPPLIER", request.getSupplier());
         }
