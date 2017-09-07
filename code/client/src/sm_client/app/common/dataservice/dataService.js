@@ -1102,9 +1102,9 @@ class DataService {
         return this.doPut('ca/saveClosure', params);
     }
 
-    validatePO(params){
-        return this.doPut('ca/validateAndGetPart', params);
-    }
+    // validatePO(params){
+    //     return this.doPut('ca/validateAndGetPart', params);
+    // }
 
     processCa(params){
         return this.doPut('ca/processCa', params);
