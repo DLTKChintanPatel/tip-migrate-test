@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -46,6 +47,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<NclineCls> ncClosure;
     private List<String> subtierSuppliers;
     private List<GCaCode> ncCaCodes;
+    private List<NcTaskCode> ncTaskCodeList;
 
 
     public List<TraceableElementDTO> getSerialMaster() {
@@ -193,6 +195,15 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setNcCaCodes(List<GCaCode> ncCaCodes) {
         this.ncCaCodes = ncCaCodes;
     }
+
+    public List<NcTaskCode> getNcTaskCodeList() {
+        return ncTaskCodeList;
+    }
+
+    public void setNcTaskCodeList(List<NcTaskCode> ncTaskCodeList) {
+        this.ncTaskCodeList = ncTaskCodeList;
+    }
+
     
     
     

@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -39,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -118,6 +120,9 @@ public class NonconformanceService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private NonconformanceTaskDAO nonconformanceTaskDAO;
     
     @Autowired
     private NcTypeDAO ncTypeDAO;
@@ -1430,9 +1435,9 @@ public class NonconformanceService {
            DefectLocationResponseDTO dto = new DefectLocationResponseDTO();
            BeanUtils.copyProperties(defectLocation, dto, PropertyHelper.getNullPropertyNames(defectLocation));
            response.add(dto);
-       }
+        }
         
-        return response;
+       return response;
     }
     //mwi 6/6/2016 #31965 - created method
     public boolean reverseNonconformance(NonconformanceGetRequestDTO params) throws Exception {
@@ -1774,7 +1779,7 @@ public class NonconformanceService {
              ncDefectCodes = defectCodesDAO.getDefectCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), "F");
         }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
-        
+        List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(aRequest.getBusinessUnit());
         List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
         List<String> subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnitList);
@@ -1785,6 +1790,7 @@ public class NonconformanceService {
         ncResponse.setNcPreDispCodes(ncPreDispoCodes);
         ncResponse.setSubtierSuppliers(subtierSuppliers);
         ncResponse.setNcCaCodes(ncCaCodes);
+        ncResponse.setNcTaskCodeList(ncTaskCodeList);
         nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
         ncResponse.setNcRecord(nonconformance);
         if(!aRequest.isIsNcViewOnly()){

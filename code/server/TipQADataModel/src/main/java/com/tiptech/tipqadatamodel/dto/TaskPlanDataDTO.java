@@ -11,6 +11,7 @@ import java.util.Date;
 
 public class TaskPlanDataDTO extends BaseDTO{
     
+    private String businessUnit;
     private String taskCode;
     private String taskDesc;
     private String ncLetter;
@@ -46,6 +47,29 @@ public class TaskPlanDataDTO extends BaseDTO{
     private Long ncTaskPlanPk;
     private Long tpsn;
     private Long ncsn;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private String extendedBy;
+    private String isTaskPlanTextRevised;
+    private String lastEscLoginid;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date nextEscDate;
+    private long revision;
+    private String whoModified;
+    // index is not coming from the Db    
+    private int index;
+    // Not in the Db
+    private boolean isTaskCompleting;
+    private boolean isTaskReopening;
+    private boolean isExistInDb;
+    private String resultsText;
+    private String taskPlanText;
+    
+    public TaskPlanDataDTO(){
+    }
+
     
     public TaskPlanDataDTO(Object[] queryResult){
         this.taskCode = (String)queryResult[0];
@@ -84,6 +108,14 @@ public class TaskPlanDataDTO extends BaseDTO{
             this.ncsn = ((BigDecimal)queryResult[25]).longValueExact();
         if (queryResult[26] != null)
             this.resultMtsn = ((BigDecimal)queryResult[26]).longValueExact();
+        this.dateModified = (Timestamp) queryResult[27];
+        this.extendedBy = (String) queryResult[28];
+        this.isTaskPlanTextRevised = (String) queryResult[29];
+        this.lastEscLoginid = (String) queryResult[30];
+        this.nextEscDate = (Timestamp) queryResult[31];
+        this.revision = ((BigDecimal)queryResult[32]).longValueExact();
+        this.whoModified = (String) queryResult[33];
+        this.businessUnit = (String)queryResult[34];
     }
 
     public String getTaskCode() {
@@ -302,4 +334,119 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.ncsn = ncsn;
     }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getExtendedBy() {
+        return extendedBy;
+    }
+
+    public void setExtendedBy(String extendedBy) {
+        this.extendedBy = extendedBy;
+    }
+
+    public String getIsTaskPlanTextRevised() {
+        return isTaskPlanTextRevised;
+    }
+
+    public void setIsTaskPlanTextRevised(String isTaskPlanTextRevised) {
+        this.isTaskPlanTextRevised = isTaskPlanTextRevised;
+    }
+
+    public String getLastEscLoginid() {
+        return lastEscLoginid;
+    }
+
+    public void setLastEscLoginid(String lastEscLoginid) {
+        this.lastEscLoginid = lastEscLoginid;
+    }
+
+    public Date getNextEscDate() {
+        return nextEscDate;
+    }
+
+    public void setNextEscDate(Date nextEscDate) {
+        this.nextEscDate = nextEscDate;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public int getIndex() {
+        return index;
+    }
+
+    public void setIndex(int index) {
+        this.index = index;
+    }
+
+    public boolean isIsTaskCompleting() {
+        return isTaskCompleting;
+    }
+
+    public void setIsTaskCompleting(boolean isTaskCompleting) {
+        this.isTaskCompleting = isTaskCompleting;
+    }
+
+    public boolean isIsTaskReopening() {
+        return isTaskReopening;
+    }
+
+    public void setIsTaskReopening(boolean isTaskReopening) {
+        this.isTaskReopening = isTaskReopening;
+    }
+
+    public boolean isIsExistInDb() {
+        return isExistInDb;
+    }
+
+    public void setIsExistInDb(boolean isExistInDb) {
+        this.isExistInDb = isExistInDb;
+    }
+
+    public String getResultsText() {
+        return resultsText;
+    }
+
+    public void setResultsText(String resultsText) {
+        this.resultsText = resultsText;
+    }
+
+    public String getTaskPlanText() {
+        return taskPlanText;
+    }
+
+    public void setTaskPlanText(String taskPlanText) {
+        this.taskPlanText = taskPlanText;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
+    
+    
 }

@@ -2,6 +2,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
@@ -93,5 +95,20 @@ public class NonconformanceTaskController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }          
         return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveNcTaskPlans", method = RequestMethod.PUT)
+    public NcTaskPlanListDTO saveNcTaskPlans(@RequestBody NcTaskPlanUpdateDTO request){
+        NcTaskPlanListDTO response = null;
+        try{
+             response = nonconformanceTaskService.insertOrUpdateNcTaskPlan(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTaskPlanListDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
     }
 }
