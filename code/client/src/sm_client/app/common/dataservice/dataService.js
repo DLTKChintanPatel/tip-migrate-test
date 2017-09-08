@@ -25,6 +25,7 @@ class DataService {
         this.woListState={};
         this.hasLangObj = false;
          
+        this.systemDelimiter = '';
     }
    
     isUndefinedOrNull(obj) {
@@ -43,6 +44,13 @@ class DataService {
         return USER.get(this);
     }
 
+    getSystemDelimiter(){
+        if (this.systemDelimiter.length == 0){
+            // TODO eventually get this from db settings
+            this.systemDelimiter = ",";
+        }
+        return this.systemDelimiter;
+    }
 
     setSelectedRowKey(key){
         this.woListSelectedRowKey=key;

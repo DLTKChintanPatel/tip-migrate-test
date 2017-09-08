@@ -1,12 +1,12 @@
 'use strict';
 import $log from 'hlog';
-import GridController from '../grid/grid.controller';
-import ComponentController from '../components.controller';
+import GridController from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 
 class BidCalculatorController extends ComponentController{
-    constructor(dataService, bidCalculatorService, bidcalculatordomain, $state, $stateParams, $q, $scope){
+    constructor(dataService, bidCalculatorService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
         super('bidCalculator', dataService, $state, $q, $scope);
-        this.domain = bidcalculatordomain;        
+        this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.bidCalculatorService = bidCalculatorService;   
         this.vari = this.dataService.returnLanguage();  
@@ -16,7 +16,7 @@ class BidCalculatorController extends ComponentController{
         this.supplierList = [];      
         this.supplierBidsAndData = [];
         this.gridContainer = 'gridContainer';
-        this.gridConfig = this.listGridConfig(this);
+        this.gridConfig = this.listGridConfig();
         this.gridcanedit = true;
         
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -25,9 +25,9 @@ class BidCalculatorController extends ComponentController{
                           
     }
 
-    listGridConfig(scope){
+    listGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.bidCalculatorService.getGridColumns();
+        gridConfig['columns'] = this.bidCalculatorService.getGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] =  { mode: 'cell'};
@@ -41,18 +41,6 @@ class BidCalculatorController extends ComponentController{
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit' 
         }
-
-       /* gridConfig['customizeColumns'] = (columns) =>  {
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'siteCode' && scope.siteCodeList) {
-                    col.lookup = {
-                        dataSource: bound.siteCodeList,
-                        valueExpr: 'id',
-                        displayExpr: 'name'
-                    }
-                }
-            });
-        }*/
 
         gridConfig['onEditorPreparing'] = (e) => {
             if(angular.isArray(e.row.data.siteCodeList)){
@@ -97,16 +85,14 @@ class BidCalculatorController extends ComponentController{
     }
 
     loadSupplierList() {
-        
-        
         if (this.partNumber && this.partNumber.length > 1){
-            getSupplierInfo(this.supplierList);
+            this.getSupplierInfo(this.supplierList);
         } 
     }
 
     getSupplierInfo(suppliers){
         let params = this.getParamBase();
-        params.supplierList = this.suppliers;
+        params.supplierList = suppliers;
         this.supplierBidsAndData = this.bidCalculatorService.getSupplierData(params)
         /*   .then(data => {
                $log.info('Received: ', data);
