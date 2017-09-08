@@ -4,6 +4,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -17,6 +20,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -424,4 +428,35 @@ public class NonconformanceTaskDAO extends BaseDAO{
         List<NcTaskCode> ncTaskCodeList = cr.list();   
         return ncTaskCodeList;
     }
+    
+    public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncType", ncType));
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = cr.list();   
+        return ncTaskPlanTemplateList;
+    }
+    
+    public List<NcTaskPlanTemplateUpper> getTaskPlanTemplateUpper(String templateName, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!isNull(templateName)){
+            cr.add(Restrictions.eq("templateName", templateName));
+        }
+        List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = cr.list();   
+        return ncTaskPlanTemplateUpperList;
+    }
+    
+    public List<NcTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.addOrder(Order.asc("taskSequence"));
+        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = cr.list();   
+        return ncTaskPlanTemplateLowerList;
+    }
+    
 }

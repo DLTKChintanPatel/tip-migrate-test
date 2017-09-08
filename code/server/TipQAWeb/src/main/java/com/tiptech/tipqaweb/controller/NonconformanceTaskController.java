@@ -2,7 +2,10 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanTemplatesDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
@@ -12,6 +15,7 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceTaskService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -110,5 +114,20 @@ public class NonconformanceTaskController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/nc/getNcTaskPlanTemplate", method = RequestMethod.PUT)
+    public NcTaskPlanTemplatesDTO getCaTaskPlanTemplate(@RequestBody NcBaseDTO req){
+        NcTaskPlanTemplatesDTO response = new NcTaskPlanTemplatesDTO();
+        List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
+        try {
+            taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplate(req);
+            response.setTaskPlanTemplates(taskPlanTemplates);
+        } catch (Exception e) {
+            response = new NcTaskPlanTemplatesDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+        }
+        return response;
     }
 }

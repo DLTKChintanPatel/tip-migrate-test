@@ -4,13 +4,18 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
@@ -227,4 +232,31 @@ public class NonconformanceTaskService {
 //        }
     }
     
+    public List<NcTaskPlanTemplateResponseDTO> getTaskPlanTemplate(NcBaseDTO request)throws Exception{       
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getBusinessUnit());
+        List<NcTaskPlanTemplateResponseDTO> response = new ArrayList();
+        if(ncTaskPlanTemplateList.size() > 0){    
+            for(NcTypeTaskPlanTemplate ncTaskPlanTemplate : ncTaskPlanTemplateList){
+                List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(ncTaskPlanTemplate.getTemplateName(),ncTaskPlanTemplate.getBusinessUnit());
+                for(NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper : ncTaskPlanTemplateUpperList){
+                    NcTaskPlanTemplateResponseDTO temp = new NcTaskPlanTemplateResponseDTO();
+                    List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpper.getTemplateUlsn(),ncTaskPlanTemplateUpper.getBusinessUnit());
+                    temp.setNcTaskPlanTemplateUpper(ncTaskPlanTemplateUpper);
+                    temp.setNcTaskPlanTemplateLower(taskPlanLowerList);
+                    response.add(temp);
+                }               
+            }
+        }
+        else{
+            List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = nonconformanceTaskDAO.getTaskPlanTemplateUpper(null, request.getBusinessUnit());
+            for (NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper : ncTaskPlanTemplateUpperList) {
+                NcTaskPlanTemplateResponseDTO temp = new NcTaskPlanTemplateResponseDTO();
+                List<NcTaskPlanTemplateLower> taskPlanLowerList = nonconformanceTaskDAO.getTaskPlanTemplateLower(ncTaskPlanTemplateUpper.getTemplateUlsn(), ncTaskPlanTemplateUpper.getBusinessUnit());
+                temp.setNcTaskPlanTemplateUpper(ncTaskPlanTemplateUpper);
+                temp.setNcTaskPlanTemplateLower(taskPlanLowerList);
+                response.add(temp);
+            }           
+        }
+        return response;
+    }
 }
