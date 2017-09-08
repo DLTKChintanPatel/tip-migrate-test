@@ -1212,6 +1212,14 @@ class DataService {
         return this.doPut('nc/saveCaCoForNc', params);
     }
 
+    saveNcTaskPlans(params, hideLoadPanel, sync){
+        if(sync){
+            return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        }else{
+            return this.doPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        }
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

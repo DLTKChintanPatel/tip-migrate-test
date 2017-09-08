@@ -14,9 +14,9 @@ class ncTaskPlanService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    // saveTaskPlans(request, hideLoadPanel) {
-    //     return this.dataService.saveTaskPlans(request, hideLoadPanel).then(result => result.data);
-    // }
+    saveNcTaskPlans(request, hideLoadPanel) {
+        return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => result.data);
+    }
 
     ncTaskPlanGridData(request){
         return this.dataService.nonconformanceTaskLoad(request).then(result => result.data);
@@ -42,13 +42,37 @@ class ncTaskPlanService {
                 allowEditing: false,
                 cssClass: 'readonly'
             }, 
-            // {
-            //     alignment: 'center',
-            //     dataField: 'ncLetter',
-            //     caption: lang.NC_LETTER,
-            //     cssClass: (self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA')? '':'readonly',
-            //     allowEditing: (self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA')? true:false
-            // }, 
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE,
+                allowEditing: self.ncPwadmin.allowTaskPlanSequence === 'T'? true:false,
+                sortOrder: 'asc'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.NC_LETTER,
+                cssClass: self.ncType.consolidateTaskPlan === 'T'? '':'readonly',
+                allowEditing: self.ncType.consolidateTaskPlan === 'T'? true:false
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'assignTo',
+                caption: lang.ASSIGNED_TO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateActionDue',
+                caption: lang.DATE_ACTION_DUE,
+                dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_ACTION_DUE,
+                dataType: "date"
+            },
             // {
             //     alignment: 'center',
             //     dataField: 'taskSequence',
@@ -68,11 +92,7 @@ class ncTaskPlanService {
             //     caption: lang.CORRECT_OR_PREVENT,
             //     dataType: 'boolean'
             // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'assignTo',
-            //     caption: lang.ASSIGNED_TO
-            // },
+
             // // {            
             // //     alignment: 'center',
             // //     dataField: 'daysRequired',
@@ -80,12 +100,7 @@ class ncTaskPlanService {
             // //     cssClass: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? '' : 'readonly',
             // //     allowEditing: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? true:false
             // // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'dateActionDue',
-            //     caption: lang.DATE_ACTION_DUE,
-            //     dataType: "date"
-            // },
+
             // {            
             //     alignment: 'center',
             //     dataField: 'dateExtended',
@@ -144,31 +159,31 @@ class ncTaskPlanService {
         return columns;
     }
     
-    // getCaCodesGridColumns(lang){
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'correctCode',
-    //             caption: lang.CORRECTIVE_ACTION_CODE
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'correctLongDesc',
-    //             caption: lang.CORRECTIVE_ACTION_CODE_DESC
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'appliesToFracas',
-    //             caption: lang.APPLIES_TO_FRACAS
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang.BUSINESS_UNIT
-    //         } 
-    //     ];
-    //     return columns;
-    // }
+    getNcTaskCodesGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.APPLIES_TO_FRACAS
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
 
     // getTaskPlanGridTemplateUpperColumns(lang){
     //     let columns = [

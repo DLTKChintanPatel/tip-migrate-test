@@ -11,7 +11,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;
         this.ncTaskPlanGridContainer = 'ncTaskPlanGridContainer';
-        this.ncCodesGridContainer = 'ncCodesGridContainer';
+        this.ncTaskCodesGridContainer = 'ncTaskCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
         this.gridCanEdit = true;
@@ -94,7 +94,7 @@ class NcTaskPlanController extends NonconformanceController {
             }
             gridConfig['customizeColumns'] = (columns) => {
 			$.each(columns, function(index, col) {
-                    if(self.ncDomainData.ncTypeObject.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA'){
+                    if(self.ncDomainData.ncTypeObject.consolidateTaskPlan === 'T' && self.ncRecord.ncStatus === 'WCA'){
                         if (col.dataField === 'ncLetter') {
                             col.lookup = {
                                 dataSource: self.letterList,
@@ -157,135 +157,134 @@ class NcTaskPlanController extends NonconformanceController {
             return gridConfig;   
         }
 
-        loadTaskPlanGrid() {
-            let params = {
-                businessUnit : this.userData.businessUnit,
-                masterBusinessUnit: this.userData.masterBusinessUnit,
-                loginId: this.userData.loginId,
-                ncsn: this.ncRecord.ncsn,
-                fromSQM : "SQM",
-                ncLetterList: this.ncType.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)  //Don't send anything if tasks are consolidated into one letter
-            }
-            this.ncTaskPlanGridData = this.ncTaskPlanService.ncTaskPlanGridData(params)
+    loadTaskPlanGrid() {
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit,
+            loginId: this.userData.loginId,
+            ncsn: this.ncRecord.ncsn,
+            fromSQM : "SQM",
+            ncLetterList: this.ncType.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)  //Don't send anything if tasks are consolidated into one letter
+        }
+        this.ncTaskPlanGridData = this.ncTaskPlanService.ncTaskPlanGridData(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message && messageType === 'ERROR') {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    // convert to Boolean from String
+                    this.ncTaskPlanGridData = data.taskPlanData;
+                    this.store = new DevExpress.data.ArrayStore({
+                        key: 'taskSequence',
+                        data: this.ncTaskPlanGridData
+                    });
+                    this.resetRevisionFlag();
+                    // if(message && messageType === 'INFO'){
+                    //     this.warningMessage = this.vari[0][message];
+                    //     angular.element('#warningMess').modal('show');
+                    // }
+                }
+            });
+    }
+
+    updateViews() {
+        let row = this.getSelectedRow();
+        this.updateMemoText(row);
+        this.dispoTaskInsAttachSettings.attachmentGrp =   row.attachGrpTaskPlan;
+        this.resultsAttachSettings.attachmentGrp =   row.attachGrpResult;
+        this.selectedRowIndex = gridGetRowIndexByKey(this.ncTaskPlanGridContainer, row); 
+    }
+
+    saveAndNavBack() {
+        this.saveTaskPlans().then(data => {
+            // this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
+        })
+    }
+        
+    //     cancelAndNavBack() {
+    //         this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
+    //     }
+
+    updateMemoText(rowData) {
+        let taskPlanTextReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: rowData.taskPlanMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
+            this.ncTaskPlanService.getMemoText(taskPlanTextReqDto)
+                .then(data => {
+                    this.taskPlanText = data.text;
+                });
+        } else {
+            this.taskPlanText = '';
+        }
+
+        let resultTextReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: rowData.resultMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
+            this.ncTaskPlanService.getMemoText(resultTextReqDto)
+                .then(data => {
+                    this.resultText = data.text;
+                });
+        } else {
+            this.resultText = '';
+        }
+        
+        let row = this.getSelectedRow();
+        if(row != null){
+            row.isTaskPlanTextRevised = 'F';
+            row.isTaskPlanTextRevised = 'F';
+            // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+            // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+        }
+    }
+
+    saveTaskPlans(hideLoadPanel, cleanup) {
+        $log.info('saveTaskPlans');
+        this.dateToString();
+        this.fillMemoText();
+        let request = {
+            businessUnit: this.userData.businessUnit,
+            ncsn: this.ncRecord.ncsn,
+            loginId: this.userData.loginId,
+            ncTaskPlans: this.ncTaskPlanGridData,
+            letters: this.ncType.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)
+        }
+        if(cleanup){
+            $log.info('cleanup');
+            // super.saveAndCleanup(request, cleanup);
+        }else{
+            return this.ncTaskPlanService.saveNcTaskPlans(request, hideLoadPanel)
                 .then(data => {
                     $log.info('Received: ', data);
                     let message = data.message;
-                    if (message && messageType === 'ERROR') {
+                    if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
                         angular.element('#warningMess').modal('show');
-                    } else {
-                        // convert to Boolean from String
-                        this.ncTaskPlanGridData = data.taskPlanData;
-                        this.store = new DevExpress.data.ArrayStore({
-                            key: 'taskSequence',
-                            data: this.ncTaskPlanGridData
-                        });
+                    }else{
+                        this.ncTaskPlanGridData = data.ncTaskPlans;
                         this.resetRevisionFlag();
-                        // if(message && messageType === 'INFO'){
-                        //     this.warningMessage = this.vari[0][message];
-                        //     angular.element('#warningMess').modal('show');
-                        // }
+                        this.updateViews();
                     }
-                });
+            });
         }
-
-    //     updateViews() {
-    //         let row = this.getSelectedRow();
-    //         this.updateMemoText(row);
-    //         this.dispoTaskInsAttachSettings.attachmentGrp =   row.attachGrpTaskPlan;
-    //         this.resultsAttachSettings.attachmentGrp =   row.attachGrpFollowup;
-    //         this.selectedRowIndex = gridGetRowIndexByKey(this.ncTaskPlanGridContainer, row); 
-    //     }
-
-    //     saveAndNavBack() {
-    //         this.saveTaskPlans().then(data => {
-    //             this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
-    //         })
-    //     }
-        
-    //     cancelAndNavBack() {
-    //         this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
-    //     }
-
-        updateMemoText(rowData) {
-            let taskPlanTextReqDto = {
-                moduleType: "NC",
-                rStatus: "A",
-                mtsn: rowData.taskPlanMtsn,
-                businessUnit: this.userData.businessUnit
-            };
-            if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(taskPlanTextReqDto)
-                    .then(data => {
-                        this.taskPlanText = data.text;
-                    });
-            } else {
-                this.taskPlanText = '';
-            }
-
-            let resultTextReqDto = {
-                moduleType: "NC",
-                rStatus: "A",
-                mtsn: rowData.resultMtsn,
-                businessUnit: this.userData.businessUnit
-            };
-            if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(resultTextReqDto)
-                    .then(data => {
-                        this.resultText = data.text;
-                    });
-            } else {
-                this.resultText = '';
-            }
-            
-            let row = this.getSelectedRow();
-            if(row != null){
-                row.isTaskPlanTextRevised = 'F';
-                row.isTaskPlanTextRevised = 'F';
-                // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
-                // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
-            }
-        }
-
-        saveTaskPlans(hideLoadPanel, cleanup) {
-            // $log.info('saveTaskPlans');
-            // this.dateToString();
-            // this.fillMemoText();
-            // let request = {
-            //     businessUnit: this.userData.businessUnit,
-            //     masterBusinessUnit: this.userData.masterBusinessUnit
-            //     ncsn: this.ncRecord.ncsn,
-            //     loginId: this.userData.loginId,
-            //     escNotifyWfl: this.caDomainData.caTypes.escNotifyWfl,
-            //     caTaskPlans: this.caTaskPlanGridData,
-            //     letters: this.caDomainData.caTypes.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)
-            // }
-            // if(cleanup){
-            //     super.saveAndCleanup(request, cleanup);
-            // }else{
-            //     return this.caTaskPlanService.saveTaskPlans(request, hideLoadPanel)
-            //         .then(data => {
-            //             $log.info('Received: ', data);
-            //             let message = data.message;
-            //             if (message) {
-            //                 if (message.indexOf("exception") >= 0) {
-            //                     this.warningMessage = message;
-            //                 } else {
-            //                     this.warningMessage = this.vari[0][message];
-            //                 }
-            //                 angular.element('#warningMess').modal('show');
-            //             }else{
-            //                 this.caTaskPlanGridData = data.caTaskPlans;
-            //                 this.resetRevisionFlag();
-            //                 this.updateViews();
-            //             }
-            //     });
-            // }
-        }
+    }
 
     //     clickComplete() {
     //         let row = this.getSelectedRow();
@@ -294,69 +293,69 @@ class NcTaskPlanController extends NonconformanceController {
     //         this.saveTaskPlans();
     //     }
 
-    //     dateToString(){
-    //         /**Convert date object to string before saving */
-    //         for(var i=0; i< this.caTaskPlanGridData.length; i++){
-    //              /**Check if object is date type 
-    //               * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
-    //               * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
-    //              */
-    //             this.caTaskPlanGridData[i].dateExtended = this.caTaskPlanGridData[i].dateExtended instanceof Date? this.dateToFrmtDate(this.caTaskPlanGridData[i].dateExtended) : this.caTaskPlanGridData[i].dateExtended? this.dateToFrmtDate(new Date(this.caTaskPlanGridData[i].dateExtended)) : null;
-    //             this.caTaskPlanGridData[i].dateActionDue = this.caTaskPlanGridData[i].dateActionDue instanceof Date? this.dateToFrmtDate(this.caTaskPlanGridData[i].dateActionDue) : this.caTaskPlanGridData[i].dateActionDue? this.dateToFrmtDate(new Date(this.caTaskPlanGridData[i].dateActionDue)) : null;         
-    //         }
-    //     }
-
-        updateTaskPlanText() {
-            $log.info('updateTaskPlanText ');
-            let row = this.getSelectedRow();
-            if(row != null){
-                row.isTaskPlanTextRevised = 'T';
-                row.taskPlanText = this.taskPlanText;
-            }
-        }
-        
-        updateFollowupText() {
-            $log.info('updateFollowupText ');
-            let row = this.getSelectedRow();
-            if(row != null){
-                row.isResultTextRevised = 'T';
-                row.resultText = this.resultText;
+        dateToString(){
+            /**Convert date object to string before saving */
+            for(var i=0; i< this.ncTaskPlanGridData.length; i++){
+                 /**Check if object is date type 
+                  * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
+                  * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
+                 */
+                this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateExtended) : this.ncTaskPlanGridData[i].dateExtended? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
+                this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateActionDue) : this.ncTaskPlanGridData[i].dateActionDue? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;         
             }
         }
 
-    //     fillMemoText() {
-    //         let row = this.getSelectedRow();
-    //         if(row != null){ 
-    //             row.taskPlanText = this.taskPlanText;
-    //             row.followupText = this.followupText;
-    //         }
-    //     }
-
-        resetRevisionFlag() {
-            for(var i= 0; this.ncTaskPlanGridData && i<this.ncTaskPlanGridData.length; i++){
-                this.ncTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
-                this.ncTaskPlanGridData[i].isResultTextRevised = 'F';
-            }
+    updateTaskPlanText() {
+        $log.info('updateTaskPlanText ');
+        let row = this.getSelectedRow();
+        if(row != null){
+            row.isTaskPlanTextRevised = 'T';
+            row.taskPlanText = this.taskPlanText;
         }
+    }
+    
+    updateResultText() {
+        $log.info('updateResultText ');
+        let row = this.getSelectedRow();
+        if(row != null){
+            row.isResultTextRevised = 'T';
+            row.resultText = this.resultText;
+        }
+    }
 
-    //     saveCapaAttachments(attachmentGrp) {
-    //         let row = this.getSelectedRow();
-    //         if(row != null){ 
-    //             row.attachGrpTaskPlan = attachmentGrp;
-    //         }
-    //     }
+    fillMemoText() {
+        let row = this.getSelectedRow();
+        if(row != null){ 
+            row.taskPlanText = this.taskPlanText;
+            row.resultText = this.resultText;
+        }
+    }
 
-    //     saveFollowUpAttachments(attachmentGrp) {
-    //         let row = this.getSelectedRow();
-    //         if(row != null){ 
-    //             row.attachGrpFollowup = attachmentGrp;
-    //         }
-    //     }
+    resetRevisionFlag() {
+        for(var i= 0; this.ncTaskPlanGridData && i<this.ncTaskPlanGridData.length; i++){
+            this.ncTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
+            this.ncTaskPlanGridData[i].isResultTextRevised = 'F';
+        }
+    }
 
-    //     getSelectedRow() {
-    //         let rows = gridGetSelectedRowsDataAll(this.caTaskPlanGridContainer);
-    //         return rows[0];
-    //     }
+    saveTaskPlanAttachments(attachmentGrp) {
+        let row = this.getSelectedRow();
+        if(row != null){ 
+            row.attachGrpTaskPlan = attachmentGrp;
+        }
+    }
+
+    saveResultAttachments(attachmentGrp) {
+        let row = this.getSelectedRow();
+        if(row != null){ 
+            row.attachGrpResult = attachmentGrp;
+        }
+    }
+
+    getSelectedRow() {
+        let rows = gridGetSelectedRowsDataAll(this.ncTaskPlanGridContainer);
+        return rows[0];
+    }
 
     //     initDragging($gridElement, self) {
     //         $gridElement.find('.myRow').draggable({
@@ -400,13 +399,14 @@ class NcTaskPlanController extends NonconformanceController {
     //         });
     //     }
 
-        applyEditCapabilities() {
-            if(this.ncRecord.ncStatus === 'WCA'){
-                this.canCompleteReopen = false;
-                this.canAddResultsComments = false;
-                this.resultsAttachSettings.isViewOnly = true;
-            }
+    applyEditCapabilities() {
+        if(this.ncRecord.ncStatus === 'WCA'){
+            this.canCompleteReopen = false;
+            this.canAddResultsComments = false;
+            this.resultsAttachSettings.isViewOnly = true;
+            this.dispoTaskInsAttachSettings.isViewOnly = true;
         }
+    }
 
     //     deleteTasks() {
     //         let dataGrid = getGridInstance(this.caTaskPlanGridContainer);            
@@ -418,24 +418,24 @@ class NcTaskPlanController extends NonconformanceController {
     //         this.saveTaskPlans();
     //     }
 
-    //     insertTaskByCaCodes() {
-    //         $log.info('insertTask');
-    //         let dataGrid = getGridInstance(this.caCodesGridContainer);
-    //         let selectedRows = dataGrid.getSelectedRowsData(0);
-    //         angular.element('#CategoryCodeSelect').modal('hide');
-    //         let lastSequence = this.findLastSequenceNumber();
-    //         let row = this.getSelectedRow();
-    //         if(row) {
-    //             lastSequence = row.taskSequence;
-    //             let offset = selectedRows.length;
-    //             for (var dataIndex = 0; dataIndex < this.caTaskPlanGridData.length; dataIndex++) {
-    //                 if ((this.caTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
-    //                     this.caTaskPlanGridData[dataIndex].taskSequence += offset;
-    //                 }
-    //             }
-    //         }
-    //         this.insertTask(selectedRows, lastSequence);
-    //     }
+    insertTaskByNcTaskCodes() {
+        $log.info('insertTask');
+        let dataGrid = getGridInstance(this.ncTaskCodesGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        angular.element('#CategoryCodeSelect').modal('hide');
+        let lastSequence = this.findLastSequenceNumber();
+        let row = this.getSelectedRow();
+        if(row) {
+            lastSequence = row.taskSequence;
+            let offset = selectedRows.length;
+            for (let dataIndex = 0; dataIndex < this.ncTaskPlanGridData.length; dataIndex++) {
+                if ((this.ncTaskPlanGridData[dataIndex].taskSequence > lastSequence)) {
+                    this.ncTaskPlanGridData[dataIndex].taskSequence += offset;
+                }
+            }
+        }
+        this.insertTask(selectedRows, lastSequence);
+    }
 
     //     insertTasksUsingTemplate() {
     //         $log.info('insertTask');
@@ -444,81 +444,86 @@ class NcTaskPlanController extends NonconformanceController {
     //         this.insertTask(this.taskPlanTemplateLower, lastSequence);
     //     }
 
-    //     insertTask(selectedRows, lastSequence) {
-    //         if(!selectedRows){
-    //             return;
-    //         }
+    insertTask(selectedRows, lastSequence) {
+        if(!selectedRows){
+            return;
+        }
 
-    //         for(var i=0; i<selectedRows.length; i++) {
-    //             let taskObject = {
-    //                 "index": 0,
-    //                 "tpsn": 0,
-    //                 "parentTpsn": 0,
-    //                 "casn": this.caRecord.casn,
-    //                 "caLetter": this.currentLetter? this.currentLetter : 'A',
-    //                 "businessUnit": this.userData.businessUnit,
-    //                 "correctCode": selectedRows[i].correctCode,
-    //                 "correctLongDesc": selectedRows[i].correctLongDesc,
-    //                 "taskPlanMtsn": 0,
-    //                 "attachGrpTaskPlan": 0,
-    //                 "isTaskPlanTextRevised": "F",
-    //                 "assignTo": null,
-    //                 "daysRequired": 0,
-    //                 "dateActionDue": null,
-    //                 "dateExtended": null,
-    //                 "extendedBy": null,
-    //                 "dateVerified": null,
-    //                 "verifiedBy": null,
-    //                 "nextEscDate": null,
-    //                 "lastEscLoginid": null,
-    //                 "revision": 1,
-    //                 "whoModified": this.userData.loginId,
-    //                 "dateModified": null,
-    //                 "taskId": 1,
-    //                 "predecessorId": 0,
-    //                 "caLetterOrd": null,
-    //                 "followupMtsn": 0,
-    //                 "attachGrpFollowup": 0,
-    //                 "isResultTextRevised": "F",
-    //                 "escsn": 1,
-    //                 "taskSequence": ++lastSequence,
-    //                 "followupText": null,
-    //                 "taskPlanText": null
-    //             }
-    //             this.caTaskPlanGridData.push(taskObject);
-    //         }     
-    //         this.saveTaskPlans(true);
-    //     }
+        for(var i=0; i<selectedRows.length; i++) {
+            let taskObject = {
+                "index": 0,
+                "assignTo": null,
+                "attachGrpTaskPlan": 0,
+                "attachGrpResult": 0,
+                "businessUnit": this.userData.businessUnit,
+                "completedBy": null,
+                "dateActionDue": null,
+                "dateComplete":null,
+                "dateExtended": null,
+                "dateInspected": null,
+                "dateModified": null,
+                "escsn":null,
+                "extendedBy": null,
+                "inspectedBy": null,
+                "inspectComplete":"F",
+                "isResultTextRevised":"F",
+                "isTaskPlanTextRevised": "F",
+                "lastEscLoginid": null,
+                "lineNumber":0,
+                "ncsn":this.ncRecord.ncsn,
+                "ncLetter": this.currentLetter? this.currentLetter : 'A',
+                "ncLetterOrd":0,
+                "nextEscDate": null,
+                "parentTpsn":0,
+                "predecessorId": 0,
+                "resultMtsn": 0,
+                "revision": 1,
+                "skillLevel":null,
+                "taskCode": selectedRows[i].taskCode,
+                "taskComplete":"F",
+                "taskDesc":selectedRows[i].taskDesc,
+                "taskId": 1,
+                "taskPlanMtsn": 0,
+                "taskSequence": ++lastSequence,
+                "tpsn": 0,
+                "whoModified": this.userData.loginId,
+                "resultText": this.resultText,
+                "taskPlanText": this.taskPlanText
+            }
+            this.ncTaskPlanGridData.push(taskObject);
+        }     
+        this.saveTaskPlans(true);
+    }
 
-    //     openCorrectiveActionCodeGrid() {
-    //         this.caCodesGridConfig = this.getCaCodesGridConfig();
-    //         this.caCodesGridData = this.caDomainData.caCode;
-    //         angular.element('#CategoryCodeSelect').modal('show');
-    //     }
+    openNcTaskCodeGrid() {
+        this.ncTaskCodesGridConfig = this.getNcTaskCodesGridConfig();
+        this.ncTaskCodesGridData = this.ncDomainData.ncTaskCodeList;
+        angular.element('#NcTaskCodeSelect').modal('show');
+    }
 
-    //     getCaCodesGridConfig() {
-    //         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //         gridConfig['columns'] = this.caTaskPlanService.getCaCodesGridColumns(this.vari[0]);
-    //         gridConfig['onContentReady'] = (e) => {    
-    //             $log.info('onContentReady', e);    
-    //         }
-    //         gridConfig['selection'] = {
-    //             mode: "multiple"
-    //         }
-    //         return gridConfig;
-    //     }
+    getNcTaskCodesGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncTaskPlanService.getNcTaskCodesGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);    
+        }
+        gridConfig['selection'] = {
+            mode: "multiple"
+        }
+        return gridConfig;
+    }
 
-    //     findLastSequenceNumber() {
-    //         let sequences = [];
-    //         for(var i=0; i<this.caTaskPlanGridData.length; i++){
-    //             sequences.push(parseInt(this.caTaskPlanGridData[i].taskSequence));
-    //         }
-    //         if(sequences.length > 0){
-    //             return Math.max.apply(null, sequences);
-    //         }else{
-    //             return 0;
-    //         }
-    //     }
+    findLastSequenceNumber() {
+        let sequences = [];
+        for(var i=0; i<this.ncTaskPlanGridData.length; i++){
+            sequences.push(parseInt(this.ncTaskPlanGridData[i].taskSequence));
+        }
+        if(sequences.length > 0){
+            return Math.max.apply(null, sequences);
+        }else{
+            return 0;
+        }
+    }
 
     //     openTaskPlanTemplatesGrid() {
     //          this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();

@@ -33,7 +33,7 @@ import smSupplierRecovery from './smSupplierRecovery/smSupplierRecovery';
 //import smTaskPlan from './smTaskPlan/smTaskPlan';
 /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 /// import auditResult from './auditResult/auditResult';
-import supplierMasterDomain from './supplierMaster.domain';
+// import supplierMasterDomain from './supplierMaster.domain';
 import 'angular-ui-sortable';
 
 let supplierMaster = angular.module('app.suppliermaster', [
