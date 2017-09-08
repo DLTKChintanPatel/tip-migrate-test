@@ -1035,3 +1035,22 @@ PART_INFORMATION = Part Information
 NEW_QUERY = New Query
 CLEAR_FILTERS = Clear Filters
 APPLY = Apply
+
+#Letter Distribution
+
+END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
+QUALITY = Quality
+DELIVERY = Delivery
+OVERALL = Overall
+DESTINATION_GROUP = Destination Group
+RATING_MONTH = Rating Month
+LIMIT_RATING_PERIOD_TO = Limit Rating Period to Current Year
+INCLUDE_MONTHS_NO_SUPPLIER = Include months where there was no supplier activity
+USE_SUPPLIER_REPORT_SETUP = Use Supplier Report Setup Destination
+LETTER_SETUP_TYPE = Letter Setup Type
+INCLUDE_GRAPHIC_IMAGE = Include Graphic Image on Header
+REPORT_OPTION = Report Option
+SUPPLIER_LEVEL = Supplier Level
+SITE_CODE_LEVEL = Site Code Level
+SHOW_PRINTER_OPTIONS = Show Printer Options
+
