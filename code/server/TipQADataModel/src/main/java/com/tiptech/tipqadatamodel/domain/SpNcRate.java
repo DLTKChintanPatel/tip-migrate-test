@@ -1,0 +1,107 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE;
+import java.math.BigDecimal;
+import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/**
+ *
+ * @author mwi
+ */
+
+//Supplier Performance: Quality
+public class SpNcRate {
+    
+    final static Logger logger = LogManager.getLogger(SpNcRate.class);
+    
+    private BigDecimal totalPieces;
+    private BigDecimal totalLots;
+    private BigDecimal ncPcsEval;
+    private BigDecimal ncLotsEval;
+    private BigDecimal wtPcs;
+    private BigDecimal wtlots;
+    private BigDecimal trueRating;
+    private BigDecimal finalRating;
+    private SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity = SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE;
+
+    public BigDecimal getTotalPieces() {
+        return totalPieces;
+    }
+
+    public void setTotalPieces(BigDecimal totalPieces) {
+        this.totalPieces = totalPieces;
+    }
+
+    public BigDecimal getTotalLots() {
+        return totalLots;
+    }
+
+    public void setTotalLots(BigDecimal totalLots) {
+        this.totalLots = totalLots;
+    }
+
+    public BigDecimal getNcPcsEval() {
+        return ncPcsEval;
+    }
+
+    public void setNcPcsEval(BigDecimal ncPcsEval) {
+        this.ncPcsEval = ncPcsEval;
+    }
+
+    public BigDecimal getNcLotsEval() {
+        return ncLotsEval;
+    }
+
+    public void setNcLotsEval(BigDecimal ncLotsEval) {
+        this.ncLotsEval = ncLotsEval;
+    }
+
+    public BigDecimal getWtPcs() {
+        return wtPcs;
+    }
+
+    public void setWtPcs(BigDecimal wtPcs) {
+        this.wtPcs = wtPcs;
+    }
+
+    public BigDecimal getWtlots() {
+        return wtlots;
+    }
+
+    public void setWtlots(BigDecimal wtlots) {
+        this.wtlots = wtlots;
+    }
+
+    public BigDecimal getTrueRating() {
+        return trueRating;
+    }
+
+    public void setTrueRating(BigDecimal trueRating) {
+        this.trueRating = trueRating;
+    }
+
+    public BigDecimal getFinalRating() {
+        return finalRating;
+    }
+
+    public void setFinalRating(BigDecimal finalRating) {
+        this.finalRating = finalRating;
+    }
+
+    public SUPPLIER_PERFORMANCE_ACTIVITY_TYPE getActivity() {
+        return activity;
+    }
+
+    public void setActivity(SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity) {
+        this.activity = activity;
+    }
+    
+    
+}

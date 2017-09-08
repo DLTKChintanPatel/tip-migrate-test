@@ -71,7 +71,7 @@ public final class EnumTypes {
         RECEIVE,
         QUALITY,
         PO,
-        NONCONFORM,
+        ACTIVITY_NC, //used for NC Activity
         DORMANT
     }
             
