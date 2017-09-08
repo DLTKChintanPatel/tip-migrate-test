@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
 import supplierQuery from './supplierQuery/supplierQuery';
 
-
+import supplierMasterComponent from './supplierMaster.component';
 import supplierMasterDomain from './supplierMaster.domain';
 import smList from './smList/smList';
 import smGeneral from './smGeneral/smGeneral';

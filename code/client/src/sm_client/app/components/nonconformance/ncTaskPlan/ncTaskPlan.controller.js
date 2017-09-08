@@ -63,8 +63,33 @@ class NcTaskPlanController extends NonconformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        this.ncTaskPlanCodeAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.ncTaskTemplateCodeAttachSettings ={
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        }
         this.setupAttachBars(this.dispoTaskInsAttachSettings);
         this.setupAttachBars(this.resultsAttachSettings);
+        this.setupAttachBars(this.ncTaskPlanCodeAttachSettings);
+        this.setupAttachBars(this.ncTaskTemplateCodeAttachSettings);
     }
 
     getTaskPlanGridConfig(self){
@@ -195,10 +220,12 @@ class NcTaskPlanController extends NonconformanceController {
 
     updateViews() {
         let row = this.getSelectedRow();
-        this.updateMemoText(row);
-        this.dispoTaskInsAttachSettings.attachmentGrp =   row.attachGrpTaskPlan;
-        this.resultsAttachSettings.attachmentGrp =   row.attachGrpResult;
-        this.selectedRowIndex = gridGetRowIndexByKey(this.ncTaskPlanGridContainer, row); 
+        if(row){
+            this.updateMemoText(row);
+            this.dispoTaskInsAttachSettings.attachmentGrp =   row.attachGrpTaskPlan;
+            this.resultsAttachSettings.attachmentGrp =   row.attachGrpResult;
+            this.selectedRowIndex = gridGetRowIndexByKey(this.ncTaskPlanGridContainer, row); 
+        }
     }
 
     saveAndNavBack() {
@@ -254,7 +281,6 @@ class NcTaskPlanController extends NonconformanceController {
     saveTaskPlans(hideLoadPanel, cleanup) {
         $log.info('saveTaskPlans');
         this.dateToString();
-        this.fillMemoText();
         let request = {
             businessUnit: this.userData.businessUnit,
             ncsn: this.ncRecord.ncsn,
@@ -281,29 +307,30 @@ class NcTaskPlanController extends NonconformanceController {
                         this.ncTaskPlanGridData = data.ncTaskPlans;
                         this.resetRevisionFlag();
                         this.updateViews();
+                        this.fillMemoText();
                     }
             });
         }
     }
 
-    //     clickComplete() {
-    //         let row = this.getSelectedRow();
-    //         row.isTaskCompleting = !row.dateVerified? true : false;
-    //         row.isTaskReopening = row.dateVerified? true : false;
-    //         this.saveTaskPlans();
-    //     }
+    // clickComplete() {
+    //     let row = this.getSelectedRow();
+    //     row.isTaskCompleting = !row.dateVerified? true : false;
+    //     row.isTaskReopening = row.dateVerified? true : false;
+    //     this.saveTaskPlans();
+    // }
 
-        dateToString(){
-            /**Convert date object to string before saving */
-            for(var i=0; i< this.ncTaskPlanGridData.length; i++){
-                 /**Check if object is date type 
-                  * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
-                  * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
-                 */
-                this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateExtended) : this.ncTaskPlanGridData[i].dateExtended? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
-                this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateActionDue) : this.ncTaskPlanGridData[i].dateActionDue? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;         
-            }
+    dateToString(){
+        /**Convert date object to string before saving */
+        for(var i=0; i< this.ncTaskPlanGridData.length; i++){
+                /**Check if object is date type 
+                 * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
+                * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
+                */
+            this.ncTaskPlanGridData[i].dateExtended = this.ncTaskPlanGridData[i].dateExtended instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateExtended) : this.ncTaskPlanGridData[i].dateExtended? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateExtended)) : null;
+            this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateActionDue) : this.ncTaskPlanGridData[i].dateActionDue? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null;         
         }
+    }
 
     updateTaskPlanText() {
         $log.info('updateTaskPlanText ');
@@ -408,15 +435,15 @@ class NcTaskPlanController extends NonconformanceController {
         }
     }
 
-    //     deleteTasks() {
-    //         let dataGrid = getGridInstance(this.caTaskPlanGridContainer);            
-    //         let selectedRows = dataGrid.getSelectedRowsData(0);
-    //         for (var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
-    //             let selectedRowIndex = this.caTaskPlanGridData.indexOf(selectedRows[dataIndex]);
-    //             this.caTaskPlanGridData.splice(selectedRowIndex, 1);
-    //         }
-    //         this.saveTaskPlans();
-    //     }
+    deleteTasks() {
+        let dataGrid = getGridInstance(this.ncTaskPlanGridContainer);            
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        for (var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
+            let selectedRowIndex = this.ncTaskPlanGridData.indexOf(selectedRows[dataIndex]);
+            this.ncTaskPlanGridData.splice(selectedRowIndex, 1);
+        }
+        this.saveTaskPlans(true);
+    }
 
     insertTaskByNcTaskCodes() {
         $log.info('insertTask');
@@ -437,12 +464,12 @@ class NcTaskPlanController extends NonconformanceController {
         this.insertTask(selectedRows, lastSequence);
     }
 
-    //     insertTasksUsingTemplate() {
-    //         $log.info('insertTask');
-    //         angular.element('#TaskPlanTemplateSelect').modal('hide');
-    //         let lastSequence = this.findLastSequenceNumber();
-    //         this.insertTask(this.taskPlanTemplateLower, lastSequence);
-    //     }
+    insertTasksUsingTemplate() {
+        $log.info('insertTask Template');
+        angular.element('#taskPlanTemplateSelect').modal('hide');
+        let lastSequence = this.findLastSequenceNumber();
+        this.insertTask(this.taskPlanTemplateLower, lastSequence);
+    }
 
     insertTask(selectedRows, lastSequence) {
         if(!selectedRows){
@@ -453,7 +480,7 @@ class NcTaskPlanController extends NonconformanceController {
             let taskObject = {
                 "index": 0,
                 "assignTo": null,
-                "attachGrpTaskPlan": 0,
+                "attachGrpTaskPlan": selectedRows[i].attachGrpTaskPlan,
                 "attachGrpResult": 0,
                 "businessUnit": this.userData.businessUnit,
                 "completedBy": null,
@@ -483,12 +510,12 @@ class NcTaskPlanController extends NonconformanceController {
                 "taskComplete":"F",
                 "taskDesc":selectedRows[i].taskDesc,
                 "taskId": 1,
-                "taskPlanMtsn": 0,
+                "taskPlanMtsn": selectedRows[i].taskPlanMtsn,
                 "taskSequence": ++lastSequence,
                 "tpsn": 0,
                 "whoModified": this.userData.loginId,
-                "resultText": this.resultText,
-                "taskPlanText": this.taskPlanText
+                "resultText": '',
+                "taskPlanText": selectedRows[i].ncTaskCodeText
             }
             this.ncTaskPlanGridData.push(taskObject);
         }     
@@ -505,12 +532,53 @@ class NcTaskPlanController extends NonconformanceController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncTaskPlanService.getNcTaskCodesGridColumns(this.vari[0]);
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);    
+            $log.info('onContentReady getNcTaskCodesGridConfig', e);    
+            let dataGrid = getGridInstance(this.ncTaskCodesGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                let ncTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
+                $log.info('onContentRead getNcTaskCodesGridConfig', ncTaskCodeRowData);
+                this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan
+            }
+            
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            let ncTaskCodeRowData = e.data;
+            this.ncTaskPlanCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan
         }
         gridConfig['selection'] = {
             mode: "multiple"
         }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            this.loadNcTaskCodeMemoText(e);
+        }
         return gridConfig;
+    }
+
+    loadNcTaskCodeMemoText(e){
+        var self = this;
+        e.currentSelectedRowKeys.forEach(function(rowData, i){
+            let ncTaskCodeTextReqDto = {
+                moduleType: "NC",
+                rStatus: "A",
+                mtsn: rowData.taskPlanMtsn,
+                businessUnit: rowData.businessUnit
+            };
+            if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
+                self.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto)
+                    .then(data => {
+                        rowData.ncTaskCodeText = data.text;
+                        self.ncTaskCodeText = data.text;
+                    });
+            } else {
+                self.ncTaskCodeText = '';
+                rowData.ncTaskCodeText = '';
+            }
+        })
+       
     }
 
     findLastSequenceNumber() {
@@ -525,47 +593,98 @@ class NcTaskPlanController extends NonconformanceController {
         }
     }
 
-    //     openTaskPlanTemplatesGrid() {
-    //          this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-    //          this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
-    //          let request = {
-    //              caType: this.caRecord.caType,
-    //              businessUnit: this.userData.businessUnit
-    //          }
-    //          this.taskPlanTemplates = this.caTaskPlanService.getTaskPlanTemplate(request)
-    //             .then(data => {
-    //                 $log.info('Received: ', data);
-    //                 if (data.message) {
-    //                     this.$state.go('error', { data: data.message });                    
-    //                 }else{
-    //                     this.taskPlanTemplates = data.taskPlanTemplates;
-    //                 }
-    //             });
-    //         angular.element('#TaskPlanTemplateSelect').modal('show');
-    //     }
+    openTaskPlanTemplatesGrid() {
+        this.taskPlanTemplates = [];
+        this.taskPlanTemplateLower = [];
+        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+        let request = {
+            ncType: this.ncRecord.ncType,
+            businessUnit: this.userData.businessUnit
+        }
+        this.taskPlanTemplates = this.ncTaskPlanService.getTaskPlanTemplate(request)
+        .then(data => {
+            $log.info('Received: taskPlanTemplates', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }else{
+                this.taskPlanTemplates = data.taskPlanTemplates;
+            }
+        });
+        angular.element('#taskPlanTemplateSelect').modal('show');
+    }
 
-    //     getTaskPlanTemplateUpperGridConfig() {
-    //         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //         gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
-    //         gridConfig['onRowClick'] = (e) => {
-    //             $log.info('onRowClick', e);
-    //             let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
-    //             this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
-    //         }
-    //         gridConfig['paging'] = {
-    //             pageSize: 5
-    //         }
-    //         return gridConfig;
-    //     }
+    getTaskPlanTemplateUpperGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
+            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+        }
+        gridConfig['paging'] = {
+            pageSize: 5
+        }
+        return gridConfig;
+    }
 
-    //     getTaskPlanTemplateLowerGridConfig() {
-    //         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //         gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
-    //         gridConfig['paging'] = {
-    //             pageSize: 5
-    //         }
-    //         return gridConfig;
-    //     }
+    getTaskPlanTemplateLowerGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
+        gridConfig['paging'] = {
+            pageSize: 5
+        }
+
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady Template', e);    
+            let dataGrid = getGridInstance(this.taskPlanTemplateLowerGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                let ncTaskCodeRowData = e.component.getSelectedRowsData(0)[0];
+                $log.info('onContentRead Template', ncTaskCodeRowData);
+                if(ncTaskCodeRowData){
+                    this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan
+                }
+            }
+            
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            let ncTaskCodeRowData = e.data;
+            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged Template', e);
+            this.loadNcTaskTemplateCodeMemoText(e);
+        }
+
+
+        return gridConfig;
+    }
+
+    loadNcTaskTemplateCodeMemoText(e){
+        var self = this;
+        e.currentSelectedRowKeys.forEach(function(rowData, i){
+            let ncTaskTemplateCodeTextReqDto = {
+                moduleType: "NC",
+                rStatus: "A",
+                mtsn: rowData.taskPlanMtsn,
+                businessUnit: self.userData.businessUnit
+            };
+            if (ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0) {
+                self.ncTaskPlanService.getMemoText(ncTaskTemplateCodeTextReqDto)
+                    .then(data => {
+                        rowData.ncTaskCodeText = data.text;
+                        self.ncTaskTemplateCodeText = data.text;
+                    });
+            } else {
+                self.ncTaskTemplateCodeText = '';
+                rowData.ncTaskCodeText = '';
+            }
+        })
+       
+    }
 
     //     cleanup(eventType) {  
     //         $log.info("cleanup eventType =" + eventType);

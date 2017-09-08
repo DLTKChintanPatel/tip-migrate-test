@@ -22,9 +22,9 @@ class ncTaskPlanService {
         return this.dataService.nonconformanceTaskLoad(request).then(result => result.data);
     }
 
-    // getTaskPlanTemplate(request) {
-    //     return this.dataService.getCaTaskPlanTemplate(request).then(result => result.data);
-    // }
+    getTaskPlanTemplate(request) {
+        return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
+    }
 
     getTaskPlanGridColumns(lang, self){
          let columns = [
@@ -185,52 +185,62 @@ class ncTaskPlanService {
         return columns;
     }
 
-    // getTaskPlanGridTemplateUpperColumns(lang){
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'taskPlanTemplateUpper.templateName',
-    //             caption: lang.TASK_PLAN_TEMPLATE_NAME
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'taskPlanTemplateUpper.templateDesc',
-    //             caption: lang.TASK_PLAN_DESCRIPTION
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'taskPlanTemplateUpper.businessUnit',
-    //             caption: lang.BUSINESS_UNIT
-    //         } 
-    //     ];
-    //     return columns;
-    // }
+    getTaskPlanGridTemplateUpperColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateName',
+                caption: lang.TASK_PLAN_TEMPLATE_NAME
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateDesc',
+                caption: lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
 
-    // getTaskPlanGridTemplateLowerColumns(lang){
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'correctCode',
-    //             caption: lang.CORRECTIVE_ACTION_CODE
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'correctLongDesc',
-    //             caption: lang.CORRECTIVE_ACTION_CODE_DESC
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'taskSequence',
-    //             caption: lang.TASK_SEQUENCE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang.BUSINESS_UNIT
-    //         } 
-    //     ];
-    //     return columns;
-    // }
+    getTaskPlanGridTemplateLowerColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
 
     static factory(dataService) {
         return new ncTaskPlanService(dataService);

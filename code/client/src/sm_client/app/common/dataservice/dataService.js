@@ -1228,6 +1228,10 @@ class DataService {
         }
     }
 
+    getNcTaskPlanTemplate(params){
+        return this.doPut('nc/getNcTaskPlanTemplate', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

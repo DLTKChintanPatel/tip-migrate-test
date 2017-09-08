@@ -57,7 +57,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">Please Select one or multiple Corrective Action Code</h5>
+                <h5 class="modal-title text-center">Please Select one or multiple Nonconformance Task Plan Code</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -65,6 +65,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tipgrid gridcontainer="vm.ncTaskCodesGridContainer" gridconfig="vm.ncTaskCodesGridConfig" results="vm.ncTaskCodesGridData"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <textarea id="" class="form-control" rows="6" ng-model="vm.ncTaskCodeText" readonly ></textarea>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskPlanCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -78,7 +82,7 @@
     </div>
 </div> 
 <!-- Task plan templates model -->
-<div class="modal" id="TaskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -93,6 +97,10 @@
                             </div>
                             <div class="col-sm-12">
                                 <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">   
+                                <textarea id="" class="form-control" rows="6" ng-model="vm.ncTaskTemplateCodeText" readonly ></textarea>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>
                     </div>
