@@ -22,7 +22,7 @@ class ComponentController {
         this.leavingState;
         this.goingToState;
         this.stateTransitionList = ["app.ipinspection.ipinspectiondetail","app.nonconformance.nccreate","app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan","app.traceableconfiguration.tcdetail"];
-        this.stateToList = ["app.wolist", "app.auditprocessing", "app.nonconformance.nclist","app.auditprocess.auditlist","app.ipinspection.ipinspectionlist","app.wostatus","app.processmonthlyresults"];
+        this.stateToList = ["app.wolist", "app.auditprocessing", "app.nonconformance.nclist","app.auditprocess.auditlist","app.ipinspection.ipinspectionlist","app.wostatus","app.processmonthlyresults","app.suppliermaster.supplierquery"];
 
         
 
@@ -318,7 +318,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }   
 
@@ -346,10 +346,13 @@ class ComponentController {
                     element.attachmentSaveEvent = (attachmentGrp) => {this[element.attachmentSaveEventName](attachmentGrp)};
                 }
                 if (element.ngChangeEventName) {
-                    element.ngChangeEvent = () => {this[element.ngChangeEventName]()};
+                    element.ngChangeEvent = (bindValue,id) => {this[element.ngChangeEventName](bindValue,id)};
                 }
                 if (element.ngBlurEventName) {
                     element.ngBlurEvent = () => {this[element.ngBlurEventName]()};
+                }
+                if (element.ngClickEventName) {
+                    element.ngClickEvent = (id) => {this[element.ngClickEventName](id)};
                 }
             });
         }

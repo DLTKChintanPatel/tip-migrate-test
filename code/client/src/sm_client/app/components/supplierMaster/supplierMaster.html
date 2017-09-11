@@ -1,0 +1,36 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.suppliermaster.query">{{vm.vari[0].SUPPLIER_MASTER}}</a>
+        </li>
+    </ul>
+</div>
+
+<h3 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].SUPPLIER}}
+    <span id="headerSupplierMaster" class="blue-text"></span>
+    <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
+    <div class="header-menu detail-wrapper collapse">
+    </div>
+</h3>
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="supplierQuery" role="presentation"  ui-sref-active="active">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].Query}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.supplierquery"
+                aria-controls="tab_disposition" role="tab">
+                    <!-- {{vm.vari[0].Query}} -->Query
+                </a>
+        </li>
+        <li id="supplierGeneral" role="presentation"  ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].General}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.suppliergeneral"
+                aria-controls="tab_disposition" role="tab">
+                    <!-- {{vm.vari[0].General}} -->General
+                </a>
+        </li>
+        
+    </ul>
+    <ui-view></ui-view>
+</div>

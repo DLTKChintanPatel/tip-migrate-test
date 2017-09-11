@@ -11,6 +11,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
+
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -28,7 +29,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        this.sortableOptionsCADrawer = {
+        this.sortableOptionsAdminDrawer = {
             connectWith: '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
@@ -64,14 +65,23 @@ class CaIdentificationController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-    }
-    // loadUILayout() {
 
-    //     this.defaultUiFields();
-    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-    //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
-    // }
+        //Disable drag and drop when accessType is 'N' or 'V'
+        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsCriticalView = {
+                disabled : true
+            }
+            this.sortableOptionsQuantityView = {
+                disabled : true
+            }
+            this.sortableOptionsStandardView = {
+                disabled : true
+            }
+        }
+    }
 
     assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
@@ -371,6 +381,9 @@ class CaIdentificationController extends CorrectiveActionController {
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
         this.caRecord = this.caIdentificationData.caResults? this.caIdentificationData.caResults : this.caRecord;
+        if(!this.caIdentificationData.caResults){
+            this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
+        } 
         this.loadUILayout();
     }
 
@@ -421,9 +434,10 @@ class CaIdentificationController extends CorrectiveActionController {
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
 
-    saveData() {
+    saveData(cleanup) {
         if(this.validateRequiredField()){
             this.caRecord.caSupplier = this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier;
+            this.caRecord.siteCode = this.caRecord.casn? this.caRecord.siteCode : this.userData.restrictSupplierSite;
             this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
             this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
             this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
@@ -439,7 +453,12 @@ class CaIdentificationController extends CorrectiveActionController {
             coRecordParams.loginId = this.userData.loginId;
             coRecordParams.isCaCreating = coRecordParams.casn? false : true;
             coRecordParams.isCaUpdating = coRecordParams.isCaCreating? false : true;
-            this.caIdentificationService.saveCaIdentification(coRecordParams)
+            if(cleanup){
+                if(!coRecordParams.isCaCreating){
+                    super.saveAndCleanup(coRecordParams, cleanup);                    
+                }
+            }else{
+                this.caIdentificationService.saveCaIdentification(coRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
                     let message = data.message;
@@ -452,11 +471,20 @@ class CaIdentificationController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                        super.setHeaderInfo(this.caRecord);
+                        this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                        this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                        this.caIdentificationData.caCode = data.caCode;
+                        this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                        this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                        this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                        this.caIdentificationData.caCategories = data.caCategories;
                         this.eraseRedBorders();
                         this.updateViews();
                         // this.domain.setCAList(this.caListGridData);
                     }
                 });
+            }
         }else{
             this.drawRedBorders();
         }
@@ -472,6 +500,21 @@ class CaIdentificationController extends CorrectiveActionController {
         this.isCaViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
+        if(this.caIdentificationData.message){
+            this.warningMessage = this.caIdentificationData.message;
+            angular.element('#warningMess').modal('show');  
+        }
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsDiscrepancy336){
+            this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
+            this.setScreenViewOnly();
+        }
     }
 
     /**Validate required fields */
@@ -566,10 +609,11 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.caRecord){
-                if(this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW'){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 
             }
+            this.applyMenuItemAccess();
             this.drawAsterisks();
             this.updateViews();
         });
@@ -625,7 +669,7 @@ class CaIdentificationController extends CorrectiveActionController {
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
             businessUnit: this.userData.businessUnit,   
-            loginid: this.userData.loginId
+            loginId: this.userData.loginId
         }
         this.processCa(params).then(data => {
                 let message = data.message;
@@ -643,6 +687,25 @@ class CaIdentificationController extends CorrectiveActionController {
                 }    
         }); 
     }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                super.unlockCa(this.caRecord.casn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            super.cleanup();
+            this.saveData(true);
+        }
+        return doLogout;
+    }  
 
 }
 

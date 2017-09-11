@@ -2,7 +2,33 @@
     <!--inspection status -->
     <div ng-hide="vm.upper">
         <div class="row">
-            <div class="col-sm-12">
+            <div ng-hide="vm.upper">
+                <!--radio button filters-->
+                    <div class="col-sm-3">
+                        <form class="criteriaFilterRow padLeft">
+                            <div style="margin-top: 5px">Criteria Filter:&nbsp
+                                <label class="radio-inline" style="margin-top: -5px">
+                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete"> Incomplete
+                    </label>
+                                <label class="radio-inline" style="margin-top: -5px">
+                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(false)" id="All" checked="checked" value="All"> All
+                    </label>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-3">
+                        <form class="criteriaFilterRow form-inline padLeft">
+                            <div>
+                                Pass:
+                                <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty">
+                                &nbsp Fail:
+                                <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty">
+                                <!--<button class="btn btn-default btn-sm" type="button" style="margin-left: 25px" ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class="glyphicon glyphicon-arrow-up"></span></button>-->
+                            </div>
+                        </form>
+                    </div>
+            </div>
+            <div class="col-sm-6">
                 <div class="dropdown pull-right">
                     <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn">
                         {{vm.ipInspection.inspStatus}}
@@ -14,25 +40,29 @@
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_InspectionStatus">Inspection Status</label>
                                     <div class="col-sm-6">
-                                        <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.ipInspection.inspStatus" readonly>
+                                        <input class="form-control" type="text" id="ISDropDown_InspectionStatus" placeholder="Inspection Status" ng-model="vm.ipInspection.inspStatus"
+                                            readonly>
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_OpenQuantity">Open Qty</label>
                                     <div class="col-sm-6">
-                                        <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.ipInspection.openQty" readonly>
+                                        <input class="form-control" type="text" id="ISDropDown_OpenQuantity" placeholder="Open Qty" ng-model="vm.ipInspection.openQty"
+                                            readonly>
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_AcceptQuantity">Accept Qty</label>
                                     <div class="col-sm-6">
-                                        <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.ipInspection.qtyAccepted" readonly>
+                                        <input class="form-control" type="text" id="ISDropDown_AcceptQuantity" placeholder="Accept Qty" ng-model="vm.ipInspection.qtyAccepted"
+                                            readonly>
                                     </div>
                                 </div>
                                 <div class="form-group form-group-sm">
                                     <label class="col-sm-6 control-label" for="ISDropDown_NCRQuantity">NCR Qty</label>
                                     <div class="col-sm-6">
-                                        <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.ipInspection.qtyMrb" readonly>
+                                        <input class="form-control" type="text" id="ISDropDown_NCRQuantity" placeholder="NCR Qty" ng-model="vm.ipInspection.qtyMrb"
+                                            readonly>
                                     </div>
                                 </div>
                             </form>
@@ -41,8 +71,8 @@
                 </div>
                 <h5 class="pull-right">Inspection Status</h5>
             </div>
-        </div>     
-        
+        </div>
+
         <!--image and text boxes-->
         <div class="row">
             <!-- left column-->
@@ -63,109 +93,85 @@
                     </div>
                 </div>
                 <div class="row">
-                            <div class="col-sm-12" id="resultInstructionsContainer">
-                                <textarea id="instructionMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
-                                    ng-disabled="vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
-                                    ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
-                            </div>
-                        </div>
+                    <div class="col-sm-12" id="resultInstructionsContainer">
+                        <textarea id="instructionMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
+                            ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
+                            ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
+                            ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
+                        <!--<attachmentbar settings="" save-parent=""></attachmentbar>-->
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
-                        <span >Result Remarks</span>
+                        <span>Result Remarks</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-9">
                         <div class="row">
                             <div class="col-sm-12" id="resultRemarksContainer">
-                                <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks" ng-class="{'required-field': vm.validations.resultRemarks.required}" 
-                                    ng-disabled="vm.recordIsViewOnly" ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
+                                <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.resultRemarks"
+                                    ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly"
+                                    ng-change="vm.resultsRemarksChanged()" ng-readonly="vm.currentRowIsReadOnly || vm.suppressCriteria"
                                     ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 zeroRightPadding">
-                                <attachmentbar  style="width:361px" settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"></attachmentbar>
-                            </div>           
+                                <!--<attachmentbar style="width:361px" settings="" save-parent=""
+                                    ng-disabled=""></attachmentbar>-->
+                            </div>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <div class="row text-right">
                             <div class="col-sm-12">
-                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#standardRemark" style="width:87px" 
-                                    ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Std Remark</button>
+                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#standardRemark" style="width:87px" ng-click="vm.setupFirstRowHighlightClick()"
+                                    ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Std Remark</button>
                             </div>
                         </div>
                         <div class="row text-right">
                             <div class="col-sm-12">
-                                <button class="btn btn-default btn-sm" style="margin-top:2px; margin-bottom:2px;width:87px" 
-                                    ng-click="vm.createTimeStamp()" ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Timestamp</button>
+                                <button class="btn btn-default btn-sm" style="margin-top:2px; margin-bottom:2px;width:87px" ng-click="vm.createTimeStamp()"
+                                    ng-disabled="vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria"> Timestamp</button>
                             </div>
                         </div>
                         <div class="row text-right">
-                            <div class="col-sm-12">    
-                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#ipRecordTools" style="width:87px" 
-                                ng-click="vm.ipRecordToolsClick()" ng-disabled="vm.currentRowIsReadOnly" ng-hide="vm.isRecordToolsHidden">RecordTools</button>
+                            <div class="col-sm-12">
+                                <button class="btn btn-default btn-sm" data-toggle="modal" data-target="#ipRecordTools" style="width:87px" ng-click="vm.ipRecordToolsClick()"
+                                    ng-disabled="vm.currentRowIsReadOnly" ng-hide="vm.isRecordToolsHidden">RecordTools</button>
                             </div>
-                        </div>    
-                    </div>                    
-                </div> 
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-     <!--grid container-->
+    <!--grid container-->
     <div class="row">
         <div class="col-sm-12">
             <!--<div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>-->
-            <tipgrid gridcontainer="vm.sourceResultsGridContainer" gridconfig="vm.sourceResultsGridConfig" results="" gridcanedit="vm.sourceResultsgridCanEdit"></tipgrid>
+            <tipgrid gridcontainer="vm.sourceResultsGridContainer" gridconfig="vm.sourceResultsGridConfig" results="vm.siCritGridData" gridcanedit="vm.sourceResultsgridCanEdit"></tipgrid>
         </div>
     </div>
-    <div ng-hide="vm.upper">        
-        <!--radio button filters-->
-        <div class="row">
-        <div class="col-sm-3">  
-            <form class="criteriaFilterRow padLeft">
-                <div style="margin-top: 5px">Criteria Filter:&nbsp
-                    <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete"> Incomplete
-                    </label>
-                    <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(false)" id="All" checked="checked" value="All"> All
-                    </label>
-                </div>
-            </form>
-        </div>
-        <div class="col-sm-3">
-            <form class="criteriaFilterRow form-inline padLeft">
-                <div>Pass:
-                    <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" ng-model="vm.changedRow.passQty">
-                    &nbsp Fail:                            
-                    <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" ng-model="vm.changedRow.failQty">
-                    <button class="btn btn-default btn-sm" type="button" style="margin-left: 25px"  ng-click="vm.upper=true; vm.setGridSize(vm.upper)"><span class="glyphicon glyphicon-arrow-up"></span></button> 
-                </div>
-            </form>
-        </div>
-    </div>
-   </div>  
-     <div class="row" ng-show="vm.upper">
+    <div class="row" ng-show="vm.upper">
         <div class="col-sm-12">
             <button class="btn btn-default btn-sm" type="button" style="margin-top: 2px;margin-left: 406px" ng-click="vm.upper=false; vm.setGridSize(vm.upper)"><span class="glyphicon glyphicon-arrow-down"></span></button>
         </div>
-    </div>   
-     <div class="fixed-footer-button">
-           <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].SAVE}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
-            </div>   
-        </div>            
+    </div>
+    <div class="fixed-footer-button">
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].SAVE}}</button>
+        </div>
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+        </div>
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
+        </div>
+    </div>
 </div>

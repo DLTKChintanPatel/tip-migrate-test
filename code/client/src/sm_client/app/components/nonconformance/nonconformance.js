@@ -9,9 +9,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import ncList from './ncList/ncList';
 import ncIdentification from './ncIdentification/ncIdentification';
-// import caCauseCorrectiveAction from './caCauseCorrectiveAction/caCauseCorrectiveAction';
+import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
 // import caClosure from './caClosure/caClosure';
 import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
+import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
+import ncDisposition from './ncDisposition/ncDisposition';
 // import caFollowUp from './caFollowUp/caFollowUp';
 /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 /// import auditResult from './auditResult/auditResult';
@@ -24,7 +26,9 @@ let nonconformance = angular.module('app.nonconformance', [
      ncList.name,
      ncIdentification.name,
      ncDiscrepancy.name,
-    //  caCauseCorrectiveAction.name,
+     ncCauseCorrectiveAction.name,
+     ncTaskPlan.name,
+     ncDisposition.name
     //  caClosure.name,
     //  caDiscrepancy.name,
     //  caFollowUp.name
@@ -40,6 +44,5 @@ let nonconformance = angular.module('app.nonconformance', [
             });
     })
 .directive('nonconformance', nonconformanceComponent)
-// .factory('auditProcessService', auditProcessService.factory)
 .factory('nonconformancedomain', nonconformanceDomain.factory);
 export default nonconformance;

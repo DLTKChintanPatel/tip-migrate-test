@@ -9,6 +9,9 @@ import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
 import './sourceInspection/sourceInspection'
 import './processMonthlyResults/processMonthlyResults'
+import './supplierMaster/supplierMaster'
+import './supplierMaster/supplierMaster'
+import './supplierManagement/supplierManagement'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -23,7 +26,10 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.sourceinspection',
     'app.processmonthlyresults',
+    'app.suppliermaster',
+    'app.suppliermanagement',
     'ui.bootstrap',
+    'app.suppliermaster',
     error.name
     ])
     .filter('startFrom', function () {

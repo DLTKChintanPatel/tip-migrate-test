@@ -9,6 +9,7 @@ class caListService {
     getCAListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
+            loginId: userData.loginId,
             supplier: userData.restrictSupplier,
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups
@@ -32,7 +33,9 @@ class caListService {
             businessUnit: userData.businessUnit,
             casn: data.casn,
             typeRev: data.typeRev,
-            caType : data.caType
+            caType : data.caType,
+            loginId: userData.loginId,
+            isCaViewOnly: data.isCaViewOnly
         }
         return this.dataService.getCaRecord(request).then(result => result.data);
     }

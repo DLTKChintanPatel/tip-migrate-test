@@ -117,7 +117,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
         }
 		//Disable drag and drop when accessType is 'N' or 'V'
-        if(!this.userData.menuAccessMap.AMfrmAmType || this.userData.menuAccessMap.AMfrmAmType.accessType == 'V'){
+        if(!this.userData.menuAccessMap.AMfrmAmType472 || this.userData.menuAccessMap.AMfrmAmType472.accessType == 'V'){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
