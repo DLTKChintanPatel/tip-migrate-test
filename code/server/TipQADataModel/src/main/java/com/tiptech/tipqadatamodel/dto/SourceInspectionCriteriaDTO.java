@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -20,6 +24,8 @@ public class SourceInspectionCriteriaDTO {
     private String critDesc;
     private BigDecimal aql;
     private String measurementReq;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date critDate;
     private String whoModified;
     private BigDecimal specMin;
@@ -43,6 +49,8 @@ public class SourceInspectionCriteriaDTO {
     private long attachmentGrp;
     private String businessUnit;
     private String approvedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateApproved;
     private String critStatus;
     private String accountability;
@@ -78,11 +86,17 @@ public class SourceInspectionCriteriaDTO {
     private Long frequency;
     private String quantityType;
     private BigDecimal quantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateExpires;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateNextLoad;
     private BigDecimal quantityCount;
     private String componentPartNumber;
     private String hostMrpType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date hostLastImportDate;
     private String siteCode;
     private String customerNumber;

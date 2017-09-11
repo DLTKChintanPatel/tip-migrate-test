@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -17,6 +21,8 @@ public class RiCommCrit  implements java.io.Serializable {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -40,6 +46,8 @@ public class RiCommCrit  implements java.io.Serializable {
      private long attachmentGrp;
      private String businessUnit;
      private String approvedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private String accountability;

@@ -27,7 +27,16 @@ public class SiInitiateResponseDTO extends BaseDTO{
      private List<RiCommCrit> riCommCrit;
      private List<RiCriteria> riCriteria;
      private List<SourceInspectionCriteriaDTO> siCriteriaDTO;
+     private List<SerialDTO> serialList;
 
+    public List<SerialDTO> getSerialList() {
+        return serialList;
+    }
+
+    public void setSerialList(List<SerialDTO> serialList) {
+        this.serialList = serialList;
+    }
+ 
     public RiRecord getRiRecord() {
         return riRecord;
     }
