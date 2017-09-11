@@ -24,13 +24,19 @@ public class SrVendorRateQm implements java.io.Serializable {
     private BigDecimal ncOverall;
     private BigDecimal poOverall;
     private BigDecimal qmiOverall;
-    private BigDecimal dpmoOverall;
-    private BigDecimal dpmoPercent;
+    private BigDecimal dpmo;
+    private BigDecimal yieldPercent;
     private BigDecimal delivery1Month;
     private BigDecimal delivery3Month;
     private BigDecimal delivery6Month;
     private BigDecimal delivery12Month;
     private long rateFk;
+    private BigDecimal ncOverallLots;
+    private BigDecimal ncOverallPieces;
+    private BigDecimal totalDefectQty;
+    private BigDecimal totalOpportunityCount;
+    private BigDecimal totalReceivingQty;
+    private BigDecimal ncOverallFinal;
 
     public String getRatingType() {
         return ratingType;
@@ -120,21 +126,21 @@ public class SrVendorRateQm implements java.io.Serializable {
         this.qmiOverall = qmiOverall;
     }
 
-    public BigDecimal getDpmoOverall() {
-        return dpmoOverall;
+    public BigDecimal getDpmo() {
+        return dpmo;
     }
 
-    public void setDpmoOverall(BigDecimal dpmoOverall) {
-        this.dpmoOverall = dpmoOverall;
+    public void setDpmo(BigDecimal dpmo) {
+        this.dpmo = dpmo;
     }
 
 
-    public BigDecimal getDpmoPercent() {
-        return dpmoPercent;
+    public BigDecimal getYieldPercent() {
+        return yieldPercent;
     }
 
-    public void setDpmoPercent(BigDecimal dpmoPercent) {
-        this.dpmoPercent = dpmoPercent;
+    public void setYieldPercent(BigDecimal yieldPercent) {
+        this.yieldPercent = yieldPercent;
     }
 
     public BigDecimal getDelivery1Month() {
@@ -177,6 +183,52 @@ public class SrVendorRateQm implements java.io.Serializable {
         this.rateFk = rateFk;
     }
 
+    public BigDecimal getNcOverallLots() {
+        return ncOverallLots;
+    }
 
+    public void setNcOverallLots(BigDecimal ncOverallLots) {
+        this.ncOverallLots = ncOverallLots;
+    }
+
+    public BigDecimal getNcOverallPieces() {
+        return ncOverallPieces;
+    }
+
+    public void setNcOverallPieces(BigDecimal ncOverallPieces) {
+        this.ncOverallPieces = ncOverallPieces;
+    }
+
+    public BigDecimal getTotalDefectQty() {
+        return totalDefectQty;
+    }
+
+    public void setTotalDefectQty(BigDecimal totalDefectQty) {
+        this.totalDefectQty = totalDefectQty;
+    }
+
+    public BigDecimal getTotalOpportunityCount() {
+        return totalOpportunityCount;
+    }
+
+    public void setTotalOpportunityCount(BigDecimal totalOpportunityCount) {
+        this.totalOpportunityCount = totalOpportunityCount;
+    }
+
+    public BigDecimal getTotalReceivingQty() {
+        return totalReceivingQty;
+    }
+
+    public void setTotalReceivingQty(BigDecimal totalReceivingQty) {
+        this.totalReceivingQty = totalReceivingQty;
+    }
+
+    public BigDecimal getNcOverallFinal() {
+        return ncOverallFinal;
+    }
+
+    public void setNcOverallFinal(BigDecimal ncOverallFinal) {
+        this.ncOverallFinal = ncOverallFinal;
+    }
 
 }

@@ -2,6 +2,11 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanTemplatesDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
@@ -10,6 +15,7 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceTaskService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -92,6 +98,36 @@ public class NonconformanceTaskController {
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }          
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveNcTaskPlans", method = RequestMethod.PUT)
+    public NcTaskPlanListDTO saveNcTaskPlans(@RequestBody NcTaskPlanUpdateDTO request){
+        NcTaskPlanListDTO response = null;
+        try{
+             response = nonconformanceTaskService.insertOrUpdateNcTaskPlan(request);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTaskPlanListDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/nc/getNcTaskPlanTemplate", method = RequestMethod.PUT)
+    public NcTaskPlanTemplatesDTO getCaTaskPlanTemplate(@RequestBody NcBaseDTO req){
+        NcTaskPlanTemplatesDTO response = new NcTaskPlanTemplatesDTO();
+        List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
+        try {
+            taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplate(req);
+            response.setTaskPlanTemplates(taskPlanTemplates);
+        } catch (Exception e) {
+            response = new NcTaskPlanTemplatesDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+        }
         return response;
     }
 }
