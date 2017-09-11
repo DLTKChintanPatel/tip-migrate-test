@@ -262,8 +262,10 @@ public class AmResult  implements java.io.Serializable {
         this.instAttachmentGrp = instAttachmentGrp;
     }
 
-
-
+    @Override
+    public String toString() {
+        return "AmResult{" + "amResultPk=" + amResultPk + ", amsn=" + amsn + ", critSn=" + critSn + ", critCode=" + critCode + ", critRev=" + critRev + ", whoModified=" + whoModified + ", critType=" + critType + ", revisionDate=" + revisionDate + ", skillLevel=" + skillLevel + ", resultMtsn=" + resultMtsn + ", pfCode=" + pfCode + ", score=" + score + ", caRequired=" + caRequired + ", caNumber=" + caNumber + ", critCodeOrder=" + critCodeOrder + ", critGroupOrder=" + critGroupOrder + ", operationStatus=" + operationStatus + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", resultAttachmentGrp=" + resultAttachmentGrp + ", blankCritDesc=" + blankCritDesc + ", blankInstMtsn=" + blankInstMtsn + ", origBusinessUnit=" + origBusinessUnit + ", instAttachmentGrp=" + instAttachmentGrp + '}';
+    }
 
 }
 

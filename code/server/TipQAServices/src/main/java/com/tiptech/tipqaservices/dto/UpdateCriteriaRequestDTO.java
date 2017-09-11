@@ -110,4 +110,12 @@ public class UpdateCriteriaRequestDTO {
     public void setCritType(String critType) {
         this.critType = critType;
     }
+
+    @Override
+    public String toString() {
+        return "UpdateCriteriaRequestDTO{" + "amsn=" + amsn + ", critSn=" + critSn + ", critCode=" + critCode + ", passFailCode=" + passFailCode + ", operationStatus=" + operationStatus + ", caRequired=" + caRequired + ", businessUnit=" + businessUnit + ", critType=" + critType + ", resultMtsn=" + resultMtsn + ", resultMemoText=" + resultMemoText + ", resultAttachmentGrp=" + resultAttachmentGrp + '}';
+    }
+
+    
+    
 }

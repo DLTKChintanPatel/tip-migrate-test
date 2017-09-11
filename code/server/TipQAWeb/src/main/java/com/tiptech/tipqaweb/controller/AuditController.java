@@ -113,7 +113,13 @@ public class AuditController {
     public @ResponseBody AuditSaveResponseDTO updateCriteria(@RequestBody UpdateCriteriaRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
         try {
-            response = auditService.updateCriteria(req, request.getRemoteHost());
+            if(req.getAmsn() == 0) {
+                response = new AuditSaveResponseDTO();
+                response.setIsSuccess(Boolean.TRUE);
+            } else {
+            
+                response = auditService.updateCriteria(req, request.getRemoteHost());
+            }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             System.out.println(req.toString());

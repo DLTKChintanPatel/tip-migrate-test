@@ -6,11 +6,8 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
-import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  *
