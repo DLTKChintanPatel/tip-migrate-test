@@ -1246,15 +1246,15 @@ class DataService {
     }
 
     setSICreate(params){
-         return this.doPut('/si/create', params);
+         return this.doPut('si/create', params);
     }
 
     getSIConfig(params){
-         return this.doPut('/si/createBegin', params);
+         return this.doPut('si/createBegin', params);
     }
 
 	getSiInitData(params){
-         return this.doPut('/si/initiation', params);
+         return this.doPut('si/initiation', params);
     }
 
     getProcessMonthlyResultsData(params){

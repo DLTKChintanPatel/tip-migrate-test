@@ -63,11 +63,12 @@ class SourceListController extends SourceInspectionController {
                 }else{
                     if(data){
                         this.domain.setDomainData(data);
-                        this.navigateToIdentificationTab(data.caResults);
+                        this.navigateBasedOnStatus(e.data, this.fromState);
+                        this.loadSIListGrid();
                     }
                 }
             });
-            this.navigateBasedOnStatus(e.data, this.fromState);
+           
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            

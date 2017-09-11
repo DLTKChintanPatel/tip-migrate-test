@@ -46,43 +46,50 @@ class AuditResultService
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.critCode',
-                    caption: 'Criteria Code'
+                    caption: 'Criteria Code',
+                    width: "10%"
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'critDesc',
-                    caption: 'Description'
+                    caption: 'Description',
+                    width: "40%"
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'minScore',
-                    caption: 'Minimum'
+                    caption: 'Minimum',
+                    visible: false
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'maxScore',
-                    caption: 'Maximum'
+                    caption: 'Maximum',
+                    visible: false
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'weight',
-                    caption: 'Weight'
+                    caption: 'Weight',
+                    visible: false
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'Score',
-                    caption: 'Score'
+                    caption: 'Score',
+                    visible: false
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'Weighted Score',
-                    caption: 'Weighted Score'
+                    caption: 'Weighted Score',
+                    visible: false
                 }, {
                     alignment: 'center',
                     dataField: 'amResult.pfCode',
@@ -90,7 +97,8 @@ class AuditResultService
                     cellTemplate: function (container, options) {
                         container.addClass('tip-blue-background');
                         container[0].innerText = options.data.amResult.pfCode? options.data.amResult.pfCode : "";
-                    } 
+                    },
+                    width: '10%'
                 }, {
                     alignment: 'center',
                     dataField: 'amResult.caRequired',
@@ -99,17 +107,20 @@ class AuditResultService
                     calculateCellValue: function (data) {
                         let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true)? true: false;
                         return cellvalue;
-                    }
+                    },
+                    width: '10%'
                 }, {                
                     alignment: 'center',
                     dataField: 'amResult.operationStatus',
-                    caption: 'Criteria Status'
+                    caption: 'Criteria Status',
+                    width: '10%'
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.caNumber',
-                    caption: 'CA Number'
+                    caption: 'CA Number',
+                    width: '20%'
                 }
             ];
           return columns; 

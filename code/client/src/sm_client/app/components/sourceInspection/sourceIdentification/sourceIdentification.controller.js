@@ -20,7 +20,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.loadSIIdentificationData();
     }
 
-      activate() {
+    activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
@@ -257,11 +257,15 @@ class SourceIdentificationController extends SourceInspectionController {
     loadUILayout(){
         this.defaultUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView);
-        
+        if(this.siIdentificationData.siPartRecord != null){
+            if(this.siIdentificationData.siPartRecord.traceBySerialNumber == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
+                angular.element('#siSerial').modal('show'); 
+            }
+        }                
     }
 
     createSI(){
-        angular.element('#siSerial').modal('show');     
+           angular.element('#siSerial').modal('show'); 
     };
 
 
