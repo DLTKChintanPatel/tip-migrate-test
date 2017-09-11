@@ -442,7 +442,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isProcessVisible = true;
         if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
             this.isProcessVisible = false;
-        }
+        } 
     }
 
     drawAsterisks() {

@@ -8,354 +8,296 @@ class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
         super('ncDisposition', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
         
-        // this.ncDispositionService = ncDispositionService;
-        // this.lookUp = {};
-        // this.domain = nonconformancedomain;
-        // this.ncIdentificationData = this.domain.getNcData();
-        // this.ncRecord = this.ncIdentificationData.ncRecord;
-        // this.userData = this.dataService.getUser().getUserData();
-        // this.standardDispoGridContainer = 'standardDispoGridContainer'
-        // this.serialAssignGridContainer = 'serialAssignGridContainer';
-        // this.traceGridContainer = 'traceGridContainer';
-        // this.assignGridContainer = 'assignGridContainer';
-        // this.serialAssignGridData = [];
-        // this.scope = {};
-        // this.location =  $location;
-        // this.scope = {};
-        // this.ncLineItem = {};
-        // this.scope.currentNumber = 0;
-        // this.scope.letterHighest = 'A';
-        // this.isNcViewOnly = false; 
-        // if(this.ncRecord.ncLotControlled == 'T'){
-        //     this
-        // }
-        // this.activate();
+        this.ncDispositionService = ncDispositionService;
+        this.lookUp = {};
+        this.domain = nonconformancedomain;
+        this.ncIdentificationData = this.domain.getNcData();
+        this.ncRecord = this.ncIdentificationData.ncRecord;
+        this.userData = this.dataService.getUser().getUserData();
+        this.standardDispoGridContainer = 'standardDispoGridContainer'
+        this.serialAssignGridContainer = 'serialAssignGridContainer';
+        this.traceGridContainer = 'traceGridContainer';
+        this.assignGridContainer = 'assignGridContainer';
+        this.serialAssignGridData = [];
+        this.scope = {};
+        this.location =  $location;
+        this.scope = {};
+        this.ncLineItem = {};
+        this.scope.currentNumber = 0;
+        this.scope.letterHighest = 'A';
+        this.isNcViewOnly = false; 
+        if(this.ncRecord.ncLotControlled == 'T'){
+            this
+        }
+        this.activate();
     }
     
-    // activate() {
-    //     super.activate();
-    //     this.initAttachmentBars();
-    //     this.initUISortingOptions();
-    //     this.loadNCDiscrepancyData();
-    // }
+    activate() {
+        super.activate();
+        this.initAttachmentBars();
+        this.initUISortingOptions();
+        this.loadNCDispositionData();
+    }
 
-    //  /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    // initUISortingOptions() {
-    //     this.sortableOptionsNCDrawer = {
-    //         connectWith: '#NCDiscrepancyParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.NCDrawerView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //     this.sortableOptionsGeneralView = {
-    //         connectWith: '#NCDiscrepancyParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.generalView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //      this.sortableOptionsStandardView = {
-    //         connectWith: '#NCDiscrepancyParentId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.responseActionView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
+     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableOptionsNCDrawer = {
+            connectWith: '#NCDispositionId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.NCDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsGeneralView = {
+            connectWith: '#NCDispositionId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.generalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsStandardView = {
+            connectWith: '#NCDispositionId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.responseActionView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
 
-    //     this.sortableOptionsStandardView = {
-    //         disabled : true
-    //     }
-    // }
+        this.sortableOptionsStandardView = {
+            disabled : true
+        }
+    }
 
-    // initAttachmentBars() {
-    //     this.discrepancyAttachSettings = {
-    //         isViewOnly: false,
-    //         moduleType: "NC",
-    //         canInsertAttachment: true,
-    //         maxAttachmentSize: 0,
-    //         allowProprietary: false,
-    //         canShowProprietary: false,
-    //         businessUnit: "",
-    //         attachmentGrp: 0,
-    //         viewingDoc: false
-    //     };
+    initAttachmentBars() {
+        this.dispositionAttachSettings = {
+            isViewOnly: false,
+            moduleType: "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
 
-    //     this.standardDispoAttachSettings = {
-    //         isViewOnly: true,
-    //         moduleType: "NC",
-    //         canInsertAttachment: false,
-    //         maxAttachmentSize: 0,
-    //         allowProprietary: false,
-    //         canShowProprietary: false,
-    //         businessUnit: "",
-    //         attachmentGrp: 0,
-    //         viewingDoc: false
-    //     };
+        this.standardDispoAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.setupAttachBars(this.dispositionAttachSettings);
+        this.setupAttachBars(this.standardDispoAttachSettings);
+    }
 
-    //     this.setupAttachBars(this.discrepancyAttachSettings);
-    //     this.setupAttachBars(this.standardDispoAttachSettings);
+    assingViewDataSources(generalView, standardView, NCDrawerView) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(standardView)
+        this.assignUILayoutDataSources(NCDrawerView);
+    }
 
-    // }
+    defaultUiFields() {
+        this.NCDrawerView = [
 
-    // assingViewDataSources(generalView, standardView, NCDrawerView) {
-    //     this.assignUILayoutDataSources(generalView);
-    //     this.assignUILayoutDataSources(standardView)
-    //     this.assignUILayoutDataSources(NCDrawerView);
-    // }
+        ];
+        this.generalView = [  
+            {
+                id: "ncLetter",
+                elementType: "input",
+                displayLabelID: "LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "ncLetter",
+            },
+            {
+                id: "letterHighest",
+                elementType: "input",
+                displayLabelID: "HIGHEST_LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "scope",
+                bindValue: "letterHighest",
+            },
+            {
+                id: "loginId",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "loginid",
+            },
+            {
+                id: "ndate",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "ndate",
+            },
+            {
+                id: "lineQty",
+                elementType: "number",
+                displayLabelID: "QUANTITY",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "lineQty",
+                drawRedBorder: false
+            },
+            {
+                id: "costOfQuality",
+                elementType: "number",
+                displayLabelID: "QUANTITY",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "costOfQuality",
+                drawRedBorder: false
+            },
+            {
+                id: "disposition",
+                elementType: "dropdownInputCombo",
+                displayLabelID: "PREDISPOSITION",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                dropdownselection: "ncPreDispCodes",
+                bindValue: "disposition",
+                inputBindValue: "preDispCodeDescription",
+                ngChangeEventName: "updatePreDispCodeDescription",
+                drawRedBorder: false
+            },  
+            {
+                id: "causeCode",
+                elementType: "dropdownInputCombo",
+                displayLabelID: "CAUSE_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                dropdownselection: "ncCauseCodes",
+                bindValue: "causeCode",
+                inputBindValue: "causeCodeDescription",
+                ngChangeEventName: "updateCauseCodeDescription",
+                drawRedBorder: false
+            },
+            {
+                id: "dispPn",
+                elementType: "input",
+                displayLabelID: "PART_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "dispPn",
+            },
+            {
+                id: "dispPnSn",
+                elementType: "input",
+                displayLabelID: "SERIAL_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "dispPnSn",
+            },
+            {
+                id: "referenceDesignator",
+                elementType: "input",
+                displayLabelID: "REFERENCE_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "referenceDesignator",
+            },    
+            {
+                id: "subtierSupplier",
+                elementType: "dropdown",
+                displayLabelID: "SUBTIER_SUPPLIER",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "ncLineItem",
+                bindValue: "subtierSupplier",
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dropdownselection: "subtierSupplierList"
+            },
+            {
+                id: "detailTaskPlanReq",
+                elementType: "checkbox",
+                displayLabelID: "TASK_PLAN_REQUIRED",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "ncLineItem",
+                bindValue: "detailTaskPlanReq",
+            },    
+        ];
 
-    // defaultUiFields() {
-    //     this.NCDrawerView = [
+        this.standardView = [            
+             {
+                id: "ncDispoInsText",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "NC_DESC",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                dataSourceName: "ncLineItem",
+                bindValue: "ncDispoInsText",
+                attachmentSettingsName: "dispositionAttachSettings",
+                attachmentSaveEventName: "saveDiscrepancyAttachments",
+                ngChangeEventName: "updateDiscrepancyText", 
+                drawRedBorder: false
+            },
+        ];
+    }
 
-    //     ];
-    //     this.generalView = [  
-    //         {
-    //             id: "ncLetter",
-    //             elementType: "input",
-    //             displayLabelID: "LETTER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "ncLetter",
-    //         },
-    //         {
-    //             id: "letterHighest",
-    //             elementType: "input",
-    //             displayLabelID: "HIGHEST_LETTER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "scope",
-    //             bindValue: "letterHighest",
-    //         },
-    //         {
-    //             id: "defectCode",
-    //             elementType: "dropdownInputCombo",
-    //             displayLabelID: "DEFECT_CODE",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             dropdownselection: "ncDefectCodes",
-    //             bindValue: "defectCode",
-    //             inputBindValue: "defectCodeDescription",
-    //             ngChangeEventName: "updateDefectCodeDescription",
-    //             drawRedBorder:false
-    //         },  
-    //         {
-    //             id: "lineQty",
-    //             elementType: "number",
-    //             displayLabelID: "QUANTITY",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "lineQty",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "defectQty",
-    //             elementType: "number",
-    //             displayLabelID: "DEFECT_QTY",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "defectQty",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "disposition",
-    //             elementType: "dropdownInputCombo",
-    //             displayLabelID: "PREDISPOSITION",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             dropdownselection: "ncPreDispCodes",
-    //             bindValue: "disposition",
-    //             inputBindValue: "preDispCodeDescription",
-    //             ngChangeEventName: "updatePreDispCodeDescription",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "dispPn",
-    //             elementType: "input",
-    //             displayLabelID: "PART_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             ngBlurEventName: "validatePartNum",
-    //             bindValue: "dispPn",
-    //         },
-    //         {
-    //             id: "defectLocation",
-    //             elementType: "dropdown",
-    //             displayLabelID: "DEFECT_LOCATION",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "defectLocation",
-    //             ngBlurEventName:"loadDefectCodeBasedOnDefLocation",
-    //             dropdownselection: "ncDefectLocations",
-    //             drawRedBorder: false
-    //         },   
-    //         {
-    //             id: "causeCode",
-    //             elementType: "dropdownInputCombo",
-    //             displayLabelID: "CAUSE_CODE",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             dropdownselection: "ncCauseCodes",
-    //             bindValue: "causeCode",
-    //             inputBindValue: "causeCodeDescription",
-    //             ngChangeEventName: "updateCauseCodeDescription",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "dispPnSn",
-    //             elementType: "input",
-    //             displayLabelID: "SERIAL_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "dispPnSn",
-    //         },
-    //         {
-    //             id: "referenceDesignator",
-    //             elementType: "input",
-    //             displayLabelID: "REFERENCE_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "referenceDesignator",
-    //         },
-    //         {
-    //             id: "processCode",
-    //             elementType: "dropdownInputCombo",
-    //             displayLabelID: "PROCESS_CODE",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             dropdownselection: "ncProcessCodes",
-    //             ngBlurEventName: "loadDefectCodeBasedOnProc",
-    //             bindValue: "processCode",
-    //             inputBindValue: "processCodeDescription",
-    //             ngChangeEventName: "updateProcessCodeDescription",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "canumber",
-    //             elementType: "input",
-    //             displayLabelID: "CANUMBER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "canumber",
-    //         },      
-    //         {
-    //             id: "detailTaskPlanReq",
-    //             elementType: "checkbox",
-    //             displayLabelID: "TASK_PLAN_REQUIRED",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "detailTaskPlanReq",
-    //         },    
-    //     ];
+    loadNCDispositionData() {   
+        this.bindDataToScreen();        
+    }
 
-    //     this.standardView = [            
-    //          {
-    //             id: "ncDesc",
-    //             elementType: "attachmentbarWithTextarea",
-    //             displayLabelID: "NC_DESC",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             isRequired: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "ncDesc",
-    //             attachmentSettingsName: "discrepancyAttachSettings",
-    //             attachmentSaveEventName: "saveDiscrepancyAttachments",
-    //             ngChangeEventName: "updateDiscrepancyText", 
-    //             drawRedBorder: false
-    //         },
-    //     ];
-    // }
-
-    // loadDefectCodeBasedOnDefLocation(){
-    //     let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-    //     if(ncType){
-    //         if(ncType.useProcessToDefect == "T"){
-    //             let req = {
-    //                 defectLocation: this.ncLineItem.defectLocation,
-    //                 businessUnit: this.getUserData.businessUnit
-    //             }
-    //             this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc(req)
-    //                 .then(data =>{
-    //                     if(data.message){
-
-    //                     }
-    //                     else{
-    //                         this.ncIdentificationData.ncDefectCodes = data.defectCodeList;
-    //                         this.updateDefectCodeList();
-    //                     }
-    //                 });
-    //         }
-    //     }
-    // }
-
-    // loadDefectCodeBasedOnProc(){
-    //     let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-    //     if(ncType){
-    //         if(ncType.useDefectLocRel == "T"){
-    //             let req = {
-    //                 processCode: this.ncLineItem.processCode,
-    //                 businessUnit: this.getUserData.businessUnit
-    //             }
-    //             this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc(req)
-    //                 .then(data =>{
-    //                     if(data.message){
-
-    //                     }
-    //                     else{
-    //                         this.ncIdentificationData.ncDefectCodes = data.defectCodeList;
-    //                         this.updateDefectCodeList();
-    //                     }
-    //                 });
-    //         }
-    //     }
-    // }
-
-
-
-    // loadNCDiscrepancyData() {   
-    //     this.bindDataToScreen();        
-    // }
-
-    //  /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
-    // bindDataToScreen() {
-    //     this.ncDiscrepancyData = this.domain.getNcData();
-    //     if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
-    //         this.loadSerialAssignGridWithData();
-    //     }
-    //     // this.caLineItem = this.ncDiscrepancyData.ncline[0];
-    //     this.ncLineItem = this.getNCLine('A');
-    //     // this.formatDate();
-    //     if(!this.objectIsEmpty(this.ncLineItem)){
-    //         this.scope.currentNumber = 0;
-    //         this.scope.letterHighest = this.getHighestNCLine().ncLetter;
-    //         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-    //         this.getAllocatedBasedOnLetter(true);
-    //     }else{
-    //         //Create one if no letter exist
-    //         this.scope.currentNumber = -1;
-    //         this.clickAdd();
-    //     }
-    //     // this.formatDate();
-    //     this.loadUILayout();
-    // }
+     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
+    bindDataToScreen() {
+        this.ncDiscrepancyData = this.domain.getNcData();
+        if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
+            // this.loadSerialAssignGridWithData();
+        }
+        // this.ncLineItem = this.getNCLine('A1');
+        // // this.formatDate();
+        // if(!this.objectIsEmpty(this.ncLineItem)){
+        //     this.scope.currentNumber = 0;
+        //     this.scope.letterHighest = this.getHighestNCLine().ncLetter;
+        //     this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+        //     this.getAllocatedBasedOnLetter(true);
+        // }else{
+        //     //Create one if no letter exist
+        //     this.scope.currentNumber = -1;
+        //     this.clickAdd();
+        // }
+        // this.formatDate();
+        this.loadUILayout();
+    }
 
     // // /**This function will update the properties in UI layout based on setup*/
     // // showHideFieldsBasedOnCaType(){
@@ -897,10 +839,10 @@ class ncDispositionController extends NonconformanceController {
     // getNCLine(currentLetter) {
     //     this.resetMemoTextFlags();
     //     if (currentLetter != '') {
-    //         if (this.ncDiscrepancyData.nclines && this.ncDiscrepancyData.nclines.length > 0) {
-    //             for (let i = 0; i < this.ncDiscrepancyData.nclines.length; i++) {
-    //                 if (this.ncDiscrepancyData.nclines[i].ncLetter === currentLetter) {
-    //                     return this.ncDiscrepancyData.nclines[i];
+    //         if (this.ncDiscrepancyData.nclinesD && this.ncDiscrepancyData.nclinesD.length > 0) {
+    //             for (let i = 0; i < this.ncDiscrepancyData.nclinesD.length; i++) {
+    //                 if (this.ncDiscrepancyData.nclinesD[i].ncLetter === currentLetter) {
+    //                     return this.ncDiscrepancyData.nclinesD[i];
     //                 }
     //             }
     //         }
@@ -964,7 +906,7 @@ class ncDispositionController extends NonconformanceController {
     //     this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
     //     // this.formatDate();
     //     this.populateCodes();
-    //     this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+    //     this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
     //     this.loadMemoTextForLetter();
     //     this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
     // }
@@ -1002,23 +944,23 @@ class ncDispositionController extends NonconformanceController {
     //     this.ncLineItem.isTextRevised = 'T';
     // }
 
-    // resetMemoTextFlags() {
-    //     if(this.ncDiscrepancyData.nclines){
-    //         for (let i = 0; i < this.ncDiscrepancyData.nclines.length; i++) {
-    //             this.ncDiscrepancyData.nclines[i].isTextRevised = 'F';
-    //             this.ncDiscrepancyData.nclines[i].isAttachmentRevised = 'F';
-    //         }
-    //     }
-    // }
+    resetMemoTextFlags() {
+        if(this.ncDiscrepancyData.nclinesD){
+            for (let i = 0; i < this.ncDiscrepancyData.nclinesD.length; i++) {
+                this.ncDiscrepancyData.nclinesD[i].isTextRevised = 'F';
+                this.ncDiscrepancyData.nclinesD[i].isAttachmentRevised = 'F';
+            }
+        }
+    }
 
     // /**Set scrren in view only mode */
-    // setScreenViewOnly() {
-    //     this.isNcViewOnly = true;
-    //     this.discrepancyAttachSettings.isViewOnly = true;
-    //     this.standardDispoAttachSettings.isViewOnly = true;
-    //     let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-    //     super.setScreenViewOnly(combinedArrayOfAllSection);  
-    // }
+    setScreenViewOnly() {
+        this.isNcViewOnly = true;
+        this.dispositionAttachSettings.isViewOnly = true;
+        this.standardDispoAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
 
     // // process() {
     // //     this.validateNcLines();
@@ -1058,62 +1000,62 @@ class ncDispositionController extends NonconformanceController {
     // // }
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    // loadUILayout(){
-    //     let ncType = this.ncRecord.ncType
-    //     let params = {
-    //         loginId : this.userData.loginId,
-    //         screenName : this.name,
-    //         typeCode: ncType,
-    //         businessUnit: this.userData.businessUnit
-    //     }
-    //     super.loadUILayout(params).then(result =>{
-    //         if(result && angular.isString(result.layoutObject)){
-    //             let uiLayoutObj = angular.fromJson(result.layoutObject);
-    //             if(uiLayoutObj) {
-    //                 $log.info("Loading custom layout from server");
-    //                 if(uiLayoutObj.generalView) {
-    //                     this.generalView = uiLayoutObj.generalView;
-    //                 }
-    //                 if(uiLayoutObj.standardView) {
-    //                     this.responseActionView = uiLayoutObj.responseActionView;
-    //                 }
-    //                 if(uiLayoutObj.NCDrawerView) {
-    //                     this.NCDrawerView = uiLayoutObj.NCDrawerView;
-    //                 }
-    //             } else {
-    //                 this.defaultUiFields();                
-    //             }
-    //         }
-    //         else{
-    //             this.defaultUiFields();
-    //             $log.info("using default UI Layout for screen:"+params.screenName+" type:"+ncType);
-    //             if (result && result.message) {
-    //                 $log.warn("Error from server on uiLoad: ", result.message);
-    //             }
-    //         }
-    //         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
-    //         let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-    //         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    loadUILayout(){
+        let ncType = this.ncRecord.ncType
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: ncType,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.standardView) {
+                        this.responseActionView = uiLayoutObj.responseActionView;
+                    }
+                    if(uiLayoutObj.NCDrawerView) {
+                        this.NCDrawerView = uiLayoutObj.NCDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+ncType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             
-    //         if(this.ncRecord){
-    //             if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'NEW'){
-    //                 if(this.ncRecord.ncStatus == 'SPR' && !this.userData.menuAccessMap.PStsCreatePreSupRvw349){
-    //                     this.$state.go('error', { data: "User do not have access to the screen: Supervisor Review(SPR)" }); 
-    //                 }
-    //                 else if(this.ncRecord.ncStatus == 'WPD' && !this.userData.menuAccessMap.PStsCreatePrePredis349){
-    //                     this.$state.go('error', { data: "User do not have access to the screen: Waiting Predisposition(WPD)" }); 
-    //                 }
-    //                 else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V') || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V')){
-    //                     this.setScreenViewOnly();
-    //                 }
-    //             }
-    //         }
+            if(this.ncRecord){
+                if(this.ncRecord.ncStatus && this.ncRecord.ncStatus == 'WD'){
+                    if(!this.userData.menuAccessMap.PStsDisposition349){
+                        this.$state.go('error', { data: "User do not have access to the screen: Disposition (WD)" }); 
+                    }
+                    else if(this.userData.menuAccessMap.PStsDisposition349.accessType == 'V'){
+                        this.setScreenViewOnly();
+                    }
+                }
+                else if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'WD'){
+                    this.setScreenViewOnly();
+                }
+            }
             
-    //         this.enableDisableFields();
-    //         // this.updateViews();
-    //         this.drawAsterisks();
-    //     });
-    // }
+            this.enableDisableFields();
+            // this.updateViews();
+            this.drawAsterisks();
+        });
+    }
 
     // validatePartNum(){
     //     console.log('ngblur');
@@ -1194,10 +1136,10 @@ class ncDispositionController extends NonconformanceController {
     //     return gridConfig;
     // }
 
-    // loadSerialAssignGridWithData(){
-    //     this.serialAssignGridConfig = this.getSerialAssignGridConfig();
-    //     this.serialAssignGridData =[];
-    // }
+    loadSerialAssignGridWithData(){
+        this.serialAssignGridConfig = this.getSerialAssignGridConfig();
+        this.serialAssignGridData =[];
+    }
 
     // /* Trace grid */
     // getTraceGridConfig() {
@@ -1499,14 +1441,14 @@ class ncDispositionController extends NonconformanceController {
     //         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
     //         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
 
-    //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
+    //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.dispositionAttachSettings.moduleType;
     //         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-    //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
-    //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
+    //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.dispositionAttachSettings.businessUnit;
+    //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
 
     //         this.dataService.copyAttachments(copyAttachmentsDTO)
     //             .then(result => {
-    //                 this.ncLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+    //                 this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result.data;
     //                 this.ncLineItem.isAttachmentRevised = 'T';
     //             });
     //     }

@@ -26,7 +26,7 @@ import smSurveyResults from './smSurveyResults/smSurveyResults';
 import smProcess from './smProcess/smProcess';
 import smStatusUpdate from './smStatusUpdate/smStatusUpdate';
 import smSupplierRecovery from './smSupplierRecovery/smSupplierRecovery';
-import supplierMasterComponent from './supplierMaster.component';
+// import supplierMasterComponent from './supplierMaster.component';
 //import smCauseCorrectiveAction from './smCauseCorrectiveAction/smCauseCorrectiveAction';
 //import smClosure from './smClosure/smClosure';
 //import smDiscrepancy from './smDiscrepancy/smDiscrepancy';
