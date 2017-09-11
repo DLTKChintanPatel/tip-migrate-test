@@ -41,7 +41,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GCauseCodes> ncCauseCodes;
     private List<GDispCodes> ncPreDispCodes;
     private List<Ncline> nclines;
-    private List<NclineD> nclineD;
+    private List<NclineD> nclinesD;
     private List<NclineC> nclinesCaCo;
     private List<NcTaskPlan> ncTaskPlan;
     private List<NclineCls> ncClosure;
@@ -114,13 +114,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.ncCauseCodes = ncCauseCodes;
     }
 
-    public List<NclineD> getNclineD() {
-        return nclineD;
+    public List<NclineD> getNclinesD() {
+        return nclinesD;
     }
 
-    public void setNclineD(List<NclineD> nclineD) {
-        this.nclineD = nclineD;
+    public void setNclinesD(List<NclineD> nclinesD) {
+        this.nclinesD = nclinesD;
     }
+
 
     public List<NclineC> getNclinesCaCo() {
         return nclinesCaCo;

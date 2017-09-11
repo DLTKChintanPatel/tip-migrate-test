@@ -846,6 +846,8 @@ SUBTIER_SUPPLIER = Subtier Supplier
 CAUSE_DESCRIPTION = Cause Description
 DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
+TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code 
+
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

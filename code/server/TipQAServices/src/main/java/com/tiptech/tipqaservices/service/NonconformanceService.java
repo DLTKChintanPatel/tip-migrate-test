@@ -1752,6 +1752,10 @@ public class NonconformanceService {
         
         List<Ncline> nclines = getNclines(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<NclineC>  nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        List<NclineD>  nclinesD = nonconformanceDAO.getNclinesD(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        nclinesD.forEach((ncLineD) -> {
+            ncLineD.setLetterAndLine(ncLineD.getNcLetter()+String.valueOf(ncLineD.getLineNumber()));
+        });
 //        List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
 //        List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
 //        
@@ -1759,6 +1763,7 @@ public class NonconformanceService {
         
         ncResponse.setNclines(nclines);
         ncResponse.setNclinesCaCo(nclinesCaCo);
+        ncResponse.setNclinesD(nclinesD);
 //        ncResponse.setSerialMaster(traceableElements);
 //        ncResponse.setSerialCreate(serialCreates);
 
@@ -2116,9 +2121,9 @@ public class NonconformanceService {
             case WPD: 
                 nonconformObj = processNcToWPD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
-//            case WD: 
-//                nonconformance = processToWaitingDisposition(nonconformance, responseDTO);
-//                break;
+            case WD: 
+                nonconformObj = processNcToWD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                break;
 //            case WA: 
 //                nonconformance = processToWaitingApproval(nonconformance);
 //                break;
@@ -2225,6 +2230,32 @@ public class NonconformanceService {
         return aNonconformance;
     } 
     
+    private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
+//        List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+//        if(nclineList == null || nclineList.isEmpty()){
+//            response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            return aNonconformance;
+//        }
+//        else{
+//            for(Ncline ncline: nclineList){
+//                NclineD nclineDTemp = new NclineD();
+//                setFildsInNclineD(nclineDTemp, ncline);
+//                nonconformanceDAO.saveNcLineD(nclineDTemp);
+//            }
+//        }
+        aNonconformance.setNcStatus("WD");
+        
+//        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+        //Set next escalation date
+        if(ncTypeHistObj.getEscNotifyWd()!= null){
+            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit());
+            aNonconformance.setNextEscDate(nextEscDate);
+        }
+        aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
+        return aNonconformance;
+    } 
+    
     private void setFildsInNclineC(NclineC nclineCObj, Ncline nclineObj) throws SQLException{
         nclineCObj.setNcsn(nclineObj.getNcsn());
         nclineCObj.setNcLetter(nclineObj.getNcLetter());
@@ -2252,6 +2283,41 @@ public class NonconformanceService {
         }
         if(StringHelper.isNullorEmpty(nclineCObj.getIsLetterDeleted())){
             nclineCObj.setIsLetterDeleted("F");
+        }
+    }
+    
+    private void setFildsInNclineD(NclineD nclineDObj, Ncline nclineObj) throws SQLException{
+        nclineDObj.setNcsn(nclineObj.getNcsn());
+        nclineDObj.setNcLetter(nclineObj.getNcLetter());
+        nclineDObj.setNcLetterOrd(Long.valueOf(0));
+        nclineDObj.setAttachmentGrp(0);
+        nclineDObj.setAttachmentGrpInvestigation(0);
+        nclineDObj.setBusinessUnit(nclineObj.getBusinessUnit());
+        nclineDObj.setRevision(1);
+        nclineDObj.setCauseCode(nclineObj.getCauseCode());
+        nclineDObj.setDisposition(nclineObj.getDisposition());
+        nclineDObj.setDetailTaskPlanReq(nclineObj.getDetailTaskPlanReq());
+        nclineDObj.setDispPn(nclineObj.getDispPn());
+        nclineDObj.setDispPnSn(nclineObj.getDispPnSn());
+        nclineDObj.setIsInvestAttachmentRevised("F");
+        nclineDObj.setIsInvestTextRevised("F");
+        nclineDObj.setIsAttachmentRevised("F");
+        nclineDObj.setIsTextRevised("F");
+        nclineDObj.setLineNumber(0);
+        nclineDObj.setLineQty(nclineObj.getLineQty());
+        nclineDObj.setReferenceDesignator(nclineObj.getReferenceDesignator());
+        //Ask Jim about cause code
+        
+        nclineDObj.setNdate(dateUtils.getCurrentDBDate());
+        nclineDObj.setLoginid(userInfo.getLoginId());
+        if(StringHelper.isNullorEmpty(nclineDObj.getPopupComplete())){
+            nclineDObj.setPopupComplete("F");
+        }
+        if(StringHelper.isNullorEmpty(nclineDObj.getIsPopupRevised())){
+            nclineDObj.setIsPopupRevised("F");
+        }
+        if(StringHelper.isNullorEmpty(nclineDObj.getIsLetterDeleted())){
+            nclineDObj.setIsLetterDeleted("F");
         }
     }
     
@@ -2310,4 +2376,46 @@ public class NonconformanceService {
             nclineC.setCorrectMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCorrectiveActionDescription(), nclineC.getCorrectMtsn()));  
         }
     }
+    
+//    public BaseDTO saveNcSerialDispPerLetterPerTracebility(NcSerialCreateListDTO req) throws IllegalAccessException, InvocationTargetException{
+//        for(NcSerialCreateDTO tempObj: req.getNcSerailCreateList()){
+//            NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
+//            boolean isNew = false;
+//            if (isNull(record)) {
+//                record = new NcSerialCreate();
+//                isNew = true;
+//            }
+//            record.setBusinessUnit(tempObj.getBusinessUnit());
+//            record.setNcLetter(tempObj.getNcLetter());
+//            record.setNcsn(tempObj.getNcsn());
+//            record.setNcTransactSn(tempObj.getNcTransactSn());
+//            record.setQuantity(tempObj.getQuantity());
+//            if(isNew){
+//                nonconformanceDAO.saveNcSerialCreate(record);
+//            }else{
+//                nonconformanceDAO.updateNcSerialCreate(record);
+//            }
+//        }
+//        
+//        BaseDTO response = new BaseDTO();
+//        return response;
+//    }
+//    
+//    public BaseDTO deleteNcSerialDispPerLetterPerTracebility(NcSerialCreateListDTO req){
+//        BaseDTO response = new BaseDTO();
+//        for(NcSerialCreateDTO tempObj : req.getNcSerailCreateList()){
+//            NcSerialCreate record = nonconformanceDAO.getNcSerialCreate(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
+//            nonconformanceDAO.deleteNcSerialCreate(record);
+//        }
+//        return response;
+//    }
+//    
+//    public NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialDisp(NcSerialCreateDTO req){
+//        NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
+//        List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true);
+//        List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false);
+//        response.setNcSerialMasterList(ncSerialMasterList);
+//        response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
+//        return response;
+//    }
 }            
