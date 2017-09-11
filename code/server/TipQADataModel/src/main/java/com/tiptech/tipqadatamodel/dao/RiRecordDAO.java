@@ -54,7 +54,7 @@ public class RiRecordDAO extends BaseDAO{
     }
      
      
-       public Boolean createSIRecord(RiRecord siRecord) throws Exception{
+    public Boolean createSIRecord(RiRecord siRecord) throws Exception{
         Transaction tx = null;
          ZNextId zNextIdNonconform = null;
             zNextIdNonconform = getNext("RI_RECORD", siRecord.getBusinessUnit(), "RISN");   
@@ -81,5 +81,25 @@ public class RiRecordDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+
+    public void UpdateSIRecord(RiRecord siRecord) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            RiRecordAudit riRecordAudit = new RiRecordAudit();
+            BeanUtils.copyProperties(riRecordAudit, siRecord);
+            session.saveOrUpdate(siRecord); 
+            session.save(riRecordAudit);
+            tx.commit(); 
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
     }
 }

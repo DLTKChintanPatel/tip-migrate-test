@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -49,6 +53,8 @@ public class RiSetup  implements java.io.Serializable {
      private String dispLotNmbrLabl;
      private String prntNonReqInsp;
      private String activateTimeTrac;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private Long pgrpGrpOrd;
@@ -73,6 +79,8 @@ public class RiSetup  implements java.io.Serializable {
      private String substPartRev;
      private String ignorePartRev;
      private String insertAutoSamp;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date autoSampRunDate;
      private String asSampMthdDflt;
      private BigDecimal asAqlDflt;
@@ -91,6 +99,8 @@ public class RiSetup  implements java.io.Serializable {
      private String appliesToSiLoc;
      private String appliesToSiMan;
      private String appliesToSiFac;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date skipLotRunDate;
      private String srStatusNotify2;
      private String srStatusNotify3;

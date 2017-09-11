@@ -704,7 +704,6 @@ BUYER = Buyer
 DATE_RESPONSE_RECEIVED = Date Response Received
 DATE_EXTENDED = Date Extended
 PART_CRITICALITY = Part Criticality
-CANCEL = Cancel
 REASSIGN = Reassign
 PROCESS = Process
 ERA_COMMENTS = ERA Comments
@@ -784,7 +783,12 @@ MANUFACTURER_REQ = Manufacturer is required
 SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
-CANCLE = Cancle
+
+#SOURCE_INSPECTION_SERIAL
+TOTAL_SN = Total Serial Numbers
+ENDING_SN = Ending Serial Number
+ADD_SERIAL_NUMBERS = Add Serial Numbers
+ADD_SN_SIDE = Add SN From Side
 
 #SOURCE_INSPECTION_RESULT
 CRITERIA_CODE = Criteria Code
