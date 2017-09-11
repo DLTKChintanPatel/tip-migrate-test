@@ -25,6 +25,7 @@ class DataService {
         this.woListState={};
         this.hasLangObj = false;
          
+        this.systemDelimiter = '';
     }
    
     isUndefinedOrNull(obj) {
@@ -43,6 +44,13 @@ class DataService {
         return USER.get(this);
     }
 
+    getSystemDelimiter(){
+        if (this.systemDelimiter.length == 0){
+            // TODO eventually get this from db settings
+            this.systemDelimiter = ",";
+        }
+        return this.systemDelimiter;
+    }
 
     setSelectedRowKey(key){
         this.woListSelectedRowKey=key;
@@ -1102,9 +1110,9 @@ class DataService {
         return this.doPut('ca/saveClosure', params);
     }
 
-    validatePO(params){
-        return this.doPut('ca/validateAndGetPart', params);
-    }
+    // validatePO(params){
+    //     return this.doPut('ca/validateAndGetPart', params);
+    // }
 
     processCa(params){
         return this.doPut('ca/processCa', params);
@@ -1212,6 +1220,18 @@ class DataService {
         return this.doPut('nc/saveCaCoForNc', params);
     }
 
+    saveNcTaskPlans(params, hideLoadPanel, sync){
+        if(sync){
+            return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        }else{
+            return this.doPut('nc/saveNcTaskPlans', params, hideLoadPanel);
+        }
+    }
+
+    getNcTaskPlanTemplate(params){
+        return this.doPut('nc/getNcTaskPlanTemplate', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1247,7 +1267,17 @@ class DataService {
     }
     getSupplierBySiteCode(request){
         return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
-    }    static factory($q, $http, restService) {
+    }
+    //Supplier Master
+    getSMList(params){
+        return this.doPut('sm/list', params);
+    }
+
+    getSMRecord(params){
+        return this.doPut('sm/get', params);
+    }
+
+    static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }

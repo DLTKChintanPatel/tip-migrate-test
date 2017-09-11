@@ -96,6 +96,8 @@ class AuditResultController extends AuditProcessController {
         }else{
             this.loadUILayout(this.params.auditTypeCode);
         }
+        this.selRowKey = null;
+        this.selRowData = null;
     }   
    
     setAttachmentBars() {
@@ -111,7 +113,7 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
         this.gridConfig['editing'] =  {
-                mode: 'row'  
+                mode: 'cell'  
         }
         this.gridConfig['bindingOptions'] =  {
                 dataSource: 'vm.results',
@@ -137,20 +139,41 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-            if(self.isFirstLoad == true){
-                e.component.selectRowsByIndexes(0);
+           /* var selectedRowKeys = e.component.getSelectedRowKeys();
+            if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
+                    e.component.selectRowsByIndexes(0);
+                    selectedRowKeys = e.component.getSelectedRowKeys();
             }
+            if(selectedRowKeys != undefined && selectedRowKeys.length !== 0) {
+                     $log.info('selected row data', e.component.getSelectedRowsData()[0]);
+                     e.component.editRow(e.component.getRowIndexByKey(selectedRowKeys[0])); //test
+                
+            }*/
         }
         this.gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
+            if(this.selRowData && this.selRowKey) {
+                this.saveCriteriaRow(this.selRowData.amResult, this.selRowData.amResult);
+            }
+            this.selRowKey = e.selectedRowKeys[0];
+            this.selRowData = e.selectedRowsData[0];
             this.updateCriteriaSection(e.selectedRowsData[0]);
+            e.component.editRow(e.component.getRowIndexByKey(e.selectedRowKeys[0]));
+             //e.component.editRow(e.component.getRowIndexByKey(e.selectedRowKeys[0]));
         }
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            e.component.selectRows(e.key, true);
+            /*e.component.editRow(e.rowIndex);
+            if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
+                this.lookUpUIElementById[2].isReadOnly = false;
+                this.resultAttachSettings.isViewOnly = false;
+            }*/
         }
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
-            e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
+            //e.component.selectRows(e.key, false);
+            //e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
             self.warningMessage = "";
             let rowData = e.data;
             if (rowData.amResult.skillLevel) {
@@ -180,11 +203,12 @@ class AuditResultController extends AuditProcessController {
                 this.resultAttachSettings.isViewOnly = false;
             }else{
                 if(this.lookUpUIElementById){
-                    this.lookUpUIElementById[2].isReadOnly = true;
-                    this.resultAttachSettings.isViewOnly = true;
+                    this.lookUpUIElementById[2].isReadOnly = false;
+                    this.resultAttachSettings.isViewOnly = false;
                 }
             }
         }
+        this.gridConfig['paging'] = {pageSize: 8}
     }
 
     defaultUiFields() {
@@ -796,10 +820,6 @@ class AuditResultController extends AuditProcessController {
                 
                 }
             }
-
-            
-
-
         }
 
     }

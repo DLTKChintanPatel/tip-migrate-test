@@ -6,6 +6,20 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'inputQB'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-xs-8 col-sm-8 col-lg-8 col-md-8">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4">	
+			<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+                <span class="glyphicon glyphicon-remove"></span>
+            </button>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'number'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
@@ -19,6 +33,14 @@
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<textarea maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+		</div>
+	</div>
+</div>
+<div ng-if="vm.element.elementType == 'dropdownOper'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label>
+			<select ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
@@ -86,7 +108,7 @@
 <div ng-if="vm.element.elementType == 'button'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">
-			<button type="button" class="btn btn-primary btn-md" ng-disabled="vm.element.isDisabled" ng-click="vm.element.buttonEvent">{{vm.lang[vm.element.displayLabelID]}}</button>
+			<button type="button" class="btn btn-primary btn-md" ng-disabled="vm.element.isDisabled" ng-click="vm.element.buttonEvent(vm.element.id)">{{vm.lang[vm.element.displayLabelID]}}</button>
 		</div>
 	</div>
 </div>
@@ -110,4 +132,12 @@
 			<input type="text" ng-model="vm.element.dataSource[vm.element.inputBindValue]" class="form-control" ng-readonly="true"/>
 		</div>
 	</div>
+</div>
+<div ng-if="vm.element.elementType == 'query'" ng-show="vm.element.isVisible">
+<div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
+                <br/><br/>
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
 </div>
