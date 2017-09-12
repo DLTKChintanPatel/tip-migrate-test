@@ -11,8 +11,8 @@ class ncDispositionController extends NonconformanceController {
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
         this.domain = nonconformancedomain;
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncRecord = this.ncIdentificationData.ncRecord;
+        this.ncData = this.domain.getNcData();
+        this.ncRecord = this.ncData.ncRecord;
         this.userData = this.dataService.getUser().getUserData();
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
@@ -26,14 +26,17 @@ class ncDispositionController extends NonconformanceController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isNcViewOnly = false; 
-        if(this.ncRecord.ncLotControlled == 'T'){
-            this
-        }
+        this.isFirstLoad = false;
+        // if(this.ncRecord.ncLotControlled == 'T'){
+        //     this
+        // }
+        
         this.activate();
     }
     
     activate() {
         super.activate();
+        this.generateLetterList();
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadNCDispositionData();
@@ -88,7 +91,7 @@ class ncDispositionController extends NonconformanceController {
         };
 
         this.standardDispoAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: false,
             moduleType: "NC",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -100,6 +103,52 @@ class ncDispositionController extends NonconformanceController {
         };
         this.setupAttachBars(this.dispositionAttachSettings);
         this.setupAttachBars(this.standardDispoAttachSettings);
+    }
+
+    generateLetterList(){
+        this.letterList = [];
+        let i=0;
+        let letter;
+        let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
+        do{
+            letter = this.getLetterFromNumber(i);
+            this.letterList.push(letter);
+            i++;
+        }while(letter != highestLetter)
+    }
+
+    isEmptyOrNull(obj){
+        if(obj == null || obj.length == 0 || obj == 0){
+            return true;
+        }
+        return false;
+    }
+
+    makeScreenReadOnly(){
+        for(let i=0;i<this.generalView.length;i++){
+            this.generalView[i].isReadOnly = true;
+        }
+        for(let i =0;i<this.NCDrawerView.length;i++){
+            this.NCDrawerView[i].isReadOnly = true;
+        }
+        this.standardView[0].isReadOnly = true;
+        // this.dispositionAttachSettings.isViewOnly = true;
+        // this.dispositionAttachSettings.isViewOnly = true;
+    }
+
+    makeScreenEditable(){
+        if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials == 'T'){
+            this.lookUpUIElementById['lineQty'].isReadOnly = true
+        }
+        else{
+            this.lookUpUIElementById['lineQty'].isReadOnly = true
+        }
+        this.lookUpUIElementById['costOfQuality'].isReadOnly = false; 
+        this.lookUpUIElementById['disposition'].isReadOnly = false;
+        this.lookUpUIElementById['causeCode'].isReadOnly = false;
+        this.lookUpUIElementById['dispPn'].isReadOnly = false;
+        this.lookUpUIElementById['dispPnSn'].isReadOnly = false;
+        this.lookUpUIElementById['referenceDesignator'].isReadOnly = false;
     }
 
     assingViewDataSources(generalView, standardView, NCDrawerView) {
@@ -158,7 +207,7 @@ class ncDispositionController extends NonconformanceController {
                 elementType: "number",
                 displayLabelID: "QUANTITY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
                 bindValue: "lineQty",
@@ -169,7 +218,7 @@ class ncDispositionController extends NonconformanceController {
                 elementType: "number",
                 displayLabelID: "QUANTITY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
                 bindValue: "costOfQuality",
@@ -183,7 +232,7 @@ class ncDispositionController extends NonconformanceController {
                 isReadOnly: false,
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
-                dropdownselection: "ncPreDispCodes",
+                dropdownselection: "dispositions",
                 bindValue: "disposition",
                 inputBindValue: "preDispCodeDescription",
                 ngChangeEventName: "updatePreDispCodeDescription",
@@ -311,42 +360,21 @@ class ncDispositionController extends NonconformanceController {
     // //     caType.typeStyle === 'T'? this.lookUpUIElementById["descriptionText"].displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById["descriptionText"].displayLabelID = "DISCREPANCY_DESCRIPTION";
     // // }
 
-    // populateCodes() {
-    //     this.ncLineItem.ncDefectCodes = [];
-    //     if(this.ncDiscrepancyData.ncDefectCodes){
-    //         for(var i=0; i < this.ncDiscrepancyData.ncDefectCodes.length; i++){
-    //             this.ncLineItem.ncDefectCodes.push(this.ncDiscrepancyData.ncDefectCodes[i].defectCode);
-    //         }
-    //     }
-        
-    //     this.ncLineItem.ncProcessCodes = [];
-    //     if(this.ncDiscrepancyData.processCodes){
-    //         for(var i=0; i < this.ncDiscrepancyData.processCodes.length; i++){
-    //             this.ncLineItem.ncProcessCodes.push(this.ncDiscrepancyData.processCodes[i].processCode);
-    //         }
-    //     }
+    populateCodes() {
+        this.ncLineItem.ncCauseCodes = [];
+        if(this.ncData.ncCauseCodes){
+            for(var i=0; i < this.ncData.ncCauseCodes.length; i++){
+                this.ncLineItem.ncCauseCodes.push(this.ncData.ncCauseCodes[i].causeCode);
+            }
+        }
 
-    //     this.ncLineItem.ncCauseCodes = [];
-    //     if(this.ncDiscrepancyData.ncCauseCodes){
-    //         for(var i=0; i < this.ncDiscrepancyData.ncCauseCodes.length; i++){
-    //             this.ncLineItem.ncCauseCodes.push(this.ncDiscrepancyData.ncCauseCodes[i].causeCode);
-    //         }
-    //     }
-
-    //     this.ncLineItem.ncPreDispCodes = [];
-    //     if(this.ncDiscrepancyData.ncPreDispCodes){
-    //         for(var i=0; i < this.ncDiscrepancyData.ncPreDispCodes.length; i++){
-    //             this.ncLineItem.ncPreDispCodes.push(this.ncDiscrepancyData.ncPreDispCodes[i].disCode);
-    //         }
-    //     }
-
-    //     this.ncLineItem.ncDefectLocations = [];
-    //     if(this.ncDiscrepancyData.ncDefectLocation){
-    //         for(var i=0; i < this.ncDiscrepancyData.ncDefectLocation.length; i++){
-    //             this.ncLineItem.ncDefectLocations.push(this.ncDiscrepancyData.ncDefectLocation[i].defectLocation);
-    //         }
-    //     }
-    // }
+        this.ncLineItem.dispositions = [];
+        if(this.ncData.ncPreDispCodes){
+            for(var i=0; i < this.ncData.ncPreDispCodes.length; i++){
+                this.ncLineItem.dispositions.push(this.ncData.ncPreDispCodes[i].disCode);
+            }
+        }
+    }
 
     // updateDefectCodeList(){
     //     if(this.ncDiscrepancyData.ncDefectCodes){
@@ -759,59 +787,68 @@ class ncDispositionController extends NonconformanceController {
     //     });  
     // }
 
-    // clickAdd() {
-    //     $log.info('clickAdd');
-    //     if (this.scope.letterHighest === 'ZZ') {
-    //         this.warningMessage = 'You have already created the maximum number of NC Lines. Please delete one and try again.';
-    //         angular.element('#warningMess').modal('show');
-    //         return;
-    //     }
-    //     this.saveData().then(data => {
-    //         this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
-    //         this.ncLineItem =
-    //             {
-    //                 "ncsn": this.ncRecord.ncsn,
-    //                 "ncLetter": this.getLetterFromNumber(this.scope.currentNumber),
-    //                 "lineQty":0,
-    //                 "causeCode":'',
-    //                 "disposition":'',
-    //                 "defectCode":'',
-    //                 "nclineMtsn":0,
-    //                 "loginid":null,
-    //                 "ndate":null,
-    //                 "canumber":'',
-    //                 "ncLetterOrd":0,
-    //                 "popupComplete":'F',
-    //                 "defectQty":0,
-    //                 "attachmentGrp":0,
-    //                 "businessUnit":this.userData.businessUnit,
-    //                 "defectLocation":'',
-    //                 "complainCode":'',
-    //                 "revision":1,
-    //                 "isTextRevised":'F',
-    //                 "dispPn":'',
-    //                 "dispPnSn":'',
-    //                 "childDocNcsn":0,
-    //                 "processCode":'',
-    //                 "isPopupRevised":'F',
-    //                 "isAttachmentRevised":'F',
-    //                 "detailedTaskPlanReq":'F',
-    //                 "isLetterDeleted":'F',
-    //                 "referenceDesignator":null,
-    //                 "investigationMtsn":0,
-    //                 "attachmentGrpInvestigation":0,
-    //                 "isInvestTextRevised":'F',
-    //                 "isInvestAttachmentRevised":'F',
-    //                 "modLinkFrom":null,
-    //                 "modLinkSn":0
-    //             };
-    //         this.getAllocatedBasedOnLetter(); 
-    //         this.ncDiscrepancyData.nclines.push(this.ncLineItem);
-    //         this.scope.letterHighest = this.ncLineItem.ncLetter;
-    //         // this.updateViews();
-    //     });
-              
-    // }
+    clickAdd() {
+        $log.info('clickAdd');
+        angular.element('#letterSelect').modal('show');    
+    }
+
+    clickAddLetter(){
+        $log.info('clickAddLeter');
+        angular.element('#letterSelect').modal('hide');
+        if(this.isFirstLoad){
+            this.makeScreenEditable();
+            this.isFirstLoad = false;
+        }   
+        // if (this.scope.letterHighest === 'ZZ') {
+        //     this.warningMessage = 'You have already created the maximum number of NC Lines. Please delete one and try again.';
+        //     angular.element('#warningMess').modal('show');
+        //     return;
+        // }
+        // this.saveData().then(data => {
+        //     this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
+        //     this.ncLineItem =
+        //         {
+        //             "ncsn": this.ncRecord.ncsn,
+        //             "ncLetter": this.getLetterFromNumber(this.scope.currentNumber),
+        //             "lineQty":0,
+        //             "causeCode":'',
+        //             "disposition":'',
+        //             "defectCode":'',
+        //             "nclineMtsn":0,
+        //             "loginid":null,
+        //             "ndate":null,
+        //             "canumber":'',
+        //             "ncLetterOrd":0,
+        //             "popupComplete":'F',
+        //             "defectQty":0,
+        //             "attachmentGrp":0,
+        //             "businessUnit":this.userData.businessUnit,
+        //             "defectLocation":'',
+        //             "complainCode":'',
+        //             "revision":1,
+        //             "isTextRevised":'F',
+        //             "dispPn":'',
+        //             "dispPnSn":'',
+        //             "childDocNcsn":0,
+        //             "processCode":'',
+        //             "isPopupRevised":'F',
+        //             "isAttachmentRevised":'F',
+        //             "detailedTaskPlanReq":'F',
+        //             "isLetterDeleted":'F',
+        //             "referenceDesignator":null,
+        //             "investigationMtsn":0,
+        //             "attachmentGrpInvestigation":0,
+        //             "isInvestTextRevised":'F',
+        //             "isInvestAttachmentRevised":'F',
+        //             "modLinkFrom":null,
+        //             "modLinkSn":0
+        //         };
+        //     this.getAllocatedBasedOnLetter(); 
+        //     this.ncDiscrepancyData.nclines.push(this.ncLineItem);
+        //     this.scope.letterHighest = this.ncLineItem.ncLetter;
+        //     // this.updateViews();
+        // });
+    }
 
     // clickDelete() {
     //     $log.info('clickDelete');
@@ -861,20 +898,20 @@ class ncDispositionController extends NonconformanceController {
     //     return -1; //Line doesn't exist
     // }
 
-    // getLetterFromNumber(currentNumber) {
-    //     if (currentNumber < 0) {
-    //         return '';
-    //     }
-    //     let firstLetter = '';
-    //     let secondLetter = '';
-    //     if (currentNumber / 26 < 1) {
-    //         firstLetter = '';
-    //     } else {
-    //         firstLetter = String.fromCharCode((currentNumber / 26) + 64);
-    //     }
-    //     secondLetter = String.fromCharCode((currentNumber % 26) + 65);
-    //     return firstLetter + secondLetter;
-    // }
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
 
     // getNumberFromLetter(letter) {
     //     if (letter.length > 1) {
@@ -1036,7 +1073,10 @@ class ncDispositionController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            
+            if(this.isEmptyOrNull(this.ncData.nclinesD)){
+                this.makeScreenReadOnly();
+                this.isFirstLoad = true;
+            }
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && this.ncRecord.ncStatus == 'WD'){
                     if(!this.userData.menuAccessMap.PStsDisposition349){

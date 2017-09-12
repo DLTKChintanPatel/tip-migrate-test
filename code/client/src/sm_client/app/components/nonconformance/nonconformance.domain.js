@@ -12,6 +12,7 @@ class NonconformanceDomain {
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
+        this.highestLetter = '';
     }
 
     dumpToLog(){
@@ -32,6 +33,7 @@ class NonconformanceDomain {
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
+        this.highestLetter ='';
     }
 
     setNcList(ncList) {
@@ -89,6 +91,16 @@ class NonconformanceDomain {
     getIsNcNonTraceble(){
         return this.isNcNonTraceble;
     }
+
+    setHighestLetter(highestLetter){
+        this.highestLetter = highestLetter
+    }
+
+    getHighestLetter(){
+        return this.highestLetter
+    }
+
+
 
 
     // setAuditListState(state) {
