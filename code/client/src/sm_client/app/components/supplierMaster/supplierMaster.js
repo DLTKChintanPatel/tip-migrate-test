@@ -9,8 +9,6 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
 import supplierQuery from './supplierQuery/supplierQuery';
-
-import supplierMasterComponent from './supplierMaster.component';
 import supplierMasterDomain from './supplierMaster.domain';
 import smList from './smList/smList';
 import smGeneral from './smGeneral/smGeneral';
@@ -26,7 +24,7 @@ import smSurveyResults from './smSurveyResults/smSurveyResults';
 import smProcess from './smProcess/smProcess';
 import smStatusUpdate from './smStatusUpdate/smStatusUpdate';
 import smSupplierRecovery from './smSupplierRecovery/smSupplierRecovery';
-// import supplierMasterComponent from './supplierMaster.component';
+import supplierMasterComponent from './supplierMaster.component';
 //import smCauseCorrectiveAction from './smCauseCorrectiveAction/smCauseCorrectiveAction';
 //import smClosure from './smClosure/smClosure';
 //import smDiscrepancy from './smDiscrepancy/smDiscrepancy';
@@ -34,7 +32,7 @@ import smSupplierRecovery from './smSupplierRecovery/smSupplierRecovery';
 //import smTaskPlan from './smTaskPlan/smTaskPlan';
 /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 /// import auditResult from './auditResult/auditResult';
-// import supplierMasterDomain from './supplierMaster.domain';
+//import SupplierMasterDomain from './supplierMaster.domain';
 import 'angular-ui-sortable';
 
 let supplierMaster = angular.module('app.suppliermaster', [

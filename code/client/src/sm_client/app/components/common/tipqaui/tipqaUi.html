@@ -6,7 +6,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'inputQB'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'QBinput'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-8 col-sm-8 col-lg-8 col-md-8">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -140,4 +140,15 @@
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
+</div>
+<div ng-if="vm.element.elementType == 'doubleDate'" ng-show="vm.element.isVisible">
+	<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+	<div class="row no-gutters">
+		<div class="col-xs-6 col-sm-6 col-lg-6 col-md-6">
+			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-xs-6 col-sm-6 col-lg-6 col-md-6">
+			<!--<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>-->
+		</div>
+	</div>
 </div>
