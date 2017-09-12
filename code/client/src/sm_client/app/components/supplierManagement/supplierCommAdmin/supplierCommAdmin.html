@@ -1,0 +1,17 @@
+<p> Supplier Communication Administration </p>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+    </ul>
+</div>
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <textarea ng-model="vm.lineRemarks" rows="4" cols="100" readonly="true"></textarea>
+        </div>
+    </div>
+    <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+</div>
