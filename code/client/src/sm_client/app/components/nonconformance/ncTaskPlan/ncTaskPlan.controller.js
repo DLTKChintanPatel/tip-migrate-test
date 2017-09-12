@@ -122,7 +122,8 @@ class NcTaskPlanController extends NonconformanceController {
                 pageSize: 5
             }
             gridConfig['onCellClick'] = (clickedCell) =>{
-                this.onCellClick(clickedCell, this);
+                var self = this;
+                this.onCellClick(clickedCell, self);
             }
             gridConfig['customizeColumns'] = (columns) => {
 			$.each(columns, function(index, col) {
@@ -206,9 +207,10 @@ class NcTaskPlanController extends NonconformanceController {
                 $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.vm.gridDataSourceConfiguration);
                 if (e.currentDeselectedRowKeys.length > 0 && this.isRowUpdated == true && !this.skipRowSaving) {
                     const deselectedRow = e.currentDeselectedRowKeys[0];
-                    const deselectedRowIndex = $("#gridContainer").dxDataGrid("instance").getRowIndexByKey(deselectedRow);
+                    let dataGrid = getGridInstance(this.ncTaskPlanGridContainer)
+                    const deselectedRowIndex = dataGrid.gridGetRowIndexByKey(deselectedRow);
                     $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
-                    this.vm.saveTaskPlans(true).then(data => {
+                    this.saveTaskPlans(true).then(data => {
                         this.isRowUpdated = false;
                     });
                 }else{
@@ -281,8 +283,8 @@ class NcTaskPlanController extends NonconformanceController {
             return gridConfig;   
         }
 
-    onCellClick(clickedCell, this){
-        this.selectTask = true;
+    onCellClick(clickedCell, self){
+        self.selectTask = true;
         $log.info('NcTaskPlanController::onCellClick', clickedCell);
         var currentRow = clickedCell.component.getSelectedRowKeys()[0];
 
@@ -302,7 +304,7 @@ class NcTaskPlanController extends NonconformanceController {
         $log.info('onCellClick', clickedCell);
 
         //mwi 5/3/2016 #32488 - changed the handling for allowEditKeyTaskdata. It is used to allow editting when the status is not WCL. 
-        if ((this.vm.ncStatus !== 'WCL' && this.ncPwadmin.allowEditKeyTaskData !== 'T') || this.isScreenReadOnly || this.currentRowIsReadOnly) {
+        if ((self.ncRecord.ncStatus !== 'WCL' && self.ncPwadmin.allowEditKeyTaskData !== 'T') || self.isScreenReadOnly || self.currentRowIsReadOnly) {
             $log.info('checkboxes are NOT editable');
             return;
         } else {
@@ -314,14 +316,14 @@ class NcTaskPlanController extends NonconformanceController {
         //mob 4/5/16 # 32249/32250: skillLevels is the list of valid Skill Levels (obtained, non-expired).
         //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
         //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
-        const hasSkillz = (data.skillLevel == null) || (this.skillLevels.indexOf(data.skillLevel) >= 0);
+        const hasSkillz = (data.skillLevel == null) || (self.skillLevels.indexOf(data.skillLevel) >= 0);
         
         if (angular.equals(dataField, 'inspectCompleteBool')) {
             if (data.inspectCompleteIsEditable) {
                 //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
-                if (hasSkillz || this.ncPwadmin.allowTaskPlanWoSkill == '2') {
+                if (hasSkillz || self.ncPwadmin.allowTaskPlanWoSkill == '2') {
                     if (clickedCell.data.inspectCompleteBool) {
-                        clickedCell.data.inspectedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
+                        clickedCell.data.inspectedBy = self.userData.loginId;
                         clickedCell.data.inspectComplete = 'T';
                         clickedCell.data.updateDateInspected = true;
                     } else {
@@ -331,7 +333,7 @@ class NcTaskPlanController extends NonconformanceController {
                     }
                 } else {
                     clickedCell.data.inspectCompleteBool = false;
-                    this.isRowUpdated = false;
+                    self.isRowUpdated = false;
                 }
             } else {
                 $log.warn('InspectionComplete is not editable due to taskPlanType', data.taskPlanType);
@@ -339,9 +341,9 @@ class NcTaskPlanController extends NonconformanceController {
         } else if (angular.equals(dataField, 'taskCompleteBool')) {
             if (data.taskCompleteIsEditable) {
                 //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
-                if (hasSkillz || this.vm.allowTaskPlanWoSkill == '2') {
+                if (hasSkillz || self.ncPwadmin.allowTaskPlanWoSkill == '2') {
                     if (clickedCell.data.taskCompleteBool) {
-                        clickedCell.data.completedBy = this.vm.$state.$current.locals.globals.userService.userData.loginId;
+                        clickedCell.data.completedBy = self.userData.loginId;
                         clickedCell.data.taskComplete = 'T';
                     } else {
                         clickedCell.data.dateCompleted = '';
@@ -350,7 +352,7 @@ class NcTaskPlanController extends NonconformanceController {
                     }
                 } else {
                     clickedCell.data.taskCompleteBool = false;
-                    this.vm.isRowUpdated = false;
+                    self.isRowUpdated = false;
                 }
             } else {
                 $log.warn('TaskComplete is not editable due to taskPlanType', data.taskPlanType);
@@ -396,8 +398,13 @@ class NcTaskPlanController extends NonconformanceController {
                     //     this.warningMessage = this.vari[0][message];
                     //     angular.element('#warningMess').modal('show');
                     // }
+                    this.drawRedAstrisk();
                 }
             });
+    }
+
+    drawRedAstrisk(){
+
     }
 
     updateViews() {
@@ -551,6 +558,9 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if(row != null){ 
             row.attachGrpTaskPlan = attachmentGrp;
+            this.isRowUpdated = true;
+            this.saveTaskPlans(true);   
+            this.isRowUpdated = false;
         }
     }
 
@@ -558,6 +568,9 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if(row != null){ 
             row.attachGrpResult = attachmentGrp;
+            this.isRowUpdated = true;
+            this.saveTaskPlans(true);   
+            this.isRowUpdated = false;
         }
     }
 
