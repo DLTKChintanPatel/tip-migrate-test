@@ -9,9 +9,14 @@
 </div>
 <div class="white-bk">
     <div class="row" id="menuBtns">
-        <div class="col-sm-12">
-
-        </div>
+            <div class="col-sm-9">
+            </div>
+        <div class="col-sm-3">
+                <button class="btn" title="Send"  ng-click="vm.send()"><i class="glyphicon glyphicon-print noMargin"></i></button>
+                <button class="btn" title="Preview"  ng-click="vm.preview()"><i class="glyphicon glyphicon-file noMargin"></i></button>
+                <button class="btn" title="Download"  ng-click="vm.download()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Clear"  ng-click="vm.clear()"><i class="glyphicon glyphicon-erase noMargin"></i></button>
+            </div>
     </div>
     <div class="row" id='Rating_Month_Year_Selection'>
         <div class="col-sm-6">
@@ -20,11 +25,24 @@
             </div>
             <div class="col-sm-4">
                 <label for='year'>{{vm.vari[0].YEAR}}</label>
-                <input type="text" class="form-control input-sm" id="year" placeholder="" ng-model="vm.year">
+                <input type="number" class="form-control input-sm" id="year" placeholder="" ng-model="vm.year">
             </div>
             <div class="col-sm-4">
                 <label for='month'>{{vm.vari[0].MONTH}}</label>
-                <input type="text" class="form-control input-sm" id="month" placeholder="" ng-model="vm.month">
+                <select type="text" class="form-control input-sm" id="month" ng-model="vm.month">
+                    <option value='1' >01-Jan</option>
+                    <option value='2' >02-Feb</option>
+                    <option value='3' >03-Mar</option>
+                    <option value='4' >04-Apr</option>
+                    <option value='5' >05-May</option>
+                    <option value='6' >06-Jun</option>
+                    <option value='7' >07-Jul</option>
+                    <option value='8' >08-Aug</option>
+                    <option value='9' >09-Sep</option>
+                    <option value='10'>10-Oct</option>
+                    <option value='11'>11-Nov</option>
+                    <option value='12'>12-Dec</option>
+                </select>
             </div>
             <div class="col-sm-12">
                 <label>
@@ -51,8 +69,8 @@
                     <label for="setupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="setupType" placeholder="" ng-model="vm.setupType">
-                </div>
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp for temp in vm.letterSetupTypeList" ></select>
+                 </div>
             </div>
             <div class="col-sm-12">
                 <label>
@@ -66,13 +84,13 @@
                 </div>
                 <div class="col-sm-4">
                     <label>
-                        <input type="radio" name='repOption' id="includeGraphic" ng-model="vm.includeGraphic">  
+                        <input type="radio" name='repOption' id="supplierLevel" value="supplier" checked="checked"  ng-model="vm.reportOption">  
                         {{vm.vari[0].SUPPLIER_LEVEL}}
                     </label>
                 </div>
                 <div class="col-sm-4">
                     <label>
-                        <input type="radio" name='repOption' id="includeGraphic" ng-model="vm.includeGraphic">  
+                        <input type="radio" name='repOption' id="siteCodeLevel" value='siteCode' ng-model="vm.reportOption">  
                         {{vm.vari[0].SITE_CODE_LEVEL}}
                     </label>
                 </div>
@@ -94,7 +112,7 @@
                 <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="text" class="form-control input-sm" id="supplierType" placeholder="" ng-model="vm.supplierType">
+                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList" ></select>
             </div>
         </div>
         <div class="row">
@@ -110,15 +128,15 @@
                 <label for="mrpStatus">{{vm.vari[0].SM_MRP_STATUS}}</label>
             </div>
             <div class="col-sm-1">
-                <input type="text" class="form-control input-sm" id="mrpStatus" placeholder="" ng-model="vm.mrpStatus">
+                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList" ></select>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-2">
-                <label for="srCatagory">{{vm.vari[0].SM_SR_CATEGORY}}</label>
+                <label for="srCategory">{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-7">
-                <input type="text" class="form-control input-sm" id="srCatagory" placeholder="" ng-model="vm.srCatagory">
+                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList" ></select>
             </div>
         </div>
     </div>
@@ -201,7 +219,7 @@
         </div>
         <div class="row" style="white-space:nowrap">
             <div class="col-sm-1">
-                <label for="qualTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}s</label>
+                <label for="qualTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="qualTwelveMonth" placeholder="" ng-model="vm.qualTwelveMonth">
