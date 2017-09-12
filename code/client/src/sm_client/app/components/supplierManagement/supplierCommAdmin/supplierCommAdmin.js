@@ -12,10 +12,13 @@ import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
+import header from './header/header';
+
 
 let supplierCommAdmin = angular.module('suppliercommadmin', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent'
+    'ui.sortable','adminuidrawer','tipqauicomponent',
+    header.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -23,6 +26,7 @@ let supplierCommAdmin = angular.module('suppliercommadmin', [
         $stateProvider
             .state('app.suppliermanagement.suppliercommadmin', {
                 url: '/suppliercommadmin',
+                abstract: true,
                 template: '<suppliercommadmin></suppliercommadmin>'
             });
     })

@@ -5,13 +5,53 @@
             <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
+        <li>
+            <a ui-sref="app.suppliermaster.query">{{vm.vari[0].SUPPLIER_COMM_ADMIN}}</a>
+        </li>
     </ul>
 </div>
-<div class="white-bk">
-    <div class="row">
-        <div class="col-sm-12">
-            <textarea ng-model="vm.lineRemarks" rows="4" cols="100" readonly="true"></textarea>
-        </div>
-    </div>
-    <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+
+<h3 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].COMMUNICATIONS}}
+</h3>
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="commHeader" role="presentation"  ui-sref-active="active">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].HEADER}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.header"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].HEADER}}
+                </a>
+                
+        </li>
+        <li id="commIntro" role="presentation"  ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].INTRODUCTION}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.introduction"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].INTRODUCTION}} 
+                </a>
+        </li>
+         <li id="commBody" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].BODY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.body"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].BODY}}
+                </a>
+        </li>
+        <li id="commChart" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].CHART}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.chart"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CHART}}
+                </a>
+        </li>
+        <li id="commClosing" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].CLOSING}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.closing"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CLOSING}}
+                </a>
+        </li>
+        <li id="commLetterList" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].LETTER_LIST}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.letterlist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LETTER_LIST}}
+                </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
 </div>

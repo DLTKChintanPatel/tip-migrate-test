@@ -1,0 +1,40 @@
+<p> Bid Calculator </p>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+    </ul>
+</div>
+    <div>
+        <div class="row form-inline">
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <label for="">{{vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-sm-5">
+                </div>
+                <div class="col-sm-3">
+                    <label for="">{{vm.vari[0].COMMODITY_CODE}}</label>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.partNumber">
+                </div>
+                <div class="col-sm-5 ">
+                        <div class="col-sm-2" style="margin: 0; padding: 0px">
+                                <button class="btn" ng-disabled="vm.partNumber == ''" ng-click="vm.loadPartNumber()"><i class="glyphicon glyphicon-search noMargin"></i></button>
+                    </div>
+                    <div class="col-sm-10" style="margin: 0; padding: 0px">
+                                <input type="text" style="width:100%" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.partNumberDescription">
+                </div>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" size="25" class="form-control input-sm" id="" placeholder="" readonly ng-model="vm.commodityCode">
+                </div>
+            </div>
+        </div>
+    
+</div>
