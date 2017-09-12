@@ -26,6 +26,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isNcViewOnly = false; 
+        this.ncType = this.ncIdentificationData.ncTypeObject;
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -88,7 +89,7 @@ class ncDiscrepancyController extends NonconformanceController {
         };
 
         this.standardDispoAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: false,
             moduleType: "NC",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -738,6 +739,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                     this.ncRecord = ncData.ncRecord;
                                     super.setHeaderInfo(this.ncRecord);
                                     // this.eraseRedBorders();
+                                    this.domain.setHighestLetter(this.scope.letterHighest);
                                     if(this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD'){
                                         this.updateViews();
                                     }
@@ -755,7 +757,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
         else if(this.ncRecord.ncStatus == 'WD'){
-            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            this.$state.go('app.nonconformance.ncdisposition');
         }
         else if(this.ncRecord.ncStatus == 'WA'){
             this.$state.go('app.nonconformance.nccausecorrectiveaction');
@@ -853,7 +855,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     "processCode":'',
                     "isPopupRevised":'F',
                     "isAttachmentRevised":'F',
-                    "detailedTaskPlanReq":'F',
+                    "detailedTaskPlanReq":this.ncType.activateDis == 'F'? this.ncType.activateTaskPlanningDis:'F',
                     "isLetterDeleted":'F',
                     "referenceDesignator":null,
                     "investigationMtsn":0,
