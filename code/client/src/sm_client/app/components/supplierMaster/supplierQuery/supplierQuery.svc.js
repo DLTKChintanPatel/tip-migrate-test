@@ -414,4 +414,5 @@ class supplierQueryService {
 }
 
 supplierQueryService.factory.$inject = ['dataService'];
+//supplierQueryService.factory.$inject = ['suppliermasterdomain'];
 export default supplierQueryService;

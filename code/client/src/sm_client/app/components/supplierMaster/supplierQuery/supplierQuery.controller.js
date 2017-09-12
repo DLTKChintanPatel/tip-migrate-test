@@ -11,20 +11,147 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridInstance = null;
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
+
+        //
+        this.vari = this.dataService.returnLanguage();        
+        //this.userData = this.dataService.getUser().getUserData();
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });       
+        //
         this.fromState = $stateParams.fromState;
-        var self = this;
+        this.suppliermasterdomain = suppliermasterdomain;
+        this.query = "AND 1";
         this.parent = SupplierMasterController;
         this.fromState = $stateParams.fromState;
+        this.location =  $location;
+        this.smFilterOperationsLineItem = {};
+        this.smSupplierInformationLineItem = {};
+        this.smRelationInformationLineItem = {};
+        this.smComboLineItem = {};
+        this.smDataLabels = {};
+        this.counter = 1;
+        this.bindCounter = 1;
+        this.isSmViewOnly = false; 
+        this.tracker = [ 0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+                         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+
         this.activate();
+        this.initUISortingOptions();
+        this.populateCodes();
+        this.bindDataToScreen();        
+            
+    }
+
+        initUISortingOptions() {
+        this.sortableOptionsSMDrawer = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsCriticalView = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.criticalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsQuantityView = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.quantityView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsStandardView = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.standardView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+    }
+
+     assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+        this.assignUILayoutDataSources(criticalView);
+        this.assignUILayoutDataSources(standardView)
+        this.assignUILayoutDataSources(quantityView);
+        this.assignUILayoutDataSources(adminDrawerView);
         
     }
-    
+
+        loadUILayout(){
+        //let smType = this.smRecord.smType
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : 'smSurveyResults',
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.criticalView) {
+                        this.criticalView = uiLayoutObj.criticalView;
+                    }
+                    if(uiLayoutObj.quantityView) {
+                        this.quantityView = uiLayoutObj.quantityView;
+                    }
+                    if(uiLayoutObj.standardView) {
+                        this.standardView = uiLayoutObj.standardView;
+                    }
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                //$log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            //this.enableDisableField();
+            if(this.smRecord){
+                if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
+                    this.setScreenViewOnly();
+                } 
+            }
+            this.drawAsterisks();
+        });
+      
+    }  
     activate() {
         super.activate();
         this.getGrid()
-
-         
+        this.populateCodes();
     }
+
     getGrid(){
         let request = {
             businessUnit: this.userData.businessUnit
@@ -66,14 +193,34 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     applyQuery(){
-
+         if(this.validateQueryBuilderRequiredFields())
             this.loadSupplierList();
+     }
 
+    getSupplierListData(){
+        let userData = this.dataService.getUser().getUserData();
+        let query = this.queryBuilder();
+
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "queryRequirements": query
+
+        }
+        return this.dataService.getSupplierListData(request).then(result => result.data);
+    }
+
+   getSRCategoryList(){
+        let userData = this.dataService.getUser().getUserData();
+        let listRequest = {
+            "businessUnit": userData.businessUnit,
+            "loginId": this.userData.loginId
+        }
+        return this.dataService.getSupplierList(listRequest).then(result => result.data);
     }
 
 
     loadSupplierList() {
-        this.supplierQueryGridData = this.supplierQueryService.getSupplierListData()
+        this.supplierQueryGridData = this.getSupplierListData()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
@@ -86,8 +233,674 @@ class SupplierQueryController extends SupplierMasterController {
                 $log.info('RESULTS: ', this.supplierQueryGridData);
             });
 
+        this.sortableOptionsSMDrawer = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsCriticalView = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.criticalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsQuantityView = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.quantityView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsStandardView = {
+            connectWith: '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.standardView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+      
+    }
+
+    defaultUiFields() {
+        this.adminDrawerView = [
+            {
+                id: "smSupplierName",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smSupplierName"
+            },
+            {
+                id: "smSupplierType",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smSupplierType"
+            },
+            {
+                id: "smSRCategory",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smSRCategory"
+            },
+            {
+                id: "smParentSupplier",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smParentSupplier"
+            },
+            {
+                id: "smSubtierSupplier",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smSubtierSupplier"
+            },
+            {
+                id: "smSupplierStatus",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smSupplierStatus"
+            },
+            {
+                id: "smMRPStatus",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smMRPStatus"
+            },
+            {
+                id: "smParentSupplier",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smParentSupplier"
+            },
+            {
+                id: "smProcessCode",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smProcessCode"
+            },
+            {
+                id: "smCommodityCode",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smCommodityCode"
+            },
+            {
+                id: "smSRCategory",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smSRCategory"
+            },
+            {
+                id: "smParentSupplier",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smParentSupplier"
+            },
+            {
+                id: "smCity",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smCity"
+            },
+            {
+                id: "smState",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smState"
+            },
+            {
+                id: "smZip",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smZip"
+            },
+            {
+                id: "smPartNumber",
+                elementType: "input",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smDataLabels",
+                bindValue: "smPartNumber"
+            }
+        ];
+        this.criticalView = [         
+           
+        ];
+           
+        this.quantityView = [         
+            {
+                id: this.counter++,
+                elementType: "dropdownOper",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "smSupplierInformationLineItem",
+                dropdownselection: "supplierInformationList",
+                bindValue: "column" + this.bindCounter,
+                ngChangeEventName: "onColumnChange"
+            },
+            {
+                id: this.counter++,
+                elementType: "dropdownOper",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "smFilterOperationsLineItem",
+                dropdownselection: "filterOperationsList",
+                bindValue: "operation" + this.bindCounter,
+                ngChangeEventName: "onOperationChange",
+            },
+            {
+                id: this.counter++,
+                elementType: "QBinput",
+                displayLabelID: "CRITERIA",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "criteria" + this.bindCounter,
+                ngClickEventName: "deleteRow"
+            }
+        ];
+
+        this.standardView = [         
+    ];
+        
+    }
+
+     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
+    bindDataToScreen() {
+        this.populateCodes();
+        this.loadUILayout();
+    }
+
+populateCodes() {
+    this.smFilterOperationsLineItem.filterOperationsList = [];
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col like 'snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: 'Which contains', group: "- TEXT -", template:"col like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: 'Which is not blank', group: "- TEXT -", template:"(col is not null or col != '')"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: 'Which is blank', group: "- TEXT -", template:"(col is null or col = '')"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: 'Does not contain', group: "- TEXT -", template:"col not like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: 'Ends with', group: "- TEXT -", template:"col like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: 'Does not end with', group: "- TEXT -", template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: 'Equals', group: "- NUMERIC -", template:"col = snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: 'Is less than', group: "- NUMERIC -", template:"col < snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: 'Is greater than', group: "- NUMERIC -", template:"col > snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: 'Is less than or equal to', group: "- NUMERIC -", template:"col <= snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: 'Is greater than or equal', group: "- NUMERIC -", template:"col >= snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: 'Is not equal to', group: "- NUMERIC -", template:"col != snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: 'Is before', group: "- DATE -", template:"col < 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: 'Is after', group: "- DATE -", template:"col > 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: 'Is on', group: "- DATE -", template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: 'Is between', group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:18, name: '', group: "- MRP Status -", template:"col = ''"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:19, name: 'A', group: "- MRP Status -", template:"col = 'A'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:20, name: 'D', group: "- MRP Status -", template:"col = 'D'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: "- MRP Status -", template:"col = 'U'"}); 
+    this.smSupplierInformationLineItem.supplierInformationList = [];
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name:'Supplier Name', group: "- Supplier Information -",column: 'G_VENDOR.V_NAME'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name:'Supplier Type', group: "- Supplier Information -",column: 'G_VENDOR.V_TYPE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name:'SR Category', group: "- Supplier Information -",column: 'G_VENDOR.SR_CATEGORY'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name:'Parent Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name:'Sub-tier Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name:'Supplier Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
+        
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Commodity Code', group: "- Relation Information -",column: 'G_COMM_CODE.COMM_REF_NUM'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'Zip', group: "- Relation Information -",column: 'G_VENDOR_SITES.ZIP'});
+
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name:'Part Number', group: "- Part Information -",column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name:'DUNS Number', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name:'Cage Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
+
+    this.smDataLabels.smSupplierName = "Supplier Name";
+    this.smDataLabels.smSupplierType = "Supplier Type";
+    this.smDataLabels.smSRCategory = "SR Category";
+    this.smDataLabels.smParentSupplier = "Parent Supplier";
+    this.smDataLabels.smSubtierSupplier = "Subtier Supplier";
+    this.smDataLabels.smSupplierStatus = "Supplier Status";
+    this.smDataLabels.smMRPStatus = "MRP Status";
+    this.smDataLabels.smParentSupplier = "Parent Supplier";
+    this.smDataLabels.smProcessCode = "Process Code";
+    this.smDataLabels.smCommodityCode = "Commodity Code";
+    this.smDataLabels.smSRCategory = "SR Category";
+    this.smDataLabels.smParentSupplier = "Parent Supplier";
+    this.smDataLabels.smCity = "City";
+    this.smDataLabels.smState = "State";
+    this.smDataLabels.smZip = "Zip";
+    this.smDataLabels.smPartNumber = "Part Number";
+    this.smDataLabels.smDUNSNumber = "DUNS Number";
+    this.smDataLabels.smCageCode = "Cage Code";
+    this.smDataLabels.smBusinessUnit = "Business Unit";
+
+    this.smFilterOperationsLineItem.filterOperationsTextList = [];
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col not like 'snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: 'Which contains', group: "- TEXT -", template:"col like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: 'Which is not blank', group: "- TEXT -", template:"(col is not null or col != '')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: 'Which is blank', group: "- TEXT -", template:"(col is null or col = '')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: 'Does not contain', group: "- TEXT -", template:"col not like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: 'Ends with', group: "- TEXT -", template:"col like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: 'Does not end with', group: "- TEXT -", template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList = [];
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: 'Equals', group: "- NUMERIC -", template:"col = snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: 'Is less than', group: "- NUMERIC -", template:"col < snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: 'Is greater than', group: "- NUMERIC -", template:"col > snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: 'Is less than or equal to', group: "- NUMERIC -", template:"col <= snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: 'Is greater than or equal', group: "- NUMERIC -", template:"col >= snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: 'Is not equal to', group: "- NUMERIC -", template:"col != snip"});
+    this.smFilterOperationsLineItem.filterOperationsDateList = [];
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: 'Is before', group: "- DATE -", template:"col < 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: 'Is after', group: "- DATE -", template:"col > 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: 'Is on', group: "- DATE -", template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: 'Is between', group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
+     
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList = [];
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:18, name: 'is blank', group: "- MRP Status -", template:"col is blank or col is null"});
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:19, name: 'equals A', group: "- MRP Status -", template:"col = 'A'"});
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:20, name: 'equals D', group: "- MRP Status -", template:"col = 'D'"});
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:21, name: 'equals U', group: "- MRP Status -", template:"col = 'U'"});    
+
+    this.smFilterOperationsLineItem.srList = [];
+    this.idMaker = 1001;
+    this.getSRCategoryList().then(data => {
+        this.smFilterOperationsLineItem.srList = data.srCategoryList;
+        this.smFilterOperationsLineItem.src = [];
+        for(var i=0; i < this.smFilterOperationsLineItem.srList.length; i++){
+            this.smFilterOperationsLineItem.src.push(
+                {id: this.idMaker++, name: this.smFilterOperationsLineItem.srList[i].srCategory, group: "- SR Category - ", template: "col = 'snip'"});
+        }
+    })
+
+       
+}
+
+onOperationChange(bindValue,id) {
+        
+        let menu = this.lookUpUIElementById[id];
+       
+        if (( menu.dataSource[menu.bindValue] == 3 ) ||
+            ( menu.dataSource[menu.bindValue] == 4 ) ||
+            ( menu.dataSource[menu.bindValue] == 18 ) ||
+            ( menu.dataSource[menu.bindValue] == 19 ) ||
+            ( menu.dataSource[menu.bindValue] == 20 ) ||
+            ( menu.dataSource[menu.bindValue] == 21 ) ||
+            ( menu.dataSource[menu.bindValue] > 1000 )) {
+            this.lookUpUIElementById[id+1].isReadOnly = true;
+            this.tracker[id+1] = 0;
+           } else {
+            this.lookUpUIElementById[id+1].isReadOnly = false;
+            this.tracker[id+1] = 1;
+           }
+
+    }
+
+
+onColumnChange(bindValue,id) {
+        
+        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16];
+        var numeric = [];
+        var dates = [];
+        var mrpStatus = [7];
+        let columnname = this.lookUpUIElementById[id];
+
+        if ( columnname.dataSource[columnname.bindValue] == 3 ){
+           this.lookUpUIElementById[id+2].elementType = "QBinput";
+           this.lookUpUIElementById[id+2].isReadOnly = true;
+           this.lookUpUIElementById[id+1].dropdownselection = "src";
+           return;
+        }       
+        let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+           this.lookUpUIElementById[id+2].elementType = "QBinput";
+           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
+           this.lookUpUIElementById[id+2].isReadOnly = false;
+           return;
+
+        }
+        a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+           this.lookUpUIElementById[id+2].elementType = "number";
+           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
+           this.lookUpUIElementById[id+2].isReadOnly = false;
+           return;
+        }   
+        a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+           this.lookUpUIElementById[id+2].elementType = "date";
+           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
+           this.lookUpUIElementById[id+2].isReadOnly = false;
+           return;
+        }
+        a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+           this.lookUpUIElementById[id+2].elementType = "QBinput";
+           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
+           this.lookUpUIElementById[id+2].isReadOnly = false;
+           return;
+        }
+        
+        
+    }
+
+
+deleteRow(id) {
+        var index = -1;
+        var i;
+        for (i in this.quantityView) {
+            if (this.quantityView[i].id == id) {
+                index = i;
+                break;
+            }
+        }
+
+      this.tracker[id-2] = 0;
+      this.tracker[id-1] = 0;
+      this.tracker[id] = 0;
+        
+        if (index !== -1) {
+            this.quantityView.splice(index-2, 3);
+        }
+    }
+
+getFirstAvailable(start) {
+    var i ;
+    start++;
+    for (i = start; i < 200; i += 3 ){
+    if ( this.tracker[i] == 1) return i;
+    }
+    return 0;
+}
+
+newQuery() {
+        this.bindCounter++;
+        this.tracker[this.counter] = 1;
+        this.quantityView.push({
+                id: this.counter++,
+                elementType: "dropdownOper",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "smSupplierInformationLineItem",
+                dropdownselection: "supplierInformationList",
+                bindValue: "column" + this.bindCounter,
+                ngChangeEventName: "onColumnChange"    
+            });
+        this.tracker[this.counter] = 1;
+
+        this.quantityView.push({
+                id: this.counter++,
+                elementType: "dropdownOper",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "smFilterOperationsLineItem",
+                dropdownselection: "filterOperationsList",
+                bindValue: "operation" + this.bindCounter,
+                ngChangeEventName: "onOperationChange"
+            });
+        this.tracker[this.counter] = 1;
+
+        this.quantityView.push({
+                id: this.counter++,
+                elementType: "QBinput",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "criteria" + this.bindCounter,
+                ngClickEventName: "deleteRow"                
+            });
+       
+       this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+       let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+       this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+       $log.info('newQuery:counter: ', this.counter);
+    }
+
+queryBuilder() {
+        if(this.validateQueryBuilderRequiredFields())
+           return this.builderQuery();       
+    }
+
+builderQuery() {
+        let start = this.getFirstAvailable(0);
+        
+        if ( start == 0 ) return null;
+
+        let columnSource = this.lookUpUIElementById[start];
+        start++;
+        let operationSource = this.lookUpUIElementById[start];
+        start++;
+        let criteriaSource = this.lookUpUIElementById[start];
+
+        var i;
+        var column;
+        var template;
+        var clause = '';
+        var whereClause = '';
+        var full;
+
+       while (start) {
+              column = this.getColumn(columnSource.dataSource[columnSource.bindValue]);
+              template = this.getTemplate(operationSource.dataSource[operationSource.bindValue]);
+              clause = this.parametizeString('col',column,template);
+//              $log.info( "clause " + clause);
+              if (( operationSource.dataSource[operationSource.bindValue] == 3 ) ||
+                  ( operationSource.dataSource[operationSource.bindValue] == 4 ) ||
+                  ( operationSource.dataSource[operationSource.bindValue] == 18) ||
+                  ( operationSource.dataSource[operationSource.bindValue] == 19) ||
+                  ( operationSource.dataSource[operationSource.bindValue] == 20) ||
+                  ( operationSource.dataSource[operationSource.bindValue] == 21)) {
+                        whereClause = whereClause + " AND " + clause;
+///                        $log.info( "whereClause " + whereClause);                
+              } else if ( operationSource.dataSource[operationSource.bindValue] > 1000) {
+                full = this.parametizeString('snip',this.getSRCategory(operationSource.dataSource[operationSource.bindValue]),clause);
+                whereClause = whereClause + " AND " + full;
+              } else {
+              full = this.parametizeString('snip',criteriaSource.dataSource[criteriaSource.bindValue],clause);
+              if (operationSource.dataSource[operationSource.bindValue] == 17)
+                full = this.parametizeString('snip1',criteriaSource.dataSource[criteriaSource.bindValue],full);
+              whereClause = whereClause + " AND " + full;
+//              $log.info( "whereClause " + whereClause);   
+              }     
+
+        start = this.getFirstAvailable(start);
+
+        if (start==0)  break;
+        columnSource = this.lookUpUIElementById[start];
+        start++;
+        operationSource = this.lookUpUIElementById[start];
+        start++;
+        criteriaSource = this.lookUpUIElementById[start];
             
     }
+    return whereClause;
+}
+
+clearFilters() {
+    var i ;
+    for (i = 3; i < 200; i += 3 ){
+    if ( this.tracker[i] == 1) this.deleteRow(i);
+    }
+}
+
+getSRCategory(id) {
+        var i;
+        for (i in this.smFilterOperationsLineItem.src) {
+            if (this.smFilterOperationsLineItem.src[i].id == id) {
+                return this.smFilterOperationsLineItem.src[i].name;
+            }
+        }
+    }
+
+
+getColumn(id) {
+        var i;
+        for (i in this.smSupplierInformationLineItem.supplierInformationList) {
+            if (this.smSupplierInformationLineItem.supplierInformationList[i].id == id) {
+                return this.smSupplierInformationLineItem.supplierInformationList[i].column;
+            }
+        }
+    }
+
+getTemplate(id) {
+        var i;
+        if ( id > 1000 )
+            return "col = 'snip'";
+
+        for (i in this.smFilterOperationsLineItem.filterOperationsList) {
+            if (this.smFilterOperationsLineItem.filterOperationsList[i].id == id) {
+                return this.smFilterOperationsLineItem.filterOperationsList[i].template;
+            }
+        }
+    }
+drawRedBorders() {        
+        var i ;
+        var columnname;
+        for (i = 0; i < 200; i++ ){
+            if ( this.tracker[i] == 1) {
+                columnname = this.lookUpUIElementById[i];
+                if (columnname.isRequired && !columnname.dataSource[columnname.bindValue])
+                    columnname.drawRedBorder = true;
+                else
+                    columnname.drawRedBorder = false;
+            }
+        }
+
+    }
+
+    /**Draw red borders around required fields. */    
+eraseRedBorders() {
+        var i ;
+        for (i = start; i < 200; i += 3 ){
+            if ( this.tracker[i] == 1) {
+                columnname = this.lookUpUIElementById[id];
+                if (columnname.dataSource[columnname.bindValue])
+                    columnname.isRequired.drawRedBorder = false;
+            }
+        }
+
+    }
+
+validateQueryBuilderRequiredFields() {
+        let isValid = true;
+        var columnname;
+        
+        var i ;
+        for (i = 0; i < 200; i++ ){
+            if ( this.tracker[i] == 1) {
+                columnname = this.lookUpUIElementById[i];
+                if (typeof columnname.dataSource[columnname.bindValue] === "undefined"){
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+        
+    
+        if(!isValid){
+            this.drawRedBorders();
+            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+        }
+
+        return isValid;
+    
+}
+
+
+parametizeString(str0,str1,str2){
+    //$log.info(string_parameterize("tableName.columnName","(col is null or col = '')"));
+    return str2.split(str0).join(str1);
+}
+
+/**Draw red asterisk after field label */
+drawAsterisks() {
+            ;
+    }
+
+
 }
 
 export default SupplierQueryController;
