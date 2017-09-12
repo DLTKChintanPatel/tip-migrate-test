@@ -7,7 +7,7 @@
                     <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.auditCriteriaGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
                 </div>
             </div>
-            <tipadminuidrawer sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer ng-class="{'ng-hide': vm.userData.restrictSupplier && !vm.userData.menuAccessMap.AMfrmAmType472 }" sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
@@ -113,7 +113,7 @@
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.userData.restrictSupplier" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAudit()">{{vm.vari[0].REASSIGN_AUDIT}}</button>

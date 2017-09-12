@@ -151,7 +151,8 @@ class NcIdentificationController extends NonconformanceController {
                             businessUnit:this.userData.businessUnit,
                             ncsn: data.nonconformance.ncsn,
                             siteCode: this.userData.restrictSupplierSite,
-                            supplierNumber: this.userData.restrictSupplier
+                            supplierNumber: this.userData.restrictSupplier,
+                            securityGroups: this.userData.securityGroups
                         }
                         this.ncIdentificationService.getNcRecord(reqParams).
                             then(ncData => {

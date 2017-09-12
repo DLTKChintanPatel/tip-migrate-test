@@ -1,0 +1,274 @@
+'use strict';
+import $log from 'hlog';
+
+class ncTaskPlanService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    // caTaskPlanGridData(request) {
+    //     return this.dataService.getCaTaskPlans(request).then(result => result.data);
+    // }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveNcTaskPlans(request, hideLoadPanel) {
+        return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => result.data);
+    }
+
+    ncTaskPlanGridData(request){
+        return this.dataService.nonconformanceTaskLoad(request).then(result => {
+            for (let i = 0; i < result.data.taskPlanData.length; i++) {
+                let taskPlan =  result.data.taskPlanData[i];
+                //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
+                taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
+
+                taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
+                taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType, request);
+            }
+        });
+    }
+
+    getTaskPlanTemplate(request) {
+        return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
+    }
+
+    isTaskCompleteEditable(taskPlanType, request) {
+        if (request.allowEditKeyTaskData.toLowerCase() === 't' || request.ncStatus.toLowerCase() === 'wcl') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return true;
+            case 'i':
+                return false;
+            case 'b':
+                return true;
+            default:
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    isInspectionCompleteEditable(taskPlanType, request) {
+        if (request.allowEditKeyTaskData.toLowerCase() === 't' || request.ncStatus.toLowerCase() === 'wcl') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return false;
+            case 'i':
+                return true;
+            case 'b':
+                return true;
+            default:
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    getTaskPlanGridColumns(lang, self){
+         let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CATEGORY_CODE,
+                allowEditing: false,
+                cssClass: 'readonly'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CATEGORY_CODE_DESC,
+                allowEditing: false,
+                cssClass: 'readonly'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE,
+                allowEditing: self.ncPwadmin.allowTaskPlanSequence === 'T'? true:false,
+                sortOrder: 'asc'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.NC_LETTER,
+                cssClass: self.ncType.consolidateTaskPlan === 'T'? '':'readonly',
+                allowEditing: self.ncType.consolidateTaskPlan === 'T'? true:false
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'assignTo',
+                caption: lang.ASSIGNED_TO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateActionDue',
+                caption: lang.DATE_ACTION_DUE,
+                dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_ACTION_DUE,
+                dataType: "date"
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskCompleteBool',
+                caption: lang.CORRECT_OR_PREVENT,
+                dataType: 'boolean',
+                allowEditing: true
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspectCompleteBool',
+                caption: lang.CORRECT_OR_PREVENT,
+                dataType: 'boolean',
+                allowEditing: true
+            },
+            {            
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.ASSIGNED_TO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_COMPLETED,
+                dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'completedBy',
+                caption: lang.COMPLETED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_MODIFIED,
+                dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.MODIFIED_BY
+            },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'inspectedBy',
+            //     caption: lang.COMPLETED_BY
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'isResultTextRevisedBool',
+            //     caption: lang.COMPLETED_BY,
+            //     dataType: "boolean"
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'preventTaskPlanEditSeqBool',
+            //     caption: lang.COMPLETED_BY,
+            //     dataType: "boolean"
+            // },
+        ];
+        return columns;
+    }
+    
+    getNcTaskCodesGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.APPLIES_TO_FRACAS
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateUpperColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateName',
+                caption: lang.TASK_PLAN_TEMPLATE_NAME
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.templateDesc',
+                caption: lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTaskPlanTemplateUpper.businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateLowerColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'taskCode',
+                caption: lang.CORRECTIVE_ACTION_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskDesc',
+                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskSequence',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.TASK_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } 
+        ];
+        return columns;
+    }
+
+    static factory(dataService) {
+        return new ncTaskPlanService(dataService);
+    }
+}
+
+ncTaskPlanService.factory.$inject = ['dataService'];
+export default ncTaskPlanService;

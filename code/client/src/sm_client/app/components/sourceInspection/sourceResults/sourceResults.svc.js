@@ -8,67 +8,95 @@ class sourceResultsService {
 
     getListGridColumns(lang){
          let columns = [
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',        
                 alignment: 'center',
                 dataField: 'critCode',
                 caption: lang.CRITERIA_CODE
             }, 
-            {
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'critDesc',
                 caption: lang.DESCRIPTION
             }, 
             {
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: '',
                 caption: lang.SERIAL_NUMBERS
             }, 
-            {
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: '',
                 caption: lang.VARIABLE_ACTUAL
             }, 
-            {
+            {   
                 alignment: 'center',
-                dataField: '',
-                caption: lang.PASS_FAIL
+                dataField: 'pfCode',
+                caption: lang.PASS_FAIL,
+                cellTemplate: function (container, options) {
+                        container.addClass('tip-blue-background');
+                        container[0].innerText = "";
+                }
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.TARGET
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.SAMPLE_QTY
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.PASS_QTY
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.FAIL_QTY
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'dfltCritStatus',
                 caption: lang.STATUS
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.DEFECT_CODE
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.ROW_ORDER
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
                 caption: lang.PIECES
