@@ -1125,6 +1125,7 @@ page-footer .page-footer-inner {
     position: fixed; } }
 
 .inner-scroll {
+  overflow-x: hidden;
   overflow-y: scroll;
   height: calc(100vh - 8vh); }
 
@@ -2440,6 +2441,14 @@ page-footer .page-footer-inner {
   .page-header.navbar .top-menu .navbar-nav > li.dropdown-user .dropdown-toggle:hover {
     background-color: #3f4f62; } }
 
+/* red boarder and validation styles.*/
+.required {
+  color: red; }
+
+.required-field {
+  border-color: red !important;
+  border-width: 1px !important; }
+
 .panel-heading a:after {
   font-family: 'Glyphicons Halflings';
   content: "\e113";
@@ -2500,9 +2509,6 @@ tipqaui .well-sm {
 tipqaui .well-sm {
   padding: 5px; }
 
-tipqaui .slimAttachmentBar .well-sm {
-  padding: 0px; }
-
 tipadminuidrawer .white-bg {
   background-color: white; }
 
@@ -2512,9 +2518,6 @@ tipadminuidrawer .show-on-top {
 tipadminuidrawer .admin-drawer-container {
   max-height: 100%;
   overflow: auto; }
-
-textarea {
-  resize: none; }
 
 .uppercase input {
   text-transform: uppercase; }
@@ -2631,6 +2634,15 @@ textarea {
 #supplierCategory span.glyphicon {
   font-size: 2.0em; }
 
+cataskplan .dx-datagrid-rowsview td[role=gridcell].readonly {
+  background-color: lightgray;
+  border-bottom: 1px solid lightgray;
+  border-top: 1px solid lightgray; }
+
+cataskplan .dx-selection td[role=gridcell].readonly {
+  color: #ffffff;
+  background-color: #305496; }
+
 .dx-overlay-wrapper {
   color: #333;
   font-weight: normal;
@@ -2662,6 +2674,69 @@ textarea {
 
 .uppercase {
   text-transform: uppercase; }
+
+/*
+
+
+AttachmentBAR.css -------------------------------------------------------------------------
+*/
+.modal-dialog {
+  margin-top: 160px !important; }
+
+attachmentbar .centerText {
+  text-align: center; }
+
+attachmentbar .disabled {
+  color: lightgray; }
+
+attachmentbar .enabled {
+  color: steelblue; }
+
+attachmentbar .light {
+  color: gray; }
+
+attachmentbar table {
+  border-collapse: collapse; }
+
+attachmentbar td + td,
+attachmentbar th + th {
+  border-left: 1px solid steelblue; }
+
+attachmentbar tr + tr {
+  border-top: 1px solid steelblue; }
+
+attachmentbar .smallPadding {
+  padding: 5px; }
+
+attachmentbar .smallText {
+  font-size: 9pt; }
+
+attachmentbar .mediumText {
+  font-size: 10pt; }
+
+attachmentbar .largeText {
+  font-size: 11pt; }
+
+attachmentbar .padLeft {
+  padding-left: 5px; }
+
+attachmentbar .noOutline {
+  background: none !important;
+  border: none;
+  padding-top: 0px; }
+
+attachmentbar .hidden {
+  display: none; }
+
+attachmentbar .well-sm {
+  padding: 0px;
+  margin-bottom: 0px;
+  margin-top: 0px; }
+
+attachmentbar .noMargin {
+  padding-top: 0px;
+  margin-top: -10px;
+  margin-left: 2px; }
 
 .Header-drawable-wrapper .tab-pane .sepa_el {
   border-bottom: 2px solid #DDDDDD; }
@@ -2699,3 +2774,26 @@ textarea {
 .row.no-gutters > [class*=" col-"] {
   padding-right: 0;
   padding-left: 0; }
+
+.make-columns {
+  -moz-column-width: 19em;
+  -webkit-column-width: 19em;
+  -moz-column-gap: 1em;
+  -webkit-column-gap: 1em; }
+
+.make-columns > div {
+  display: inline-block;
+  padding: .5rem;
+  width: 100%; }
+
+.input-width {
+  display: inline-block; }
+
+#traceByLot .modal-dialog {
+  width: 50%; }
+
+#allocateDeallocate .modal-dialog {
+  width: 50%; }
+
+#tracebility .modal-dialog {
+  width: 275px; }
