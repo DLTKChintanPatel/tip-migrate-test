@@ -7,7 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
-public class SrQicRanks {
+public class SrQicRanks implements java.io.Serializable {
     private String supplierNumber;
     private String qicCode;
     private long qicWeight;
