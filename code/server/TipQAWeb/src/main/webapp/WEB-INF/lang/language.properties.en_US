@@ -1060,3 +1060,24 @@ SUPPLIER_LEVEL = Supplier Level
 SITE_CODE_LEVEL = Site Code Level
 SHOW_PRINTER_OPTIONS = Show Printer Options
 
+# Supplier Comm Admin
+SUPPLIER_COMM_ADMIN = Supplier Communication Admin
+COMMUNICATIONS = Communications
+HEADER = Header
+INTRODUCTION = Introduction
+BODY = Body
+CHART = Chart
+CLOSING = Closing
+LETTER_LIST = Letter List
+BLANK_LINES_IN_HEADER = Blank Lines in Header
+SHOW_ADDRESS_LINES = Show Address Lines
+
+SHOW_INTRODUCTION = Show Introduction
+SHOW_TODAYS_DATE = Show Today's Date
+SHOW_ATTENTION_LINE = Show Attention Line
+SHOW_SUBJECT_LINE = Show Subject Line
+SHOW_SALUTATION = Show Salutation
+SHOW_REPORT_TITLE = Show Report Title
+SHOW_DATE_RANGE_LABEL = Show Dt. Range Label
+DISPLAY_LABEL_SUPPLIER_BEFORE = Display Label "Supplier" Before Displaying the Supplier Name
+DISPLAY_LABEL_SUPP_ADDRESS = Display Label "Supplier Address" Before Displaying the Supplier Address
