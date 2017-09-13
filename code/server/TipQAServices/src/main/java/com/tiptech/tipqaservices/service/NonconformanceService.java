@@ -81,6 +81,7 @@ import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
+import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -2056,7 +2057,9 @@ public class NonconformanceService {
         }
         nclineUpdate.setPopupComplete("F");
         nclineUpdate.setIsPopupRevised("F");
-        nclineUpdate.setDetailTaskPlanReq("F");
+        if(isNullorEmpty(nclineUpdate.getDetailTaskPlanReq())){
+            nclineUpdate.setDetailTaskPlanReq("F");
+        }
         nclineUpdate.setIsLetterDeleted("F");
         nclineUpdate.setAttachmentGrpInvestigation(0);
         nclineUpdate.setInvestigationMtsn(0L);   
@@ -2341,6 +2344,7 @@ public class NonconformanceService {
             boolean canSave = false;
             NclineC updatesNclineC = new NclineC();
             BeanUtils.copyProperties(nclineC, updatesNclineC,PropertyHelper.getNullPropertyNames(nclineC));
+            
             updatesNclineC.setRevision(fetchedNclineC.getRevision());
             String[] excludedProperties = {"ndate", "causeDescription", "correctiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isCauseTextRevised", "isCaTextRevised", "nclineCPk", "isPopupRevised","popupComplete"};
             canSave = (PropertyHelper.isModified(fetchedNclineC, updatesNclineC, false, excludedProperties) || 
@@ -2368,12 +2372,119 @@ public class NonconformanceService {
         return response;
     }
     
+    public NclineDListDTO saveNclineDForNc(NclineDListDTO req) throws Exception{
+        NclineDListDTO response = new NclineDListDTO();
+        List<NclineD> nclineDListResponse = new ArrayList<>();
+        List<NclineD> nclineDList = req.getNcLineDList();
+        List<NclineD> nclineDListFromDb = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+        if(!isNull(nclineDListFromDb)){
+            nclineDListFromDb.forEach((nclineDFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < nclineDList.size() && !found; i++) {
+                    found = (nclineDList.get(i).getNcLetter().equals(nclineDFromDb.getNcLetter()) && (nclineDList.get(i).getLineNumber() == (nclineDFromDb.getLineNumber())));
+                }
+                if (!found) {
+                    nonconformanceDAO.deleteNcLetterFromNclineD(nclineDFromDb);
+                }
+            });
+        }
+        for(NclineD nclineD: nclineDList){
+            NclineD nclineDUpdate = null;
+            NclineD fetchedNclineD = null;
+            nclineD.setNcsn(req.getNcsn());
+            boolean found = false;
+            for(int i = 0; i < nclineDListFromDb.size() && !found; i++) {
+                if (nclineDListFromDb.get(i).getNcLetter().equals(nclineD.getNcLetter()) && (nclineDListFromDb.get(i).getLineNumber() == nclineD.getLineNumber())) {
+                    fetchedNclineD = nclineDListFromDb.get(i);
+                    found = true; 
+                }
+            }
+             boolean isNew = isNull(fetchedNclineD);
+            boolean canSave = false;
+            
+            NclineD updatesNclineD = new NclineD();
+            BeanUtils.copyProperties(nclineD, updatesNclineD,PropertyHelper.getNullPropertyNames(nclineD));
+            
+            if (isNew) {
+                canSave = true;
+                nclineDUpdate = updatesNclineD;
+                //SET DEFAULT PEOPERTIES     
+//                setDeafultNclineFields(nclineUpdate);
+            } else {
+                updatesNclineD.setRevision(fetchedNclineD.getRevision());
+                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete"};
+                canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties) || 
+                        ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))  ||
+                        ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())));
+                nclineDUpdate = fetchedNclineD;
+            }
+            if (!canSave) {
+                nclineDListResponse.add(nclineDUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+
+            nclineDUpdate.setNdate(dateUtils.getCurrentDBDate());
+            nclineDUpdate.setLoginid(req.getLoginId());
+            if (isNew) {
+                nclineDUpdate.setRevision(1);
+                nclineDUpdate.setBusinessUnit(req.getBusinessUnit());
+                updateNclineDMemoText(nclineDUpdate);
+                nonconformanceDAO.saveNcLineD(nclineDUpdate);
+            } else {
+//                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
+                String[] excludedProperties = {"ndate", "nclineDPk"};
+//                updatesNcline.setNdate(dateUtils.getCurrentDBDate());
+//                updatesNcline.setLoginid(req.getLoginId());
+//                updatesNcline.setNclinePk(nclineUpdate.getNclinePk());
+                BeanUtils.copyProperties(updatesNclineD, nclineDUpdate, excludedProperties);
+                nclineDUpdate.setRevision(nclineDUpdate.getRevision() + 1);  
+                updateNclineDMemoText(nclineDUpdate);
+                nonconformanceDAO.updateNcLineD(nclineDUpdate);
+            }
+            nclineDListResponse.add(nclineDUpdate);
+
+//            updatesNclineD.setRevision(fetchedNclineD.getRevision());
+//            String[] excludedProperties = {"ndate", "dispDescription", "isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete"};
+//            canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties) || 
+//                    ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))  ||
+//                    ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())));
+//            nclineDUpdate = fetchedNclineD;
+//            if (!canSave) {
+//                nclineDListResponse.add(nclineDUpdate);
+//            }
+//            if (!canSave) {
+//                continue;
+//            }
+//            nclineDUpdate.setNdate(dateUtils.getCurrentDBDate());
+//            nclineDUpdate.setLoginid(req.getLoginId());
+//            String[] excludedProperties_ = {"ndate", "nclinePk"};
+//            BeanUtils.copyProperties(updatesNclineD, nclineDUpdate, excludedProperties_);
+//            nclineDUpdate.setRevision(nclineDUpdate.getRevision() + 1); 
+//            updateNclineDMemoText(nclineDUpdate);
+//            nonconformanceDAO.updateNcLineD(nclineDUpdate);
+//            nclineDListResponse.add(nclineDUpdate);
+        }
+        for(NclineD nclineD :nclineDListResponse){
+            nclineD.setLetterAndLine(nclineD.getNcLetter()+String.valueOf(nclineD.getLineNumber()));
+        }
+        response.setNcLineDList(nclineDListResponse);
+        return response;
+    }
+    
     private void updateNclineCMemoText(NclineC nclineC) {
         if(nclineC.getIsCauseTextRevised().equalsIgnoreCase("T")){
             nclineC.setCauseMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCauseDescription(), nclineC.getCauseMtsn()));  
         }
         if(nclineC.getIsCaTextRevised().equalsIgnoreCase("T")){
             nclineC.setCorrectMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCorrectiveActionDescription(), nclineC.getCorrectMtsn()));  
+        }
+    }
+    
+    private void updateNclineDMemoText(NclineD nclineD) {
+        if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
+            nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), nclineD.getDispMtsn()));  
         }
     }
     

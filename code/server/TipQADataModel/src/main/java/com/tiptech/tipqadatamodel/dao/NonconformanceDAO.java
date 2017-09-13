@@ -36,6 +36,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -412,6 +413,8 @@ public class NonconformanceDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NclineD.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("ncLetter"));
+        cr.addOrder(Order.asc("lineNumber"));
         List<NclineD> nclineDRecords = cr.list();
         return nclineDRecords;
     }
@@ -448,6 +451,38 @@ public class NonconformanceDAO extends BaseDAO {
             session.close(); 
             throw e; 
         } 
+    }
+    
+    public void deleteNcLetterFromNclineD(NclineD ncl) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        NclineDHist nclineDHist = new NclineDHist();
+
+        try {
+            //Delete child ncSerialCreate records 
+            Query query = session.createQuery("delete NcSerialDisp where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit and lineNumber =:lineNumber");
+            query.setParameter("ncsn", ncl.getNcsn());
+            query.setParameter("ncLetter", ncl.getNcLetter());
+            query.setParameter("businessUnit", ncl.getBusinessUnit());  
+            query.setParameter("lineNumber", ncl.getLineNumber()); 
+            query.executeUpdate();
+            
+            session.delete(ncl);
+            //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
+            BeanUtils.copyProperties(ncl, nclineDHist);
+            nclineDHist.setIsLetterDeleted("T");
+            nclineDHist.setRevision(ncl.getRevision() + 1);
+            session.save(nclineDHist);            
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
     }
     
     

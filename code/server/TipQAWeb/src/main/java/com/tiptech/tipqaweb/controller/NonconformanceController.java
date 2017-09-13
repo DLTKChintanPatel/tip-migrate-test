@@ -26,6 +26,7 @@ import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
+import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -486,6 +487,20 @@ public class NonconformanceController {
             response = nonconformanceService.saveCaCoForNc(req);
         } catch (Exception e) {
             response = new NclineCListDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveDisposition", method = RequestMethod.PUT)
+    public @ResponseBody NclineDListDTO saveNclineDForNc(@RequestBody NclineDListDTO req){
+        NclineDListDTO response = null;
+        try {
+            response = nonconformanceService.saveNclineDForNc(req);
+        } catch (Exception e) {
+            response = new NclineDListDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
