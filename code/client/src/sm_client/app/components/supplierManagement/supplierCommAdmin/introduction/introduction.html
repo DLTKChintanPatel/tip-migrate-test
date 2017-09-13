@@ -1,0 +1,98 @@
+<div>
+    <div class="row form-inline">
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label>
+                    <input type="checkbox" id="showDate"  ng-model="vm.showDate">
+                    {{vm.vari[0].SHOW_TODAYS_DATE}}
+                </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" readonly='true' ng-disabled="!vm.showDate" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label>
+                        <input type="checkbox" id="showAttenLines"  ng-model="vm.showAttenLines">
+                        {{vm.vari[0].SHOW_ATTENTION_LINE}}
+                    </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.showAttenLines" class="form-control input-sm" id="attenLines" ng-model="vm.attenLines">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label>
+                            <input type="checkbox" id="showSubjectLine"  ng-model="vm.showSubjectLine">
+                            {{vm.vari[0].SHOW_SUBJECT_LINE}}
+                        </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.showSubjectLine" class="form-control input-sm" id="subjectLines" ng-model="vm.subjectLines">
+            </div>
+        </div>
+
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label>
+                        <input type="checkbox" id="showSalutation"  ng-model="vm.showSalutation">
+                        {{vm.vari[0].SHOW_SALUTATION}}
+                    </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.showSalutation" class="form-control input-sm" id="salutation" ng-model="vm.salutation">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label>
+                    <input type="checkbox" id="showReportTitle"  ng-model="vm.showReportTitle">
+                    {{vm.vari[0].SHOW_REPORT_TITLE}}
+                </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.showReportTitle" class="form-control input-sm" id="reportTitle" ng-model="vm.reportTitle">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label>
+                        <input type="checkbox" id="showDateRangeLbl"  ng-model="vm.showDateRangeLbl">
+                        {{vm.vari[0].SHOW_DATE_RANGE_LABEL}}
+                    </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.showDateRangeLbl" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.dateRangeLbl">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <label>
+                <input type="checkbox" id="dispSupplierBefore"  ng-model="vm.dispSupplierBefore">
+                {{vm.vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
+            </label>
+        </div>
+        <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="dispSupplierAddress"  ng-model="vm.dispSupplierAddress">
+                    {{vm.vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
+                </label>
+            </div>
+        <div class="col-sm-12">
+            <label>
+            <input type="checkbox" id="showIntroText"  ng-model="vm.showIntroText">
+                {{vm.vari[0].SHOW_INTRODUCTION}}
+            </label>
+        </div>
+        <div class="col-sm-12 ">
+            <textarea id='introdText' ng-model="vm.introdText" rows="12" cols="100" ng-disabled="!vm.showIntroText" ng-readonly="!vm.showIntroText"></textarea>
+        </div>
+    </div>
+</div>

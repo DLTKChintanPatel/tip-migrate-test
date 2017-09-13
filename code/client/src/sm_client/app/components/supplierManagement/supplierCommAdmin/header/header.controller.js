@@ -7,11 +7,13 @@ class HeaderController extends SupplierCommAdminController{
         super(headerService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
-        
-        $log.info('Data Service: ', this.dataService);
         this.headerService = headerService;   
-        this.vari = this.dataService.returnLanguage();  
-               
+        this.vari = this.dataService.returnLanguage(); 
+        
+        this.headerLines = "";
+        this.showAddressLines = true;
+        this.addressLines = "";
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
@@ -21,8 +23,8 @@ class HeaderController extends SupplierCommAdminController{
     getSupplierInfo(suppliers){
         let params = this.getParamBase();
         params.supplierList = suppliers;
-        this.supplierBidsAndData = this.headerService.getSupplierData(params)
-        /*   .then(data => {
+       /* this.supplierBidsAndData = this.headerService.getSupplierData(params)
+           .then(data => {
                $log.info('Received: ', data);
                if (data.message) {
                    this.$state.go('error', { data: data.message });                    
