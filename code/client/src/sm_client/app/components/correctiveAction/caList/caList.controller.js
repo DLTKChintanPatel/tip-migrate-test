@@ -15,6 +15,7 @@ class CaListController extends CorrectiveActionController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListGridConfig = this.getListGridConfig();
         this.caListgridCanEdit = this.gridCanEdit;
+        this.gridConfigName = "";
 
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
@@ -24,6 +25,23 @@ class CaListController extends CorrectiveActionController {
 }
     
   getListGridConfig(){
+        this.configList = [];
+        this.selectedGridLayoutConfig = {};
+        /**Create map of configList where id is primary key of gUserSettings and value is grid config object */
+        this.dataService.getGridLayoutCofigList(super.getUser(), 'calist').then(data => {
+            if(data && data.length > 0){
+                for(var i = 0; i<data.length; i++){
+                    this.configList.push({value: data[i].gUserSettingsPk, text: data[i].configName});
+                }   
+                this.configListMap = {};
+                this.tempLayoutArray  = data;
+                for(let j = 0 ; j < this.tempLayoutArray.length; j++){
+                    this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
+                    this.configListMap[this.tempLayoutArray[j].gUserSettingsPk] = this.tempLayoutArray[j];
+                }  
+            }
+        });
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.caListService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
@@ -49,12 +67,10 @@ class CaListController extends CorrectiveActionController {
                             this.domain.setDomainData(data);
                             let rowData = data.caResults;
                             super.setHeaderInfo(rowData);
-
                         }
-                        //show record lock msg
                     });
                 }
-            }         
+            }   
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
@@ -84,7 +100,142 @@ class CaListController extends CorrectiveActionController {
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);            
         }
+        gridConfig['stateStoring'] = {
+            enabled: true,
+            savingTimeout: 5000,
+            type: 'custom',
+            // customLoad: () => {
+            //     return this.dataService.getGridLayout(super.getUser(), 'calist', 'config1');
+            // }
+            // ,
+            // customSave: (e) => {
+            //     return this.dataService.setGridLayout(super.getUser(), 'calist', 'config1', e);
+            // }
+        }
+        gridConfig['onToolbarPreparing'] = (e) => {
+            var dataGrid = e.component; 
+            e.toolbarOptions.items.unshift( 
+                {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        hint: "Save Grid Config",
+                        icon: "save",
+                        onClick: function(e) {
+                            angular.element('#gridConfig').modal('show');
+                        }
+                    }
+                }, {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        hint: "Delete Grid Config",
+                        icon: "trash",
+                        onClick: function(e) {
+                            if(self.selectedGridLayoutConfig.configPk){
+                                self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig.configPk).then(result => {
+                                    if(!result.data.message){
+                                        self.configList = self.configList.filter(function(el) {
+                                            return el.value !== self.selectedGridLayoutConfig.configPk;
+                                        })
+                                        self.selectBoxInstance.option("dataSource", self.configList);
+                                    }
+                                });
+                            }
+                        }
+                    }
+                }, {
+                    location: "after",
+                    widget: "dxSelectBox",
+                    options: {
+                        width: 200,
+                        items: [{
+                            value: "config1",
+                            text: "config1"
+                        }, {
+                            value: "config2",
+                            text: "config2"
+                        }],
+                        dataSource: this.configList,
+                        displayExpr: "text",
+                        valueExpr: "value",
+                        // value: "config1",
+                        onInitialized: function(e) {
+                            self.selectBoxInstance = e.component;
+                            //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
+                            self.securityGroups = {}; 
+                            for(var i=0; i<self.userData.securityGroups.length; i++){
+                                let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.securityGroups[i]) :-1;
+                                let isEnabled = (index<0)? false : true;
+                                let securityGroup = self.userData.securityGroups[i];
+                                self.securityGroups[securityGroup] = isEnabled;                                  
+                            }                           
+                        },
+                        onValueChanged: function(e) {
+                            self.selectedGridLayoutConfig.configPk = self.configListMap[e.value].gUserSettingsPk;
+                            self.selectedGridLayoutConfig.configName = self.configListMap[e.value].configName;
+                            self.selectedGridLayoutConfig.isPublic = self.configListMap[e.value].isPublic;
+                            self.selectedGridLayoutConfig.securityGroups = self.configListMap[e.value].securityGroups;
+                            //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
+                            self.securityGroups = {};
+                            for(var i=0; i<self.userData.securityGroups.length; i++){
+                                let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.securityGroups[i]) :-1;
+                                let isEnabled = (index<0)? false : true;
+                                let securityGroup = self.userData.securityGroups[i];
+                                self.securityGroups[securityGroup] = isEnabled;                                  
+                            }
+                            //Get the grid config from map
+                            dataGrid.state(self.configListMap[e.value].ldata);
+                        }
+                    }
+                }
+            );
+        }
+
         return gridConfig;   
+    }
+
+    saveGridConfigOkClick(){
+        let gridSetting = getGridInstance(this.caListGridContainer).state();
+        //Create list of security group in which grid config is set as public
+        let securityGroups = [];
+        for(var element in this.securityGroups){
+            if(this.securityGroups[element]){
+                securityGroups.push(element);
+            }
+        }
+        //Save the settings in database
+        this.dataService.updateGridLayoutCofig(super.getUser(), "calist", this.selectedGridLayoutConfig.configPk, this.selectedGridLayoutConfig.configName, gridSetting, this.selectedGridLayoutConfig.isPublic, securityGroups).then(result => {
+            if(!result.data.message && result.data.success){
+                let newConfig = {
+                    configName: this.selectedGridLayoutConfig.configName,
+                    gUserSettingsPk: result.data.gUserSettingsPk,
+                    isPublic: this.selectedGridLayoutConfig.isPublic,
+                    ldata: gridSetting,
+                    securityGroups: securityGroups
+                }
+                //Update the map with changed configuration
+                delete this.configListMap[result.data.gUserSettingsPk];
+                this.configListMap[result.data.gUserSettingsPk] = newConfig;
+                this.selectedGridLayoutConfig.configPk = result.data.gUserSettingsPk;
+
+                //If created config is new then add it in dropdown selection list
+                let found = false;
+                for(var element in this.configList){
+                    if(this.configList[element].value === this.selectedGridLayoutConfig.configPk){
+                        found = true;
+                    }
+                }
+                if(!found){
+                    this.configList.push({
+                        value: this.selectedGridLayoutConfig.configPk, 
+                        text: this.selectedGridLayoutConfig.configName
+                    });
+                    //Set current config as active in select box
+                    this.selectBoxInstance.option("value", this.selectedGridLayoutConfig.configPk);
+                }
+            }
+        });
     }
 
     getCaTypeListGrid() {
@@ -103,7 +254,7 @@ class CaListController extends CorrectiveActionController {
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
-            }         
+            }       
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);           
