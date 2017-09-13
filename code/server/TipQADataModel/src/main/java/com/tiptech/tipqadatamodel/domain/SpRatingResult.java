@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.tiptech.tipqadatamodel.dao.SpPoRate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -24,11 +25,9 @@ public class SpRatingResult {
 
     private SpRIDelivery riDelivery;
     private SpRIQuality riQuality;
+    private SpPoDelivery poDelivery;
     private SpCaRate caRate;
     private SpNcRate ncRate;
-
-    //private SpNCRate ncRate;
-    // and so on...
 
     public SpRatingResult() {
         this.baseVendorRate = new BaseVendorRate();
@@ -36,6 +35,7 @@ public class SpRatingResult {
         this.srVendorRateQm = new SrVendorRateQm();
         this.riDelivery = new SpRIDelivery();
         this.riQuality = new SpRIQuality();
+        this.poDelivery = new SpPoDelivery();
         this.caRate = new SpCaRate();
         this.ncRate = new SpNcRate();
     }
@@ -78,6 +78,14 @@ public class SpRatingResult {
 
     public void setRiQuality(SpRIQuality riQuality) {
         this.riQuality = riQuality;
+    }
+
+    public SpPoDelivery getPoDelivery() {
+        return poDelivery;
+    }
+
+    public void setPoDelivery(SpPoDelivery poDelivery) {
+        this.poDelivery = poDelivery;
     }
 
     public SpCaRate getCaRate() {

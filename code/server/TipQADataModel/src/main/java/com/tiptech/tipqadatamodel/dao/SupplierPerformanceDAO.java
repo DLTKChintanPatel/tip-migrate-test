@@ -97,11 +97,11 @@ public class SupplierPerformanceDAO {
         return response;
     }
 
-    public BaseVendorRate getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SpSupplierSearch spSupplierSearch, String siteCode) {
+    public BaseVendorRate getSupplierRating(SpSupplierSearch spSupplierSearch, 
+            String ratingMonth, String ratingYear, String businessUnit, String siteCode) {
         
         Class vrClass;
-        switch (calcType) {
+        switch (spSupplierSearch.getCalcType()) {
             case PART_NUMBER:
                 vrClass = SrVendorRatePn.class;
                 break;
@@ -122,8 +122,9 @@ public class SupplierPerformanceDAO {
         else {
             cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
         }
-        cr.add(Restrictions.eq("RYr", Long.parseLong(request.getRatingYear())));
-        cr.add(Restrictions.eq("RMnt", Long.parseLong(request.getRatingMonth())));
+
+        cr.add(Restrictions.eq("RMnt", Long.parseLong(ratingMonth)));
+        cr.add(Restrictions.eq("RYr", Long.parseLong(ratingYear)));
             
         if (vrClass.equals(SrVendorRatePn.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber()))) {
             cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
@@ -131,7 +132,7 @@ public class SupplierPerformanceDAO {
         else if (vrClass.equals(SrVendorRateCc.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity()))) {
             cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
         }
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         BaseVendorRate queryResult = (BaseVendorRate) cr.uniqueResult();
         return queryResult;

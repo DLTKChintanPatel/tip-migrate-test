@@ -198,5 +198,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeTaskPlanTemplate.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskPlanTemplateLower.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskPlanTemplateUpper.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/PoDelivery.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineItemShipment.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

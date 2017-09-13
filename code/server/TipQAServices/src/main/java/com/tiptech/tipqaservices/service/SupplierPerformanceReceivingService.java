@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.SrDeliveryDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO;
+import com.tiptech.tipqadatamodel.domain.BaseDelivery;
+import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.SpDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
@@ -73,8 +75,13 @@ public class SupplierPerformanceReceivingService {
      *
      * Set the days early or late; (+) is days late (-) is days early.
      * MUST be positive for days late and negative for days early. 
+     * @param delivery
+     * @param srSetup
+     * @param delScales
+     * @param dateDeadline
+     * @param dateRec
      */    
-    private void getEarlyLateDays(SrDelivery delivery, SrSetup srSetup,
+    public void getEarlyLateDays(BaseDelivery delivery, SrSetup srSetup,
             List<SrDelScale> delScales, Date dateDeadline, Date dateRec) {
         
         long daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateRec, srSetup.getBusinessUnit());
@@ -165,9 +172,6 @@ public class SupplierPerformanceReceivingService {
             riDeliveryRating.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
             riDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryLots.getResultOnTime());
         }
-        else {
-            /** @TODO Do we need to calculate default rating based on prior period or dormancy etc? */
-        }
         
     }
 
@@ -222,7 +226,7 @@ public class SupplierPerformanceReceivingService {
         return result;
     }
     
-    public List<SupplierRIDelivery> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    private List<SupplierRIDelivery> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, 
             List<String> businessUnitMBUList,Date startDateOfMonth, Date endDateOfMonth) throws Exception {
@@ -373,5 +377,24 @@ public class SupplierPerformanceReceivingService {
                 }
             }
     }
+    
+    public SpRIDelivery getPriorMonthDeliveryRating(BaseVendorRate priorBaseVendorRate) {
+        SpRIDelivery priorRIDeliveryRating = new SpRIDelivery();
+        SpDelivery deliveryPieces = priorRIDeliveryRating.getDeliveryPieces();
+        SpDelivery deliveryLots = priorRIDeliveryRating.getDeliveryLots();
+
+        deliveryPieces.setQtyTotal(priorBaseVendorRate.getQtyTotal());
+        deliveryPieces.setQtyEarly(priorBaseVendorRate.getQtyEarly());
+        deliveryPieces.setQtyLate(priorBaseVendorRate.getQtyLate());
+        deliveryLots.setQtyTotal(priorBaseVendorRate.getLotTotal());
+        deliveryLots.setQtyEarly(priorBaseVendorRate.getLotEarly());
+        deliveryLots.setQtyLate(priorBaseVendorRate.getLotLate());
+        deliveryPieces.setResultEarly(priorBaseVendorRate.getPercentEarly());
+        deliveryPieces.setResultLate(priorBaseVendorRate.getPercentLate());
+        priorRIDeliveryRating.setResult(priorBaseVendorRate.getRiDelivery());
+
+        return priorRIDeliveryRating;
+    }
+   
     
 }
