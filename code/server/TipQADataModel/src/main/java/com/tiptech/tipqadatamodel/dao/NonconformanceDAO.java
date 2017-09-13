@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
+import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -394,6 +396,49 @@ public class NonconformanceDAO extends BaseDAO {
                 session.update(anNclineC);
             }
             session.save(ncLineCHist);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NclineD> nclineDRecords = cr.list();
+        return nclineDRecords;
+    }
+    
+    public void saveNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineD(anNclineD, true);
+    }
+    
+    public void updateNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineD(anNclineD, false);
+    }
+ 
+    private void writeNcLineD(NclineD anNclineD, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {    
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NclineDHist ncLineDHist = new NclineDHist();
+            BeanUtils.copyProperties(anNclineD, ncLineDHist);
+            if(isNewRecord){
+                session.save(anNclineD);
+            } 
+            else{
+                session.update(anNclineD);
+            }
+            session.save(ncLineDHist);
             tx.commit(); 
             session.close(); 
         } catch (Exception e) { 

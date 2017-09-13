@@ -43,6 +43,8 @@ public class NclineD  implements java.io.Serializable {
      private String isInvestTextRevised;
      private String isInvestAttachmentRevised;
      private String splitToNcnumber;
+     private String subtierSupplier;
+     private String letterAndLine;
 
     public NclineD() {
     }
@@ -66,7 +68,7 @@ public class NclineD  implements java.io.Serializable {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public NclineD(long nclineDPk, long ncsn, String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber) {
+    public NclineD(long nclineDPk, long ncsn, String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber, String subtierSupplier) {
        this.nclineDPk = nclineDPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -99,6 +101,7 @@ public class NclineD  implements java.io.Serializable {
        this.isInvestTextRevised = isInvestTextRevised;
        this.isInvestAttachmentRevised = isInvestAttachmentRevised;
        this.splitToNcnumber = splitToNcnumber;
+       this.subtierSupplier = subtierSupplier;
     }
    
     public long getNclineDPk() {
@@ -326,6 +329,23 @@ public class NclineD  implements java.io.Serializable {
         this.splitToNcnumber = splitToNcnumber;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
+
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
+
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
+
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
+    }
+    
+    
 
 
 

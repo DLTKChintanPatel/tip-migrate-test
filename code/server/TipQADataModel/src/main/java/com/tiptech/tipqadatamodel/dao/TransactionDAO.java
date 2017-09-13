@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,6 +13,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -161,6 +164,34 @@ public class TransactionDAO extends BaseDAO {
                 ipTransact.setIpTransactSn(ipTransactNext.getNextId());
             }
             session.saveOrUpdate(ipTransact);
+            if (!tx.wasCommitted()) {
+                tx.commit();
+            }
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
+    
+    public void saveSiTransact(RiTransact riTransact) throws Exception {
+        Transaction tx = null;
+        ZNextId riTransactNext = null;
+        Session session = sessionFactory.openSession();
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (riTransact.getRiTransactSn() == 0)  {
+                riTransactNext = getNext("RI_TRANSACT", riTransact.getBusinessUnit(), "RI_TRANSACT_SN");
+                riTransact.setRiTransactSn(riTransactNext.getNextId());
+            }
+            RiTransactHist riTransactHist = new RiTransactHist();
+            BeanUtils.copyProperties(riTransact, riTransactHist);
+            session.save(riTransactHist);
+            session.saveOrUpdate(riTransact);
             if (!tx.wasCommitted()) {
                 tx.commit();
             }

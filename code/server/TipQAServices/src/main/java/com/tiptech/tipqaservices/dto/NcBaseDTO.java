@@ -15,6 +15,7 @@ public class NcBaseDTO {
     private String loginId;
     private String businessUnit;
     private long ncsn;
+    private String ncType;
     public String message;
     public EnumTypes.MESSAGE_TYPE messageType;
 
@@ -57,5 +58,13 @@ public class NcBaseDTO {
     public void setMessageType(EnumTypes.MESSAGE_TYPE messageType) {
         this.messageType = messageType;
     } 
-    
+
+    public String getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(String ncType) {
+        this.ncType = ncType;
+    }
+
 }

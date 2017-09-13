@@ -93,7 +93,7 @@ public class AttachmentResponseDTO extends BaseDTO {
     }
 
     public void setAttachment(Blob attachment) throws SQLException {
-        if (attachment.length() == 0 ) {
+        if (attachment == null || attachment.length() == 0 ) {
             this.attachment = null;
         } else  {
             this.attachment = attachment.getBytes(1, (int)attachment.length());

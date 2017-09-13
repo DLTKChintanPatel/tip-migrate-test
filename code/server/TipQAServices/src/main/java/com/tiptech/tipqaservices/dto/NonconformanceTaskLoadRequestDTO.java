@@ -1,12 +1,16 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 public class NonconformanceTaskLoadRequestDTO {
     private String businessUnit;
     private String masterBusinessUnit;
     private String loginId;
     private Long ncsn;
     private String ncLetter;
+    private List<String> ncLetterList;
+    private String fromSQM;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -45,4 +49,22 @@ public class NonconformanceTaskLoadRequestDTO {
     public void setNcLetter(String ncLetter) {
         this.ncLetter = ncLetter;
     }
+
+    public List<String> getNcLetterList() {
+        return ncLetterList;
+    }
+
+    public void setNcLetterList(List<String> ncLetterList) {
+        this.ncLetterList = ncLetterList;
+    }
+
+    public String getFromSQM() {
+        return fromSQM;
+    }
+
+    public void setFromSQM(String fromSQM) {
+        this.fromSQM = fromSQM;
+    }
+    
+    
 }

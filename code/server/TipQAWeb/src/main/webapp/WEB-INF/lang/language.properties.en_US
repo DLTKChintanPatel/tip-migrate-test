@@ -71,7 +71,7 @@ COMMODITY_CODE = Commodity Code
 COMMODITY_CODE_DESCRIPTION = Description
 PART_GROUP = Part Group
 PART_GROUP_DESCRIPTION = Description
-PART_NUMBER_DESCRIPTION  = Description
+PART_NUMBER_DESCRIPTION = Description
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -704,7 +704,6 @@ BUYER = Buyer
 DATE_RESPONSE_RECEIVED = Date Response Received
 DATE_EXTENDED = Date Extended
 PART_CRITICALITY = Part Criticality
-CANCEL = Cancel
 REASSIGN = Reassign
 PROCESS = Process
 ERA_COMMENTS = ERA Comments
@@ -784,7 +783,12 @@ MANUFACTURER_REQ = Manufacturer is required
 SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
-CANCLE = Cancle
+
+#SOURCE_INSPECTION_SERIAL
+TOTAL_SN = Total Serial Numbers
+ENDING_SN = Ending Serial Number
+ADD_SERIAL_NUMBERS = Add Serial Numbers
+ADD_SN_SIDE = Add SN From Side
 
 #SOURCE_INSPECTION_RESULT
 CRITERIA_CODE = Criteria Code
@@ -843,6 +847,11 @@ NCNUMBER = NC Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
 ASSIGN_LOT_TRACEBILLITY = Lot Tracebility assignment is required
 SUBTIER_SUPPLIER = Subtier Supplier
+CAUSE_DESCRIPTION = Cause Description
+DISP_TASK_INSTR = Disposition Task Instruction
+RESULTS = Results
+TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code 
+
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -853,6 +862,35 @@ ONE_MONTH = 1 Month
 THREE_MONTH = 3 Month
 SIX_MONTH = 6 Month
 TWELVE_MONTH = 12 Month
+
+#supplierRecovery
+DOCUMENT_TYPE = Document Type
+CLEAR_FILTERS = Clear Filters
+APPLY = Apply
+ITEM_SPECIFIC_REMARKS = Item Specific Remarks:
+DATE_ADDED = Date Added
+ENTERED_BY = Entered By
+ENTERED_BY_NAME = Entered By Name
+LABOR_HOURS = Labor Hours
+LABOR_RATE = Labor Rate
+LABOR_COST = Labor Cost
+OTHER_COST = Other Cost
+MATERIAL_COST = Material Cost
+TOTAL_COST = Total Cost
+RECOVERY_STATUS = Recovery Status
+RECOVERED_AMOUNT = Recovered Amount
+PROCESSED_BY = Processed By
+DATE_PROCESSED = Date Processed
+
+#bidCalculator
+CLEAR_GRID = Clear Grid
+CERTIFIED = Certified
+RATING_TYPE = Rating Type
+RATING = Rating
+COST_FACTOR = Cost Factor
+BID_PRICE = Bid Price
+RELATIVE_COST = Relative Cost
+ADJUSTED_COST = Adjusted Cost
 
 INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.
 
@@ -1003,4 +1041,26 @@ PART_INFORMATION = Part Information
 NEW_QUERY = New Query
 CLEAR_FILTERS = Clear Filters
 APPLY = Apply
+<<<<<<< HEAD
 DROP_FILTER_HERE = Drop Filter Here
+=======
+
+#Letter Distribution
+
+END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
+QUALITY = Quality
+DELIVERY = Delivery
+OVERALL = Overall
+DESTINATION_GROUP = Destination Group
+RATING_MONTH = Rating Month
+LIMIT_RATING_PERIOD_TO = Limit Rating Period to Current Year
+INCLUDE_MONTHS_NO_SUPPLIER = Include months where there was no supplier activity
+USE_SUPPLIER_REPORT_SETUP = Use Supplier Report Setup Destination
+LETTER_SETUP_TYPE = Letter Setup Type
+INCLUDE_GRAPHIC_IMAGE = Include Graphic Image on Header
+REPORT_OPTION = Report Option
+SUPPLIER_LEVEL = Supplier Level
+SITE_CODE_LEVEL = Site Code Level
+SHOW_PRINTER_OPTIONS = Show Printer Options
+
+>>>>>>> 9c44ac604f52d6486e9e8b4e22da59c650ebf960
