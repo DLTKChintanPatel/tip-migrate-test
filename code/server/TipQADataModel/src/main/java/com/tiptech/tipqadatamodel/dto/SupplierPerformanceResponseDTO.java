@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
 import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import java.util.List;
 
 /**
@@ -22,6 +23,7 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
     private List<SupplierRIQuality> riQualities;
     private List<SupplierCaTransaction> caTransactions;
     private List<SupplierNCLineRecords> ncLineRecords;
+    private List<SrVendorRateQic> supplierQualitativeRecords;
 
 
     public SpRatingResult getSpRatingResult() {
@@ -62,6 +64,14 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
 
     public void setNcLineRecords(List<SupplierNCLineRecords> ncLineRecords) {
         this.ncLineRecords = ncLineRecords;
+    }
+
+    public List<SrVendorRateQic> getSupplierQualitativeRecords() {
+        return supplierQualitativeRecords;
+    }
+
+    public void setSupplierQualitativeRecords(List<SrVendorRateQic> supplierQualitativeRecords) {
+        this.supplierQualitativeRecords = supplierQualitativeRecords;
     }
 
 }
