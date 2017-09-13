@@ -6,9 +6,13 @@ class ncDispositionService {
         this.dataService = dataService;
     }
 
-    // getMemoText(request) {
-    //     return this.dataService.getMemo(request).then(result => result.data);
-    // }
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveNcDisposition(request){
+        return this.dataService.saveNcDisposition(request).then(result => result.data);
+    }
 
     // getNcSerialMaster(request){
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
@@ -46,9 +50,9 @@ class ncDispositionService {
     //     return this.dataService.validateSerialAllotment(request).then(result => result.data);
     // }
 
-    // processToNextNcStatus(request){
-    //     return this.dataService.processToNextNcStatus(request).then(result => result.data);
-    // }
+    processToNextNcStatus(request){
+        return this.dataService.processToNextNcStatus(request).then(result => result.data);
+    }
 
     // getNcRecord(request) {
     //     return this.dataService.getNcRecord(request).then(result => result.data);
