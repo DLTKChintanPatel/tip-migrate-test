@@ -1003,3 +1003,4 @@ PART_INFORMATION = Part Information
 NEW_QUERY = New Query
 CLEAR_FILTERS = Clear Filters
 APPLY = Apply
+DROP_FILTER_HERE = Drop Filter Here
