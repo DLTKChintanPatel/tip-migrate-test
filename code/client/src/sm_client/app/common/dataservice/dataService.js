@@ -701,13 +701,14 @@ class DataService {
         return this.doPut('getWOStatus', request);
     }
 
-    getGridLayout(user, gridName) {
+    getGridLayout(user, gridName, configName) {
         let d = $.Deferred();
         let state = {};
         const params = {
             loginId: user.getLoginId(),
             moduleId: 'WEB',
-            screenName: gridName
+            screenName: gridName,
+            configName: configName
         }
 
         this.doPut('getGridLayout', params, true).then(result => {
@@ -720,16 +721,53 @@ class DataService {
         return d.promise();
     }
 
-    setGridLayout(user, gridName, gridSetting) {
+    setGridLayout(user, gridName, configName, gridSetting) {
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
             moduleId: 'WEB',
             screenName: gridName,
+            configName: configName,
             ldata: settings
         }
 
         return this.doPut('setGridLayout', params, true).then(result => result.data);
+    }
+
+    getGridLayoutCofigList(user, gridName) {
+        let d = $.Deferred();
+        let state = {};
+        const params = {
+            loginId: user.getLoginId(),
+            screenName: gridName,
+            businessUnit: user.getUserData().businessUnit
+        }
+        this.doPut('getGridConfigList', params, true).then(result => {
+            d.resolve(result.data.gridConfigs);
+        });
+        return d.promise();
+    }
+
+    deleteGridLayoutCofig(gUserSettingsPk) {
+        const params = {
+            gUserSettingsPk: gUserSettingsPk
+        }
+        return this.doPut('deleteGridConfig', params, true);
+    }
+
+    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+        var settings = JSON.stringify(gridSetting);
+        const params = {
+            loginId: user.getLoginId(),
+            businessUnit: user.getUserData().businessUnit,       
+            screenName: gridName,
+            gUserSettingsPk: gUserSettingsPk,
+            configName: configName,
+            ldata: settings,
+            isPublic: isPublic,
+            securityGroups: securityGroups
+        }
+        return this.doPut('updateGridLayout', params, true);
     }
 
 
