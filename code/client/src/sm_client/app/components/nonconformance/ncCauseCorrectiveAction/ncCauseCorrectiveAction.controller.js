@@ -34,7 +34,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawerView = {
-            connectWith: '#CACauseParentId .tipitem',
+            connectWith: '#NCCauseParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
@@ -43,7 +43,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
         }
         this.sortableOptionsGeneralView = {
-            connectWith: '#CACauseParentId .tipitem',
+            connectWith: '#NCCauseParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.generalView.map(function (i) {
@@ -141,6 +141,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 dropdownselection: "causeCodeList",
                 bindValue: "caCode",
                 inputBindValue: "",
+                drawRedBorder: false
             },
             {
                 id: "corrCode",
@@ -153,6 +154,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 dropdownselection: "correctCodeList",
                 bindValue: "corrCode",
                 inputBindValue: "",
+                drawRedBorder: false
             },
             {
                 id: "subtierSupplier",
@@ -164,7 +166,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 bindValue: "subtierSupplier",
                 width:'col-xs-6 col-sm-3 col-md-3',
                 ngBlurEventName:"loadDefectCodeBasedOnDefLocation",
-                dropdownselection: "ncDefectLocations"
+                dropdownselection: "subtierSupplierList"
             },
             {
                 id: "causeDescription",
@@ -257,7 +259,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 } else {
                     this.ncDomainData.nclinesCaCo = data.ncLineCList;
                     this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                    this.updateViews();
+                    // this.updateViews();
+                    this.resetMemoTextFlags();
                 }
             });
     }
@@ -406,9 +409,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     process() {
-        if(this.validateNcLinesCaCo()){
-            this.processToNextNcStatus();
-        }
+        this.saveData().then(data =>{
+            if(this.validateNcLinesCaCo()){
+                this.processToNextNcStatus();
+            }
+        })
     }
 
     validateNcLinesCaCo() {
@@ -416,20 +421,24 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
             if(this.lookUpUIElementById["caCode"].isRequired && this.isNullOrEmpty(this.ncDomainData.nclinesCaCo[i].caCode) ){
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED +": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
+                this.lookUpUIElementById["caCode"].drawRedBorder = true;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["corrCode"].isRequired && this.isNullOrEmpty(this.ncDomainData.nclinesCaCo[i].corrCode) ){
                 this.warningMessage = this.vari[0].CORRECTIVE_ACTION_REQUIRED +": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
+                this.lookUpUIElementById["corrCode"].drawRedBorder = true;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["subtierSupplier"].isVisible && this.isNullOrEmpty(this.ncDomainData.nclinesCaCo[i].subtierSupplier) && this.ncType.subtierSupplierValidate == 'V'){
                 this.warningMessage = this.vari[0].ENTER_SUBTIER_SUPPLIER_REQUIRED +": "+ this.ncDomainData.nclinesCaCo[i].ncLetter;
+                this.lookUpUIElementById["subtierSupplier"].drawRedBorder = true;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
         }
+        return true;
 
     }
 
@@ -439,7 +448,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
-        this.ncDiscrepancyService.processToNextNcStatus(params)
+        this.ncCaCoService.processToNextNcStatus(params)
             .then(data =>{
                 if(data.message){
                     this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -447,14 +456,15 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 }
                 else{
                     let reqParams = {
-                            ncnumber:data.nonconformance.ncnumber,
+                            ncnumber:data.ncRecord.ncnumber,
                             loginId:this.userData.loginId,
                             businessUnit:this.userData.businessUnit,
-                            ncsn: data.nonconformance.ncsn,
+                            ncsn: data.ncRecord.ncsn,
                             siteCode: this.userData.restrictSupplierSite,
-                            supplierNumber: this.userData.restrictSupplier
+                            supplierNumber: this.userData.restrictSupplier,
+                            securityGroups: this.userData.securityGroups
                         }
-                        this.ncDiscrepancyService.getNcRecord(reqParams).
+                        this.ncCaCoService.getNcRecord(reqParams).
                             then(ncData => {
                                 if(ncData.message){
 
@@ -463,12 +473,29 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                     this.ncRecord = ncData.ncRecord;
                                     super.setHeaderInfo(this.ncRecord);
                                     // this.eraseRedBorders();
-                                    // Based on NC status change the state     
+                                    // Based on NC status change the state
+                                    this.changeState();     
                                 }
                             })
                 }
             });
     }
+
+    changeState(){
+        if(this.ncRecord.ncStatus == 'WPD'){
+            this.$state.go('app.nonconformance.ncdiscrepancy');
+        }
+        else if(this.ncRecord.ncStatus == 'WD'){
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        else if(this.ncRecord.ncStatus == 'WA'){
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        else if(this.ncRecord.ncStatus == 'WCL'){
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+    }
+
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
@@ -563,19 +590,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
         });
     }
+
+    openTaskPlanning() {
+        let params = {
+            currentLetter: this.ncLineItem.ncLetter,
+            fromState: this.$state.current.name
+        }
+        this.$state.go('app.nonconformance.nctaskplan', params);
+    }
     
     // /** Convert all string date into javascript object to display in UI*/
     // formatDate(){
     //     this.caLineItem.actionDueDate = this.caLineItem.actionDueDate? this.frmtDateToDate(this.caLineItem.actionDueDate) : null;
     // }
 
-    // openTaskPlanning() {
-    //     let params = {
-    //         currentLetter: this.caLineItem.caLetter,
-    //         fromState: this.$state.current.name
-    //     }
-    //     this.$state.go('app.correctiveaction.cataskplan', params);
-    // }
 }
 
 export default ncCauseCorrectiveActionController;

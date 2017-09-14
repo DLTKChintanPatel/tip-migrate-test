@@ -11,10 +11,262 @@ class SourceIdentificationController extends SourceInspectionController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.sourceIdentificationService = sourceIdentificationService;
+        this.activate();
         this.sourceIdentificationGridContainer = 'sourceIdentificationGridContainer';
+        this.initUISortingOptions();
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
+        this.siIdentificationData = this.domain.getDomainData();
         this.sourceIdentificationgridCanEdit = this.gridCanEdit;
+        this.loadSIIdentificationData();
     }
+
+    activate() {
+        super.activate();
+        this.userData = this.dataService.getUser().getUserData();
+        this.lookUp = {};
+        this.siRecord = {};
+    }
+
+    assingViewDataSources(criticalView, quantityView) {
+        this.assignUILayoutDataSources(criticalView);
+        this.assignUILayoutDataSources(quantityView);
+        
+    }
+
+    initUISortingOptions() {
+     
+        this.sortableOptionsCriticalView = {
+            connectWith: '#SIIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.criticalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsQuantityView = {
+            connectWith: '#SIIdentificationParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.quantityView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+     
+    }
+
+    defaultUiFields() {
+        this.criticalView = [
+            {
+                id: "partNumber",
+                elementType: "input",
+                displayLabelID: "PART_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "partNumber",
+            },
+            {
+                id: "startedBy",
+                elementType: "input",
+                displayLabelID: "STARTED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "startedBy",
+            },
+            {
+                id: "dateInsp",
+                elementType: "input",
+                displayLabelID: "DATE_INSPECTION_STARTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "dateInsp",
+            },
+             {
+                id: "",
+                elementType: "input",
+                displayLabelID: "DESCRIPTION",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                //dataSourceName: "siRecord", // TODO
+                //bindValue: "caPn",
+            },
+            {
+                id: "whoResp",
+                elementType: "input",
+                displayLabelID: "ASSIGNED_TO",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "whoResp",
+            },
+             {
+                id: "lotQty",
+                elementType: "input",
+                displayLabelID: "INSPECTION_QTY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "lotQty",
+            },
+             {
+                id: "partRevision",
+                elementType: "input",
+                displayLabelID: "PART_REVISION",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "partRevision",
+            },
+             {
+                id: "",
+                elementType: "input",
+                displayLabelID: "INSPECTED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                //dataSourceName: "siRecord", // TODO
+                //bindValue: "caPn",
+            },
+             {
+                id: "",
+                elementType: "input",
+                displayLabelID: "DATE_COMPLETED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+               // dataSourceName: "caRecord", // TODO
+               // bindValue: "caPn",
+            },
+             {
+                id: "manufacturer",
+                elementType: "input",
+                displayLabelID: "MANUFACTURER",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "manufacturer",
+            },
+
+            {
+                id: "reinspect",
+                elementType: "checkbox",
+                displayLabelID: "REINSPECTION",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "siRecord",
+                bindValue: "reinspect",
+            },
+        
+
+        ];
+        this.quantityView = [
+            {
+                id: "poNumber",
+                elementType: "input",
+                displayLabelID: "PO_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "poNumber",
+            },
+            {
+                id: "partCriticalityCode",
+                elementType: "input",
+                displayLabelID: "PART_CRITICALITY_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "partCriticalityCode",
+            },
+            
+            {
+                id: "lineNumber",
+                elementType: "input",
+                displayLabelID: "PO_LINE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "lineNumber",
+            }, 
+             {
+                id: "srcDateInserted",
+                elementType: "input",
+                displayLabelID: "DATE_SOURCE_INSERTED",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "srcDateInserted",
+            },        
+            {
+                id: "commRefNum",
+                elementType: "input",
+                displayLabelID: "COMMODITY_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "commRefNum",
+            }, 
+           
+        ];
+    }
+
+    loadSIIdentificationData() {   
+        this.bindDataToScreen();             
+    }
+
+     /** bindDataToScreen binds the SI information to the UI: Fields, grids and the SI Objective attachment bar. */
+    bindDataToScreen() {
+        this.siRecord = this.siIdentificationData.riRecord? this.siIdentificationData.riRecord : this.siRecord;
+        // this.formatDate();
+        this.loadUILayout();
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        this.defaultUiFields();
+        this.assingViewDataSources(this.criticalView, this.quantityView);
+        if(this.siIdentificationData.siPartRecord != null){
+            if(this.siIdentificationData.siPartRecord.traceBySerialNumber == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
+                angular.element('#siSerial').modal('show'); 
+            }
+        }                
+    }
+
+    createSI(){
+           angular.element('#siSerial').modal('show'); 
+    };
 
 
 }

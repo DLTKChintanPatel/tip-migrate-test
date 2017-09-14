@@ -11,6 +11,7 @@ class SourceInspectionDomain {
         this.siPoRecord = {};
         this.siPartRecord = {};
         this.siConfig = {};
+        this.siInitData = {};
         
     }
 
@@ -68,6 +69,14 @@ class SourceInspectionDomain {
 
     getSiConfig(){
         return this.siConfig;
+    }
+
+    setDomainData(initData){
+        this.siInitData = initData;
+    }
+
+    getDomainData(){
+        return this.siInitData;
     }
 
     static factory () {

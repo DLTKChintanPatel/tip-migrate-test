@@ -14,13 +14,13 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly" ng-click="vm.clickAdd()">
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly" ng-click="vm.clickCancel()"> 
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickCancel()"> 
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -64,7 +64,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" >{{vm.vari[0].REASSIGN}}</button>
             </div>   
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" >{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-show="vm.isProcessVisible">{{vm.vari[0].PROCESS}}</button>
             </div>
         </div> 
     </div>

@@ -8,65 +8,98 @@ class sourceResultsService {
 
     getListGridColumns(lang){
          let columns = [
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',        
                 alignment: 'center',
-                dataField: '',
-                caption: lang.SUPPLIER_NUMBER
+                dataField: 'critCode',
+                caption: lang.CRITERIA_CODE
+            }, 
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'critDesc',
+                caption: lang.DESCRIPTION
             }, 
             {
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: '',
-                caption: lang.SITE_CODE
+                caption: lang.SERIAL_NUMBERS
             }, 
-            {
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: '',
+                caption: lang.VARIABLE_ACTUAL
+            }, 
+            {   
+                alignment: 'center',
+                dataField: 'pfCode',
+                caption: lang.PASS_FAIL,
+                cellTemplate: function (container, options) {
+                        container.addClass('tip-blue-background');
+                        container[0].innerText = "";
+                }
+            },
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.TARGET
+            },
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.SAMPLE_QTY
+            },
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.PASS_QTY
+            },
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
+                alignment: 'center',
+                dataField: '',
+                caption: lang.FAIL_QTY
+            },
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
+                alignment: 'center',
+                dataField: 'dfltCritStatus',
                 caption: lang.STATUS
-            }, 
-            {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.SOURCE_INSPECTION_NUMBER
-            }, 
-            {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.PART_NUMBER
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
-                caption: lang.PO_NUMBER
+                caption: lang.DEFECT_CODE
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
-                caption: lang.PO_LINE
+                caption: lang.ROW_ORDER
             },
-            {            
+            {   
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: '',
-                caption: lang.ASSIGNED_TO
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.STARTED_BY
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.INSPECTED_BY
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.VARIOUS_QTY_COL
-            },
-            {            
-                alignment: 'center',
-                dataField: '',
-                caption: lang.DATES
+                caption: lang.PIECES
             }
         ];
         return columns;

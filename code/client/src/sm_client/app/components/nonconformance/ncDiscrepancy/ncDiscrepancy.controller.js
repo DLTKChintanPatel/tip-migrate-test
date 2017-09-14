@@ -26,9 +26,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isNcViewOnly = false; 
-        if(this.ncRecord.ncLotControlled == 'T'){
-            this
-        }
+        this.ncType = this.ncIdentificationData.ncTypeObject;
+        // if(this.ncRecord.ncLotControlled == 'T'){
+        //     this
+        // }
         this.activate();
     }
     
@@ -36,26 +37,8 @@ class ncDiscrepancyController extends NonconformanceController {
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-        // this.getNcSerialMaster();
         this.loadNCDiscrepancyData();
     }
-
-    // getNcSerialMaster(){
-    //     let req = {
-    //         businessUnit: this.userData.businessUnit,
-    //         ncsn: this.ncRecord.ncsn
-    //     }
-    //     this.ncDiscrepancyService.getNcSerialMaster(req)
-    //         .then(data =>{
-    //             if(data.message){
-
-    //             }else{
-    //                 this.domain.setNcSerialMasterList(data.ncSerialMasterList);
-    //                 this.ncSerialMasterList = data.ncSerialMasterList;
-                    
-    //             }
-    //         });
-    // }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
@@ -106,7 +89,7 @@ class ncDiscrepancyController extends NonconformanceController {
         };
 
         this.standardDispoAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: false,
             moduleType: "NC",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -160,7 +143,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 dataSourceName: "ncLineItem",
                 dropdownselection: "ncDefectCodes",
                 bindValue: "defectCode",
-                inputBindValue: "",
+                inputBindValue: "defectCodeDescription",
+                ngChangeEventName: "updateDefectCodeDescription",
+                drawRedBorder:false
             },  
             {
                 id: "lineQty",
@@ -170,6 +155,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 isReadOnly: true,
                 dataSourceName: "ncLineItem",
                 bindValue: "lineQty",
+                drawRedBorder: false
             },
             {
                 id: "defectQty",
@@ -179,6 +165,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
                 bindValue: "defectQty",
+                drawRedBorder: false
             },
             {
                 id: "disposition",
@@ -189,7 +176,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 dataSourceName: "ncLineItem",
                 dropdownselection: "ncPreDispCodes",
                 bindValue: "disposition",
-                inputBindValue: "",
+                inputBindValue: "preDispCodeDescription",
+                ngChangeEventName: "updatePreDispCodeDescription",
+                drawRedBorder: false
             },
             {
                 id: "dispPn",
@@ -210,7 +199,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 dataSourceName: "ncLineItem",
                 bindValue: "defectLocation",
                 ngBlurEventName:"loadDefectCodeBasedOnDefLocation",
-                dropdownselection: "ncDefectLocations"
+                dropdownselection: "ncDefectLocations",
+                drawRedBorder: false
             },   
             {
                 id: "causeCode",
@@ -221,7 +211,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 dataSourceName: "ncLineItem",
                 dropdownselection: "ncCauseCodes",
                 bindValue: "causeCode",
-                inputBindValue: "",
+                inputBindValue: "causeCodeDescription",
+                ngChangeEventName: "updateCauseCodeDescription",
+                drawRedBorder: false
             },
             {
                 id: "dispPnSn",
@@ -251,7 +243,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 dropdownselection: "ncProcessCodes",
                 ngBlurEventName: "loadDefectCodeBasedOnProc",
                 bindValue: "processCode",
-                inputBindValue: "",
+                inputBindValue: "processCodeDescription",
+                ngChangeEventName: "updateProcessCodeDescription",
+                drawRedBorder: false
             },
             {
                 id: "canumber",
@@ -286,6 +280,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 attachmentSettingsName: "discrepancyAttachSettings",
                 attachmentSaveEventName: "saveDiscrepancyAttachments",
                 ngChangeEventName: "updateDiscrepancyText", 
+                drawRedBorder: false
             },
         ];
     }
@@ -430,10 +425,11 @@ class ncDiscrepancyController extends NonconformanceController {
             if(ncType.defLocValidate == 'D'){
                 this.lookUpUIElementById["defectLocation"].isVisible = false;
             }
-            if(ncType.activateDis == 'F'){
+            if(ncType.activateDis == 'T'){
                 this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
             }
             else{
+                this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = ncType.activateTaskPlanningDis
                 if(ncPwdAdmin.allowEditTaskPlanReq == 'F'){
                     this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
                 }
@@ -444,6 +440,10 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById["lineQty"].isReadOnly = false
             this.isNcNonTraceable = true;
         }
+        this.isProcessVisible = true;
+        if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
+            this.isProcessVisible = false;
+        } 
     }
 
     drawAsterisks() {
@@ -595,42 +595,50 @@ class ncDiscrepancyController extends NonconformanceController {
 
     validateNclinesData(){
         for(let i =0; i<this.ncDiscrepancyData.nclines.length;i++){
-            if(this.lookUpUIElementById["ncDesc"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].ncDesc) ){
+            if(this.lookUpUIElementById["ncDesc"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn) ){
+                this.lookUpUIElementById["ncDesc"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].NC_DESC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["causeCode"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].causeCode)){
+                this.lookUpUIElementById["causeCode"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["defectCode"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectCode)){
+                this.lookUpUIElementById["defectCode"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].DEFECT_CODE_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["defectQty"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty)){
+                this.lookUpUIElementById["defectQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].DEFECT_QTY_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty) || this.ncDiscrepancyData.nclines[i].defectQty < this.ncDiscrepancyData.nclines[i].lineQty){
+                this.lookUpUIElementById["defectQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["disposition"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].disposition)){
+                this.lookUpUIElementById["disposition"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].DISPOSITION_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["processCode"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].processCode)){
+                this.lookUpUIElementById["processCode"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].PROCESS_CODE_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
             }
             if(this.lookUpUIElementById["defectLocation"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectLocation)){
+                this.lookUpUIElementById["defectLocation"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].DEFECT_LOC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
@@ -731,19 +739,32 @@ class ncDiscrepancyController extends NonconformanceController {
                                     this.ncRecord = ncData.ncRecord;
                                     super.setHeaderInfo(this.ncRecord);
                                     // this.eraseRedBorders();
+                                    this.domain.setHighestLetter(this.scope.letterHighest);
                                     if(this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD'){
                                         this.updateViews();
                                     }
                                     else{
-                                       if(this.ncRecord.ncStatus == 'WCA'){
-                                           this.$state.go('app.nonconformance.nccausecorrectiveaction');
-                                       }
+                                        this.changeState();
                                     }
                                 }
-                            // this.domain.setCAList(this.caListGridData);
                             })
                 }
             });
+    }
+    
+    changeState(){
+        if(this.ncRecord.ncStatus == 'WCA'){
+            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        else if(this.ncRecord.ncStatus == 'WD'){
+            this.$state.go('app.nonconformance.ncdisposition');
+        }
+        else if(this.ncRecord.ncStatus == 'WA'){
+            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        else if(this.ncRecord.ncStatus == 'WCL'){
+            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
     }
     
     clickPrevious() {
@@ -834,7 +855,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     "processCode":'',
                     "isPopupRevised":'F',
                     "isAttachmentRevised":'F',
-                    "detailedTaskPlanReq":'F',
+                    "detailedTaskPlanReq":this.ncType.activateDis == 'F'? this.ncType.activateTaskPlanningDis:'F',
                     "isLetterDeleted":'F',
                     "referenceDesignator":null,
                     "investigationMtsn":0,
@@ -1081,7 +1102,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     if(this.ncRecord.ncStatus == 'SPR' && !this.userData.menuAccessMap.PStsCreatePreSupRvw349){
                         this.$state.go('error', { data: "User do not have access to the screen: Supervisor Review(SPR)" }); 
                     }
-                    else if(this.ncRecord.ncStatus != 'SPR' || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V')){
+                    else if(this.ncRecord.ncStatus == 'WPD' && !this.userData.menuAccessMap.PStsCreatePrePredis349){
+                        this.$state.go('error', { data: "User do not have access to the screen: Waiting Predisposition(WPD)" }); 
+                    }
+                    else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V') || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V')){
                         this.setScreenViewOnly();
                     }
                 }
