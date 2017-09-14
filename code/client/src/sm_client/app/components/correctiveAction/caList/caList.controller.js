@@ -27,16 +27,30 @@ class CaListController extends CorrectiveActionController {
   getListGridConfig(){
         this.configList = [];
         this.selectedGridLayoutConfig = {};
-        /**Create map of configList where id is primary key of gUserSettings and value is grid config object */
         this.dataService.getGridLayoutCofigList(super.getUser(), 'calist').then(data => {
-            if(data && data.length > 0){
+            if(data){
+                //Create a configuration list to display in dropdown list
                 for(var i = 0; i<data.length; i++){
                     this.configList.push({value: data[i].gUserSettingsPk, text: data[i].configName});
                 }   
-                this.configListMap = {};
+                //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
+                this.configListMap = {};                
                 this.tempLayoutArray  = data;
                 for(let j = 0 ; j < this.tempLayoutArray.length; j++){
                     this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
+                    let canEdit = true;
+                    let secGroupCount = 0;
+                    for(var securityGroup in this.tempLayoutArray[j].securityGroups){
+                        for(let i = 0 ; i < this.userData.secGrpToGridConfig.length; i++ ){
+                            if(this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[i].securityGroup && this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
+                                secGroupCount++;
+                            }
+                        }
+                    }
+                    if(this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length ){
+                        canEdit = false;
+                    }
+                    this.tempLayoutArray[j].canEdit = canEdit;
                     this.configListMap[this.tempLayoutArray[j].gUserSettingsPk] = this.tempLayoutArray[j];
                 }  
             }
@@ -163,27 +177,37 @@ class CaListController extends CorrectiveActionController {
                         onInitialized: function(e) {
                             self.selectBoxInstance = e.component;
                             //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
-                            self.securityGroups = {}; 
-                            for(var i=0; i<self.userData.securityGroups.length; i++){
-                                let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.securityGroups[i]) :-1;
-                                let isEnabled = (index<0)? false : true;
-                                let securityGroup = self.userData.securityGroups[i];
-                                self.securityGroups[securityGroup] = isEnabled;                                  
-                            }                           
+                            self.securityGroups = {};
+                            for(let i = 0 ; i < self.userData.secGrpToGridConfig.length; i++ ){
+                                if(self.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
+                                    let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.secGrpToGridConfig[i].securityGroup) :-1;
+                                    let isEnabled = (index<0)? false : true;
+                                    let securityGroup = self.userData.secGrpToGridConfig[i].securityGroup;
+                                    self.securityGroups[securityGroup] = isEnabled; 
+
+                                    //Allow user to select grid config as public if permitted  
+                                    self.selectedGridLayoutConfig.canEdit = true;
+                                }
+                            }
+                            self.selectedGridLayoutConfig.hasSecGroups = !angular.equals(self.securityGroups, {});                          
                         },
                         onValueChanged: function(e) {
                             self.selectedGridLayoutConfig.configPk = self.configListMap[e.value].gUserSettingsPk;
                             self.selectedGridLayoutConfig.configName = self.configListMap[e.value].configName;
                             self.selectedGridLayoutConfig.isPublic = self.configListMap[e.value].isPublic;
                             self.selectedGridLayoutConfig.securityGroups = self.configListMap[e.value].securityGroups;
+                            self.selectedGridLayoutConfig.canEdit = self.configListMap[e.value].canEdit;
                             //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
                             self.securityGroups = {};
                             for(var i=0; i<self.userData.securityGroups.length; i++){
-                                let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.securityGroups[i]) :-1;
-                                let isEnabled = (index<0)? false : true;
-                                let securityGroup = self.userData.securityGroups[i];
-                                self.securityGroups[securityGroup] = isEnabled;                                  
+                                if(self.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
+                                    let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.secGrpToGridConfig[i].securityGroup) :-1;
+                                    let isEnabled = (index<0)? false : true;
+                                    let securityGroup = self.userData.secGrpToGridConfig[i].securityGroup;
+                                    self.securityGroups[securityGroup] = isEnabled;  
+                                }
                             }
+                            self.selectedGridLayoutConfig.hasSecGroups = !angular.equals(self.securityGroups, {});
                             //Get the grid config from map
                             dataGrid.state(self.configListMap[e.value].ldata);
                         }
@@ -212,6 +236,7 @@ class CaListController extends CorrectiveActionController {
                     gUserSettingsPk: result.data.gUserSettingsPk,
                     isPublic: this.selectedGridLayoutConfig.isPublic,
                     ldata: gridSetting,
+                    canEdit: this.selectedGridLayoutConfig.canEdit,
                     securityGroups: securityGroups
                 }
                 //Update the map with changed configuration
