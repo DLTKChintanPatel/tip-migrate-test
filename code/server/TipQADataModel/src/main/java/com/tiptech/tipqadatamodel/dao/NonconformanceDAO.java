@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
@@ -15,6 +17,8 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
+import com.tiptech.tipqadatamodel.domain.NclineCls;
+import com.tiptech.tipqadatamodel.domain.NclineClsHist;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
@@ -485,6 +489,40 @@ public class NonconformanceDAO extends BaseDAO {
         }   
     }
     
+    public void saveNcLineCls(NclineCls anNclineCls) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCls(anNclineCls, true);
+    }
+    
+    public void updateNcLineCls(NclineCls anNclineCls) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineCls(anNclineCls, false);
+    }
+ 
+    private void writeNcLineCls(NclineCls anNclineCls, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {    
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NclineClsHist ncLineClsHist = new NclineClsHist();
+            BeanUtils.copyProperties(anNclineCls, ncLineClsHist);
+            if(isNewRecord){
+                session.save(anNclineCls);
+            } 
+            else{
+                session.update(anNclineCls);
+            }
+            session.save(ncLineClsHist);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
     
     public List<NcSerialMaster> getNcSerialMasters(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -587,6 +625,29 @@ public class NonconformanceDAO extends BaseDAO {
       
     }
     
+    public List<NcSerialMaster> getNcSerialMasterFromNcSerialDisp(long ncsn, String aLetter, String businessUnit, boolean forAssigned){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialDisp.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.eq("ncsn", ncsn));
+        if(aLetter != null){
+            detachedCr.add(Restrictions.eq("ncLetter", aLetter));
+        }
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("ncTransactSn")));
+        if(forAssigned){
+            cr.add(Subqueries.propertyIn("ncTransactSn", detachedCr));
+        }else{
+            cr.add(Subqueries.propertyNotIn("ncTransactSn", detachedCr));
+        }
+        
+        cr.add(Restrictions.eq("ncsn",ncsn));
+        cr.add(Restrictions.eq("businessUnit",businessUnit));
+        List<NcSerialMaster> ncSerialMasterList = cr.list();   
+        return ncSerialMasterList;
+      
+    }
+    
     public NcSerialCreate getNcSerialCreate(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCreate.class);
@@ -597,6 +658,18 @@ public class NonconformanceDAO extends BaseDAO {
         NcSerialCreate record = (NcSerialCreate) cr.uniqueResult();
         return record;
     }
+    
+    public NcSerialDisp getNcSerialDisp(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialDisp record = (NcSerialDisp) cr.uniqueResult();
+        return record;
+    }
+        
     //JPC 12/27/15 
     public long getNcSerialCreateCount(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -653,16 +726,52 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
-    public NcSerialDisp getNcSerialDisp(long ncsn, String aLetter, long anNcTransactSn, String aBusinessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialDisp.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("ncLetter", aLetter));
-        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        NcSerialDisp record = (NcSerialDisp) cr.uniqueResult();
-        return record;
+    public void deleteNcSerialDisp(NcSerialDisp traceableElement) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(traceableElement);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
     }
+    
+    public void saveNcSerialDisp(NcSerialDisp traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeNcSerialDisp(traceableElement, true);
+    }
+    
+    public void updateNcSerialDisp(NcSerialDisp traceableElement) throws IllegalAccessException, InvocationTargetException {
+        writeNcSerialDisp(traceableElement, false);
+    }
+    
+    private void writeNcSerialDisp(NcSerialDisp traceableElement, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            if (isNewRecord) {
+                session.save(traceableElement);
+            } else {
+                session.update(traceableElement);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
     
     private long getNcSerialDispCount(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -971,6 +1080,36 @@ public class NonconformanceDAO extends BaseDAO {
         return (String)query.uniqueResult();    
     }
     
+    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcApprovals.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.addOrder(Order.asc("asmntOrder"));
+        List<NcApprovals> ncApprovals = cr.list();
+        return ncApprovals;
+    }
+    
+    public Boolean saveNcAppr(NcAppr ncAppr) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(ncAppr);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }  
 }
 
     
