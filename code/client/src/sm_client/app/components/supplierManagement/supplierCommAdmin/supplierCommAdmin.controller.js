@@ -12,6 +12,7 @@ class SupplierCommAdminController extends SupplierManagementController{
         this.supplierCommAdminService = supplierCommAdminService;   
         this.vari = this.dataService.returnLanguage();  
         
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          

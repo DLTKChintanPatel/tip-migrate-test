@@ -13,7 +13,16 @@ class ChartController extends SupplierCommAdminController{
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
-                          
+           
+        this.showDelPerformChart = false;
+        this.delPerformChart = "";
+        this.performChartLabel = "";
+        this.showQualPerformChart = false;
+        this.qualPerformChart = "";
+
+
+        this.yearMonthValues = this.chartService.getAvailablePeriods();
+        
     }
 
     getSupplierInfo(suppliers){

@@ -15,5 +15,5 @@ class ChartService {
     }
 }
 
-ChartService.factory.$inject = ['dataService'];
+ChartService.factory.$inject = ['dataService', 'supplierCommAdmin'];
 export default ChartService;

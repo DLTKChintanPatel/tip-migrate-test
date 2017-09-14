@@ -15,5 +15,5 @@ class BodytextService {
     }
 }
 
-BodytextService.factory.$inject = ['dataService'];
+BodytextService.factory.$inject = ['dataService', 'supplierCommAdmin'];
 export default BodytextService;

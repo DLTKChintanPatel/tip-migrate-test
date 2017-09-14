@@ -9,8 +9,31 @@ class BodytextController extends SupplierCommAdminController{
         this.dataService = dataService;  
         this.bodytextService = bodytextService;   
         this.vari = this.dataService.returnLanguage();  
-               
-        $log.info('Made it to BODY section ');
+             
+        this.showTrendsPara = false;
+        this.trendsPara = '';
+        this.showDevWindow = false;
+        this.showCurrMonthDetail = false;
+        this.showYearMonth = false;
+        this.showCorrAction = false;
+        this.showNonconSumm = false;
+        this.showBlendedRating = false;
+        this.showMonthRating = false;
+        this.showRecDetails = false;
+        this.showPODetails = false;
+        this.addGoals = false;
+
+        this.yearMonth = "";
+        this.correctAction = "";
+        this.nonconSummary = "";
+        this.monthRating = "";
+        this.blendedRating = "";
+        this.recDetails = "";
+        this.poDetails = "";
+
+        this.yearMonthValues = this.bodytextService.getAvailablePeriods();
+
+        $log.info(this.dd);
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
