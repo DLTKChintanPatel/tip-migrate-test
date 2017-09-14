@@ -116,7 +116,7 @@ public class GridLayoutDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("select US.* from G_USER_SETTINGS US, G_USER_SETTINGS_TO_SECURITY USTS\n" +
+        sb.append("SELECT US.* from G_USER_SETTINGS US, G_USER_SETTINGS_TO_SECURITY USTS\n" +
                 "WHERE \n" +
                 "USTS.AC_SECURITY_GROUP_PK = :SECURITY_GROUP AND\n" +
                 "USTS.G_USER_SETTINGS_PK = US.G_USER_SETTINGS_PK AND\n" +
@@ -141,7 +141,8 @@ public class GridLayoutDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("select US.* from G_USER_SETTINGS US, G_USER_SETTINGS_TO_SECURITY USTS\n" +
+        sb.append("SELECT * FROM G_USER_SETTINGS WHERE G_USER_SETTINGS_PK IN ( ");
+        sb.append("SELECT DISTINCT US.G_USER_SETTINGS_PK FROM G_USER_SETTINGS US, G_USER_SETTINGS_TO_SECURITY USTS\n" +
                 "WHERE \n" +
                 "USTS.AC_SECURITY_GROUP_PK IN (:SECURITY_GROUPS) AND\n" +
                 "USTS.G_USER_SETTINGS_PK = US.G_USER_SETTINGS_PK AND\n" +
@@ -149,7 +150,8 @@ public class GridLayoutDAO extends BaseDAO{
                 "US.SETTING_TYPE = :GLOBAL_SETTING_TYPE AND\n" +
                 "US.GENERIC_NAME = :SCREEN_NAME AND\n" +
                 "US.SPECIFIC_NAME = :SPECIFIC_NAME AND\n" +
-                "US.VERSION = :VERSION");
+                "US.VERSION = :VERSION \n");
+        sb.append(" )");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(GUserSettings.class);
         query.setParameter("MODULE", MODULE);
