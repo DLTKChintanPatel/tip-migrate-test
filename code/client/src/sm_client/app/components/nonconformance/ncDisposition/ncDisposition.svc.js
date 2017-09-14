@@ -18,9 +18,9 @@ class ncDispositionService {
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
     // }
 
-    // getAllocatedBasedOnLetter(request){
-    //     return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
-    // }
+    getAllocatedBasedOnLetter(request){
+        return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
+    }
 
     // saveNcDiscrepancy(request) {
     //     return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
@@ -34,13 +34,13 @@ class ncDispositionService {
     //     return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
     // }
 
-    // saveNcSerialCreatePerLetterPerTracebility(request){
-    //     return this.dataService.saveNcSerialCreatePerLetterPerTracebility(request).then(result => result.data);
-    // }
+    saveNcSerialDispPerLetterPerTracebility(request){
+        return this.dataService.saveNcSerialDispPerLetterPerTracebility(request).then(result => result.data);
+    }
 
-    // deleteNcSerialCreate(request){
-    //     return this.dataService.deleteNcSerialCreate(request).then(result => result.data);
-    // }
+    deleteNcSerialDisp(request){
+        return this.dataService.deleteNcSerialDisp(request).then(result => result.data);
+    }
 
     // validatePartNum(request){
     //     return this.dataService.validatePartNum(request).then(result => result.data);

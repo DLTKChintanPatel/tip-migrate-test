@@ -1184,12 +1184,24 @@ class DataService {
         return this.doPut('nc/getNcSerialMasterFromNcSerialCreate',params);
     }
 
+    getAllocatedBasedOnLetterForDisp(params){
+        return this.doPut('nc/getNcSerialMasterFromNcSerialDisp',params);
+    }
+
     saveNcSerialCreatePerLetterPerTracebility(params){
         return this.doPut('nc/saveNcSerialCreate',params);
     }
 
+    saveNcSerialDispPerLetterPerTracebility(params){
+        return this.doPut('nc/saveNcSerialDisp',params);
+    }
+
     deleteNcSerialCreate(params){
         return this.doPut('nc/deleteNcSerialCreate',params);
+    }
+
+    deleteNcSerialDisp(params){
+        return this.doPut('nc/deleteNcSerialDisp',params);
     }
 
     validatePartNum(params){
