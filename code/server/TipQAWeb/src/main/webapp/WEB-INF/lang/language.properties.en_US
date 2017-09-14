@@ -7,6 +7,11 @@ ENTER_REQUIRED_FIELDS = Please enter all required fields.
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
+SAVE_GRID_CONFIG_AS = Save grid config as
+PUBLIC = Public
+SECURITY_GROUPS = Security Groups
+SAVE_GRID_CONFIG = Save Grid Config
+DELETE_GRID_CONFIG = Delete Grid Config
 
 #Audit
 #auditProcess
@@ -594,6 +599,7 @@ CA_TYPE = CA Type
 CA_TYPE_DESCRIPTION = Description
 TYPE_CLASSIFICATION = Type Classification
 TYPE_STYLE = Type Style
+SELECT_CA_TYPE = Please Select a CA Type
 
 #caIdentification.html
 PART_NOT_FOUND = PO number and PO line combination is invalid.
