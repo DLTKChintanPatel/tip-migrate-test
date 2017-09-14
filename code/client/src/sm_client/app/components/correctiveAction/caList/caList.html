@@ -42,16 +42,17 @@
                         <div class="col-sm-12">
                             <div>
                                 <label ng-attr-title="{{vm.vari[0].SAVE_GRID_CONFIG_AS}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].SAVE_GRID_CONFIG_AS}}:</label>
-                                <input type="text" class="form-control" ng-model="vm.selectedGridLayoutConfig.configName"/> 
+                                <input type="text" class="form-control" ng-change="vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit = 'true'" ng-model="vm.selectedGridLayoutConfig[vm.caListGridContainer].configName"/> 
                             </div>
                             <div>
-                                <input type="checkbox" ng-model="vm.selectedGridLayoutConfig.isPublic" ng-disabled="(!vm.selectedGridLayoutConfig.canEdit && !vm.selectedGridLayoutConfig.hasSecGroups) || !vm.selectedGridLayoutConfig.canEdit || !vm.selectedGridLayoutConfig.hasSecGroups">
-                                <label ng-attr-title="{{vm.vari[0].{{vm.vari[0].PUBLIC}}}}" >{{vm.vari[0].PUBLIC}}</label>                                
+                                <input type="checkbox" ng-model="vm.selectedGridLayoutConfig[vm.caListGridContainer].isPublic" ng-disabled="(!vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit && !vm.selectedGridLayoutConfig[vm.caListGridContainer].hasSecGroups) || !vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit || !vm.selectedGridLayoutConfig[vm.caListGridContainer].hasSecGroups">
+                                <label ng-attr-title="{{vm.vari[0].PUBLIC}}">{{vm.vari[0].PUBLIC}}</label> 
+                                isPublic: {{vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit}}                             
                             </div>
                             <label ng-attr-title="{{vm.vari[0].SECURITY_GROUPS}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].SECURITY_GROUPS}}</label>
                             <div class="grid-save-dialog">
                                 <div ng-repeat="(group,enabled) in vm.securityGroups">
-                                    <input type="checkbox" ng-model="vm.securityGroups[group]" ng-disabled="!vm.selectedGridLayoutConfig.canEdit || !vm.selectedGridLayoutConfig.isPublic"> {{group}}</br>
+                                    <input type="checkbox" ng-model="vm.securityGroups[group]" ng-disabled="!vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit || !vm.selectedGridLayoutConfig[vm.caListGridContainer].isPublic"> {{group}}</br>
                                 </div>
                                 <!-- <input type="checkbox" ng-model="vm.secGrp1"> <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}">SUPERUSER</label></br>
                                 <input type="checkbox" ng-model="vm.secGrp2"> <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}">SUPP/SITE</label> -->
@@ -61,8 +62,35 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveGridConfigOkClick()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled="!vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit" ng-click="vm.saveGridConfigOkClick()">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Alert Modal -->
+<div class="modal fade" id="warningPrompt" tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                Do you want to override?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveGridConfigOkClick(true)">OK</button>
+            </div>
+        </div>
+    </div>
+</div>

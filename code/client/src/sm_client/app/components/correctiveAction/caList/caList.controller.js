@@ -13,10 +13,14 @@ class CaListController extends CorrectiveActionController {
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
-        this.caListGridConfig = this.getListGridConfig();
-        this.caListgridCanEdit = this.gridCanEdit;
+        this.caListgridCanEdit = false;
         this.gridConfigName = "";
-
+        this.caListConfigGenericName = 'calist';
+        this.selectedGridLayoutConfig = {};
+        this.selectedGridLayoutConfig[this.caListGridContainer] = {};
+        this.selectBoxInstance = {};
+        this.caListGridConfig = this.getListGridConfig();
+        
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
         }else{
@@ -26,8 +30,7 @@ class CaListController extends CorrectiveActionController {
     
   getListGridConfig(){
         this.configList = [];
-        this.selectedGridLayoutConfig = {};
-        this.dataService.getGridLayoutCofigList(super.getUser(), 'calist').then(data => {
+        this.dataService.getGridLayoutCofigList(super.getUser(), this.caListConfigGenericName).then(data => {
             if(data){
                 //Create a configuration list to display in dropdown list
                 for(var i = 0; i<data.length; i++){
@@ -118,13 +121,12 @@ class CaListController extends CorrectiveActionController {
             enabled: true,
             savingTimeout: 5000,
             type: 'custom',
-            // customLoad: () => {
-            //     return this.dataService.getGridLayout(super.getUser(), 'calist', 'config1');
-            // }
-            // ,
-            // customSave: (e) => {
-            //     return this.dataService.setGridLayout(super.getUser(), 'calist', 'config1', e);
-            // }
+            customLoad: () => {
+                return this.dataService.getGridLayout(super.getUser(), this.caListConfigGenericName, null);
+            },
+            customSave: (e) => {
+                return this.dataService.setGridLayout(super.getUser(), this.caListConfigGenericName, null, e);
+            }
         }
         gridConfig['onToolbarPreparing'] = (e) => {
             var dataGrid = e.component; 
@@ -133,7 +135,7 @@ class CaListController extends CorrectiveActionController {
                     location: "after",
                     widget: "dxButton",
                     options: {
-                        hint: "Save Grid Config",
+                        hint: this.vari[0].SAVE_GRID_CONFIG,
                         icon: "save",
                         onClick: function(e) {
                             angular.element('#gridConfig').modal('show');
@@ -143,16 +145,22 @@ class CaListController extends CorrectiveActionController {
                     location: "after",
                     widget: "dxButton",
                     options: {
-                        hint: "Delete Grid Config",
+                        hint: this.vari[0].DELETE_GRID_CONFIG,
                         icon: "trash",
                         onClick: function(e) {
-                            if(self.selectedGridLayoutConfig.configPk){
-                                self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig.configPk).then(result => {
+                            if(!self.selectedGridLayoutConfig[self.caListGridContainer].canEdit){
+                                $log.warn('You can not delete this public config.');
+                                self.warningMessage = 'You can not delete this public config.';
+                                angular.element('#warningMess').modal('show');
+                                return;
+                            }
+                            if(self.selectedGridLayoutConfig[self.caListGridContainer].configPk){
+                                self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[self.caListGridContainer].configPk).then(result => {
                                     if(!result.data.message){
                                         self.configList = self.configList.filter(function(el) {
-                                            return el.value !== self.selectedGridLayoutConfig.configPk;
+                                            return el.value !== self.selectedGridLayoutConfig[self.caListGridContainer].configPk;
                                         })
-                                        self.selectBoxInstance.option("dataSource", self.configList);
+                                        self.selectBoxInstance[self.caListGridContainer].option("items", self.configList);
                                     }
                                 });
                             }
@@ -163,51 +171,44 @@ class CaListController extends CorrectiveActionController {
                     widget: "dxSelectBox",
                     options: {
                         width: 200,
-                        items: [{
-                            value: "config1",
-                            text: "config1"
-                        }, {
-                            value: "config2",
-                            text: "config2"
-                        }],
-                        dataSource: this.configList,
+                        items: this.configList,
                         displayExpr: "text",
                         valueExpr: "value",
                         // value: "config1",
                         onInitialized: function(e) {
-                            self.selectBoxInstance = e.component;
+                            self.selectBoxInstance[self.caListGridContainer] = e.component;
                             //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
                             self.securityGroups = {};
                             for(let i = 0 ; i < self.userData.secGrpToGridConfig.length; i++ ){
                                 if(self.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
-                                    let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.secGrpToGridConfig[i].securityGroup) :-1;
+                                    let index = self.selectedGridLayoutConfig[self.caListGridContainer].securityGroups? self.selectedGridLayoutConfig[self.caListGridContainer].securityGroups.indexOf(self.userData.secGrpToGridConfig[i].securityGroup) :-1;
                                     let isEnabled = (index<0)? false : true;
                                     let securityGroup = self.userData.secGrpToGridConfig[i].securityGroup;
                                     self.securityGroups[securityGroup] = isEnabled; 
 
                                     //Allow user to select grid config as public if permitted  
-                                    self.selectedGridLayoutConfig.canEdit = true;
+                                    self.selectedGridLayoutConfig[self.caListGridContainer].canEdit = true;
                                 }
                             }
-                            self.selectedGridLayoutConfig.hasSecGroups = !angular.equals(self.securityGroups, {});                          
+                            self.selectedGridLayoutConfig[self.caListGridContainer].hasSecGroups = !angular.equals(self.securityGroups, {});                          
                         },
                         onValueChanged: function(e) {
-                            self.selectedGridLayoutConfig.configPk = self.configListMap[e.value].gUserSettingsPk;
-                            self.selectedGridLayoutConfig.configName = self.configListMap[e.value].configName;
-                            self.selectedGridLayoutConfig.isPublic = self.configListMap[e.value].isPublic;
-                            self.selectedGridLayoutConfig.securityGroups = self.configListMap[e.value].securityGroups;
-                            self.selectedGridLayoutConfig.canEdit = self.configListMap[e.value].canEdit;
+                            self.selectedGridLayoutConfig[self.caListGridContainer].configPk = self.configListMap[e.value].gUserSettingsPk;
+                            self.selectedGridLayoutConfig[self.caListGridContainer].configName = self.configListMap[e.value].configName;
+                            self.selectedGridLayoutConfig[self.caListGridContainer].isPublic = self.configListMap[e.value].isPublic;
+                            self.selectedGridLayoutConfig[self.caListGridContainer].securityGroups = self.configListMap[e.value].securityGroups;
+                            self.selectedGridLayoutConfig[self.caListGridContainer].canEdit = self.configListMap[e.value].canEdit;
                             //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
                             self.securityGroups = {};
                             for(var i=0; i<self.userData.securityGroups.length; i++){
                                 if(self.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
-                                    let index = self.selectedGridLayoutConfig.securityGroups? self.selectedGridLayoutConfig.securityGroups.indexOf(self.userData.secGrpToGridConfig[i].securityGroup) :-1;
+                                    let index = self.selectedGridLayoutConfig[self.caListGridContainer].securityGroups? self.selectedGridLayoutConfig[self.caListGridContainer].securityGroups.indexOf(self.userData.secGrpToGridConfig[i].securityGroup) :-1;
                                     let isEnabled = (index<0)? false : true;
                                     let securityGroup = self.userData.secGrpToGridConfig[i].securityGroup;
                                     self.securityGroups[securityGroup] = isEnabled;  
                                 }
                             }
-                            self.selectedGridLayoutConfig.hasSecGroups = !angular.equals(self.securityGroups, {});
+                            self.selectedGridLayoutConfig[self.caListGridContainer].hasSecGroups = !angular.equals(self.securityGroups, {});
                             //Get the grid config from map
                             dataGrid.state(self.configListMap[e.value].ldata);
                         }
@@ -219,7 +220,29 @@ class CaListController extends CorrectiveActionController {
         return gridConfig;   
     }
 
-    saveGridConfigOkClick(){
+    searchConfig() {
+        this.selectedGridLayoutConfig[this.caListGridContainer].configPk = null;
+        this.selectedGridLayoutConfig[this.caListGridContainer].isPublic = false;
+        this.selectedGridLayoutConfig[this.caListGridContainer].canEdit = true;
+    }
+
+    saveGridConfigOkClick(confirm){
+        for(let config in this.configListMap){
+            if(this.configListMap[config].configName === this.selectedGridLayoutConfig[this.caListGridContainer].configName){
+                if(!confirm){
+                    angular.element('#warningPrompt').modal('show');
+                    return;
+                }else{
+                    if(!this.configListMap[config].canEdit){
+                        this.warningMessage = 'You can not modify this public grid configuration.';
+                        angular.element('#warningMess').modal('show');
+                        return;
+                    }
+                }
+
+            }
+        }
+
         let gridSetting = getGridInstance(this.caListGridContainer).state();
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
@@ -228,36 +251,43 @@ class CaListController extends CorrectiveActionController {
                 securityGroups.push(element);
             }
         }
+        if(this.selectedGridLayoutConfig[this.caListGridContainer].isPublic && securityGroups.length == 0){
+            this.warningMessage = 'Please select atleast one security group.';
+            angular.element('#warningMess').modal('show');
+            return;
+        }
         //Save the settings in database
-        this.dataService.updateGridLayoutCofig(super.getUser(), "calist", this.selectedGridLayoutConfig.configPk, this.selectedGridLayoutConfig.configName, gridSetting, this.selectedGridLayoutConfig.isPublic, securityGroups).then(result => {
+        this.dataService.updateGridLayoutCofig(super.getUser(), this.caListConfigGenericName, this.selectedGridLayoutConfig[this.caListGridContainer].configPk, this.selectedGridLayoutConfig[this.caListGridContainer].configName, gridSetting, this.selectedGridLayoutConfig[this.caListGridContainer].isPublic, securityGroups).then(result => {
             if(!result.data.message && result.data.success){
                 let newConfig = {
-                    configName: this.selectedGridLayoutConfig.configName,
+                    configName: this.selectedGridLayoutConfig[this.caListGridContainer].configName,
                     gUserSettingsPk: result.data.gUserSettingsPk,
-                    isPublic: this.selectedGridLayoutConfig.isPublic,
+                    isPublic: this.selectedGridLayoutConfig[this.caListGridContainer].isPublic,
                     ldata: gridSetting,
-                    canEdit: this.selectedGridLayoutConfig.canEdit,
+                    canEdit: this.selectedGridLayoutConfig[this.caListGridContainer].canEdit,
                     securityGroups: securityGroups
                 }
                 //Update the map with changed configuration
                 delete this.configListMap[result.data.gUserSettingsPk];
                 this.configListMap[result.data.gUserSettingsPk] = newConfig;
-                this.selectedGridLayoutConfig.configPk = result.data.gUserSettingsPk;
+                this.selectedGridLayoutConfig[this.caListGridContainer].configPk = result.data.gUserSettingsPk;
 
                 //If created config is new then add it in dropdown selection list
                 let found = false;
                 for(var element in this.configList){
-                    if(this.configList[element].value === this.selectedGridLayoutConfig.configPk){
+                    if(this.configList[element].value === this.selectedGridLayoutConfig[this.caListGridContainer].configPk){
                         found = true;
                     }
                 }
                 if(!found){
                     this.configList.push({
-                        value: this.selectedGridLayoutConfig.configPk, 
-                        text: this.selectedGridLayoutConfig.configName
+                        value: this.selectedGridLayoutConfig[this.caListGridContainer].configPk, 
+                        text: this.selectedGridLayoutConfig[this.caListGridContainer].configName
                     });
+                    //Update the selectbox datasource 
+                    this.selectBoxInstance[this.caListGridContainer].option("items", this.configList);
                     //Set current config as active in select box
-                    this.selectBoxInstance.option("value", this.selectedGridLayoutConfig.configPk);
+                    this.selectBoxInstance[this.caListGridContainer].option("value", this.selectedGridLayoutConfig[this.caListGridContainer].configPk);
                 }
             }
         });
