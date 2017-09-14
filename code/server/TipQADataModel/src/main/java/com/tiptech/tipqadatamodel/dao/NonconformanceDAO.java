@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
+import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.NclineDHist;
 import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
@@ -34,6 +36,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -403,6 +406,83 @@ public class NonconformanceDAO extends BaseDAO {
             session.close(); 
             throw e; 
         } 
+    }
+    
+    public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("ncLetter"));
+        cr.addOrder(Order.asc("lineNumber"));
+        List<NclineD> nclineDRecords = cr.list();
+        return nclineDRecords;
+    }
+    
+    public void saveNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineD(anNclineD, true);
+    }
+    
+    public void updateNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+        writeNcLineD(anNclineD, false);
+    }
+ 
+    private void writeNcLineD(NclineD anNclineD, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {    
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NclineDHist ncLineDHist = new NclineDHist();
+            BeanUtils.copyProperties(anNclineD, ncLineDHist);
+            if(isNewRecord){
+                session.save(anNclineD);
+            } 
+            else{
+                session.update(anNclineD);
+            }
+            session.save(ncLineDHist);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+    }
+    
+    public void deleteNcLetterFromNclineD(NclineD ncl) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        NclineDHist nclineDHist = new NclineDHist();
+
+        try {
+            //Delete child ncSerialCreate records 
+            Query query = session.createQuery("delete NcSerialDisp where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit and lineNumber =:lineNumber");
+            query.setParameter("ncsn", ncl.getNcsn());
+            query.setParameter("ncLetter", ncl.getNcLetter());
+            query.setParameter("businessUnit", ncl.getBusinessUnit());  
+            query.setParameter("lineNumber", ncl.getLineNumber()); 
+            query.executeUpdate();
+            
+            session.delete(ncl);
+            //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
+            BeanUtils.copyProperties(ncl, nclineDHist);
+            nclineDHist.setIsLetterDeleted("T");
+            nclineDHist.setRevision(ncl.getRevision() + 1);
+            session.save(nclineDHist);            
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
     }
     
     

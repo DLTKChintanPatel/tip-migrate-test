@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,6 +25,8 @@ public class NclineD  implements java.io.Serializable {
      private BigDecimal lineQty;
      private Long dispMtsn;
      private String dresp;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ndate;
      private String dispPn;
      private String dispPnSn;
@@ -43,6 +49,9 @@ public class NclineD  implements java.io.Serializable {
      private String isInvestTextRevised;
      private String isInvestAttachmentRevised;
      private String splitToNcnumber;
+     private String subtierSupplier;
+     private String letterAndLine;
+     private String dispDescription;
 
     public NclineD() {
     }
@@ -66,7 +75,7 @@ public class NclineD  implements java.io.Serializable {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public NclineD(long nclineDPk, long ncsn, String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber) {
+    public NclineD(long nclineDPk, long ncsn, String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber, String subtierSupplier, String letterAndLine, String dispDescription) {
        this.nclineDPk = nclineDPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -99,6 +108,9 @@ public class NclineD  implements java.io.Serializable {
        this.isInvestTextRevised = isInvestTextRevised;
        this.isInvestAttachmentRevised = isInvestAttachmentRevised;
        this.splitToNcnumber = splitToNcnumber;
+       this.subtierSupplier = subtierSupplier;
+       this.letterAndLine = letterAndLine;
+       this.dispDescription = dispDescription;
     }
    
     public long getNclineDPk() {
@@ -326,6 +338,31 @@ public class NclineD  implements java.io.Serializable {
         this.splitToNcnumber = splitToNcnumber;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
+
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
+
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
+
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
+    }
+
+    public String getDispDescription() {
+        return dispDescription;
+    }
+
+    public void setDispDescription(String dispDescription) {
+        this.dispDescription = dispDescription;
+    }
+    
+    
 
 
 

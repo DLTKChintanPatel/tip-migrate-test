@@ -710,7 +710,6 @@ BUYER = Buyer
 DATE_RESPONSE_RECEIVED = Date Response Received
 DATE_EXTENDED = Date Extended
 PART_CRITICALITY = Part Criticality
-CANCEL = Cancel
 REASSIGN = Reassign
 PROCESS = Process
 ERA_COMMENTS = ERA Comments
@@ -790,7 +789,22 @@ MANUFACTURER_REQ = Manufacturer is required
 SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
-CANCLE = Cancle
+
+#SOURCE_INSPECTION_SERIAL
+TOTAL_SN = Total Serial Numbers
+ENDING_SN = Ending Serial Number
+ADD_SERIAL_NUMBERS = Add Serial Numbers
+ADD_SN_SIDE = Add SN From Side
+
+#SOURCE_INSPECTION_RESULT
+CRITERIA_CODE = Criteria Code
+VARIABLE_ACTUAL = Variable Actual
+TARGET = TARGET
+SAMPLE_QTY = Sample Qty
+PASS_FAIL = Pass/Fail
+PASS_QTY = Pass Qty
+FAIL_QTY = Fail Qty
+ROW_ORDER = Row Order
 
 #NC
 MOSITURE = Moisture Sensitivity
@@ -839,6 +853,11 @@ NCNUMBER = NC Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
 ASSIGN_LOT_TRACEBILLITY = Lot Tracebility assignment is required
 SUBTIER_SUPPLIER = Subtier Supplier
+CAUSE_DESCRIPTION = Cause Description
+DISP_TASK_INSTR = Disposition Task Instruction
+RESULTS = Results
+TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code 
+
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -850,3 +869,222 @@ THREE_MONTH = 3 Month
 SIX_MONTH = 6 Month
 TWELVE_MONTH = 12 Month
 
+#supplierRecovery
+DOCUMENT_TYPE = Document Type
+CLEAR_FILTERS = Clear Filters
+APPLY = Apply
+ITEM_SPECIFIC_REMARKS = Item Specific Remarks:
+DATE_ADDED = Date Added
+ENTERED_BY = Entered By
+ENTERED_BY_NAME = Entered By Name
+LABOR_HOURS = Labor Hours
+LABOR_RATE = Labor Rate
+LABOR_COST = Labor Cost
+OTHER_COST = Other Cost
+MATERIAL_COST = Material Cost
+TOTAL_COST = Total Cost
+RECOVERY_STATUS = Recovery Status
+RECOVERED_AMOUNT = Recovered Amount
+PROCESSED_BY = Processed By
+DATE_PROCESSED = Date Processed
+
+#bidCalculator
+CLEAR_GRID = Clear Grid
+CERTIFIED = Certified
+RATING_TYPE = Rating Type
+RATING = Rating
+COST_FACTOR = Cost Factor
+BID_PRICE = Bid Price
+RELATIVE_COST = Relative Cost
+ADJUSTED_COST = Adjusted Cost
+
+INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.
+
+#SUPPLIER MASTER
+
+#SupplierMaster.html
+SM_LIST = List
+SM_GENERAL = General
+SM_ADDRESS = Address
+SM_CURRENTRATING = Current Rating
+SM_RATINGHISTORY = Rating History
+SM_PN_CERTS = PN Certs
+SM_PART_STATUS = Part Status
+SM_COMMODITY = Commodity
+SM_DOCUMENTS = Documents
+SM_SUBTIERS = Sub-tiers
+SM_SURVEY_RESULTS = Survey Results
+SM_PROCESS = Process
+SM_STATUS_UPDATE = Status Update
+SM_SUPPLIER_RECOVERY = Supplier Recovery
+SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
+
+
+#smList.html
+SM_SUPPLIER = Supplier
+SM_SUPPLIER_NAME = Supplier Name
+SM_SUPPLIER_STATUS = Supplier Status
+SM_MRP_STATUS = MRP Status
+SM_PARENT_SUPPLIER = Parent Supplier ID
+SM_LAST_RECEIPT = Last Receipt
+SM_BUSINESS_CODE = Business Code
+SM_LABOR_TYPE = Labor Type
+
+#smGeneral.html
+SM_PARENT_SUPPLIER_ID = Parent Supplier ID
+SM_PO_YEAR_TO_DATE = PO Year To Date
+SM_SUBTIER_TYPE = Sub-tier Type
+SM_PAYMENT_YEAR_TO_DATE = Payment Year To Date
+SM_SR_CATEGORY = SR Category
+SM_APPLIES_TO_FRACAS = Applies to FRACAS
+SM_SUPPLIER_TYPE = Supplier Type
+SM_PREVIOUS_YEAR_PO_TOTAL = Previous Year PO Total
+SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY = Supplier Limited to Tool Manufacturing Only
+SM_DATE_SUPPLIER_LAST_LOGGED_IN = Date Supplier Last Logged In
+SM_COMMENTS = Comments
+
+#smAddress.html
+SITE_CODE = Site Code
+HOST_SITE_ID = Host Site ID
+ADDRESS = Address
+CITY = City
+PROVINCE = Province
+COUNTY = County
+STATE = State
+ZIP = Postal Code
+PHONE = Phone Number
+FAX = Fax Number
+CONTACT1 = Purchasing Contact
+CONTACT1_PHONE = Purchasing Contact Phone
+CONTACT1_EMAIL = Purchasing Contact Email
+CONTACT2 = Quality Contact
+CONTACT2_PHONE = Quality Contact Phone
+CONTACT2_EMAIL = Quality Contact Email
+WWW = Web Site Address
+IAC_D_CAGE_CODE = D - Cage Code 
+IAC_LD_DO_DAAC = LD - DoDAAC
+IAC_UN_DUNS = UN - DUNS
+
+#smCurrentRating.html
+RATING_LAST_CALCULATED = Rating Last Calculated
+MONTH = Month
+DAY = Day
+YEAR = Year
+BLENDED_RATING = Blended Year
+OVERALL_1_MONTH = Overall 1 Month
+OVERALL_3_MONTH_AVG = Overall 3 Month Avg
+OVERALL_6_MONTH_AVG = Overall 6 Month Avg
+OVERALL_12_MONTH_AVG = Overall 12 Month Avg
+DELIVERY_1_MONTH = Delivery 1 Month
+DELIVERY_3_MONTH_AVG = Delivery 3 Month Avg
+DELIVERY_6_MONTH_AVG = Delivery 6 Month Avg
+DELIVERY_12_MONTH_AVG = Delivery 12 Month Avg
+QUALITY_1_MONTH = Quality 1 Month
+QUALITY_3_MONTH_AVG = Quality 3 Month Avg
+QUALITY_6_MONTH_AVG = Quality 6 Month Avg
+QUALITY_12_MONTH_AVG = Quality 12 Month Avg
+
+#smRatingHistory.html
+ACTIVITY = Activity
+RI_PIECES_ACCEPTED = RI Pieces Accepted
+RI_PIECES_REJECTED = RI Pieces Rejected
+
+PERCENT_PIECES_ACCEPTED = % Pieces Accepted
+RI_QUALITY_LOTS_ACCEPTED = RI Quality Lots Accepted
+RI_QUALITY_LOTS_REJECTED = RI Quality Lots Rejected
+
+PERCENT_LOTS_ACCEPTED = % Lots Accepted
+
+#smPNCerts.html
+CERTIFIED = Certified
+CERT_REV_CODE = Cert Rev Code
+HOST_ORGANIZATION = Host Organization
+
+#smPartStatus.html
+PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
+PART_STATUS_EFFECTIVE_TO = Part Status Effective To
+BU = BU
+
+#smCommodity.html
+RECEIVED_BY = Received By
+DATE_RECEIVED = Date Received
+
+#smSupplierRecovery.html
+REFERENCE_DOCUMENT = Reference Document
+DOCUMENT_TYPE = Document Type
+ENTERED_BY = Entered By
+ENTERED_BY_NAME = Entered By Name
+DATE_ADDED = Date added
+
+#smStatusUpdate.html
+REASON_STATUS_CHANGED = Reason Status Changed
+
+#smProcess.html
+PROCESS_DESC = Process Desc
+CAPABILITY_DESCRIPTION = Capability Description
+
+#smAssociatedDocuments.html
+DM_NUMBER = DM Number
+DOC_REVISION = Doc Revision
+DOCUMENT = Document
+TITLE = Title 
+DOC_REVISION
+DM_STATUS DM Type
+CATEGORY = Category
+DEPARTMENT = Department
+OWNER = Owner
+
+#smAccociatedTiers.html
+TIER = Tier
+PARENT_TYPE = Parent Type
+
+#Query Builder
+
+QUERY_BUILDER = Query Builder
+SUPPLIER_INFORMATION = Supplier Information
+RELATION INFORMATION = Relation Information
+PART_INFORMATION = Part Information
+NEW_QUERY = New Query
+CLEAR_FILTERS = Clear Filters
+APPLY = Apply
+DROP_FILTER_HERE = Drop Filter Here
+
+#Letter Distribution
+
+END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
+QUALITY = Quality
+DELIVERY = Delivery
+OVERALL = Overall
+DESTINATION_GROUP = Destination Group
+RATING_MONTH = Rating Month
+LIMIT_RATING_PERIOD_TO = Limit Rating Period to Current Year
+INCLUDE_MONTHS_NO_SUPPLIER = Include months where there was no supplier activity
+USE_SUPPLIER_REPORT_SETUP = Use Supplier Report Setup Destination
+LETTER_SETUP_TYPE = Letter Setup Type
+INCLUDE_GRAPHIC_IMAGE = Include Graphic Image on Header
+REPORT_OPTION = Report Option
+SUPPLIER_LEVEL = Supplier Level
+SITE_CODE_LEVEL = Site Code Level
+SHOW_PRINTER_OPTIONS = Show Printer Options
+
+# Supplier Comm Admin
+SUPPLIER_COMM_ADMIN = Supplier Communication Admin
+COMMUNICATIONS = Communications
+HEADER = Header
+INTRODUCTION = Introduction
+BODY = Body
+CHART = Chart
+CLOSING = Closing
+LETTER_LIST = Letter List
+BLANK_LINES_IN_HEADER = Blank Lines in Header
+SHOW_ADDRESS_LINES = Show Address Lines
+
+SHOW_INTRODUCTION = Show Introduction
+SHOW_TODAYS_DATE = Show Today's Date
+SHOW_ATTENTION_LINE = Show Attention Line
+SHOW_SUBJECT_LINE = Show Subject Line
+SHOW_SALUTATION = Show Salutation
+SHOW_REPORT_TITLE = Show Report Title
+SHOW_DATE_RANGE_LABEL = Show Dt. Range Label
+DISPLAY_LABEL_SUPPLIER_BEFORE = Display Label "Supplier" Before Displaying the Supplier Name
+DISPLAY_LABEL_SUPP_ADDRESS = Display Label "Supplier Address" Before Displaying the Supplier Address

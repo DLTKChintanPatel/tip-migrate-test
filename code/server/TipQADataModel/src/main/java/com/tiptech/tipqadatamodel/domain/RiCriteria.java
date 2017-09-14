@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,6 +29,8 @@ public class RiCriteria  implements java.io.Serializable {
      private BigDecimal aql;
      private String measurementReq;
      private String planCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private Long sampleSize;
@@ -53,10 +59,16 @@ public class RiCriteria  implements java.io.Serializable {
      private Long frequency;
      private String quantityType;
      private BigDecimal quantity;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateExpires;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateNextLoad;
      private BigDecimal quantityCount;
      private String approvedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private String accountability;
@@ -77,6 +89,8 @@ public class RiCriteria  implements java.io.Serializable {
      private String componentPartNumber;
      private String allowAttributeSpecs;
      private String hostMrpType;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String siteCode;
      private String customerNumber;

@@ -113,5 +113,10 @@
         <comment>True / False field (Default = False) indicating in an audit trail table if the record has been deleted.</comment>
       </column>
     </property>
+    <property name="subtierSupplier" type="string">
+      <column length="30" name="SUBTIER_SUPPLIER">
+        <comment></comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

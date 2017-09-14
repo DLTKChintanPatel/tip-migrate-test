@@ -47,7 +47,7 @@
     </property>
     <property name="ncOverall" type="big_decimal">
       <column name="NC_OVERALL" precision="12">
-        <comment>NC Rating Current Month Overall</comment>
+        <comment>NC True Rating Current Month Overall</comment>
       </column>
     </property>
     <property name="poOverall" type="big_decimal">
@@ -58,16 +58,6 @@
     <property name="qmiOverall" type="big_decimal">
       <column name="QMI_OVERALL" precision="12">
         <comment>QMI Rating Current Month Overall</comment>
-      </column>
-    </property>
-    <property name="dpmoOverall" type="big_decimal">
-      <column name="DPMO_OVERALL" precision="12">
-        <comment>DPMO Rating Current Month Overall</comment>
-      </column>
-    </property>
-    <property name="dpmoPercent" type="big_decimal">
-      <column name="DPMO_PERCENT" precision="12">
-        <comment>DPMO Percent Rating Current Month</comment>
       </column>
     </property>
     <property name="delivery1Month" type="big_decimal">
@@ -88,6 +78,46 @@
     <property name="delivery12Month" type="big_decimal">
       <column name="DELIVERY_12_MONTH" precision="12">
         <comment>Twelve Months PO Delivery and Receiving Delivery Blended Ratings</comment>
+      </column>
+    </property>
+    <property name="dpmo" type="big_decimal">
+      <column name="DPMO" precision="12">
+        <comment>DPMO Rating Current Month Overall</comment>
+      </column>
+    </property>
+    <property name="yieldPercent" type="big_decimal">
+      <column name="YIELD_PERCENT" precision="12">
+        <comment>DPMO Percent Rating Current Month</comment>
+      </column>
+    </property>
+    <property name="totalDefectQty" type="big_decimal">
+      <column name="TOTAL_DEFECT_QTY" precision="14">
+        <comment>Total Defect Quantity for DPMO rating</comment>
+      </column>
+    </property>
+    <property name="totalOpportunityCount" type="big_decimal">
+      <column name="TOTAL_OPPORTUNITY_COUNT" precision="14">
+        <comment>Total Opportunity Count for DPMO rating</comment>
+      </column>
+    </property>
+    <property name="totalReceivingQty" type="big_decimal">
+      <column name="TOTAL_RECEIVING_QTY" precision="14">
+        <comment>Total Receiving Quantity for DPMO rating</comment>
+      </column>
+    </property>
+    <property name="ncOverallLots" type="big_decimal">
+      <column name="NC_OVERALL_LOTS" precision="12">
+        <comment>Lots Rated for NC Rating</comment>
+      </column>
+    </property>
+    <property name="ncOverallPieces" type="big_decimal">
+      <column name="NC_OVERALL_PIECES" precision="14">
+        <comment>Pieces Rated for NC Rating</comment>
+      </column>
+    </property>
+    <property name="ncOverallFinal" type="big_decimal">
+      <column name="NC_OVERALL_FINAL" precision="12">
+        <comment>NC Final Rating Current Month Overall</comment>
       </column>
     </property>
   </class>

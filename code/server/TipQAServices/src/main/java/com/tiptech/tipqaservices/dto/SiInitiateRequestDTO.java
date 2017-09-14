@@ -11,6 +11,7 @@ package com.tiptech.tipqaservices.dto;
  */
 public class SiInitiateRequestDTO {
     
+    private Long risn;
     private String businessUnit;
     private String masterBusinessUnit;
     private String partNumber;
@@ -20,7 +21,59 @@ public class SiInitiateRequestDTO {
     private String poNumber;
     private Long poLine;
     private String isCriteriaCert;
+    private String inspStatus;
+    private String whoModified;
+    private String beginningSn;
+    private String endingSn;
+    private String[] serials;
 
+    public String[] getSerials() {
+        return serials;
+    }
+
+    public void setSerials(String[] serials) {
+        this.serials = serials;
+    }
+   
+    public String getBeginningSn() {
+        return beginningSn;
+    }
+
+    public void setBeginningSn(String beginningSn) {
+        this.beginningSn = beginningSn;
+    }
+
+    public String getEndingSn() {
+        return endingSn;
+    }
+
+    public void setEndingSn(String endingSn) {
+        this.endingSn = endingSn;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+    
+    public String getInspStatus() {
+        return inspStatus;
+    }
+
+    public void setInspStatus(String inspStatus) {
+        this.inspStatus = inspStatus;
+    }
+    
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
     public String getIsCriteriaCert() {
         return isCriteriaCert;
     }

@@ -1,15 +1,29 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import static java.util.Objects.isNull;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,7 +38,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
-        //mob 4/7/16 #32249/32250: These are valid non-expred skill levels now, they were being returned as expired skills before.
+        //mob 4/7/16 #32249/32250: These are valid non-expired skill levels now, they were being returned as expired skills before.
         sql.append("SELECT SKILL_LEVEL \n");
         sql.append("FROM G_SKILLS_TO_EMP \n");
         sql.append("WHERE (LOGINID = :loginId) \n");
@@ -69,7 +83,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanData(String businessUnit, String masterBusinessUnit, Long ncsn, String ncLetter) throws Exception{
+    public List<TaskPlanDataDTO> getTaskPlanData(String businessUnit, String masterBusinessUnit, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
         if (businessUnit == null || ncsn == null){
             return null;//Malformed input.
         }
@@ -83,7 +97,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, ");
         sql.append(" NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, ");
         sql.append(" NC_TASK_CODE.TASK_PLAN_TYPE, NCD.DISPOSITION, GDC.DIS_LONG_DESC, NC_TASK_PLAN.NC_TASK_PLAN_PK, ");
-        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN \n");
+        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT \n");
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -97,9 +111,15 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("  AND (NCD.BUSINESS_UNIT = GDC.BUSINESS_UNIT) \n");
         sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
         sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
-        if (ncLetter != null){
-            sql.append("AND (NC_TASK_PLAN.NC_LETTER = :ncLetter) \n");
+        if(isNull(ncLetterList)){
+            if (ncLetter != null){
+                sql.append("AND (NC_TASK_PLAN.NC_LETTER = :ncLetter) \n");
+            }
         }
+        else if(!ncLetterList.isEmpty()){
+            sql.append("AND (NC_TASK_PLAN.NC_LETTER IN (:ncLetterList)) \n");
+        }
+
         sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");
         /*sql.append("SELECT NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.TASK_COMPLETE, NC_TASK_PLAN.INSPECT_COMPLETE, NC_TASK_PLAN.ASSIGN_TO, NC_TASK_PLAN.DATE_ACTION_DUE, NC_TASK_PLAN.DATE_EXTENDED, NC_TASK_PLAN.DATE_COMPLETED, NC_TASK_PLAN.DATE_INSPECTED, NC_TASK_PLAN.INSPECTED_BY, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.ATTACH_GRP_TASK_PLAN, NC_TASK_PLAN.ATTACH_GRP_RESULT, NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, NC_TASK_CODE.TASK_PLAN_TYPE, NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN\n");
         sql.append("FROM NC_TASK_PLAN LEFT JOIN NC_TASK_CODE ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -116,6 +136,11 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
+        }
+        if(ncLetterList != null){
+            if(!ncLetterList.isEmpty()){
+                query.setParameter("ncLetterList", ncLetterList);
+            }
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -257,6 +282,36 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return recordsUpdated;
     }
     
+    public boolean saveNcTaskPlan(NcTaskPlan ncTaskPlan){
+        Transaction tx = null;
+        ZNextId zNextIdNonconform = null;
+        if(ncTaskPlan.getTpsn()== 0){
+            zNextIdNonconform = getNext("NC_TASK_PLAN", ncTaskPlan.getBusinessUnit(), "TPSN");   
+            ncTaskPlan.setTpsn(zNextIdNonconform.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            NcTaskPlanHist ncTaskPlanHist = new NcTaskPlanHist();
+            BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanHist);
+            session.saveOrUpdate(ncTaskPlan); 
+            session.save(ncTaskPlanHist);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
     private void saveTaskPlanHist(Long ncTaskPlanPk) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("insert into NC_TASK_PLAN_HIST (TPSN, PARENT_TPSN, " +
@@ -294,6 +349,28 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.executeUpdate();       
     }
     
+    public Boolean deleteNcTaskPlan(NcTaskPlan ncTaskPlan) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(ncTaskPlan);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    } 
+    
     public Date getDateCompleted(Long ncTaskPlanPk){
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
@@ -317,4 +394,88 @@ public class NonconformanceTaskDAO extends BaseDAO{
         //Execute query:
         return (Timestamp)query.uniqueResult();
     }
+    
+    public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlan.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        //If there is no letter in list, then return task plan for all letter
+        if(letters != null){
+            cr.add(Restrictions.in("ncLetter", letters));
+        }
+        List<NcTaskPlan> ncTaskPlanList = cr.list();   
+        return ncTaskPlanList;
+    }
+    
+//    public NcTaskPlan getNcTaskPlansFromDb(String businessUnit, Long ncsn, List<String> letters ){
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(NcTaskPlan.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("ncsn", ncsn));
+//        //If there is no letter in list, then return task plan for all letter
+//        if(letters != null){
+//            cr.add(Restrictions.in("ncLetter", letters));
+//        }
+//        List<NcTaskPlan> ncTaskPlanList = cr.list();   
+//        return ncTaskPlanList;
+//    }
+    
+    public List<NcTaskCode> getNcTaskCodes(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<NcTaskCode> ncTaskCodeList = cr.list();   
+        return ncTaskCodeList;
+    }
+    
+    public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncType", ncType));
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = cr.list();   
+        return ncTaskPlanTemplateList;
+    }
+    
+    public List<NcTaskPlanTemplateUpper> getTaskPlanTemplateUpper(String templateName, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!isNull(templateName)){
+            cr.add(Restrictions.eq("templateName", templateName));
+        }
+        List<NcTaskPlanTemplateUpper> ncTaskPlanTemplateUpperList = cr.list();   
+        return ncTaskPlanTemplateUpperList;
+    }
+    
+    public List<NcTaskPlanTemplateLower> getTaskPlanTemplateLower(long templateUlsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.addOrder(Order.asc("taskSequence"));
+        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerList = cr.list();   
+        return ncTaskPlanTemplateLowerList;
+    }
+    
+//    public HashSet getLetterByTaskPlan(String businessUnit, Long casn){
+//        String sql = 
+//                "select distinct NC_LETTER \n" +
+//                "from CA_TASK_PLAN \n" +
+//                "where \n" +
+//                "CASN = :casn and \n" +
+//                "BUSINESS_UNIT = :businessUnit"; 
+//        Session session = sessionFactory.getCurrentSession();
+//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        query.setParameter("casn", casn);
+//        query.setParameter("businessUnit", businessUnit);
+//        List<Object[]> queryResponse = query.list();
+//        HashSet letters = new HashSet();
+//        for(Object letter : queryResponse){
+//            letters.add((String)letter);
+//        }
+//        return letters;
+//  }
 }

@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
   <session-factory>
-    <!--<property name="hibernate.show_sql">true</property>-->
+    <!--<property name="hibernate.show_sql">true</property> -->
     <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->
@@ -56,7 +56,11 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/Ncline.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NclineC.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NclineCHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineD.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NclineDHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCreate.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialDisp.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcSerialCls.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NonconformHist.hbm.xml"/>
@@ -186,5 +190,19 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiClauseToCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommToCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiCriteria.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiSerial.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransactHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransact.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiSrcResultAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiSrcResult.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiReceiverClause.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskCode.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskPlan.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskPlanHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTypeTaskPlanTemplate.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskPlanTemplateLower.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/NcTaskPlanTemplateUpper.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicRanks.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateQic.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

@@ -87,11 +87,12 @@ public class SupplierMasterDAO {
                     "   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
                     "WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n" +
                         "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n" +
-                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");
-        
+                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n"); 
+                       
         if(parentBU != null){
-            sql.append(" OR G_VENDOR.BUSINESS_UNIT = :parentBU");
+            sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
+        } else {
+            sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
         }
         
         //Must Start with and 
