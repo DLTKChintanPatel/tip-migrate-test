@@ -35,6 +35,8 @@ public class GridLayoutDAO extends BaseDAO{
         cr.add(Restrictions.eq("genericName", screenName));
         if(!StringHelper.isNullorEmpty(configName)){
             cr.add(Restrictions.eq("SData", configName));
+        }else{
+            cr.add(Restrictions.isNull("SData"));
         }
         GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
         return gUserSettings;
@@ -50,7 +52,11 @@ public class GridLayoutDAO extends BaseDAO{
         //NJP: Droped SETTING_TYPE from the criteria since it can be either 4 or 7
 //        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", screenName));
-        cr.add(Restrictions.eq("SData", configName));
+        if(!StringHelper.isNullorEmpty(configName)){
+            cr.add(Restrictions.eq("SData", configName));
+        }else{
+            cr.add(Restrictions.isNull("SData"));
+        }
         GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
         try {
             if (gUserSettings == null) {
@@ -107,6 +113,7 @@ public class GridLayoutDAO extends BaseDAO{
         cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
         cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", screenName));
+        cr.add(Restrictions.isNotNull("SData"));
       
         List<GUserSettings> gUserSettings = cr.list();
         return gUserSettings;
