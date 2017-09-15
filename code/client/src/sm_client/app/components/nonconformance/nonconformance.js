@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 import ncList from './ncList/ncList';
 import ncIdentification from './ncIdentification/ncIdentification';
 import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
-// import caClosure from './caClosure/caClosure';
+import ncClosure from './ncClosure/ncClosure';
 import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 import ncDisposition from './ncDisposition/ncDisposition';
@@ -28,8 +28,8 @@ let nonconformance = angular.module('app.nonconformance', [
      ncDiscrepancy.name,
      ncCauseCorrectiveAction.name,
      ncTaskPlan.name,
-     ncDisposition.name
-    //  caClosure.name,
+     ncDisposition.name,
+     ncClosure.name,
     //  caDiscrepancy.name,
     //  caFollowUp.name
 ])

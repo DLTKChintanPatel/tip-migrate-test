@@ -14,7 +14,13 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isNcViewOnly"> 
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickAdd()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickDelete()">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickCancel()"> 
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -29,9 +35,9 @@
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
-                    <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
+                <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
             </div>
-            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.standardView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.standardView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
@@ -67,6 +73,80 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Letter Select model -->
+<div class="modal" id="letterSelect" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-6">   
+                        <span> Select Letter </span>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6">
+                        <select ng-model="vm.selectedLetter" class="form-control" ng-options="letter for letter in vm.letterList">
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickAddLetter()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>            
+        </div>
+    </div>
+</div>
+
+<!--Alllocate/Deallocate Modal  -->
+<div class="modal" id="allocateDeallocate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vm.vari[0].UNASSIGNED}}</span>
+                                <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2" style="padding:50px;text-align: center">
+                        <div class="row" style="margin-bottom:35%">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveTraceToAssign()">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveAssignToTrace()">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vm.vari[0].ASSIGNED}}</span>
+                                <tipgrid gridcontainer="vm.assignGridContainer" gridconfig="vm.assignGridConfig" results="vm.assignGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.closeAllocateDeallocate()">{{vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

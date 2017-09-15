@@ -6,17 +6,21 @@ class ncDispositionService {
         this.dataService = dataService;
     }
 
-    // getMemoText(request) {
-    //     return this.dataService.getMemo(request).then(result => result.data);
-    // }
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    saveNcDisposition(request){
+        return this.dataService.saveNcDisposition(request).then(result => result.data);
+    }
 
     // getNcSerialMaster(request){
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
     // }
 
-    // getAllocatedBasedOnLetter(request){
-    //     return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
-    // }
+    getAllocatedBasedOnLetter(request){
+        return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
+    }
 
     // saveNcDiscrepancy(request) {
     //     return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
@@ -30,13 +34,13 @@ class ncDispositionService {
     //     return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
     // }
 
-    // saveNcSerialCreatePerLetterPerTracebility(request){
-    //     return this.dataService.saveNcSerialCreatePerLetterPerTracebility(request).then(result => result.data);
-    // }
+    saveNcSerialDispPerLetterPerTracebility(request){
+        return this.dataService.saveNcSerialDispPerLetterPerTracebility(request).then(result => result.data);
+    }
 
-    // deleteNcSerialCreate(request){
-    //     return this.dataService.deleteNcSerialCreate(request).then(result => result.data);
-    // }
+    deleteNcSerialDisp(request){
+        return this.dataService.deleteNcSerialDisp(request).then(result => result.data);
+    }
 
     // validatePartNum(request){
     //     return this.dataService.validatePartNum(request).then(result => result.data);
@@ -46,9 +50,9 @@ class ncDispositionService {
     //     return this.dataService.validateSerialAllotment(request).then(result => result.data);
     // }
 
-    // processToNextNcStatus(request){
-    //     return this.dataService.processToNextNcStatus(request).then(result => result.data);
-    // }
+    processToNextNcStatus(request){
+        return this.dataService.processToNextNcStatus(request).then(result => result.data);
+    }
 
     // getNcRecord(request) {
     //     return this.dataService.getNcRecord(request).then(result => result.data);
