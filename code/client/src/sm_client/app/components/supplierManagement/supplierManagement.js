@@ -12,13 +12,15 @@ import supplierManagementDomain from './supplierManagement.domain';
 import supplierRecovery from './supplierRecovery/supplierRecovery';
 import bidCalculator from './bidCalculator/bidCalculator';
 import letterDistribution from './letterDistribution/letterDistribution';
+import supplierCommAdmin from './supplierCommAdmin/supplierCommAdmin';
 
 let supplierManagement = angular.module('app.suppliermanagement', [
     'ui.router',
     'ui.bootstrap',
     supplierRecovery.name,
     bidCalculator.name,
-    letterDistribution.name
+    letterDistribution.name,
+    supplierCommAdmin.name
 
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
