@@ -19,7 +19,7 @@ class ChartController extends SupplierCommAdminController{
         this.performChartLabel = "";
         this.showQualPerformChart = false;
         this.qualPerformChart = "";
-
+        this.useAsDefaltLetter = false;
 
         this.yearMonthValues = this.chartService.getAvailablePeriods();
         

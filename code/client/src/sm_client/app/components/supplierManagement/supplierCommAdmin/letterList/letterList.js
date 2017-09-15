@@ -6,6 +6,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import Grid from '../../../grid/grid';
 import letterListComponent from './letterList.component';
 import LetterListService from './letterList.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';

@@ -1,5 +1,5 @@
-<p> Supplier Communication Administration </p>
-<div class="page-bar">
+<div id="" class="white-bk">   
+    <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
             <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
@@ -30,6 +30,12 @@
 </div>
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
+        <li id="commLetterList" role="presentation" ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].LETTER_LIST}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.suppliercommadmin.letterlist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LETTER_LIST}}
+                </a>
+        </li>
         <li id="commHeader" role="presentation" ui-sref-active="active">
             <a id="tab_1" ng-attr-title="{{vm.vari[0].HEADER}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.suppliercommadmin.header"
                 aria-controls="tab_disposition" role="tab">
@@ -61,12 +67,7 @@
                     {{vm.vari[0].CLOSING}}
                 </a>
         </li>
-        <li id="commLetterList" role="presentation" ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].LETTER_LIST}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.suppliercommadmin.letterlist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LETTER_LIST}}
-                </a>
-        </li>
     </ul>
     <ui-view></ui-view>
+</div>
 </div>
