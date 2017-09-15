@@ -1082,3 +1082,27 @@ SHOW_REPORT_TITLE = Show Report Title
 SHOW_DATE_RANGE_LABEL = Show Dt. Range Label
 DISPLAY_LABEL_SUPPLIER_BEFORE = Display Label "Supplier" Before Displaying the Supplier Name
 DISPLAY_LABEL_SUPP_ADDRESS = Display Label "Supplier Address" Before Displaying the Supplier Address
+
+SHOW_TRENDS_PARAGRAPH = Show Trends Paragraph
+SUMMARY_DETAIL_INFO = Summary Detail Information
+SHOW_CURRENT_MONTH_DETAIL = Current Month Details
+SHOW_YEAR_MONTH_RANGE = Year Month Range If > 1 Month
+SHOW_CORRECTIVE_ACTION_SUMMARY = Corrective Action Summary
+SHOW_NONCONFORMANCE_SUMMARY = Nonconformance Summary
+SHOW_DELIVERY_WINDOW = Delivery Window
+SHOW_BLENDED_RATING = Blended Rating
+SHOW_ONE_MONTH_RATING_HISTORY = One Month Rating History
+
+RECEIVER_DETAILS = Receiver Details
+PURCHASE_ORDER_DETAILS = Purchase Order Details
+ON_TIME = On Time
+EARLY = Early
+LATE = Late
+OUTSTANDING = Outstanding
+GOALS = Goals
+
+COMMUNICATIONS_CHART_NOTE = Note: Delivery / Quality Performance Target Values are required for Charting.  See Supplier Master and SR Setup parameter screens for more details.
+USE_AS_DEFAULT_MONTHLY_LETTER_TYPE = Use as the default Monthly Letter Type for the Summary Tab charts in the Portal System
+SHOW_DELIVERY_PERFORMANCE_CHART = Delivery Performance Chart
+PERFORMANCE_CHART_LABEL = Chart Label
+SHOW_QUALITY_PERFORMANCE_CHART = Quality Performance Chart
