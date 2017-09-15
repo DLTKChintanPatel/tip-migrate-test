@@ -857,7 +857,7 @@ CAUSE_DESCRIPTION = Cause Description
 DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
 TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code 
-
+QTY_NOT_VALID_FOR_DIS = Sum of line quantities for all lines does not match Nonconforming Qty.
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

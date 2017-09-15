@@ -2010,14 +2010,12 @@ public class NonconformanceService {
     
     public NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialDisp(NcSerialCreateDTO req){
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
-        List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialMasterFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true);
-        List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialMasterFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false);
+        List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
+        List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false, req.getLineNumber());
         response.setNcSerialMasterList(ncSerialMasterList);
         response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
         return response;
     }
-    
-    
     
     public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
         NclineListDTO response = new NclineListDTO();
@@ -2182,7 +2180,7 @@ public class NonconformanceService {
                 nonconformObj = processNcToWCL(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
             case CLS: 
-                nonconformObj = processNcToCls(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
             default: 
                 response.setMessage("Could not process to next status!");
@@ -2364,7 +2362,7 @@ public class NonconformanceService {
         return aNonconformance;
     }
     
-    private Nonconform processNcToCls(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
+    private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
         //check Task plan
         aNonconformance.setNcStatus("CLS");
 //        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
@@ -2443,7 +2441,7 @@ public class NonconformanceService {
         nclineClsObj.setNcsn(nclineDObj.getNcsn());
         nclineClsObj.setNcLetter(nclineDObj.getNcLetter());
         nclineClsObj.setNcLetterOrd(nclineDObj.getNcLetterOrd());
-        nclineClsObj.setPhysicalQty(nclineDObj.getLineQty());
+        nclineClsObj.setPhysicalQty(BigDecimal.ZERO);
         nclineClsObj.setAttachmentGrp(0);
         nclineClsObj.setCloseMtsn(Long.valueOf(0));
         nclineClsObj.setIsAttachmentRevised("F");

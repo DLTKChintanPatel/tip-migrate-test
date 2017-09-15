@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
@@ -625,12 +626,16 @@ public class NonconformanceDAO extends BaseDAO {
       
     }
     
-    public List<NcSerialMaster> getNcSerialMasterFromNcSerialDisp(long ncsn, String aLetter, String businessUnit, boolean forAssigned){
+    public List<NcSerialMaster> getNcSerialCreateFromNcSerialDisp(long ncsn, String aLetter, String businessUnit, boolean forAssigned, long lineNumber){
+        List<NcSerialMaster> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        Criteria cr = session.createCriteria(NcSerialCreate.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(NcSerialDisp.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("ncsn", ncsn));
+        if(forAssigned){
+            detachedCr.add(Restrictions.eq("lineNumber", lineNumber));
+        }
         if(aLetter != null){
             detachedCr.add(Restrictions.eq("ncLetter", aLetter));
         }
@@ -640,11 +645,20 @@ public class NonconformanceDAO extends BaseDAO {
         }else{
             cr.add(Subqueries.propertyNotIn("ncTransactSn", detachedCr));
         }
-        
+        cr.add(Restrictions.eq("ncLetter",aLetter));
         cr.add(Restrictions.eq("ncsn",ncsn));
         cr.add(Restrictions.eq("businessUnit",businessUnit));
-        List<NcSerialMaster> ncSerialMasterList = cr.list();   
-        return ncSerialMasterList;
+        List<NcSerialCreate> ncSerialCreateList = cr.list();  
+        
+        for(NcSerialCreate ncSerialCreate: ncSerialCreateList){
+            Criteria cr1 = session.createCriteria(NcSerialMaster.class);
+            cr1.add(Restrictions.eq("ncsn",ncSerialCreate.getNcsn()));
+            cr1.add(Restrictions.eq("businessUnit",ncSerialCreate.getBusinessUnit()));
+            cr1.add(Restrictions.eq("ncTransactSn",ncSerialCreate.getNcTransactSn()));
+            NcSerialMaster ncSerialMaster = (NcSerialMaster) cr1.uniqueResult();
+            response.add(ncSerialMaster);
+        }
+        return response;
       
     }
     
