@@ -1762,6 +1762,10 @@ public class NonconformanceService {
         nclinesD.forEach((ncLineD) -> {
             ncLineD.setLetterAndLine(ncLineD.getNcLetter()+String.valueOf(ncLineD.getLineNumber()));
         });
+        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        nclinesCls.forEach((ncLineCls) -> {
+            ncLineCls.setLetterAndLine(ncLineCls.getNcLetter()+String.valueOf(ncLineCls.getLineNumber()));
+        });
 //        List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
 //        List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
 //        

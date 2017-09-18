@@ -756,6 +756,12 @@ STATUS = Status
 CREATE = Create
 CORRECTIVE_ACTION_NOT_FOUND = Corrective Action Not Found
 CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CA type or CA revision or CA supplier should not be blank.
+NC_DISP_DESC_REQ = Dispostion Description required for Line 
+LINE_QTY_MUSTBE_GREATER_THAN_ZERO = Quantity must be greater than zero for Line
+STANDARD_DISP_TEXT = Standard Disposition Description
+FACTORY_CODE = Factory Code
+CLS_COMMENTS = Closure Comments
+PHYSICAL_QUANTITY = Physical Quantity
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
