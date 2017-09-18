@@ -67,7 +67,7 @@ class ncDispositionController extends NonconformanceController {
             connectWith: '#NCDispositionId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
-                var logEntry = this.responseActionView.map(function (i) {
+                var logEntry = this.standardView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
@@ -92,7 +92,7 @@ class ncDispositionController extends NonconformanceController {
         };
 
         this.standardDispoAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: true,
             moduleType: "NC",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -410,20 +410,14 @@ class ncDispositionController extends NonconformanceController {
         });
     }
 
-    // loadNcDescInRequestObj(){
-    //      for(let i=0; i<=this.scope.letterHighest;i++){
-            
-    //      }
-    // }
-
     validateNclinesData(){
         for(let i =0; i<this.ncData.nclinesD.length;i++){
-            // if(this.lookUpUIElementById["ncDesc"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn) ){
-            //     this.lookUpUIElementById["ncDesc"].drawRedBorder = true;
-            //     this.warningMessage = this.vari[0].NC_DESC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
-            //     angular.element('#warningMess').modal('show');
-            //     return false;
-            // }
+            if(this.isNullOrEmpty(this.ncData.nclinesD[i].dispMtsn) ){
+                this.lookUpUIElementById["dispDescription"].drawRedBorder = true;
+                this.warningMessage = this.vari[0].NC_DISP_DESC_REQ + ": "+ this.ncData.nclinesD[i].letterAndLine;
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
             if(this.lookUpUIElementById["causeCode"].isRequired && this.isNullOrEmpty(this.ncData.nclinesD[i].causeCode)){
                 this.lookUpUIElementById["causeCode"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ": "+ this.ncData.nclinesD[i].letterAndLine;
@@ -436,6 +430,12 @@ class ncDispositionController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return false;
             }          
+            if(this.ncType.allowZeroSplit == 'T' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)){
+                this.lookUpUIElementById["lineQty"].drawRedBorder = true;
+                this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": "+ this.ncData.nclinesD[i].letterAndLine;
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
         }
         
         // if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials != 'T'){
@@ -1272,93 +1272,89 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    // showStandardDispo() {
-    //     this.standardDispoGridConfig = this.getStandardDispoGridConfig();
-    //     this.standardDispoGridData = []
-    //     this.standardDispoModalValue = '';
-    //     this.dataService.getStandardDispData(false,'')
-    //         .then(data => {
-    //             $log.info('Received: ', data);
-    //             if (data.message) {
-    //                 this.$state.go('error', { data: data.message });                    
-    //             }else{
-    //                 this.standardDispoGridData = data.data.standardDisp;
+    showStandardDispo() {
+        this.standardDispoGridConfig = this.getStandardDispoGridConfig();
+        this.dataService.getStandardDispData(false,'')
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.standardDispoGridData = data.data.standardDisp;
+                }
+            });
+        angular.element('#standardDispoSelect').modal('show');
+    }
+
+    getStandardDispoGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncDispositionService.getStandardDispoGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['paging'] = { 
+            pageSize: 3 
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);    
+            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardDispoMemoText(e.selectedRowsData[0]);
+            }       
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    getStandardDispoMemoText(selectedRowData) {
+        $log.info('getStandardDispoMemo()', angular.toJson(selectedRowData));
+        let standardDispoMemoReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: selectedRowData.standardDispMtsn,
+            businessUnit: selectedRowData.businessUnit
+        };
+        if (standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0) {
+            this.ncDispositionService.getMemoText(standardDispoMemoReqDto)
+                .then(data => {
+                    this.standardDispoModalValue = data.text;
+                });
+        } else {
+            this.standardDispoModalValue = '';
+        }
+        this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    }
+
+    appendStandardDispo() {
+        this.ncLineItem.dispDescription = (this.ncLineItem.dispDescription || '') + '\n' + (this.standardDispoModalValue || '');
+        this.updateDispoText();
+
+        if (this.standardDispoAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardDispoAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.dispositionAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.dispositionAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
+
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result.data;
+                    this.ncLineItem.isAttachmentRevised = 'T';
                     
-    //                 // this.domain.setCAList(this.caListGridData);
-    //             }
-    //         });
-    //     angular.element('#standardDispoSelect').modal('show');
-    // }
-
-    // getStandardDispoGridConfig() {
-    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //     gridConfig['columns'] = this.ncDiscrepancyService.getStandardDispoGridColumns(this.vari[0]);
-    //     gridConfig['onContentReady'] = (e) => {    
-    //         $log.info('onContentReady', e);
-    //         e.component.selectRowsByIndexes(0);
-    //     }
-    //     gridConfig['paging'] = { 
-    //         pageSize: 3 
-    //     }
-    //     gridConfig['onSelectionChanged'] = (e) => {    
-    //         $log.info('onSelectionChanged', e);    
-    //         if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-    //             this.getStandardDispoMemoText(e.selectedRowsData[0]);
-    //         }       
-    //     }
-    //     gridConfig['export'] = {
-    //         enabled: false
-    //     }
-    //     return gridConfig;
-    // }
-
-    // getStandardDispoMemoText(selectedRowData) {
-    //     $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
-    //     let standardDispoMemoReqDto = {
-    //         moduleType: "NC",
-    //         rStatus: "A",
-    //         mtsn: selectedRowData.standardDispMtsn,
-    //         businessUnit: selectedRowData.businessUnit
-    //     };
-    //     if (standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0) {
-    //         this.ncDiscrepancyService.getMemoText(standardDispoMemoReqDto)
-    //             .then(data => {
-    //                 this.standardDispoModalValue = data.text;
-    //             });
-    //     } else {
-    //         this.standardDispoModalValue = '';
-    //     }
-
-    //     this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
-    // }
-
-    // appendStandardDispo() {
-    //     this.ncLineItem.ncDesc = (this.ncLineItem.ncDesc || '') + '\n' + (this.standardDispoModalValue || '');
-    //     this.updateDispoText();
-
-    //     if (this.standardDispoAttachSettings.attachmentGrp != 0) {
-    //         var copyAttachmentsDTO = {
-    //             copyFromAttachmentDTO: {},
-    //             copyToAttachmentDTO: {}
-    //         };
-
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardDispoAttachSettings.moduleType;
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
-
-    //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.dispositionAttachSettings.moduleType;
-    //         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-    //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.dispositionAttachSettings.businessUnit;
-    //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
-
-    //         this.dataService.copyAttachments(copyAttachmentsDTO)
-    //             .then(result => {
-    //                 this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result.data;
-    //                 this.ncLineItem.isAttachmentRevised = 'T';
-    //             });
-    //     }
-    // }
+                });
+        }
+    }
 
 
     // /** Convert all string date into javascript object to display in UI*/
