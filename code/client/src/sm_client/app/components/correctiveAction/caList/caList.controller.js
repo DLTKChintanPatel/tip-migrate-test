@@ -27,7 +27,7 @@ class CaListController extends CorrectiveActionController {
 }
     
   getListGridConfig(){
-        this.configList = [];
+        // this.configList = [];
         
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component

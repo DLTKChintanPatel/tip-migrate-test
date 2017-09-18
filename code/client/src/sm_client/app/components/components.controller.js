@@ -4,6 +4,7 @@
 'use strict';
 import $log from 'hlog';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
+import Enums from './common/enums'
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -28,7 +29,8 @@ class ComponentController {
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
         this.configListMap = {};  
-        this.securityGroups = {};              
+        this.securityGroups = {};   
+        this.enums = new Enums();      
         
         
 
