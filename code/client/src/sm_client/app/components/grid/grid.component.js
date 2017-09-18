@@ -17,7 +17,14 @@ let gridComponent = function(){
 			gridconfig: '=',
 			results: '=',
 			gridcolumns: '=',
-			gridcanedit: '='
+			gridcanedit: '=',
+			stategenericname: '=',
+			selectedgridlayoutconfig: '=',
+			lang: '=',
+			securitygroups: '=',
+			savestate: '=',
+			deletestate: '=',
+			pagescope: '='
 		},
 		bindToController: true
 	};
