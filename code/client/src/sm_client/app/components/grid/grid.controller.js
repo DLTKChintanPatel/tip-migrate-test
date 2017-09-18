@@ -44,7 +44,72 @@ class GridController{
         };
         return this.gridDefaultConfig;
     }
+
+    closeModal(modal) {
+        angular.element('#'+modal).modal('hide');
+    }
 }
+
+export function initGridStateStoring(pageScope, gridContainer, genericConfigName) {
+    let config = {
+        enabled: true,
+        savingTimeout: 5000,
+        type: 'custom',
+        customLoad: () => {
+            return pageScope.dataService.getGridLayout(pageScope.getUser(), genericConfigName, null);
+        },
+        customSave: (e) => {
+            return pageScope.dataService.setGridLayout(pageScope.getUser(), genericConfigName, null, e);
+        }
+    }  
+    return config;              
+}
+
+export function getToolBarConfig(thisGrid, pageScope, gridContainer,genericConfigName, globalConfigList, lang) {
+    var dataGrid = thisGrid.component; 
+    let configList = globalConfigList[gridContainer] = [];
+    thisGrid.toolbarOptions.items.unshift( 
+        {
+            location: "after",
+            widget: "dxButton",
+            options: {
+                hint: lang.SAVE_GRID_CONFIG,
+                icon: "save",
+                onClick: function(e) {
+                    angular.element('#'+gridContainer+'Config').modal('show');
+                }
+            }
+        }, {
+            location: "after",
+            widget: "dxButton",
+            options: {
+                hint: lang.DELETE_GRID_CONFIG,
+                icon: "trash",
+                onClick: function(e) {
+                    pageScope.onGridConfigDeleteClick(gridContainer);
+                }
+            }
+        }, {
+            location: "after",
+            widget: "dxSelectBox",
+            options: {
+                width: 200,
+                items: configList,
+                displayExpr: "text",
+                valueExpr: "value",
+                // value: "config1",
+                onInitialized: function(e) {
+                    pageScope.onInitializedGridConfigList(gridContainer, genericConfigName, configList, e.component);                         
+                },
+                onValueChanged: function(e) {
+                    pageScope.onValueChangedGridConfig(gridContainer, dataGrid, e.value);
+                }
+            }
+        }
+    );
+}
+
+
 
 export function gridOption(containerName, gridProperty, gridPropertyValue) {
     getGridInstance(containerName).option(gridProperty, gridPropertyValue);    

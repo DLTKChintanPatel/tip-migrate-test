@@ -17,5 +17,5 @@ class LetterListService {
     }
 }
 
-LetterListService.factory.$inject = ['dataService'];
+LetterListService.factory.$inject = ['dataService', 'supplierCommAdmin'];
 export default LetterListService;

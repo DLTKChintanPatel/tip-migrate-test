@@ -15,5 +15,5 @@ class HeaderService {
     }
 }
 
-HeaderService.factory.$inject = ['dataService'];
+HeaderService.factory.$inject = ['dataService', 'supplierCommAdmin'];
 export default HeaderService;

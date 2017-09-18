@@ -10,9 +10,9 @@ class HeaderController extends SupplierCommAdminController{
         this.headerService = headerService;   
         this.vari = this.dataService.returnLanguage(); 
         
-        this.headerLines = "";
-        this.showAddressLines = true;
-        this.addressLines = "";
+        this.commAdminData = this.headerService.commAdminData;
+        $log.info('this.headerService.commAdminData', this.commAdminData);
+        
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
