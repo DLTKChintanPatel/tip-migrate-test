@@ -15,5 +15,5 @@ class IntroductionService {
     }
 }
 
-IntroductionService.factory.$inject = ['dataService'];
+IntroductionService.factory.$inject = ['dataService', 'supplierCommAdmin'];
 export default IntroductionService;

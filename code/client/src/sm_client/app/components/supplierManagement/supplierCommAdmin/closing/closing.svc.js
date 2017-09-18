@@ -15,5 +15,5 @@ class ClosingService {
     }
 }
 
-ClosingService.factory.$inject = ['dataService'];
+ClosingService.factory.$inject = ['dataService', 'supplierCommAdmin'];
 export default ClosingService;

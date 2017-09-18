@@ -11,7 +11,6 @@ class LetterListController extends SupplierCommAdminController{
         this.letterListService = letterListService;   
         this.vari = this.dataService.returnLanguage();    
         
-        $log.info('dataService', dataService); 
         $log.info('letterListService', letterListService); 
 
         this.gridContainer = 'gridContainer';

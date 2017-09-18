@@ -10,16 +10,8 @@ class ClosingController extends SupplierCommAdminController{
         this.closingService = closingService;   
         this.vari = this.dataService.returnLanguage();  
                
-        this.showCompClose = false;
-        this.compClose = "";
-        this.showAuthor = false;
-        this.author = "";
-        this.showAuthorTitle = false;
-        this.authorTitle = "";
-        this.showClosing = false;
-        this.closing = "";
-        this.footerLines = 0;
-
+        this.commAdminData = this.closingService.commAdminData;
+        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
