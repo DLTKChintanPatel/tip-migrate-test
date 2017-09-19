@@ -722,6 +722,9 @@ class DataService {
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
+        if(gridSetting.selectedRowKeys){
+            delete gridSetting.selectedRowKeys;            
+        }
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
@@ -756,6 +759,9 @@ class DataService {
     }
 
     updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+        if(gridSetting.selectedRowKeys){
+            delete gridSetting.selectedRowKeys;            
+        }
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
