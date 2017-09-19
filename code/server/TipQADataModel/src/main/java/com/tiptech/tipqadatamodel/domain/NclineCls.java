@@ -29,6 +29,8 @@ public class NclineCls  implements java.io.Serializable {
      private String isPopupRevised;
      private String isAttachmentRevised;
      private String isLetterDeleted;
+     private String letterAndLine;
+     private String clsCommentsText;
 
     public NclineCls() {
     }
@@ -196,8 +198,23 @@ public class NclineCls  implements java.io.Serializable {
         this.isLetterDeleted = isLetterDeleted;
     }
 
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
 
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
+    }
 
+    public String getClsCommentsText() {
+        return clsCommentsText;
+    }
+
+    public void setClsCommentsText(String clsCommentsText) {
+        this.clsCommentsText = clsCommentsText;
+    }
+    
+    
 
 }
 
