@@ -10,23 +10,10 @@ class IntroductionController extends SupplierCommAdminController{
         this.introductionService = introductionService;   
         this.vari = this.dataService.returnLanguage();  
 
-        this.showAttenLines = true;
-        this.attenLines = "";
-        this.showIntroText = true;
-        this.introText = "";
-        this.showDate = true;
         this.todaysDate = new Date();
-        this.showSubjectLine = true;
-        this.subjectLine = "";
-        this.showSalutation = true;
-        this.salutation = "";
-        this.showReportTitle = true;
-        this.reportTitle = "";
-        this.showDateRangeLbl = true;
-        this.dateRangeLbl = "";
-        this.dispSupplierAddress = true;
-        this.dispSupplierBefore = true;
                
+        this.commAdminData = this.introductionService.commAdminData;
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          

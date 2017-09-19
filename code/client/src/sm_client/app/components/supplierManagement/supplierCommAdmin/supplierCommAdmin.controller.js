@@ -19,6 +19,18 @@ class SupplierCommAdminController extends SupplierManagementController{
                           
     }
     
+    getNewLetterType(){
+        //TODO some stuff
+    }
+
+    deleteLetterType(){
+        // verify and delete letter type
+    }
+
+    saveLetterType(){
+        // save letter type changes.
+    }
+
     getParamBase(){
         let userData = this.dataService.getUser().getUserData();
         return {

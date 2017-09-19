@@ -53,13 +53,16 @@
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                 </div>
                 <div class="div-display-inline"> 
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlans()" ng-show="vm.ncType.activateDispositionManager == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
+                </div>
+                <div class="div-display-inline"> 
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
                 <div class="div-display-inline"> 
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" >{{vm.vari[0].REASSIGN}}</button>
                 </div>   
                 <div class="div-display-inline">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-show="vm.isProcessVisible">{{vm.vari[0].PROCESS}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-show="vm.ncData.ncPwadminObject.allowProcDis == 'T'">{{vm.vari[0].PROCESS}}</button>
                 </div>
             </div> 
     </div>
@@ -151,3 +154,39 @@
         </div>
     </div>
 </div>
+
+<!-- Standard Dispo Modal -->
+<div class="modal fade" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.standardDispoGridContainer" gridconfig="vm.standardDispoGridConfig" results="vm.standardDispoGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardDispoModalValue"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar class="dropup" settings="vm.standardDispoAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardDispo()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>  

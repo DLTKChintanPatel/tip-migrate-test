@@ -194,45 +194,46 @@ class ncDispositionService {
         return columns;
     }
 
-    //  getStandardDispoGridColumns(lang) {
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'factoryCode',
-    //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'shortDesc',
-    //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang.BUSINESS_UNIT
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'standardDispMtsn',
-    //             visible: false
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'attachmentGrp',
-    //             visible: false
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'standardDispMtsn',
-    //             visible: false
-    //         }
+     getStandardDispoGridColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.STANDARD_TEXT_CODE
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'shortDesc',
+                caption: lang.STANDARD_TEXT_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'standardDispMtsn',
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'attachmentGrp',
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'standardDispMtsn',
+                visible: false
+            }
 
-    //     ];
-    //     return columns;
-    // }
-    // getStandardText(request){
-    //     return this.dataService.getStandardText(request).then(result => result.data);
-    // }
+        ];
+        return columns;
+    }
+
+    getStandardText(request){
+        return this.dataService.getStandardText(request).then(result => result.data);
+    }
 
     // getStandardTextGridColumns(lang) {
     //     let columns = [
