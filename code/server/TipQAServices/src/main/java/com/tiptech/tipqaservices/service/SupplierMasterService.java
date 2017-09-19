@@ -6,12 +6,16 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -32,6 +36,9 @@ public class SupplierMasterService {
     
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private SupplierRecoveryDAO supplierRecoveryDAO;
     
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
@@ -67,6 +74,13 @@ public class SupplierMasterService {
         siteCode.setGetSupplierBySiteCode(temp.getActivateSupplierBySiteCode());
         return siteCode;
         
+    }
+    
+    public SupplierRecoveryList getSupplierRecoveryList(SupplierRecoveryRequestDTO req){
+        SupplierRecoveryList response = new SupplierRecoveryList();
+        List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierNumber(), req.getCaNumber(), req.getReferenceDocument(), req.getDocumentType(), req.getBusinessUnit());
+        response.setSupplierRecovery(supRecovery); 
+        return response;
     }
     
 }
