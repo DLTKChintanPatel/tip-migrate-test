@@ -2837,6 +2837,13 @@ cataskplan .dx-selection td[role=gridcell].readonly {
    text-transform: uppercase;
 }
 
+.grid-save-dialog {
+  border: 2px solid #CCCCCC; 
+  padding:4px; 
+  background-color: #f7f7f7;
+  min-height: 50px;
+}
+
 /*
 
 

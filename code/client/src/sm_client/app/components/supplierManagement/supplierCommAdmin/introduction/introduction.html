@@ -1,0 +1,98 @@
+<div>
+    <div class="row form-inline">
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label class="pull-right">
+                        {{vm.vari[0].SHOW_TODAYS_DATE}}
+                        <input type="checkbox" id="showDate"  ng-model="vm.commAdminData.showDate">
+                </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" readonly='true' ng-disabled="!vm.commAdminData.showDate" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label class="pull-right">
+                        {{vm.vari[0].SHOW_ATTENTION_LINE}}
+                        <input type="checkbox" id="showAttenLines"  ng-model="vm.commAdminData.showAttenLines">
+                    </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.commAdminData.showAttenLines" class="form-control input-sm" id="attenLines" ng-model="vm.commAdminData.attenLines">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label class="pull-right">
+                        {{vm.vari[0].SHOW_SUBJECT_LINE}}
+                        <input type="checkbox" id="showSubjectLine"  ng-model="vm.commAdminData.showSubjectLine">
+                        </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.commAdminData.showSubjectLine" class="form-control input-sm" id="subjectLines" ng-model="vm.commAdminData.subjectLines">
+            </div>
+        </div>
+
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label class="pull-right">
+                        {{vm.vari[0].SHOW_SALUTATION}}
+                        <input type="checkbox" id="showSalutation"  ng-model="vm.commAdminData.showSalutation">
+                    </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.commAdminData.showSalutation" class="form-control input-sm" id="salutation" ng-model="vm.commAdminData.salutation">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label class="pull-right">
+                        {{vm.vari[0].SHOW_REPORT_TITLE}}
+                        <input type="checkbox" id="showReportTitle"  ng-model="vm.commAdminData.showReportTitle">
+                </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.commAdminData.showReportTitle" class="form-control input-sm" id="reportTitle" ng-model="vm.commAdminData.reportTitle">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label class="pull-right">
+                        {{vm.vari[0].SHOW_DATE_RANGE_LABEL}}
+                        <input type="checkbox" id="showDateRangeLbl"  ng-model="vm.commAdminData.showDateRangeLbl">
+                    </label>
+            </div>
+
+            <div class="col-sm-5">
+                <input type="text" size="60" ng-disabled="!vm.commAdminData.showDateRangeLbl" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.commAdminData.dateRangeLbl">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <label>
+                <input type="checkbox" id="dispSupplierBefore"  ng-model="vm.commAdminData.dispSupplierBefore">
+                {{vm.vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
+            </label>
+        </div>
+        <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="dispSupplierAddress"  ng-model="vm.commAdminData.dispSupplierAddress">
+                    {{vm.vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
+                </label>
+            </div>
+        <div class="col-sm-12">
+            <label>
+            <input type="checkbox" id="showIntroText"  ng-model="vm.commAdminData.showIntroText">
+                {{vm.vari[0].SHOW_INTRODUCTION}}
+            </label>
+        </div>
+        <div class="col-sm-12 ">
+            <textarea id='introdText' ng-model="vm.commAdminData.introdText" rows="12" cols="100" ng-disabled="!vm.commAdminData.showIntroText" ng-readonly="!vm.commAdminData.showIntroText"></textarea>
+        </div>
+    </div>
+</div>

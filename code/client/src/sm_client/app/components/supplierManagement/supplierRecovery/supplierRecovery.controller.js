@@ -46,7 +46,7 @@ class SupplierRecoveryController extends SupplierManagementController{
     }
 
     getItemSpecificRemarks(mtsn){
-        let params = getParamBase();
+        let params = this.getParamBase();
         params.mtsn = mtsn;
         this.lineRemarks = this.supplierRecoveryService.getSpecificRemarks(params)
            .then(data => {

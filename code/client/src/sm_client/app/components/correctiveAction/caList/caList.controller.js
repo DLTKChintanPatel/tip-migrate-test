@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
@@ -13,9 +13,12 @@ class CaListController extends CorrectiveActionController {
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
+        this.caListgridCanEdit = false;
+        this.gridConfigName = "";
+        this.caListConfigGenericName = 'calist';
+        this.caTypeListConfigGenericName = 'catypelist';
         this.caListGridConfig = this.getListGridConfig();
-        this.caListgridCanEdit = this.gridCanEdit;
-
+        
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
         }else{
@@ -24,6 +27,9 @@ class CaListController extends CorrectiveActionController {
 }
     
   getListGridConfig(){
+        // this.configList = [];
+        
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.caListService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
@@ -49,12 +55,10 @@ class CaListController extends CorrectiveActionController {
                             this.domain.setDomainData(data);
                             let rowData = data.caResults;
                             super.setHeaderInfo(rowData);
-
                         }
-                        //show record lock msg
                     });
                 }
-            }         
+            }   
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
@@ -78,12 +82,9 @@ class CaListController extends CorrectiveActionController {
                 }
             });
         }
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);            
-        }
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);            
-        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0]);
+
         return gridConfig;   
     }
 
@@ -103,7 +104,7 @@ class CaListController extends CorrectiveActionController {
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
-            }         
+            }       
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);           
@@ -111,6 +112,9 @@ class CaListController extends CorrectiveActionController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
+
         return gridConfig;
     }
 
