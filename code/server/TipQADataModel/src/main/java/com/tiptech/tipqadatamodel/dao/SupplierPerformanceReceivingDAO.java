@@ -7,30 +7,21 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
-import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
-import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -213,7 +204,7 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
         sql.append("  AND (R.REINSPECT = 'F') ");
         sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
-        sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) and (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) AND (P.RELEASE_NUM = R.RELEASE_NUM) AND (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
 
         //To support Multiple Master BU, we MUST limit results to either the current
         //  LBU when ran from there, or if in the MBU we must find records in itself 
@@ -243,7 +234,7 @@ public class SupplierPerformanceReceivingDAO {
             else if (srSetup.getUseRecDatePromised().equals("T")) {
                 sql.append(" AND (S.DATE_ORG_PROMISED IS NOT NULL) ");
             }
-            else if (srSetup.getUseRecDateScheduled().equals("T")) {
+            else {  /* Default */
                 sql.append(" AND (S.SCHEDULE_DATE IS NOT NULL) ");
             }
         }
@@ -285,96 +276,6 @@ public class SupplierPerformanceReceivingDAO {
             resultList.add(dto);
         }
         return resultList;
-    }
-    
-    public Boolean isSupplerDormant(String supplier, 
-            String businessUnit, 
-            String siteCode, 
-            int startYear, 
-            int startMonth,
-            int endYear, 
-            int endMonth, 
-            String calcByActiveOrCalendar, 
-            SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            String partNumber, 
-            String commodity,
-            Boolean bySiteCode,
-            EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {  //RECEIVE or QUALITY
-        
-        Class vrClass;
-        switch (calcType) {
-            case PART_NUMBER:
-                vrClass = SrVendorRatePn.class;
-                break;
-            case COMMODITY:
-                vrClass = SrVendorRateCc.class;
-                break;
-            default :   //SUPPLIER
-                vrClass = SrVendorRate.class;
-                break;
-        }
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(vrClass);
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if (bySiteCode) {
-            if (StringHelper.isNullorEmpty(siteCode)) {
-                cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
-            } 
-            else {
-                cr.add(Restrictions.eq("siteCode", siteCode));
-            }
-        }
-        switch (calcType) {
-            //vendor is by default, so not used here...
-            case PART_NUMBER:
-                cr.add(Restrictions.eq("partNumber", partNumber));
-                break;
-            case COMMODITY:
-                cr.add(Restrictions.eq("commRef", commodity));
-                break;
-        }
-        if ("A".equals(calcByActiveOrCalendar)) {
-            cr.add(Restrictions.eq("activity", activityType.toString().substring(0, 1)));
-        }
-        else {
-            List<String> activityList = new ArrayList<>();
-            activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.toString().substring(0, 1));
-            activityList.add(activityType.toString().substring(0, 1));  //R or Q
-            cr.add(Restrictions.in("activity", activityList));
-        }
-        long sYear = Long.valueOf(startYear); 
-        long sMonth = Long.valueOf(startMonth); 
-        long eYear = Long.valueOf(endYear); 
-        long eMonth = Long.valueOf(endMonth); 
-        //e.g. startYear = 2017, startMonth = 1; endYear = 2015, endMonth = 12
-        if (sYear == eYear) {
-            //and (R_YR = startYear and R_MNT < startMonth) and (R_YR = endYear and R_MNT >= endMonth) 
-            cr.add(Restrictions.eq("RYr", sYear));
-            cr.add(Restrictions.le("RMnt", sMonth));
-            cr.add(Restrictions.eq("RYr", eYear));
-            cr.add(Restrictions.ge("RMnt", eMonth));
-        }
-        else {  //end year is less than start year.
-            //
-            //(A and B) or (C and D)
-            //criterion = Restriction.or(Restrictions.and(criterionA, criterionB), Restrictions.and(criterionC, criterionD))
-            //(A and B) or (C and D) or (e and f)
-            //criterion = Restriction.or(Restrictions.and(criterionA, criterionB), Restrictions.and(criterionC, criterionD), Restrictions.and(criterione, criterionf))
-            //
-            //and (
-            ////(R_YR = startYear and R_MNT < startMonth) or (R_YR <= startYear-1 and R_YR > endYear) or (R_YR = endYear and R_MNT >= endMonth) 
-            //  (R_YR = 2017 and R_MNT < 1) or (R_YR <= 2016 and R_YR > 2015) or (R_YR = 2015 and R_MNT >= 12) 
-            //)             
-            cr.add(Restrictions.and(Restrictions.or(Restrictions.and(Restrictions.eq("RYr", sYear), Restrictions.le("RMnt", sMonth)), 
-                                        Restrictions.and(Restrictions.le("RYr", sYear-1), Restrictions.gt("RYr", eYear)), 
-                                        Restrictions.and(Restrictions.eq("RYr", eYear), Restrictions.ge("RMnt", eMonth)))));
-        }
-        
-        cr.setProjection(Projections.rowCount());
-        Long rowCount = (Long) cr.uniqueResult();
-        return (rowCount > 0L);
     }
     
 }

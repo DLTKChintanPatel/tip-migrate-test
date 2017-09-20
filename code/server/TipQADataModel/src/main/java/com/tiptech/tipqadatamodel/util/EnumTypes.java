@@ -75,4 +75,10 @@ public final class EnumTypes {
         DORMANT
     }
             
+    public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {
+        RECEIVE,
+        NC,
+        PO
+    };
+    
 }

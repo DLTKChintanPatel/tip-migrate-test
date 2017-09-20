@@ -120,5 +120,50 @@
         <comment>NC Final Rating Current Month Overall</comment>
       </column>
     </property>
+    <property name="poQtyReceived" type="big_decimal">
+      <column name="PO_QTY_RECEIVED" precision="14" scale="4">
+        <comment>Total Delivery Pieces Received: Number of Parts Delivered</comment>
+      </column>
+    </property>
+    <property name="poQtyOrdered" type="big_decimal">
+      <column name="PO_QTY_ORDERED" precision="14" scale="4">
+        <comment>Total Shipment Quantity Ordered</comment>
+      </column>
+    </property>
+    <property name="poQtyOutstanding" type="big_decimal">
+      <column name="PO_QTY_OUTSTANDING" precision="14" scale="4">
+        <comment>Total Outstanding Quantity</comment>
+      </column>
+    </property>
+    <property name="poQtyEarly" type="big_decimal">
+      <column name="PO_QTY_EARLY" precision="14" scale="4">
+        <comment>Delivery Pieces Early: Number of Parts Delivered Before Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="poQtyLate" type="big_decimal">
+      <column name="PO_QTY_LATE" precision="14" scale="4">
+        <comment>Delivery Pieces Late: Number of Parts Delivered after Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="poPercentOutstanding" type="big_decimal">
+      <column name="PO_PERCENT_OUTSTANDING" precision="12">
+        <comment>Percent of Total Outstanding Quantity</comment>
+      </column>
+    </property>
+    <property name="poPercentEarly" type="big_decimal">
+      <column name="PO_PERCENT_EARLY" precision="12">
+        <comment>Percent of Number of Parts Delivered Before Allowable Days Early</comment>
+      </column>
+    </property>
+    <property name="poPercentLate" type="big_decimal">
+      <column name="PO_PERCENT_LATE" precision="12">
+        <comment>Percentage of Number of Parts Delivered After Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="poDelivery" type="big_decimal">
+      <column name="PO_DELIVERY" precision="12">
+        <comment>Weighted PO Delivery</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

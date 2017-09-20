@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrBaseScale;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
@@ -7,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -105,6 +107,29 @@ public class SrSetupDAO extends BaseDAO{
         cr.add(Restrictions.eq("srCategory", srCategory));
         List<SrPoScale> poScale = cr.list();
         return poScale;
+    }
+    
+    public List<SrBaseScale> getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE srScaleType,
+            String srCategory, String businessUnit){
+        
+        Class vrClass = null;
+        switch (srScaleType) {
+            case RECEIVE:
+                vrClass = SrDelScale.class;
+                break;
+            case NC:
+                vrClass = SrNcScale.class;
+                break;
+            case PO :
+                vrClass = SrPoScale.class;
+                break;
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(vrClass);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<SrBaseScale> srScale = cr.list();
+        return srScale;
     }
     
     public List<SrQicWeights> getQicWeights(String srCategory, String businessUnit){
