@@ -8,7 +8,7 @@ class SupplierRecoveryController extends SupplierManagementController{
         super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $location);
         this.domain = suppliermanagementdomain;        
         this.supplierMasterDomain = suppliermasterdomain;     
-        this.fromState = $state.previousState.name;   
+        this.currentState = $state.current.name;   
         this.dataService = dataService;   
         this.parent = SupplierManagementController;
         this.supplierRecoveryService = supplierRecoveryService;   
@@ -21,10 +21,10 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.lineRemarks = "";
         this.gridContainer = 'gridContainer';
         this.gridConfig = this.listGridConfig();
-        this.gridcanedit = false;
-        
-        this.delimiter = this.supplierRecoveryService.getDelimiter();         
-        if(this.fromState.includes('app.suppliermaster')){
+        this.gridcanedit = false;   
+        this.delimiter = this.supplierRecoveryService.getDelimiter();       
+
+        if(this.currentState === "app.suppliermaster.smsupplierrecovery"){
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
         }else{
@@ -38,7 +38,8 @@ class SupplierRecoveryController extends SupplierManagementController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
+            $log.info('onContentReady', e); 
+            e.component.selectRowsByIndexes(0);        
         }
 
         gridConfig['onSelectionChanged'] = (e) => {    
@@ -91,10 +92,9 @@ class SupplierRecoveryController extends SupplierManagementController{
 
     createParamsAndLoadData() {
         let params = this.getParamBase();
-        // let supplierNumber = this.supplierMasterDomain.supplierNumber;
-        let supplierNumber = '1000';
-        if(supplierNumber){
-            params.supplierList = [supplierNumber];   
+        let smRecord = this.supplierMasterDomain.getSmRecord();
+        if(smRecord && smRecord.supplier){
+            params.supplierList = [smRecord.supplier];   
             this.loadData(params);            
         }
     }

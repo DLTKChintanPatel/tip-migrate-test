@@ -1331,14 +1331,14 @@ class DataService {
     }
 
     getSupplierSubtiers(request){
-        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
+        return this.doPut('supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
-        return this.doPut('/supplierMaster/getSupplierList',params);
+        return this.doPut('supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
-        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
     }
     //Supplier Master
     getSMList(params){
