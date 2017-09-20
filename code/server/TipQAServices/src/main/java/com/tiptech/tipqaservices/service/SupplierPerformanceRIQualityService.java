@@ -7,10 +7,12 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceRIQualityDAO;
+import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SpQuality;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -159,17 +161,17 @@ public class SupplierPerformanceRIQualityService {
             
         }    
         
-        if (!spSupplierRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
-            if ((!isNull(qualityPieces.getResult()) && (qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0))
-                    || (!isNull(qualityLots.getResult()) && (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
-                riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
-            }
-            else if (supplierPerformanceReceivingService.isRIActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY)) {
-                riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
-            }
-            else {
-                riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
-            }
+        if ((!isNull(qualityPieces.getResult()) && (qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0))
+                || (!isNull(qualityLots.getResult()) && (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
+            riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
+        }
+        /* Only two activities possible for Quality: "Q" or "N", so no need to check Dormancy for quality */
+        //else if ((!spSupplierRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE))
+        //        && (supplierPerformanceReceivingService.isActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY))) {
+        //    riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
+       // }
+        else {
+            riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
         }
             
         return resultList;
@@ -201,19 +203,40 @@ public class SupplierPerformanceRIQualityService {
         if ((!isNull(riSiteQualities)) && (riSiteQualities.size() > 0)) {
             calculateRIQualityResult(srSetup, riSiteQualityRating, riSiteQualities);
 
-            if (!spSiteRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
-                if ((!isNull(qualitySitePieces.getResult()) && (qualitySitePieces.getResult().compareTo(BigDecimal.ZERO) > 0))
-                        || (!isNull(qualitySiteLots.getResult()) && (qualitySiteLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
-                    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
-                }
-                else if (supplierPerformanceReceivingService.isRIActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY)) {
-                    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
-                }
-                else {
-                    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
-                }
-           }
+            if ((!isNull(qualitySitePieces.getResult()) && (qualitySitePieces.getResult().compareTo(BigDecimal.ZERO) > 0))
+                    || (!isNull(qualitySiteLots.getResult()) && (qualitySiteLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
+                riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
+            }
+            //else if ((!spSiteRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE))
+            //        && (supplierPerformanceReceivingService.isActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY))) {
+            //    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
+            //}
+            else {
+                riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
+            }
        }
     }
     
+    public SpRIQuality getPriorMonthQualityRating(BaseVendorRate priorBaseVendorRate,
+            SrVendorRateQm priorSrVendorRateQm) {
+        SpRIQuality priorRIQualityRating = new SpRIQuality();
+        SpQuality qualityPieces = priorRIQualityRating.getQualityPieces();
+        SpQuality qualityLots = priorRIQualityRating.getQualityLots();
+
+        qualityPieces.setQtyAccepted(priorBaseVendorRate.getQtyAcc());
+        qualityPieces.setQtyRejected(priorBaseVendorRate.getQtyRej());
+        qualityPieces.setResult(priorBaseVendorRate.getQtyPercentAcc());
+        qualityLots.setQtyAccepted(priorBaseVendorRate.getLotAcc());
+        qualityLots.setQtyRejected(priorBaseVendorRate.getLotRej());
+        qualityLots.setResult(priorBaseVendorRate.getLotPercentAcc());
+        priorRIQualityRating.setResult(priorBaseVendorRate.getRiQuality());
+        if (!isNull(priorSrVendorRateQm)) {
+            priorRIQualityRating.setTotalDefects(priorSrVendorRateQm.getTotalDefectQty());
+            priorRIQualityRating.setTotalOpportunityCount(priorSrVendorRateQm.getTotalOpportunityCount());
+            priorRIQualityRating.setTotalQty(priorSrVendorRateQm.getTotalReceivingQty());
+        }
+
+        return priorRIQualityRating;
+    }
+   
 }

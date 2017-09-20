@@ -916,6 +916,7 @@ INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.
 
 #SupplierMaster.html
 SM_LIST = List
+SM_QUERY = Query
 SM_GENERAL = General
 SM_ADDRESS = Address
 SM_CURRENTRATING = Current Rating
@@ -954,6 +955,8 @@ SM_PREVIOUS_YEAR_PO_TOTAL = Previous Year PO Total
 SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY = Supplier Limited to Tool Manufacturing Only
 SM_DATE_SUPPLIER_LAST_LOGGED_IN = Date Supplier Last Logged In
 SM_COMMENTS = Comments
+SM_SUBTIER_WARNING = is currently associated as a sub-tier to other suppliers. The Association(s) must be removed before making this change
+SITE_CODE = Site Code
 
 #smAddress.html
 SITE_CODE = Site Code
@@ -1136,3 +1139,15 @@ REPORT_TITLE = Report Title
 ATTENTION_LINE = Attention Line
 SUBJECT_LINE = Subject Line
 SALUTATION = Salutation
+
+#Purchasing Detail section
+PURCHASING_DETAIL = Purchasing Detail
+GRID_VIEW = Grid View
+RECEIPTS = Receipts
+PO_LINE = PO Line
+RELEASE_NUMBER = Release Number
+SHIPMENT_NUMBER = Shipment Number
+ALT_PART_NUMBER = Alternate Part Number
+PART_FAMILY = Part Family
+PART_CRITICALITY_CODE = Part Criticality Code
+ROUTE_CODE = Route Code

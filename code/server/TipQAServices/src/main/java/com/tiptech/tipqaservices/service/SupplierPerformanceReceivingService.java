@@ -5,25 +5,23 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.SrDeliveryDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO;
+import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.SpDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
-import com.tiptech.tipqadatamodel.domain.SrDelScale;
+import com.tiptech.tipqadatamodel.domain.SrBaseScale;
 import com.tiptech.tipqadatamodel.domain.SrDelivery;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
-import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -50,7 +48,7 @@ public class SupplierPerformanceReceivingService {
     private SupplierPerformanceReceivingDAO supplierPerformanceReceivingDAO;
     
     @Autowired
-    GWorkDaysDAO gWorkDaysDAO;
+    private SupplierPerformanceService supplierPerformanceService;
     
     @Autowired
     SrDeliveryDAO srDeliveryDAO;
@@ -68,55 +66,6 @@ public class SupplierPerformanceReceivingService {
         return resultList;
     }
     
-    
-    /**
-     *
-     * Set the days early or late; (+) is days late (-) is days early.
-     * MUST be positive for days late and negative for days early. 
-     */    
-    private void getEarlyLateDays(SrDelivery delivery, SrSetup srSetup,
-            List<SrDelScale> delScales, Date dateDeadline, Date dateRec) {
-        
-        long daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateRec, srSetup.getBusinessUnit());
-        //long daysDiff = DateUtils.differenceInDays(dateDeadline, dateRec);
-        long deviation = 0L;
-
-        // if daysDiff = 0 then no late or early
-        delivery.setDaysEarly(BigDecimal.ZERO);
-        delivery.setDaysLate(BigDecimal.ZERO);
-        BigDecimal scaleFactor = BigDecimal.ONE;
-        if (daysDiff > 0) {  //late
-            deviation = daysDiff - srSetup.getLateShipDays();
-            if (deviation > 0) {
-                delivery.setDaysLate(new BigDecimal(deviation));
-            }
-            if (srSetup.getWinOrScaleDel().equalsIgnoreCase("scale")) {
-                scaleFactor = delScales.stream().filter(scale ->
-                                        (scale.getSrCategory().equals(srSetup.getSrCategory())) 
-                                          && (scale.getDaysEarlyLate() > 0)
-                                          && (scale.getDaysEarlyLate() <= daysDiff)
-                                          && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
-                                       .findFirst()  //orElse(null)
-                                       .get().getScaleFactor();
-            }
-        }
-        else if (daysDiff < 0) {  //early
-            deviation = daysDiff + srSetup.getEarlyShipDays();
-            if (deviation < 0) {
-                delivery.setDaysEarly(new BigDecimal(deviation));
-            }
-            if (srSetup.getWinOrScaleDel().equalsIgnoreCase("scale")) {
-                scaleFactor = delScales.stream().filter(scale ->
-                                        (scale.getSrCategory().equals(srSetup.getSrCategory())) 
-                                          && (scale.getDaysEarlyLate() < 0)
-                                          && (scale.getDaysEarlyLate() >= daysDiff)
-                                          && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
-                                       .findFirst()
-                                       .get().getScaleFactor();
-            }
-        }
-        delivery.setRatingFactor(scaleFactor);
-    }
     
     private void calculateRIDeliveryResult(SrSetup srSetup, SpRIDelivery riDeliveryRating, 
             List<SrDelivery> srDeliveryList, List<SupplierRIDelivery> riDeliveryList) {
@@ -165,64 +114,10 @@ public class SupplierPerformanceReceivingService {
             riDeliveryRating.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
             riDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryLots.getResultOnTime());
         }
-        else {
-            /** @TODO Do we need to calculate default rating based on prior period or dormancy etc? */
-        }
         
     }
 
-    public Boolean isRIActivityDormant(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, Boolean bySiteCode, 
-            EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {
-        
-        Boolean result = false;
-        
-        String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
-        long dormantInactiveMonths = srSetup.getDormantInactiveMonths();
-        if (dormantInactiveMonths == 0) dormantInactiveMonths = 1;
-        
-        int startYear = Integer.parseInt(request.getRatingYear());
-        int startMonth = Integer.parseInt(request.getRatingMonth());
-        
-        long targetInactiveMonths;
-        if ("A".equals(calcByActiveOrCalendar)) {
-            targetInactiveMonths = srSetup.getDormantInactiveMonths();
-        }
-        else {  //calendar months...use only the month range passed.
-            if (dormantInactiveMonths > 1) {  //subtract one because we don't include current month
-                targetInactiveMonths = dormantInactiveMonths - 1; 
-            }
-            else {
-                targetInactiveMonths = 1;
-            }
-        }
-        
-        Date activityDateLimit = DateUtils.truncate(DateUtils.addOrSubtractMonths(
-                DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetInactiveMonths));
-        
-        //endYear and endMonth are in the past
-        int endYear = DateUtils.getYearFromDate(activityDateLimit);
-        int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
-        
-        result = supplierPerformanceReceivingDAO.isSupplerDormant(
-                request.getSupplier(), 
-                request.getBusinessUnit(), 
-                request.getSiteCode(), 
-                startYear, 
-                startMonth, 
-                endYear, 
-                endMonth, 
-                calcByActiveOrCalendar, 
-                calcType, 
-                request.getPartNumber(), 
-                request.getCommodityCode(),
-                bySiteCode,
-                activityType);
-        
-        return result;
-    }
-    
-    public List<SupplierRIDelivery> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    private List<SupplierRIDelivery> calculateReceivingDelivery(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, 
             List<String> businessUnitMBUList,Date startDateOfMonth, Date endDateOfMonth) throws Exception {
@@ -232,7 +127,8 @@ public class SupplierPerformanceReceivingService {
         SpDelivery deliveryPieces = riDeliveryRating.getDeliveryPieces();
         SpDelivery deliveryLots = riDeliveryRating.getDeliveryLots();
 
-        List<SrDelScale> delScales = srSetupDao.getRecDeliveryScale(srSetup.getSrCategory(), request.getBusinessUnit());
+        List<SrBaseScale> srBaseScales = srSetupDao.getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE.RECEIVE,
+                srSetup.getSrCategory(), request.getBusinessUnit());
                     
         List<SupplierRIDelivery> resultList = getSupplierRIDeliveryRecords(request, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
@@ -271,13 +167,16 @@ public class SupplierPerformanceReceivingService {
                     dateDeadline = dto.getDateRec();
                 }
 
-                if ((dto.getDateRec().compareTo(request.getFromDate()) >= 0) && (dto.getDateRec().before(request.getToDate()))) {
-                    getEarlyLateDays(delivery, srSetup, delScales, dateDeadline, dto.getDateRec());
+                if ((dto.getDateRec().compareTo(startDateOfMonth) >= 0) && (dto.getDateRec().before(endDateOfMonth))) {
+                    BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(
+                            delivery, srSetup, srBaseScales, dateDeadline, dto.getDateRec());
+                    
+                    delivery.setRatingFactor(scaleFactor);
 
                     // if daysEarlyLate = 0 then no late or early
                     if (delivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
-                        delivery.setQtyLate(dto.getSrLotQty().multiply(delivery.getRatingFactor()));
-                        delivery.setLotLate(delivery.getRatingFactor());  //1*RatingFactor
+                        delivery.setQtyLate(dto.getSrLotQty().multiply(scaleFactor));
+                        delivery.setLotLate(scaleFactor);  //1*RatingFactor
                     }
                     else {
                         delivery.setQtyLate(BigDecimal.ZERO);
@@ -285,8 +184,8 @@ public class SupplierPerformanceReceivingService {
                     }
 
                     if (delivery.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
-                        delivery.setQtyEarly(dto.getSrLotQty().multiply(delivery.getRatingFactor()));
-                        delivery.setLotEarly(delivery.getRatingFactor());  //1*RatingFactor
+                        delivery.setQtyEarly(dto.getSrLotQty().multiply(scaleFactor));
+                        delivery.setLotEarly(scaleFactor);  //1*RatingFactor
                     }
                     else {
                         delivery.setQtyEarly(BigDecimal.ZERO);
@@ -301,7 +200,6 @@ public class SupplierPerformanceReceivingService {
                 prevReceiverNum = dto.getReceiverNum();
                 //copy result back to the DTO to send back to UI
                 BeanUtils.copyProperties(delivery, dto);
-                logger.debug(delivery);
             }
 
             calculateRIDeliveryResult(srSetup, riDeliveryRating, srDeliveries, resultList);
@@ -326,7 +224,7 @@ public class SupplierPerformanceReceivingService {
         if (resultList.size() > 0) {
             riDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
         }
-        else if (isRIActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
+        else if (supplierPerformanceService.isSupplierActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
             riDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
         }
         else {
@@ -365,7 +263,7 @@ public class SupplierPerformanceReceivingService {
                 if (riSiteDeliveries.size() > 0) {
                     riSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
                 }
-                else if (isRIActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
+                else if (supplierPerformanceService.isSupplierActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
                     riSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
                 }
                 else {
@@ -373,5 +271,24 @@ public class SupplierPerformanceReceivingService {
                 }
             }
     }
+    
+    public SpRIDelivery getPriorMonthDeliveryRating(BaseVendorRate priorBaseVendorRate) {
+        SpRIDelivery priorRIDeliveryRating = new SpRIDelivery();
+        SpDelivery deliveryPieces = priorRIDeliveryRating.getDeliveryPieces();
+        SpDelivery deliveryLots = priorRIDeliveryRating.getDeliveryLots();
+
+        deliveryPieces.setQtyTotal(priorBaseVendorRate.getQtyTotal());
+        deliveryPieces.setQtyEarly(priorBaseVendorRate.getQtyEarly());
+        deliveryPieces.setQtyLate(priorBaseVendorRate.getQtyLate());
+        deliveryLots.setQtyTotal(priorBaseVendorRate.getLotTotal());
+        deliveryLots.setQtyEarly(priorBaseVendorRate.getLotEarly());
+        deliveryLots.setQtyLate(priorBaseVendorRate.getLotLate());
+        deliveryPieces.setResultEarly(priorBaseVendorRate.getPercentEarly());
+        deliveryPieces.setResultLate(priorBaseVendorRate.getPercentLate());
+        priorRIDeliveryRating.setResult(priorBaseVendorRate.getRiDelivery());
+
+        return priorRIDeliveryRating;
+    }
+   
     
 }
