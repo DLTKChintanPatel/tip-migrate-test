@@ -490,6 +490,17 @@ public class NonconformanceDAO extends BaseDAO {
         }   
     }
     
+    public List<NclineCls> getNclinesCls(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineCls.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("ncLetter"));
+        cr.addOrder(Order.asc("lineNumber"));
+        List<NclineCls> nclineClsRecords = cr.list();
+        return nclineClsRecords;
+    }
+    
     public void saveNcLineCls(NclineCls anNclineCls) throws IllegalAccessException, InvocationTargetException {
         writeNcLineCls(anNclineCls, true);
     }
