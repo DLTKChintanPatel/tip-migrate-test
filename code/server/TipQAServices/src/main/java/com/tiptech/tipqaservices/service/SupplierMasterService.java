@@ -15,7 +15,7 @@ import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
-<<<<<<< HEAD
+
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
@@ -26,9 +26,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-=======
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
->>>>>>> f9590dcada0b6faf140c38051e30d2d9ce190ed5
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -52,7 +50,6 @@ public class SupplierMasterService {
     private SupplierMasterDAO supplierMasterDAO;
     
     @Autowired
-<<<<<<< HEAD
     private GVendorDAO gVendorDAO;
 
     @Autowired 
@@ -60,10 +57,7 @@ public class SupplierMasterService {
     
     @Autowired
     DateUtils dateUtils;
-=======
     private SupplierRecoveryDAO supplierRecoveryDAO;
-    
->>>>>>> f9590dcada0b6faf140c38051e30d2d9ce190ed5
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
         
@@ -101,7 +95,6 @@ public class SupplierMasterService {
         
     }
     
-<<<<<<< HEAD
     public SmCreateOrUpdateResponseDTO createOrUpdate (SmCreateOrUpdateRequestDTO request)throws Exception {
         
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
@@ -190,13 +183,13 @@ public class SupplierMasterService {
         SubtierSupplierResponseDTO response = new SubtierSupplierResponseDTO();
         
         response.setSubtierSuppliers(temp);
-=======
+           return response;
+    }
     public SupplierRecoveryList getSupplierRecoveryList(SupplierRecoveryRequestDTO req){
         SupplierRecoveryList response = new SupplierRecoveryList();
         List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierNumber(), req.getCaNumber(), req.getReferenceDocument(), req.getDocumentType(), req.getBusinessUnit());
         response.setSupplierRecovery(supRecovery); 
->>>>>>> f9590dcada0b6faf140c38051e30d2d9ce190ed5
-        return response;
+       return response;
     }
     
 }

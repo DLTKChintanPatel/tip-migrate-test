@@ -69,8 +69,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    
-<<<<<<< HEAD
+
     @RequestMapping(value = "/sm/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req){
         SmCreateOrUpdateResponseDTO response = null;
@@ -85,7 +84,7 @@ public class SupplierMasterController {
         return response;
     }
     
-=======
+
     @RequestMapping(value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT)
     public @ResponseBody SupplierRecoveryList supplierRecoveryList(@RequestBody SupplierRecoveryRequestDTO req){
         SupplierRecoveryList response = new SupplierRecoveryList();
@@ -97,5 +96,4 @@ public class SupplierMasterController {
         }
         return response;
     }
->>>>>>> f9590dcada0b6faf140c38051e30d2d9ce190ed5
 }
