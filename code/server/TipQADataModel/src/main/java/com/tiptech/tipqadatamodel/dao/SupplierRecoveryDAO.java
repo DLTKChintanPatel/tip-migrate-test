@@ -27,7 +27,7 @@ public class SupplierRecoveryDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<SupplierRecoveryDetails> getSupplierRecoveryList(String[] supplierNumberList, String[] caNumberList, String[] referenceDocumentList, String[] documentTypeList, String businessUnit){
+    public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> referenceDocumentList, List<String> documentTypeList, String businessUnit){
         List<SupplierRecoveryDetails> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CASN, CANUMBER, BUSINESS_UNIT, SUPPLIER, SITE_CODE, REFERENCE_DOCUMENT, DATE_ADDED, DOCUMENT_TYPE, DESCRIPTION, ENTERED_BY, LABOR_HOURS, LABOR_RATE, LABOR_COST, OTHER_COST, MATERIAL_COST, TOTAL_COST, RECOVERY_STATUS, PROCESSED_BY, DATE_PROCESSED, ITEM_MTSN, ITEM_ATTACHMENT_GRP, RECOVERED_AMOUNT, \n" +
@@ -38,15 +38,15 @@ public class SupplierRecoveryDAO {
                     "  FROM CA_SUPREC_POP_DETAIL\n" +
                     " WHERE (BUSINESS_UNIT = :businessUnit)\n");
         
-        if(supplierNumberList != null && supplierNumberList.length > 0){
+        if(supplierNumberList != null && supplierNumberList.size() > 0){
             sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER IN (:supplierNumber))\n");
         }
-        if(caNumberList != null && caNumberList.length > 0){
+        if(caNumberList != null && caNumberList.size() > 0){
             sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER IN (:caNumber))\n");
         }
-        if(referenceDocumentList != null && referenceDocumentList.length > 0){
+        if(referenceDocumentList != null && referenceDocumentList.size() > 0){
             sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT IN (:referenceDocument))\n");
-        }if(documentTypeList != null && documentTypeList.length > 0){
+        }if(documentTypeList != null && documentTypeList.size() > 0){
             sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE IN (:documentType))\n");
         }
         sql.append("       AND CA_SUPREC_POP_DETAIL.CASN IN\n" +
@@ -58,15 +58,15 @@ public class SupplierRecoveryDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        if(supplierNumberList != null && supplierNumberList.length > 0){
+        if(supplierNumberList != null && supplierNumberList.size() > 0){
             query.setParameterList("supplierNumber", supplierNumberList);
         }
-        if(caNumberList != null && caNumberList.length > 0){
+        if(caNumberList != null && caNumberList.size() > 0){
             query.setParameterList("caNumber", caNumberList);
         }
-        if(referenceDocumentList != null && referenceDocumentList.length > 0){
+        if(referenceDocumentList != null && referenceDocumentList.size() > 0){
             query.setParameterList("referenceDocument", referenceDocumentList);
-        }if(documentTypeList != null && documentTypeList.length > 0){
+        }if(documentTypeList != null && documentTypeList.size() > 0){
             query.setParameterList("documentType", documentTypeList);
         }
         

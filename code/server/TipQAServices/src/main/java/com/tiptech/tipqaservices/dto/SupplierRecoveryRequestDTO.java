@@ -6,14 +6,16 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 
 public class SupplierRecoveryRequestDTO {
     
     private String loginId;
-    private String[] supplierList;
-    private String[] caNumberList;
-    private String[] referenceDocumentList;
-    private String[] docTypeLIst;
+    private List<String> supplierList;
+    private List<String> caNumberList;
+    private List<String> referenceDocumentList;
+    private List<String> docTypeLIst;
     private String businessUnit;
 
     public String getLoginId() {
@@ -24,35 +26,35 @@ public class SupplierRecoveryRequestDTO {
         this.loginId = loginId;
     }
 
-    public String[] getSupplierList() {
+    public List<String> getSupplierList() {
         return supplierList;
     }
 
-    public void setSupplierList(String[] supplierList) {
+    public void setSupplierList(List<String> supplierList) {
         this.supplierList = supplierList;
     }
 
-    public String[] getCaNumberList() {
+    public List<String> getCaNumberList() {
         return caNumberList;
     }
 
-    public void setCaNumberList(String[] caNumberList) {
+    public void setCaNumberList(List<String> caNumberList) {
         this.caNumberList = caNumberList;
     }
 
-    public String[] getReferenceDocumentList() {
+    public List<String> getReferenceDocumentList() {
         return referenceDocumentList;
     }
 
-    public void setReferenceDocumentList(String[] referenceDocumentList) {
+    public void setReferenceDocumentList(List<String> referenceDocumentList) {
         this.referenceDocumentList = referenceDocumentList;
     }
 
-    public String[] getDocTypeLIst() {
+    public List<String> getDocTypeLIst() {
         return docTypeLIst;
     }
 
-    public void setDocTypeLIst(String[] docTypeLIst) {
+    public void setDocTypeLIst(List<String> docTypeLIst) {
         this.docTypeLIst = docTypeLIst;
     }
 

@@ -57,6 +57,8 @@ public class SupplierMasterService {
     
     @Autowired
     DateUtils dateUtils;
+    
+    @Autowired
     private SupplierRecoveryDAO supplierRecoveryDAO;
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
