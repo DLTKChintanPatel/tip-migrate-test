@@ -1322,9 +1322,14 @@ class DataService {
     }
 
     //SupplierMaster
+    getSupplierRecovery(params){
+        return this.doPut('supplierMaster/supplierRecoveryList',params);
+    }
+
     getSupplierListData(params){
         return this.doPut('/supplierMaster/getSupplierList',params);
     }
+
     getSupplierBySiteCode(request){
         return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }

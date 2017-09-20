@@ -4,9 +4,11 @@ import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class SupplierRecoveryController extends SupplierManagementController{
-    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location) {
+    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $location) {
         super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $location);
         this.domain = suppliermanagementdomain;        
+        this.supplierMasterDomain = suppliermasterdomain;     
+        this.fromState = $state.previousState.name;   
         this.dataService = dataService;   
         this.parent = SupplierManagementController;
         this.supplierRecoveryService = supplierRecoveryService;   
@@ -21,12 +23,13 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;
         
-        this.delimiter = this.supplierRecoveryService.getDelimiter();
-
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });          
-                          
+        this.delimiter = this.supplierRecoveryService.getDelimiter();         
+        if(this.fromState.includes('app.suppliermaster')){
+            this.isFromSupplierMaster = true;
+            this.createParamsAndLoadData();
+        }else{
+            this.isFromSupplierMaster = false;
+        }
     }
 
     listGridConfig(){
@@ -40,7 +43,7 @@ class SupplierRecoveryController extends SupplierManagementController{
 
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.getItemSpecificRemarks(rowIdentifier);
+            this.getItemSpecificRemarks(e.selectedRowsData[0].itemMtsn);
         }
         return gridConfig;   
     }
@@ -48,20 +51,21 @@ class SupplierRecoveryController extends SupplierManagementController{
     getItemSpecificRemarks(mtsn){
         let params = this.getParamBase();
         params.mtsn = mtsn;
-        this.lineRemarks = this.supplierRecoveryService.getSpecificRemarks(params)
+        this.lineRemarks = '';
+        this.supplierRecoveryService.getSpecificRemarks(params)
            .then(data => {
                $log.info('Received: ', data);
                if (data.message) {
                    this.$state.go('error', { data: data.message });                    
                }
-               this.lineRemarks = data.memo;
+               this.lineRemarks = data.text;
                $log.info('RESULTS: ', this.lineRemarks);
            });
     }
 
     applyFilters(){
         let params = this.getParamBase();
-
+        this.supplier = '1000';
         if (this.supplier.length > 2){
             params.supplierList = this.supplier.split(this.delimiter);
         }
@@ -69,21 +73,41 @@ class SupplierRecoveryController extends SupplierManagementController{
             params.caNumberList = this.canumber.split(this.delimiter);
         }
         if (this.refNumber.length > 2){
-            params.refNumberList = this.refNumber.split(this.delimiter);
+            params.referenceDocumentList = this.refNumber.split(this.delimiter);
         }
         if (this.docTypes.length > 2){
             params.docTypeLIst = this.docTypes.split(this.delimiter);
         }
 
         this.sqmData = this.supplierRecoveryService.getSQMData(params)
-        /*   .then(data => {
+           .then(data => {
                $log.info('Received: ', data);
                if (data.message) {
                    this.$state.go('error', { data: data.message });                    
                }
-               this.sqmData = data.sqmData;
-               $log.info('RESULTS: ', this.sqmData);
-           })*/;
+               this.sqmData = data.supplierRecovery;
+           });
+    }
+
+    createParamsAndLoadData() {
+        let params = this.getParamBase();
+        // let supplierNumber = this.supplierMasterDomain.supplierNumber;
+        let supplierNumber = '1000';
+        if(supplierNumber){
+            params.supplierList = [supplierNumber];   
+            this.loadData(params);            
+        }
+    }
+
+    loadData(params){
+        this.sqmData = this.supplierRecoveryService.getSQMData(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }
+            this.sqmData = data.supplierRecovery;
+        });
     }
 
     clearFilters(){
@@ -101,7 +125,7 @@ class SupplierRecoveryController extends SupplierManagementController{
                 "businessUnit" : userData.businessUnit,
                 "supplierList" : [],
                 "caNumberList" : [],
-                "refNumberList": [],
+                "referenceDocumentList": [],
                 "docTypeLIst" : []
         } 
     }

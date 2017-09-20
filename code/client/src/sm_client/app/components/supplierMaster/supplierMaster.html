@@ -36,6 +36,11 @@
                     <!-- {{vm.vari[0].General}} -->Survey Results
                 </a>
         </li>
+        <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsupplierrecovery"
+                aria-controls="tab_disposition" role="tab">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}
+                </a>
+        </li>
         
     </ul>
     <ui-view></ui-view>
