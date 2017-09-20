@@ -10,10 +10,12 @@ import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -68,6 +70,7 @@ public class SupplierMasterController {
         return response;
     }
     
+<<<<<<< HEAD
     @RequestMapping(value = "/sm/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req){
         SmCreateOrUpdateResponseDTO response = null;
@@ -82,4 +85,17 @@ public class SupplierMasterController {
         return response;
     }
     
+=======
+    @RequestMapping(value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT)
+    public @ResponseBody SupplierRecoveryList supplierRecoveryList(@RequestBody SupplierRecoveryRequestDTO req){
+        SupplierRecoveryList response = new SupplierRecoveryList();
+        try {
+            response = supplierMasterService.getSupplierRecoveryList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+>>>>>>> f9590dcada0b6faf140c38051e30d2d9ce190ed5
 }

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
@@ -37,6 +38,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String projectAccess;
     private long loginSessionID;
     private String deptResp;
+    private List<GridConfigAccessDTO> secGrpToGridConfig;
     
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
@@ -286,6 +288,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setDeptResp(String deptResp) {
         this.deptResp = deptResp;
     }
-    
+
+    public List<GridConfigAccessDTO> getSecGrpToGridConfig() {
+        return secGrpToGridConfig;
+    }
+
+    public void setSecGrpToGridConfig(List<GridConfigAccessDTO> secGrpToGridConfig) {
+        this.secGrpToGridConfig = secGrpToGridConfig;
+    }
     
 }

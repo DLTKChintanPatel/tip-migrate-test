@@ -14,6 +14,7 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
@@ -459,4 +460,22 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return ncTaskPlanTemplateLowerList;
     }
     
+//    public HashSet getLetterByTaskPlan(String businessUnit, Long casn){
+//        String sql = 
+//                "select distinct NC_LETTER \n" +
+//                "from CA_TASK_PLAN \n" +
+//                "where \n" +
+//                "CASN = :casn and \n" +
+//                "BUSINESS_UNIT = :businessUnit"; 
+//        Session session = sessionFactory.getCurrentSession();
+//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        query.setParameter("casn", casn);
+//        query.setParameter("businessUnit", businessUnit);
+//        List<Object[]> queryResponse = query.list();
+//        HashSet letters = new HashSet();
+//        for(Object letter : queryResponse){
+//            letters.add((String)letter);
+//        }
+//        return letters;
+//  }
 }
