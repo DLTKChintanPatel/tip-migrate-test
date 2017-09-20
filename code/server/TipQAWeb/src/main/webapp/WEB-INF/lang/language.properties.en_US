@@ -1130,3 +1130,15 @@ REPORT_TITLE = Report Title
 ATTENTION_LINE = Attention Line
 SUBJECT_LINE = Subject Line
 SALUTATION = Salutation
+
+#Purchasing Detail section
+PURCHASING_DETAIL = Purchasing Detail
+GRID_VIEW = Grid View
+RECEIPTS = Receipts
+PO_LINE = PO Line
+RELEASE_NUMBER = Release Number
+SHIPMENT_NUMBER = Shipment Number
+ALT_PART_NUMBER = Alternate Part Number
+PART_FAMILY = Part Family
+PART_CRITICALITY_CODE = Part Criticality Code
+ROUTE_CODE = Route Code
