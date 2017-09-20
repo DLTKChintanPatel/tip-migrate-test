@@ -13,6 +13,8 @@ public class SupplierListRequestDTO {
     
     String businessUnit;
     String queryRequirements;
+    String siteCode;
+    String supplierNumber;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -29,5 +31,20 @@ public class SupplierListRequestDTO {
     public void setQueryRequirements(String queryRequirements) {
         this.queryRequirements = queryRequirements;
     }
+
+    public String getSupplierNumber() {
+        return supplierNumber;
+    }
+
+    public void getSupplierNumber(String supplierNumber) {
+        this.supplierNumber = supplierNumber;
+    }
     
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
 }

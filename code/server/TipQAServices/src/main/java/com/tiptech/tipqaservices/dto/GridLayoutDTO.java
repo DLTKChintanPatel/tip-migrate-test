@@ -7,18 +7,22 @@ import java.sql.Clob;
 import java.sql.SQLException;
 
 public class GridLayoutDTO extends BaseDTO{
-    private String loginId;
-    private String moduleId;
-    private String screenName;
-    private String ldata;  // rjw: had issues with LData coming from client, so went with all lowercase
-
+    protected long gUserSettingsPk;
+    protected String loginId;
+    protected String moduleId;
+    protected String screenName;
+    protected String configName;
+    protected String ldata;  // rjw: had issues with LData coming from client, so went with all lowercase
+    
     public GridLayoutDTO(){}
     
     public GridLayoutDTO(GUserSettings gUserSettings) throws SQLException{
         if (gUserSettings != null){
+            this.gUserSettingsPk = gUserSettings.getGUserSettingsPk();
             this.loginId = gUserSettings.getLoginid();
             this.moduleId = gUserSettings.getModule();
             this.screenName = gUserSettings.getGenericName();
+            this.configName = gUserSettings.getSData();
             Clob clob = gUserSettings.getLData();
             this.ldata = clob.getSubString(1, (int) clob.length());
         }
@@ -26,8 +30,17 @@ public class GridLayoutDTO extends BaseDTO{
              this.loginId = null;
              this.moduleId = null;
              this.screenName = null;
+             this.configName = null;
              this.ldata = null;
         }
+    }
+
+    public long getgUserSettingsPk() {
+        return gUserSettingsPk;
+    }
+
+    public void setgUserSettingsPk(long gUserSettingsPk) {
+        this.gUserSettingsPk = gUserSettingsPk;
     }
 
     public String getLoginId() {
@@ -61,7 +74,14 @@ public class GridLayoutDTO extends BaseDTO{
     public void setLdata(String ldata) {
         this.ldata = ldata;
     }
-    
+
+    public String getConfigName() {
+        return configName;
+    }
+
+    public void setConfigName(String configName) {
+        this.configName = configName;
+    }
     
     @Override
     public String toString(){
@@ -74,6 +94,8 @@ public class GridLayoutDTO extends BaseDTO{
                 .append(this.moduleId)
                 .append("/n screenName : ")
                 .append(this.screenName)
+                .append("/n configName : ")
+                .append(this.configName)
                 .append("/n ldata : ")
                 .append(this.ldata);
 

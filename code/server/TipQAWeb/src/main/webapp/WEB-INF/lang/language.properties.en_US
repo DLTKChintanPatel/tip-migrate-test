@@ -7,6 +7,17 @@ ENTER_REQUIRED_FIELDS = Please enter all required fields.
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
+SAVE_GRID_CONFIG_AS = Save grid config as
+PUBLIC = Public
+SECURITY_GROUPS = Security Groups
+SAVE_GRID_CONFIG = Save Grid Config
+DELETE_GRID_CONFIG = Delete Grid Config
+CONFIG_OVERRIDE_WARN = Do you want to override?
+CAN_NOT_CHANGE_WARN = You can not modify this public grid configuration.
+SELECT_SECURITY_GROUP = Please select at least one security group.
+DELETE_CONFIG_WARN = Do you want to delete this config?
+CAN_NOT_DELETE_WARN = You can not delete this public config.
+
 
 #Audit
 #auditProcess
@@ -594,6 +605,7 @@ CA_TYPE = CA Type
 CA_TYPE_DESCRIPTION = Description
 TYPE_CLASSIFICATION = Type Classification
 TYPE_STYLE = Type Style
+SELECT_CA_TYPE = Please Select a CA Type
 
 #caIdentification.html
 PART_NOT_FOUND = PO number and PO line combination is invalid.
@@ -750,6 +762,12 @@ STATUS = Status
 CREATE = Create
 CORRECTIVE_ACTION_NOT_FOUND = Corrective Action Not Found
 CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CA type or CA revision or CA supplier should not be blank.
+NC_DISP_DESC_REQ = Dispostion Description required for Line 
+LINE_QTY_MUSTBE_GREATER_THAN_ZERO = Quantity must be greater than zero for Line
+STANDARD_DISP_TEXT = Standard Disposition Description
+FACTORY_CODE = Factory Code
+CLS_COMMENTS = Closure Comments
+PHYSICAL_QUANTITY = Physical Quantity
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -851,7 +869,7 @@ CAUSE_DESCRIPTION = Cause Description
 DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
 TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code 
-
+QTY_NOT_VALID_FOR_DIS = Sum of line quantities for all lines does not match Nonconforming Qty.
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -898,6 +916,7 @@ INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.
 
 #SupplierMaster.html
 SM_LIST = List
+SM_QUERY = Query
 SM_GENERAL = General
 SM_ADDRESS = Address
 SM_CURRENTRATING = Current Rating
@@ -936,6 +955,8 @@ SM_PREVIOUS_YEAR_PO_TOTAL = Previous Year PO Total
 SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY = Supplier Limited to Tool Manufacturing Only
 SM_DATE_SUPPLIER_LAST_LOGGED_IN = Date Supplier Last Logged In
 SM_COMMENTS = Comments
+SM_SUBTIER_WARNING = is currently associated as a sub-tier to other suppliers. The Association(s) must be removed before making this change
+SITE_CODE = Site Code
 
 #smAddress.html
 SITE_CODE = Site Code
@@ -1041,6 +1062,7 @@ PART_INFORMATION = Part Information
 NEW_QUERY = New Query
 CLEAR_FILTERS = Clear Filters
 APPLY = Apply
+DROP_FILTER_HERE = Drop Filter Here
 
 #Letter Distribution
 
@@ -1060,3 +1082,72 @@ SUPPLIER_LEVEL = Supplier Level
 SITE_CODE_LEVEL = Site Code Level
 SHOW_PRINTER_OPTIONS = Show Printer Options
 
+# Supplier Comm Admin
+SUPPLIER_COMM_ADMIN = Supplier Communication Admin
+COMMUNICATIONS = Communications
+HEADER = Header
+INTRODUCTION = Introduction
+BODY = Body
+CHART = Chart
+CLOSING = Closing
+LETTER_LIST = Letter List
+BLANK_LINES_IN_HEADER = Blank Lines in Header
+SHOW_ADDRESS_LINES = Address Lines
+
+SHOW_INTRODUCTION = Introduction
+SHOW_TODAYS_DATE = Today's Date
+SHOW_ATTENTION_LINE = Attention Line
+SHOW_SUBJECT_LINE = Subject Line
+SHOW_SALUTATION = Salutation
+SHOW_REPORT_TITLE = Report Title
+SHOW_DATE_RANGE_LABEL = Date Range
+DISPLAY_LABEL_SUPPLIER_BEFORE = Display Label "Supplier" Before Displaying the Supplier Name
+DISPLAY_LABEL_SUPP_ADDRESS = Display Label "Supplier Address" Before Displaying the Supplier Address
+
+SHOW_TRENDS_PARAGRAPH = Trends Paragraph
+SUMMARY_DETAIL_INFO = Summary Detail Information
+SHOW_CURRENT_MONTH_DETAIL = Current Month Details
+SHOW_YEAR_MONTH_RANGE = Year Month Range If > 1 Month
+SHOW_CORRECTIVE_ACTION_SUMMARY = Corrective Action Summary
+SHOW_NONCONFORMANCE_SUMMARY = Nonconformance Summary
+SHOW_DELIVERY_WINDOW = Delivery Window
+SHOW_BLENDED_RATING = Blended Rating
+SHOW_ONE_MONTH_RATING_HISTORY = One Month Rating History
+
+RECEIVER_DETAILS = Receiver Details
+PURCHASE_ORDER_DETAILS = Purchase Order Details
+ON_TIME = On Time
+EARLY = Early
+LATE = Late
+OUTSTANDING = Outstanding
+GOALS = Display Goals
+
+COMMUNICATIONS_CHART_NOTE = Note: Delivery / Quality Performance Target Values are required for Charting.  See Supplier Master and SR Setup parameter screens for more details.
+USE_AS_DEFAULT_MONTHLY_LETTER_TYPE = Use as the default Monthly Letter Type for the Summary Tab charts in the Portal System
+SHOW_DELIVERY_PERFORMANCE_CHART = Delivery Performance Chart
+PERFORMANCE_CHART_LABEL = Chart Label
+SHOW_QUALITY_PERFORMANCE_CHART = Quality Performance Chart
+
+SHOW_COMPLIMENTARY_CLOSE = Complimentary Close
+SHOW_AUTHOR = Author
+SHOW_AUTHORS_TITLE = Author's Title
+SHOW_CLOSING = Closing
+BLANK_LINES_IN_FOOTER = Blank Lines in Footer
+
+LETTER_SETUP_TYPE = Letter Setup Type
+REPORT_TITLE = Report Title
+ATTENTION_LINE = Attention Line
+SUBJECT_LINE = Subject Line
+SALUTATION = Salutation
+
+#Purchasing Detail section
+PURCHASING_DETAIL = Purchasing Detail
+GRID_VIEW = Grid View
+RECEIPTS = Receipts
+PO_LINE = PO Line
+RELEASE_NUMBER = Release Number
+SHIPMENT_NUMBER = Shipment Number
+ALT_PART_NUMBER = Alternate Part Number
+PART_FAMILY = Part Family
+PART_CRITICALITY_CODE = Part Criticality Code
+ROUTE_CODE = Route Code

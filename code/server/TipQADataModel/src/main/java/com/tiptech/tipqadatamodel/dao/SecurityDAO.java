@@ -2,24 +2,19 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
-import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -86,6 +81,16 @@ public class SecurityDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List securityGroups = query.list();
         return securityGroups;
+    }
+    
+    public List<AcSecurityGroup> getSecurityGroupsByNames(List<String> securityGroups, String businessUnit) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcSecurityGroup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("securityGroup", securityGroups));
+        List<AcSecurityGroup> acSecurityGroups = cr.list();
+        return acSecurityGroups;
     }
 
     /**
@@ -349,6 +354,26 @@ public class SecurityDAO extends BaseDAO {
         temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
         userNCTypesEditList.addAll(temp);//Join lists together.
         return userNCTypesEditList;
+    }
+    
+    public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit){
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("select SECURITY_GROUP, ALLOW_MAINTAIN_PUBLIC_GRIDS from AC_ID_SECGRP_REL\n" +
+                "  where BUSINESS_UNIT = :BUSINESS_UNIT \n" +
+                "  AND LOGINID = :LOGINID");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("LOGINID", loginId);
+        List<Object[]> queryResponse = query.list();
+        List<GridConfigAccessDTO> response = new ArrayList<>();
+        for (Object[] o : queryResponse) {
+            GridConfigAccessDTO gridConfigAccess = new GridConfigAccessDTO();
+            gridConfigAccess.setSecurityGroup((String) o[0]);
+            gridConfigAccess.setAlllowMaintainPublicGrid(((String) o[1]).equals("T")? true: false);
+            response.add(gridConfigAccess);
+        }
+        return response;
     }
   
 }
