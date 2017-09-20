@@ -39,47 +39,47 @@ class ncClosureController extends NonconformanceController {
         super.activate();
         // this.generateLetterList();
         // this.initAttachmentBars();
-        // this.initUISortingOptions();
-        // this.loadNCDispositionData();
+        this.initUISortingOptions();
+        this.loadNCClosureData();
     }
 
-    //  /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    // initUISortingOptions() {
-    //     this.sortableOptionsNCDrawer = {
-    //         connectWith: '#NCDispositionId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.NCDrawerView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //     this.sortableOptionsGeneralView = {
-    //         connectWith: '#NCDispositionId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.generalView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
-    //      this.sortableOptionsStandardView = {
-    //         connectWith: '#NCDispositionId .tipitem',
-    //         'ui-floating': true,
-    //         stop: (e, ui) => {
-    //             var logEntry = this.responseActionView.map(function (i) {
-    //                 return i.id;
-    //             }).join(', ');
-    //         }
-    //     }
+     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableOptionsNCDrawer = {
+            connectWith: '#NCClosureId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.NCDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsGeneralView = {
+            connectWith: '#NCClosureId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.generalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+         this.sortableOptionsStandardView = {
+            connectWith: '#NCClosureId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.standardView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
 
-    //     this.sortableOptionsStandardView = {
-    //         disabled : true
-    //     }
-    // }
+        this.sortableOptionsStandardView = {
+            disabled : true
+        }
+    }
 
     // initAttachmentBars() {
-    //     this.dispositionAttachSettings = {
+    //     this.clsAttachSettings = {
     //         isViewOnly: false,
     //         moduleType: "NC",
     //         canInsertAttachment: true,
@@ -91,19 +91,7 @@ class ncClosureController extends NonconformanceController {
     //         viewingDoc: false
     //     };
 
-    //     this.standardDispoAttachSettings = {
-    //         isViewOnly: false,
-    //         moduleType: "NC",
-    //         canInsertAttachment: false,
-    //         maxAttachmentSize: 0,
-    //         allowProprietary: false,
-    //         canShowProprietary: false,
-    //         businessUnit: "",
-    //         attachmentGrp: 0,
-    //         viewingDoc: false
-    //     };
-    //     this.setupAttachBars(this.dispositionAttachSettings);
-    //     this.setupAttachBars(this.standardDispoAttachSettings);
+    //     this.setupAttachBars(this.clsAttachSettings);
     // }
 
     // generateLetterList(){
@@ -127,7 +115,6 @@ class ncClosureController extends NonconformanceController {
     //     }
     //     this.standardView[0].isReadOnly = true;
     //     // this.dispositionAttachSettings.isViewOnly = true;
-    //     // this.dispositionAttachSettings.isViewOnly = true;
     // }
 
     // makeScreenEditable(){
@@ -143,207 +130,129 @@ class ncClosureController extends NonconformanceController {
     //     this.lookUpUIElementById['dispPn'].isReadOnly = false;
     //     this.lookUpUIElementById['dispPnSn'].isReadOnly = false;
     //     this.lookUpUIElementById['referenceDesignator'].isReadOnly = false;
-    //     this.lookUpUIElementById['dispDescription'].isReadOnly = false;
+    //     this.lookUpUIElementById['closureDescription'].isReadOnly = false;
     //     if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T'){
     //         this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
     //     }
     // }
 
-    // assingViewDataSources(generalView, standardView, NCDrawerView) {
-    //     this.assignUILayoutDataSources(generalView);
-    //     this.assignUILayoutDataSources(standardView)
-    //     this.assignUILayoutDataSources(NCDrawerView);
-    // }
+    assingViewDataSources(generalView, standardView, NCDrawerView) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(standardView);
+        this.assignUILayoutDataSources(NCDrawerView);
+    }
 
-    // defaultUiFields() {
-    //     this.NCDrawerView = [
+    defaultUiFields() {
+        this.NCDrawerView = [
 
-    //     ];
-    //     this.generalView = [  
-    //         {
-    //             id: "letterAndLine",
-    //             elementType: "input",
-    //             displayLabelID: "LETTER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "letterAndLine",
-    //         },
-    //         {
-    //             id: "letterHighest",
-    //             elementType: "input",
-    //             displayLabelID: "HIGHEST_LETTER",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "scope",
-    //             bindValue: "highestLine",
-    //         },
-    //         {
-    //             id: "loginId",
-    //             elementType: "input",
-    //             displayLabelID: "REVISED_BY",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "loginid",
-    //         },
-    //         {
-    //             id: "ndate",
-    //             elementType: "input",
-    //             displayLabelID: "DATE_REVISED",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "ndate",
-    //         },
-    //         {
-    //             id: "lineQty",
-    //             elementType: "number",
-    //             displayLabelID: "QUANTITY",
-    //             isVisible: true,
-    //             isReadOnly: true,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "lineQty",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "costOfQuality",
-    //             elementType: "number",
-    //             displayLabelID: "COST_OF_QUALITY",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "costOfQuality",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "disposition",
-    //             elementType: "dropdownInputCombo",
-    //             displayLabelID: "DISPOSITION_CODE",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             dropdownselection: "dispositions",
-    //             bindValue: "disposition",
-    //             inputBindValue: "preDispCodeDescription",
-    //             // ngChangeEventName: "updatePreDispCodeDescription",
-    //             drawRedBorder: false
-    //         },  
-    //         {
-    //             id: "causeCode",
-    //             elementType: "dropdownInputCombo",
-    //             displayLabelID: "CAUSE_CODE",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             dropdownselection: "ncCauseCodes",
-    //             bindValue: "causeCode",
-    //             inputBindValue: "causeCodeDescription",
-    //             // ngChangeEventName: "updateCauseCodeDescription",
-    //             drawRedBorder: false
-    //         },
-    //         {
-    //             id: "dispPn",
-    //             elementType: "input",
-    //             displayLabelID: "PART_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "dispPn",
-    //         },
-    //         {
-    //             id: "dispPnSn",
-    //             elementType: "input",
-    //             displayLabelID: "SERIAL_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "dispPnSn",
-    //         },
-    //         {
-    //             id: "referenceDesignator",
-    //             elementType: "input",
-    //             displayLabelID: "REFERENCE_NUMBER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "referenceDesignator",
-    //         },    
-    //         {
-    //             id: "subtierSupplier",
-    //             elementType: "dropdown",
-    //             displayLabelID: "SUBTIER_SUPPLIER",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "subtierSupplier",
-    //             width:'col-xs-6 col-sm-3 col-md-3',
-    //             dropdownselection: "subtierSupplierList"
-    //         },
-    //         {
-    //             id: "detailTaskPlanReq",
-    //             elementType: "checkbox",
-    //             displayLabelID: "TASK_PLAN_REQUIRED",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "detailTaskPlanReq",
-    //         },    
-    //     ];
+        ];
+        this.generalView = [  
+            {
+                id: "letterAndLine",
+                elementType: "input",
+                displayLabelID: "LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "letterAndLine",
+            },
+            {
+                id: "letterHighest",
+                elementType: "input",
+                displayLabelID: "HIGHEST_LETTER",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "scope",
+                bindValue: "highestLine",
+            },
+            {
+                id: "loginId",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "loginid",
+            },
+            {
+                id: "ndate",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "ndate",
+            },
+            {
+                id: "lineQty",
+                elementType: "number",
+                displayLabelID: "QUANTITY",
+                isVisible: true,
+                isReadOnly: true,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "lineQty",
+                drawRedBorder: false
+            },
+            {
+                id: "physicalQty",
+                elementType: "number",
+                displayLabelID: "PHYSICAL_QUANTITY",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "physicalQty",
+                drawRedBorder: false
+            }
+        ];
 
-    //     this.standardView = [            
-    //          {
-    //             id: "dispDescription",
-    //             elementType: "attachmentbarWithTextarea",
-    //             displayLabelID: "NC_DESC",
-    //             isVisible: true,
-    //             isReadOnly: false,
-    //             isRequired: false,
-    //             dataSourceName: "ncLineItem",
-    //             bindValue: "dispDescription",
-    //             attachmentSettingsName: "dispositionAttachSettings",
-    //             attachmentSaveEventName: "saveDispositionAttachments",
-    //             ngChangeEventName: "updateDispoText", 
-    //             drawRedBorder: false
-    //         },
-    //     ];
-    // }
+        this.standardView = [            
+            //  {
+            //     id: "closureDescription",
+            //     elementType: "attachmentbarWithTextarea",
+            //     displayLabelID: "CLS_COMMENTS",
+            //     isVisible: true,
+            //     isReadOnly: false,
+            //     isRequired: false,
+            //     dataSourceName: "ncLineItem",
+            //     bindValue: "closureDescription",
+            //     attachmentSettingsName: "clsAttachSettings",
+            //     attachmentSaveEventName: "saveClsCommentsAttachments",
+            //     ngChangeEventName: "updateClsCommentsText", 
+            //     drawRedBorder: false
+            // },
+        ];
+    }
 
-    // loadNCDispositionData() {   
-    //     this.bindDataToScreen();        
-    // }
+    loadNCClosureData() {   
+        this.bindDataToScreen();        
+    }
 
-    //  /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
-    // bindDataToScreen() {
-    //     if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
-    //         this.loadSerialAssignGridWithData();
-    //     }
-    //     if(this.ncData.nclinesD && this.ncData.nclinesD.length >0 ){
-    //         this.ncLineItem = this.getNCLine(this.ncData.nclinesD[0].letterAndLine);
-    //         this.scope.currentNumber = 0;
-    //         this.scope.highestLine = this.getHighestLine();
-    //         this.scope.lineNumber = this.getHighestNCLine().lineNumber;
-    //         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-    //         this.getAllocatedBasedOnLetter();
-    //         // this.updateViews();
-    //     }
-    //     else{
-    //         this.ncLineItem ={}
-    //     }
-    //     // this.formatDate();
-    //     this.loadUILayout();
-    // }
+     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
+    bindDataToScreen() {
+        // if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
+        //     this.loadSerialAssignGridWithData();
+        // }
+        if(this.ncData.nclinesCls && this.ncData.nclinesCls.length >0 ){
+            this.ncLineItem = this.getNCLine(this.ncData.nclinesCls[0].letterAndLine);
+            this.scope.currentNumber = 0;
+            this.scope.highestLine = this.getHighestLine();
+            this.scope.lineNumber = this.getHighestNCLine().lineNumber;
+            this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+            // this.getAllocatedBasedOnLetter();
+            this.updateViews();
+        }
+        else{
+            this.ncLineItem ={}
+        }
+        // this.formatDate();
+        this.loadUILayout();
+    }
 
     // populateCodes() {
     //     this.ncLineItem.ncCauseCodes = [];
@@ -395,12 +304,12 @@ class ncClosureController extends NonconformanceController {
     //     }
     // }
 
-    // isNullOrEmpty(field){
-    //     if(field == '' || field == null || field == 0){
-    //         return true
-    //     }
-    //     return false
-    // }
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
 
     // process(){
     //     this.saveData().then(data =>{
@@ -621,15 +530,15 @@ class ncClosureController extends NonconformanceController {
     //     return index;
     // }
 
-    // getHighestLine(){
-    //     if(this.isNullOrEmpty(this.ncData.nclinesD)){
-    //         return 'A1';
-    //     }
-    //     else{
-    //         let highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length -1].letterAndLine
-    //         return highestLine;
-    //     }
-    // }
+    getHighestLine(){
+        if(this.isNullOrEmpty(this.ncData.nclinesCls)){
+            return 'A1';
+        }
+        else{
+            let highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length -1].letterAndLine
+            return highestLine;
+        }
+    }
     
     // clickPrevious() {
     //     $log.info('clickPrevious');
@@ -835,43 +744,42 @@ class ncClosureController extends NonconformanceController {
     // //     }
     // // }
 
-    // getHighestNCLine() {
-    //     if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
-    //         return this.ncData.nclinesD[this.ncData.nclinesD.length - 1];
-    //     }
-    //     return {};
-    // }
+    getHighestNCLine() {
+        if (this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0) {
+            return this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1];
+        }
+        return {};
+    }
 
     // objectIsEmpty(obj) {
     //     return Object.keys(obj).length <= 0;
     // }
 
-    // updateViews(){
-    //     $log.info('updateViews');
-    //     this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-    //     // this.formatDate();
-    //     this.populateCodes();
-    //     this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-    //     this.loadMemoTextForLetter();
-    //     this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
-    // }
+    updateViews(){
+        $log.info('updateViews');
+        this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+        // this.formatDate();
+        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+        this.loadMemoTextForLetter();
+        this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
+    }
 
-    // loadMemoTextForLetter(){
-    //     let descriptionMemoReqDto = {
-    //         moduleType: "NC",
-    //         rStatus: "A",
-    //         mtsn: this.ncLineItem.dispMtsn,
-    //         businessUnit: this.userData.businessUnit
-    //     };
-    //     if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-    //         return this.ncDispositionService.getMemoText(descriptionMemoReqDto)
-    //             .then(data => {
-    //                 this.ncLineItem.dispDescription = data.text;
-    //             });
-    //     } else {
-    //         this.ncLineItem.dispDescription = '';
-    //     }
-    // }
+    loadMemoTextForLetter(){
+        let descriptionMemoReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: this.ncLineItem.dispMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
+            return this.ncClosureService.getMemoText(descriptionMemoReqDto)
+                .then(data => {
+                    this.ncLineItem.closureDescription = data.text;
+                });
+        } else {
+            this.ncLineItem.closureDescription = '';
+        }
+    }
 
     // dateToFrmtDate(dateObj) {
     //     let date = new Date(dateObj);
@@ -879,13 +787,13 @@ class ncClosureController extends NonconformanceController {
     //     return frmtDate;
     // }
 
-    // saveDispositionAttachments(attachmentGrp) {
-    //     this.ncLineItem.attachmentGrp = attachmentGrp;
-    //     this.ncLineItem.isAttachmentRevised = 'T';
-    // }
+    saveClsCommentsAttachments(attachmentGrp) {
+        this.ncLineItem.attachmentGrp = attachmentGrp;
+        this.ncLineItem.isAttachmentRevised = 'T';
+    }
 
-    // updateDispoText() {
-    //     console.log("updateDispoText");
+    // updateClsCommentsText() {
+    //     console.log("updateClsCommentsText");
     //     this.ncLineItem.isTextRevised = 'T';
     // }
 
@@ -898,75 +806,74 @@ class ncClosureController extends NonconformanceController {
     //     }
     // }
 
-    // /**Set scrren in view only mode */
-    // setScreenViewOnly() {
-    //     this.isNcViewOnly = true;
-    //     this.dispositionAttachSettings.isViewOnly = true;
-    //     this.standardDispoAttachSettings.isViewOnly = true;
-    //     let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-    //     super.setScreenViewOnly(combinedArrayOfAllSection);  
-    // }
+    /**Set scrren in view only mode */
+    setScreenViewOnly() {
+        this.isNcViewOnly = true;
+        this.clsAttachSettings.isViewOnly = true;
+        let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);  
+    }
 
-    // // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    // loadUILayout(){
-    //     let ncType = this.ncRecord.ncType
-    //     let params = {
-    //         loginId : this.userData.loginId,
-    //         screenName : this.name,
-    //         typeCode: ncType,
-    //         businessUnit: this.userData.businessUnit
-    //     }
-    //     super.loadUILayout(params).then(result =>{
-    //         if(result && angular.isString(result.layoutObject)){
-    //             let uiLayoutObj = angular.fromJson(result.layoutObject);
-    //             if(uiLayoutObj) {
-    //                 $log.info("Loading custom layout from server");
-    //                 if(uiLayoutObj.generalView) {
-    //                     this.generalView = uiLayoutObj.generalView;
-    //                 }
-    //                 if(uiLayoutObj.standardView) {
-    //                     this.responseActionView = uiLayoutObj.responseActionView;
-    //                 }
-    //                 if(uiLayoutObj.NCDrawerView) {
-    //                     this.NCDrawerView = uiLayoutObj.NCDrawerView;
-    //                 }
-    //             } else {
-    //                 this.defaultUiFields();                
-    //             }
-    //         }
-    //         else{
-    //             this.defaultUiFields();
-    //             $log.info("using default UI Layout for screen:"+params.screenName+" type:"+ncType);
-    //             if (result && result.message) {
-    //                 $log.warn("Error from server on uiLoad: ", result.message);
-    //             }
-    //         }
-    //         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
-    //         let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-    //         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //         if(this.isNullOrEmpty(this.ncData.nclinesD)){
-    //             this.makeScreenReadOnly();
-    //             this.isFirstLoad = true;
-    //         }
-    //         if(this.ncRecord){
-    //             if(this.ncRecord.ncStatus && this.ncRecord.ncStatus == 'WD'){
-    //                 if(!this.userData.menuAccessMap.PStsDisposition349){
-    //                     this.$state.go('error', { data: "User do not have access to the screen: Disposition (WD)" }); 
-    //                 }
-    //                 else if(this.userData.menuAccessMap.PStsDisposition349.accessType == 'V'){
-    //                     this.setScreenViewOnly();
-    //                 }
-    //             }
-    //             else{
-    //                 this.setScreenViewOnly();
-    //             }
-    //         }
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let ncType = this.ncRecord.ncType
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: ncType,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if(uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.standardView) {
+                        this.responseActionView = uiLayoutObj.responseActionView;
+                    }
+                    if(uiLayoutObj.NCDrawerView) {
+                        this.NCDrawerView = uiLayoutObj.NCDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();                
+                }
+            }
+            else{
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+ncType);
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
+            let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            if(this.isNullOrEmpty(this.ncData.nclinesD)){
+                this.makeScreenReadOnly();
+                this.isFirstLoad = true;
+            }
+            if(this.ncRecord){
+                if(this.ncRecord.ncStatus && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS')){
+                    if(!this.userData.menuAccessMap.PStsClosure349){
+                        this.$state.go('error', { data: "User do not have access to the screen: Closure" }); 
+                    }
+                    else if(this.userData.menuAccessMap.PStsClosure349.accessType == 'V'){
+                        this.setScreenViewOnly();
+                    }
+                }
+                else{
+                    this.setScreenViewOnly();
+                }
+            }
             
-    //         // this.enableDisableFields();
-    //         // this.updateViews();
-    //         this.drawAsterisks();
-    //     });
-    // }
+            // this.enableDisableFields();
+            // this.updateViews();
+            // this.drawAsterisks();
+        });
+    }
 
     // // validatePartNum(){
     // //     console.log('ngblur');
@@ -1334,7 +1241,7 @@ class ncClosureController extends NonconformanceController {
 
     // // appendStandardDispo() {
     // //     this.ncLineItem.ncDesc = (this.ncLineItem.ncDesc || '') + '\n' + (this.standardDispoModalValue || '');
-    // //     this.updateDispoText();
+    // //     this.updateClsCommentsText();
 
     // //     if (this.standardDispoAttachSettings.attachmentGrp != 0) {
     // //         var copyAttachmentsDTO = {
@@ -1347,14 +1254,14 @@ class ncClosureController extends NonconformanceController {
     // //         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardDispoAttachSettings.businessUnit;
     // //         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardDispoAttachSettings.attachmentGrp;
 
-    // //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.dispositionAttachSettings.moduleType;
+    // //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.clsAttachSettings.moduleType;
     // //         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-    // //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.dispositionAttachSettings.businessUnit;
-    // //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
+    // //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.clsAttachSettings.businessUnit;
+    // //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.clsAttachSettings.attachmentGrp;
 
     // //         this.dataService.copyAttachments(copyAttachmentsDTO)
     // //             .then(result => {
-    // //                 this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result.data;
+    // //                 this.ncLineItem.attachmentGrp = this.clsAttachSettings.attachmentGrp = result.data;
     // //                 this.ncLineItem.isAttachmentRevised = 'T';
     // //             });
     // //     }

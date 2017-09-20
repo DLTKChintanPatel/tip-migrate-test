@@ -722,6 +722,9 @@ class DataService {
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
+        if(gridSetting.selectedRowKeys){
+            delete gridSetting.selectedRowKeys;            
+        }
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
@@ -756,6 +759,9 @@ class DataService {
     }
 
     updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+        if(gridSetting.selectedRowKeys){
+            delete gridSetting.selectedRowKeys;            
+        }
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
@@ -1028,6 +1034,10 @@ class DataService {
     }
 
     getSupplierType(params){
+        return this.doPut('configuration/supplierType/list', params);
+    }
+
+    getSupplierTypeList(params){
         return this.doPut('configuration/supplierType/list', params);
     }
 
@@ -1316,11 +1326,19 @@ class DataService {
     }
 
     //SupplierMaster
-    getSupplierListData(params){
-        return this.doPut('/supplierMaster/getSupplierList',params);
+    getSupplierRecovery(params){
+        return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
+
+    getSupplierSubtiers(request){
+        return this.doPut('supplierMaster/getSubtierSuppliers',request);
+    }
+    getSupplierListData(params){
+        return this.doPut('supplierMaster/getSupplierList',params);
+    }
+
     getSupplierBySiteCode(request){
-        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
     }
     //Supplier Master
     getSMList(params){
@@ -1329,6 +1347,10 @@ class DataService {
 
     getSMRecord(params){
         return this.doPut('sm/get', params);
+    }
+
+    saveSmRecord(params){
+        return this.doPut('sm/createOrUpdate', params);
     }
 
     static factory($q, $http, restService) {

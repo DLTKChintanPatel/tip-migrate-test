@@ -69,6 +69,5 @@ let supplierMaster = angular.module('app.suppliermaster', [
             });
     })
 .directive('suppliermaster', supplierMasterComponent)
-// .factory('auditProcessService', auditProcessService.factory)
 .factory('suppliermasterdomain', supplierMasterDomain.factory);
 export default supplierMaster;
