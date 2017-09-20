@@ -101,7 +101,7 @@ public class SpRIRate {
     }
     
     public BigDecimal calculate(BigDecimal percentPieces, BigDecimal percentLots) {
-        return SpRIRate.calculate(percentPieces, percentLots, this.getWeightPieces(), this.getWeightLots());
+        return this.result = SpRIRate.calculate(percentPieces, percentLots, this.getWeightPieces(), this.getWeightLots());
     }
     
 }

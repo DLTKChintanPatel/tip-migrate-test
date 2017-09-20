@@ -76,7 +76,9 @@ public class GWorkDaysDAO {
         query.setParameter("END_DATE", eDate);
         Object result = (Number)query.uniqueResult();
         long count = Long.parseLong(result.toString());
-
+        if (eDate.before(sDate)) {
+            count = -1 * count;  /* early as -ve numbver */
+        }
         return count;
     }
  

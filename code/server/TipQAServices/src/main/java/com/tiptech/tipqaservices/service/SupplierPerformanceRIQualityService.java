@@ -165,10 +165,11 @@ public class SupplierPerformanceRIQualityService {
                 || (!isNull(qualityLots.getResult()) && (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
             riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
         }
-        else if ((!spSupplierRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE))
-                && (supplierPerformanceReceivingService.isRIActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY))) {
-            riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
-        }
+        /* Only two activities possible for Quality: "Q" or "N", so no need to check Dormancy for quality */
+        //else if ((!spSupplierRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE))
+        //        && (supplierPerformanceReceivingService.isActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY))) {
+        //    riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
+       // }
         else {
             riQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
         }
@@ -206,10 +207,10 @@ public class SupplierPerformanceRIQualityService {
                     || (!isNull(qualitySiteLots.getResult()) && (qualitySiteLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {
                 riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY);
             }
-            else if ((!spSiteRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE))
-                    && (supplierPerformanceReceivingService.isRIActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY))) {
-                riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
-            }
+            //else if ((!spSiteRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE))
+            //        && (supplierPerformanceReceivingService.isActivityDormant(calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY))) {
+            //    riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
+            //}
             else {
                 riSiteQualityRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE);
             }

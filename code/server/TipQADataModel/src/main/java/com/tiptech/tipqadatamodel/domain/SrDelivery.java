@@ -11,10 +11,13 @@ import java.math.BigDecimal;
 public class SrDelivery extends BaseDelivery implements java.io.Serializable {
 
      private long srDeliveryPk;
-     private String receiverNum;
-     private long srReceiverId;
      private BigDecimal lotEarly;
      private BigDecimal lotLate;
+     private String receiverNum;
+     private long srReceiverId;
+     private BigDecimal ratingFactor;
+     private String srCategory;
+     private long srCategoryRev;
 
     public long getSrDeliveryPk() {
         return this.srDeliveryPk;
@@ -22,20 +25,6 @@ public class SrDelivery extends BaseDelivery implements java.io.Serializable {
     
     public void setSrDeliveryPk(long srDeliveryPk) {
         this.srDeliveryPk = srDeliveryPk;
-    }
-    public String getReceiverNum() {
-        return this.receiverNum;
-    }
-    
-    public void setReceiverNum(String receiverNum) {
-        this.receiverNum = receiverNum;
-    }
-    public long getSrReceiverId() {
-        return this.srReceiverId;
-    }
-    
-    public void setSrReceiverId(long srReceiverId) {
-        this.srReceiverId = srReceiverId;
     }
 
     public BigDecimal getLotEarly() {
@@ -52,6 +41,46 @@ public class SrDelivery extends BaseDelivery implements java.io.Serializable {
 
     public void setLotLate(BigDecimal lotLate) {
         this.lotLate = lotLate;
+    }
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
+    }
+
+    public long getSrReceiverId() {
+        return srReceiverId;
+    }
+
+    public void setSrReceiverId(long srReceiverId) {
+        this.srReceiverId = srReceiverId;
+    }
+
+    public BigDecimal getRatingFactor() {
+        return ratingFactor;
+    }
+
+    public void setRatingFactor(BigDecimal ratingFactor) {
+        this.ratingFactor = ratingFactor;
+    }
+
+    public String getSrCategory() {
+        return srCategory;
+    }
+
+    public void setSrCategory(String srCategory) {
+        this.srCategory = srCategory;
+    }
+
+    public long getSrCategoryRev() {
+        return srCategoryRev;
+    }
+
+    public void setSrCategoryRev(long srCategoryRev) {
+        this.srCategoryRev = srCategoryRev;
     }
 
 }
