@@ -59,7 +59,12 @@ public class SupplierListResultDTO {
     String printGroup;
     String businessUnit;
     String SrCategory;
+    String subtierType;
+    Date dateSupplierLastLoggedIn;
+    BigDecimal paymentYearToDate;
+    Long supplierMtsn;
     boolean isSupplierViewOnly;
+    String siteCode;
 
     public String getSupplier() {
         return supplier;
@@ -420,8 +425,40 @@ public class SupplierListResultDTO {
     public void setSrCategory(String SrCategory) {
         this.SrCategory = SrCategory;
     }
+ 
+    public String getSubtierType() {
+        return subtierType;
+    }
 
-    public boolean isIsSupplierViewOnly() {
+    public void setSubtierType(String SubtierType) {
+        this.subtierType = SubtierType;
+    }
+    
+    public Date getDateSupplierLastLoggedIn() {
+        return dateSupplierLastLoggedIn;
+    }
+
+    public void setDateSupplierLastLoggedIn(Date dateSupplierLastLoggedIn) {
+        this.dateSupplierLastLoggedIn = dateSupplierLastLoggedIn;
+    }
+
+    public BigDecimal getPaymentYearToDate() {
+        return paymentYearToDate;
+    }
+
+    public void setPaymentYearToDate(BigDecimal paymentYearToDate) {
+        this.paymentYearToDate = paymentYearToDate;
+    }
+
+    public Long getSupplierMtsn() {
+        return supplierMtsn;
+    }
+
+    public void setSupplierMtsn(Long supplierMtsn) {
+        this.supplierMtsn = supplierMtsn;
+    }
+    
+  public boolean isIsSupplierViewOnly() {
         return isSupplierViewOnly;
     }
 
@@ -429,6 +466,13 @@ public class SupplierListResultDTO {
         this.isSupplierViewOnly = isSupplierViewOnly;
     }
 
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
 
     
 }

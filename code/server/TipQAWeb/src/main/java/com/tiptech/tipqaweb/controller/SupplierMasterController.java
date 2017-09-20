@@ -6,6 +6,9 @@
 package com.tiptech.tipqaweb.controller;
 
 
+import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
@@ -52,14 +55,11 @@ public class SupplierMasterController {
         return response;
     }
     
-    
-            
-    
-    @RequestMapping(value = "/supplierMaster/getSupplierBySiteCode", method = RequestMethod.PUT)
-    public @ResponseBody SupplierBySiteCodeResponseDTO getSupplierBySiteCode(@RequestBody SupplierBySiteCodeRequestDTO req){
-        SupplierBySiteCodeResponseDTO response = new SupplierBySiteCodeResponseDTO();
+    @RequestMapping(value = "/supplierMaster/getSubtierSuppliers", method = RequestMethod.PUT)
+    public @ResponseBody SubtierSupplierResponseDTO getSupplierSubtiers(@RequestBody SupplierListRequestDTO req){
+        SubtierSupplierResponseDTO response = new SubtierSupplierResponseDTO();
         try {
-            response = supplierMasterService.getSupplierBySiteCode(req);
+               response = supplierMasterService.getSupplierSubtiers(req);
         } catch (Exception e){
             System.out.println(req.toString());
             logger.error(e.getMessage(),e);
@@ -68,5 +68,18 @@ public class SupplierMasterController {
         return response;
     }
     
+    @RequestMapping(value = "/sm/createOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req){
+        SmCreateOrUpdateResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdate(req);
+        } catch (Exception e) {
+            response = new SmCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
     
 }
