@@ -322,7 +322,7 @@ public class SupplierPerformanceDAO {
         }      
     }
     
-}    /* for RECEIVE or PO only */
+    /* for RECEIVE or PO only */
     public Boolean isSupplerDormant(String supplier, 
             String businessUnit, 
             String siteCode, 
