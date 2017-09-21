@@ -768,6 +768,11 @@ STANDARD_DISP_TEXT = Standard Disposition Description
 FACTORY_CODE = Factory Code
 CLS_COMMENTS = Closure Comments
 PHYSICAL_QUANTITY = Physical Quantity
+CLS_COMMENTS_REQ = Closure Comments required for Line 
+PHYSICAL_QTY_VALIDATION = Physical Qty should be greater than or equal to Line Qty for line 
+SKILL_LEVEL = Skill Level
+TASK_COMPLETE = Task Complete
+INSP_COMPLETE = Inspection Complete
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
