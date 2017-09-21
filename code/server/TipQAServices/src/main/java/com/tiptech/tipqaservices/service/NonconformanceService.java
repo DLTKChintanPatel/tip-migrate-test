@@ -1380,24 +1380,24 @@ public class NonconformanceService {
         return dtos;
     }
 
-    private String covertHTMLToRTF(String ncDescription) throws InvalidParameterException, IOException{
-
-        OutputStream os = new ByteArrayOutputStream();  
-        PD4ML pd4ml = new PD4ML();  
-        CharSequence cs12 = "</span>";
-        if(!ncDescription.contains(cs12)){
-            return ncDescription;
+    public String covertHTMLToRTF(String ncDescription) throws InvalidParameterException, IOException{
+        
+        try{
+            OutputStream os = new ByteArrayOutputStream();  
+            PD4ML pd4ml = new PD4ML();  
+            logger.debug("Input HTML or RTF TEXT: " + ncDescription);
+            // Force generate RTF instead of PDF  
+            pd4ml.outputFormat(PD4Constants.RTF);
+            byte[] bytes = ncDescription.getBytes(StandardCharsets.UTF_8);
+            ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
+            InputStreamReader isr = new InputStreamReader(bais);
+            pd4ml.render(isr, os);
+            ncDescription = os.toString();
+            logger.debug("Converted RTF TEXT: " + ncDescription);
+        }catch(Exception e){
+            logger.error("Unexcepted exception while attempting to convert HTML to RTF for input text :"+ncDescription +"\n"+e.getMessage(), e);
         }
-        // Force generate RTF instead of PDF  
-        pd4ml.outputFormat(PD4Constants.RTF);  
-        byte[] bytes = ncDescription.getBytes(StandardCharsets.UTF_8);
-        ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
-        InputStreamReader isr = new InputStreamReader(bais);
-        pd4ml.render(isr, os);
-        System.out.println("Converted RTF TEXT: "+os.toString()); 
-        if(os != null){
-            return os.toString();
-        }
+        
         return ncDescription;
     }
     
@@ -2091,4 +2091,5 @@ public class NonconformanceService {
             }
         }
     }
+    
 }
