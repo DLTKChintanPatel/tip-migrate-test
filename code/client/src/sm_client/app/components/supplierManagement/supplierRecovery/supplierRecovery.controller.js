@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SupplierRecoveryController extends SupplierManagementController{
     constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $location) {
@@ -19,11 +20,13 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.docTypes = ""      
         this.sqmData = [];
         this.lineRemarks = "";
-        this.gridContainer = 'gridContainer';
+        this.gridContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
+        this.supplierRecoveryListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
         this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;   
         this.delimiter = this.supplierRecoveryService.getDelimiter();       
 
+        //If user open screen from supplier master then hide header and query fields
         if(this.currentState === "app.suppliermaster.smsupplierrecovery"){
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
@@ -39,13 +42,19 @@ class SupplierRecoveryController extends SupplierManagementController{
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e); 
+            this.gridInstance = e.component;
             e.component.selectRowsByIndexes(0);        
         }
-
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.getItemSpecificRemarks(e.selectedRowsData[0].itemMtsn);
+            if(e.selectedRowsData.length){
+                this.currentIndex = this.sqmData.indexOf(e.selectedRowsData[0]);
+                this.getItemSpecificRemarks(e.selectedRowsData[0].itemMtsn);
+            }
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierRecoveryListGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierRecoveryListGenericName, this.gridConfigList, this.vari[0]);
+
         return gridConfig;   
     }
 
@@ -128,6 +137,38 @@ class SupplierRecoveryController extends SupplierManagementController{
                 "referenceDocumentList": [],
                 "docTypeLIst" : []
         } 
+    }
+
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.currentIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
+    }
+    
+    clickNext() {
+        $log.info('clickNext');
+        if (this.currentIndex < 0 || this.currentIndex >= (this.sqmData.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
+    }
+    
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.currentIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(0);     
+    }
+
+    clickLast() {
+        $log.info('clickLast');
+        if (this.currentIndex < 0 || this.currentIndex == (this.sqmData.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.sqmData.length-1);     
     }
     
 }

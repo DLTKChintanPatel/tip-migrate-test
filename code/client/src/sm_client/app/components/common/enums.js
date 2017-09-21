@@ -16,6 +16,10 @@ class Enums {
         this.AUDIT_PART_GROUP_GRID_GENERIC_NAME = 'auditpartgrouplist';
         this.AUDIT_PART_NUMBER_GRID_CONTAINER = 'gridContainer4';
         this.AUDIT_PART_NUMBER_GRID_GENERIC_NAME = 'auditpartnumberlist';
+
+        /**Supplier Master */
+        this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer'
+        this.SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery'
     }
 }
 

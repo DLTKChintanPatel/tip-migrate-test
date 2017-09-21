@@ -10,6 +10,22 @@
     </div>
 </div>
 <div class="white-bk">
+    <div class="row">
+        <div class="col-sm-7">
+            <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <span class="glyphicon glyphicon-step-backward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <span class="glyphicon glyphicon-backward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.clickNext()">
+                <span class="glyphicon glyphicon-forward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.clickLast()">
+                <span class="glyphicon glyphicon-step-forward "></span>
+            </button>
+        </div>
+    </div>
     <a ng-hide="vm.isFromSupplierMaster" class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="row header-menu collapse">
         <div class="col-sm-12">
@@ -43,18 +59,31 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.sqmData" gridcanedit="vm.gridcanedit"></tipgrid>
+            <tipgrid 
+                gridcontainer="vm.gridContainer" 
+                gridconfig="vm.gridConfig" 
+                results="vm.sqmData" 
+                gridcanedit="vm.gridcanedit"
+                stategenericname= "vm.supplierRecoveryListGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+                lang= "vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope= "vm">
+            </tipgrid>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-12">
-                {{vm.vari[0].ITEM_SPECIFIC_REMARKS}}
+    <div>
+        <div class="row">
+            <div class="col-sm-12">
+                    {{vm.vari[0].ITEM_SPECIFIC_REMARKS}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <textarea class="form-control" rows="6" ng-model="vm.lineRemarks" readonly></textarea>
+            </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-12">
-            <textarea class="form-control" rows="6" ng-model="vm.lineRemarks" readonly></textarea>
-        </div>
-    </div>
-    <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 </div>
