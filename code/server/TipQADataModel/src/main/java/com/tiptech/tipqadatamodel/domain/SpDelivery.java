@@ -72,9 +72,9 @@ public class SpDelivery {
         return resultOnTime;
     }
 
-    public void setResultOnTime(BigDecimal resultOnTime) {
-        this.resultOnTime = resultOnTime;
-    }
+//    public void setResultOnTime(BigDecimal resultOnTime) {
+//        this.resultOnTime = resultOnTime;
+//    }
 
     /* formula: result = ((qtyEarlyOrLate /qtyTotal) * 100); */
     public static BigDecimal calculateEarlyOrLate(BigDecimal qtyTotal, BigDecimal qtyEarlyOrLate) {
