@@ -99,7 +99,7 @@
         </div>
     </div>
     <div class="row" id='Midlde_Secion_with_MRP_STATUS'>
-        <div class="row">
+        <div class="col-sm-12">
             <div class="col-sm-2">
                 <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             </div>
@@ -107,7 +107,7 @@
                 <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier">
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12">
             <div class="col-sm-2">
                 <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
             </div>
@@ -115,7 +115,7 @@
                 <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList" ></select>
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12">
             <div class="col-sm-2">
                 <label for="destGroup">{{vm.vari[0].DESTINATION_GROUP}}</label>
             </div>
@@ -123,7 +123,7 @@
                 <input type="text" class="form-control input-sm" id="destGroup" placeholder="" ng-model="vm.destGroup">
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12">
             <div class="col-sm-2">
                 <label for="mrpStatus">{{vm.vari[0].SM_MRP_STATUS}}</label>
             </div>
@@ -131,7 +131,7 @@
                 <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList" ></select>
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12">
             <div class="col-sm-2">
                 <label for="srCategory">{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
@@ -141,12 +141,12 @@
         </div>
     </div>
     <div class="row" id='Quality_Delivery_Overall_FILTERS'>
-        <div class="row  text-center">
+        <div class="col-sm-12  text-center">
             <div class="col-sm-12">
                 {{vm.vari[0].END_YEAR_MONTH_PER_THESH}}
             </div>
         </div>
-        <div class="row text-center">
+        <div class="col-sm-12 text-center">
             <div class="col-sm-4">
                 {{vm.vari[0].QUALITY}}
             </div>
@@ -157,7 +157,7 @@
                 {{vm.vari[0].OVERALL}}
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
                 <label for="qualOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
@@ -177,7 +177,7 @@
                 <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth">
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12" style="white-space:nowrap"> 
             <div class="col-sm-1">
                 <label for="qualThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
@@ -197,7 +197,7 @@
                 <input type="text" class="form-control input-sm" id="overallThreeMonth" placeholder="" ng-model="vm.overallThreeMonth">
             </div>
         </div>
-        <div class="row">
+        <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
                 <label for="qualSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
@@ -217,7 +217,7 @@
                 <input type="text" class="form-control input-sm" id="overallSixMonth" placeholder="" ng-model="vm.overallSixMonth">
             </div>
         </div>
-        <div class="row" style="white-space:nowrap">
+        <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
                 <label for="qualTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
