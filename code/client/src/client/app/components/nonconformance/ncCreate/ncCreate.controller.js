@@ -1110,7 +1110,9 @@ class NcCreateController extends NonConformanceController {
     }
     //JPC 3/7/16 ID#31955  Append standard disp text and attachments to the NC
     appendStandardDispModalValue() {
-        this.ncLineItem.description = (this.ncLineItem.description ? this.ncLineItem.description : '') + '\n' + (this.standardDispModalValue ? this.standardDispModalValue : '');
+        this.ncLineItem.description = (this.ncLineItem.description ? this.ncLineItem.description : ''); 
+        let stdDispTxt = (this.standardDispModalValue ? this.standardDispModalValue : '');
+        this.ncLineItem.description = (this.ncLineItem.description + '\n' + stdDispTxt);
         // if(this.isRowUpdated === false){
         //     this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
         // };
@@ -1280,21 +1282,19 @@ class NcCreateController extends NonConformanceController {
         }, 250);
     }
 
-    removeHeadAndBodyTagsFromHTML(ncData){
-        for(let i = 0; i<ncData.ncline.length;i++){
-            let htmlText = ncData.ncline[i].description;
-            let wrapped = $("<div>" + htmlText + "</div>");
+    removeHeadAndBodyTagsFromHTML(ncData) {
+        let noOfNCLines = ncData.ncline.length;
+        $log.info('About to remove HTML tags from NCData with nc lines :' + noOfNCLines);
+        for(let i = 0; i<noOfNCLines;i++){
+            let htmlText = ncData.ncline[i].description;
+            $log.info('Original text :' +htmlText);
+            let wrapped = $("<div>" + htmlText + "</div>");
             wrapped.find("meta").remove();
             wrapped.find("title").remove();
-            ncData.ncline[i].description = wrapped.html();
-            // let reg = /\<body[^>]*\>([^]*)\<\/body/m;
-            // let coreHTML = htmlText.match( reg );
-            // if(coreHTML){
-            //     ncData.ncline[i].description = coreHTML[1];
-            // }else{
-            //     ncData.ncline[i].description = htmlText;
-            // }
+            ncData.ncline[i].description = wrapped.html();
+            $log.info('Modified text with Head and Body removed :' +ncData.ncline[i].description);
         }
+        $log.info('Done removing HTML tags from NCData with nc lines');
     }
 }
 
