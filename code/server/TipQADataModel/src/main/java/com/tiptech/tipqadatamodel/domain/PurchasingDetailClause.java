@@ -1,0 +1,86 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import java.math.BigDecimal;
+import static java.util.Objects.isNull;
+
+/**
+ *
+ * @author mwi
+ */
+public class PurchasingDetailClause {
+    private String businessUnit;
+    private String clauseCode;
+    private String origBusinessUnit;
+    private String clauseDesc;
+    private long clauseMtsn;
+    private long attachmentGrp;
+    
+    public PurchasingDetailClause(Object[] queryResult) {
+        this.businessUnit = (String)queryResult[0];
+        this.clauseCode = (String)queryResult[1];
+        this.origBusinessUnit = (String)queryResult[2];
+        this.clauseDesc = (String)queryResult[3];
+        if (!isNull(queryResult[4])) {
+            long mtsn = ((BigDecimal)queryResult[4]).longValue();
+            this.clauseMtsn = mtsn;
+        }
+        if (!isNull(queryResult[5])) {
+            long aGrp = ((BigDecimal)queryResult[5]).longValue();
+            this.attachmentGrp = aGrp;
+        }
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getClauseCode() {
+        return clauseCode;
+    }
+
+    public void setClauseCode(String clauseCode) {
+        this.clauseCode = clauseCode;
+    }
+
+    public String getOrigBusinessUnit() {
+        return origBusinessUnit;
+    }
+
+    public void setOrigBusinessUnit(String origBusinessUnit) {
+        this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public String getClauseDesc() {
+        return clauseDesc;
+    }
+
+    public void setClauseDesc(String clauseDesc) {
+        this.clauseDesc = clauseDesc;
+    }
+
+    public long getClauseMtsn() {
+        return clauseMtsn;
+    }
+
+    public void setClauseMtsn(long clauseMtsn) {
+        this.clauseMtsn = clauseMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+        
+}
