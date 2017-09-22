@@ -1176,3 +1176,6 @@ TASK_ID = Task Id
 QUANTITY_ORDERED = Quantity Ordered
 QUANTITY_DELIVERED = Quantity Delivered
 QUANTITY_CANCELED = Quantity Canceled
+PURCHASE_ORDER_HEADER_NOTES = Purchase Order Header Notes
+PURCHASE_ORDER_LINE_NOTES = Purchase Order Line Notes
+ACTIVE_STATUS = Active Status
