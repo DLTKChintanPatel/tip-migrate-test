@@ -26,7 +26,16 @@ public class SiInitiateRequestDTO {
     private String beginningSn;
     private String endingSn;
     private String[] serials;
+    private Integer lotQty;
 
+    public Integer getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(Integer lotQty) {
+        this.lotQty = lotQty;
+    }
+    
     public String[] getSerials() {
         return serials;
     }

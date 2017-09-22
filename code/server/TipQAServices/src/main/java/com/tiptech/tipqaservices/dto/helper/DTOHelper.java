@@ -1,7 +1,9 @@
 package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import java.math.BigDecimal;
 
 public class DTOHelper {
@@ -37,4 +39,32 @@ public class DTOHelper {
         ipResult.setSkillLevel(inspectionCriteriaDTO.getSkillLevel());
         return ipResult;
     }
+    
+    
+      // this is used to work-around a BeanUtils bug.
+    public static RiResult riCriteriaToRiResult(RiResult riResult, SourceInspectionCriteriaDTO riCriteria) {
+        riCriteria.setAql(riCriteria.getAql() == null? BigDecimal.ZERO : riCriteria.getAql());
+        riResult.setAql(riCriteria.getAql());
+        riResult.setBusinessUnit(riCriteria.getBusinessUnit());
+        riResult.setOriginatingBusinessUnit(riCriteria.getBusinessUnit());
+        riResult.setCritCode(riCriteria.getCritCode());
+        riResult.setCritRev(riCriteria.getCritRev());
+        riResult.setCritSn(riCriteria.getCritSn());
+        riResult.setPlanCode(riCriteria.getPlanCode());
+        riResult.setPercentQty(riCriteria.getPercentQty());
+        riResult.setSampleSize(new BigDecimal(riCriteria.getSampleSize()));
+        riResult.setSkillLevel(riCriteria.getSkillLevel());
+        riResult.setCritType("S");//TODO need to update temorary 
+        return riResult;
+    }
+
+//     public <T> T getPwadmin(List securityGroupList, String businessUnit, Class<T> classType) throws Exception{
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(classType);
+//        cr.add(Restrictions.in("securityGroup", securityGroupList));
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        List<T> pwAdminObjList = (List<T>) cr.list();
+//        T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
+//        return consolidatedAdmin;        
+//    }
 }

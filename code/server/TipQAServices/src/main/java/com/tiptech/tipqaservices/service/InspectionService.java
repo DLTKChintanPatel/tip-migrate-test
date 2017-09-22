@@ -3,10 +3,14 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -135,7 +139,22 @@ public class InspectionService {
     private ToolUsageService toolUsageService;
     
     @Autowired
-    private ContractDAO contractDAO;    
+    private ContractDAO contractDAO;
+
+    @Autowired
+    EmailService emailService;
+    
+    @Autowired
+    CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    RiPoLineItemClauseDAO riPoLineItemClauseDAO;
+    
+    @Autowired
+    SrPnCertDAO srPnCertDAO;
+    
+    @Autowired
+    GVendorSurveyDAO gVendorSurveyDAO;
 
     final static Logger logger = LogManager.getLogger(InspectionService.class);
 
@@ -774,7 +793,7 @@ public class InspectionService {
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
             IpType ipType) throws Exception {
-
+        
         List<InspectionCriteriaDTO> criteriaDTOList = new ArrayList();
 
         IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
@@ -1203,14 +1222,14 @@ public class InspectionService {
         List<InspectionCriteriaDTO> cleanList = new ArrayList(criteriaMap.values());
         return cleanList;
     }
-
+    
     private List<InspectionCriteriaDTO> sortCriteria(List<InspectionCriteriaDTO> criteriaList) {
         if (criteriaList != null) {
             Collections.sort(criteriaList, new CriteriaComparator());
         }
         return criteriaList;
     }
-
+   
     public MemoResponseDTO getMemoText(InspectionMemoRequestDTO inspectionMemoRequestDTO) {
         IpCriteriaIntfc ipCriteria = null;
         IpCommCritIntfc ipCommCrit = null;
