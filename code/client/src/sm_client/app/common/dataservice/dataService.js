@@ -1345,8 +1345,17 @@ class DataService {
         return this.doPut('sm/list', params);
     }
 
+    
     getSMRecord(params){
         return this.doPut('sm/get', params);
+    }
+
+    getPurchasingDetailList(params){
+        return this.doPut('SupplierManagement/getPurchasingDetailList', params);
+    }
+
+    getPurchasingDetail(params){
+        return this.doPut('SupplierManagement/getPurchasingDetail', params);
     }
 
     saveSmRecord(params){

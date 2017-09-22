@@ -11,7 +11,7 @@ class ReceiptsController extends PurchasingDetailController{
         this.receiptsService = receiptsService;   
         this.vari = this.dataService.returnLanguage();    
                 
-        $log.info('receiptsService', receiptsService); 
+        this.receiptsList = this.receiptsService.currentPOLine.receipts;
 
         this.gridContainer = 'gridContainer';
         this.gridConfig = this.listGridConfig();

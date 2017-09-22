@@ -12,23 +12,12 @@ class PurchasingDetailController extends SupplierManagementController{
         this.purchasingDetailService = purchasingDetailService;   
         this.vari = this.dataService.returnLanguage();  
         
-
+        this.purchaseData = this.purchasingDetailService.purchaseData;
+        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
                           
-    }
-
-    getParamBase(){
-        let userData = this.dataService.getUser().getUserData();
-        return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "supplierList" : [],
-                "caNumberList" : [],
-                "refNumberList": [],
-                "docTypeLIst" : []
-        } 
     }
     
 }
