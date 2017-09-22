@@ -37,6 +37,7 @@ class sourceResultsService {
                 caption: lang.VARIABLE_ACTUAL
             }, 
             {   
+                allowEditing: true,
                 alignment: 'center',
                 dataField: 'pfCode',
                 caption: lang.PASS_FAIL,

@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
     constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
@@ -11,6 +12,10 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridInstance = null;
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
+        this.smListGridContainer = 'smListGridContainer';
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
+        this.smListGridConfig = this.getListGridConfig();
+        this.caListgridCanEdit = this.gridCanEdit;
 
         //
         this.vari = this.dataService.returnLanguage();        
@@ -20,8 +25,7 @@ class SupplierQueryController extends SupplierMasterController {
         });       
         //
         this.fromState = $stateParams.fromState;
-        this.suppliermasterdomain = suppliermasterdomain;
-        this.query = "AND 1";
+        this.domain = suppliermasterdomain;
         this.parent = SupplierMasterController;
         this.fromState = $stateParams.fromState;
         this.location =  $location;
@@ -48,9 +52,162 @@ class SupplierQueryController extends SupplierMasterController {
         this.initUISortingOptions();
         this.populateCodes();
         this.bindDataToScreen();        
-            
+
+
+        this.loadSupplierList(this.domain.getQuery()); 
     }
 
+    getListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': false, 
+            'editing.allowAdding': false, 
+        }
+        
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['scrolling'] = true;
+        
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.smListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.smRowData = e.component.getSelectedRowsData(0)[0];
+                if(this.smRowData){
+                    this.domain.setSmRecord(this.smRowData);
+                    super.setHeaderInfo(this.smRowData);
+                }
+            }         
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);  
+            //Unlock ca record unselected row
+            if(e.currentDeselectedRowKeys.length > 0){
+                super.unlockCa(e.currentDeselectedRowKeys[0].casn);                  
+            }       
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.smRowData = e.data;
+            if(this.smRowData){
+                this.domain.setSmRecord(this.smRowData);
+                this.navigateToGeneralTab(this.smRowData);
+            }
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);            
+        }
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);            
+        }
+        return gridConfig;   
+    }
+
+    getCaTypeListGrid() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.caListService.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.caTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }         
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        return gridConfig;
+    }
+
+     loadSMListGrid() {
+        this.smListGridData = this.supplierQueryService.getSupplierListData(this.domain.getQuery())
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.smListGridData = data.slResultDTO;
+                   // this.caPwadmin = data.caPwadmin;
+                   // this.domain.setCaPwadmin(this.caPwadmin);
+                    // this.domain.setCAList(this.smListGridData);
+                }
+            });
+            this.domain.setDomainData(this.smListGridData);
+    }
+
+    //**Get all the data to process CA and store into domain for use in another tabs*/
+    getSM(rowData){
+        return this.supplierQueryService.getSmData(rowData); 
+    }
+
+    createCA(){
+        //Clear domain data
+        this.caTypeListGridConfig = this.getCaTypeListGrid();
+        this.caListService.getCaTypeList()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.caTypeListGridData = data.caTypes;
+                    // this.domain.setCAList(this.caListGridData);
+                }
+            });
+        angular.element('#CaTypeSelect').modal('show');
+        // this.domain.setDomainData([]);
+        // this.navigateToIdentificationTab();  
+    };
+
+    navigateToGeneralTab(smRecord) {
+        super.setHeaderInfo(smRecord);
+        this.navigateToGeneral(smRecord);
+    }
+
+    caTypeSelectOKClick() {
+        $log.info('Submit CA type');
+        let newCaRecord = {
+            revision: 1,
+            caStatus: 'NA',
+            whoModified: 'NA',
+            dateModified: 'NA',
+            caWhoResp: this.userData.loginId,
+            caSupplier: this.userData.restrictSupplier,
+            siteCode: this.userData.restrictSupplierSite,
+            businessUnit: this.businessUnit,
+            modLinkFrom: '',
+            canumber: 'CA-NEW'
+        }
+        super.setHeaderInfo(newCaRecord);
+        let dataGrid = getGridInstance(this.caTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        angular.element('#CaTypeSelect').modal('hide');
+        if(selectedRows.length > 0){
+            let caType = selectedRows[0];
+            this.domain.clear();
+            this.domain.setCaType(caType);
+
+            this.navigateToIdentification();
+        }
+    }
         initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
@@ -148,66 +305,17 @@ class SupplierQueryController extends SupplierMasterController {
     }  
     activate() {
         super.activate();
-        this.getGrid()
+        this.loadSMListGrid();
         this.populateCodes();
     }
 
-    getGrid(){
-        let request = {
-            businessUnit: this.userData.businessUnit
-        }
-        this.supplierQueryService.getSupplierBySiteCode(request)
-        .then(data => {
-            this.setGrid(data);
-        });
-
-    }
-
-    setGrid(data){
-
-               
-        this.gridConfig = new GridController().getGridDefaultConfig();
-        
-
-        if(data.getSupplierBySiteCode == "T"){
-            this.gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0]);
-        }
-        else{
-            this.gridConfig['columns'] = this.supplierQueryService.getSupplierQueryGridColumnsF(this.vari[0]);
-        }
-        
-         this.gridConfig['columnResizingMode'] = 'widget';
-
-         this.gridConfig['bindingOptions'] =  {
-             dataSource: 'vm.results',
-             'editing.allowDeleting': 'vm.gridcanedit', 
-             'editing.allowAdding': 'vm.gridcanedit', 
-         }
-        this.gridConfig['columnAutoWidth'] = true;
-        this.gridConfig['wordWrapEnabled'] = true;
-        //this.gridConfig['scrolling'] = true;
-        this.gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
-
-    }
-
     applyQuery(){
-         if(this.validateQueryBuilderRequiredFields())
-            this.loadSupplierList();
-     }
-
-    getSupplierListData(){
-        let userData = this.dataService.getUser().getUserData();
-        let query = this.queryBuilder();
-
-        let request = {
-            "businessUnit": userData.businessUnit,
-            "queryRequirements": query
-
+         if(this.validateQueryBuilderRequiredFields()){
+            let query = this.queryBuilder();
+            this.loadSupplierList(query);        
         }
-        return this.dataService.getSupplierListData(request).then(result => result.data);
-    }
+            
+     }
 
    getSRCategoryList(){
         let userData = this.dataService.getUser().getUserData();
@@ -218,21 +326,30 @@ class SupplierQueryController extends SupplierMasterController {
         return this.dataService.getSupplierList(listRequest).then(result => result.data);
     }
 
-
-    loadSupplierList() {
-        this.supplierQueryGridData = this.getSupplierListData()
+    loadSupplierList(query) {
+       
+        this.smListGridData = this.supplierQueryService.getSupplierListData(query)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }
-                this.supplierQueryGridData = data.supplierListResponseDTO;
-                if(this.supplierQueryGridData){
-                    this.domain.setSupplierList(this.supplierQueryGridData);
+                this.smListGridData = data.supplierListResponseDTO;
+                if(this.smListGridData){
+                    for(var i=0; i < this.smListGridData.length; i++){
+                        this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
+                        // this.smListGridData[i].appliesToFRACAS = (this.smListGridData[i].appliesToFRACAS == 'F'? true : false);
+                        // this.smListGridData[i].supplierLimitedToToolManufacturing = (this.smListGridData[i].supplierLimitedToToolManufacturing == 'F'? true : false);
+                        // this.smListGridData[i].srCategory = 'F';
+                        // this.smListGridData[i].supplierType = 'F';
+                    }
+                    this.domain.setSupplierList(this.smListGridData);
                 }
-                $log.info('RESULTS: ', this.supplierQueryGridData);
+                $log.info('RESULTS: ', this.smListGridData);
             });
-
+            
+        this.domain.setDomainData(this.smListGridData); 
+        this.domain.setQuery(query);   
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
@@ -275,17 +392,17 @@ class SupplierQueryController extends SupplierMasterController {
     defaultUiFields() {
         this.adminDrawerView = [
             {
-                id: "smSupplierName",
+                id: "supplierName",
                 elementType: "input",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smDataLabels",
-                bindValue: "smSupplierName"
+                bindValue: "supplierName"
             },
             {
-                id: "smSupplierType",
+                id: "supplierType",
                 elementType: "input",
                 isVisible: true,
                 isReadOnly: true,
@@ -305,14 +422,14 @@ class SupplierQueryController extends SupplierMasterController {
                 bindValue: "smSRCategory"
             },
             {
-                id: "smParentSupplier",
+                id: "parentSupplierID",
                 elementType: "input",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smDataLabels",
-                bindValue: "smParentSupplier"
+                bindValue: "parentSupplierID"
             },
             {
                 id: "smSubtierSupplier",
@@ -517,7 +634,7 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name:'Parent Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name:'Sub-tier Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name:'Supplier Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
         
     this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Commodity Code', group: "- Relation Information -",column: 'G_COMM_CODE.COMM_REF_NUM'});
@@ -529,6 +646,8 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name:'DUNS Number', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name:'Cage Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name:'SITE Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.SITE_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name:'Host Id', group: "- Supplier Information -",column: 'G_VENDOR_SITES.HOST_SITE_ID'});
 
     this.smDataLabels.smSupplierName = "Supplier Name";
     this.smDataLabels.smSupplierType = "Supplier Type";
@@ -549,6 +668,8 @@ populateCodes() {
     this.smDataLabels.smDUNSNumber = "DUNS Number";
     this.smDataLabels.smCageCode = "Cage Code";
     this.smDataLabels.smBusinessUnit = "Business Unit";
+    this.smDataLabels.smSiteCode = "Site Code";
+    this.smDataLabels.smHostId = "Host Id";
 
     this.smFilterOperationsLineItem.filterOperationsTextList = [];
     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col not like 'snip%'"});
@@ -614,7 +735,7 @@ onOperationChange(bindValue,id) {
 
 onColumnChange(bindValue,id) {
         
-        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16];
+        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18];
         var numeric = [];
         var dates = [];
         var mrpStatus = [7];
@@ -658,7 +779,6 @@ onColumnChange(bindValue,id) {
         
         
     }
-
 
 deleteRow(id) {
         var index = -1;
@@ -874,7 +994,6 @@ validateQueryBuilderRequiredFields() {
                 }
             }
         }
-        
     
         if(!isValid){
             this.drawRedBorders();
@@ -884,11 +1003,8 @@ validateQueryBuilderRequiredFields() {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
         }
-
-        return isValid;
-    
+        return isValid;    
 }
-
 
 parametizeString(str0,str1,str2){
     //$log.info(string_parameterize("tableName.columnName","(col is null or col = '')"));
@@ -899,8 +1015,6 @@ parametizeString(str0,str1,str2){
 drawAsterisks() {
             ;
     }
-
-
 }
 
 export default SupplierQueryController;

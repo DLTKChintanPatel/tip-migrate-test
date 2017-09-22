@@ -6,12 +6,16 @@ class smGeneralService {
         this.dataService = dataService;
     }
 
-    saveSmGeneral(smIdntificationData) {
-        return this.dataService.saveSmGeneral(smIdntificationData).then(result => result.data);
+    saveSmGeneral(smRecord) {
+        return this.dataService.saveSmRecord(smRecord).then(result => result.data);
     }
 
-    validatePO(params) {
-        return this.dataService.validatePO(params).then(result => result.data);
+    saveCaRecord(caRecord) {
+        return this.dataService.saveCaIdentification(caRecord).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
     }
 
     static factory(dataService) {
