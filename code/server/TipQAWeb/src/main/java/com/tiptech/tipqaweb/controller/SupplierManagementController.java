@@ -5,10 +5,16 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
+import com.tiptech.tipqaservices.service.BidCalculatorService;
+import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +38,12 @@ public class SupplierManagementController {
     @Autowired
     PurchasingDetailService purchasingDetailService;
     
+    @Autowired
+    BidCalculatorService bidCalculatorService;
+    
+    @Autowired
+    ItemMasterService itemMasterService;
+    
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailList", method = RequestMethod.PUT)
     public @ResponseBody List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req){
         try {
@@ -52,6 +64,30 @@ public class SupplierManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/getSupplierData", method = RequestMethod.PUT)
+    public @ResponseBody BidCalculatorResponseDTO getSupplierData(@RequestBody BidCalculatorRequestDTO req){
+        try {
+            return bidCalculatorService.getSupplierData(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            BidCalculatorResponseDTO response = new BidCalculatorResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/getPartInfo", method = RequestMethod.PUT)
+    public @ResponseBody GItemMasterPartInfoResponseDTO getPartInfo(@RequestBody GItemMasterPartInfoRequestDTO req){
+        try {
+            return itemMasterService.getPartInfo(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            GItemMasterPartInfoResponseDTO response = new GItemMasterPartInfoResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
