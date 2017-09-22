@@ -6,6 +6,27 @@ class sourceIdentificationService {
         this.dataService = dataService;
     }
 
+    getInitiatedCritData(params){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "risn": params.risn,
+            "supplier": userData.restrictSupplier,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "whoModified":userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            "partRevision": params.partRevision,
+            "manufacturer":params.manufacturer,
+            "inspStatus": params.inspStatus,
+            "serials":  ["AK2001","AK2002"] //TODO Need to update
+            
+        }
+        return this.dataService.getInitiatedCritData(request).then(result => result.data);
+        
+    }
+
     
 
       static factory(dataService) {

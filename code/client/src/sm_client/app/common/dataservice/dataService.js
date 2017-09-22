@@ -1253,10 +1253,14 @@ class DataService {
          return this.doPut('si/createBegin', params);
     }
 
-	getSiInitData(params){
-         return this.doPut('si/initiation', params);
+	getSiIdentiData(params){
+         return this.doPut('si/getSiIdentification', params);
     }
 
+    getInitiatedCritData(params){
+        return this.doPut('si/criteriaInitiate', params);
+    }
+    
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
     }

@@ -60,23 +60,24 @@ class sourceListService {
         return this.dataService.setSICreate(request).then(result => result.data);
     }
 
-    getSiData(params){
+    getSiIdentificationData(params){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "risn": params.risn,
             "supplier": userData.restrictSupplier,
             "businessUnit": userData.businessUnit,
-            "whoModified":userData.loginId,
-            "poNumber": params.poNumber,
-            "poLine": params.lineNumber,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            //"whoModified":userData.loginId,
+           // "poNumber": params.poNumber,
+           // "poLine": params.lineNumber,
             "partNumber": params.partNumber,
-            "partRevision": params.partRevision,
-            "manufacturer":params.manufacturer,
-            "inspStatus": params.inspStatus,
-            "serials":  ["AK2001","AK2002"] //TODO Need to update
+            //"partRevision": params.partRevision,
+           // "manufacturer":params.manufacturer,
+           // "inspStatus": params.inspStatus,
+            //"serials":  ["AK2001","AK2002"] //TODO Need to update
             
         }
-        return this.dataService.getSiInitData(request).then(result => result.data);
+        return this.dataService.getSiIdentiData(request).then(result => result.data);
         
     }
 
