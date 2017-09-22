@@ -8,6 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 // import auditProcessService from './auditProcess.svc';
+import supplierMasterComponent from './supplierMaster.component';
 import supplierQuery from './supplierQuery/supplierQuery';
 import supplierMasterDomain from './supplierMaster.domain';
 import smList from './smList/smList';
