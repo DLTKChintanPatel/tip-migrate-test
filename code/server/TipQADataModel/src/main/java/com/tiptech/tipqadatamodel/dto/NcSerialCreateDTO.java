@@ -18,6 +18,7 @@ public class NcSerialCreateDTO {
     private long ncTransactSn;
     private BigDecimal quantity;
     private String serialNumber;
+    private long lineNumber;
 
     public long getNcsn() {
         return ncsn;
@@ -66,4 +67,14 @@ public class NcSerialCreateDTO {
     public void setSerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
     }
+
+    public long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(long lineNumber) {
+        this.lineNumber = lineNumber;
+    }
+    
+    
 }

@@ -112,7 +112,7 @@ public class SupplierPerformanceCaDAO {
                     sqlCommon.append(" AND (C.CA_PN = :PART_NUMBER) ");
                 }
                 else {
-                    sqlCommon.append(" AND (CA.CA_PN IS NOT NULL) ");
+                    sqlCommon.append(" AND (C.CA_PN IS NOT NULL) ");
                 }
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (request.getSrCategoryPartNumber().equals("<ALL>"))) {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_PN) ");

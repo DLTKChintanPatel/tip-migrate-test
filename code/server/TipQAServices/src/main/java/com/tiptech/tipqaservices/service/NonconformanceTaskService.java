@@ -150,7 +150,7 @@ public class NonconformanceTaskService {
             }else{
                 NcTaskPlan ncTaskPlanOrig = ncTaskPlansFromDb.get(ncTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlan);
-                String[] excludedProperties = {"ncTaskPlanPk", "nextEscDate", "dateModified", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
+                String[] excludedProperties = {"ncTaskPlanPk", "nextEscDate", "dateModified", "dateCompleted", "dateInspected", "dateActionDue","isResultTextRevised", "dateExtended","isTaskPlanTextRevised", "revision"};
                 updateTaskPlan(ncTaskPlanDTO, ncTaskPlanOrig, request, response);
                 this.updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);

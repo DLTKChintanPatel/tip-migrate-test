@@ -1,0 +1,72 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import java.math.BigDecimal;
+
+/**
+ *
+ * @author mob
+ */
+public class BaseDelivery implements java.io.Serializable {
+    
+     private String businessUnit;
+     private BigDecimal daysEarly;
+     private BigDecimal daysLate;
+     private BigDecimal qtyEarly;
+     private BigDecimal qtyLate;
+     private String siteCode;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public BigDecimal getDaysEarly() {
+        return daysEarly;
+    }
+
+    public void setDaysEarly(BigDecimal daysEarly) {
+        this.daysEarly = daysEarly;
+    }
+
+    public BigDecimal getDaysLate() {
+        return daysLate;
+    }
+
+    public void setDaysLate(BigDecimal daysLate) {
+        this.daysLate = daysLate;
+    }
+
+    public BigDecimal getQtyEarly() {
+        return qtyEarly;
+    }
+
+    public void setQtyEarly(BigDecimal qtyEarly) {
+        this.qtyEarly = qtyEarly;
+    }
+
+    public BigDecimal getQtyLate() {
+        return qtyLate;
+    }
+
+    public void setQtyLate(BigDecimal qtyLate) {
+        this.qtyLate = qtyLate;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+     
+     
+}

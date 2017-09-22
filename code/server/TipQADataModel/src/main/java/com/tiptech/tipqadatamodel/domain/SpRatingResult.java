@@ -21,14 +21,13 @@ public class SpRatingResult {
     private BaseVendorRate baseVendorRate;
     private SrVendorRateActivity srVendorRateActivity;
     private SrVendorRateQm srVendorRateQm;
-
+    
     private SpRIDelivery riDelivery;
     private SpRIQuality riQuality;
+    private SpPoDelivery poDelivery;
     private SpCaRate caRate;
     private SpNcRate ncRate;
-
-    //private SpNCRate ncRate;
-    // and so on...
+    private SpQualitative qualitativeRate;
 
     public SpRatingResult() {
         this.baseVendorRate = new BaseVendorRate();
@@ -36,8 +35,10 @@ public class SpRatingResult {
         this.srVendorRateQm = new SrVendorRateQm();
         this.riDelivery = new SpRIDelivery();
         this.riQuality = new SpRIQuality();
+        this.poDelivery = new SpPoDelivery();
         this.caRate = new SpCaRate();
         this.ncRate = new SpNcRate();
+        this.qualitativeRate = new SpQualitative();
     }
 
     public BaseVendorRate getBaseVendorRate() {
@@ -80,6 +81,14 @@ public class SpRatingResult {
         this.riQuality = riQuality;
     }
 
+    public SpPoDelivery getPoDelivery() {
+        return poDelivery;
+    }
+
+    public void setPoDelivery(SpPoDelivery poDelivery) {
+        this.poDelivery = poDelivery;
+    }
+
     public SpCaRate getCaRate() {
         return caRate;
     }
@@ -95,5 +104,13 @@ public class SpRatingResult {
     public void setNcRate(SpNcRate ncRate) {
         this.ncRate = ncRate;
     }
-    
+
+    public SpQualitative getQualitativeRate() {
+        return qualitativeRate;
+    }
+
+    public void setQualitativeRate(SpQualitative qualitativeRate) {
+        this.qualitativeRate = qualitativeRate;
+    }
+
 }

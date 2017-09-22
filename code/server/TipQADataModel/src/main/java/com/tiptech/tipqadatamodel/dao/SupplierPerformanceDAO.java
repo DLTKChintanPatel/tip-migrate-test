@@ -12,8 +12,10 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateCc;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -25,7 +27,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -97,11 +99,11 @@ public class SupplierPerformanceDAO {
         return response;
     }
 
-    public BaseVendorRate getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SpSupplierSearch spSupplierSearch, String siteCode) {
+    public BaseVendorRate getSupplierRating(SpSupplierSearch spSupplierSearch, 
+            String ratingMonth, String ratingYear, String businessUnit, String siteCode) {
         
         Class vrClass;
-        switch (calcType) {
+        switch (spSupplierSearch.getCalcType()) {
             case PART_NUMBER:
                 vrClass = SrVendorRatePn.class;
                 break;
@@ -122,8 +124,9 @@ public class SupplierPerformanceDAO {
         else {
             cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
         }
-        cr.add(Restrictions.eq("RYr", Long.parseLong(request.getRatingYear())));
-        cr.add(Restrictions.eq("RMnt", Long.parseLong(request.getRatingMonth())));
+
+        cr.add(Restrictions.eq("RMnt", Long.parseLong(ratingMonth)));
+        cr.add(Restrictions.eq("RYr", Long.parseLong(ratingYear)));
             
         if (vrClass.equals(SrVendorRatePn.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber()))) {
             cr.add(Restrictions.eq("partNumber", spSupplierSearch.getPartNumber()));
@@ -131,7 +134,7 @@ public class SupplierPerformanceDAO {
         else if (vrClass.equals(SrVendorRateCc.class) && (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity()))) {
             cr.add(Restrictions.eq("commRef", spSupplierSearch.getCommodity()));
         }
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         BaseVendorRate queryResult = (BaseVendorRate) cr.uniqueResult();
         return queryResult;
@@ -295,5 +298,132 @@ public class SupplierPerformanceDAO {
             throw e;
         }      
     } 
+    
+    public void saveSrVendorRateQic(SrVendorRateQic srVendorRateQic) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.save(srVendorRateQic);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+
+            }
+
+
+            session.close();
+            throw e;
+        }      
+    }
+    
+    /* for RECEIVE or PO only */
+    public Boolean isSupplerDormant(String supplier, 
+            String businessUnit, 
+            String siteCode, 
+            int startYear, 
+            int startMonth,
+            int endYear, 
+            int endMonth, 
+            String calcByActiveOrCalendar, 
+            SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+            String partNumber, 
+            String commodity,
+            Boolean bySiteCode,
+            EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {  /* RECEIVE or PO */
+        
+        String ratingType;
+        switch (calcType) {
+            case PART_NUMBER:
+                ratingType = "P";
+                break;
+            case COMMODITY:
+                ratingType = "V";
+                break;
+            default :   //SUPPLIER
+                ratingType = "C";
+                break;
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRateActivity.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ratingType", ratingType));
+        cr.add(Restrictions.eq("VNumber", supplier));
+        
+        if (bySiteCode) {
+            if (StringHelper.isNullorEmpty(siteCode)) {
+                cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+            } 
+            else {
+                cr.add(Restrictions.eq("siteCode", siteCode));
+            }
+        }
+        
+        switch (calcType) {
+            /* vendor is by default, so not used here */
+            case PART_NUMBER:
+                cr.add(Restrictions.eq("partNumber", partNumber));
+                break;
+            case COMMODITY:
+                cr.add(Restrictions.eq("commRef", commodity));
+                break;
+        }
+
+        long sYear = Long.valueOf(startYear); 
+        long sMonth = Long.valueOf(startMonth); 
+        long eYear = Long.valueOf(endYear); 
+        long eMonth = Long.valueOf(endMonth); 
+        //e.g. startYear = 2017, startMonth = 1; endYear = 2015, endMonth = 12
+        if (sYear == eYear) {
+            //and (R_YR = startYear and R_MNT < startMonth) and (R_YR = endYear and R_MNT >= endMonth) 
+            cr.add(Restrictions.eq("RYr", sYear));
+            cr.add(Restrictions.le("RMnt", sMonth));
+            cr.add(Restrictions.eq("RYr", eYear));
+            cr.add(Restrictions.ge("RMnt", eMonth));
+        }
+        else {  //end year is less than start year.
+            //
+            //(A and B) or (C and D)
+            //criterion = Restriction.or(Restrictions.and(criterionA, criterionB), Restrictions.and(criterionC, criterionD))
+            //(A and B) or (C and D) or (e and f)
+            //criterion = Restriction.or(Restrictions.and(criterionA, criterionB), Restrictions.and(criterionC, criterionD), Restrictions.and(criterione, criterionf))
+            //
+            //and (
+            ////(R_YR = startYear and R_MNT < startMonth) or (R_YR <= startYear-1 and R_YR > endYear) or (R_YR = endYear and R_MNT >= endMonth) 
+            //  (R_YR = 2017 and R_MNT < 1) or (R_YR <= 2016 and R_YR > 2015) or (R_YR = 2015 and R_MNT >= 12) 
+            //)             
+            cr.add(Restrictions.and(Restrictions.or(Restrictions.and(Restrictions.eq("RYr", sYear), Restrictions.le("RMnt", sMonth)), 
+                                        Restrictions.and(Restrictions.le("RYr", sYear-1), Restrictions.gt("RYr", eYear)), 
+                                        Restrictions.and(Restrictions.eq("RYr", eYear), Restrictions.ge("RMnt", eMonth)))));
+        }
+        
+        String activityField = "";
+        if (activityType.equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE)) {
+            activityField = "riActivity";
+        }
+        else if (activityType.equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO)) {
+            activityField = "poActivity";
+        }
+        if ("A".equals(calcByActiveOrCalendar)) {
+            cr.add(Restrictions.eq(activityField, activityType.toString().substring(0, 1)));
+        }
+        else {
+            List<String> activityList = new ArrayList<>();
+            activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.toString().substring(0, 1));
+            activityList.add(activityType.toString().substring(0, 1));  //R or P
+            cr.add(Restrictions.in(activityField, activityList));
+        }
+
+        cr.setProjection(Projections.rowCount());
+        Long rowCount = (Long) cr.uniqueResult();
+        return (rowCount > 0L);
+    }
+    
     
 }

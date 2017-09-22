@@ -7,6 +7,8 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
     private String loginId;
     private String moduleId;
     private String screenName;
+    private String configName;
+    private String businessUnit;
 
     public String getLoginId() {
         return loginId;
@@ -14,6 +16,14 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     public String getModuleId() {
@@ -31,6 +41,14 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
     public void setScreenName(String screenName) {
         this.screenName = screenName;
     }
+
+    public String getConfigName() {
+        return configName;
+    }
+
+    public void setConfigName(String configName) {
+        this.configName = configName;
+    }
     
     @Override
     public String toString(){
@@ -42,7 +60,9 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
                 .append("/n moduleId : ")
                 .append(this.moduleId)
                 .append("/n screenName : ")
-                .append(this.screenName);
+                .append(this.screenName)
+                .append("/n configName : ")
+                .append(this.configName);
 
             return strBu.toString(); 
     }

@@ -169,6 +169,7 @@ public class DateUtils {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             result = cal.get(Calendar.MONTH);
+            result++;  //month 0 based; e.g. 0 for jan, 1 for feb and so on.
         }
         return result;
     }

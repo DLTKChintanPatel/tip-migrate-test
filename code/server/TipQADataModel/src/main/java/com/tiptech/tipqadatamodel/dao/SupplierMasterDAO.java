@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -71,7 +72,8 @@ public class SupplierMasterDAO {
                     "G_VENDOR_SURVEY.APP_CLASS, \n" +
                     "G_VENDOR_SURVEY.SURVEY_REQ, \n" +
                     "G_VENDOR_SURVEY.SURVEY_BY, \n" +
-                    "G_VENDOR_SURVEY.S_FOLLOW_DUE \n"+ 
+                    "G_VENDOR_SURVEY.S_FOLLOW_DUE, \n"+ 
+                    "G_VENDOR_SITES.SITE_CODE \n"+ 
                     "FROM G_VENDOR \n" +
                     "Left JOIN G_VENDOR_SITES ON \n" +
                     "    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
@@ -87,11 +89,12 @@ public class SupplierMasterDAO {
                     "   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
                     "WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n" +
                         "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n" +
-                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");
-        
+                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n"); 
+                       
         if(parentBU != null){
-            sql.append(" OR G_VENDOR.BUSINESS_UNIT = :parentBU");
+            sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
+        } else {
+            sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
         }
         
         //Must Start with and 
@@ -112,7 +115,7 @@ public class SupplierMasterDAO {
             
             supplier.setSupplier((String)item[0]);
             supplier.setSupplierName((String)item[1]);
-            supplier.setSupplierStatus((String)item[2]);
+            supplier.setMRP_Status((String)item[2]);
             supplier.setLastReceipt((Date)item[3]);
             supplier.setBusinessCode((String)item[4]);
             supplier.setLaborType((String)item[5]);
@@ -129,6 +132,7 @@ public class SupplierMasterDAO {
             supplier.setPerGoal((item[16] != null)?((BigDecimal)item[16]) : null);
             supplier.setNumericGoal((item[7] != null)?((BigDecimal)item[17]) : null);
             supplier.setSupplierType((String)item[18]);
+            supplier.setSupplierMtsn((item[19] != null )?((BigDecimal)item[19]).longValueExact():0L);
             supplier.setDateReceivedOnDock((Date)item[20]);
             supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
             supplier.setLastYearRated((item[24] != null)?((BigDecimal)item[24]) : null);
@@ -137,29 +141,27 @@ public class SupplierMasterDAO {
             supplier.setBusinessUnit((String)item[28]);
             supplier.setSrCategory((String)item[30]);
             supplier.setPoYearToDate((item[31] != null)?((BigDecimal)item[31]) : null);
-            supplier.setPreviousYearPOTotal((item[32] != null)?((BigDecimal)item[32]) : null);
+            supplier.setPaymentYearToDate((item[32] != null)?((BigDecimal)item[32]) : null); 
+            supplier.setPreviousYearPOTotal((item[33] != null)?((BigDecimal)item[33]) : null);
             supplier.setSupplierStatus((String)item[34]);
             supplier.setAppliesToFRACAS((String)item[35]);
             supplier.setParentSupplierID((String)item[36]);
+            supplier.setDateSupplierLastLoggedIn((Date)item[43]);
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
+            supplier.setSubtierType((String)item[46]);
             supplier.setQualityContact((String)item[50]);
             supplier.setQualityContactPhone((String)item[51]);
             supplier.setQualityContactEmail((String)item[52]);
             supplier.setRatingLetterContactFirstName((String)item[53]);
             supplier.setRatingLetterContactLastName((String)item[54]);
             supplier.setPrintGroup((String)item[55]);
-            supplier.setMRP_Status((String)item[56]);
             supplier.setDateLastSurveyed((Date)item[57]);
             supplier.setDateSurveyDue((Date)item[58]);
-            supplier.setSupplierType((String)item[59]);
             supplier.setSurveyApprovedClass((String)item[60]);
             supplier.setSurveyRequired((String)item[61]);
             supplier.setSurveyType((String)item[62]);
             supplier.setDateFollowupDue((Date)item[63]);
-            
-            
-            
-            
+            supplier.setSiteCode((String)item[65]);
             
            response.add(supplier);
         }

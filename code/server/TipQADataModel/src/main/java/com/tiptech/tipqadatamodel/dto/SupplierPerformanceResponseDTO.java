@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
 import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
+import com.tiptech.tipqadatamodel.domain.SupplierPODelivery;
 import java.util.List;
 
 /**
@@ -20,8 +22,10 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
     private SpRatingResult spRatingResult;
     private List<SupplierRIDelivery> riDeliveries;
     private List<SupplierRIQuality> riQualities;
+    private List<SupplierPODelivery> poDeliveries;
     private List<SupplierCaTransaction> caTransactions;
     private List<SupplierNCLineRecords> ncLineRecords;
+    private List<SrVendorRateQic> supplierQualitativeRecords;
 
 
     public SpRatingResult getSpRatingResult() {
@@ -48,6 +52,14 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
         this.riQualities = riQualities;
     }
 
+    public List<SupplierPODelivery> getPoDeliveries() {
+        return poDeliveries;
+    }
+
+    public void setPoDeliveries(List<SupplierPODelivery> poDeliveries) {
+        this.poDeliveries = poDeliveries;
+    }
+
     public List<SupplierCaTransaction> getCaTransactions() {
         return caTransactions;
     }
@@ -62,6 +74,14 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
 
     public void setNcLineRecords(List<SupplierNCLineRecords> ncLineRecords) {
         this.ncLineRecords = ncLineRecords;
+    }
+
+    public List<SrVendorRateQic> getSupplierQualitativeRecords() {
+        return supplierQualitativeRecords;
+}
+
+    public void setSupplierQualitativeRecords(List<SrVendorRateQic> supplierQualitativeRecords) {
+        this.supplierQualitativeRecords = supplierQualitativeRecords;
     }
 
 }

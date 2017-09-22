@@ -41,10 +41,10 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GCauseCodes> ncCauseCodes;
     private List<GDispCodes> ncPreDispCodes;
     private List<Ncline> nclines;
-    private List<NclineD> nclineD;
+    private List<NclineD> nclinesD;
     private List<NclineC> nclinesCaCo;
     private List<NcTaskPlan> ncTaskPlan;
-    private List<NclineCls> ncClosure;
+    private List<NclineCls> nclinesCls;
     private List<String> subtierSuppliers;
     private List<GCaCode> ncCaCodes;
     private List<NcTaskCode> ncTaskCodeList;
@@ -114,13 +114,14 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.ncCauseCodes = ncCauseCodes;
     }
 
-    public List<NclineD> getNclineD() {
-        return nclineD;
+    public List<NclineD> getNclinesD() {
+        return nclinesD;
     }
 
-    public void setNclineD(List<NclineD> nclineD) {
-        this.nclineD = nclineD;
+    public void setNclinesD(List<NclineD> nclinesD) {
+        this.nclinesD = nclinesD;
     }
+
 
     public List<NclineC> getNclinesCaCo() {
         return nclinesCaCo;
@@ -138,12 +139,12 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.ncTaskPlan = ncTaskPlan;
     }
 
-    public List<NclineCls> getNcClosure() {
-        return ncClosure;
+    public List<NclineCls> getNclinesCls() {
+        return nclinesCls;
     }
 
-    public void setNcClosure(List<NclineCls> ncClosure) {
-        this.ncClosure = ncClosure;
+    public void setNclinesCls(List<NclineCls> nclinesCls) {
+        this.nclinesCls = nclinesCls;
     }
 
     public List<GDefectLocation> getNcDefectLocation() {

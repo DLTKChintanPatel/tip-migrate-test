@@ -6,46 +6,8 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
-import java.math.BigDecimal;
 
+public class SrPoScale extends SrBaseScale {
 
-public class SrPoScale implements java.io.Serializable {
-
-    private long daysEarlyLate;
-    private BigDecimal scaleFactor;
-    private String businessUnit;
-    private String srCategory;
-
-    public long getDaysEarlyLate() {
-        return daysEarlyLate;
-    }
-
-    public void setDaysEarlyLate(long daysEarlyLate) {
-        this.daysEarlyLate = daysEarlyLate;
-    }
-
-    public BigDecimal getScaleFactor() {
-        return scaleFactor;
-    }
-
-    public void setScaleFactor(BigDecimal scaleFactor) {
-        this.scaleFactor = scaleFactor;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getSrCategory() {
-        return srCategory;
-    }
-
-    public void setSrCategory(String srCategory) {
-        this.srCategory = srCategory;
-    }
-    
+   
 }

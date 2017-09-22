@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -323,7 +324,11 @@ public class UserService {
         exportLicense.setAllowProprietary(propAttach);
         Map<String, Boolean> partMap = new HashMap();
         exportLicense.setPartNumberMap(partMap);
-                 
+        
+        //Update public grid config permission
+        List<GridConfigAccessDTO> secGrpToGridConfig = securityDAO.getGridConfigPermission(loginId, gBusinessUnit.getBusinessUnit());
+        userLoginResponseDTO.setSecGrpToGridConfig(secGrpToGridConfig);
+                
         return userLoginResponseDTO;
     }
     
