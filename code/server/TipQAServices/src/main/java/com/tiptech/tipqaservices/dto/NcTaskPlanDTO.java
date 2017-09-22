@@ -24,6 +24,9 @@ public class NcTaskPlanDTO {
     private boolean isExistInDb;
     private String resultsText;
     private String taskPlanText;
+    private String taskPlanType;
+    private boolean inspectCompleteBool;
+    private boolean taskCompleteBool;
     //Db Fields
     private long ncTaskPlanPk;
     private long tpsn;
@@ -408,6 +411,30 @@ public class NcTaskPlanDTO {
 
     public void setEscsn(Long escsn) {
         this.escsn = escsn;
+    }
+
+    public String getTaskPlanType() {
+        return taskPlanType;
+    }
+
+    public void setTaskPlanType(String taskPlanType) {
+        this.taskPlanType = taskPlanType;
+    }
+
+    public boolean isInspectCompleteBool() {
+        return inspectCompleteBool;
+    }
+
+    public void setInspectCompleteBool(boolean inspectCompleteBool) {
+        this.inspectCompleteBool = inspectCompleteBool;
+    }
+
+    public boolean isTaskCompleteBool() {
+        return taskCompleteBool;
+    }
+
+    public void setTaskCompleteBool(boolean taskCompleteBool) {
+        this.taskCompleteBool = taskCompleteBool;
     }
     
     
