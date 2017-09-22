@@ -44,6 +44,18 @@ public class SourceInspectionCriteriaDTO {
     private String engineering;
     private String appliesToCertify;
     private Long critSn;
+    private String critType;
+    private String originatingBusinessUnit;
+    private boolean measurementRequired;
+    private Long critGroupOrder;
+    private Long critCodeOrder;
+    private Long passQty;
+    private Long failQty;
+    private Long revision;
+    private String internalCritType;
+    private Long instructionsMTSN;
+    private Long resultMtsn;
+    private Long resultAttachmentGrp;
     private String sourceInsp;
     private Long spcCritSn;
     private long attachmentGrp;
@@ -107,7 +119,106 @@ public class SourceInspectionCriteriaDTO {
     private Long commGrpOrd;
     private Long clauseGrpOrd;
     private String dfltCritStatus;
+     
 
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+
+    public boolean isMeasurementRequired() {
+        return measurementRequired;
+    }
+
+    public void setMeasurementRequired(boolean measurementRequired) {
+        this.measurementRequired = measurementRequired;
+    }
+
+    public Long getCritGroupOrder() {
+        return critGroupOrder;
+    }
+
+    public void setCritGroupOrder(Long critGroupOrder) {
+        this.critGroupOrder = critGroupOrder;
+    }
+
+    public Long getCritCodeOrder() {
+        return critCodeOrder;
+    }
+
+    public void setCritCodeOrder(Long critCodeOrder) {
+        this.critCodeOrder = critCodeOrder;
+    }
+    
+    public Long getPassQty() {
+        return passQty;
+    }
+
+    public void setPassQty(Long passQty) {
+        this.passQty = passQty;
+    }
+
+    public Long getFailQty() {
+        return failQty;
+    }
+
+    public void setFailQty(Long failQty) {
+        this.failQty = failQty;
+    }
+
+    public Long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(Long revision) {
+        this.revision = revision;
+    }
+
+    public String getInternalCritType() {
+        return internalCritType;
+    }
+
+    public void setInternalCritType(String internalCritType) {
+        this.internalCritType = internalCritType;
+    }
+
+    public Long getInstructionsMTSN() {
+        return instructionsMTSN;
+    }
+
+    public void setInstructionsMTSN(Long instructionsMTSN) {
+        this.instructionsMTSN = instructionsMTSN;
+    }
+
+    public Long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setResultMtsn(Long resultMtsn) {
+        this.resultMtsn = resultMtsn;
+    }
+
+    public Long getResultAttachmentGrp() {
+        return resultAttachmentGrp;
+    }
+
+    public void setResultAttachmentGrp(Long resultAttachmentGrp) {
+        this.resultAttachmentGrp = resultAttachmentGrp;
+    }
+    
+    
+    
     public String getDfltCritStatus() {
         return dfltCritStatus;
     }

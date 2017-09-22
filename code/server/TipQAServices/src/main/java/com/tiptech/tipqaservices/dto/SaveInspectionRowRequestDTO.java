@@ -28,11 +28,11 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<SerialNumberSaveDTO> serialNumbers;
     private String inspBy;
 
-    public long getIpsn() {
+    public Long getIpsn() {
         return ipsn;
     }
 
-    public void setIpsn(long ipsn) {
+    public void setIpsn(Long ipsn) {
         this.ipsn = ipsn;
     }
 

@@ -201,11 +201,11 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     public void setIpCriteriaPk(long ipCriteriaPk) {
         this.ipCriteriaPk = ipCriteriaPk;
     }
-    public long getCritSn() {
+    public Long getCritSn() {
         return this.critSn;
     }
     
-    public void setCritSn(long critSn) {
+    public void setCritSn(Long critSn) {
         this.critSn = critSn;
     }
     public String getOperationCode() {

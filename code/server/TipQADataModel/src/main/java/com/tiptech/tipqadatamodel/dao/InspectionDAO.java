@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
@@ -215,6 +216,24 @@ public class InspectionDAO extends BaseDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(ipCriteria);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+     public void saveSiCriteria(RiCriteria riCriteria) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.save(riCriteria);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -1154,6 +1173,21 @@ public class InspectionDAO extends BaseDAO {
             ipCriteria = (IpCriteria) cr.uniqueResult();
         }
         return ipCriteria;
+    }
+    
+    public IpCriteriaIntfc getSiCriteria(long critSn, Long critRev, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = null;
+
+        cr = session.createCriteria(RiCriteria.class);
+        cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("critRev", critRev));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        IpCriteriaIntfc riCriteria = null;
+        
+        riCriteria = (RiCriteria) cr.uniqueResult();
+        
+        return riCriteria;
     }
 
     public List<IpNumResult> getIpNumResultByIPSN(long ipsn, String businessUnit) {
