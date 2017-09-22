@@ -165,7 +165,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 dataSourceName: "ncLineItem",
                 bindValue: "subtierSupplier",
                 width:'col-xs-6 col-sm-3 col-md-3',
-                ngBlurEventName:"loadDefectCodeBasedOnDefLocation",
                 dropdownselection: "subtierSupplierList"
             },
             {

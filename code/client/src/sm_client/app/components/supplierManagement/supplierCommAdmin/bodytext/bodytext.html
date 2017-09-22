@@ -1,0 +1,156 @@
+<div class="row form-inline">
+
+    <div class="col-sm-8 col-md-8" style="width:520px">
+        <div class="col-sm-12">
+            <label>
+            <input type="checkbox" id="showTrendsPara"  ng-model="vm.commAdminData.showTrendsPara">
+            {{vm.vari[0].SHOW_TRENDS_PARAGRAPH}}
+        </label>
+        </div>
+        <div class="col-sm-12 ">
+            <textarea ng-model="vm.commAdminData.trendsPara" id='trendsPara' rows="8" cols="70" ng-disabled="!vm.commAdminData.showTrendsPara" ng-readonly="!vm.commAdminData.showTrendsPara"></textarea>
+        </div>
+    </div>
+    <div class="col-sm-4 col-md-4" style="width:400px">
+        <div class="col-sm-12">&nbsp;</div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].RECEIVER_DETAILS}}
+                <input type="checkbox" id="showRecDetails"  ng-model="vm.commAdminData.showRecDetails">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showRecDetails" id='recDetails' ng-model="vm.commAdminData.recDetails"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+        <div class="col-sm-12 text-center">
+            <label>
+                {{vm.vari[0].ON_TIME}}
+                <input type="checkbox" id="showRecDetailsOnTime" ng-disabled="!vm.commAdminData.showRecDetails" ng-model="vm.commAdminData.showRecDetailsOnTime">
+            </label>
+            <label>
+                {{vm.vari[0].EARLY}}
+                <input type="checkbox" id="showRecDetailsEarly" ng-disabled="!vm.commAdminData.showRecDetails" ng-model="vm.commAdminData.showRecDetailsEarly">
+            </label>
+            <label>
+                {{vm.vari[0].LATE}}
+                <input type="checkbox" id="showRecDetailsLate" ng-disabled="!vm.commAdminData.showRecDetails" ng-model="vm.commAdminData.showRecDetailsLate">
+            </label>
+        </div>
+        <div>&nbsp; </div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].PURCHASE_ORDER_DETAILS}}
+                <input type="checkbox" id="showPODetails"  ng-model="vm.commAdminData.showPODetails">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showPODetails" id='poDetails' ng-model="vm.commAdminData.poDetails"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+        <div class="col-sm-12 text-center">
+            <label>
+                {{vm.vari[0].ON_TIME}}
+                <input type="checkbox" id="showPODetailsOnTime" ng-disabled="!vm.commAdminData.showPODetails" ng-model="vm.commAdminData.showPODetailsOnTime">
+            </label>
+            <label>
+                {{vm.vari[0].EARLY}}
+                <input type="checkbox" id="showPODetailsEarly" ng-disabled="!vm.commAdminData.showPODetails" ng-model="vm.commAdminData.showPODetailsEarly">
+            </label>
+            <label>
+                {{vm.vari[0].LATE}}
+                <input type="checkbox" id="showPODetailsLate" ng-disabled="!vm.commAdminData.showPODetails" ng-model="vm.commAdminData.showPODetailsLate">
+            </label>
+            <label>
+                {{vm.vari[0].OUTSTANDING}}
+                <input type="checkbox" id="showPODetailsOutstanding" ng-disabled="!vm.commAdminData.showPODetails" ng-model="vm.commAdminData.showPODetailsOutstanding">
+            </label>
+        </div>
+    </div>
+    <div class="col-sm-12 text-center">&nbsp;</div>
+    <div class="col-sm-6"  style="width:470px" id="Summary_Detail_Information">
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_CURRENT_MONTH_DETAIL}}
+                <input type="checkbox" id="showCurrMonthDetail"  ng-model="vm.commAdminData.showCurrMonthDetail">
+            </label>
+        </div>
+        <div class="col-sm-5">
+        </div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_YEAR_MONTH_RANGE}}
+                <input type="checkbox" id="showYearMonth"  ng-model="vm.commAdminData.showYearMonth">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showYearMonth" id='yearMonth' ng-model="vm.commAdminData.yearMonth"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_CORRECTIVE_ACTION_SUMMARY}}
+                <input type="checkbox" id="showCorrAction"  ng-model="vm.commAdminData.showCorrAction">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showCorrAction" id='correctAction' ng-model="vm.commAdminData.correctAction"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_NONCONFORMANCE_SUMMARY}}
+                <input type="checkbox" id="showNonconSumm"  ng-model="vm.commAdminData.showNonconSumm">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showNonconSumm" id='nonconSummary' ng-model="vm.commAdminData.nonconSummary"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+    </div>
+    <div class="col-sm-5"  style="width:420px" id='Rating_History'>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_DELIVERY_WINDOW}}
+                <input type="checkbox" id="showDevWindow"  ng-model="vm.commAdminData.showDevWindow">
+            </label>
+        </div>
+        <div class="col-sm-5">
+        </div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_ONE_MONTH_RATING_HISTORY}}
+                <input type="checkbox" id="showMonthRating"  ng-model="vm.commAdminData.showMonthRating">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showMonthRating" id='monthRating' ng-model="vm.commAdminData.monthRating"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+        <div class="col-sm-7">
+            <label class="pull-right">
+                {{vm.vari[0].SHOW_BLENDED_RATING}}
+                <input type="checkbox" id="showBlendedRating"  ng-model="vm.commAdminData.showBlendedRating">
+            </label>
+        </div>
+        <div class="col-sm-5">
+            <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showBlendedRating" id='blendedRating' ng-model="vm.commAdminData.blendedRating"
+                ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        </div>
+    </div>
+    <div class="col-sm-12">&nbsp;</div>
+    <div class="col-sm-12">
+        <div class="col-sm-3">
+            <label>
+            <input type="checkbox" id="addGoals"  ng-model="vm.commAdminData.addGoals">
+            {{vm.vari[0].GOALS}}
+        </label>
+        </div>
+        <div class="col-sm-9">
+
+        </div>
+    </div>
+    <div class="col-sm-12 " style="padding: 5px;">
+        <textarea ng-model="vm.commAdminData.goalsParagraph" id='goalsParagraph' rows="5" cols="90" ng-disabled="!vm.commAdminData.addGoals" ng-readonly="!vm.commAdminData.addGoals"></textarea>
+    </div>
+</div>

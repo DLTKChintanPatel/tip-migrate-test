@@ -19,11 +19,58 @@ class ncTaskPlanService {
     }
 
     ncTaskPlanGridData(request){
-        return this.dataService.nonconformanceTaskLoad(request).then(result => result.data);
+        return this.dataService.nonconformanceTaskLoad(request).then(result => {
+            for (let i = 0; i < result.data.taskPlanData.length; i++) {
+                let taskPlan =  result.data.taskPlanData[i];
+                //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
+                taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
+
+                taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
+                taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType, request);
+            }
+        });
     }
 
     getTaskPlanTemplate(request) {
         return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
+    }
+
+    isTaskCompleteEditable(taskPlanType, request) {
+        if (request.allowEditKeyTaskData.toLowerCase() === 't' || request.ncStatus.toLowerCase() === 'wcl') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return true;
+            case 'i':
+                return false;
+            case 'b':
+                return true;
+            default:
+                $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    isInspectionCompleteEditable(taskPlanType, request) {
+        if (request.allowEditKeyTaskData.toLowerCase() === 't' || request.ncStatus.toLowerCase() === 'wcl') {
+            switch (taskPlanType.toLowerCase()) {
+            case 't':
+                return false;
+            case 'i':
+                return true;
+            case 'b':
+                return true;
+            default:
+                $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                return false;
+            }
+        } else {
+            return false;
+        }
     }
 
     getTaskPlanGridColumns(lang, self){
@@ -72,72 +119,48 @@ class ncTaskPlanService {
                 dataField: 'dateModified',
                 caption: lang.DATE_ACTION_DUE,
                 dataType: "date"
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'taskCompleteBool',
+                caption: lang.CORRECT_OR_PREVENT,
+                dataType: 'boolean',
+                allowEditing: true
             },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'taskSequence',
-            //     caption: lang.TASK_SEQUENCE,
-            //     allowEditing: self.caPwadmin.allowTaskPlanSequence === 'T'? true:false,
-            //     sortOrder: 'asc'
-            // }, 
-            // {
-            //     alignment: 'center',
-            //     dataField: 'taskCompleteBool',
-            //     caption: lang.CORRECT_OR_PREVENT,
-            //     dataType: 'boolean'
-            // },
-            // {
-            //     alignment: 'center',
-            //     dataField: 'inspectCompleteBool',
-            //     caption: lang.CORRECT_OR_PREVENT,
-            //     dataType: 'boolean'
-            // },
-
-            // // {            
-            // //     alignment: 'center',
-            // //     dataField: 'daysRequired',
-            // //     caption: lang.DAYS_REQUIRED,
-            // //     cssClass: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? '' : 'readonly',
-            // //     allowEditing: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? true:false
-            // // },
-
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'dateExtended',
-            //     caption: lang.DATE_EXTENDED,
-            //     dataType: "date"
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'extendedBy',
-            //     caption: lang.DATE_EXTENDED,
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'skillLevel',
-            //     caption: lang.ASSIGNED_TO
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'dateCompleted',
-            //     caption: lang.DATE_COMPLETED
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'completedBy',
-            //     caption: lang.COMPLETED_BY
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'dateInspected',
-            //     caption: lang.COMPLETED_BY,
-            //     dataType: "date"
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'inspectedBy',
-            //     caption: lang.COMPLETED_BY
-            // },
+            {
+                alignment: 'center',
+                dataField: 'inspectCompleteBool',
+                caption: lang.CORRECT_OR_PREVENT,
+                dataType: 'boolean',
+                allowEditing: true
+            },
+            {            
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.ASSIGNED_TO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_COMPLETED,
+                dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'completedBy',
+                caption: lang.COMPLETED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_MODIFIED,
+                dataType: "date"
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.MODIFIED_BY
+            },
             // {            
             //     alignment: 'center',
             //     dataField: 'inspectedBy',

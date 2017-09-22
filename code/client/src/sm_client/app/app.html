@@ -2,7 +2,8 @@
 
     <script src="./assets/global/scripts/app.min.js"></script>
     <script src="./assets/layouts/layout/scripts/layout.min.js"></script>
-    <script src="./assets/layouts/layout/scripts/demo.min.js"></script> 
+    <script src="./assets/layouts/layout/scripts/demo.min.js"></script>
+	<script src="./scripts/printThis.js"></script>  
     <!--<script src="./scripts/sortable.js"></script>-->
     <script>
             function openTab(evt, cityName) {
@@ -30,7 +31,6 @@
                 // }
             }
     </script>
-
 <div>    
     <!-- BEGIN HEADER -->
     <!--Anything you want to be on every page, place it in this file-->
@@ -128,6 +128,11 @@
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
                                                 <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup468 || vm.setURL('app.suppliercategory')">Supplier Category</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a ui-sref="app.suppliermanagement.suppliercommadmin.letterlist">
+                                                    <span class="title">Supplier Letter Type</span>
+                                                </a>
                                             </li>
                                         </ul>
                                     </li>
@@ -230,12 +235,6 @@
                             <span class="title">Source Inspection</span>
                         </a>
                     </li>
-                    <li class="start nav-item">
-                        <a ui-sref="app.suppliermaster.smlist">
-                            <i class="fa fa-search"></i>
-                            <span class="title">Supplier Master</span>
-                        </a>
-                    </li>
                     <li class="nav-item">
                         <a ui-sref="app.suppliermaster.supplierquery">
                             <i class="fa fa-search"></i>
@@ -254,17 +253,29 @@
                             <span class="title">Supplier Recovery</span>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a ui-sref="app.suppliermanagement.letterdistribution">
+                            <i class="glyphicon glyphicon-qrcode"></i>
+                            <span class="title">Letter Distribution</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                            <a ui-sref="app.suppliermanagement.purchasingdetail.querybuild">
+                                <i class="glyphicon glyphicon-qrcode"></i>
+                                <span class="title">Purchasing Detail</span>
+                            </a>
+                        </li>
                 </ul>
                 <!-- END SIDEBAR MENU -->
             </div>            
         </div>
         <!-- END SIDEBAR -->
         <!-- BEGIN CONTENT -->
-        <div class="inner-scroll">
-            <div class="page-content-wrapper" >
+        <div  class="inner-scroll">
+            <div class="page-break page-content-wrapper" >
                 <div class="page-content gray">
                     <!-- BEGIN ACTUAL CONTENT -->
-                    <div ui-view ></div>
+                    <div id="njp-printable" ui-view ></div>
                     <!-- END ACTUAL CONTENT -->
                 </div>
             </div>

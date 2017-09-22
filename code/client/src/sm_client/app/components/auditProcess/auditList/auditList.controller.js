@@ -2,13 +2,14 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
         
-        this.gridContainer = 'gridContainer';
+        this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
+        this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
         this.auditListService = auditListService;
@@ -76,7 +77,10 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['selectedRowKeys'] = [1];
         this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
-        }     
+        }   
+        this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);                                                    
+        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0]);
+  
     }
 
     loadAuditList() {

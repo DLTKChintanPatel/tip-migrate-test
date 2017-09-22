@@ -21,6 +21,7 @@ class NcListController extends NonconformanceController {
         }else{
             this.loadNcListGrid();
         }
+        $('#ncDisposition').show();
     
 }
     
@@ -165,7 +166,10 @@ class NcListController extends NonconformanceController {
     }
 
     navigateToIdentificationTab(rowData) {
-        var params = {ncDTO: rowData, fromState: this.fromState};
+        if(this.domain.getNcData().ncPwadminObject.allowViewWdPriorToWcl == 'F'){
+            $('#ncDisposition').hide();
+        }
+        let params = {ncDTO: rowData, fromState: this.fromState};
         $log.info('navigateToCaIdentification', params);
         super.setHeaderInfo(rowData);
         this.navigateToIdentification(params);

@@ -49,10 +49,16 @@
 .dx-datagrid .dx-header-filter {
     position: relative;
     font: 14px/1 DXIcons;
+    color: #3178b9;
 }
 .dx-datagrid .dx-header-filter:before {
     content: '\f050';
 }
+
+.dx-datagrid .dx-header-filter-empty {
+    color: rgba(49, 120, 185, 0.5);
+}
+
 .dx-datagrid.dx-filter-menu .dx-menu-item-content .dx-icon {
     width: 14px;
     height: 14px;

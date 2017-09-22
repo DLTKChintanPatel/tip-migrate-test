@@ -1,0 +1,242 @@
+<p> Letter Distribution </p>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+    </ul>
+</div>
+<div class="white-bk">
+    <div class="row" id="menuBtns">
+            <div class="col-sm-9">
+            </div>
+        <div class="col-sm-3">
+                <button class="btn" title="Send"  ng-click="vm.send()"><i class="glyphicon glyphicon-print noMargin"></i></button>
+                <button class="btn" title="Preview"  ng-click="vm.preview()"><i class="glyphicon glyphicon-file noMargin"></i></button>
+                <button class="btn" title="Download"  ng-click="vm.download()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Clear"  ng-click="vm.clear()"><i class="glyphicon glyphicon-erase noMargin"></i></button>
+            </div>
+    </div>
+    <div class="row" id='Rating_Month_Year_Selection'>
+        <div class="col-sm-6">
+            <div class="col-sm-4">
+                <label>{{vm.vari[0].RATING_MONTH}}</label>
+            </div>
+            <div class="col-sm-4">
+                <label for='year'>{{vm.vari[0].YEAR}}</label>
+                <input type="number" class="form-control input-sm" id="year" placeholder="" ng-model="vm.year">
+            </div>
+            <div class="col-sm-4">
+                <label for='month'>{{vm.vari[0].MONTH}}</label>
+                <select type="text" class="form-control input-sm" id="month" ng-model="vm.month">
+                    <option value='1' >01-Jan</option>
+                    <option value='2' >02-Feb</option>
+                    <option value='3' >03-Mar</option>
+                    <option value='4' >04-Apr</option>
+                    <option value='5' >05-May</option>
+                    <option value='6' >06-Jun</option>
+                    <option value='7' >07-Jul</option>
+                    <option value='8' >08-Aug</option>
+                    <option value='9' >09-Sep</option>
+                    <option value='10'>10-Oct</option>
+                    <option value='11'>11-Nov</option>
+                    <option value='12'>12-Dec</option>
+                </select>
+            </div>
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="limitRating" placeholder="" ng-model="vm.limitRating">
+                    {{vm.vari[0].LIMIT_RATING_PERIOD_TO}}
+                </label>
+            </div>
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="includeMonth"  ng-model="vm.includeMonth">
+                    {{vm.vari[0].INCLUDE_MONTHS_NO_SUPPLIER}}
+                </label>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="useSupplier"  ng-model="vm.useSupplier">
+                    {{vm.vari[0].USE_SUPPLIER_REPORT_SETUP}}
+                </label>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <label for="setupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+                </div>
+                <div class="col-sm-6">
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp for temp in vm.letterSetupTypeList" ></select>
+                 </div>
+            </div>
+            <div class="col-sm-12">
+                <label>
+                    {{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}
+                    <input type="checkbox" id="includeGraphic" ng-model="vm.includeGraphic">  
+                </label>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <label>{{vm.vari[0].REPORT_OPTION}}</label>
+                </div>
+                <div class="col-sm-4">
+                    <label>
+                        <input type="radio" name='repOption' id="supplierLevel" value="supplier" checked="checked"  ng-model="vm.reportOption">  
+                        {{vm.vari[0].SUPPLIER_LEVEL}}
+                    </label>
+                </div>
+                <div class="col-sm-4">
+                    <label>
+                        <input type="radio" name='repOption' id="siteCodeLevel" value='siteCode' ng-model="vm.reportOption">  
+                        {{vm.vari[0].SITE_CODE_LEVEL}}
+                    </label>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="row" id='Midlde_Secion_with_MRP_STATUS'>
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+            </div>
+            <div class="col-sm-5">
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
+            </div>
+            <div class="col-sm-5">
+                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList" ></select>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <label for="destGroup">{{vm.vari[0].DESTINATION_GROUP}}</label>
+            </div>
+            <div class="col-sm-1">
+                <input type="text" class="form-control input-sm" id="destGroup" placeholder="" ng-model="vm.destGroup">
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <label for="mrpStatus">{{vm.vari[0].SM_MRP_STATUS}}</label>
+            </div>
+            <div class="col-sm-1">
+                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList" ></select>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <label for="srCategory">{{vm.vari[0].SM_SR_CATEGORY}}</label>
+            </div>
+            <div class="col-sm-7">
+                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList" ></select>
+            </div>
+        </div>
+    </div>
+    <div class="row" id='Quality_Delivery_Overall_FILTERS'>
+        <div class="col-sm-12  text-center">
+            <div class="col-sm-12">
+                {{vm.vari[0].END_YEAR_MONTH_PER_THESH}}
+            </div>
+        </div>
+        <div class="col-sm-12 text-center">
+            <div class="col-sm-4">
+                {{vm.vari[0].QUALITY}}
+            </div>
+            <div class="col-sm-4">
+                {{vm.vari[0].DELIVERY}}
+            </div>
+            <div class="col-sm-4">
+                {{vm.vari[0].OVERALL}}
+            </div>
+        </div>
+        <div class="col-sm-12" style="white-space:nowrap">
+            <div class="col-sm-1">
+                <label for="qualOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="qualOneMonth" placeholder="" ng-model="vm.qualOneMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="delOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="delOneMonth" placeholder="" ng-model="vm.delOneMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="overallOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth">
+            </div>
+        </div>
+        <div class="col-sm-12" style="white-space:nowrap"> 
+            <div class="col-sm-1">
+                <label for="qualThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="qualThreeMonth" placeholder="" ng-model="vm.qualThreeMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="delThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="delThreeMonth" placeholder="" ng-model="vm.delThreeMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="overallThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="overallThreeMonth" placeholder="" ng-model="vm.overallThreeMonth">
+            </div>
+        </div>
+        <div class="col-sm-12" style="white-space:nowrap">
+            <div class="col-sm-1">
+                <label for="qualSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="qualSixMonth" placeholder="" ng-model="vm.qualSixMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="delSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="delSixMonth" placeholder="" ng-model="vm.delSixMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="overallSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="overallSixMonth" placeholder="" ng-model="vm.overallSixMonth">
+            </div>
+        </div>
+        <div class="col-sm-12" style="white-space:nowrap">
+            <div class="col-sm-1">
+                <label for="qualTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="qualTwelveMonth" placeholder="" ng-model="vm.qualTwelveMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="delTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="delTwelveMonth" placeholder="" ng-model="vm.delTwelveMonth">
+            </div>
+            <div class="col-sm-1">
+                <label for="overallTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
+            </div>
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="overallTwelveMonth" placeholder="" ng-model="vm.overallTwelveMonth">
+            </div>
+        </div>
+        <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+    </div>
+</div>

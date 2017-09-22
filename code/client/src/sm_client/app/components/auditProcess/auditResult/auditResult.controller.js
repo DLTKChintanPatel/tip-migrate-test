@@ -3,12 +3,13 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
 
-        this.gridContainer = 'gridContainer';
+        this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
+        this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
         this.userData = this.dataService.getUser().getUserData();
@@ -209,6 +210,9 @@ class AuditResultController extends AuditProcessController {
             }
         }
         this.gridConfig['paging'] = {pageSize: 8}
+        this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);                                                    
+        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
+  
     }
 
     defaultUiFields() {

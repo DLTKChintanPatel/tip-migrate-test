@@ -9,25 +9,39 @@
         </li>
     </ul>
 </div>
-
-<h3 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].SUPPLIER}}
-    <span id="headerSupplierMaster" class="blue-text"></span>
+<h4 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].SUPPLIER}} : <span id="headerSupplierMaster" class="blue-text"></span>
+    <span id="headerSupplierMaster"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
+        <p>{{vm.vari[0].REVISION}}: <span id="headerRevision" class="blue-text"></span></p>
+        <p>{{vm.vari[0].STATUS}}: <span id="headerStatus" class="blue-text"></span></p>
+        <p>{{vm.vari[0].REVISED_BY}}: <span id="headerRevisedBy" class="blue-text"></span></p>
+        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span id="headerBusinessUnit" class="blue-text"></span></p>
     </div>
-</h3>
+</h4>
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="supplierQuery" role="presentation"  ui-sref-active="active">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].Query}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.supplierquery"
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].SM_QUERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.supplierquery"
                 aria-controls="tab_disposition" role="tab">
-                    <!-- {{vm.vari[0].Query}} -->Query
+                    {{vm.vari[0].SM_QUERY}}
                 </a>
         </li>
         <li id="supplierGeneral" role="presentation"  ui-sref-active="active">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].General}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.suppliergeneral"
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smgeneral"
                 aria-controls="tab_disposition" role="tab">
-                    <!-- {{vm.vari[0].General}} -->General
+                    {{vm.vari[0].SM_GENERAL}}
+                </a>
+        </li>
+         <!--<li id="supplierSurvey" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SURVEY_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsurveyresults"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].General}}Survey Results
+                </a>
+        </li>-->
+        <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsupplierrecovery"
+                aria-controls="tab_disposition" role="tab">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}
                 </a>
         </li>
         

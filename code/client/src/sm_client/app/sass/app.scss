@@ -2528,6 +2528,13 @@ $screen-md-min: 992px !default;
   min-height: 60px;
 }
 
+.tipitem.margin-betn-divs-dashed{
+  border: 2px dashed #ebebe0;  
+  margin: 20px 0; 
+  padding: 5px;
+  min-height: 60px;
+}
+
 .margin-betn-panels{
   margin: 15px 0;
 
@@ -2828,6 +2835,13 @@ cataskplan .dx-selection td[role=gridcell].readonly {
 
 .uppercase{
    text-transform: uppercase;
+}
+
+.grid-save-dialog {
+  border: 2px solid #CCCCCC; 
+  padding:4px; 
+  background-color: #f7f7f7;
+  min-height: 50px;
 }
 
 /*

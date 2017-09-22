@@ -8,7 +8,9 @@ class SupplierMasterDomain {
          this.smResults = {};
          this.smRecords = {};
          this.smPwadmin = {};
-        this.supplierList = [];
+         this.supplierList = [];
+         this.query = {};
+         
     }
     setSupplierList(supplierList) {
         this.supplierList = supplierList;
@@ -63,6 +65,13 @@ class SupplierMasterDomain {
         return this.smRecords.smResults;
     }
 
+    setQuery(query) {
+        this.query = query;
+    } 
+
+    getQuery(){
+        return this.query;
+    }
     static factory () {
         return new SupplierMasterDomain();
     }

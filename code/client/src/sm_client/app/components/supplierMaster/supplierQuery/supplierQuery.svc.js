@@ -232,8 +232,12 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'poYearToDate',
                 caption: lang.PO_YEAR_TO_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             }
-
         ];
         return columns;
     }
@@ -388,17 +392,36 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'poYearToDate',
                 caption: lang.PO_YEAR_TO_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.PO_YEAR_TO_DATE
             }
 
         ];
         return columns;
     }
 
-    getSupplierListData(){
+    getSmData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
+            supplierNumber: userData.restrictSupplier,
+            siteCode: data.siteCode,
+            businessUnit: userData.businessUnit,
+            loginId: userData.loginId,
+            isCaViewOnly: data.isCaViewOnly
+        }
+        return this.dataService.getSMRecord(request).then(result => result.data);
+    }
+
+
+    getSupplierListData(query){
+        let userData = this.dataService.getUser().getUserData();
+
+        let request = {
             "businessUnit": userData.businessUnit,
-            "queryRequest": null
+            "queryRequirements": query
 
         }
         return this.dataService.getSupplierListData(request).then(result => result.data);
@@ -414,4 +437,5 @@ class supplierQueryService {
 }
 
 supplierQueryService.factory.$inject = ['dataService'];
+//supplierQueryService.factory.$inject = ['suppliermasterdomain'];
 export default supplierQueryService;
