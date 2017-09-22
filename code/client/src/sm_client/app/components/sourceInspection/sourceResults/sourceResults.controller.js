@@ -13,7 +13,7 @@ class SourceResultsController extends SourceInspectionController {
         this.sourceResultsService = sourceResultsService;
         this.sourceResultsGridContainer = 'sourceResultsGridContainer';
         this.sourceResultsGridConfig = this.listGridConfig();
-        this.ssourceResultsgridCanEdit = this.gridCanEdit;
+        this.sourceResultsgridCanEdit = true;
         this.loadSICriteriaGrid();
         
     }
@@ -23,13 +23,11 @@ class SourceResultsController extends SourceInspectionController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.sourceResultsService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
-            mode: 'row'
+            mode: 'cell'
         }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': 'vm.gridcanedit',
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);         
@@ -94,11 +92,13 @@ class SourceResultsController extends SourceInspectionController {
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);            
         }
+        gridConfig['paging'] = {pageSize: 5}
+        
         return gridConfig;   
     }
 
     loadSICriteriaGrid() {
-        this.siCritGridData = this.domain.getDomainData().siCriteriaDTO;
+        this.siCritGridData = this.domain.getResultData().siCriteriaDTO;
     }
 
 }

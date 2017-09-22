@@ -1,4 +1,4 @@
-<div ng-hide="vm.isFromSupplierMaster">
+<!-- <div ng-hide="vm.isFromSupplierMaster">
     <p> Supplier Recovery </p>
     <div class="page-bar">
         <ul class="page-breadcrumb">
@@ -8,10 +8,10 @@
             </li>
         </ul>
     </div>
-</div>
+</div> -->
 <div class="white-bk">
     <div class="row">
-        <div class="col-sm-7">
+        <div class="col-sm-3">
             <button class="btn btn-default" ng-click="vm.clickFirst()">
                 <span class="glyphicon glyphicon-step-backward "></span>
             </button>
@@ -25,38 +25,52 @@
                 <span class="glyphicon glyphicon-step-forward "></span>
             </button>
         </div>
+        <div ng-hide="vm.isFromSupplierMaster" class="col-sm-9">
+            <div class="panel panel-default panel-border" id="panel1">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vm.vari[0].QUERY}}</a>
+                    </h4>
+                </div>
+                <div id="collapseOne" class="panel-collapse collapse">
+                    <div class="col-sm-12">
+                        <div class="col-sm-6">
+                            <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+                            <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
+                            <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" ng-model="vm.canumber">
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-6">
+                            <label for="">{{vm.vari[0].REFERENCE_NUMBER}}</label>
+                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.refNumber">
+                        </div>
+                        <div class="col-sm-6 ">
+                            <label for="">{{vm.vari[0].DOCUMENT_TYPE}}</label>
+                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.docTypes">
+                        </div>
+                    </div>
+                    <div class="col-sm-12" >
+                        <div class="col-sm-10" style="padding: 5px 0px 5px 15px;">
+                            <button class="btn btn-sm" ng-click="vm.clearFilters()">{{vm.vari[0].CLEAR_FILTERS}}</button>
+                        </div>
+                        <div class="col-sm-2" style="padding: 5px 15px 5px 0px;">
+                            <button class="btn btn-primary btn-sm pull-right" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <a ng-hide="vm.isFromSupplierMaster" class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
-    <div class="row header-menu collapse">
-        <div class="col-sm-12">
-            <div class="col-sm-6">
-                <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-                <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier">
-            </div>
-            <div class="col-sm-6">
-                <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
-                <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" ng-model="vm.canumber">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-6">
-                <label for="">{{vm.vari[0].REFERENCE_NUMBER}}</label>
-                <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.refNumber">
-            </div>
-            <div class="col-sm-6 ">
-                <label for="">{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.docTypes">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-10">
-                <button class="btn" ng-click="vm.clearFilters()">{{vm.vari[0].CLEAR_FILTERS}}</button>
-            </div>
-            <div class="col-sm-2">
-                <button class="btn-default" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
-            </div>
-        </div>
-    </div>
+  
+    <!-- <div id="collapseOne" class="panel-collapse collapse"></div>
+        <a ng-hide="vm.isFromSupplierMaster" class="open-detail collapsed" data-toggle="collapse" data-target=".header-menu"></a><br>
+    </div> -->
+    <!-- <div class="row header-menu collapse"> -->
+
     <div class="row">
         <div class="col-sm-12">
             <tipgrid 
@@ -74,6 +88,7 @@
             </tipgrid>
         </div>
     </div>
+    <hr>
     <div>
         <div class="row">
             <div class="col-sm-12">

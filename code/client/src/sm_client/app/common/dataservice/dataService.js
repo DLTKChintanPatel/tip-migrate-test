@@ -1236,6 +1236,10 @@ class DataService {
         return this.doPut('nc/getNcSerialMasterFromNcSerialDisp',params);
     }
 
+    getAllocatedBasedOnLetterForCls(params){
+        return this.doPut('nc/getNcSerialMasterFromNcSerialCls',params);
+    }
+
     saveNcSerialCreatePerLetterPerTracebility(params){
         return this.doPut('nc/saveNcSerialCreate',params);
     }
@@ -1244,12 +1248,20 @@ class DataService {
         return this.doPut('nc/saveNcSerialDisp',params);
     }
 
+    saveNcSerialClsPerLetterPerTracebility(params){
+        return this.doPut('nc/saveNcSerialCls',params);
+    }
+
     deleteNcSerialCreate(params){
         return this.doPut('nc/deleteNcSerialCreate',params);
     }
 
     deleteNcSerialDisp(params){
         return this.doPut('nc/deleteNcSerialDisp',params);
+    }
+
+    deleteNcSerialCls(params){
+        return this.doPut('nc/deleteNcSerialCls',params);
     }
 
     validatePartNum(params){
@@ -1296,6 +1308,10 @@ class DataService {
         return this.doPut('nc/saveDisposition', params);
     }
 
+    saveNcClosure(params){
+        return this.doPut('nc/saveClosure', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1317,10 +1333,14 @@ class DataService {
          return this.doPut('si/createBegin', params);
     }
 
-	getSiInitData(params){
-         return this.doPut('si/initiation', params);
+	getSiIdentiData(params){
+         return this.doPut('si/getSiIdentification', params);
     }
 
+    getInitiatedCritData(params){
+        return this.doPut('si/criteriaInitiate', params);
+    }
+    
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
     }

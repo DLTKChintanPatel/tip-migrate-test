@@ -75,18 +75,17 @@ class SupplierRecoveryController extends SupplierManagementController{
 
     applyFilters(){
         let params = this.getParamBase();
-        this.supplier = '1000';
         if (this.supplier.length > 2){
-            params.supplierList = this.supplier.split(this.delimiter);
+            params.supplierList = this.supplier.split(this.delimiter).map((item)=>item.trim());
         }
         if (this.canumber.length > 2){
-            params.caNumberList = this.canumber.split(this.delimiter);
+            params.caNumberList = this.canumber.split(this.delimiter).map((item)=>item.trim());
         }
         if (this.refNumber.length > 2){
-            params.referenceDocumentList = this.refNumber.split(this.delimiter);
+            params.referenceDocumentList = this.refNumber.split(this.delimiter).map((item)=>item.trim());
         }
         if (this.docTypes.length > 2){
-            params.docTypeLIst = this.docTypes.split(this.delimiter);
+            params.docTypeLIst = this.docTypes.split(this.delimiter).map((item)=>item.trim());
         }
 
         this.sqmData = this.supplierRecoveryService.getSQMData(params)
@@ -124,7 +123,8 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.canumber = "";
         this.refNumber = "";
         this.docTypes = ""      
-        this.sqmData = [];
+        //Not sure if we need to clear the grid on clearing filter
+        //this.sqmData = [];
     }
 
     getParamBase(){

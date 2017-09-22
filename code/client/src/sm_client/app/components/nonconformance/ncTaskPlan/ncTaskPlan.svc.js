@@ -15,22 +15,37 @@ class ncTaskPlanService {
     }
 
     saveNcTaskPlans(request, hideLoadPanel) {
-        return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => result.data);
+        return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => {
+            for (let i = 0; i < result.data.ncTaskPlans.length; i++) {
+                let taskPlan =  result.data.ncTaskPlans[i];
+                //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                // taskPlan.taskCompleteBool = (taskPlan.taskComplete == 'T' ? true : false);
+                // taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
+
+                // taskPlan.inspectCompleteBool = (taskPlan.inspectComplete == 'T' ? true : false);
+                // taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType, request);
+            }
+            return result.data;
+        });
     }
 
-    ncTaskPlanGridData(request){
+    ncTaskPlanGridData(request){  
         return this.dataService.nonconformanceTaskLoad(request).then(result => {
+            $log.info('ncTaskPlanGridData received', result);
             for (let i = 0; i < result.data.taskPlanData.length; i++) {
                 let taskPlan =  result.data.taskPlanData[i];
                 //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
-                taskPlan.taskCompleteBool = (taskPlan.taskComplete === 'T' ? true : false);
-                taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                // taskPlan.taskCompleteBool = (taskPlan.taskComplete == 'T' ? true : false);
+                // taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
                 taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
 
-                taskPlan.inspectCompleteBool = (taskPlan.inspectComplete === 'T' ? true : false);
-                taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                // taskPlan.inspectCompleteBool = (taskPlan.inspectComplete == 'T' ? true : false);
+                // taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
                 taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType, request);
             }
+            return result.data;
         });
     }
 
@@ -39,7 +54,7 @@ class ncTaskPlanService {
     }
 
     isTaskCompleteEditable(taskPlanType, request) {
-        if (request.allowEditKeyTaskData.toLowerCase() === 't' || request.ncStatus.toLowerCase() === 'wcl') {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') && request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return true;
@@ -56,7 +71,7 @@ class ncTaskPlanService {
         }
     }
     isInspectionCompleteEditable(taskPlanType, request) {
-        if (request.allowEditKeyTaskData.toLowerCase() === 't' || request.ncStatus.toLowerCase() === 'wcl') {
+        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() === 'wcl') && request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return false;
@@ -100,66 +115,86 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'ncLetter',
                 caption: lang.NC_LETTER,
-                cssClass: self.ncType.consolidateTaskPlan === 'T'? '':'readonly',
-                allowEditing: self.ncType.consolidateTaskPlan === 'T'? true:false
+                cssClass: (self.ncType.consolidateTaskPlan === 'T')? '':'readonly',
+                allowEditing: (self.ncType.consolidateTaskPlan === 'T')? true:false
             }, 
             {            
                 alignment: 'center',
                 dataField: 'assignTo',
-                caption: lang.ASSIGNED_TO
+                caption: lang.ASSIGNED_TO,
+                allowEditing: false,
             },
             {            
                 alignment: 'center',
                 dataField: 'dateActionDue',
                 caption: lang.DATE_ACTION_DUE,
-                dataType: "date"
+                dataType: "date",
+                allowEditing: false
             },
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_ACTION_DUE,
-                dataType: "date"
+                dataType: "date",
+                allowEditing: false
             }, 
             {
                 alignment: 'center',
-                dataField: 'taskCompleteBool',
-                caption: lang.CORRECT_OR_PREVENT,
+                dataField: 'taskComplete',
+                caption: lang.TASK_COMPLETE,
                 dataType: 'boolean',
-                allowEditing: true
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.taskComplete == "T")? true: false;
+                    return cellvalue;
+                }
             },
             {
                 alignment: 'center',
-                dataField: 'inspectCompleteBool',
-                caption: lang.CORRECT_OR_PREVENT,
+                dataField: 'inspectComplete',
+                caption: lang.INSP_COMPLETE,
                 dataType: 'boolean',
-                allowEditing: true
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.inspectComplete == 'T' || data.inspectComplete == true) ? true: false;
+                    return cellvalue;
+                }
             },
             {            
                 alignment: 'center',
                 dataField: 'skillLevel',
-                caption: lang.ASSIGNED_TO
+                caption: lang.SKILL_LEVEL,
+
             },
             {            
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 caption: lang.DATE_COMPLETED,
-                dataType: "date"
+                dataType: "date",
+                allowEditing: false
             },
             {            
                 alignment: 'center',
                 dataField: 'completedBy',
-                caption: lang.COMPLETED_BY
+                caption: lang.COMPLETED_BY,
+                allowEditing: false
             },
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_MODIFIED,
-                dataType: "date"
+                dataType: "date",
+                allowEditing: false
             },
             {            
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.MODIFIED_BY
+                caption: lang.MODIFIED_BY,
+                allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'taskPlanType',
+                caption: "Task Plan Type",
+                allowEditing: false
             },
             // {            
             //     alignment: 'center',

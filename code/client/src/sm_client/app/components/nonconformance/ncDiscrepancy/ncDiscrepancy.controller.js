@@ -579,18 +579,20 @@ class ncDiscrepancyController extends NonconformanceController {
         return false
     }
 
+    openTaskPlanning() {
+        let params = {
+            currentLetter: this.ncLineItem.ncLetter,
+            fromState: this.$state.current.name
+        }
+        this.$state.go('app.nonconformance.nctaskplan', params);
+    }
+
     process(){
         this.saveData().then(data =>{
             // this.loadMemoTextForLetter().then(data =>{
                 this.validateNclinesData();
             // })
         });
-    }
-
-    loadNcDescInRequestObj(){
-         for(let i=0; i<=this.scope.letterHighest;i++){
-            
-         }
     }
 
     validateNclinesData(){
