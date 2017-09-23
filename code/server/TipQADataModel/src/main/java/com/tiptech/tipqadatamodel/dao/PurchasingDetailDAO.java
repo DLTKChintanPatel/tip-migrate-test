@@ -48,7 +48,11 @@ public class PurchasingDetailDAO extends BaseDAO{
         }
         
         if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
-            sql.append("and RI.PO_NUMBER = :poNumber ");
+            if (request.getPoNumber().contains("%") || request.getPoNumber().contains("_")){
+                sql.append("and RI.PO_NUMBER like :poNumber ");
+            } else {
+                sql.append("and RI.PO_NUMBER = :poNumber ");
+            }
         }
         
         if (request.getPoLine() != null){
@@ -56,31 +60,59 @@ public class PurchasingDetailDAO extends BaseDAO{
         }
         
         if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-            sql.append("and RI.PART_NUMBER = :partNumber ");
+            if (request.getPartNumber().contains("%") || request.getPartNumber().contains("_")){
+                sql.append("and RI.PART_NUMBER like :partNumber ");                
+            } else {
+                sql.append("and RI.PART_NUMBER = :partNumber ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getAltPartNumber())) {
-            sql.append("and RI.ALT_MAT_NUM = :altPartNumber ");
+            if (request.getAltPartNumber().contains("%") || request.getAltPartNumber().contains("_")){
+                sql.append("and RI.ALT_MAT_NUM like :altPartNumber ");
+            } else {
+                sql.append("and RI.ALT_MAT_NUM = :altPartNumber ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getMfgPartNumber())) {
-            sql.append("and RI.MFG_PART_NUMBER = :mfgPartNumber ");
+            if (request.getMfgPartNumber().contains("%") || request.getMfgPartNumber().contains("_")){
+                sql.append("and RI.MFG_PART_NUMBER like :mfgPartNumber ");                
+            } else {
+                sql.append("and RI.MFG_PART_NUMBER = :mfgPartNumber ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getSupplierPartNumber())) {
-            sql.append("and RI.SUPPLIER_PART_NUMBER = :supplierPartNumber ");
+            if (request.getSupplierPartNumber().contains("%") || request.getSupplierPartNumber().contains("_")){
+                sql.append("and RI.SUPPLIER_PART_NUMBER like :supplierPartNumber ");                
+            } else {
+                sql.append("and RI.SUPPLIER_PART_NUMBER = :supplierPartNumber ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-            sql.append("and RI.SUPPLIER = :supplier ");
+            if (request.getSupplier().contains("%") || request.getSupplier().contains("_")){
+                sql.append("and RI.SUPPLIER like :supplier ");                
+            } else {
+                sql.append("and RI.SUPPLIER = :supplier ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-            sql.append("and RI.SITE_CODE = :siteCode ");
+            if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")){
+                sql.append("and RI.SITE_CODE like :siteCode ");                
+            } else {
+                sql.append("and RI.SITE_CODE = :siteCode ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getRouteCode())) {
-            sql.append("and RI.ROUTE_CODE_SN = :routeCode ");
+            if (request.getRouteCode().contains("%") || request.getRouteCode().contains("_")){
+                sql.append("and RI.ROUTE_CODE_SN like :routeCode ");
+            } else {
+                sql.append("and RI.ROUTE_CODE_SN = :routeCode ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getInspRequired())) {
@@ -96,15 +128,27 @@ public class PurchasingDetailDAO extends BaseDAO{
         }
         
         if (!StringHelper.isNullorEmpty(request.getContractHeader())) {
-            sql.append("and RI.CONTRACT_HEADER = :contractHeader ");
+            if (request.getContractHeader().contains("%") || request.getContractHeader().contains("_")){
+                sql.append("and RI.CONTRACT_HEADER like :contractHeader ");
+            } else {
+                sql.append("and RI.CONTRACT_HEADER = :contractHeader ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getPriorityRating())) {
-            sql.append("and RI.PRIORITY_RATING = :priorityRating ");
+            if (request.getPriorityRating().contains("%") || request.getPriorityRating().contains("_")){
+                sql.append("and RI.PRIORITY_RATING like :priorityRating ");
+            } else {
+                sql.append("and RI.PRIORITY_RATING = :priorityRating ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getPlanningStatus())) {
-            sql.append("and RI.PLANNING_STATUS = :planningStatus ");
+            if (request.getPlanningStatus().contains("%") || request.getPlanningStatus().contains("_")){
+                sql.append("and RI.PLANNING_STATUS like :planningStatus ");
+            } else {
+                sql.append("and RI.PLANNING_STATUS = :planningStatus ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getTransactionStatus())) {
@@ -128,19 +172,35 @@ public class PurchasingDetailDAO extends BaseDAO{
         }
         
         if (!StringHelper.isNullorEmpty(request.getPartGroup())) {
-            sql.append("and GIM.PART_GROUP = :partGroup ");
+            if (request.getPartGroup().contains("%") || request.getPartGroup().contains("_")){
+                sql.append("and GIM.PART_GROUP like :partGroup ");
+            } else {
+                sql.append("and GIM.PART_GROUP = :partGroup ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            sql.append("and GIM.COMM_REF_NUM = :commodityCode ");
+            if (request.getCommodityCode().contains("%") || request.getCommodityCode().contains("_")){
+                sql.append("and GIM.COMM_REF_NUM like :commodityCode ");
+            } else {
+                sql.append("and GIM.COMM_REF_NUM = :commodityCode ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getPartCriticalityCode())) {
-            sql.append("and GIM.PART_CRITICALITY_CODE = :partCriticalityCode ");
+            if (request.getPartCriticalityCode().contains("%") || request.getPartCriticalityCode().contains("_")){
+                sql.append("and GIM.PART_CRITICALITY_CODE like :partCriticalityCode ");
+            } else {
+                sql.append("and GIM.PART_CRITICALITY_CODE = :partCriticalityCode ");
+            }
         }
         
         if (!StringHelper.isNullorEmpty(request.getPartFamily())) {
-            sql.append("and GIM.PART_FAMILY = :partFamily ");
+            if (request.getPartFamily().contains("%") || request.getPartFamily().contains("_")){
+                sql.append("and GIM.PART_FAMILY like :partFamily ");
+            } else {
+                sql.append("and GIM.PART_FAMILY = :partFamily ");
+            }
         }
         
         if (request.getReleaseNumber() != null){
