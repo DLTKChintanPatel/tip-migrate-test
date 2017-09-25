@@ -30,11 +30,7 @@ class ReceiptsController extends PurchasingDetailController{
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);         
         }
-
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            this.getItemSpecificRemarks(rowIdentifier);
-        }
+        
         return gridConfig;   
     }
 

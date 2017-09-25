@@ -34,14 +34,15 @@ class PurchasingDetailService {
         });
     }
 
-    getPurchaseLineData() {
+    getPurchaseLineData(rowData) {
         let params = this.getParamBase();
-        params.poNumber = this.purchaseData.poNumber;
-        params.poLine = this.purchaseData.poLineNumber;
-        params.releaseNumber = this.purchaseData.releaseNumber;
+        params.poNumber = rowData.poNumber;
+        params.poLine = rowData.poLineNumber;
+        params.releaseNumber = rowData.releaseNumber;
 
+        this.currentPOLine = rowData;
         $log.info('currentPOLine params', params);
-        this.currentPOLine = this.dataService.getPurchasingDetailList(params).then(data => {
+        this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
@@ -51,8 +52,26 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                $log.info('currentPOLine return data', data);
-                this.currentPOLine = data.data[0];
+                this.currentPOLine = angular.extend(rowData, data.data);
+                $log.info('currentPOLine return data', this.currentPOLine);
+
+                if (this.currentPOLine.purchaseNotesMtsn != 0){
+                    
+                    this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {                   
+                            this.currentPOLine.poLineNotes = data.text
+                        }
+                    });;
+
+                }
+                
                 angular.element('#tabPOLine').trigger('click');
             }
         });
@@ -129,6 +148,32 @@ class PurchasingDetailService {
         return params;
     }
 
+    getClausesGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'clauseCode',
+                caption: lang.CLAUSE_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'clauseDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            }
+        ];
+        
+        return columns;
+    }
     getReceiptsGridColumns(lang) {
         let columns = [
             {
@@ -358,6 +403,20 @@ class PurchasingDetailService {
             "masterBusinessUnit": userData.masterBusinessUnit,
             "rStatus": activeStatus
         }
+    }
+
+    getSpecificRemarks(mtsn){
+        //Needs 
+        //businessUnit
+        //moduleType
+        //rStatus
+        //mtsn
+        let params = this.getParamBase();
+        params.rStatus = 'A';
+        params.moduleType = "RI";
+        params.mtsn = mtsn;
+
+        return this.dataService.getMemo(params).then(result => result.data);
     }
 
     static factory(dataService) {

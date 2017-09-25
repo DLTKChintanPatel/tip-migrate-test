@@ -50,7 +50,7 @@ class GridViewController extends PurchasingDetailController{
         this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.gridViewService.purchaseData.businessUnit = rowData.businessUnit;
 
-        this.gridViewService.getPurchaseLineData();
+        this.gridViewService.getPurchaseLineData(rowData);
     }
 
     updatePOLines(){
