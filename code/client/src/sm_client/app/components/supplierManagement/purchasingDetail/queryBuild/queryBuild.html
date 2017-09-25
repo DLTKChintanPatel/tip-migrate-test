@@ -2,6 +2,17 @@
     <div class="row">
         <div class="row" id='Midlde_Secion_with_MRP_STATUS'>
             <div class="col-sm-12">&nbsp;</div>
+            <div class="col-sm-6">
+            </div>
+            <div class="col-sm-6">
+                <label>
+                    <input type="checkbox" id="activeStatus"  ng-model="vm.purchaseData.activeStatus">
+                    {{vm.vari[0].ACTIVE_STATUS}}
+                </label>
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
+                <button type="submit" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.getQueryData()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+            <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-12">
                 <div class="col-sm-2">
                     <label for="poNumberSearch">{{vm.vari[0].PO_NUMBER}}</label>
@@ -186,19 +197,25 @@
                     <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed">
                 </div>
                 <div class="col-sm-2">
-                    <label for="transactionStatus">{{vm.vari[0].TRANSACTION_STATUS}}</label>
+                    <label for="dateMRPNeeded">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <select type="text" class="form-control input-sm" id="transactionStatus" ng-model="vm.purchaseData.transactionStatus">
-                        
-                    </select>
+                    <input type="date" class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.purchaseData.dateMRPNeeded">
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-2">
-                   
+                    <label for="transactionStatus">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                 </div>
-                <div class="col-sm-10">
+                <div class="col-sm-4">
+                    <select type="text" class="form-control input-sm" id="transactionStatus" ng-model="vm.purchaseData.transactionStatus">
+                                
+                    </select>
+                </div>
+                <div class="col-sm-2">
+
+                </div>
+                <div class="col-sm-4">
                     <label>
                     <input type="checkbox" id="inspectionRequired" placeholder="" ng-model="vm.purchaseData.inspectionRequired">
                     {{vm.vari[0].INSPECTION_REQUIRED}}

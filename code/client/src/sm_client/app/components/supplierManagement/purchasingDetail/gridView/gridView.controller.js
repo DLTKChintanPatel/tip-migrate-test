@@ -14,11 +14,11 @@ class GridViewController extends PurchasingDetailController{
         this.routeCode = "";
         this.inspectionRequired = null;
         
-        $log.info('gridViewService', gridViewService); 
-
         this.gridContainer = 'gridContainer';
         this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;
+
+        this.poDataList = this.gridViewService.poLineList;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -36,23 +36,32 @@ class GridViewController extends PurchasingDetailController{
 
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.getItemSpecificRemarks(rowIdentifier);
+            
+            this.updateHeaderSection(e.selectedRowsData[0]);
         }
         return gridConfig;   
+    }
+
+    updateHeaderSection(rowData){
+      //  $log.info('rowData', rowData);
+        this.gridViewService.purchaseData.poNumber = rowData.poNumber; 
+        this.gridViewService.purchaseData.releaseNumber = rowData.releaseNumber;
+        this.gridViewService.purchaseData.poLineNumber = rowData.poLine;
+        this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+        this.gridViewService.purchaseData.businessUnit = rowData.businessUnit;
+
+        this.gridViewService.getPurchaseLineData(rowData);
+    }
+
+    updatePOLines(){
+        //TODO Do something 
+        angular.element('#massUpdate').modal('hide');
     }
 
     massUpdatePopup(){
         angular.element('#massUpdate').modal('show');
     }
 
-    getParamBase(){
-        let userData = this.dataService.getUser().getUserData();
-        return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "partNumber" : this.partNumber
-        } 
-    }
     
 }
 
