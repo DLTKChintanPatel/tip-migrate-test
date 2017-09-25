@@ -23,6 +23,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.selectTask = false;
         // this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
+        this.lineNumber = $stateParams.lineNumber;
         this.activate();
     }
     
@@ -745,7 +746,7 @@ class NcTaskPlanController extends NonconformanceController {
                 "isResultTextRevised":"F",
                 "isTaskPlanTextRevised": "F",
                 "lastEscLoginid": null,
-                "lineNumber":0,
+                "lineNumber":this.lineNumber? this.lineNumber:1,
                 "ncsn":this.ncRecord.ncsn,
                 "ncLetter": this.currentLetter? this.currentLetter : 'A',
                 "ncLetterOrd":0,
