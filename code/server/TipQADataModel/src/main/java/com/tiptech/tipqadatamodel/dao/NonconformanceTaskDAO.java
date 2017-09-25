@@ -152,8 +152,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(String businessUnit, String masterBusinessUnit, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
-        if (businessUnit == null || ncsn == null){
+    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
+        if (businessUnitList == null || businessUnitList.isEmpty()){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -170,7 +170,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
-        sql.append("  AND (NC_TASK_CODE.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  AND (NC_TASK_CODE.BUSINESS_UNIT IN (:businessUnitList)) \n");
         sql.append("LEFT OUTER JOIN NCLINE_D NCD \n");
         sql.append("  ON (NCD.NCSN = NC_TASK_PLAN.NCSN) \n");
         sql.append("  AND (NCD.NC_LETTER = NC_TASK_PLAN.NC_LETTER) \n");
@@ -185,7 +185,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
                 sql.append("AND (NC_TASK_PLAN.NC_LETTER = :ncLetter) \n");
             }
         }
-        else if(!ncLetterList.isEmpty()){
+        else if(ncLetterList != null && !ncLetterList.isEmpty()){
             sql.append("AND (NC_TASK_PLAN.NC_LETTER IN (:ncLetterList)) \n");
         }
 
@@ -200,8 +200,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("ncsn", ncsn);
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
@@ -220,6 +219,25 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
         return response;
     }
+    
+    public HashSet getLetterAndLineByTaskPlan(String businessUnit, Long ncsn){
+        String sql = 
+                "select distinct NC_LETTER,LINE_NUMBER \n" +
+                "from NC_TASK_PLAN \n" +
+                "where \n" +
+                "NCSN = :ncsn and \n" +
+                "BUSINESS_UNIT = :businessUnit"; 
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        HashSet lettersAndLine = new HashSet();
+        for(Object[] letter : queryResponse){
+            lettersAndLine.add(((String)letter[0])+((String)letter[1]));
+        }
+        return lettersAndLine;
+  }
     
     public List<String> getUsersApprGrps(String businessUnit, String loginId){
         if (businessUnit == null || loginId == null){
