@@ -1091,7 +1091,6 @@ class SupplierCategoryController extends ComponentController {
         this.qualitativeTotal(this.qicWeightsData);
 }
     onDefaultContactLoginChange(){
-    updateField(){
         this.isSrCategroyUpdated = true;
         this.isSrCategoryDefaultLoginUpdated = true;
     }
@@ -1102,7 +1101,6 @@ class SupplierCategoryController extends ComponentController {
     updateField(toValue){
         this.isSrCategroyUpdated = true;
     }
-    openListTab(){
     openListTab(){
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating) ? true : this.isSrCategroyUpdated;
