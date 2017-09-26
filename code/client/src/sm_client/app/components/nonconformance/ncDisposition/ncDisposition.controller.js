@@ -402,6 +402,15 @@ class ncDispositionController extends NonconformanceController {
         return false
     }
 
+    openTaskPlanning() {
+        $log.info('openTaskPlanning');
+        let params = {
+            currentLetter: this.ncLineItem.ncLetter,
+            fromState: this.$state.current.name
+        }
+        this.$state.go('app.nonconformance.nctaskplan', params);
+    }
+
     process(){
         this.saveData().then(data =>{
             // this.loadMemoTextForLetter().then(data =>{
@@ -430,7 +439,7 @@ class ncDispositionController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return false;
             }          
-            if(this.ncType.allowZeroSplit == 'T' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)){
+            if(this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)){
                 this.lookUpUIElementById["lineQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": "+ this.ncData.nclinesD[i].letterAndLine;
                 angular.element('#warningMess').modal('show');

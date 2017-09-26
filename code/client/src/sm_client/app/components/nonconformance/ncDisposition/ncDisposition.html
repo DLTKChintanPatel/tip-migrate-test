@@ -42,7 +42,8 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
+        <!-- <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly"> -->
+        <div class="fixed-footer-button" >
                 <div class="div-display-inline"> 
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-hide="vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                 </div>
@@ -53,7 +54,7 @@
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                 </div>
                 <div class="div-display-inline"> 
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlans()" ng-show="vm.ncType.activateDispositionManager == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-show="vm.ncType.activateDispositionManager == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
                 </div>
                 <div class="div-display-inline"> 
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
@@ -64,7 +65,7 @@
                 <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-show="vm.ncData.ncPwadminObject.allowProcDis == 'T'">{{vm.vari[0].PROCESS}}</button>
                 </div>
-            </div> 
+        </div> 
     </div>
 </div>
 <!-- General warning model -->

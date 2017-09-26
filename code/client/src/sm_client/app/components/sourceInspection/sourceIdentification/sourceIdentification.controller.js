@@ -264,6 +264,21 @@ class SourceIdentificationController extends SourceInspectionController {
         }                
     }
 
+    // Initiate Criteria on status of W 
+    InitiateCrit(){
+        this.siResultData = this.sourceIdentificationService.getInitiatedCritData(this.siIdentificationData.riRecord)
+        .then(data => {
+                $log.info('Received Selected Row Data: ', data);
+                if (data.message) {                    
+                    this.$state.go('error', { data: data.message }); 
+                }else{
+                    this.siResultData = data;
+                    this.domain.setResultData(this.siResultData);
+                    
+                }
+            }); 
+    }
+
     createSI(){
            angular.element('#siSerial').modal('show'); 
     };

@@ -1,0 +1,125 @@
+'use strict';
+import $log from 'hlog';
+import PurchasingDetailController from '../purchasingDetail.controller';
+import GridController from '../../../grid/grid.controller';
+
+class PoLineController extends PurchasingDetailController{
+    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
+        super(poLineService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+        this.domain = suppliermanagementdomain;        
+        this.dataService = dataService;  
+        this.poLineService = poLineService;   
+        this.vari = this.dataService.returnLanguage();    
+        
+        this.poLineDetails = this.poLineService.currentPOLine;
+        this.poLineNoteAttachSettings = {};
+        this.causeNotesAttachSettings = {};
+
+        this.gridContainer = 'gridContainer';
+        this.gridConfig = this.listGridConfig();
+        this.gridcanedit = false;
+
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });       
+
+        this.initAttachmentBars();
+
+        this.purchaseOrderLineNotes = [  
+            {
+                id: "purchaseOrderLineNotes",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "PURCHASE_ORDER_LINE_NOTES",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "poLineDetails",
+                bindValue: "poLineNotes",
+                attachmentSettingsName: "poLineNoteAttachSettings",
+                attachmentSaveEventName: "savePOLineNoteAttachments",
+                ngChangeEventName: "", 
+            }
+        ];
+        this.causeNotes =[
+            {
+                id: "clauseNotes",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "CLAUSE_ID_NOTES",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "descriptionText",
+                attachmentSettingsName: "causeNotesAttachSettings",
+                attachmentSaveEventName: "",
+                ngChangeEventName: "", 
+            }
+        ];
+    }
+
+    initAttachmentBars() {
+        this.poLineNoteAttachSettings = {
+            isViewOnly: false,
+            moduleType: "RI",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.causeNotesAttachSettings = {
+            isViewOnly: false,
+            moduleType: "RI",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.setupAttachBars(this.poLineNoteAttachSettings);
+        this.setupAttachBars(this.causeNotesAttachSettings);
+
+    }
+
+    savePOLineNoteAttachments(attachmentGrp) {
+        this.poLineDetails.attachmentGrp = attachmentGrp;
+        this.poLineDetails.isAttachmentRevised = 'T';
+    }
+
+    listGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);         
+        }
+
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            this.getClauseNote(rowIdentifier);
+        }
+        
+        return gridConfig;   
+    }
+
+    getClauseNote(rowIdentifier){
+
+    }
+
+    getParamBase(){
+        let userData = this.dataService.getUser().getUserData();
+        return {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit,
+                "partNumber" : this.partNumber
+        } 
+    }
+    
+}
+
+export default PoLineController;

@@ -17,22 +17,22 @@ class SupplierRecoveryService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'supplierId',
+                dataField: 'supplier',
                 caption: lang.SUPPLIER,
             },
             {
                 alignment: 'center',
-                dataField: 'CANumber',
+                dataField: 'canumber',
                 caption: lang.CA_NUMBER,
             },
             {
                 alignment: 'center',
-                dataField: 'refDoc',
+                dataField: 'referenceDocument',
                 caption: lang.REFERENCE_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'docType',
+                dataField: 'documentType',
                 caption: lang.DOCUMENT_TYPE,
             },
             {
@@ -120,14 +120,13 @@ class SupplierRecoveryService {
         //moduleType
         //rStatus
         //mtsn
-        params.moduleType = "SR";
-        params.rStatus = "R";
+        params.moduleType = "CA";
+        params.rStatus = "A";
         return this.dataService.getMemo(params).then(result => result.data);
     }
 
     getSQMData(params) {
-        // TODO make call;
-        return [];
+        return this.dataService.getSupplierRecovery(params).then(result => result.data);
     }
 
     static factory(dataService) {

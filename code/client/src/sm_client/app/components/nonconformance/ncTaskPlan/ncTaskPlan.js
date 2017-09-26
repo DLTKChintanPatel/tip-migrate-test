@@ -20,7 +20,8 @@ let ncTaskPlan = angular.module('ncTaskPlan', [
                 url: '/nctaskplan',
                 params: { 
                     currentLetter : null,
-                    fromState: null
+                    fromState: null,
+                    lineNumber : null,
                 },
                 template: '<nctaskplan></nctaskplan>'
             });

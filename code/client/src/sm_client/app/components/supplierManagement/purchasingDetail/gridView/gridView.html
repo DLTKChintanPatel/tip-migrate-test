@@ -1,0 +1,35 @@
+<div>
+    <div class="row form-inline">
+        <div class="row">
+            <div class="col-sm-12">
+                <button class="btn" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
+            </div>
+            <div class="col-sm-12">
+                <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.poDataList"></tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- PO Line Item Mass Update box modal -->
+<div class="modal" id="massUpdate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-sm-6">
+                    <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
+                    <input type="text" class="form-control input-sm" id="routeCode" ng-model="vm.routeCode">
+                </div>
+                <div class="col-sm-12">
+                    <label>
+                        <input type="checkbox" id="inspectionRequired" placeholder="" ng-model="vm.inspectionRequired">
+                        {{vm.vari[0].INSPECTION_REQUIRED}}
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.updatePOLines()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button class="btn btn-default " type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+            </div>
+        </div>
+    </div>
+</div>

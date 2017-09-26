@@ -1,0 +1,429 @@
+'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
+
+
+class PurchasingDetailService {
+
+    constructor(dataService) {
+        this.dataService = dataService;
+        this.purchaseData = {};
+        this.purchaseData.activeStatus = true;
+        this.poLineList = [];
+        this.currentPOLine = {};
+        this.resetPurchaseDataFilters();
+    }
+
+    getPurchaseData() {
+        let params = this.mapToQueryFields();
+
+        this.poLineList = this.dataService.getPurchasingDetailList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                $log.info('poLineList return data', data);
+                this.poLineList = data.data;
+                angular.element('#tabGridView').trigger('click');
+            }
+        });
+    }
+
+    getPurchaseLineData(rowData) {
+        let params = this.getParamBase();
+        params.poNumber = rowData.poNumber;
+        params.poLine = rowData.poLineNumber;
+        params.releaseNumber = rowData.releaseNumber;
+
+        this.currentPOLine = rowData;
+        $log.info('currentPOLine params', params);
+        this.dataService.getPurchasingDetail(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.currentPOLine = angular.extend(rowData, data.data);
+                $log.info('currentPOLine return data', this.currentPOLine);
+
+                if (this.currentPOLine.purchaseNotesMtsn != 0){
+                    
+                    this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {                   
+                            this.currentPOLine.poLineNotes = data.text
+                        }
+                    });;
+
+                }
+                
+                angular.element('#tabPOLine').trigger('click');
+            }
+        });
+    }
+    resetPurchaseDataFilters() {
+        //Main Page Variables
+        this.purchaseData.poNumber = "";
+        this.purchaseData.releaseNumber = "";
+        this.purchaseData.poLineNumber = "";
+        this.purchaseData.shipmentNumber = "";
+        this.purchaseData.businessUnit = "";
+
+        // Search Parameters
+        this.purchaseData.poNumberSearch = "";
+        this.purchaseData.poLineNumSearch = "";
+        this.purchaseData.partNumSearch = "";
+        this.purchaseData.releaseNumSearch = "";
+        this.purchaseData.shipNumSearch = "";
+        this.purchaseData.altPartNumSearch = "";
+        this.purchaseData.mfgPartNumSearch = "";
+        this.purchaseData.supplierPartNumSearch = "";
+        this.purchaseData.supplierSearch = "";
+        this.purchaseData.siteCodeSearch = "";
+        this.purchaseData.commodityCode = "";
+        this.purchaseData.partFamily = "";
+        this.purchaseData.partCriticalityCode = "";
+        this.purchaseData.partGroup = "";
+        this.purchaseData.routeCode = "";
+        this.purchaseData.contractHeader = "";
+        this.purchaseData.contractLineItem = "";
+        this.purchaseData.priorityRating = "";
+        this.purchaseData.planningStatus = "";
+        this.purchaseData.dateScheduled = null;
+        this.purchaseData.poLineStatus = "";
+        this.purchaseData.dateOriginallyPromised = null;
+        this.purchaseData.purchaseType = "";
+        this.purchaseData.dateProcessed = null;
+        this.purchaseData.transactionStatus = "";
+        this.purchaseData.inspectionRequired = null;
+        this.purchaseData.dateMrpNeeded = null;
+    }
+
+    mapToQueryFields() {
+        let params = this.getParamBase();
+
+        params.poNumber = this.purchaseData.poNumberSearch;
+        params.poLine = this.purchaseData.poLineNumSearch;
+        params.partNumber = this.purchaseData.partNumSearch;
+        params.altPartNumber = this.purchaseData.altPartNumSearch;
+        params.mfgPartNumber = this.purchaseData.mfgPartNumSearch;
+        params.supplierPartNumber = this.purchaseData.supplierPartNumSearch;
+        params.supplier = this.purchaseData.supplierSearch;
+        params.siteCode = this.purchaseData.siteCodeSearch;
+        params.partFamily = this.purchaseData.partFamily;
+        params.partCriticalityCode = this.purchaseData.partCriticalityCode;
+        params.commodityCode = this.purchaseData.commodityCode;
+        params.partGroup = this.purchaseData.partGroup;
+        params.routeCode = this.purchaseData.routeCode;
+        params.dateScheduled = this.purchaseData.dateScheduled;
+        params.dateOriginallyPromised = this.purchaseData.dateOriginallyPromised;
+        params.dateProcessed = this.purchaseData.dateProcessed;
+        params.poLineStatus = this.purchaseData.poLineStatus;
+        params.inspRequired = this.purchaseData.inspectionRequired;
+        params.planningStatus = this.purchaseData.planningStatus;
+        params.purchaseType = this.purchaseData.purchaseType;
+        params.contractHeader = this.purchaseData.contractHeader;
+        params.contractLineItem = this.purchaseData.contractLineItem;
+        params.priorityRating = this.purchaseData.priorityRating;
+        params.transactionStatus = this.purchaseData.transactionStatus;
+        params.releaseNumber = this.purchaseData.releaseNumSearch;
+        params.shipmentNumber = this.purchaseData.shipNumSearch;
+        params.dateMrpNeeded = this.purchaseData.dateMrpNeeded;
+
+        return params;
+    }
+
+    getClausesGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'clauseCode',
+                caption: lang.CLAUSE_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'clauseDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            }
+        ];
+        
+        return columns;
+    }
+    getReceiptsGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'receiverNumber',
+                caption: lang.RECEIVE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateReceived',
+                caption: lang.DATE_RECEIVED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'transactionType',
+                caption: lang.TRANSACTION_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption: lang.PROJECT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poDistributionId',
+                caption: lang.PO_DISTRIBUTION_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'projectId',
+                caption: lang.PROJECT_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'taskId',
+                caption: lang.TASK_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotQty',
+                caption: lang.LOT_QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyOrdered',
+                caption: lang.QUANTITY_ORDERED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyDelivered',
+                caption: lang.QUANTITY_DELIVERED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyCancelled',
+                caption: lang.QUANTITY_CANCELED,
+            }
+        ];
+        return columns;
+    }
+
+    getGridViewGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspRequired',
+                caption: lang.INSPECTION_REQUIRED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'rStatus',
+                caption: lang.RECORD_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'transactionStatus',
+                caption: lang.TRANSACTION_STATUS,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'altPartNumber',
+                caption: lang.ALT_PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDescription',
+                caption: lang.PART_DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partFamily',
+                caption: lang.PART_FAMILY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partCriticalityCode',
+                caption: lang.PART_CRITICALITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'purchaseType',
+                caption: lang.PURCHASE_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'contractHeader',
+                caption: lang.CONTRACT_HEADER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'contractLineItem',
+                caption: lang.CONTRACT_LINE_ITEM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'priorityRating',
+                caption: lang.PRIORITY_RATING,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poLineStatus',
+                caption: lang.PO_LINE_STATUS,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partGroup',
+                caption: lang.PART_GROUP,
+            },
+            {
+                alignment: 'center',
+                dataField: 'commodityCode',
+                caption: lang.COMMODITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeCode',
+                caption: lang.ROUTE_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateProcessed',
+                caption: lang.DATE_PROCESSED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateScheduled',
+                caption: lang.DATE_SCHEDULED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateOrginallyPromised',
+                caption: lang.DATE_PROMISED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'planningStatus',
+                caption: lang.PLANNING_STATUS,
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'mfgPartNumber',
+                caption: lang.MFG_PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierPartNumber',
+                caption: lang.SUPPLIER_PART_NUMBER,
+            }
+        ];
+        return columns;
+    }
+
+    getParamBase() {
+        let userData = this.dataService.getUser().getUserData();
+        let activeStatus = 'A';
+        if (!this.purchaseData.activeStatus) {
+            activeStatus = 'I';
+        }
+        return {
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "rStatus": activeStatus
+        }
+    }
+
+    getSpecificRemarks(mtsn){
+        //Needs 
+        //businessUnit
+        //moduleType
+        //rStatus
+        //mtsn
+        let params = this.getParamBase();
+        params.rStatus = 'A';
+        params.moduleType = "RI";
+        params.mtsn = mtsn;
+
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    static factory(dataService) {
+        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
+        return new PurchasingDetailService(dataService);
+    }
+
+}
+PurchasingDetailService.factory.$inject = ['dataService'];
+export default PurchasingDetailService;

@@ -55,7 +55,7 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let defer = this.getSiInitiate(e.data);
+            let defer = this.getSiIdentification(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
                 if (data.message) {                    
@@ -99,8 +99,8 @@ class SourceListController extends SourceInspectionController {
     }
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
-    getSiInitiate(rowData){
-        return this.sourceListService.getSiData(rowData); 
+    getSiIdentification(rowData){
+        return this.sourceListService.getSiIdentificationData(rowData); 
     }
 
     createSI(){
@@ -190,29 +190,29 @@ class SourceListController extends SourceInspectionController {
         
     }
 
-    validateInspQty(inspQty){
-        this.siPoRecord = this.domain.getPORecord();
-        this.createdQty = 0;
-        this.invalidInput = false;
-        this.InspQtyError = false;
-        this.zeroQty = false;
-        for(var i=0; i< this.siListGridData.length; i++){
-            if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
-                this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
-            }
+    // validateInspQty(inspQty){
+    //     this.siPoRecord = this.domain.getPORecord();
+    //     this.createdQty = 0;
+    //     this.invalidInput = false;
+    //     this.InspQtyError = false;
+    //     this.zeroQty = false;
+    //     for(var i=0; i< this.siListGridData.length; i++){
+    //         if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
+    //             this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
+    //         }
         
-        }     
-        this.inspectionQty = this.siPoRecord.revision;
-        this.availableQty = this.inspectionQty - this.createdQty;
-        if(this.availableQty < 0){
-            this.zeroQty = true;
-            this.invalidInput = true;
-        }
-        if(inspQty > this.availableQty){
-            this.InspQtyError = true;
-            this.invalidInput = true;
-        }
-    }
+    //     }     
+    //     this.inspectionQty = "100"; // TODO need to update this.siPoRecord.revision;
+    //     this.availableQty = this.inspectionQty - this.createdQty;
+    //     if(this.availableQty < 0){
+    //         this.zeroQty = true;
+    //         this.invalidInput = true;
+    //     }
+    //     if(inspQty > this.availableQty){
+    //         this.InspQtyError = true;
+    //         this.invalidInput = true;
+    //     }
+    // }
          
     cancleSI(){
        this.clearModelFields();
