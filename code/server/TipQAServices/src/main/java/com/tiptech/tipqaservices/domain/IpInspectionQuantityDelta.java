@@ -47,5 +47,13 @@ public class IpInspectionQuantityDelta {
     public void setTotalInspectedQty(BigDecimal totalInspectedQty) {
         this.totalInspectedQty = totalInspectedQty;
     }
+
+    @Override
+    public String toString() {
+        return "IpInspectionQuantityDelta{" + "qtyAcceptedChange=" + qtyAcceptedChange + ", qtyMrbChange=" + qtyMrbChange + ", qtyRejectedChange=" + qtyRejectedChange + ", totalInspectedQty=" + totalInspectedQty + '}';
+    }
+
+    
+    
     
 }

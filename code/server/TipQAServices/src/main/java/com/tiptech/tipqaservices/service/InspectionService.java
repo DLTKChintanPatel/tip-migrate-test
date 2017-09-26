@@ -1376,6 +1376,7 @@ public class InspectionService {
             BigDecimal qtyRejected = isNull(ipRecord.getQtyRejected()) ? BigDecimal.ZERO : ipRecord.getQtyRejected();
             response.setQtyRejectedChange(saveInspectionRowRequestDTO.getQtyRejected().subtract(qtyRejected));
         }
+        logger.debug("IpInspectionQuantityDelta information is : \n :"+response);
         return response;
     }
     
@@ -1413,7 +1414,7 @@ public class InspectionService {
                 ipRecord.setInspStatus("C");
             }
             inspectionDAO.saveIpRecord(ipRecord);
-            
+            logger.debug("IPRecord saved successfully :"+ipRecord);
             BigDecimal inspectionQtyToAddOrRemove = new BigDecimal(BigInteger.ZERO);
             if(saveInspectionRowRequestDTO.getSerialNumbers() != null && !saveInspectionRowRequestDTO.getSerialNumbers().isEmpty()){
                 for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()){

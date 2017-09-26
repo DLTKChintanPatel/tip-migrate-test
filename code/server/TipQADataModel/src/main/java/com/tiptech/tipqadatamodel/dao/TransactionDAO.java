@@ -162,8 +162,7 @@ public class TransactionDAO extends BaseDAO {
         } catch (IllegalArgumentException e) {
             tx.rollback();
             session.close();
-            Exception exception = new Exception(e);
-            throw exception;
+            throw e;
         }
     }
 
