@@ -20,7 +20,7 @@ copy /Y .\src\client\app\app.bak.js .\src\client\app\app.js
 del .\src\client\app\app.bak.js
 
 copy .\product\app.js .\product\temp.js
-echo /* Build Date: %date% %time% */ > .\product\app.js
+echo /* Build Date: %date% %time% 10.0.0-iFrame.20.E */ > .\product\app.js
 type .\product\temp.js >> .\product\app.js
 del .\product\temp.js
 
