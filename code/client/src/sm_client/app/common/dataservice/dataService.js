@@ -1346,19 +1346,24 @@ class DataService {
     }
 
     //SupplierMaster
+
+    getSrConfigurationDetails(request){
+        return this.doPut('/sm/getSrConfigurationDetails',request);
+    }
+    
     getSupplierRecovery(params){
         return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
 
     getSupplierSubtiers(request){
-        return this.doPut('supplierMaster/getSubtierSuppliers',request);
+        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
-        return this.doPut('supplierMaster/getSupplierList',params);
+        return this.doPut('/supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
-        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }
     //Supplier Master
     getSMList(params){
@@ -1380,6 +1385,14 @@ class DataService {
 
     saveSmRecord(params){
         return this.doPut('sm/createOrUpdate', params);
+    }
+
+    saveSmAddress(params){
+        return this.doPut('/sm/createOrUpdateSiteDetails', params);
+    }
+
+    getSiteDetails(params){
+        return this.doPut('/supplierMaster/getSiteDetails',params);   
     }
 
     static factory($q, $http, restService) {
