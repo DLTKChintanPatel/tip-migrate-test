@@ -145,6 +145,12 @@
                     <input type="text" readonly class="form-control input-sm" id="transactionStatus" ng-model="vm.poLineDetails.transactionStatus">
                 </div>
                 <div class="col-sm-5">
+                    <label for="dateProcessed">{{vm.vari[0].DATE_PROCESSED}}</label>
+                </div>
+                <div class="col-sm-7">
+                    <input type="text" readonly class="form-control input-sm" id="dateProcessed" ng-model="vm.poLineDetails.dateProcessed">
+                </div>
+                <div class="col-sm-5">
                     <label for="dateScheduled">{{vm.vari[0].DATE_SCHEDULED}}</label>
                 </div>
                 <div class="col-sm-7">
@@ -163,12 +169,6 @@
                     <input type="text" readonly class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.poLineDetails.dateMRPNeeded">
                 </div>
                 <div class="col-sm-5">
-                    <label for="dateProcessed">{{vm.vari[0].DATE_PROCESSED}}</label>
-                </div>
-                <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateProcessed" ng-model="vm.poLineDetails.dateProcessed">
-                </div>
-                <div class="col-sm-5">
                     <label for="orderQty">{{vm.vari[0].ORDER_QTY}}</label>
                 </div>
                 <div class="col-sm-7">
@@ -176,11 +176,20 @@
                 </div>
             </div>
             <div class="col-sm-12">
+                <div class="col-sm-6">
+                    <label>{{vm.vari[0].CLAUSE_RELATIONS}}</label>
+                </div>
+                <div class="col-sm-6 pull-right" style="margin: 0; padding: 0px;">
+                    <button class="btn" title="New" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-click="vm.saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-click="vm.cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-12">
                     <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.poLineService.clauses"></tipgrid>
-                </div>                
+                </div>
             </div>
             <div class="col-sm-12">
                 <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.causeNotes">

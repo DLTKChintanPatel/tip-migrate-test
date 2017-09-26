@@ -138,7 +138,19 @@ class PoLineController extends PurchasingDetailController{
                 "partNumber" : this.partNumber
         } 
     }
-    
+
+    newClause(){
+//TODO Finish
+    }
+    deleteClause(){
+//TODO Finish
+    }
+    saveClause(){
+//TODO Finish
+    }
+    cancelClause(){
+//TODO Finish
+    }
 }
 
 export default PoLineController;

@@ -57,6 +57,26 @@ class PurchasingDetailController extends SupplierManagementController{
             this.dataService.currentPOLine.dateOriginallyPromised = values.dateOrigPromised;
         }
     }
+
+    moveToFirst(){
+        // TODO Finish
+    }
+    movePrev(){
+// TODO Finish
+    }
+    moveNext(){
+// TODO Finish
+    }
+    moveToLast(){
+// TODO Finish
+    }
+
+    deletePO(){
+// TODO Finish
+    }
+    savePO(){
+// TODO Finish
+    }
 }
 
 export default PurchasingDetailController;
