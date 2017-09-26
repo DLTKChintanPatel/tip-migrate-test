@@ -1186,3 +1186,4 @@ PURCHASE_ORDER_LINE_NOTES = Purchase Order Line Notes
 ACTIVE_STATUS = Active Status
 CLAUSE_ID_NOTES = Clause Id Notes
 CLAUSE_ID = Clause ID
+CLAUSE_RELATIONS = Clause Relations
