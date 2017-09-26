@@ -53,10 +53,8 @@ class PurchasingDetailService {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.currentPOLine = angular.extend(rowData, data.data);
-                $log.info('currentPOLine return data', this.currentPOLine);
 
-                if (this.currentPOLine.purchaseNotesMtsn != 0){
-                    
+                if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
                     this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
@@ -65,13 +63,29 @@ class PurchasingDetailService {
                                 this.warningMessage = this.vari[0][message];
                             }
                             angular.element('#warningMess').modal('show');
-                        } else {                   
+                        } else {   
+                            $log.info('currentPOLine poLineNotes return data', data);
+                            
                             this.currentPOLine.poLineNotes = data.text
                         }
                     });;
-
                 }
-                
+                if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0){
+                    this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(data => {
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {   
+                            $log.info('currentPOLine poHeaderNotes return data', data);
+                            
+                            this.currentPOLine.poHeaderNotes = data.text
+                        }
+                    });;
+                }
                 angular.element('#tabPOLine').trigger('click');
             }
         });
