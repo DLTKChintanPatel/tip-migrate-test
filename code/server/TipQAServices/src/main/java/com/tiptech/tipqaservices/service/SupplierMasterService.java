@@ -230,6 +230,7 @@ public class SupplierMasterService {
     }
     public SupplierRecoveryList getSupplierRecoveryList(SupplierRecoveryRequestDTO req){
         SupplierRecoveryList response = new SupplierRecoveryList();
+        List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierList(), req.getCaNumberList(), req.getReferenceDocumentList(), req.getDocTypeLIst(), req.getBusinessUnit());
         response.setSupplierRecovery(supRecovery); 
        return response;
     }
