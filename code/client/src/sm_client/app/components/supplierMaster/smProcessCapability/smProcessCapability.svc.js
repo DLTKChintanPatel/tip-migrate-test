@@ -1,12 +1,12 @@
 'use strict';
 import $log from 'hlog';
 
-class smProcessService {
+class smProcessCapabilityService {
     constructor(dataService) {
         this.dataService = dataService;
     }
 
-    getSMProcessData() {
+    getSMProcessCapabilityData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             supplier: userData.restrictSupplier,
@@ -105,9 +105,9 @@ class smProcessService {
     }
 
       static factory(dataService) {
-        return new smProcessService(dataService);
+        return new smProcessCapabilityService(dataService);
     }
 }
 
-smProcessService.factory.$inject = ['dataService'];
-export default smProcessService;
+smProcessCapabilityService.factory.$inject = ['dataService'];
+export default smProcessCapabilityService;
