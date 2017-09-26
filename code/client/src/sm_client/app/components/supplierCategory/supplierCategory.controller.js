@@ -349,6 +349,7 @@ class SupplierCategoryController extends ComponentController {
             });
     }
 
+
     updateCategoryInfo(){
         // generalTab
         this.srCategory =  this.srCategorySpecificData.supplierCategory.srCategory;
@@ -917,22 +918,7 @@ class SupplierCategoryController extends ComponentController {
             dfltIntQualContactApprvlGroup:   this.srCategoryDefaultContactLogin,
             dfltIntQualContactLoginId:    this.srCategoryDefaultContactApprovalGroup
         }
-
-/*         if ( this.isSrCategoryDefaultApprovalGroupUpdated ) {
-            let approvalGroupValidationArray = [ 'abc', 'def', 'jmc'];
-            if ( approvalGroupValidationArray.indexOf(this.dfltApprovalGrp) == -1){
-                this.warningMessage = "Your Approval Group is invalid";
-                angular.element('#warningMess').modal('show');
-            }
-        }
-        if ( this.isSrCategoryDefaultLoginUpdated ) {
-            let loginValidationArray = [ 'abc', 'def', 'jmc'];
-            if ( loginValidationArray.indexOf(this.dfltContactLogin) == -1){
-                this.warningMessage = "Your Contact Login is invalid";
-                angular.element('#warningMess').modal('show');
-            }
-        } */
-
+        
         let isValidSrCategory = this.validateSrcategorySetup();
         if (!isValidSrCategory) {
             angular.element('#warningMess').modal('show');
@@ -1105,6 +1091,7 @@ class SupplierCategoryController extends ComponentController {
         this.qualitativeTotal(this.qicWeightsData);
 }
     onDefaultContactLoginChange(){
+    updateField(){
         this.isSrCategroyUpdated = true;
         this.isSrCategoryDefaultLoginUpdated = true;
     }
@@ -1115,6 +1102,7 @@ class SupplierCategoryController extends ComponentController {
     updateField(toValue){
         this.isSrCategroyUpdated = true;
     }
+    openListTab(){
     openListTab(){
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating) ? true : this.isSrCategroyUpdated;
