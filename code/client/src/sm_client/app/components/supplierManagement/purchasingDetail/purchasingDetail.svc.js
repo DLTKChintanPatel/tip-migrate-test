@@ -11,6 +11,12 @@ class PurchasingDetailService {
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
         this.currentPOLine = {};
+        this.anyPurchaseOrders = false;
+        this.anyCurrentShipments = false;
+        
+        this.gridViewGridContainer = null;
+        this.gridViewDataGrid = null;
+
         this.resetPurchaseDataFilters();
     }
 
@@ -29,6 +35,8 @@ class PurchasingDetailService {
             } else {
                 $log.info('poLineList return data', data);
                 this.poLineList = data.data;
+                this.anyPurchaseOrders =  this.poLineList.length > 0;
+                
                 angular.element('#tabGridView').trigger('click');
             }
         });
@@ -53,7 +61,13 @@ class PurchasingDetailService {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.currentPOLine = angular.extend(rowData, data.data);
-
+                $log.info('this.currentPOLine.shipments', this.currentPOLine);
+                
+                if (this.currentPOLine.shipments){
+                    this.anyCurrentShipments = this.currentPOLine.shipments.length > 0;                    
+                }
+                $log.info('this.anyCurrentShipments', this.anyCurrentShipments);
+                
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
                     this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
                         if (message) {
@@ -86,7 +100,7 @@ class PurchasingDetailService {
                         }
                     });;
                 }
-                angular.element('#tabPOLine').trigger('click');
+               // angular.element('#tabPOLine').trigger('click');
             }
         });
     }

@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
 class GridViewController extends PurchasingDetailController{
     constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
@@ -14,11 +15,15 @@ class GridViewController extends PurchasingDetailController{
         this.routeCode = "";
         this.inspectionRequired = null;
         
-        this.gridContainer = 'gridContainer';
+        this.gridContainer = 'gridViewContainer';
         this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;
 
         this.poDataList = this.gridViewService.poLineList;
+
+        this.gridViewService.gridViewDataGrid =  getGridInstance(this.gridContainer);     
+        $log.info('this.gridViewService.gridViewDataGrid', this.gridViewService.gridViewDataGrid);
+        this.gridViewService.gridViewGridContainer = this.gridContainer;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();

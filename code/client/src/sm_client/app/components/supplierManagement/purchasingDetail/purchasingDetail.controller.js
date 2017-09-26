@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys,gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope) {
@@ -14,7 +15,9 @@ class PurchasingDetailController extends SupplierManagementController{
         
         this.currentShipmentIndex = 0;
         this.purchaseData = this.purchasingDetailService.purchaseData;
-        
+
+        this.gridViewDataGrid = this.purchasingDetailService.gridViewDataGrid;
+       
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
@@ -24,10 +27,6 @@ class PurchasingDetailController extends SupplierManagementController{
         }
     }
 
-    anyShipments(){
-        return (this.purchasingDetailService.shipments 
-            && this.purchasingDetailService.shipments.count > 0)
-    }
     moveToFirstShipment(){
         this.currentShipmentIndex = 0;
         this.updateShipmentValues(this.purchasingDetailService.shipments[this.currentShipmentIndex]);
@@ -59,13 +58,41 @@ class PurchasingDetailController extends SupplierManagementController{
     }
 
     moveToFirst(){
-        // TODO Finish
+        if (!this.gridViewDataGrid){
+            this.gridViewDataGrid = getGridInstance(this.purchasingDetailService.gridViewGridContainer);
+        }
+      this.gridViewDataGrid.selectRowsByIndexes(0);
+        //this.gridViewDataGrid = dataGrid;
     }
     movePrev(){
-// TODO Finish
+        var dataGrid = getGridInstance(this.purchasingDetailService.gridViewGridContainer);
+        var selectedRows = gridGetSelectedRowsDataAll(this.purchasingDetailService.gridViewGridContainer);
+
+        let selectedRow = selectedRows[0];
+        let selectedRowIndex = dataGrid.indexOf(selectedRow);
+        if (selectedRowIndex > 0){
+            selectedRowIndex = selectedRowIndex -1;
+        }
+        else{
+            selectedRowIndex = 0;
+        }
+        $log.info('selectedRowIndex', selectedRowIndex);
+        dataGrid.selectRowsByIndexes(selectedRowIndex);
     }
     moveNext(){
-// TODO Finish
+      //  var dataGrid = getGridInstance(this.purchasingDetailService.gridViewGridContainer);
+       // var selectedRows = dataGrid.getSelectedRowsData();
+       var selectedRows = gridGetSelectedRowsDataAll(this.purchasingDetailService.gridViewGridContainer);
+        let selectedRow = selectedRows[0];
+        let selectedRowIndex = this.gridViewDataGrid.indexOf(selectedRow);
+        if (selectedRowIndex < 10){
+            selectedRowIndex = selectedRowIndex + 1;
+        }
+        else{
+            selectedRowIndex = 0;
+        }
+        $log.info('selectedRowIndex', selectedRowIndex);
+        dataGrid.selectRowsByIndexes(selectedRowIndex);
     }
     moveToLast(){
 // TODO Finish

@@ -20,8 +20,7 @@ class QueryBuildController extends PurchasingDetailController{
     }
 
     getQueryData(){
-        this.queryBuildService.getPurchaseData();
-       
+        this.queryBuildService.getPurchaseData(); 
     }
 
     clearFields(){
