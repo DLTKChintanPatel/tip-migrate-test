@@ -50,18 +50,18 @@
                 <input type="text" style="width:100%" class="form-control input-sm" id="shipmentNumber" readonly ng-model="vm.purchaseData.shipmentNumber">
             </div>
             <div class="col-sm-12">
-                <button class="btn btn-xs" title="First Shipment" ng-click="vm.moveToFirstShipment()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn btn-xs" title="Previous Shipment" ng-click="vm.movePrevShipment()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button class="btn btn-xs" title="Next Shipment" ng-click="vm.moveNextShipment()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button class="btn btn-xs" title="Last Shipment" ng-click="vm.moveToLastShipment()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.anyShipments()" title="First Shipment" ng-click="vm.moveToFirstShipment()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.anyShipments()" title="Previous Shipment" ng-click="vm.movePrevShipment()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.anyShipments()" title="Next Shipment" ng-click="vm.moveNextShipment()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.anyShipments()" title="Last Shipment" ng-click="vm.moveToLastShipment()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
         <div class="col-sm-3">
             <div class="col-sm-12" style="margin: 0; padding: 0px">
-                <button class="btn" title="New" ng-click="vm.getNewLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteLetterType()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveLetterType()"><i class="glyphicon glyphicon-save-file noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             </div>
+            <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-12">
                 <button class="btn btn-xs" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn btn-xs" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>

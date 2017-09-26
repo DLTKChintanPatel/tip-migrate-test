@@ -14,6 +14,7 @@ class PoLineController extends PurchasingDetailController{
         this.poLineDetails = this.poLineService.currentPOLine;
         this.poLineNoteAttachSettings = {};
         this.causeNotesAttachSettings = {};
+        this.selectedClauseNote = "";
 
         this.gridContainer = 'gridContainer';
         this.gridConfig = this.listGridConfig();
@@ -46,13 +47,16 @@ class PoLineController extends PurchasingDetailController{
                 displayLabelID: "CLAUSE_ID_NOTES",
                 isVisible: true,
                 isReadOnly: true,
-                dataSourceName: "caLineItem",
+                dataSourceName: "selectedClauseNote",
                 bindValue: "descriptionText",
                 attachmentSettingsName: "causeNotesAttachSettings",
                 attachmentSaveEventName: "",
                 ngChangeEventName: "", 
             }
         ];
+
+        this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
+        this.assignUILayoutDataSources(this.causeNotes);
     }
 
     initAttachmentBars() {
@@ -69,7 +73,7 @@ class PoLineController extends PurchasingDetailController{
         };
 
         this.causeNotesAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: true,
             moduleType: "RI",
             canInsertAttachment: false,
             maxAttachmentSize: 0,
@@ -101,14 +105,29 @@ class PoLineController extends PurchasingDetailController{
 
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            this.getClauseNote(rowIdentifier);
+            this.getClauseNote(e.selectedRowsData[0]);
         }
         
         return gridConfig;   
     }
 
-    getClauseNote(rowIdentifier){
+    getClauseNote(rowData){
+        if (rowData.clauseMtsn && rowData.clauseMtsn != 0){       
+            this.poLineService.getSpecificRemarks(rowData.clauseMtsn).then(data => {
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {                   
+                    $log.info('selectedClauseNote return data', data);
+                    this.selectedClauseNote = data;
+                }
+            });;
 
+        }
     }
 
     getParamBase(){
@@ -119,7 +138,19 @@ class PoLineController extends PurchasingDetailController{
                 "partNumber" : this.partNumber
         } 
     }
-    
+
+    newClause(){
+//TODO Finish
+    }
+    deleteClause(){
+//TODO Finish
+    }
+    saveClause(){
+//TODO Finish
+    }
+    cancelClause(){
+//TODO Finish
+    }
 }
 
 export default PoLineController;
