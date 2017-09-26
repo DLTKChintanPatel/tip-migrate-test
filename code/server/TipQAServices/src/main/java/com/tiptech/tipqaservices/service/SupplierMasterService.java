@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
@@ -18,16 +19,29 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
+import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -60,6 +74,16 @@ public class SupplierMasterService {
     
     @Autowired
     private SupplierRecoveryDAO supplierRecoveryDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private GProcessCodesDAO gProcessCodesDAO;
+    
+    @Autowired
+    private SupplierProcessCapabilityDAO supplierProcessCapabilityDAO;
+    
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
         
@@ -194,4 +218,79 @@ public class SupplierMasterService {
        return response;
     }
     
+    public SupplierProcessCapabilityListResponseDTO getSupplierProcessCapabilityList(SupplierProcessCapabilityRequestDTO req){
+        SupplierProcessCapabilityListResponseDTO response = new SupplierProcessCapabilityListResponseDTO();
+        List<SrPCodes> capabilities = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit());
+        response.setSupplierProcessCapability(capabilities); 
+        return response;
+    }
+    
+    public ProcessCapabilityUpdateResponseDTO updateSupplierProcessCapabilities(ProcessCapabilityUpdateRequestDTO req) throws Exception{
+        ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
+        List<SrPCodes> responseList = new ArrayList<>();
+        List<SrPCodes> capabilitiesFromDb = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit());
+        List<ProcessCapabilityDTO> supplierCapabilities = req.getProcessCapabilities();
+        for(int j=0; j< capabilitiesFromDb.size(); j++){
+            boolean found = false;
+            for(int i=0; i< supplierCapabilities.size(); i++){
+                if(supplierCapabilities.get(i).getProcessCode().equals(capabilitiesFromDb.get(j).getProcessCode())){
+                    found = true;
+                    supplierCapabilities.get(i).setIsExistInDb(true);
+                    supplierCapabilities.get(i).setListIndex(j);
+                }
+            }
+            if (!found) {
+                supplierProcessCapabilityDAO.deleteProcessCapability(capabilitiesFromDb.get(j));
+            }
+        }
+        for(ProcessCapabilityDTO supplierCapability: supplierCapabilities){
+            boolean isNew = !supplierCapability.isIsExistInDb();
+            boolean canSave = false;
+            SrPCodes srPCode = new SrPCodes();
+            
+            this.updateProcessCapabilityMemoText(supplierCapability);
+            if(isNew){
+                canSave = true;
+                srPCode = new SrPCodes();
+                BeanUtils.copyProperties(supplierCapability, srPCode);
+            }else{
+                SrPCodes srPCodeOriginal = capabilitiesFromDb.get(supplierCapability.getListIndex());
+                BeanUtils.copyProperties(srPCodeOriginal, srPCode);
+                BeanUtils.copyProperties(supplierCapability, srPCode);
+                this.updateSrPCode(srPCode, req);
+                String[] excludedProperties = {"srPCodesPk", "addDate", "loginId"};
+                canSave = (PropertyHelper.isModified(srPCodeOriginal, srPCode, false, excludedProperties) || 
+                        (supplierCapability.isIsProcessDescriptionRevised()));
+            }
+            
+            if (canSave) {
+                this.updateSrPCode(srPCode, req);
+                supplierProcessCapabilityDAO.updateSupplierProcessCapability(srPCode);
+            }
+            responseList.add(srPCode);
+            response.setSupplierProcessCapabilities(responseList);
+        }
+        return response;
+    }
+    
+    public ProcessCodeListDTO getProcessCodes(SupplierProcessCapabilityRequestDTO request){
+        ProcessCodeListDTO response = new ProcessCodeListDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
+        response.setProcessCodesList(processCodes);
+        return response;
+    }
+    
+    private void updateSrPCode(SrPCodes srPCodes, ProcessCapabilityUpdateRequestDTO request) throws SQLException{
+        srPCodes.setAddDate(dateUtils.getCurrentDBDate());
+        srPCodes.setRStatus(StringHelper.isNullorEmpty(srPCodes.getRStatus())? "A" : srPCodes.getRStatus());
+        srPCodes.setBusinessUnit(StringHelper.isNullorEmpty(srPCodes.getBusinessUnit())? request.getBusinessUnit() : srPCodes.getBusinessUnit());
+        srPCodes.setLoginId(request.getLoginId());
+    }
+    
+    private void updateProcessCapabilityMemoText(ProcessCapabilityDTO capability) {
+        if(capability.isIsProcessDescriptionRevised()){
+            capability.setProcessMtsn(memoService.saveMemo("SR", capability.getBusinessUnit(), capability.getProcessDescription(), capability.getProcessMtsn()));  
+        }
+    }
 }

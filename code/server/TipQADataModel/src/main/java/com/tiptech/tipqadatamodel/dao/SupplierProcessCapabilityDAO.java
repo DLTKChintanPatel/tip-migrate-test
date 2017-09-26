@@ -109,6 +109,17 @@ public class SupplierProcessCapabilityDAO {
         return capabilityCodes.size()>0? true : false;
     }
     
+    public List<SrPCodes> getCapabilitiesBySupplier(String supplierNumber, String siteCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPCodes.class);
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<SrPCodes> capabilityCodes = cr.list();
+        return capabilityCodes;
+    }
+    
     public SrPCodeStatus getCapabilityCode(String statusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);
@@ -126,6 +137,50 @@ public class SupplierProcessCapabilityDAO {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(srPCodeStatus); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public Boolean updateSupplierProcessCapability(SrPCodes srPCodes){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(srPCodes); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+     public Boolean deleteProcessCapability(SrPCodes srPCodes) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(srPCodes);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
