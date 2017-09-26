@@ -1110,9 +1110,13 @@ class NcCreateController extends NonConformanceController {
     }
     //JPC 3/7/16 ID#31955  Append standard disp text and attachments to the NC
     appendStandardDispModalValue() {
+        $log.info('this.ncLineItem.description 1 : ---> ' +this.ncLineItem.description);
         this.ncLineItem.description = (this.ncLineItem.description ? this.ncLineItem.description : ''); 
+        $log.info('this.ncLineItem.description 2 : --->' +this.ncLineItem.description);
         let stdDispTxt = (this.standardDispModalValue ? this.standardDispModalValue : '');
+        $log.info('stdDispTxt : --->' +stdDispTxt);
         this.ncLineItem.description = (this.ncLineItem.description + '\n' + stdDispTxt);
+        $log.info('this.ncLineItem.description 3 - --->' +this.ncLineItem.description);
         // if(this.isRowUpdated === false){
         //     this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
         // };
