@@ -10,11 +10,13 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
+import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
@@ -75,6 +77,9 @@ public class SupplierCategoryService {
     @Autowired
     private QicRanksDAO qicRanksDao;
     
+    @Autowired
+    private SrConfigurationDAO srConfigurationDAO;
+    
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
         List<SrCategoryDTO> srCategoryList = new ArrayList<>();
@@ -119,6 +124,8 @@ public class SupplierCategoryService {
             BeanUtils.copyProperties(dispositionCode, dispositionCodeRes, PropertyHelper.getNullPropertyNames(dispositionCode));
             dispositionCodes.add(dispositionCodeRes);
         }
+        
+        SrConfiguration srConfig = srConfigurationDAO.getSrConfiguration(srSetup.getSrCategory(), srSetup.getBusinessUnit(), srSetup.getSrCategoryRev());
         long commentMtsn = (long)srSetup.getCommentsMtsn();
         MemoResponseDTO memoResponse = getMemoText(commentMtsn, request.getBusinessUnit()); 
         response.setSrCategoryComment(memoResponse.getText()); 
@@ -130,6 +137,9 @@ public class SupplierCategoryService {
         response.setSrQicCodes(qicCodes);
         response.setDispositionCodes(dispositionCodes);
         response.setSupplierCategoryHist(srCategoryHist);
+        
+        response.setDfltIntQualContactApprvlGroup(srConfig.getDfltIntQualContactApprvlGroup());
+        response.setDfltIntQualContactLoginId(srConfig.getDfltIntQualContactLoginId());
         return response;
     }
     

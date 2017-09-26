@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -166,15 +167,84 @@ public class SupplierMasterDAO {
            response.add(supplier);
         }
         
-        
-        
-        
-        
-        
-        
-        
-
         return response;
+    }
+    
+    public SiteDetailsResultDTO getSiteDetails(String businessUnit,String VNumber, String siteCode){
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( 
+                "SELECT G_VENDOR_SITES.* \n" +
+                    "FROM G_VENDOR \n" +
+                    "Left JOIN G_VENDOR_SITES ON \n" +
+                    "    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
+                    "    AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
+                    "LEFT JOIN G_VENDOR_REPORT_SETUP ON \n" +
+                    "    (G_VENDOR.BUSINESS_UNIT = G_VENDOR_REPORT_SETUP.BUSINESS_UNIT) \n" +
+                    "    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n" +
+                    "LEFT JOIN SR_STAT_CHANGE ON \n" +
+                    "     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n"+
+                    "     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.SUPPLIER_STATUS \n" +
+                    "LEFT JOIN G_VENDOR_SURVEY ON \n" +
+                    "   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
+                    "   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
+                    "WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n" +
+                        "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
+                        "AND G_VENDOR.V_NUMBER = :VNumber \n" +
+                        "AND G_VENDOR_SITES.SITE_CODE = :siteCode \n" +
+                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n" + 
+                        " AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("VNumber", VNumber);
+        query.setParameter("siteCode", siteCode);
+        
+        Object[]  item = (Object[]) query.uniqueResult();
+        
+        SiteDetailsResultDTO siteDetails = new SiteDetailsResultDTO();
+         
+            siteDetails.setVNumber((String)item[0]);
+            siteDetails.setSiteCode((String)item[1]);
+            siteDetails.setBusinessUnit((String)item[2]);
+            siteDetails.setAdd1((String)item[3]);
+            siteDetails.setAdd2((String)item[4]);
+            siteDetails.setAdd3((String)item[5]);
+            siteDetails.setCity((String)item[6]);
+            siteDetails.setState((String)item[7]);
+            siteDetails.setZip((String)item[8]);
+            siteDetails.setProvince((String)item[9]);
+            siteDetails.setCounty((String)item[10]);
+            siteDetails.setPhone((String)item[12]);
+            siteDetails.setFax((String)item[13]);
+            siteDetails.setWww((String)item[14]);
+            siteDetails.setContact1((String)item[15]);
+            siteDetails.setContact1Phone((String)item[16]);
+            siteDetails.setContact1Email((String)item[17]);
+            siteDetails.setContact2((String)item[18]);
+            siteDetails.setContact2Phone((String)item[19]);
+            siteDetails.setContact2Email((String)item[20]);
+            siteDetails.setRStatus((String)item[22]);
+            siteDetails.setAdd4((String)item[23]);
+            siteDetails.setAdd5((String)item[24]);
+            siteDetails.setAdd6((String)item[25]);
+            siteDetails.setHostSiteId((String)item[27]);
+            siteDetails.setIacDCageCode((String)item[28]);
+            siteDetails.setIacLdDoDaac((String)item[30]);
+            siteDetails.setIacUnDuns((String)item[32]);
+            
+            siteDetails.setGVendorSitesPk(((BigDecimal)item[59]).longValueExact());
+            siteDetails.setDfltIntQualContactApprvlGroup((String)item[60]);
+            siteDetails.setDfltIntQualContactLoginId((String)item[61]);
+            //String myString = (BigDecimal)(item[59]).long;
+            //BigDec
+            //BigDecimal bd = new BigDecimal((String)item[59]);
+            //siteDetails.setGVendorSitesPk(bd.longValueExact());
+            //siteDetails.setGVendorSitesPk(Long.parseLong((String)item[59]));
+            
+        
+        return siteDetails;
     }
     
     

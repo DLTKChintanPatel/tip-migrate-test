@@ -18,14 +18,25 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.SiteDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -52,11 +63,18 @@ public class SupplierMasterService {
     @Autowired
     private GVendorDAO gVendorDAO;
 
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+
     @Autowired 
     MemoService memoService;
     
     @Autowired
     DateUtils dateUtils;
+    
+    @Autowired
+    SrConfigurationDAO srConfigurationDAO;
+    
     private SupplierRecoveryDAO supplierRecoveryDAO;
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
@@ -142,6 +160,31 @@ public class SupplierMasterService {
         return response;
     }
     
+    
+    public SiteDetailsResultDTO getSiteDetails(SiteDetailsRequestDTO req){
+        
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode());
+        
+        return temp;
+    }    
+    
+    
+    public SrConfigurationResponseDTO getSrConfigurationDetails(SrConfigurationRequestDTO req){
+        
+        SrConfigurationResponseDTO temp = new SrConfigurationResponseDTO();
+        SrConfiguration config = srConfigurationDAO.getSrConfigurationDetails(req.getSrCategory(), req.getBusinessUnit());
+        temp.setDfltIntQualContactApprvlGroup(config.getDfltIntQualContactApprvlGroup());
+        temp.setDfltIntQualContactLoginId(config.getDfltIntQualContactLoginId());
+        temp.setSrCategory(config.getSrCategory());
+        temp.setBusinessUnit(config.getBusinessUnit());
+        temp.setSrCategoryRev(config.getSrCategoryRev());
+        
+        return temp;
+    }    
+    
+    
+    
+    
         private void initializeOrUpdateSM(SmCreateOrUpdateRequestDTO req, GVendor smRecord){
         
             if("T".equalsIgnoreCase(req.getIsSmCreating())){
@@ -190,6 +233,49 @@ public class SupplierMasterService {
         List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierNumber(), req.getCaNumber(), req.getReferenceDocument(), req.getDocumentType(), req.getBusinessUnit());
         response.setSupplierRecovery(supRecovery); 
        return response;
+    }
+    
+        public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails (SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
+        
+        SiteDetailsCreateOrUpdateResponseDTO response = new SiteDetailsCreateOrUpdateResponseDTO();
+        
+        boolean isSuccess = false;
+        boolean canSave = false;
+        
+        GVendorSites smRecord = null;
+        GVendorSites originalSmRecord = new GVendorSites();
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+            smRecord = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode(),request.getVNumber() );
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+            if(smRecord == null){
+              response.setMessage("VENDOR_NOT_FOUND");
+              response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
+            smRecord = new GVendorSites(); 
+            canSave = true;
+        }
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
+            String[] excludedProperties = {"GVendorSitesPk"};
+            BeanUtils.copyProperties(request, smRecord, excludedProperties);
+            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
+            }
+            // Insert/update record into CORRECT/history table.
+            if(canSave){
+                isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
+                if(isSuccess){
+                    response.setSmRecord(smRecord);
+                }
+            }else{
+                response.setSmRecord(originalSmRecord);
+            }
+
+        }
+        response.setIsSuccess(isSuccess);
+        return response;
     }
     
 }

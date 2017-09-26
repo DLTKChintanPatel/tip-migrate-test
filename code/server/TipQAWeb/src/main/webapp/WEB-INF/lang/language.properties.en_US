@@ -440,6 +440,8 @@ REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
 DATE_REVISED = Date Revised
+DEFAULT_CONTACT_LOGIN = Default Quality Contact Login
+DEFAULT_APPROVAL_GROUP = Default Quality Contact Approval Group
 BID_CALCULATOR = Bid Calculator
 EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH = Evaluate Certification value from Supplier Master, Part Number Certification or Both
 CREDIT_CERTIFICATION = Credit Certification
@@ -969,6 +971,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
+INTERNAL_CONTACT = Internal Contact
+INTERNAL_APPROVAL_GRP = Internal Approval Group
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email
@@ -979,6 +983,7 @@ WWW = Web Site Address
 IAC_D_CAGE_CODE = D - Cage Code 
 IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
+NEW = New
 
 #smCurrentRating.html
 RATING_LAST_CALCULATED = Rating Last Calculated
