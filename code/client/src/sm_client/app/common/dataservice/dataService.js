@@ -1326,6 +1326,11 @@ class DataService {
     }
 
     //SupplierMaster
+
+    getSrConfigurationDetails(request){
+        return this.doPut('/sm/getSrConfigurationDetails',request);
+    }
+    
     getSupplierSubtiers(request){
         return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
@@ -1346,6 +1351,14 @@ class DataService {
 
     saveSmRecord(params){
         return this.doPut('sm/createOrUpdate', params);
+    }
+
+    saveSmAddress(params){
+        return this.doPut('/sm/createOrUpdateSiteDetails', params);
+    }
+
+    getSiteDetails(params){
+        return this.doPut('/supplierMaster/getSiteDetails',params);   
     }
 
     static factory($q, $http, restService) {

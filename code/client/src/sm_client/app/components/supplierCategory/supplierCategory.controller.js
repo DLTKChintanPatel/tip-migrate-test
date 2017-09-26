@@ -359,6 +359,8 @@ class SupplierCategoryController extends ComponentController {
         this.srCategoryRevision = this.srCategorySpecificData.supplierCategory.srCategoryRev;
         this.srCategoryRevisionBy = this.srCategorySpecificData.supplierCategory.revisedBy;
         this.srCategoryDateRevised = this.srCategorySpecificData.supplierCategory.revisionDate;
+        this.srCategoryDefaultContactLogin = this.srCategorySpecificData.supplierCategory.defaultLogin;
+        this.srCategoryDefaultContactApprovalGroup = this.srCategorySpecificData.supplierCategory.defaultApprovalGroup;
         this.certCreditAmount = this.srCategorySpecificData.supplierCategory.certCreditAmount;
         this.certCreditPercnt = this.srCategorySpecificData.supplierCategory.certCreditPercnt;
         this.bidcalcUseRate = this.srCategorySpecificData.supplierCategory.bidcalcUseRate;
@@ -372,6 +374,8 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
+        this.srCategoryDefaultContactLogin = this.srCategorySpecificData.dfltIntQualContactLoginId;
+        this.srCategoryDefaultContactApprovalGroup = this.srCategorySpecificData.dfltIntQualContactApprvlGroup;
 
         //History 
         this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;  
@@ -909,9 +913,26 @@ class SupplierCategoryController extends ComponentController {
             qca:                this.qca,
             qriQual:            this.qriQual,
             rca:                this.rca,
-            rriQual:            this.rriQual
+            rriQual:            this.rriQual,
+            dfltIntQualContactApprvlGroup:   this.srCategoryDefaultContactLogin,
+            dfltIntQualContactLoginId:    this.srCategoryDefaultContactApprovalGroup
         }
-        
+
+/*         if ( this.isSrCategoryDefaultApprovalGroupUpdated ) {
+            let approvalGroupValidationArray = [ 'abc', 'def', 'jmc'];
+            if ( approvalGroupValidationArray.indexOf(this.dfltApprovalGrp) == -1){
+                this.warningMessage = "Your Approval Group is invalid";
+                angular.element('#warningMess').modal('show');
+            }
+        }
+        if ( this.isSrCategoryDefaultLoginUpdated ) {
+            let loginValidationArray = [ 'abc', 'def', 'jmc'];
+            if ( loginValidationArray.indexOf(this.dfltContactLogin) == -1){
+                this.warningMessage = "Your Contact Login is invalid";
+                angular.element('#warningMess').modal('show');
+            }
+        } */
+
         let isValidSrCategory = this.validateSrcategorySetup();
         if (!isValidSrCategory) {
             angular.element('#warningMess').modal('show');
@@ -1083,7 +1104,15 @@ class SupplierCategoryController extends ComponentController {
         this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
 }
-    updateField(){
+    onDefaultContactLoginChange(){
+        this.isSrCategroyUpdated = true;
+        this.isSrCategoryDefaultLoginUpdated = true;
+    }
+    onApprovalGroupChange(){
+        this.isSrCategroyUpdated = true;
+        this.isSrCategoryDefaultApprovalGroupUpdated = true;
+    }
+    updateField(toValue){
         this.isSrCategroyUpdated = true;
     }
     openListTab(){

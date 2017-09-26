@@ -19,7 +19,7 @@ class SmGeneralController extends SupplierMasterController {
        // this.smGeneralData = this.domain.getDomainData();
        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
-        
+
         this.activate();
         this.populateCodes();
         this.initUISortingOptions();
