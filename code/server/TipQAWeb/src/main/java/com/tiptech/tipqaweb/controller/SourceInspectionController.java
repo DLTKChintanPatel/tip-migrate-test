@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.SiIdentificationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
@@ -15,6 +17,7 @@ import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
+import com.tiptech.tipqaservices.service.InspectionService;
 import com.tiptech.tipqaservices.service.SourceInspectionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,6 +38,10 @@ public class SourceInspectionController {
     
     @Autowired
     private SourceInspectionService sourceInspectionService;
+    
+    @Autowired
+    private InspectionService inspectionService;
+    
     
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
     
@@ -93,11 +100,25 @@ public class SourceInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/si/initiation", method = RequestMethod.PUT)
+    @RequestMapping(value = "/si/getSiIdentification", method = RequestMethod.PUT)
+    public @ResponseBody SiIdentificationResponseDTO getInspectionRecord(@RequestBody SiIdentificationRequestDTO req){
+        SiIdentificationResponseDTO response = null;
+        try {
+            response = sourceInspectionService.getSiIdentification(req);
+        } catch (Exception e) {
+            response = new SiIdentificationResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/si/criteriaInitiate", method = RequestMethod.PUT)
     public @ResponseBody SiInitiateResponseDTO getSiInitiationParam(@RequestBody SiInitiateRequestDTO req){
         SiInitiateResponseDTO response = null;
         try {
-            response = sourceInspectionService.getSiInitiate(req);
+            response = sourceInspectionService.SiCritInitiate(req);
         } catch (Exception e) {
             response = new SiInitiateResponseDTO();
             System.out.println(req.toString());

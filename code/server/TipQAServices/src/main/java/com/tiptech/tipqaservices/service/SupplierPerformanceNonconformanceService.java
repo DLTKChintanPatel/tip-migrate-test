@@ -10,14 +10,17 @@ import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
+import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SpDelivery;
 import com.tiptech.tipqadatamodel.domain.SpNcRate;
 import com.tiptech.tipqadatamodel.domain.SpQuality;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
+import com.tiptech.tipqadatamodel.domain.SpRIRate;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
 import com.tiptech.tipqadatamodel.domain.SupplierNCRecord;
 import com.tiptech.tipqadatamodel.domain.SupplierNcLetterAndLineLevel;
@@ -232,4 +235,15 @@ public class SupplierPerformanceNonconformanceService {
         
     }
     
+    public SpNcRate getPriorMonthNcRating(SrVendorRateQm priorSrVendorRateQm) {
+        SpNcRate priorNcRating = new SpNcRate();
+
+        priorNcRating.setTrueRating(priorSrVendorRateQm.getNcOverall());
+        priorNcRating.setFinalRating(priorSrVendorRateQm.getNcOverallFinal());
+        priorNcRating.setNcLotsEval(priorSrVendorRateQm.getNcOverallLots());
+        priorNcRating.setNcPcsEval(priorSrVendorRateQm.getNcOverallPieces());
+
+        return priorNcRating;
+    }
+   
 }

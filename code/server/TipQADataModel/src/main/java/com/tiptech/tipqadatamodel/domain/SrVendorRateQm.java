@@ -37,7 +37,17 @@ public class SrVendorRateQm implements java.io.Serializable {
     private BigDecimal totalOpportunityCount;
     private BigDecimal totalReceivingQty;
     private BigDecimal ncOverallFinal;
+    private BigDecimal poQtyReceived;
 
+    private BigDecimal poQtyOrdered;
+    private BigDecimal poQtyOutstanding;
+    private BigDecimal poQtyEarly;
+    private BigDecimal poQtyLate;
+    private BigDecimal poPercentOutstanding;
+    private BigDecimal poPercentEarly;
+    private BigDecimal poPercentLate;
+    private BigDecimal poDelivery;
+    
     public String getRatingType() {
         return ratingType;
     }
@@ -229,6 +239,78 @@ public class SrVendorRateQm implements java.io.Serializable {
 
     public void setNcOverallFinal(BigDecimal ncOverallFinal) {
         this.ncOverallFinal = ncOverallFinal;
+    }
+
+    public BigDecimal getPoQtyReceived() {
+        return poQtyReceived;
+    }
+
+    public void setPoQtyReceived(BigDecimal poQtyReceived) {
+        this.poQtyReceived = poQtyReceived;
+    }
+
+    public BigDecimal getPoQtyOrdered() {
+        return poQtyOrdered;
+    }
+
+    public void setPoQtyOrdered(BigDecimal poQtyOrdered) {
+        this.poQtyOrdered = poQtyOrdered;
+    }
+
+    public BigDecimal getPoQtyOutstanding() {
+        return poQtyOutstanding;
+    }
+
+    public void setPoQtyOutstanding(BigDecimal poQtyOutstanding) {
+        this.poQtyOutstanding = poQtyOutstanding;
+    }
+
+    public BigDecimal getPoQtyEarly() {
+        return poQtyEarly;
+    }
+
+    public void setPoQtyEarly(BigDecimal poQtyEarly) {
+        this.poQtyEarly = poQtyEarly;
+    }
+
+    public BigDecimal getPoQtyLate() {
+        return poQtyLate;
+    }
+
+    public void setPoQtyLate(BigDecimal poQtyLate) {
+        this.poQtyLate = poQtyLate;
+    }
+
+    public BigDecimal getPoPercentOutstanding() {
+        return poPercentOutstanding;
+    }
+
+    public void setPoPercentOutstanding(BigDecimal poPercentOutstanding) {
+        this.poPercentOutstanding = poPercentOutstanding;
+    }
+
+    public BigDecimal getPoPercentEarly() {
+        return poPercentEarly;
+    }
+
+    public void setPoPercentEarly(BigDecimal poPercentEarly) {
+        this.poPercentEarly = poPercentEarly;
+    }
+
+    public BigDecimal getPoPercentLate() {
+        return poPercentLate;
+    }
+
+    public void setPoPercentLate(BigDecimal poPercentLate) {
+        this.poPercentLate = poPercentLate;
+    }
+
+    public BigDecimal getPoDelivery() {
+        return poDelivery;
+    }
+
+    public void setPoDelivery(BigDecimal poDelivery) {
+        this.poDelivery = poDelivery;
     }
 
 }

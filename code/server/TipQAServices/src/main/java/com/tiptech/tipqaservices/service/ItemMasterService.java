@@ -8,8 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
-import static com.tiptech.tipqaservices.service.ItemMasterHoldService.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,5 +39,13 @@ public class ItemMasterService {
            return err;
         }
         return traceBySerialStatus;
-    } 
+    }
+    
+    public GItemMasterPartInfoResponseDTO getPartInfo(GItemMasterPartInfoRequestDTO request) throws Exception{
+        
+        GItemMasterPartInfoResponseDTO response = itemDao.getPartInfo(request);
+        
+        return response;      
+        
+    }
 }
