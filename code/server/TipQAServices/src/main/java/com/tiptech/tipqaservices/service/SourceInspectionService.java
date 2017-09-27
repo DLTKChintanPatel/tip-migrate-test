@@ -1622,34 +1622,25 @@ public class SourceInspectionService {
         logger.debug("saveInspectionRow End.");
     }
     
-    public BaseDTO writeSnTestInspectRecord(RiRecord siRecord, RiTransact riTransact) throws Exception {
-        if (isNull(siRecord) || isNull(siRecord.getQtyAccepted())){
-            throw new IllegalArgumentException(DebugUtility.objToString(siRecord, RiRecord.class));
-        }
-        if (isNull(riTransact)){
-            throw new IllegalArgumentException(DebugUtility.objToString(riTransact, RiTransact.class));
-        }
-        
+    public BaseDTO writeSnTestInspectRecord(RiRecord riRecord, RiTransact riTransact) throws Exception {
         BaseDTO response = null;
-        String businessUnit = siRecord.getBusinessUnit();
+        String businessUnit = riRecord.getBusinessUnit();
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-         if (!"".equals(riTransact.getBeginningSn())) {
-               // snProcRequestDTO.getSerialnum().add(riTransact.getBeginningSn()); //TODO update DTO with the latest code List<String> serialnum;
-         }
+        snProcRequestDTO.setSerialnum(riTransact.getBeginningSn());
         snProcRequestDTO.setBusinessUnit(businessUnit);
-        snProcRequestDTO.setPartNumber(siRecord.getPartNumber());
-        snProcRequestDTO.setWorkOrder(siRecord.getWorkOrder());
-       // snProcRequestDTO.setOperationCode(siRecord.getOperationCode());
-        snProcRequestDTO.setWorkCenter(siRecord.getPoNumber());
+        snProcRequestDTO.setPartNumber(riRecord.getPartNumber());
+        snProcRequestDTO.setWorkOrder(riRecord.getWorkOrder());
+        //snProcRequestDTO.setOperationCode(riRecord.getOperationCode());
+        snProcRequestDTO.setWorkCenter(riRecord.getLocation());
         //mwi 4/26/2016 #32380 added check for Child NCSN.  For failed crit rows, we will write the SnTrans record 
         //out when the NC is completed at which point the reinspect is True for the SnTrans record.  The IpRecord 
         //should not be updated.
-        snProcRequestDTO.setReinspect("T".equals(siRecord.getReinspect()) || riTransact.getRiNcsn() != null);
-        snProcRequestDTO.setStepOrder(siRecord.getStepOrder());
-        snProcRequestDTO.setStepOrderSub(siRecord.getStepOrder());
-        if (siRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 1) {
+        snProcRequestDTO.setReinspect("T".equals(riRecord.getReinspect()) || riTransact.getRiNcsn() != null);
+        snProcRequestDTO.setStepOrder(riRecord.getStepOrder());
+        //snProcRequestDTO.setStepOrderSub(riRecord.getStepOrderSub());
+        if (riRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 1) {
             snProcRequestDTO.setAccepted(Boolean.TRUE);
         } else {
             snProcRequestDTO.setAccepted(Boolean.FALSE);
@@ -1661,36 +1652,20 @@ public class SourceInspectionService {
         snProcRequestDTO.setNcQtyNc(riTransact.getQtySn());
         snProcRequestDTO.setDateCodeQuantity(riTransact.getQtySn());
         snProcRequestDTO.setOperator(riTransact.getWhoResp());
-        //snProcRequestDTO.setOperationCode(siRecord.getOperationCode());
+       // snProcRequestDTO.setOperationCode(riRecord.getOperationCode());
 
-// TODO: rjw - scenerio not valid at this time for GE iFrame project, eventually
-//       this will need to be implemented, if NC's can be created before the IP
-//       IP is closed.
-//
-//        if ("N".equals(ipTransact.getMrpStatus())) {
-//            List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
-//            for (NCLetterDTO ncLetter : ncLetters){
-//                snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
-//                snProcRequestDTO.setNcsn(ncsn);
-//                snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
-//                snProcRequestDTO.setDefectCode(dispCode);
-//                response = snProcService.executeSnProc(snProcRequestDTO);
-//            }
-//        } else {
+       
         if ("S".equals(riTransact.getAction())) {
-            snProcRequestDTO.setDefectCode("IPSCRAP");
+            snProcRequestDTO.setDefectCode("RISCRAP");
         } else {
             snProcRequestDTO.setDefectCode("0");
         }
-        response = snProcService.executeSnProc(snProcRequestDTO);// TODO need to update with the latest code
+        response = snProcService.executeSnProc(snProcRequestDTO);
 //        }
 
-        /*
-        Useless until above TODO is completed and code uncommented.
         if (response == null) {
             response = new BaseDTO();
         }
-        */
         return response;
     }
     
