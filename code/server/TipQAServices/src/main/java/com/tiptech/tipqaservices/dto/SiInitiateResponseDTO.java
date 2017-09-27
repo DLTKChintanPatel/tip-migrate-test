@@ -11,10 +11,8 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -64,6 +62,15 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     private List<SourceInspectionCriteriaDTO> siCriteriaDTO;
     private List<SerialDTO> serialList;
     private List<GSkillsToEmp> gSkillsToEmpList;
+    private String serialNumber;
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
 
     public List<GSkillsToEmp> getgSkillsToEmpList() {
         return gSkillsToEmpList;

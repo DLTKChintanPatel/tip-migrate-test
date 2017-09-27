@@ -44,8 +44,16 @@ public class RiPoLineItem  implements java.io.Serializable {
      private String altMatNum;
      private String mfgPartNumber;
      private String supplierPartNumber;
-     private String releaseNum;
+     private long releaseNum;
 
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+     
     public RiPoLineItem() {
     }
 
@@ -287,15 +295,6 @@ public class RiPoLineItem  implements java.io.Serializable {
     public void setSupplierPartNumber(String supplierPartNumber) {
         this.supplierPartNumber = supplierPartNumber;
     }
-
-    public String getReleaseNum() {
-        return releaseNum;
-    }
-
-    public void setReleaseNum(String releaseNum) {
-        this.releaseNum = releaseNum;
-    }
-
 
 }
 

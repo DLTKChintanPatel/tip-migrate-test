@@ -28,6 +28,16 @@ public class TransactionDAO extends BaseDAO {
         List<IpTransact> ipTransactList = cr.list();
         return ipTransactList;
     }
+    
+    public List<RiTransact> getRiTransactionList(String businessUnit, long risn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("receiverNum", "SCR"+risn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<RiTransact> riTransactList = cr.list();
+        return riTransactList;
+    }
 
     public BigDecimal getIpTransactionTotQty(String workOrder, String businessUnit, String operation, long stepOrder, long stepOrderSub) {
         StringBuilder sb = new StringBuilder(200);
@@ -93,6 +103,15 @@ public class TransactionDAO extends BaseDAO {
         cr.add(Restrictions.eq("ipTransactSn", sn));
         IpTransact ipTransact = (IpTransact) cr.uniqueResult();
         return ipTransact;
+    }
+    
+        public RiTransact getRiTransact(String businessUnit, long sn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("riTransactSn", sn));
+        RiTransact riTransact = (RiTransact) cr.uniqueResult();
+        return riTransact;
     }
 
     public BigDecimal getSnTransHistScrappedSerialNumbers(String workOrder, String businessUnit, String operation) {
