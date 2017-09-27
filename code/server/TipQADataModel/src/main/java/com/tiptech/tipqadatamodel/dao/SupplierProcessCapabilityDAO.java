@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -109,15 +111,54 @@ public class SupplierProcessCapabilityDAO {
         return capabilityCodes.size()>0? true : false;
     }
     
-    public List<SrPCodes> getCapabilitiesBySupplier(String supplierNumber, String siteCode, String businessUnit){
+    public List<ProcessCapabilityDTO> getCapabilitiesBySupplier(String supplierNumber, String siteCode, String businessUnit, List<String> businessUnitList){
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(SrPCodes.class);
+//        cr.add(Restrictions.eq("siteCode", siteCode));
+//        cr.add(Restrictions.eq("RStatus", "A"));
+//        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        List<SrPCodes> capabilityCodes = cr.list();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT s.PROCESS_CODE, s.ADD_DATE, s.ATTACHMENT_GRP, s.LOGIN_ID, s.SUPPLIER_NUMBER, s.BUSINESS_UNIT, s.ORIG_BUSINESS_UNIT, s.PROCESS_MTSN, s.R_STATUS, s.SITE_CODE, s.SR_P_CODES_PK, s.STATUS ,gp.PROCESS_DESC , p.STATUS_DESC\n" +
+                "        FROM SR_P_CODES s, SR_P_CODE_STATUS p, G_PROCESS_CODES gp\n" +
+                "        WHERE \n" +
+                "        s.STATUS = p.STATUS_CODE AND \n" +
+                "        s.PROCESS_CODE = gp.PROCESS_CODE AND \n" +
+                "        s.R_STATUS = 'A' AND \n" +
+                "        S.BUSINESS_UNIT = :BUSINESS_UNIT AND \n" +
+                "        (gp.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST)) AND \n" +
+                "        SUPPLIER_NUMBER = :SUPPLIER AND \n" +
+                "        SITE_CODE = :SUPPLIER_SITE");
+       
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrPCodes.class);
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<SrPCodes> capabilityCodes = cr.list();
-        return capabilityCodes;
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
+        List<Object[]> resultList = query.list();
+        List<ProcessCapabilityDTO> processCapability = new ArrayList();
+        for (Object[] process: resultList){
+            ProcessCapabilityDTO capability = new ProcessCapabilityDTO();
+            capability.setProcessCode((String)process[0]);
+            capability.setAddDate((Date)process[1]);
+            capability.setAttachmentGrp(((BigDecimal)process[2]).longValueExact());
+            capability.setLoginId((String)process[3]);
+            capability.setSupplierNumber((String)process[4]);
+            capability.setBusinessUnit((String)process[5]);
+            capability.setOrigBusinessUnit((String)process[6]);
+            capability.setProcessMtsn(((BigDecimal)process[7]).longValueExact());
+            capability.setRStatus((String)process[8]);
+            capability.setSiteCode((String)process[9]);
+            capability.setSrPCodesPk(((BigDecimal)process[10]).longValueExact());
+            capability.setStatus((String)process[11]);
+            capability.setProcessDescription((String)process[12]);
+            capability.setStatusDescription((String)process[13]);
+
+            processCapability.add(capability);
+        }
+        return processCapability;
     }
     
     public SrPCodeStatus getCapabilityCode(String statusCode, List<String> businessUnitList){

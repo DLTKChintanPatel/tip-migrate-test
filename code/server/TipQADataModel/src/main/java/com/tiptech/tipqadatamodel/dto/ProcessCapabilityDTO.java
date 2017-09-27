@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
@@ -16,6 +16,7 @@ public class ProcessCapabilityDTO {
     private String supplierNumber;
     private Date addDate;
     private String status;
+    private String statusDescription;
     private String loginId;
     private String RStatus;
     private String businessUnit;
@@ -45,6 +46,14 @@ public class ProcessCapabilityDTO {
 
     public void setProcessCode(String processCode) {
         this.processCode = processCode;
+    }
+
+    public String getStatusDescription() {
+        return statusDescription;
+    }
+
+    public void setStatusDescription(String statusDescription) {
+        this.statusDescription = statusDescription;
     }
 
     public String getSupplierNumber() {

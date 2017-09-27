@@ -8,18 +8,19 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
 import java.util.List;
 
 
 public class SupplierProcessCapabilityListResponseDTO extends BaseDTO{
     
-    private List<SrPCodes> supplierProcessCapability;
+    private List<ProcessCapabilityDTO> supplierProcessCapability;
 
-    public List<SrPCodes> getSupplierProcessCapability() {
+    public List<ProcessCapabilityDTO> getSupplierProcessCapability() {
         return supplierProcessCapability;
     }
 
-    public void setSupplierProcessCapability(List<SrPCodes> supplierProcessCapability) {
+    public void setSupplierProcessCapability(List<ProcessCapabilityDTO> supplierProcessCapability) {
         this.supplierProcessCapability = supplierProcessCapability;
     }
 

@@ -6,15 +6,15 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
 import java.util.List;
 
 
 public class ProcessCapabilityUpdateResponseDTO extends BaseDTO{
     
     private boolean success;
-    private List<SrPCodes> supplierProcessCapabilities;
+    private List<ProcessCapabilityDTO> supplierProcessCapabilities;
 
     public boolean isSuccess() {
         return success;
@@ -24,11 +24,11 @@ public class ProcessCapabilityUpdateResponseDTO extends BaseDTO{
         this.success = success;
     }
 
-    public List<SrPCodes> getSupplierProcessCapabilities() {
+    public List<ProcessCapabilityDTO> getSupplierProcessCapabilities() {
         return supplierProcessCapabilities;
     }
 
-    public void setSupplierProcessCapabilities(List<SrPCodes> supplierProcessCapabilities) {
+    public void setSupplierProcessCapabilities(List<ProcessCapabilityDTO> supplierProcessCapabilities) {
         this.supplierProcessCapabilities = supplierProcessCapabilities;
     }
     

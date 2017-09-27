@@ -6,6 +6,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
 import java.util.List;
 
 
