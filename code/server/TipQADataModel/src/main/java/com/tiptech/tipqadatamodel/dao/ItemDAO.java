@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
@@ -571,5 +573,29 @@ public class ItemDAO extends BaseDAO {
         }
         return response;
       }
+    
+    public GItemMasterPartInfoResponseDTO getPartInfo(GItemMasterPartInfoRequestDTO request) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT PART_DESC, COMM_REF_NUM  ");
+        sb.append("from G_ITEM_MASTER  ");
+        sb.append("where (PART_NUMBER = :PART_NUMBER)  ");
+        sb.append("and R_STATUS = 'A' ");
+        sb.append("and (BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU))  ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("PART_NUMBER", request.getPartNumber());
+        query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
+        query.setParameter("MBU", request.getMasterBusinessUnit());
+        
+        Object[] queryResult = (Object[]) query.uniqueResult();
+        GItemMasterPartInfoResponseDTO result = null;
+        if(queryResult != null){
+            result = new GItemMasterPartInfoResponseDTO();
+            result.setPartNumberDescription((String)queryResult[0]);
+            result.setCommodityCode((String)queryResult[1]);            
+        }
+        return result;
+    }
     
 }

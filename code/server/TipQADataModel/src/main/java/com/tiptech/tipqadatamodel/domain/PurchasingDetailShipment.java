@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import static java.util.Objects.isNull;
@@ -16,8 +20,14 @@ import static java.util.Objects.isNull;
 public class PurchasingDetailShipment {
     private long shipmentNumber;
     private BigDecimal shipmentQuantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date scheduleDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateMrpNeeded;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOrigPromised;
     
     public PurchasingDetailShipment(Object[] queryResult) {

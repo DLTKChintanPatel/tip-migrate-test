@@ -10,6 +10,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -34,7 +35,17 @@ public class GVendorSitesDAO {
        GVendorSites vendorRecord = (GVendorSites) cr.uniqueResult();
        return vendorRecord;
     }
-      
+
+    public GVendorSites getVendorDetails(String businessUnit,String siteCode, String VNumber){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(GVendorSites.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       cr.add(Restrictions.eq("VNumber", VNumber));
+       GVendorSites vendorRecord = (GVendorSites) cr.uniqueResult();
+       return vendorRecord;
+    }
+
     public List<GVendorSites> getVendorSites(String supplier, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendorSites.class);
@@ -44,5 +55,33 @@ public class GVendorSitesDAO {
         return vendorSites;
     }
     
+    /**
+     *
+     * @param smRecord
+     * @return
+     * @throws Exception
+     */
+    public Boolean updateSmRecord(GVendorSites smRecord) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(smRecord); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+
 
 }

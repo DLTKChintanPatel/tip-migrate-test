@@ -6,11 +6,18 @@
 package com.tiptech.tipqaweb.controller;
 
 
+import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqaservices.dto.SiteDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
@@ -96,4 +103,48 @@ public class SupplierMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/supplierMaster/getSiteDetails", method = RequestMethod.PUT)
+    public @ResponseBody SiteDetailsResultDTO getSiteDeteails(@RequestBody SiteDetailsRequestDTO req){
+        SiteDetailsResultDTO response = null;                                                         
+        try {
+            response = supplierMasterService.getSiteDetails(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response = new SiteDetailsResultDTO();
+            //response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/sm/createOrUpdateSiteDetails", method = RequestMethod.PUT)
+    public @ResponseBody SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(@RequestBody SiteDetailsCreateOrUpdateRequestDTO req){
+        SiteDetailsCreateOrUpdateResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdateSiteDetails(req);
+        } catch (Exception e) {
+            response = new SiteDetailsCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/getSrConfigurationDetails", method = RequestMethod.PUT)
+    public @ResponseBody SrConfigurationResponseDTO getSrConfigurationDetails(@RequestBody SrConfigurationRequestDTO req){
+        SrConfigurationResponseDTO response = null;
+        try {
+            response = supplierMasterService.getSrConfigurationDetails(req);
+        } catch (Exception e) {
+            response = new SrConfigurationResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+       
+    
 }
