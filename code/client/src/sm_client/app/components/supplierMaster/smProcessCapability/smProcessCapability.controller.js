@@ -10,16 +10,14 @@ class SmProcessCapabilityController extends SupplierMasterController {
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.supplierMasterDomain = suppliermasterdomain;
         this.smProcessCapabilityService = smProcessCapabilityService;
         this.smProcessCapabilityGridContainer = 'smProcessCapabilityGridContainer';
         this.smTypeListGridContainer = 'smTypeListGridContainer';
         this.smProcessCapabilityGridConfig = this.getListGridConfig();
-        this.smProcessCapabilitygridCanEdit = this.gridCanEdit;
-        if(this.domain.getSMList().length > 0){
-            this.smProcessCapabilityGridData = this.domain.getSMList();
-        }else{
-            this.loadSMProcessCapabilityGrid();
-        }
+        this.gridCanEdit = true;
+        let suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
+        this.loadProcessCapabilities(suppliermasterSelectedRow);
 }
     
   getListGridConfig(){
@@ -52,17 +50,15 @@ class SmProcessCapabilityController extends SupplierMasterController {
         return gridConfig;   
     }
 
-    loadSMProcessCapabilityGrid() {
-        this.smProcessCapabilityGridData = this.smProcessCapabilityService.getSMProcessCapabilityData()
+    loadProcessCapabilities(params) {
+        this.smProcessCapabilityGridData = [];
+        this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }else{
-                    this.smProcessCapabilityGridData = data.smresponseDTO;
-                    this.smPwadmin = data.smPwadmin;
-                    this.domain.setSmPwadmin(this.smPwadmin);
-                    // this.domain.setCAList(this.caListGridData);
+                    this.smProcessCapabilityGridData = data.supplierProcessCapability;
                 }
             });
     }

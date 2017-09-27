@@ -6,105 +6,61 @@ class smProcessCapabilityService {
         this.dataService = dataService;
     }
 
-    getSMProcessCapabilityData() {
+    loadProcessCapabilities(params) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            supplier: userData.restrictSupplier,
+            loginId: userData.loginId,
             businessUnit: userData.businessUnit,
-            securityGroups: userData.securityGroups
+            // supplierNumber: params.supplier,            
+            // siteCode: params.siteCode
+            supplierNumber: '9',            
+            siteCode: 'MFG SITE1'
         }
-        return this.dataService.getSMList(request).then(result => result.data);
-    }
-
-    getSmTypeList() {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            businessUnit: userData.businessUnit
-        }
-        return this.dataService.getSmTypeList(request).then(result => result.data);
-    }
-
-    getSmData(data) {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            supplierNumber: userData.restrictSupplier,
-            siteCode: data.siteCode,
-            businessUnit: userData.businessUnit,
-            smsn: data.smsn,
-            typeRev: data.typeRev,
-            smType : data.smType
-        }
-        return this.dataService.getSmRecord(request).then(result => result.data);
+        return this.dataService.getProcessCapabilities(request).then(result => result.data);
     }
 
     getListGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'supplierNumber',
+                dataField: 'processCode',
                 caption: lang.PROCESS_CODE
             }, 
             {
                 alignment: 'center',
-                dataField: 'supplierName',
+                dataField: 'processDescription',
                 caption: lang.PROCESS_DESC
             }, 
             {
                 alignment: 'center',
-                dataField: 'smType',
+                dataField: 'status',
                 caption: lang.CAPABILITY
             }, 
             {
                 alignment: 'center',
-                dataField: 'smnumber',
+                dataField: 'statusDescription',
                 caption: lang.CAPABILITY_DESCRIPTION
             }, 
             {
                 alignment: 'center',
-                dataField: 'smStatus',
+                dataField: 'loginId',
                 caption: lang.REVISED_BY
             },
             {            
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
+                dataField: 'addDate',
                 caption: lang.DATE_REVISED
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateCreat',
-                caption: lang.BUSINESS_UNIT
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT
             }
         ];
         return columns;
     }
 
-    getSmTypeListGridColumns(lang){
-         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'type',
-                caption: lang.SM_TYPE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.SM_TYPE_DESCRIPTION
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeStyle',
-                caption: lang.TYPE_STYLE
-            },
-            {
-                alignment: 'center',
-                dataField: 'smTypeClass',
-                caption: lang.TYPE_CLASSIFICATION
-            } 
-        ];
-        return columns;
-    }
-
-      static factory(dataService) {
+    static factory(dataService) {
         return new smProcessCapabilityService(dataService);
     }
 }
