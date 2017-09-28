@@ -16,7 +16,6 @@ import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
-
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
@@ -263,16 +262,16 @@ public class SupplierMasterService {
                 this.updateSrPCode(srPCode, req);
                 String[] excludedProperties = {"srPCodesPk", "addDate", "loginId"};
                 canSave = (PropertyHelper.isModified(originalSrPCode, srPCode, false, excludedProperties) || 
-                        (supplierCapability.isIsProcessDescriptionRevised()));
+                        (supplierCapability.isCommentsRevised()));
             }
             
             if (canSave) {
                 this.updateSrPCode(srPCode, req);
                 supplierProcessCapabilityDAO.updateSupplierProcessCapability(srPCode);
             }
-            responseList = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);
-            response.setSupplierProcessCapabilities(responseList); 
         }
+        responseList = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);
+        response.setSupplierProcessCapabilities(responseList); 
         return response;
     }
     
@@ -292,8 +291,8 @@ public class SupplierMasterService {
     }
     
     private void updateProcessCapabilityMemoText(ProcessCapabilityDTO capability) {
-        if(capability.isIsProcessDescriptionRevised()){
-            capability.setProcessMtsn(memoService.saveMemo("SR", capability.getBusinessUnit(), capability.getProcessDescription(), capability.getProcessMtsn()));  
+        if(capability.isCommentsRevised()){
+            capability.setProcessMtsn(memoService.saveMemo("G", capability.getBusinessUnit(), capability.getCommentsText(), capability.getProcessMtsn()));  
         }
     }
 }

@@ -120,16 +120,20 @@ public class SupplierProcessCapabilityDAO {
 //        cr.add(Restrictions.eq("businessUnit", businessUnit));
 //        List<SrPCodes> capabilityCodes = cr.list();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT s.PROCESS_CODE, s.ADD_DATE, s.ATTACHMENT_GRP, s.LOGIN_ID, s.SUPPLIER_NUMBER, s.BUSINESS_UNIT, s.ORIG_BUSINESS_UNIT, s.PROCESS_MTSN, s.R_STATUS, s.SITE_CODE, s.SR_P_CODES_PK, s.STATUS ,gp.PROCESS_DESC , p.STATUS_DESC\n" +
-                "        FROM SR_P_CODES s, SR_P_CODE_STATUS p, G_PROCESS_CODES gp\n" +
+        sql.append("SELECT SR_P_CODES.PROCESS_CODE, SR_P_CODES.ADD_DATE, SR_P_CODES.ATTACHMENT_GRP, SR_P_CODES.LOGIN_ID, SR_P_CODES.SUPPLIER_NUMBER, SR_P_CODES.BUSINESS_UNIT, SR_P_CODES.ORIG_BUSINESS_UNIT, SR_P_CODES.PROCESS_MTSN, SR_P_CODES.R_STATUS, SR_P_CODES.SITE_CODE, SR_P_CODES.SR_P_CODES_PK, SR_P_CODES.STATUS ,G_PROCESS_CODES.PROCESS_DESC, SR_P_CODE_STATUS.STATUS_DESC\n" +
+                "        FROM SR_P_CODES\n" +
+                "        LEFT JOIN SR_P_CODE_STATUS ON\n" +
+                "          (SR_P_CODES.STATUS = SR_P_CODE_STATUS.STATUS_CODE) AND\n" +
+                "          (SR_P_CODE_STATUS.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))\n" +
+                "        LEFT JOIN G_PROCESS_CODES ON\n" +
+                "          (SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE) AND\n" +
+                "          (G_PROCESS_CODES.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))\n" +
                 "        WHERE \n" +
-                "        s.STATUS = p.STATUS_CODE AND \n" +
-                "        s.PROCESS_CODE = gp.PROCESS_CODE AND \n" +
-                "        s.R_STATUS = 'A' AND \n" +
-                "        S.BUSINESS_UNIT = :BUSINESS_UNIT AND \n" +
-                "        (gp.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST)) AND \n" +
-                "        SUPPLIER_NUMBER = :SUPPLIER AND \n" +
-                "        SITE_CODE = :SUPPLIER_SITE");
+                "          SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND \n" +
+                "          SR_P_CODES.R_STATUS = 'A' AND \n" +
+                "          SR_P_CODES.BUSINESS_UNIT = :BUSINESS_UNIT AND \n" +
+                "          SUPPLIER_NUMBER = :SUPPLIER AND \n" +
+                "          SITE_CODE = :SUPPLIER_SITE");
        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

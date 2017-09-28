@@ -6,6 +6,10 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 
@@ -14,6 +18,8 @@ public class ProcessCapabilityDTO {
     private long srPCodesPk;
     private String processCode;
     private String supplierNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date addDate;
     private String status;
     private String statusDescription;
@@ -25,7 +31,8 @@ public class ProcessCapabilityDTO {
     private long attachmentGrp;
     private String origBusinessUnit;
     private String processDescription;
-    private boolean isProcessDescriptionRevised;
+    private String commentsText;
+    private boolean commentsRevised;
     private boolean isAttachmentRevised;
     
     //For temporory use in server
@@ -144,12 +151,20 @@ public class ProcessCapabilityDTO {
         this.processDescription = processDescription;
     }
 
-    public boolean isIsProcessDescriptionRevised() {
-        return isProcessDescriptionRevised;
+    public String getCommentsText() {
+        return commentsText;
     }
 
-    public void setIsProcessDescriptionRevised(boolean isProcessDescriptionRevised) {
-        this.isProcessDescriptionRevised = isProcessDescriptionRevised;
+    public void setCommentsText(String commentsText) {
+        this.commentsText = commentsText;
+    }
+
+    public boolean isCommentsRevised() {
+        return commentsRevised;
+    }
+
+    public void setCommentsRevised(boolean commentsRevised) {
+        this.commentsRevised = commentsRevised;
     }
 
     public boolean isIsAttachmentRevised() {
