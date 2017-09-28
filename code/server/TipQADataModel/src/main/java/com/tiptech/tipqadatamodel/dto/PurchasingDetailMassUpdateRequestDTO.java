@@ -1,0 +1,72 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailMassUpdatePo;
+import java.util.List;
+
+/**
+ * author: mwi
+ */
+
+public class PurchasingDetailMassUpdateRequestDTO {
+    private List<PurchasingDetailMassUpdatePo> purchasingDetailRecords;
+    private String businessUnit;
+    private String activateOutboundPoRouting;
+    private String newRouteCode;
+    private String newInspRequired;
+    private String loginId;
+
+    public List<PurchasingDetailMassUpdatePo> getPurchasingDetailRecords() {
+        return purchasingDetailRecords;
+    }
+
+    public void setPurchasingDetailRecords(List<PurchasingDetailMassUpdatePo> purchasingDetailRecords) {
+        this.purchasingDetailRecords = purchasingDetailRecords;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getActivateOutboundPoRouting() {
+        return activateOutboundPoRouting;
+    }
+
+    public void setActivateOutboundPoRouting(String activateOutboundPoRouting) {
+        this.activateOutboundPoRouting = activateOutboundPoRouting;
+    }
+
+    public String getNewRouteCode() {
+        return newRouteCode;
+    }
+
+    public void setNewRouteCode(String newRouteCode) {
+        this.newRouteCode = newRouteCode;
+    }
+
+    public String getNewInspRequired() {
+        return newInspRequired;
+    }
+
+    public void setNewInspRequired(String newInspRequired) {
+        this.newInspRequired = newInspRequired;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+                 
+}

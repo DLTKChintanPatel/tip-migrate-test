@@ -939,6 +939,20 @@ SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
 SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
 
+#smSurveyResults.html
+DATE_LAST_SURVEYED = Date Last Surveyed
+SURVEY_BY = Survey By
+DATE_SURVEY_DUE = Date Survey Due
+SURVEY_TYPE = Survey Type
+SURVEY_REQUIRED = Survey Required
+DATE_FOLLOW_UP_DUE = Date Follow Up Due
+DATE_FOLLOW_UP_COMPLETED = Date Follow Up Completed
+SURVEY_APPROVAL_CLASS = Survey Approval Class
+SM_SEQUENCE_NUMBER = Sequence Number
+PERCENT_MAX_WEIGHTED_SCORE = % of Max Weighted Score
+PERCENT_QUALITY_PASSED = % of Quality Passed
+CERTIFIED_SUPPLIER = Certified Supplier
+
 
 #smList.html
 SM_SUPPLIER = Supplier
@@ -1187,3 +1201,4 @@ ACTIVE_STATUS = Active Status
 CLAUSE_ID_NOTES = Clause Id Notes
 CLAUSE_ID = Clause ID
 CLAUSE_RELATIONS = Clause Relations
+MULTIPLE_SELECTIONS = Multiple Selection

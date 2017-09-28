@@ -1,12 +1,14 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
@@ -35,8 +37,10 @@ public class ToolUsageService {
     private ToolDAO toolDAO;
     
     @Autowired
-    private IpToolUsageDAO ipToolUsageDAO;    
+    private IpToolUsageDAO ipToolUsageDAO;  
     
+    @Autowired
+    private RiToolUsageDAO riToolUsageDAO;  
     
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
         req.setModule("IP");        
@@ -52,7 +56,23 @@ public class ToolUsageService {
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
         
         return resp;
-    }    
+    }
+
+    public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req) throws Exception {
+        req.setModule("RI");        
+        List<RiToolUsageDTO> toolUsageList = riToolUsageDAO.getRiToolUsage(req.getBusinessUnit(), req.getModuleSn());  
+        for(RiToolUsageDTO tool : toolUsageList){
+            req.setToolNum(tool.getToolNum());
+            req.setLoginid(tool.getLoginid());
+            req.setDateUsed(tool.getDateUsed());
+            req.setCritCode(tool.getCritCode());
+            update(ToolUpdateType.Inspection, req);            
+        }
+        RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
+        resp.setIsMasterUdpated(req.getIsMasterUpdated());
+        
+        return resp;
+    } 
 
     public RecordToolUsageResponseDTO updateToolUsageGT(RecordToolUsageRequestDTO req) throws Exception {
         return null;
@@ -61,10 +81,10 @@ public class ToolUsageService {
     public RecordToolUsageResponseDTO updateToolUsageTransOutGT(RecordToolUsageRequestDTO req) throws Exception {
         return null;
     }
-
-    public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req) throws Exception {
-        return null;
-    }
+//
+//    public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req) throws Exception {
+//        return null;
+//    }
 
     public RecordToolUsageResponseDTO updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
         return null;

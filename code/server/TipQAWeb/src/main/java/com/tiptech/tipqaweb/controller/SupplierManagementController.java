@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteRequestDTO;
@@ -131,6 +133,18 @@ public class SupplierManagementController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             GItemMasterPartInfoResponseDTO response = new GItemMasterPartInfoResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/purchasingDetailMassUpdate", method = RequestMethod.PUT)
+    public @ResponseBody PurchasingDetailMassUpdateResponseDTO purchasingDetailMassUpdate(@RequestBody PurchasingDetailMassUpdateRequestDTO req){
+        try {
+            return purchasingDetailService.processPurchasingDetailMassUpdate(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
