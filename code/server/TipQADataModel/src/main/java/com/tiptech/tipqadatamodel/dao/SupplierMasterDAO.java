@@ -237,12 +237,6 @@ public class SupplierMasterDAO {
             siteDetails.setGVendorSitesPk(((BigDecimal)item[59]).longValueExact());
             siteDetails.setDfltIntQualContactApprvlGroup((String)item[60]);
             siteDetails.setDfltIntQualContactLoginId((String)item[61]);
-            //String myString = (BigDecimal)(item[59]).long;
-            //BigDec
-            //BigDecimal bd = new BigDecimal((String)item[59]);
-            //siteDetails.setGVendorSitesPk(bd.longValueExact());
-            //siteDetails.setGVendorSitesPk(Long.parseLong((String)item[59]));
-            
         
         return siteDetails;
     }
