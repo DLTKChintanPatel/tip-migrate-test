@@ -115,28 +115,11 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'ncLetter',
                 caption: lang.NC_LETTER,
-                cssClass: (self.ncType.consolidateTaskPlan === 'T')? '':'readonly',
-                allowEditing: (self.ncType.consolidateTaskPlan === 'T')? true:false
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'assignTo',
-                caption: lang.ASSIGNED_TO,
-                allowEditing: false,
-            },
-            {            
-                alignment: 'center',
-                dataField: 'dateActionDue',
-                caption: lang.DATE_ACTION_DUE,
-                dataType: "date",
-                allowEditing: false
-            },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_ACTION_DUE,
-                dataType: "date",
-                allowEditing: false
+                cellTemplate: function (container, options) {
+                    container.addClass('tip-blue-background');
+                    container[0].innerText = options.data.ncLetter? options.data.ncLetter : "Z";
+                },
+                // cssClass: (self.ncType.consolidateTaskPlan == 'T')? '':'readonly',
             }, 
             {
                 alignment: 'center',
@@ -144,7 +127,7 @@ class ncTaskPlanService {
                 caption: lang.TASK_COMPLETE,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.taskComplete == "T")? true: false;
+                    let cellvalue = (data.taskComplete == "T" || || data.taskComplete == true)? true: false;
                     return cellvalue;
                 }
             },
@@ -166,6 +149,12 @@ class ncTaskPlanService {
             },
             {            
                 alignment: 'center',
+                dataField: 'assignTo',
+                caption: lang.ASSIGNED_TO,
+                allowEditing: true,
+            },
+            {            
+                alignment: 'center',
                 dataField: 'dateCompleted',
                 caption: lang.DATE_COMPLETED,
                 dataType: "date",
@@ -173,8 +162,28 @@ class ncTaskPlanService {
             },
             {            
                 alignment: 'center',
+                dataField: 'dateInspected',
+                caption: lang.DATE_INSPECTED,
+                dataType: "date",
+                allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateActionDue',
+                caption: lang.DATE_ACTION_DUE,
+                dataType: "date",
+                allowEditing: true
+            },
+            {            
+                alignment: 'center',
                 dataField: 'completedBy',
                 caption: lang.COMPLETED_BY,
+                allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'inspectedBy',
+                caption: lang.INSPECTED_BY,
                 allowEditing: false
             },
             {            

@@ -843,6 +843,14 @@ class DataService {
         };
         return this.doPut('getStandardDisp', params, true);
     }
+
+    getStandardClosureData() {
+        let params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+        };
+        return this.doPut('getStandardClosure', params, true);
+    } 
+
     //JPC 3/7/16 ID#31955
     getStandardDispMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
