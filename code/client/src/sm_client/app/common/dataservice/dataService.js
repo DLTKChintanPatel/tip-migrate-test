@@ -1395,6 +1395,13 @@ class DataService {
         return this.doPut('/supplierMaster/getSiteDetails',params);   
     }
 
+    getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);   
+    }
+
+    saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);   
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
