@@ -13,6 +13,8 @@ class ProcessMonthlyResultsController extends ComponentController{
         //menu item is selected.  I brought up the possibility to design of having
         //the radio group added to the header section of processMonthlyResults.
         //As of 8/24/2017, a decision has not been made.
+        this.resultType = 'bySupplier';
+
         this.ratingBySupplier = false;
         this.ratingByPartNumber = false;
         this.ratingByCommodity = true;
@@ -22,18 +24,27 @@ class ProcessMonthlyResultsController extends ComponentController{
         this.commodityCode = "";
         this.distributionGroup = "";
         var currDate = new Date();
-        this.ratingMonth = currDate.getMonth() + 1;  
-        this.ratingYear = currDate.getFullYear();
-        this.fromDate = "";
-        this.toDate = ""; 
+        this.ratingMonth = (currDate.getMonth() == 0) ? 12 : currDate.getMonth();  
+        this.ratingYear = (currDate.getMonth() == 0) ? currDate.getFullYear()-1  : currDate.getFullYear();
+        this.fromDate = null;
+        this.toDate = null; 
+        this.fromDateFormat = "";
+        this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
-                          
+         
+        this.setToFromDates();
     }
 
+    setToFromDates(){
+        this.fromDate = new Date(this.ratingYear, this.ratingMonth, 1);
+        this.toDate = new Date( (new Date(this.ratingYear, this.ratingMonth ,1))-1 );
+        this.fromDateFormat = this.ratingMonth + '/01/' + this.ratingYear;
+        this.toDateFormat = this.ratingMonth + '/' + this.toDate.getDate() + '/' + this.ratingYear;
+    }
     clickCalculate(){
         if(this.validateRequestData()){
             this.fromDate = this.ratingMonth.toString() + "/1/" + this.ratingYear.toString();
