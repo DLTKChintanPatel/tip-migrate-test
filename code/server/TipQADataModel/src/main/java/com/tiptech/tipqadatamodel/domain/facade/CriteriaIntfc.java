@@ -149,4 +149,8 @@ public interface CriteriaIntfc {
     
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired);
     
+    public Long getMinimumDecimalPrecision();
+    
+    public void setMinimumDecimalPrecision(Long minDecimalPrecision);
+    
 }

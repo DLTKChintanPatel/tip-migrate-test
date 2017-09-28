@@ -300,7 +300,7 @@ public class RiRecord  implements java.io.Serializable {
        this.contract = contract;
        this.receiptLine = receiptLine;
     }
-   
+    
     public long getRiRecordPk() {
         return this.riRecordPk;
     }

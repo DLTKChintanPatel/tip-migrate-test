@@ -54,7 +54,7 @@ public class DTOHelper {
         riResult.setPercentQty(riCriteria.getPercentQty());
         riResult.setSampleSize(new BigDecimal(riCriteria.getSampleSize()));
         riResult.setSkillLevel(riCriteria.getSkillLevel());
-        riResult.setCritType("S");//TODO need to update temorary 
+        riResult.setCritType(riCriteria.getCritType());//TODO need to update temorary 
         return riResult;
     }
 
