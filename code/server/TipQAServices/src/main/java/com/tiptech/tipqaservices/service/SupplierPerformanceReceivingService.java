@@ -110,8 +110,8 @@ public class SupplierPerformanceReceivingService {
         deliveryLots.calculateOnTime();
         
         if (deliveryLots.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
-            riDeliveryRating.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
-            riDeliveryRating.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
+            riDeliveryRating.setWeightPieces(new BigDecimal(srSetup.getRiDelivPieces()));
+            riDeliveryRating.setWeightLots(new BigDecimal(srSetup.getRiDelivLots()));
             riDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryLots.getResultOnTime());
         }
         
@@ -236,8 +236,7 @@ public class SupplierPerformanceReceivingService {
 
     public List<SupplierRIDelivery> executeRIDeliveryRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
-            List<SrDelivery> srDeliveries, List<GVendorSites> supplierSites,
-            List<String> childBusinessUnitList, List<String> businessUnitMBUList,
+            List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
                 
         List<SupplierRIDelivery> riDeliveries = calculateReceivingDelivery(

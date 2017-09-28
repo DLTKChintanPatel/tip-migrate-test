@@ -219,6 +219,7 @@ public class SupplierPerformanceCaDAO {
         sql.append("  C.CA_DATE_REQ,");
         sql.append("  C.CA_FLW_DATE,");
         sql.append("  C.CA_FLW_ACTION_DUE,");
+        sql.append("  C.CA_SUMMARY,");
         sql.append("  T.USE_DATE_RESPONSE_RECEIVED ");
         sql.append("FROM CORRECT C, CA_TYPE T ");
         sql.append("WHERE (C.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");

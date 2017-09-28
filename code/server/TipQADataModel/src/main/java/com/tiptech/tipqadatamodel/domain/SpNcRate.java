@@ -21,14 +21,14 @@ public class SpNcRate {
     
     final static Logger logger = LogManager.getLogger(SpNcRate.class);
     
-    private BigDecimal totalPieces;
-    private BigDecimal totalLots;
-    private BigDecimal ncPcsEval;
-    private BigDecimal ncLotsEval;
-    private BigDecimal wtPcs;
-    private BigDecimal wtlots;
-    private BigDecimal trueRating;
-    private BigDecimal finalRating;
+    private BigDecimal totalPieces = BigDecimal.ZERO;
+    private BigDecimal totalLots = BigDecimal.ZERO;
+    private BigDecimal ncPcsEval = BigDecimal.ZERO;
+    private BigDecimal ncLotsEval = BigDecimal.ZERO;
+    private BigDecimal wtPcs = BigDecimal.ZERO;
+    private BigDecimal wtlots = BigDecimal.ZERO;
+    private BigDecimal trueRating = BigDecimal.ZERO;
+    private BigDecimal finalRating = BigDecimal.ZERO;
     private SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity = SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE;
 
     public BigDecimal getTotalPieces() {

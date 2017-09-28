@@ -26,10 +26,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.Collector;
+import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -81,44 +89,147 @@ public class SupplierPerformancePoService {
         return poList;
     }
     
+    private static final class Summary {
+        private BigDecimal qtyReceivedSum;
+        private BigDecimal qtyEarlySum;
+        private BigDecimal qtyLateSum;
+        private BigDecimal qtyOrderedSum;
+
+        public Summary() {
+            this.qtyReceivedSum = BigDecimal.ZERO;
+            this.qtyEarlySum = BigDecimal.ZERO;
+            this.qtyLateSum = BigDecimal.ZERO;
+            this.qtyOrderedSum = BigDecimal.ZERO;
+        }
+
+        @Override
+        public String toString() {
+            return "Summary {" +
+                    "qtyReceivedSum = " + qtyReceivedSum +
+                    ", qtyEarlySum = " + qtyEarlySum +
+                    ", qtyLateSum = " + qtyLateSum +
+                    ", qtyOrderedSum = " + qtyOrderedSum +
+                    '}';
+        }
+    }
+            
+    private static class SummaryCollector implements Collector<SupplierPODelivery, Summary, Summary> {
+        @Override
+        public Supplier<Summary> supplier() {
+            return Summary::new;
+        }
+
+        @Override
+        public BiConsumer<Summary, SupplierPODelivery> accumulator() {
+            return (summary, po) -> {
+                summary.qtyReceivedSum = summary.qtyReceivedSum.add(po.getQtyReceived());
+                summary.qtyEarlySum = summary.qtyEarlySum.add(po.getQtyEarly());
+                summary.qtyLateSum = summary.qtyLateSum.add(po.getQtyLate());
+                summary.qtyOrderedSum = summary.qtyOrderedSum.add(po.getQtyOrdered());
+            };
+        }
+
+        @Override
+        public BinaryOperator<Summary> combiner() {
+            return (summary, summary1) -> {
+                summary.qtyReceivedSum = summary.qtyReceivedSum.add(summary1.qtyReceivedSum);
+                summary.qtyEarlySum = summary.qtyEarlySum.add(summary1.qtyEarlySum);
+                summary.qtyLateSum = summary.qtyLateSum.add(summary1.qtyLateSum);
+                summary.qtyOrderedSum = summary.qtyOrderedSum.add(summary1.qtyOrderedSum);
+                return summary;
+            };
+        }
+
+        @Override
+        public Function<Summary, Summary> finisher() {
+            return Function.identity();
+        }
+
+        @Override
+        public Set<Collector.Characteristics> characteristics() {
+            return EnumSet.of(IDENTITY_FINISH);
+        }
+    }      
+
     private void calculatePODeliveryResult(SrSetup srSetup, SpPoDelivery poDeliveryRating, 
             List<SupplierPODelivery> poDeliveries) {
         
         SpxDelivery deliveryPieces = poDeliveryRating.getDeliveryPieces();
 
+        final Collector<SupplierPODelivery, Summary, Summary> collector = new SummaryCollector();
+        final Map<Integer, Summary> groupSummary = poDeliveries.stream()
+                .collect(Collectors.groupingBy((po) -> -1, collector));
+        
+        groupSummary.entrySet().stream().forEach(logger::debug);
+        
+        Summary summary = (Summary)groupSummary.get(-1);
+        
         /* Pieces Qty Total = Sum of qtyReceived in poDeliveries (List<SupplierPODelivery>) */
-        deliveryPieces.setQtyTotal(poDeliveries.stream()
-                                    .map(SupplierPODelivery::getQtyReceived)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryPieces.setQtyTotal(summary.qtyReceivedSum);
         
         /* Pieces Qty Early = Sum of qtyEarly in poDeliveries (List<SupplierPODelivery>) */
-        deliveryPieces.setQtyEarly(poDeliveries.stream()
-                                    .map(SupplierPODelivery::getQtyEarly)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryPieces.setQtyEarly(summary.qtyEarlySum);
 
         /* Pieces Qty Late = Sum of qtyLate in poDeliveries (List<SupplierPODelivery>) */
-        deliveryPieces.setQtyLate(poDeliveries.stream()
-                                    .map(SupplierPODelivery::getQtyLate)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryPieces.setQtyLate(summary.qtyLateSum);
 
         deliveryPieces.calculateEarly();
         deliveryPieces.calculateLate();
         deliveryPieces.calculateOnTime();
 
-        deliveryPieces.setQtyOrdered(poDeliveries.stream()
-                                    .map(SupplierPODelivery::getQtyOrdered)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryPieces.setQtyOrdered(summary.qtyOrderedSum);
         deliveryPieces.calculateOutstanding();
         deliveryPieces.calculateResultOutstanding();
 
 
         if (poDeliveries.size() > 0) {
-            poDeliveryRating.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
+            poDeliveryRating.setWeightPieces(srSetup.getPoLineDeliveryWeight());
             poDeliveryRating.calculate(deliveryPieces.getResultOutstanding());
             //poDeliveryRating.calculate(deliveryPieces.getResultOnTime());
         }
         
     }
+
+    /*
+//    private void calculatePODeliveryResult(SrSetup srSetup, SpPoDelivery poDeliveryRating, 
+//            List<SupplierPODelivery> poDeliveries) {
+//        
+//        SpxDelivery deliveryPieces = poDeliveryRating.getDeliveryPieces();
+//
+//        /* Pieces Qty Total = Sum of qtyReceived in poDeliveries (List<SupplierPODelivery>) */
+//        deliveryPieces.setQtyTotal(poDeliveries.stream()
+//                                    .map(SupplierPODelivery::getQtyReceived)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+//        
+//        /* Pieces Qty Early = Sum of qtyEarly in poDeliveries (List<SupplierPODelivery>) */
+//        deliveryPieces.setQtyEarly(poDeliveries.stream()
+//                                    .map(SupplierPODelivery::getQtyEarly)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+//
+//        /* Pieces Qty Late = Sum of qtyLate in poDeliveries (List<SupplierPODelivery>) */
+//        deliveryPieces.setQtyLate(poDeliveries.stream()
+//                                    .map(SupplierPODelivery::getQtyLate)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+//
+//        deliveryPieces.calculateEarly();
+//        deliveryPieces.calculateLate();
+//        deliveryPieces.calculateOnTime();
+//
+//        deliveryPieces.setQtyOrdered(poDeliveries.stream()
+//                                    .map(SupplierPODelivery::getQtyOrdered)
+//                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+//        deliveryPieces.calculateOutstanding();
+//        deliveryPieces.calculateResultOutstanding();
+//
+//
+//        if (poDeliveries.size() > 0) {
+//            poDeliveryRating.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
+//            poDeliveryRating.calculate(deliveryPieces.getResultOutstanding());
+//            //poDeliveryRating.calculate(deliveryPieces.getResultOnTime());
+//        }
+//        
+//    }
+//    */
 
     private void aggregatePOList(Map.Entry<List<String>, List<SupplierPORecord>> poMap, 
             List<SupplierPODelivery> poDeliveries, Boolean ratingBySite) throws Exception {
@@ -148,8 +259,6 @@ public class SupplierPerformancePoService {
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
             delivery.setQtyLate(poMap.getValue().stream().map(SupplierPORecord::getQtyLate)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
-            delivery.setQtyLate(poMap.getValue().stream().map(SupplierPORecord::getQtyLate)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add));
             delivery.setQtyOutstanding(poMap.getValue().stream().map(SupplierPORecord::getQtyOutstanding)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
             delivery.calculatePartialCredit();
@@ -175,8 +284,8 @@ public class SupplierPerformancePoService {
 
     private List<SupplierPODelivery> calculatePODelivery(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
-            List<PoDelivery> poDeliveryList, List<String> childBusinessUnitList, 
-            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
+            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
         List<SupplierPODelivery> poDeliveries = new ArrayList<>();
         SpPoDelivery poDeliveryRating = spSupplierRatingResult.getPoDelivery();
@@ -304,19 +413,17 @@ public class SupplierPerformancePoService {
     
     public List<SupplierPODelivery> executePoDeliveryRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
-            List<PoDelivery> poDeliveryList, List<GVendorSites> supplierSites,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
                 
-        List<SupplierPODelivery> poDeliveries = calculatePODelivery(
-                calcType, request, srSetup, spSupplierRatingResult, 
-                poDeliveryList, childBusinessUnitList, businessUnitMBUList,
-                startDateOfMonth, endDateOfMonth);
+        List<SupplierPODelivery> poDeliveries = calculatePODelivery(calcType, request, 
+                srSetup, spSupplierRatingResult, childBusinessUnitList, 
+                businessUnitMBUList, startDateOfMonth, endDateOfMonth);
 
         return poDeliveries;
     }
     
-    public void executePoSiteDeliveryRating (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    public void executePoSiteDeliveryRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, List<SupplierPODelivery> poDeliveries, 
             String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
         
