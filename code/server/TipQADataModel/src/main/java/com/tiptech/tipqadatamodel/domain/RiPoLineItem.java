@@ -297,5 +297,3 @@ public class RiPoLineItem  implements java.io.Serializable {
     }
 
 }
-
-

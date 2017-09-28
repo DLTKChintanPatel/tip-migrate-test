@@ -68,6 +68,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String partFamily;
     private String partDescription;
     private String supplierName;
+    private String hostOrganization;
     
     public PurchasingDetailListResponseDTO(){};
     
@@ -138,6 +139,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.partFamily = (String)queryResult[36];
         this.partDescription = (String)queryResult[37];
         this.supplierName = (String)queryResult[38];
+        this.hostOrganization = (String)queryResult[39];
     }
 
     
@@ -452,7 +454,13 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     public void setShipmentNumber(long shipmentNumber) {
         this.shipmentNumber = shipmentNumber;
     }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
     
 }
-
-

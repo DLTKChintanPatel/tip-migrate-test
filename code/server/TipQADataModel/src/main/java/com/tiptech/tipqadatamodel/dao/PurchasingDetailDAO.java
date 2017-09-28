@@ -6,16 +6,29 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostPurchaseUpdates;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailMassUpdatePo;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailShipment;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiRoutingsTransTmp;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +46,7 @@ public class PurchasingDetailDAO extends BaseDAO{
         sql.append("RI.WHO_MODIFIED, RI.SITE_CODE, RI.TRANSTAT, RI.ALT_MAT_NUM, RI.MFG_PART_NUMBER, ");
         sql.append("RI.SUPPLIER_PART_NUMBER, RI.RELEASE_NUM, RIS.SHIPMENT_NUM, RIS.SHIPMENT_QTY, RIS.SCHEDULE_DATE, ");
         sql.append("RIS.DATE_MRP_NEEDED, RIS.DATE_ORG_PROMISED, GIM.COMM_REF_NUM, GIM.PART_GROUP, GIM.PART_CRITICALITY_CODE, ");
-        sql.append("GIM.PART_FAMILY, GIM.PART_DESC, GV.V_NAME ");
+        sql.append("GIM.PART_FAMILY, GIM.PART_DESC, GV.V_NAME, RI.HOST_ORGANIZATION ");
         sql.append("from RI_PO_LINE_ITEM RI ");
         sql.append("left join RI_PO_LINE_SHIPMENT RIS on RIS.PO_NUMBER = RI.PO_NUMBER and RIS.RELEASE_NUM = RI.RELEASE_NUM ");
         sql.append("and RIS.PO_LINE = RI.PO_LINE and RIS.BUSINESS_UNIT = RI.BUSINESS_UNIT ");
@@ -428,5 +441,147 @@ public class PurchasingDetailDAO extends BaseDAO{
         
         return resultList;
     }
+    
+    public boolean checkForExistingReceivers(String poNumber, long poLine, long releaseNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("lineNumber", poLine));
+        cr.add(Restrictions.eq("releaseNum", releaseNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<RiRecord> riRecords = cr.list();
+        return riRecords.size() > 0;        
+    }
+    
+    public void massUpdatePoLineRecord(PurchasingDetailMassUpdatePo request, String loginId, String newRouteCode, 
+            String newInspRequired, boolean updateInspRequired, boolean updateRouteCode) throws Exception {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        RiPoLineItem riPoLineItem = new RiPoLineItem();
+        RiPoLineItemAudit riPoLineAudit = new RiPoLineItemAudit();
+        
+        try {
+            riPoLineItem = getRiPoLineItemRecord(request.getBusinessUnit(), request.getPoLine(), request.getPoNumber(), request.getReleaseNumber(), request.getRevision());
+            riPoLineItem.setWhoModified(loginId);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            riPoLineItem.setDateModified(currentDate);
+            long poRevision = request.getRevision() + 1;
+            riPoLineItem.setRevision(poRevision);
+            if (!StringHelper.isNullorEmpty(newRouteCode) && updateRouteCode){
+                riPoLineItem.setRouteCodeSn(newRouteCode);
+            }
+            if(!StringHelper.isNullorEmpty(newInspRequired) && updateInspRequired){
+                riPoLineItem.setInspRequired(newInspRequired);
+            }           
+            
+            session.update(riPoLineItem);
+            
+            BeanUtils.copyProperties(riPoLineItem, riPoLineAudit);
+                        
+            session.save(riPoLineAudit);
+            
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }           
+    }
+    
+    public void processPurchasingOutbound(PurchasingDetailMassUpdatePo request, String newInspRequired) throws IllegalAccessException, 
+            InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        GHostPurchaseUpdates purchaseUpdates = new GHostPurchaseUpdates();
+        
+        try {
+            purchaseUpdates.setBusinessUnit(request.getBusinessUnit());
+            if (!StringHelper.isNullorEmpty(request.getHostOrganization())){
+                purchaseUpdates.setHostOrganization(request.getHostOrganization());
+            }
+            if (!StringHelper.isNullorEmpty(newInspRequired)){
+                purchaseUpdates.setInspRequired(newInspRequired);               
+            } else {
+                if (!StringHelper.isNullorEmpty(request.getInspRequired())){
+                    purchaseUpdates.setInspRequired(request.getInspRequired());
+                }
+            }
+            purchaseUpdates.setPoLine(request.getPoLine());
+            if (!StringHelper.isNullorEmpty(request.getPoLineStatus())){
+                purchaseUpdates.setPoLineStatus(request.getPoLineStatus());
+            }
+            purchaseUpdates.setPoNumber(request.getPoNumber());
+            purchaseUpdates.setTranstat("R");
+            
+            session.saveOrUpdate(purchaseUpdates);
+            
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }        
+    }
+    
+    public void processRoutingOutbound(String poNumber, long poLine, String businessUnit) throws IllegalAccessException, 
+            InvocationTargetException{
+        boolean routingExists = checkRoutingOutbound(poNumber, poLine, businessUnit);
+        
+        if(!routingExists){
+            ZNextId zNextIdRecord = getNext("RI_ROUTINGS_TRANS_TMP", businessUnit, "TRANS_ID");
+            long nextId = zNextIdRecord.getNextId();
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(10000);
+        
+            RiRoutingsTransTmp riRouting = new RiRoutingsTransTmp();
+        
+            try {
+                riRouting.setBusinessUnit(businessUnit);
+                riRouting.setPoLine(poLine);
+                riRouting.setPoNumber(poNumber);
+                riRouting.setRStatus("A");
+                riRouting.setTransType("P");
+                riRouting.setTransId(nextId);
+            
+                session.save(riRouting);
+            
+                tx.commit();
+                session.close();
+            } catch (Exception e) {
+                tx.rollback();
+                session.close();
+                throw e;
+            }
+        }
+    }
+    
+    public boolean checkRoutingOutbound(String poNumber, long poLine, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRoutingsTransTmp.class);
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<RiRoutingsTransTmp> routingRecords = cr.list();
+        return routingRecords.size() > 0;          
+    }
+    
+    private RiPoLineItem getRiPoLineItemRecord(String businessUnit, long poLine, String poNumber, long releaseNumber, long poRevision){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("releaseNum", releaseNumber));
+        cr.add(Restrictions.eq("revision", poRevision));
+        RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
+        return poLineItem;        
+    } 
     
 }
