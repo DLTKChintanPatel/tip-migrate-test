@@ -214,12 +214,8 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcApprovals.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrConfiguration.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrConfigurationHist.hbm.xml"/>
-<<<<<<< HEAD
-    </session-factory>
-=======
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommCritHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcAppr.hbm.xml"/> 
   </session-factory>
->>>>>>> 8b5ca09dc827faa2376effdd965d56d18d986739
 </hibernate-configuration>

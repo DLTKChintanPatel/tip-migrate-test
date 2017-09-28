@@ -46,7 +46,7 @@ public class PurchasingDetailDAO extends BaseDAO{
         sql.append("RI.WHO_MODIFIED, RI.SITE_CODE, RI.TRANSTAT, RI.ALT_MAT_NUM, RI.MFG_PART_NUMBER, ");
         sql.append("RI.SUPPLIER_PART_NUMBER, RI.RELEASE_NUM, RIS.SHIPMENT_NUM, RIS.SHIPMENT_QTY, RIS.SCHEDULE_DATE, ");
         sql.append("RIS.DATE_MRP_NEEDED, RIS.DATE_ORG_PROMISED, GIM.COMM_REF_NUM, GIM.PART_GROUP, GIM.PART_CRITICALITY_CODE, ");
-        sql.append("GIM.PART_FAMILY, GIM.PART_DESC, GV.V_NAME, RI.HOST_ORGANIZATION ");
+        sql.append("GIM.PART_FAMILY, GIM.PART_DESC, GV.V_NAME, RI.HOST_ORGANIZATION, RI.RI_PO_LINE_ITEM_PK ");
         sql.append("from RI_PO_LINE_ITEM RI ");
         sql.append("left join RI_PO_LINE_SHIPMENT RIS on RIS.PO_NUMBER = RI.PO_NUMBER and RIS.RELEASE_NUM = RI.RELEASE_NUM ");
         sql.append("and RIS.PO_LINE = RI.PO_LINE and RIS.BUSINESS_UNIT = RI.BUSINESS_UNIT ");
@@ -387,7 +387,7 @@ public class PurchasingDetailDAO extends BaseDAO{
     public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, String businessUnit, String masterBusinessUnit){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
-        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP ");
+        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
         sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
@@ -440,6 +440,82 @@ public class PurchasingDetailDAO extends BaseDAO{
         }
         
         return resultList;
+    }
+    
+    public List<PurchasingDetailClauseListResponseDTO> getClauseCodes(String businessUnit, String masterBusinessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select CLAUSE_CODE, CLAUSE_DESC, CLAUSE_MTSN, ATTACHMENT_GRP, BUSINESS_UNIT, G_CLAUSE_CODE_PK ");
+        sql.append("from G_CLAUSE_CODE ");
+        sql.append("where BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("and R_STATUS = 'A' ");
+        sql.append("order by CLAUSE_CODE");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("mbu", masterBusinessUnit);
+                
+        List<Object[]> qryResponse = query.list();
+        
+        List<PurchasingDetailClauseListResponseDTO> resultList = new ArrayList<>();
+        
+        for(Object[] item: qryResponse){
+            PurchasingDetailClauseListResponseDTO dto = new PurchasingDetailClauseListResponseDTO(item);
+            resultList.add(dto);
+        }
+        
+        return resultList;
+    }
+    
+    private PurchasingDetailClause getClausePK(String businessUnit, String poNum, long poLine, String clause, String origBU) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
+        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+        sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
+        sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
+        sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
+        sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("order by RC.CLAUSE_CODE");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(PurchasingDetailClause.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("poNumber", poNum);
+        query.setParameter("poLine", poLine);
+        query.setParameter("CLAUSE", clause);
+        query.setParameter("mbu", origBU);
+        
+        PurchasingDetailClause qres = (PurchasingDetailClause)query.uniqueResult();
+       
+        return qres;
+    }
+    
+    public PurchasingDetailClause createClause(String businessUnit, String poNum, long poLine, String clause, String origBU) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("INSERT INTO RI_PO_LINE_ITEM_CLAUSE (BUSINESS_UNIT, PO_NUMBER, PO_LINE, CLAUSE_CODE, ORIG_BUSINESS_UNIT) \n");
+        sb.append("VALUES (:BUSINESS_UNIT, :PONUM, :POLINE, :CLAUSE, :ORIGBU) \n");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("PONUM", poNum);
+        query.setParameter("POLINE", poLine);
+        query.setParameter("CLAUSE", clause);
+        query.setParameter("ORIGBU", origBU);
+        query.executeUpdate();
+        
+        return getClausePK(businessUnit, poNum, poLine, clause, origBU);
+    }
+    
+    public boolean deleteClause(long riPoLineItemClausePk) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("DELETE FROM RI_PO_LINE_ITEM_CLAUSE WHERE RI_PO_LINE_ITEM_CLAUSE_PK = :PK");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("PK", riPoLineItemClausePk);
+        query.executeUpdate();
+        
+        return true;
     }
     
     public boolean checkForExistingReceivers(String poNumber, long poLine, long releaseNumber, String businessUnit){

@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.domain.IpMemoHist;
 import com.tiptech.tipqadatamodel.domain.IpMemoText;
 import com.tiptech.tipqadatamodel.domain.NcMemoHist;
 import com.tiptech.tipqadatamodel.domain.NcMemoText;
+import com.tiptech.tipqadatamodel.domain.RiMemoHist;
+import com.tiptech.tipqadatamodel.domain.RiMemoText;
 import com.tiptech.tipqadatamodel.domain.SnMemoHist;
 import com.tiptech.tipqadatamodel.domain.SnMemoText;
 import com.tiptech.tipqadatamodel.domain.SrMemoText;
@@ -50,6 +52,8 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("AM_MEMO_TEXT", AmMemoText.class);
         memoTextTableMap.put("SR_MEMO_TEXT", SrMemoText.class);
         memoTextTableMap.put("CA_MEMO_TEXT", CaMemoText.class);
+        memoTextTableMap.put("RI_MEMO_TEXT", RiMemoText.class);
+        memoTextTableMap.put("RI_MEMO_HIST", RiMemoHist.class);
     }
 
     private long getMemoSN(String moduleType, String rStatus, String businessUnit) {
@@ -73,6 +77,7 @@ public class MemosDAO extends BaseDAO {
         if (useHistory) {
             tableName.append("_MEMO_HIST");
         } else {
+        if (!useHistory) {
             tableName.append("_MEMO_TEXT");
         }
 
@@ -80,8 +85,7 @@ public class MemosDAO extends BaseDAO {
         sql.append(tableName.toString());
         sql.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sql.append("   and (mtsn = :MTSN)");
-        if (!useHistory) {
-            sql.append("   and (r_status = :RStatus)");
+        sql.append("   and (r_status = :RStatus)");
         }
 
         Session session = sessionFactory.getCurrentSession();
