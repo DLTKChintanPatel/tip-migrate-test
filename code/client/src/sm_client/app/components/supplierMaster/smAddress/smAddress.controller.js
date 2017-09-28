@@ -19,7 +19,7 @@ class SmAddressController extends SupplierMasterController {
         let userData = this.dataService.getUser().getUserData();
 
 
-        if (this.domain.smRecords.smResults.siteCode){
+    if (this.domain.smRecords.smResults.siteCode){
 
         let siteDetailsRequestDTO = {
             businessUnit: this.userData.businessUnit,

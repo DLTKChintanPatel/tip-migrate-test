@@ -148,8 +148,6 @@ class SmGeneralController extends SupplierMasterController {
         this.assignUILayoutDataSources(adminDrawerView);
     }
 
-
-
     defaultUiFields() {
         this.standardView = [
                             
