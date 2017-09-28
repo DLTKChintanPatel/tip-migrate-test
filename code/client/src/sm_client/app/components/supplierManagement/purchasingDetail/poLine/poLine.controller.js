@@ -11,7 +11,7 @@ class PoLineController extends PurchasingDetailController{
         this.poLineService = poLineService;   
         this.vari = this.dataService.returnLanguage();    
         
-        this.poLineDetails = this.poLineService.currentPOLine;
+     //   this.poLineDetails = this.poLineService.currentPOLine;
         this.poLineNoteAttachSettings = {};
         this.causeNotesAttachSettings = {};
         this.selectedClauseNote = "";
@@ -33,7 +33,7 @@ class PoLineController extends PurchasingDetailController{
                 displayLabelID: "PURCHASE_ORDER_LINE_NOTES",
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "poLineDetails",
+                dataSourceName: "poLineService.currentPOLine",
                 bindValue: "poLineNotes",
                 attachmentSettingsName: "poLineNoteAttachSettings",
                 attachmentSaveEventName: "savePOLineNoteAttachments",
@@ -90,8 +90,8 @@ class PoLineController extends PurchasingDetailController{
     }
 
     savePOLineNoteAttachments(attachmentGrp) {
-        this.poLineDetails.attachmentGrp = attachmentGrp;
-        this.poLineDetails.isAttachmentRevised = 'T';
+        this.poLineService.currentPOLine.attachmentGrp = attachmentGrp;
+        this.poLineService.currentPOLine.isAttachmentRevised = 'T';
     }
 
     listGridConfig(){

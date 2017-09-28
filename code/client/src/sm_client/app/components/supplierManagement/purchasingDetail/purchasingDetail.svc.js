@@ -10,13 +10,13 @@ class PurchasingDetailService {
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
+        this.sortedFilteredGpoLineList = [];
+        this.opLineIndex = 0;
         this.currentPOLine = {};
         this.anyPurchaseOrders = false;
         this.anyCurrentShipments = false;
         
-        this.gridViewGridContainer = null;
-        this.gridViewDataGrid = null;
-
+        this.multipleSelection = false;
         this.resetPurchaseDataFilters();
     }
 
@@ -33,11 +33,10 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                $log.info('poLineList return data', data);
                 this.poLineList = data.data;
-                this.anyPurchaseOrders =  this.poLineList.length > 0;
-                
-                angular.element('#tabGridView').trigger('click');
+
+               // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
+                angular.element('#tabGridView').trigger('click');                    
             }
         });
     }
@@ -45,7 +44,7 @@ class PurchasingDetailService {
     getPurchaseLineData(rowData) {
         let params = this.getParamBase();
         params.poNumber = rowData.poNumber;
-        params.poLine = rowData.poLineNumber;
+        params.poLine = rowData.poLine;
         params.releaseNumber = rowData.releaseNumber;
 
         this.currentPOLine = rowData;
@@ -61,12 +60,10 @@ class PurchasingDetailService {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.currentPOLine = angular.extend(rowData, data.data);
-                $log.info('this.currentPOLine.shipments', this.currentPOLine);
                 
                 if (this.currentPOLine.shipments){
                     this.anyCurrentShipments = this.currentPOLine.shipments.length > 0;                    
                 }
-                $log.info('this.anyCurrentShipments', this.anyCurrentShipments);
                 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
                     this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
@@ -100,7 +97,11 @@ class PurchasingDetailService {
                         }
                     });;
                 }
-               // angular.element('#tabPOLine').trigger('click');
+                $log.info('this.multipleSelection', this.multipleSelection);
+                
+                if (!this.multipleSelection){
+                    angular.element('#tabPOLine').trigger('click');
+                }
             }
         });
     }
@@ -443,7 +444,8 @@ class PurchasingDetailService {
         params.rStatus = 'A';
         params.moduleType = "RI";
         params.mtsn = mtsn;
-
+        $log.info('getSpecificRemarks', params);
+        
         return this.dataService.getMemo(params).then(result => result.data);
     }
 
