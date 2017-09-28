@@ -139,7 +139,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
         if(ncLetterList != null){
             if(!ncLetterList.isEmpty()){
-                query.setParameter("ncLetterList", ncLetterList);
+                query.setParameterList("ncLetterList", ncLetterList);
             }
         }
         //Execute query and get response:
@@ -151,6 +151,93 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
         return response;
     }
+    
+    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
+        if (businessUnitList == null || businessUnitList.isEmpty()){
+            return null;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT DISTINCT NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, ");
+        sql.append(" NC_TASK_PLAN.TASK_COMPLETE, NC_TASK_PLAN.COMPLETED_BY, NC_TASK_PLAN.INSPECT_COMPLETE, ");
+        sql.append(" NC_TASK_PLAN.ASSIGN_TO, NC_TASK_PLAN.DATE_ACTION_DUE, NC_TASK_PLAN.DATE_EXTENDED, ");
+        sql.append(" NC_TASK_PLAN.DATE_COMPLETED, NC_TASK_PLAN.DATE_INSPECTED, NC_TASK_PLAN.INSPECTED_BY, ");
+        sql.append(" NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.ATTACH_GRP_TASK_PLAN, NC_TASK_PLAN.ATTACH_GRP_RESULT, ");
+        sql.append(" NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, ");
+        sql.append(" NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, ");
+        sql.append(" NC_TASK_CODE.TASK_PLAN_TYPE, NCD.DISPOSITION, GDC.DIS_LONG_DESC, ");
+        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append("FROM NC_TASK_PLAN \n");
+        sql.append("LEFT JOIN NC_TASK_CODE \n");
+        sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
+        sql.append("  AND (NC_TASK_CODE.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append("LEFT OUTER JOIN NCLINE_D NCD \n");
+        sql.append("  ON (NCD.NCSN = NC_TASK_PLAN.NCSN) \n");
+        sql.append("  AND (NCD.NC_LETTER = NC_TASK_PLAN.NC_LETTER) \n");
+        sql.append("  AND (NCD.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT) \n");
+        sql.append("LEFT OUTER JOIN G_DISP_CODES GDC \n");
+        sql.append("  ON (NCD.DISPOSITION = GDC.DIS_CODE) \n");
+        sql.append("  AND (NCD.BUSINESS_UNIT = GDC.BUSINESS_UNIT) \n");
+        sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
+        sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
+        if(isNull(ncLetterList)){
+            if (ncLetter != null){
+                sql.append("AND (NC_TASK_PLAN.NC_LETTER = :ncLetter) \n");
+            }
+        }
+        else if(ncLetterList != null && !ncLetterList.isEmpty()){
+            sql.append("AND (NC_TASK_PLAN.NC_LETTER IN (:ncLetterList)) \n");
+        }
+
+        sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");
+        /*sql.append("SELECT NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.TASK_COMPLETE, NC_TASK_PLAN.INSPECT_COMPLETE, NC_TASK_PLAN.ASSIGN_TO, NC_TASK_PLAN.DATE_ACTION_DUE, NC_TASK_PLAN.DATE_EXTENDED, NC_TASK_PLAN.DATE_COMPLETED, NC_TASK_PLAN.DATE_INSPECTED, NC_TASK_PLAN.INSPECTED_BY, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.ATTACH_GRP_TASK_PLAN, NC_TASK_PLAN.ATTACH_GRP_RESULT, NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, NC_TASK_CODE.TASK_PLAN_TYPE, NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN\n");
+        sql.append("FROM NC_TASK_PLAN LEFT JOIN NC_TASK_CODE ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
+        sql.append("AND (NC_TASK_CODE.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
+        sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");*/
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("ncsn", ncsn);
+        if (ncLetter != null){
+            query.setParameter("ncLetter", ncLetter);
+        }
+        if(ncLetterList != null){
+            if(!ncLetterList.isEmpty()){
+                query.setParameterList("ncLetterList", ncLetterList);
+            }
+        }
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<TaskPlanDataDTO> response = new ArrayList();
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new TaskPlanDataDTO(queryResponse));
+        }
+        return response;
+    }
+    
+    public HashSet getLetterAndLineByTaskPlan(String businessUnit, Long ncsn){
+        String sql = 
+                "select distinct NC_LETTER,LINE_NUMBER \n" +
+                "from NC_TASK_PLAN \n" +
+                "where \n" +
+                "NCSN = :ncsn and \n" +
+                "BUSINESS_UNIT = :businessUnit"; 
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResponse = query.list();
+        HashSet lettersAndLine = new HashSet();
+        for(Object[] letter : queryResponse){
+            lettersAndLine.add(((String)letter[0])+((String)letter[1]));
+        }
+        return lettersAndLine;
+  }
     
     public List<String> getUsersApprGrps(String businessUnit, String loginId){
         if (businessUnit == null || loginId == null){

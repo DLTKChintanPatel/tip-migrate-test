@@ -6,14 +6,16 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 
 public class SupplierRecoveryRequestDTO {
     
     private String loginId;
-    private String supplierNumber;
-    private String caNumber;
-    private String referenceDocument;
-    private String documentType;
+    private List<String> supplierList;
+    private List<String> caNumberList;
+    private List<String> referenceDocumentList;
+    private List<String> docTypeLIst;
     private String businessUnit;
 
     public String getLoginId() {
@@ -24,36 +26,36 @@ public class SupplierRecoveryRequestDTO {
         this.loginId = loginId;
     }
 
-    public String getSupplierNumber() {
-        return supplierNumber;
+    public List<String> getSupplierList() {
+        return supplierList;
     }
 
-    public void setSupplierNumber(String supplierNumber) {
-        this.supplierNumber = supplierNumber;
+    public void setSupplierList(List<String> supplierList) {
+        this.supplierList = supplierList;
     }
 
-    public String getCaNumber() {
-        return caNumber;
+    public List<String> getCaNumberList() {
+        return caNumberList;
     }
 
-    public void setCaNumber(String caNumber) {
-        this.caNumber = caNumber;
+    public void setCaNumberList(List<String> caNumberList) {
+        this.caNumberList = caNumberList;
     }
 
-    public String getReferenceDocument() {
-        return referenceDocument;
+    public List<String> getReferenceDocumentList() {
+        return referenceDocumentList;
     }
 
-    public void setReferenceDocument(String referenceDocument) {
-        this.referenceDocument = referenceDocument;
+    public void setReferenceDocumentList(List<String> referenceDocumentList) {
+        this.referenceDocumentList = referenceDocumentList;
     }
 
-    public String getDocumentType() {
-        return documentType;
+    public List<String> getDocTypeLIst() {
+        return docTypeLIst;
     }
 
-    public void setDocumentType(String documentType) {
-        this.documentType = documentType;
+    public void setDocTypeLIst(List<String> docTypeLIst) {
+        this.docTypeLIst = docTypeLIst;
     }
 
     public String getBusinessUnit() {

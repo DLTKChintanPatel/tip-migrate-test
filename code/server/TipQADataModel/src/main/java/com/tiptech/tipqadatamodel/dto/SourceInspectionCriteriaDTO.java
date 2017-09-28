@@ -44,6 +44,18 @@ public class SourceInspectionCriteriaDTO {
     private String engineering;
     private String appliesToCertify;
     private Long critSn;
+    private String critType;
+    private String originatingBusinessUnit;
+    private boolean measurementRequired;
+    private Long critGroupOrder;
+    private Long critCodeOrder;
+    private Long passQty;
+    private Long failQty;
+    private Long revision;
+    private String internalCritType;
+    private Long instructionsMTSN;
+    private Long resultMtsn;
+    private Long resultAttachmentGrp;
     private String sourceInsp;
     private Long spcCritSn;
     private long attachmentGrp;
@@ -107,7 +119,235 @@ public class SourceInspectionCriteriaDTO {
     private Long commGrpOrd;
     private Long clauseGrpOrd;
     private String dfltCritStatus;
+    private String result;
+    private long pk;
+    private String loginID;
+    private Long critSN;
+    private Long blankInstructionsMTSN;
+    private String blankInstructions;
+    private String blankCritDesc;
+    private Long minDecimalPrecision;
+    private String serialNumber;
+    private Long rowOrder;
+    private BigDecimal measure;
+    private String attribute;
+    private String piece;
+    private Long numResultSn;
 
+    public Long getNumResultSn() {
+        return numResultSn;
+    }
+
+    public void setNumResultSn(Long numResultSn) {
+        this.numResultSn = numResultSn;
+    }
+   
+    public BigDecimal getMeasure() {
+        return measure;
+    }
+
+    public void setMeasure(BigDecimal measure) {
+        this.measure = measure;
+    }
+
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
+    }
+
+    public String getPiece() {
+        return piece;
+    }
+
+    public void setPiece(String piece) {
+        this.piece = piece;
+    }
+    
+    
+
+    public String getBlankInstructions() {
+        return blankInstructions;
+    }
+
+    public void setBlankInstructions(String blankInstructions) {
+        this.blankInstructions = blankInstructions;
+    }
+    
+    public Long getMinDecimalPrecision() {
+        return minDecimalPrecision;
+    }
+
+    public void setMinDecimalPrecision(Long minDecimalPrecision) {
+        this.minDecimalPrecision = minDecimalPrecision;
+    }
+    
+    public Long getRowOrder() {
+        return rowOrder;
+    }
+
+    public void setRowOrder(Long rowOrder) {
+        this.rowOrder = rowOrder;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+    
+    public String getBlankCritDesc() {
+        return blankCritDesc;
+    }
+
+    public void setBlankCritDesc(String blankCritDesc) {
+        this.blankCritDesc = blankCritDesc;
+    }
+    
+    public Long getBlankInstructionsMTSN() {
+        return blankInstructionsMTSN;
+    }
+
+    public void setBlankInstructionsMTSN(Long blankInstructionsMTSN) {
+        this.blankInstructionsMTSN = blankInstructionsMTSN;
+    }
+ 
+    public long getPk() {
+        return pk;
+    }
+
+    public void setPk(long pk) {
+        this.pk = pk;
+    }
+
+    public String getLoginID() {
+        return loginID;
+    }
+
+    public void setLoginID(String loginID) {
+        this.loginID = loginID;
+    }
+
+    public Long getCritSN() {
+        return critSN;
+    }
+
+    public void setCritSN(Long critSN) {
+        this.critSN = critSN;
+    }
+    
+    
+    
+    public String getResult() {
+        return result;
+    }
+
+    public void setResult(String result) {
+        this.result = result;
+    }
+    
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+
+    public boolean isMeasurementRequired() {
+        return measurementRequired;
+    }
+
+    public void setMeasurementRequired(boolean measurementRequired) {
+        this.measurementRequired = measurementRequired;
+    }
+
+    public Long getCritGroupOrder() {
+        return critGroupOrder;
+    }
+
+    public void setCritGroupOrder(Long critGroupOrder) {
+        this.critGroupOrder = critGroupOrder;
+    }
+
+    public Long getCritCodeOrder() {
+        return critCodeOrder;
+    }
+
+    public void setCritCodeOrder(Long critCodeOrder) {
+        this.critCodeOrder = critCodeOrder;
+    }
+    
+    public Long getPassQty() {
+        return passQty;
+    }
+
+    public void setPassQty(Long passQty) {
+        this.passQty = passQty;
+    }
+
+    public Long getFailQty() {
+        return failQty;
+    }
+
+    public void setFailQty(Long failQty) {
+        this.failQty = failQty;
+    }
+
+    public Long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(Long revision) {
+        this.revision = revision;
+    }
+
+    public String getInternalCritType() {
+        return internalCritType;
+    }
+
+    public void setInternalCritType(String internalCritType) {
+        this.internalCritType = internalCritType;
+    }
+
+    public Long getInstructionsMTSN() {
+        return instructionsMTSN;
+    }
+
+    public void setInstructionsMTSN(Long instructionsMTSN) {
+        this.instructionsMTSN = instructionsMTSN;
+    }
+
+    public Long getResultMtsn() {
+        return resultMtsn;
+    }
+
+    public void setResultMtsn(Long resultMtsn) {
+        this.resultMtsn = resultMtsn;
+    }
+
+    public Long getResultAttachmentGrp() {
+        return resultAttachmentGrp;
+    }
+
+    public void setResultAttachmentGrp(Long resultAttachmentGrp) {
+        this.resultAttachmentGrp = resultAttachmentGrp;
+    }
+    
+    
+    
     public String getDfltCritStatus() {
         return dfltCritStatus;
     }

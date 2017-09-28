@@ -440,6 +440,8 @@ REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
 DATE_REVISED = Date Revised
+DEFAULT_CONTACT_LOGIN = Default Quality Contact Login
+DEFAULT_APPROVAL_GROUP = Default Quality Contact Approval Group
 BID_CALCULATOR = Bid Calculator
 EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH = Evaluate Certification value from Supplier Master, Part Number Certification or Both
 CREDIT_CERTIFICATION = Credit Certification
@@ -768,6 +770,11 @@ STANDARD_DISP_TEXT = Standard Disposition Description
 FACTORY_CODE = Factory Code
 CLS_COMMENTS = Closure Comments
 PHYSICAL_QUANTITY = Physical Quantity
+CLS_COMMENTS_REQ = Closure Comments required for Line 
+PHYSICAL_QTY_VALIDATION = Physical Qty should be greater than or equal to Line Qty for line 
+SKILL_LEVEL = Skill Level
+TASK_COMPLETE = Task Complete
+INSP_COMPLETE = Inspection Complete
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -932,6 +939,20 @@ SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
 SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
 
+#smSurveyResults.html
+DATE_LAST_SURVEYED = Date Last Surveyed
+SURVEY_BY = Survey By
+DATE_SURVEY_DUE = Date Survey Due
+SURVEY_TYPE = Survey Type
+SURVEY_REQUIRED = Survey Required
+DATE_FOLLOW_UP_DUE = Date Follow Up Due
+DATE_FOLLOW_UP_COMPLETED = Date Follow Up Completed
+SURVEY_APPROVAL_CLASS = Survey Approval Class
+SM_SEQUENCE_NUMBER = Sequence Number
+PERCENT_MAX_WEIGHTED_SCORE = % of Max Weighted Score
+PERCENT_QUALITY_PASSED = % of Quality Passed
+CERTIFIED_SUPPLIER = Certified Supplier
+
 
 #smList.html
 SM_SUPPLIER = Supplier
@@ -969,6 +990,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
+INTERNAL_CONTACT = Internal Contact
+INTERNAL_APPROVAL_GRP = Internal Approval Group
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email
@@ -979,6 +1002,7 @@ WWW = Web Site Address
 IAC_D_CAGE_CODE = D - Cage Code 
 IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
+NEW = New
 
 #smCurrentRating.html
 RATING_LAST_CALCULATED = Rating Last Calculated
@@ -1151,3 +1175,30 @@ ALT_PART_NUMBER = Alternate Part Number
 PART_FAMILY = Part Family
 PART_CRITICALITY_CODE = Part Criticality Code
 ROUTE_CODE = Route Code
+
+INSPECTION_REQUIRED = Inspection Required
+RECORD_STATUS = Record Status
+TRANSACTION_STATUS = Transaction Status
+PURCHASE_TYPE = Purchase Type
+CONTRACT_HEADER = Contract Header
+CONTRACT_LINE_ITEM = Contract Line Item
+PRIORITY_RATING = Priority Rating
+PO_LINE_STATUS = PO Line Status
+DATE_PROMISED = Date Promised
+PLANNING_STATUS = Planning Status
+MASS_UPDATE = Mass Update
+RECEIVE_NUMBER = Receive Number
+TRANSACTION_TYPE = Transaction Type
+PO_DISTRIBUTION_ID = PO Distribution ID
+PROJECT_ID = Project Id
+TASK_ID = Task Id
+QUANTITY_ORDERED = Quantity Ordered
+QUANTITY_DELIVERED = Quantity Delivered
+QUANTITY_CANCELED = Quantity Canceled
+PURCHASE_ORDER_HEADER_NOTES = Purchase Order Header Notes
+PURCHASE_ORDER_LINE_NOTES = Purchase Order Line Notes
+ACTIVE_STATUS = Active Status
+CLAUSE_ID_NOTES = Clause Id Notes
+CLAUSE_ID = Clause ID
+CLAUSE_RELATIONS = Clause Relations
+MULTIPLE_SELECTIONS = Multiple Selection

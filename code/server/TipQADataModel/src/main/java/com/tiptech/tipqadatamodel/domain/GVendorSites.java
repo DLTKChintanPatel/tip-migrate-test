@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.math.BigDecimal;
+
+
 
 
 /**
@@ -69,7 +72,9 @@ public class GVendorSites  implements java.io.Serializable {
      private String entidEanUcc8;
      private String entidEanUcc9;
      private String codeUsedForUid;
-
+     private String dfltIntQualContactApprvlGroup;
+     private String dfltIntQualContactLoginId;
+     
     public GVendorSites() {
     }
 
@@ -97,6 +102,7 @@ public class GVendorSites  implements java.io.Serializable {
         this.iacEanUcc8 = iacEanUcc8;
         this.iacEanUcc9 = iacEanUcc9;
         this.codeUsedForUid = codeUsedForUid;
+        
     }
     public GVendorSites(long GVendorSitesPk, String VNumber, String siteCode, String businessUnit, String add1, String add2, String add3, String city, String state, String zip, String province, String county, String country, String phone, String fax, String www, String contact1, String contact1Phone, String contact1Email, String contact2, String contact2Phone, String contact2Email, String useForReports, String RStatus, String add4, String add5, String add6, String VName2, String hostSiteId, String iacDCageCode, String iacLbAnsiTi220, String iacLdDoDaac, String iacLhEhibcc, String iacUnDuns, String iacEanUcc0, String iacEanUcc1, String iacEanUcc2, String iacEanUcc3, String iacEanUcc4, String iacEanUcc5, String iacEanUcc6, String iacEanUcc7, String iacEanUcc8, String iacEanUcc9, String entidDCageCode, String entidLbAnsiTi220, String entidLdDoDaac, String entidLhEhibcc, String entidUnDuns, String entidEanUcc0, String entidEanUcc1, String entidEanUcc2, String entidEanUcc3, String entidEanUcc4, String entidEanUcc5, String entidEanUcc6, String entidEanUcc7, String entidEanUcc8, String entidEanUcc9, String codeUsedForUid) {
        this.GVendorSitesPk = GVendorSitesPk;
@@ -582,7 +588,20 @@ public class GVendorSites  implements java.io.Serializable {
         this.codeUsedForUid = codeUsedForUid;
     }
 
-
+    public String getDfltIntQualContactApprvlGroup() {
+        return this.dfltIntQualContactApprvlGroup;
+    }
+    
+    public void setDfltIntQualContactApprvlGroup(String dfltIntQualContactApprvlGroup) {
+        this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
+    }
+    public String getDfltIntQualContactLoginId() {
+        return this.dfltIntQualContactLoginId;
+    }
+    
+    public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
+        this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
+    }
 
 
 }

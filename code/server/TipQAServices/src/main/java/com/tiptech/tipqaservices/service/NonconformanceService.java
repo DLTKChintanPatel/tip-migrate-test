@@ -40,10 +40,12 @@ import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -56,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -79,6 +82,7 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
@@ -86,6 +90,7 @@ import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
+import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -1763,6 +1768,13 @@ public class NonconformanceService {
             ncLineD.setLetterAndLine(ncLineD.getNcLetter()+String.valueOf(ncLineD.getLineNumber()));
         });
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
+        if(nclinesD != null && nclinesCls != null){
+            if(!nclinesCls.isEmpty() && !nclinesD.isEmpty() &&(nclinesCls.size() ==  nclinesD.size())){
+                for(int i=0;i<nclinesD.size()-1;i++){
+                    nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
+                }
+            }
+        }
         nclinesCls.forEach((ncLineCls) -> {
             ncLineCls.setLetterAndLine(ncLineCls.getNcLetter()+String.valueOf(ncLineCls.getLineNumber()));
         });
@@ -1774,6 +1786,7 @@ public class NonconformanceService {
         ncResponse.setNclines(nclines);
         ncResponse.setNclinesCaCo(nclinesCaCo);
         ncResponse.setNclinesD(nclinesD);
+        ncResponse.setNclinesCls(nclinesCls);
 //        ncResponse.setSerialMaster(traceableElements);
 //        ncResponse.setSerialCreate(serialCreates);
 
@@ -1985,6 +1998,31 @@ public class NonconformanceService {
         return response;
     }
     
+    public BaseDTO saveNcSerialClsPerLetterPerTracebility(NcSerialClsListDTO req) throws IllegalAccessException, InvocationTargetException{
+        for(NcSerialCls tempObj: req.getNcSerialClsList()){
+            NcSerialCls record = nonconformanceDAO.getNcSerialCls(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
+            boolean isNew = false;
+            if (isNull(record)) {
+                record = new NcSerialCls();
+                isNew = true;
+            }
+            record.setBusinessUnit(tempObj.getBusinessUnit());
+            record.setNcLetter(tempObj.getNcLetter());
+            record.setNcsn(tempObj.getNcsn());
+            record.setNcTransactSn(tempObj.getNcTransactSn());
+            record.setQuantity(tempObj.getQuantity());
+            record.setLineNumber(tempObj.getLineNumber());
+            if(isNew){
+                nonconformanceDAO.saveNcSerialCls(record);
+            }else{
+                nonconformanceDAO.updateNcSerialCls(record);
+            }
+        }
+        
+        BaseDTO response = new BaseDTO();
+        return response;
+    }
+    
     public BaseDTO deleteNcSerialCreatePerLetterPerTracebility(NcSerialCreateListDTO req){
         BaseDTO response = new BaseDTO();
         for(NcSerialCreateDTO tempObj : req.getNcSerailCreateList()){
@@ -1999,6 +2037,15 @@ public class NonconformanceService {
         for(NcSerialDisp tempObj : req.getNcSerialDispList()){
             NcSerialDisp record = nonconformanceDAO.getNcSerialDisp(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
             nonconformanceDAO.deleteNcSerialDisp(record);
+        }
+        return response;
+    }
+    
+    public BaseDTO deleteNcSerialClsPerLetterPerTracebility(NcSerialClsListDTO req){
+        BaseDTO response = new BaseDTO();
+        for(NcSerialCls tempObj : req.getNcSerialClsList()){
+            NcSerialCls record = nonconformanceDAO.getNcSerialCls(tempObj.getNcsn(), tempObj.getNcLetter(), tempObj.getNcTransactSn(), tempObj.getBusinessUnit());
+            nonconformanceDAO.deleteNcSerialCls(record);
         }
         return response;
     }
@@ -2021,6 +2068,15 @@ public class NonconformanceService {
         return response;
     }
     
+    public NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialCls(NcSerialCreateDTO req){
+        NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
+        List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialCls(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
+        List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialCreateFromNcSerialCls(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false, req.getLineNumber());
+        response.setNcSerialMasterList(ncSerialMasterList);
+        response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
+        return response;
+    }
+        
     public NclineListDTO saveDiscrepancyForNc(NclineListDTO req) throws Exception{
         NclineListDTO response = new NclineListDTO();
         List<Ncline> nclineListResponse = new ArrayList<>();
@@ -2166,7 +2222,7 @@ public class NonconformanceService {
   
         switch (finalStatus) {
             case SPR: 
-                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, ncTypeHistObj);
+                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
             case WCA: 
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -2234,70 +2290,90 @@ public class NonconformanceService {
         return fetched;
     }
     
-    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcTypeHist ncTypeHistObj) throws Exception {       
+    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
         //TODO all other tasks to get to SPR
-        aNonconformance.setNcStatus("SPR");
-        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
-        //Set next escalation date
-        if(ncTypeHistObj.getEscNotifySpr()!= null){
-            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit());
-            aNonconformance.setNextEscDate(nextEscDate);
+        if(hastaskPlan(aNonconformance)){
+            aNonconformance.setNcStatus("SPR");
+            aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            //Set next escalation date
+            if(ncTypeHistObj.getEscNotifySpr()!= null){
+                Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit());
+                aNonconformance.setNextEscDate(nextEscDate);
+            }
+        }
+        else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
         }
         return aNonconformance;
     } 
    
-    private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
-        List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-        if(nclineList == null || nclineList.isEmpty()){
-            response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return aNonconformance;
+    private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {  
+        if(hastaskPlan(aNonconformance)){
+            List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            if(nclineList == null || nclineList.isEmpty()){
+                response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return aNonconformance;
+            }
+            else{
+               insertIntoNclineCFromNcline(nclineList);
+            }
+            aNonconformance.setNcStatus("WCA");
+            //Set next escalation date
+            if(ncTypeHistObj.getEscNotifyWca()!= null){
+                Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit());
+                aNonconformance.setNextEscDate(nextEscDate);
+            }
+            aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
+
+            //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
         }
         else{
-            for(Ncline ncline: nclineList){
-                NclineC nclineCTemp = new NclineC();
-                setFildsInNclineC(nclineCTemp, ncline);
-                nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
-            }
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
         }
-        aNonconformance.setNcStatus("WCA");
-        //Set next escalation date
-        if(ncTypeHistObj.getEscNotifyWca()!= null){
-            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit());
-            aNonconformance.setNextEscDate(nextEscDate);
-        }
-        aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
-        //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
         return aNonconformance;
     } 
     
     private Nonconform processNcToWPD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
-
-        aNonconformance.setNcStatus("WPD");
-//        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
-        //Set next escalation date
-        if(ncTypeHistObj.getEscNotifyWpd()!= null){
-            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit());
-            aNonconformance.setNextEscDate(nextEscDate);
+        if(hastaskPlan(aNonconformance)){
+            aNonconformance.setNcStatus("WPD");
+            //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            //Set next escalation date
+            if(ncTypeHistObj.getEscNotifyWpd()!= null){
+                Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit());
+                aNonconformance.setNextEscDate(nextEscDate);
+            }
+            aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
         }
-        aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
+        else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            
+        }
         return aNonconformance;
     } 
     
-    private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
-        aNonconformance.setNcStatus("WD");
-//        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
-        //Set next escalation date
-        if(ncTypeHistObj.getEscNotifyWd()!= null){
-            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWd(), aNonconformance.getBusinessUnit());
-            aNonconformance.setNextEscDate(nextEscDate);
-        }
-        aNonconformance.setNcDateDis(dateUtils.getCurrentDBDate());
+    private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {   
+        if(hastaskPlan(aNonconformance)){
+            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR")){
+                List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+                insertIntoNclineCFromNcline(nclineList);
+            }
+            aNonconformance.setNcStatus("WD");
+    //        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            //Set next escalation date
+            if(ncTypeHistObj.getEscNotifyWd()!= null){
+                Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWd(), aNonconformance.getBusinessUnit());
+                aNonconformance.setNextEscDate(nextEscDate);
+            }
+            aNonconformance.setNcDateDis(dateUtils.getCurrentDBDate());
+            }
+        
         return aNonconformance;
     } 
     
-    private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
-//        if(hasTaskPlans(aNonconformance)){
+    private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception { 
+        
+        if(hastaskPlan(aNonconformance)){
             aNonconformance.setNcDateDis(dateUtils.getCurrentDBDate());
             aNonconformance.setNcStatus("WA");
 ////            updateCaRecordObjFields(correctObj, req.getNextState());
@@ -2323,29 +2399,29 @@ public class NonconformanceService {
 //                //If no approval group exist, reassign to internal contact
 //                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, null);
 //            }
-//        }else{
-//            response.setMessage("INSERT_TASK_PLAN_WARN");
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-//            return response;
-//        }    
-        
+        }else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }    
         return aNonconformance;
     
     }
     
     private Nonconform processNcToWCL(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws SQLException, IllegalAccessException, InvocationTargetException{
-        if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD")){
-            // Check taskplan
-            // insertIntoNclineDFromNcline();
+        if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
+            if(hastaskPlan(aNonconformance)){
+                // insertIntoNclineDFromNcline();
+                insertDataInIntermediateStatses(aNonconformance);
+            }else{
+                response.setMessage("NO_TASKPLAN_ASSOCIATED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                return aNonconformance;
+            }
         }
-        else if(aNonconformance.getNcStatus().equals("WCA")){
-            // Check taskplan
-            // insertIntoNclineDFromNclineC();
-        }
-        
+         
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineDList == null || nclineDList.isEmpty()){
-            response.setMessage("Nclines do not exist for Nonconformance: "+aNonconformance.getNcnumber());
+            response.setMessage("NCLINE_D_IS_EMPTY");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             return aNonconformance;
         }
@@ -2354,6 +2430,21 @@ public class NonconformanceService {
                 NclineCls nclineClsTemp = new NclineCls();
                 setFildsInNclineCls(nclineClsTemp, nclineD);
                 nonconformanceDAO.saveNcLineCls(nclineClsTemp);
+            }
+        }
+        
+        // Insert serial numbers if paramter is active
+        if(ncTypeHistObj.getAutoAllocateSnAtWcl().equals("T")){
+            List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            for(NcSerialDisp ncSerialDisp: ncSerialDispList){
+                NcSerialCls record = new NcSerialCls();
+                record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
+                record.setLineNumber(ncSerialDisp.getLineNumber());
+                record.setNcLetter(ncSerialDisp.getNcLetter());
+                record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
+                record.setNcsn(ncSerialDisp.getNcsn());
+                record.setQuantity(ncSerialDisp.getQuantity());
+                nonconformanceDAO.saveNcSerialCls(record);
             }
         }
         aNonconformance.setNcStatus("WCL");
@@ -2368,13 +2459,27 @@ public class NonconformanceService {
     
     private Nonconform processNcToCLS(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {       
         //check Task plan
-        aNonconformance.setNcStatus("CLS");
-//        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
-        aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+        if(hastaskPlan(aNonconformance)){
+            if(isTaskPlansCompleted(aNonconformance)){
+                if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA") || aNonconformance.getNcStatus().equals("WD") ){
+                    
+                }
+                aNonconformance.setNcStatus("CLS");
+                //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+                aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+            }
+            else{
+                   response.setMessage("TASKPLAN_INCOMPLETE_WARN");
+                   response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
+        }
+        else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
         return aNonconformance;
     } 
-    
-    
     
     private void setFildsInNclineC(NclineC nclineCObj, Ncline nclineObj) throws SQLException{
         nclineCObj.setNcsn(nclineObj.getNcsn());
@@ -2406,7 +2511,7 @@ public class NonconformanceService {
         }
     }
     
-    private void setFildsInNclineD(NclineD nclineDObj, Ncline nclineObj) throws SQLException{
+    private void insertIntoNclineDFromNcline(NclineD nclineDObj, Ncline nclineObj) throws SQLException{
         nclineDObj.setNcsn(nclineObj.getNcsn());
         nclineDObj.setNcLetter(nclineObj.getNcLetter());
         nclineDObj.setNcLetterOrd(Long.valueOf(0));
@@ -2418,26 +2523,64 @@ public class NonconformanceService {
         nclineDObj.setDisposition(nclineObj.getDisposition());
         nclineDObj.setDetailTaskPlanReq(nclineObj.getDetailTaskPlanReq());
         nclineDObj.setDispPn(nclineObj.getDispPn());
+        nclineDObj.setDispMtsn(Long.valueOf(0));
         nclineDObj.setDispPnSn(nclineObj.getDispPnSn());
+        nclineDObj.setDresp(null);
+        nclineDObj.setInvestigationMtsn(Long.valueOf(0));
+        nclineDObj.setIsAttachmentRevised("F");
         nclineDObj.setIsInvestAttachmentRevised("F");
         nclineDObj.setIsInvestTextRevised("F");
-        nclineDObj.setIsAttachmentRevised("F");
+        nclineDObj.setIsLetterDeleted("F");
+        nclineDObj.setIsPopupRevised("F");
         nclineDObj.setIsTextRevised("F");
-        nclineDObj.setLineNumber(0);
+        nclineDObj.setLineNumber(1);
         nclineDObj.setLineQty(nclineObj.getLineQty());
-        nclineDObj.setReferenceDesignator(nclineObj.getReferenceDesignator());
-        //Ask Jim about cause code
-        
-        nclineDObj.setNdate(dateUtils.getCurrentDBDate());
         nclineDObj.setLoginid(userInfo.getLoginId());
-        if(StringHelper.isNullorEmpty(nclineDObj.getPopupComplete())){
-            nclineDObj.setPopupComplete("F");
+        nclineDObj.setNdate(dateUtils.getCurrentDBDate());
+        nclineDObj.setPopupComplete("F");
+        nclineDObj.setReferenceDesignator(nclineObj.getReferenceDesignator());
+        nclineDObj.setRouteCode(null);
+
+    }
+    
+    private void insertIntoNclineCFromNcline(List<Ncline> nclineList) throws SQLException, IllegalAccessException, InvocationTargetException{
+        for(Ncline ncline: nclineList){
+            NclineC nclineCTemp = new NclineC();
+            setFildsInNclineC(nclineCTemp, ncline);
+            nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
         }
-        if(StringHelper.isNullorEmpty(nclineDObj.getIsPopupRevised())){
-            nclineDObj.setIsPopupRevised("F");
+    }
+    
+    private void insertDataInIntermediateStatses(Nonconform aNonconformance) throws SQLException, IllegalAccessException, InvocationTargetException{
+        List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        for(Ncline ncline: nclineList){
+            NclineD nclineD =  new NclineD();
+            insertIntoNclineDFromNcline(nclineD, ncline);
+            if(aNonconformance.getNcStatus().equals("WCA")){
+                NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
+                if(isNullorEmpty(nclineC.getCaCode())){
+                    nclineD.setCauseCode(nclineC.getCaCode());
+                }
+            }
+            nonconformanceDAO.saveNcLineD(nclineD);
         }
-        if(StringHelper.isNullorEmpty(nclineDObj.getIsLetterDeleted())){
-            nclineDObj.setIsLetterDeleted("F");
+        List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+        if(nclineCList == null || nclineCList.isEmpty()){
+            insertIntoNclineCFromNcline(nclineList);
+        }
+        
+        if(!aNonconformance.getNcStatus().equals("WD") && !aNonconformance.getNcStatus().equals("WCL")){
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            insertIntoNclineClsFromNclineD(nclineDList);
+        }
+       
+    }
+    
+    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList) throws SQLException, IllegalAccessException, InvocationTargetException{
+        for(NclineD nclineD: nclineDList){
+            NclineCls nclineCls = new NclineCls();
+            setFildsInNclineCls(nclineCls, nclineD);
+            nonconformanceDAO.saveNcLineCls(nclineCls);
         }
     }
     
@@ -2453,7 +2596,6 @@ public class NonconformanceService {
         nclineClsObj.setBusinessUnit(nclineDObj.getBusinessUnit());
         nclineClsObj.setLineNumber(nclineDObj.getLineNumber());
         nclineClsObj.setRevision(1);
-        nclineClsObj.setPhysicalQty(nclineDObj.getLineQty());
         nclineClsObj.setNdate(dateUtils.getCurrentDBDate());
         nclineClsObj.setLoginid(userInfo.getLoginId());
         if(StringHelper.isNullorEmpty(nclineClsObj.getPopupComplete())){
@@ -2594,6 +2736,56 @@ public class NonconformanceService {
         return response;
     }
     
+    public NclineClsListDTO saveNclinesClsForNc(NclineClsListDTO req) throws Exception{
+        NclineClsListDTO response = new NclineClsListDTO();
+        List<NclineCls> nclineClsListResponse = new ArrayList<>();
+        List<NclineCls> nclineClsList = req.getNcLineClsList();
+        List<NclineCls> nclineClsListFromDb = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+        for(NclineCls nclineCls: nclineClsList){
+            NclineCls nclineClsUpdate = null;
+            NclineCls fetchedNclineCls = null;
+            nclineCls.setNcsn(req.getNcsn());
+            boolean found = false;
+            for(int i = 0; i < nclineClsListFromDb.size() && !found; i++) {
+                if (nclineClsListFromDb.get(i).getNcLetter().equals(nclineCls.getNcLetter()) && (nclineClsListFromDb.get(i).getLineNumber() == nclineCls.getLineNumber())) {
+                    fetchedNclineCls = nclineClsListFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean canSave = false;
+            NclineCls updatesNclineCls = new NclineCls();
+            BeanUtils.copyProperties(nclineCls, updatesNclineCls,PropertyHelper.getNullPropertyNames(nclineCls));
+            
+            updatesNclineCls.setRevision(fetchedNclineCls.getRevision());
+            String[] excludedProperties = {"ndate", "clsCommentsText", "isAttachmentRevised", "isTextRevised", "nclineClsPk", "isPopupRevised","popupComplete", "popupLnComplete","letterAndLine","lineQty"};
+            canSave = (PropertyHelper.isModified(fetchedNclineCls, updatesNclineCls, false, excludedProperties) || 
+                    ("T".equalsIgnoreCase(nclineCls.getIsTextRevised())) ||
+                    ("T".equalsIgnoreCase(nclineCls.getIsAttachmentRevised())));
+            nclineClsUpdate = fetchedNclineCls;
+            if (!canSave) {
+                nclineClsListResponse.add(nclineClsUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+            nclineClsUpdate.setNdate(dateUtils.getCurrentDBDate());
+            nclineClsUpdate.setLoginid(req.getLoginId());
+            String[] excludedProperties_ = {"ndate"};
+            BeanUtils.copyProperties(updatesNclineCls, nclineClsUpdate, excludedProperties_);
+            nclineClsUpdate.setRevision(nclineClsUpdate.getRevision() + 1); 
+            updateNclineClsMemoText(nclineClsUpdate);
+            nonconformanceDAO.updateNcLineCls(nclineClsUpdate);
+            nclineClsListResponse.add(nclineClsUpdate);
+        }
+        for(NclineCls nclineCls :nclineClsListResponse){
+            nclineCls.setLetterAndLine(nclineCls.getNcLetter()+String.valueOf(nclineCls.getLineNumber()));
+        }
+        response.setNcLineClsList(nclineClsListResponse);
+        
+        return response;
+    }
+    
     private void updateNclineCMemoText(NclineC nclineC) {
         if(nclineC.getIsCauseTextRevised().equalsIgnoreCase("T")){
             nclineC.setCauseMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCauseDescription(), nclineC.getCauseMtsn()));  
@@ -2607,6 +2799,51 @@ public class NonconformanceService {
         if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
             nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), nclineD.getDispMtsn()));  
         }
+    }
+    
+    private void updateNclineClsMemoText(NclineCls nclineCls) {
+        if(nclineCls.getIsTextRevised().equalsIgnoreCase("T")){
+            nclineCls.setCloseMtsn(memoService.saveMemo("NC", nclineCls.getBusinessUnit(), nclineCls.getClsCommentsText(), nclineCls.getCloseMtsn()));  
+        }
+    }
+    
+    private Boolean hastaskPlan(Nonconform nonconformance){
+        HashSet letterWithTaskPlan = nonconformanceTaskDAO.getLetterAndLineByTaskPlan(nonconformance.getBusinessUnit(), nonconformance.getNcsn());
+        if(nonconformance.getNcStatus().equals("WPD") || nonconformance.getNcStatus().equals("NEW") || nonconformance.getNcStatus().equals("SPR")){
+            List<Ncline> nclineList = nonconformanceDAO.getNclines(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
+            for(int i=0; i<nclineList.size(); i++){
+                if("T".equals(nclineList.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(i).getNcLetter()+"1")){
+                    return false;
+                }
+            }
+        }
+        else if(nonconformance.getNcStatus().equals("WD")){
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconformance.getNcsn(), nonconformance.getBusinessUnit());
+            for(int i=0; i<nclineDList.size(); i++){
+                if("T".equals(nclineDList.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineDList.get(i).getNcLetter()+String.valueOf(nclineDList.get(i).getLineNumber()))){
+                    return false;
+                }
+            }    
+            return true;
+        }
+        return true;
+    }
+    
+    private boolean isTaskPlansCompleted(Nonconform nonconformance) throws Exception{
+        List<String> buList = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
+        List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, nonconformance.getNcsn() , null, null);
+        for(TaskPlanDataDTO taskPlanData : taskplanList){
+            if(taskPlanData.getTaskPlanType().equalsIgnoreCase("B") && !isNull(taskPlanData.getDateCompleted()) && !isNull(taskPlanData.getDateInspected())){
+                return false;
+            }
+            else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("T") && !isNull(taskPlanData.getDateCompleted())){
+                return false;
+            }
+            else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("I") && !isNull(taskPlanData.getDateInspected())){
+                return false;
+            }
+        }
+        return true;
     }
     
 //    public BaseDTO saveNcSerialDispPerLetterPerTracebility(NcSerialCreateListDTO req) throws IllegalAccessException, InvocationTargetException{

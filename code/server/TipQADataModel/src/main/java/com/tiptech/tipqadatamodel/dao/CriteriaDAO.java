@@ -6,6 +6,9 @@ import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import java.util.ArrayList;
@@ -131,7 +134,7 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
       }
        
-       public List<RiCriteria> getSpecificCrit(String businessUnit,String supplier, String partNumber,long poLine, String poNumber, String partRevision ,String ignorePartRev){
+       public  List<RiCriteria> getSpecificCrit(String businessUnit,String supplier, String partNumber,long poLine, String poNumber, String partRevision ,String ignorePartRev){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiCriteria.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -144,18 +147,18 @@ public class CriteriaDAO extends BaseDAO{
        if("F".equals(ignorePartRev)){
         cr.add(Restrictions.eq("partRevision", partRevision));
        }
-       List<RiCriteria> siSuppRecord =  cr.list();
+        List<RiCriteria> siSuppRecord =  cr.list();
        return siSuppRecord;
     }
        
-      public RiCriteria getDefaultCrit(String businessUnit){
+      public RiCommCritIntfc getDefaultCrit(String businessUnit){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiCriteria.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("critCode", "DFLT"));
        cr.add(Restrictions.eq("critStatus", "A"));
        cr.add(Restrictions.eq("sourceInsp", "T"));
-       RiCriteria siSuppRecord =  (RiCriteria) cr.uniqueResult();
+       RiCommCritIntfc siSuppRecord = (RiCommCritIntfc) cr.uniqueResult();
        return siSuppRecord;
     }
     

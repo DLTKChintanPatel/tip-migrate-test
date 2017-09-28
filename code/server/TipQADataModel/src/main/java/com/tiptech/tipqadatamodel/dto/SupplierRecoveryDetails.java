@@ -16,10 +16,10 @@ import java.util.Date;
 
 public class SupplierRecoveryDetails {
     
-    private String canumber;//CANUMBER
-    private String businessUnit;//BUSINESS_UNIT
-    private String supplier;//SUPPLIER
-    private String siteCode;//
+    private String canumber;
+    private String businessUnit;
+    private String supplier;
+    private String siteCode;
     private String referenceDocument;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)

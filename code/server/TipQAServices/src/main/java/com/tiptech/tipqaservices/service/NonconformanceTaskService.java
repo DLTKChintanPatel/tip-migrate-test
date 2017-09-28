@@ -50,6 +50,9 @@ public class NonconformanceTaskService {
     MemoService memoService;
     
     @Autowired
+    BusinessUnitService businessUnitService;
+    
+    @Autowired
     private UserInfo userInfo;
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
@@ -68,7 +71,8 @@ public class NonconformanceTaskService {
             response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, ncLetter, null));
         }
         else{
-            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, null, request.getNcLetterList()));
+            List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, ncsn, null, request.getNcLetterList()));
         }
 
         response.setApprovalGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
@@ -163,10 +167,23 @@ public class NonconformanceTaskService {
             if (canSave) {
                 ncTaskPlan.setWhoModified(request.getLoginId());
                 ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
+                if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("B")){
+                    if(ncTaskPlanDTO.getTaskComplete().equals("T")){
+                        ncTaskPlan.setDateCompleted(dateUtils.getCurrentDBDate());
+                    }else if(ncTaskPlanDTO.getInspectComplete().equals("I")){
+                        ncTaskPlan.setDateInspected(dateUtils.getCurrentDBDate());
+                    }
+                }else if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("T") && ncTaskPlanDTO.getTaskComplete().equals("T")){
+                    ncTaskPlan.setDateCompleted(dateUtils.getCurrentDBDate());
+                }
+                else if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("I") && ncTaskPlanDTO.getInspectComplete().equals("T")){
+                    ncTaskPlan.setDateCompleted(dateUtils.getCurrentDBDate());
+                }
                 ncTaskPlan.setLineNumber(0);
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
             }
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
+            
             responseList.add(ncTaskPlanDTO);
             response.setNcTaskPlans(responseList);
         }
