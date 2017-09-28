@@ -36,12 +36,15 @@ import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
+import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,6 +77,9 @@ public class NonconformanceController {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private StandardClosureService standardClosureService;
     
     @Autowired
     private ServletContext context;
@@ -609,4 +615,18 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/getStandardClosure", method = RequestMethod.PUT)
+    public StandardClosureResponseDTO getStandardClosures(@RequestBody StandardClosureRequestDTO request){
+        StandardClosureResponseDTO response;
+        try {
+            response = standardClosureService.getStandardClosureList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardClosureResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }    
 }

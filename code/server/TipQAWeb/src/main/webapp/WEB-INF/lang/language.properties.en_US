@@ -773,6 +773,13 @@ PHYSICAL_QTY_VALIDATION = Physical Qty should be greater than or equal to Line Q
 SKILL_LEVEL = Skill Level
 TASK_COMPLETE = Task Complete
 INSP_COMPLETE = Inspection Complete
+TASKPLAN_INCOMPLETE_WARN = Can not Close NC. Please complete available task plans first.
+NO_TASKPLAN_ASSOCIATED = Task plans required but none associated.
+COULD_NOT_MOVE_TO_NEXT_NC_STATUS = Nonconformance could not move to next status. Check server logs.
+STANDARD_CLOSURE = Standard Closure
+SHORT_DESC = Short Desc
+DATE_INSPECTED = Date Inspected
+
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection

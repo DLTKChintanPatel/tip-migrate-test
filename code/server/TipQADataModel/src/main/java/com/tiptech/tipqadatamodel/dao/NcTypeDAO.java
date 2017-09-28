@@ -49,7 +49,7 @@ public class NcTypeDAO extends BaseDAO {
         return ncType;
     }
     
-    private NcTypeHist getNcTypeHist(String aTypeCode, long aTypeRev, String aBusinessUnit) {
+    public NcTypeHist getNcTypeHist(String aTypeCode, long aTypeRev, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTypeHist.class);
         
