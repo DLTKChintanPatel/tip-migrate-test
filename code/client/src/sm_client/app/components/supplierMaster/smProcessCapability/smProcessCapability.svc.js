@@ -19,14 +19,30 @@ class smProcessCapabilityService {
         return this.dataService.getProcessCapabilities(request).then(result => result.data);
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+    
+    getCapabilities(request){
+        return this.dataService.getCapabilities(request).then(result => result.data);
+    } 
+    
+    saveProcessCapability(request, hideLoadPanel){
+        return this.dataService.updateProcessCapabilities(request, hideLoadPanel).then(result => result.data);
+    } 
+
     getListGridColumns(lang){
          let columns = [
             {            
+                allowEditing: false,
+                cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: 'processCode',
                 caption: lang.PROCESS_CODE
             }, 
             {
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'processDescription',
                 caption: lang.PROCESS_DESC
@@ -34,24 +50,35 @@ class smProcessCapabilityService {
             {
                 alignment: 'center',
                 dataField: 'status',
-                caption: lang.CAPABILITY
+                caption: lang.CAPABILITY,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.status? options.data.status : "";
+                }
             }, 
             {
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'statusDescription',
                 caption: lang.CAPABILITY_DESCRIPTION
             }, 
             {
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'loginId',
                 caption: lang.REVISED_BY
             },
-            {            
+            {          
+                allowEditing: false,
+                cssClass: 'readonly',  
                 alignment: 'center',
                 dataField: 'addDate',
                 caption: lang.DATE_REVISED
             },
             {            
+                allowEditing: false,
+                cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT

@@ -2558,19 +2558,18 @@ $screen-md-min: 992px !default;
   padding: 0 !important;
 }
 
-//auditResult.html
-auditresult .dx-datagrid-rowsview td[role=gridcell].readonly {
-    background-color: $tipweb-bg-clr-gray;
-    border-bottom: 1px solid $tipweb-bg-clr-gray;
-    border-top: 1px solid $tipweb-bg-clr-gray;
-}
-
-auditresult .dx-selection td[role=gridcell].readonly {
-    color: $tipweb-normal-clr;
-    background-color: $tipweb-normal-bg-clr;
-}
-
 //DevExpressGrid css
+.dx-datagrid-rowsview td[role=gridcell].readonly {
+  background-color: $tipweb-bg-clr-gray;
+  border-bottom: 1px solid $tipweb-bg-clr-gray;
+  border-top: 1px solid $tipweb-bg-clr-gray;
+}
+
+.dx-selection td[role=gridcell].readonly {
+  color: $tipweb-normal-clr;
+  background-color: $tipweb-normal-bg-clr;
+}
+
 .tip-blue-background{
     background-color: $tipweb-bg-clr !important;
     border-bottom: 1px solid $tipweb-bg-clr !important;
@@ -2785,19 +2784,6 @@ tipadminuidrawer .admin-drawer-container{
 }
 #supplierCategory span.glyphicon {
   font-size: 2.0em
-}
-
-//Corrective Action
-//caTaskPlan.html
-cataskplan .dx-datagrid-rowsview td[role=gridcell].readonly {
-    background-color: $tipweb-bg-clr-gray;
-    border-bottom: 1px solid $tipweb-bg-clr-gray;
-    border-top: 1px solid $tipweb-bg-clr-gray;
-}
-
-cataskplan .dx-selection td[role=gridcell].readonly {
-    color: $tipweb-normal-clr;
-    background-color: $tipweb-normal-bg-clr;
 }
 
 //TipGrid missing css
