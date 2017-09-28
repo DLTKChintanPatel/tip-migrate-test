@@ -12,6 +12,12 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -56,6 +62,35 @@ public class PurchasingDetailService {
                     request.getReleaseNumber(), request.getBusinessUnit()));
        
         return response;      
+        
+    }
+    
+    public List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClauseCodeList(PurchasingDetailClauseListRequestDTO request) throws Exception{
+        
+        List<PurchasingDetailClauseListResponseDTO> response;
+        
+        response = purchasingDetailDao.getClauseCodes(request.getBusinessUnit(), request.getMasterBusinessUnit()); 
+        
+        return response;      
+        
+    }
+    public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
+        
+        PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
+        
+        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getOrigBusinessUnit()));
+        
+        return response;
+        
+    }
+    
+    public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
+        
+        PurchasingDetailClauseDeleteResponseDTO response = new PurchasingDetailClauseDeleteResponseDTO();
+        
+        response.setCompleted(purchasingDetailDao.deleteClause(request.getRiPoLineItemClausePk()));
+        
+        return response;
         
     }
 }

@@ -68,6 +68,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String partFamily;
     private String partDescription;
     private String supplierName;
+    private long riPoLineItemPk;
     
     public PurchasingDetailListResponseDTO(){};
     
@@ -138,6 +139,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.partFamily = (String)queryResult[36];
         this.partDescription = (String)queryResult[37];
         this.supplierName = (String)queryResult[38];
+        this.riPoLineItemPk = (long)queryResult[39];
     }
 
     
@@ -453,6 +455,13 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.shipmentNumber = shipmentNumber;
     }
     
+    public long getRiPoLineItemPk() {
+        return riPoLineItemPk;
+    }
+    
+    public void setRiPoLineItemPk(long riPoLineItemPk) {
+        this.riPoLineItemPk = riPoLineItemPk;
+    }
 }
 
 
