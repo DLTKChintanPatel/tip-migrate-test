@@ -19,9 +19,12 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
+import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
@@ -32,6 +35,9 @@ import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -74,6 +80,9 @@ public class SupplierMasterService {
     
     @Autowired
     SrConfigurationDAO srConfigurationDAO;
+    
+    @Autowired
+    GVendorSurveyDAO gVendorSurveyDAO;
     
     private SupplierRecoveryDAO supplierRecoveryDAO;
     
@@ -195,7 +204,15 @@ public class SupplierMasterService {
 
         private void updateSmMemoText(SmCreateOrUpdateRequestDTO smRecord) {
         if(smRecord.getIsCommentsRevised().equalsIgnoreCase("T")){
-            smRecord.setSupplierMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), smRecord.getSupplierMtsn()));  
+            long mtsn = ( smRecord.getSupplierMtsn()== null? 0:smRecord.getSupplierMtsn());
+            smRecord.setSupplierMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
+        }
+    }
+    
+    private void updateVendorSurveyMemoText(VendorSurveyCreateOrUpdateRequestDTO smRecord) {
+        if(smRecord.getIsCommentsRevised().equalsIgnoreCase("T")){
+            long mtsn = ( smRecord.getSurveyMtsn()== null? 0:smRecord.getSurveyMtsn());
+            smRecord.setSurveyMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
         }
     }
     
@@ -266,6 +283,60 @@ public class SupplierMasterService {
             // Insert/update record into CORRECT/history table.
             if(canSave){
                 isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
+                if(isSuccess){
+                    response.setSmRecord(smRecord);
+                }
+            }else{
+                response.setSmRecord(originalSmRecord);
+            }
+
+        }
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
+        
+    public VendorSurveyResponseDTO getSurveyRecord(VendorSurveyRequestDTO req){
+        GVendorSurvey vendorSurvey = null;
+        
+        vendorSurvey = gVendorSurveyDAO.getSurveyRecord(req.getBusinessUnit(),req.getSupplierNumber(), req.getSiteCode());
+        VendorSurveyResponseDTO vendorSurveyDTO = new VendorSurveyResponseDTO(vendorSurvey);
+       
+        return vendorSurveyDTO;
+        
+    }
+    
+    public VendorSurveyCreateOrUpdateResponseDTO createOrUpdateVendorSurvey (VendorSurveyCreateOrUpdateRequestDTO request)throws Exception {
+        
+        VendorSurveyCreateOrUpdateResponseDTO response = new VendorSurveyCreateOrUpdateResponseDTO();
+        
+        boolean isSuccess = false;
+        boolean canSave = false;
+        
+        GVendorSurvey smRecord = null;
+        GVendorSurvey originalSmRecord = new GVendorSurvey();
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+            smRecord = gVendorSurveyDAO.getSurveyRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+            this.updateVendorSurveyMemoText(request);
+            if(smRecord == null){
+              response.setMessage("VENDOR_NOT_FOUND");
+              response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
+            smRecord = new GVendorSurvey(); 
+            canSave = true;
+        }
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
+            String[] excludedProperties = {"GVendorSurveyPk"};
+            BeanUtils.copyProperties(request, smRecord, excludedProperties);
+            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
+            }
+            // Insert/update record into CORRECT/history table.
+            if(canSave){
+                isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey(smRecord);
                 if(isSuccess){
                     response.setSmRecord(smRecord);
                 }

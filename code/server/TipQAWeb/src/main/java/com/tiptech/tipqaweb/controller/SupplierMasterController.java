@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 
+import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
@@ -17,6 +18,9 @@ import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
@@ -146,5 +150,32 @@ public class SupplierMasterController {
         return response;
     }
        
+    @RequestMapping(value = "/sm/getSurveyRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorSurveyResponseDTO getSurveyRecord(@RequestBody VendorSurveyRequestDTO req){
+        VendorSurveyResponseDTO response = null;
+        try {
+            response = supplierMasterService.getSurveyRecord(req);
+        } catch (Exception e) {
+            response = new VendorSurveyResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/sm/saveSurveyRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorSurveyCreateOrUpdateResponseDTO getSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req){
+        VendorSurveyCreateOrUpdateResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdateVendorSurvey(req);
+        } catch (Exception e) {
+            response = new VendorSurveyCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+
 }
