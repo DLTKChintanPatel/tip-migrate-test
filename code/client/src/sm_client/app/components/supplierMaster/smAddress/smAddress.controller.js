@@ -11,10 +11,33 @@ class SmAddressController extends SupplierMasterController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.smAddressService = smAddressService;
+        this.loadUILayout();
         this.activate();
         this.initUISortingOptions();
         this.loadSMAddressData();
+        
+        let userData = this.dataService.getUser().getUserData();
 
+
+    if (this.domain.smRecords.smResults.siteCode){
+
+        let siteDetailsRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            siteCode: this.domain.smRecords.smResults.siteCode,
+            supplierNumber: this.domain.smRecords.smResults.supplier
+        };
+        this.dataService.getSiteDetails(siteDetailsRequestDTO)
+                .then(data => {
+                    this.smRecord = data.data; 
+                    this.smRecord.isSmUpdating = "T";
+                    this.smRecord.isSmCreating = "F";
+                    this.loadUILayout();    
+                });      
+        } else {
+            this.smRecord.isSmUpdating = "F";
+            this.smRecord.isSmCreating = "T";
+            this.emptySiteInfo();
+            }
     }
     
      activate() {
@@ -23,6 +46,8 @@ class SmAddressController extends SupplierMasterController {
         this.lookUp = {};
         this.smRecord = {};
         this.smAddressData = this.domain.getDomainData();
+        this.addressData = {};        
+        this.addressData.smRecord = {};        
         this.smPwadmin = this.domain.getSmPwadmin();
     }
 
@@ -47,85 +72,206 @@ class SmAddressController extends SupplierMasterController {
             }
         }
     }
-    // loadUILayout() {
 
-    //     this.defaultUiFields();
-    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-    //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
-    // }
-
-    assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+    assingViewDataSources(criticalView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
-        //this.assignUILayoutDataSources(standardView)
-        //this.assignUILayoutDataSources(quantityView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
 
-    defaultUiFields() {
+    defaultUiFields() { 
         this.adminDrawerView = [
                             
         ];
         this.criticalView = [         
             {
-                id: "smPo",
+                id: "siteCode",
                 elementType: "input",
                 displayLabelID: "SITE_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: true,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "siteCode",
+            },
+            {
+                id: "internalContact",
+                elementType: "input",
+                displayLabelID: "INTERNAL_CONTACT",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smPo",
-                ngBlurEventName: "lookUpPart",
+                bindValue: "dfltIntQualContactLoginId",
             },
             {
-                id: "smPn",
+                id: "iacDCageCode",
+                elementType: "input",
+                displayLabelID: "IAC_D_CAGE_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: true,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "iacDCageCode",
+            },
+            {
+                id: "hostSiteId",
                 elementType: "input",
                 displayLabelID: "HOST_SITE_ID",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smPn",
+                bindValue: "hostSiteId",
             },
             {
-                id: "smLn",
-                elementType: "number",
+                id: "phone",
+                elementType: "input",
+                displayLabelID: "PHONE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "phone",
+            },
+            {
+                id: "iacLdDoDaac",
+                elementType: "input",
+                displayLabelID: "IAC_LD_DO_DAAC",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: true,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "iacLdDoDaac",
+            },
+            {
+                id: "add1",
+                elementType: "input",
                 displayLabelID: "ADDRESS",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smLn",
-                ngBlurEventName: "lookUpPart",
+                bindValue: "add1",
             },
             {
-                id: "mfgPartNumber",
+                id: "fax",
+                elementType: "input",
+                displayLabelID: "FAX",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "fax",
+            },
+            {
+                id: "duns",
+                elementType: "input",
+                displayLabelID: "IAC_UN_DUNS",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: true,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "iacUnDuns",
+            },
+            {
+                id: "add2",
+                elementType: "input",
+                displayLabelID: " ",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "add2",
+            },
+            {
+                id: "contact1",
+                elementType: "input",
+                displayLabelID: "CONTACT1",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "contact1",
+            },
+            {
+                id: "city",
                 elementType: "input",
                 displayLabelID: "CITY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "mfgPartNumber",
+                bindValue: "city",
             },
             {
-                id: "smPnRev",
+                id: "add3",
                 elementType: "input",
-                displayLabelID: "PROVINCE",
+                displayLabelID: " ",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smPnRev",
+                bindValue: "add3",
+            },
+            {
+                id: "contact1Phone",
+                elementType: "input",
+                displayLabelID: "CONTACT1_PHONE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "contact1Phone",
+            },
+            {
+                id: "state",
+                elementType: "input",
+                displayLabelID: "STATE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "state",
+            },
+            {
+                id: "add4",
+                elementType: "input",
+                displayLabelID: " ",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "add4",
+            },
+            {
+                id: "contact1Email",
+                elementType: "input",
+                displayLabelID: "CONTACT1_EMAIL",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "contact1Email",
             },   
             {
-                id: "smSupPn",
+                id: "county",
                 elementType: "input",
                 displayLabelID: "COUNTY",
                 isVisible: true,
@@ -133,162 +279,108 @@ class SmAddressController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smSupPn",
+                bindValue: "county",
             },
             {
-                id: "smCommodity",
+                id: "add5",
                 elementType: "input",
-                displayLabelID: "STATE",
+                displayLabelID: " ",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smCommodity",
+                bindValue: "add5",
             },
             {
-                id: "smLotQty",
-                elementType: "number",
+                id: "qualityContact",
+                elementType: "input",
+                displayLabelID: "CONTACT2",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "contact2",
+            },
+            {
+                id: "zip",
+                elementType: "input",
                 displayLabelID: "ZIP",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smLotQty",
+                bindValue: "zip",
             },
             {
-                id: "smQtyInsp",
-                elementType: "number",
-                displayLabelID: "PHONE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "smQtyInsp",
-            },
-            {
-                id: "smQtyNc",
-                elementType: "number",
-                displayLabelID: "FAX",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "smQtyNc",
-            },
-            {
-                id: "dateIdentified",
-                elementType: "date",
-                displayLabelID: "CONTACT1",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "dateIdentified",
-            },   
-            {
-                id: "smDateReq",
-                elementType: "date",
-                displayLabelID: "CONTACT1_PHONE",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "smDateReq",
-            },
-            {
-                id: "smDrawNum",
+                id: "add6",
                 elementType: "input",
-                displayLabelID: "CONTACT1_EMAIL",
+                displayLabelID: " ",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smDrawNum",
+                bindValue: "add6",
             },
             {
-                id: "smBuyer",
+                id: "contact2Phone",
                 elementType: "input",
-                displayLabelID: "CONTACT2",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "smBuyer",
-            },
-            {
-                id: "dateResponseReceived",
-                elementType: "date",
                 displayLabelID: "CONTACT2_PHONE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "dateResponseReceived",
+                bindValue: "contact2Phone",
             }, 
-             {
-                id: "smDrawRev",
+            {
+                id: "province",
                 elementType: "input",
-                displayLabelID: "CONTACT2_EMAIL",
+                displayLabelID: "PROVINCE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smDrawRev",
-            },   
-             {
-                id: "smInspector",
+                bindValue: "province",
+            },
+            {
+                id: "www",
                 elementType: "input",
                 displayLabelID: "WWW",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "smInspector",
-            }, 
-             {
-                id: "smExtension",
-                elementType: "date",
-                displayLabelID: "IAC_D_CAGE_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "smExtension",
+                bindValue: "www",
             },
             {
-                id: "smPartCriticality",
+                id: "contact2Email",
                 elementType: "input",
-                displayLabelID: "IAC_LD_DO_DAAC",
+                displayLabelID: "CONTACT2_EMAIL",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
-                dataSourceName: "SupplierMasterRecord",
-                bindValue: "smPartCriticality",
+                dataSourceName: "smRecord",
+                bindValue: "contact2Email",
+            }, 
+            {
+                id: "internalApprovalGroup",
+                elementType: "input",
+                displayLabelID: "INTERNAL_APPROVAL_GRP",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "dfltIntQualContactApprvlGroup",
             },
-                {
-                id: "smPartCriticality",
-                elementType: "input",
-                displayLabelID: "IAC_UN_DUNS",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "SupplierMasterRecord",
-                bindValue: "smPartCriticality",
-            } 
+               
         ];
     }
 
@@ -302,7 +394,7 @@ class SmAddressController extends SupplierMasterController {
 
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
-        this.smRecord = this.smAddressData.smResults? this.smAddressData.smResults : this.smRecord;
+        //this.smRecord = this.smAddressData.smResults? this.smAddressData.smResults : this.smRecord;
         this.formatDate();
         this.loadUILayout();
     }
@@ -311,55 +403,11 @@ class SmAddressController extends SupplierMasterController {
         this.$state.go('app.suppliermaster.smaddress', params);
     }
 
-    lookUpPart() {
-        console.log('ngblur');
-        let params = {
-            supplierNum: this.userData.restrictSupplier,
-            businessUnit: this.userData.businessUnit,
-            poNumber: this.smRecord.smPo,
-            poLine: this.smRecord.smLn
-        }
-        if(params.poNumber && params.poLine){
-            this.smAddressService.validatePO(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.smRecord.smPn = data.partNumber;
-                        this.smRecord.mfgPartNumber = data.mfgPartNumber;
-                        this.smRecord.smCommodity = data.commRefNum;
-                        this.smRecord.smPnRev = data.partRevision;
-                        // this.domain.setSMList(this.smListGridData);
-                    }
-                });
-        }
-    }
-
     saveData() {
         if(this.validateRequiredField()){
-            this.smRecord.smSupplier = this.smRecord.smSupplier? this.smRecord.smSupplier : this.userData.restrictSupplier;
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
-            this.smRecord.smType = this.smRecord.smType? this.smRecord.smType : this.smAddressData.smTypes.type;
-            this.smRecord.typeRev = this.smRecord.typeRev? this.smRecord.typeRev : this.smAddressData.smTypes.typeRev;
-            let coRecordParams = angular.copy(this.smRecord);
-            if(coRecordParams.dateIdentified){
-                coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
-            }else{
-                coRecordParams.dateIdentified = $('#dateIdentified').val()? $('#dateIdentified').val() : null;
-            }
-            coRecordParams.smDateReq = coRecordParams.smDateReq ? this.dateToFrmtDate(coRecordParams.smDateReq) : null;
-            coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
-            coRecordParams.smExtension = coRecordParams.smExtension ? this.dateToFrmtDate(coRecordParams.smExtension) : null;
-            coRecordParams.loginId = this.userData.loginId;
-            coRecordParams.isCaCreating = coRecordParams.smsn? false : true;
-            coRecordParams.isCaUpdating = coRecordParams.isCaCreating? false : true;
-            this.smAddressService.saveCaAddress(coRecordParams)
+            let smRecordParams = angular.copy(this.smRecord);
+            this.smAddressService.saveSmAddress(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
                     let message = data.message;
@@ -374,8 +422,7 @@ class SmAddressController extends SupplierMasterController {
                         this.smRecord = this.smAddressData.smResults = angular.copy(data.smRecord);
                         this.formatDate();
                         this.eraseRedBorders();
-                        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                        // this.domain.setSMList(this.caListGridData);
+                        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
                 });
         }else{
@@ -392,59 +439,66 @@ class SmAddressController extends SupplierMasterController {
 
     /**Validate required fields */
     validateRequiredField() {
-        let smType = this.smAddressData.smTypes;
         let isValid = true;
-        if(this.lookUpUIElementById["smSummary"].isRequired && !this.smRecord.smSummary){
+        if(this.lookUpUIElementById["iacLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
+            isValid = isValid ? false : isValid;
+        }
+        if(this.lookUpUIElementById["iacDCageCode"].isRequired && !this.smRecord.iacDCageCode){
+            isValid = isValid ? false : isValid;
+        }
+        if(this.lookUpUIElementById["duns"].isRequired && !this.smRecord.iacUnDuns){
             isValid = isValid ? false : isValid;
         }
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
-        }
-
+        } 
         return isValid;
     }
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
-        let smType = this.smAddressData.smTypes;
-        if(this.lookUpUIElementById["smSummary"].isRequired && !this.smRecord.smSummary){
-            this.lookUpUIElementById["smSummary"].drawRedBorder = true;
+        if(this.lookUpUIElementById["iacLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
+            this.lookUpUIElementById["iacLdDoDaac"].drawRedBorder = true;
         }else{
-            this.lookUpUIElementById["smSummary"].drawRedBorder = false;
+            this.lookUpUIElementById["iacLdDoDaac"].drawRedBorder = false;
+        }
+        if(this.lookUpUIElementById["iacDCageCode"].isRequired && !this.smRecord.iacDCageCode){
+            this.lookUpUIElementById["iacDCageCode"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["iacDCageCode"].drawRedBorder = false;
+        }
+        if(this.lookUpUIElementById["duns"].isRequired && !this.smRecord.iacUnDuns){
+            this.lookUpUIElementById["duns"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["duns"].drawRedBorder = false;
         }
     }
 
     /**Draw red borders around required fields. */
     eraseRedBorders() {
-        this.lookUpUIElementById["smSummary"].drawRedBorder = false;
+        this.lookUpUIElementById["iacLdDoDaac"].drawRedBorder = false;
+        this.lookUpUIElementById["iacDCageCode"].drawRedBorder = false;
+        this.lookUpUIElementById["duns"].drawRedBorder = false;
     }
-
     /**Draw red asterisk after field label */
     drawAsterisks() {
-        let smType = this.smAddressData.smTypes;
-        if(smType.forceSmSummary === 'T'){
-            this.lookUpUIElementById["smSummary"].isRequired = true;
-        }else{
-            this.lookUpUIElementById["smSummary"].isRequired = false;
-        }
+       ;
     }
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate(){
-        this.smRecord.dateIdentified = this.smRecord.dateIdentified? this.frmtDateToDate(this.smRecord.dateIdentified) : null;
+/*         this.smRecord.dateIdentified = this.smRecord.dateIdentified? this.frmtDateToDate(this.smRecord.dateIdentified) : null;
         this.smRecord.smDateReq = this.smRecord.smDateReq ? this.frmtDateToDate(this.smRecord.smDateReq) : null;
         this.smRecord.dateResponseReceived = this.smRecord.dateResponseReceived ? this.frmtDateToDate(this.smRecord.dateResponseReceived) : null;
         this.smRecord.smExtension = this.smRecord.smExtension ? this.frmtDateToDate(this.smRecord.smExtension) : null;
-    }
+ */    }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let smType = this.smRecord.smType
         let params = {
             loginId : this.userData.loginId,
             screenName : 'smAddress',
-            typeCode: smType,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -455,12 +509,6 @@ class SmAddressController extends SupplierMasterController {
                     if(uiLayoutObj.criticalView) {
                         this.criticalView = uiLayoutObj.criticalView;
                     }
-                    if(uiLayoutObj.quantityView) {
-                        this.quantityView = uiLayoutObj.quantityView;
-                    }
-                    if(uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
-                    }
                     if(uiLayoutObj.adminDrawerView) {
                         this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
@@ -470,45 +518,34 @@ class SmAddressController extends SupplierMasterController {
             }
             else{
                 this.defaultUiFields();
-                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
+                $log.info("using default UI Layout for screen:"+params.screenName);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
-            if(this.smRecord){
+/*             if(this.smRecord){
                 if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
                     this.setScreenViewOnly();
                 } 
-            }
+            } */
             this.drawAsterisks();
         });
     }
     
     /** Disable and enable field based on SM type */
     enableDisableField(){
-        let smType = this.smAddressData.smTypes;
-        if(smType) {
-            this.lookUpUIElementById["smLotQty"].isReadOnly = smType.lockCaLotQty === 'T'? true : false;
-            this.lookUpUIElementById["smQtyInsp"].isReadOnly = smType.lockCaQtyInsp === 'T'? true : false;
-            this.lookUpUIElementById["smQtyNc"].isReadOnly = smType.lockCaQtyNc === 'T'? true : false;
-            this.lookUpUIElementById["smPo"].isReadOnly = smType.lockPoFld === 'T'? true : false;
-            this.lookUpUIElementById["smLn"].isReadOnly = smType.lockPoLineFld === 'T'? true : false;
-            this.lookUpUIElementById["smSupPn"].isVisible = smType.supplierPartValidate === 'D'? false : true;
-        }
     }
 
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let smType = this.smRecord.smType
+    /*     let smType = this.smRecord.smType
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
-        //let quantityView = this.getViewWithoutDataSources(this.quantityView);
-        //let standardView = this.getViewWithoutDataSources(this.standardView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {criticalView: criticalView, adminDrawerView: adminDrawerView};
@@ -528,33 +565,94 @@ class SmAddressController extends SupplierMasterController {
                 angular.element('#warningMess').modal('show');
             }
         });
+ */    }
+
+    emptySiteInfo(){
+
+        // addressTab
+        this.smRecord.vnumber = '';
+        this.smRecord.siteCode = '';
+        this.smRecord.businessUnit = '';
+        this.smRecord.add1 = '';
+        this.smRecord.add2 = '';
+        this.smRecord.add3 = '';
+        this.smRecord.city = '';
+        this.smRecord.state = '';
+        this.smRecord.zip = '';
+        this.smRecord.province = '';
+        this.smRecord.county = '';
+        this.smRecord.country = '';
+        this.smRecord.phone = '';
+        this.smRecord.fax = '';
+        this.smRecord.www = '';
+        this.smRecord.contact1 = '';
+        this.smRecord.contact1Phone = '';
+        this.smRecord.contact1Email = '';
+        this.smRecord.contact2 = '';
+        this.smRecord.contact2Phone = '';
+        this.smRecord.contact2Email = '';
+        this.smRecord.add4 = '';
+        this.smRecord.add5 = '';
+        this.smRecord.add6 = '';
+        this.smRecord.hostSiteId = '';
+        this.smRecord.iacDCageCode = '';
+        this.smRecord.iacLdDoDaac = '';
+        this.smRecord.iacUnDuns = '';
     }
 
-    processToWCA(){
-        let params = {
-            nextState: 'WCA',
-            currentState: this.smRecord.smStatus,
-            smsn: this.smRecord.smsn,
-            businessUnit: this.userData.businessUnit,   
-            loginid: this.userData.loginId
-        }
-        this.processCa(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.smAddressData.smResults = data.smRecord;
-                    this.smAddressData.smlineCaCo = data.smlineCaCo;
-                    this.$state.go('app.suppliermaster.smaddress', params);
-                }    
-        }); 
+    setDefaultValues(){
+        this.smRecord.vnumber = 'Supplier';
+        this.smRecord.siteCode = 'N/A';
+        this.smRecord.businessUnit = this.userData.businessUnit;
+        this.smRecord.useForReports = 'F';
+        this.smRecord.RStatus = 'I';
+        this.smRecord.iacDCageCode = 'F';
+        this.smRecord.iacLbAnsiTi220 = 'F';
+        this.smRecord.iacLdDoDaac = 'F';
+        this.smRecord.iacLhEhibcc = 'F';
+        this.smRecord.iacUnDuns = 'F';
+        this.smRecord.iacEanUcc0 = 'F';
+        this.smRecord.iacEanUcc1 = 'F';
+        this.smRecord.iacEanUcc2 = 'F';
+        this.smRecord.iacEanUcc3 = 'F';
+        this.smRecord.iacEanUcc4 = 'F';
+        this.smRecord.iacEanUcc5 = 'F';
+        this.smRecord.iacEanUcc6 = 'F';
+        this.smRecord.iacEanUcc7 = 'F';
+        this.smRecord.iacEanUcc8 = 'F';
+        this.smRecord.iacEanUcc9 = 'F';
+        this.smRecord.codeUsedForUid = 'F';
+        this.smRecord.codeUsedForUid = 'F';
+        this.smRecord.gvendorSitesPk = 0;
+
+        let srConfigurationReRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            srCategory: 'DEFAULT'
+            };
+        this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
+                .then(data => {
+                    this.smRecord.dfltIntQualContactLoginId = data.data.dfltIntQualContactLoginId; 
+                    this.smRecord.dfltIntQualContactApprvlGroup = data.data.dfltIntQualContactApprvlGroup;    
+                });      
+        this.setHeaderInfo(this.smRecord);    
     }
 
+    clearFields(){
+        this.emptySiteInfo();
+        this.setDefaultValues();
+        this.smRecord.isSmUpdating = "F";
+        this.smRecord.isSmCreating = "T";
+    }  
+
+    setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        $("#headerRevision").text(smRecord.supplier);
+        $("#headerStatus").text(smRecord.supplierStatus);
+        //$("#headerRevisedBy").text(smRecord.whoModified);
+        $("#headerBusinessUnit").text(smRecord.businessUnit);
+        $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
+        $("#headerSupplierName").text(smRecord.supplierName);
+    }
+    
 }
 
 export default SmAddressController;
