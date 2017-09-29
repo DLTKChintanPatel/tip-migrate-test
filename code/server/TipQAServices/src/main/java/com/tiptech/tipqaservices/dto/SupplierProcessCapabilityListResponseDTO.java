@@ -6,7 +6,6 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
 import java.util.List;

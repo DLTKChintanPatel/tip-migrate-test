@@ -34,6 +34,12 @@ public class ProcessCapabilityDTO {
     private String commentsText;
     private boolean commentsRevised;
     private boolean isAttachmentRevised;
+    //Process code attributes
+    private String processSpec;
+    private String processSRev;
+    private String processCategory;
+    private String processIntS;
+    private String processIntSRev;
     
     //For temporory use in server
     private boolean isExistInDb;
@@ -189,6 +195,46 @@ public class ProcessCapabilityDTO {
 
     public void setListIndex(int listIndex) {
         this.listIndex = listIndex;
+    }
+
+    public String getProcessSpec() {
+        return processSpec;
+    }
+
+    public void setProcessSpec(String processSpec) {
+        this.processSpec = processSpec;
+    }
+
+    public String getProcessSRev() {
+        return processSRev;
+    }
+
+    public void setProcessSRev(String processSRev) {
+        this.processSRev = processSRev;
+    }
+
+    public String getProcessCategory() {
+        return processCategory;
+    }
+
+    public void setProcessCategory(String processCategory) {
+        this.processCategory = processCategory;
+    }
+
+    public String getProcessIntS() {
+        return processIntS;
+    }
+
+    public void setProcessIntS(String processIntS) {
+        this.processIntS = processIntS;
+    }
+
+    public String getProcessIntSRev() {
+        return processIntSRev;
+    }
+
+    public void setProcessIntSRev(String processIntSRev) {
+        this.processIntSRev = processIntSRev;
     }
     
 }

@@ -1039,9 +1039,10 @@ DATE_ADDED = Date added
 #smStatusUpdate.html
 REASON_STATUS_CHANGED = Reason Status Changed
 
-#smProcess.html
+#smProcessCapability.html
 PROCESS_DESC = Process Desc
 CAPABILITY_DESCRIPTION = Capability Description
+DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
 
 #smAssociatedDocuments.html
 DM_NUMBER = DM Number

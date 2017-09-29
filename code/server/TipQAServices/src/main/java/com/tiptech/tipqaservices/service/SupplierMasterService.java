@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
@@ -267,7 +268,12 @@ public class SupplierMasterService {
             
             if (canSave) {
                 this.updateSrPCode(srPCode, req);
-                supplierProcessCapabilityDAO.updateSupplierProcessCapability(srPCode);
+                boolean success = supplierProcessCapabilityDAO.updateSupplierProcessCapability(srPCode);
+                if(success && (supplierCapability.getBusinessUnit().equals(supplierCapability.getOrigBusinessUnit()))){
+                    //Don't do anything on delete
+                    //Don't do anything when process code is coming from MBU
+                    this.updateGHostVendorProcess(supplierCapability, req);
+                }
             }
         }
         responseList = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);
@@ -275,6 +281,20 @@ public class SupplierMasterService {
         return response;
     }
     
+    private void updateGHostVendorProcess(ProcessCapabilityDTO srPCodes, ProcessCapabilityUpdateRequestDTO request) throws SQLException{                
+        GHostVendorProcess gHostVendorProcess = supplierProcessCapabilityDAO.getGHostVendorProcess(srPCodes.getSupplierNumber(), srPCodes.getProcessCode(), srPCodes.getBusinessUnit());
+        if(gHostVendorProcess == null){
+            gHostVendorProcess = new GHostVendorProcess();
+            gHostVendorProcess.setVNumber(srPCodes.getSupplierNumber());
+        }
+        BeanUtils.copyProperties(srPCodes, gHostVendorProcess);
+        gHostVendorProcess.setLoginId(request.getLoginId());
+        gHostVendorProcess.setProcessDesc(srPCodes.getProcessDescription());
+        gHostVendorProcess.setAddDate(dateUtils.getCurrentDBDate());
+        gHostVendorProcess.setTranstat("R");
+        supplierProcessCapabilityDAO.updateGHostVendorProcess(gHostVendorProcess);
+    }
+            
     public ProcessCodeListDTO getProcessCodes(SupplierProcessCapabilityRequestDTO request){
         ProcessCodeListDTO response = new ProcessCodeListDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
