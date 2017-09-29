@@ -54,7 +54,7 @@ class ncTaskPlanService {
     }
 
     isTaskCompleteEditable(taskPlanType, request) {
-        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') && request.ncPwadmin.allowMarkTaskComplete == 'T') {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') ){//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return true;
@@ -71,7 +71,7 @@ class ncTaskPlanService {
         }
     }
     isInspectionCompleteEditable(taskPlanType, request) {
-        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() === 'wcl') && request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
+        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() === 'wcl') ){ //&& request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return false;
@@ -108,7 +108,6 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'taskSequence',
                 caption: lang.TASK_SEQUENCE,
-                allowEditing: self.ncPwadmin.allowTaskPlanSequence === 'T'? true:false,
                 sortOrder: 'asc'
             }, 
             {
@@ -127,7 +126,7 @@ class ncTaskPlanService {
                 caption: lang.TASK_COMPLETE,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.taskComplete == "T" || || data.taskComplete == true)? true: false;
+                    let cellvalue = (data.taskComplete == "T" || data.taskComplete == true)? true: false;
                     return cellvalue;
                 }
             },
@@ -145,6 +144,7 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'skillLevel',
                 caption: lang.SKILL_LEVEL,
+                allowEditing: false
 
             },
             {            
@@ -171,6 +171,13 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'dateActionDue',
                 caption: lang.DATE_ACTION_DUE,
+                dataType: "date",
+                allowEditing: true
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateExtended',
+                caption: lang.DATE_EXTENDED,
                 dataType: "date",
                 allowEditing: true
             },
