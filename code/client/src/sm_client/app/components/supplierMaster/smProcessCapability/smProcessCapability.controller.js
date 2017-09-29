@@ -14,6 +14,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.smProcessCapabilityService = smProcessCapabilityService;
         this.smProcessCapabilityGridContainer = 'smProcessCapabilityGridContainer';
         this.smTypeListGridContainer = 'smTypeListGridContainer';
+        this.processCodesSelectGridContainer = 'processCodesSelectGridContainer';
         this.smProcessCapabilityGridConfig = this.getListGridConfig();
         this.gridCanEdit = true;
         this.initAttachmentBars();
@@ -170,6 +171,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 }
         });
     }
+    
 
     updateCommentsText() {
         let row = this.getSelectedRow();
@@ -222,6 +224,90 @@ class SmProcessCapabilityController extends SupplierMasterController {
             row.attachmentGrp = attachmentGrp;
         }
     }
+
+    openProcessCodeSelectGrid() {
+        this.processCodesSelectGridConfig = this.getProcessCodesSelectGridConfig();
+        let request = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+        this.processCodes = [];
+        this.smProcessCapabilityService.getProcessCodes(request)
+           .then(data => {
+               $log.info('Received: ', data);
+               if (data.message) {
+                   this.$state.go('error', { data: data.message });                    
+               }else{
+                   this.processCodes = data.processCodesList;
+               }
+           });
+       angular.element('#ProcessCodesSelect').modal('show');
+   }
+
+   getProcessCodesSelectGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.vari[0]);
+        gridConfig['paging'] = {
+            pageSize: 5
+        }
+        gridConfig['selection'] = {
+            mode: "multiple"
+        }
+       return gridConfig;
+   }
+
+   insertProcessCodes() {
+        $log.info('insertTask');
+        let dataGrid = getGridInstance(this.processCodesSelectGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        if(!selectedRows){
+            return;
+        }
+        let existingProcessCodes = this.smProcessCapabilityGridData.map(function(process){ return process.processCode });
+        let hasDuplicate = false;
+        for(var i=0; i<selectedRows.length; i++) {
+            let processCapabilityObject = {
+                srPCodesPk: 0,
+                processCode: selectedRows[i].processCode, 
+                // supplierNumber: this.suppliermasterSelectedRow.supplier,
+                // siteCode: this.suppliermasterSelectedRow.siteCode,                
+                supplierNumber: '9',            
+                siteCode: 'MFG SITE1',
+                addDate: null,
+                status: null,
+                statusDescription: null,
+                loginId: this.userData.loginId,
+                RStatus: "A",
+                businessUnit: this.userData.businessUnit,
+                processMtsn: 0,
+                attachmentGrp: 0,
+                origBusinessUnit: selectedRows[i].businessUnit,
+                processDescription: selectedRows[i].processDesc,
+                commentsText: null,
+                commentsRevised: false,
+                isAttachmentRevised: false,
+                processSpec: selectedRows[i].processSpec,
+                processSRev: selectedRows[i].processSRev,
+                processCategory: selectedRows[i].processCategory,
+                processIntS: selectedRows[i].processIntS,
+                processIntSRev: selectedRows[i].processIntSRev
+            }
+            let isDuplicate = existingProcessCodes.some(function(item, idx){ 
+                return existingProcessCodes.indexOf(processCapabilityObject.processCode) != -1 
+            });
+            if(!isDuplicate){
+                this.smProcessCapabilityGridData.push(processCapabilityObject);                
+            }else{
+                hasDuplicate = true;
+            }
+        }  
+        if(hasDuplicate){
+            this.warningMessage = this.vari[0].DUPLICATE_PROCESS_CODE_ERROR;
+            angular.element('#warningMess').modal('show');              
+        }
+        this.saveProcessCapability(true);
+    }
+
 }
 
 export default SmProcessCapabilityController;

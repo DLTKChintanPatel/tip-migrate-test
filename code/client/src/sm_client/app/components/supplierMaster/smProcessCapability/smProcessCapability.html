@@ -14,14 +14,8 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.clickAdd()">
+                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.openProcessCodeSelectGrid()">
                     <span class="glyphicon glyphicon-plus"></span>
-                </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.clickDelete()">
-                    <span class="glyphicon glyphicon-minus"></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmViewOnly"> 
-                    <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
         </div>
@@ -59,3 +53,28 @@
         </div>
     </div>
 </div>
+<!-- Process code select model -->
+<div class="modal" id="ProcessCodesSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please select process codes</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.processCodesSelectGridContainer" gridconfig="vm.processCodesSelectGridConfig" results="vm.processCodes"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertProcessCodes()">Insert</button>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -22,10 +22,14 @@ class smProcessCapabilityService {
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }
-    
+
     getCapabilities(request){
         return this.dataService.getCapabilities(request).then(result => result.data);
-    } 
+    }
+
+    getProcessCodes(request){
+        return this.dataService.getSrProcessCodes(request).then(result => result.data);
+    }
     
     saveProcessCapability(request, hideLoadPanel){
         return this.dataService.updateProcessCapabilities(request, hideLoadPanel).then(result => result.data);
@@ -86,6 +90,37 @@ class smProcessCapabilityService {
         ];
         return columns;
     }
+
+    getProcessCodesSelectGridColumns(lang){
+        let columns = [
+           {                        
+               alignment: 'center',
+               dataField: 'processCode',
+               caption: lang.PROCESS_CODE
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'processDesc',
+               caption: lang.PROCESS_DESC
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'processCategory',
+               caption: 'Process Category',
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'businessUnit',
+               caption: lang.BUSINESS_UNIT
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'specialProcess',
+               caption: 'Special Process'
+           }
+       ];
+       return columns;
+   }
 
     static factory(dataService) {
         return new smProcessCapabilityService(dataService);
