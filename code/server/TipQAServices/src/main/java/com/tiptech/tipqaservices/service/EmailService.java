@@ -164,8 +164,7 @@ public class EmailService {
         
         if ("NC".equalsIgnoreCase(module)) {
             if(emailFor.equals("TASK_PLAN")){
-                messageText = generateNcTaskPlanEmailText(documentNumber, businessUnit, whoResp, 
-                        whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
+                messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
             }
             else{
                 messageText = generateNcEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
@@ -291,7 +290,7 @@ public class EmailService {
     }
     
 
-    private String generateNcTaskPlanEmailText(String documentNumber, String businessUnit, String whoResp, String whoRespEmail, String loginId, String whoByFormattedName, String whoByEmail, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
+    private String generateNcTaskPlanEmailText(String documentNumber, String whoResp, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
         String emailText = "NC document" + " " + documentNumber;
         
         emailText = emailText + " Task Plan task " + taskPlan + " (" + taskPlanDesc + ") was assigned to " + whoResp + " on " + dateToday.toString();

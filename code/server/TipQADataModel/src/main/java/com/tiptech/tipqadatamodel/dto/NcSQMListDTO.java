@@ -33,6 +33,7 @@ public class NcSQMListDTO {
     private long ncsn;
     private long ncTypeRev;
     private Boolean isNcViewOnly;
+    private String ncWhoResp;
     
 
     public String getSiteCode() {
@@ -138,5 +139,15 @@ public class NcSQMListDTO {
     public void setIsNcViewOnly(Boolean isNcViewOnly) {
         this.isNcViewOnly = isNcViewOnly;
     }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
+    
+    
      
 }

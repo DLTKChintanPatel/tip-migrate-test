@@ -235,34 +235,28 @@ public class NonconformanceTaskService {
     }
     
     private void updateTaskPlan(NcTaskPlanDTO ncTaskPlanDTO, NcTaskPlan ncTaskPlanOrig, NcTaskPlanUpdateDTO request, NcTaskPlanListDTO response, NcTypeHist ncTypeHist, boolean isNew, Nonconform ncRecord) throws SQLException, Exception {
-        Date dateToday = dateUtils.getCurrentDBDate();
         
-        //Clear last escalation id on task completion
-        if(ncTaskPlanDTO.isIsTaskCompleting()){
-            ncTaskPlanDTO.setLastEscLoginid(null);
-            ncTaskPlanDTO.setNextEscDate(null); 
-            if("T".equals(request.getRestrictTaskCompletion())){
-                response.setMessage("RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }else{
-                ncTaskPlanDTO.setCompletedBy(request.getLoginId());
-                ncTaskPlanDTO.setDateCompleted(dateToday);
-            }
+        //Change in date extended
+        if((!isNull(ncTaskPlanDTO.getDateExtended()) && isNull(ncTaskPlanOrig.getDateExtended())) || (( !isNull(ncTaskPlanDTO.getDateExtended()) && !ncTaskPlanDTO.getDateExtended().equals(ncTaskPlanOrig.getDateExtended())))){
+            ncTaskPlanDTO.setExtendedBy(request.getLoginId());
+        }else if(isNull(ncTaskPlanDTO.getDateExtended())){
+            ncTaskPlanDTO.setExtendedBy(null);
         }
+        
         
         // Change in complete status cases
         if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("B")){
-            if(ncTaskPlanDTO.getTaskComplete().equals("T") && (ncTaskPlanOrig.getTaskComplete().equals("F") || isNew)){
+            if(ncTaskPlanDTO.getTaskComplete().equals("T") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("F") )){
                 ncTaskPlanDTO.setDateCompleted(dateUtils.getCurrentDBDate());
                 ncTaskPlanDTO.setCompletedBy(request.getLoginId());
             }
-            else if(ncTaskPlanDTO.getTaskComplete().equals("F") && (ncTaskPlanOrig.getTaskComplete().equals("T") || isNew)){
+            else if(ncTaskPlanDTO.getTaskComplete().equals("F") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("T") )){
                 ncTaskPlanDTO.setCompletedBy("");
             }
-            if(ncTaskPlanDTO.getInspectComplete().equals("T") && (ncTaskPlanOrig.getInspectComplete().equals("F") || isNew)){
+            if(ncTaskPlanDTO.getInspectComplete().equals("T") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("F") )){
                 ncTaskPlanDTO.setDateInspected(dateUtils.getCurrentDBDate());
                 ncTaskPlanDTO.setInspectedBy(request.getLoginId());
-            }else if(ncTaskPlanDTO.getInspectComplete().equals("F") && (ncTaskPlanOrig.getInspectComplete().equals("T") || isNew)){
+            }else if(ncTaskPlanDTO.getInspectComplete().equals("F") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("T"))){
                 ncTaskPlanDTO.setInspectedBy("");
             }
             
@@ -275,32 +269,34 @@ public class NonconformanceTaskService {
                 }
             }
         }else if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("T") ){
-            if(ncTaskPlanDTO.getTaskComplete().equals("T") && (ncTaskPlanOrig.getTaskComplete().equals("F")|| isNew)){
+            if(ncTaskPlanDTO.getTaskComplete().equals("T") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("F"))){
                 ncTaskPlanDTO.setDateCompleted(dateUtils.getCurrentDBDate());
                 ncTaskPlanDTO.setCompletedBy(request.getLoginId());
                 ncTaskPlanDTO.setLastEscLoginid(null);
                 ncTaskPlanDTO.setNextEscDate(null);
-            }else if(ncTaskPlanDTO.getTaskComplete().equals("F") && (ncTaskPlanOrig.getTaskComplete().equals("T") || isNew)){
+            }else if(ncTaskPlanDTO.getTaskComplete().equals("F") && (isNew || ncTaskPlanOrig.getTaskComplete().equals("T"))){
                 ncTaskPlanDTO.setCompletedBy("");
                 setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit(),request.getLoginId());
             }
         }
         else if(ncTaskPlanDTO.getTaskPlanType().equalsIgnoreCase("I")){
-            if(ncTaskPlanDTO.getInspectComplete().equals("T") && (ncTaskPlanOrig.getInspectComplete().equals("F") || isNew)){
+            if(ncTaskPlanDTO.getInspectComplete().equals("T") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("F"))){
                 ncTaskPlanDTO.setDateInspected(dateUtils.getCurrentDBDate());
                 ncTaskPlanDTO.setInspectedBy(request.getLoginId());
                 ncTaskPlanDTO.setLastEscLoginid(null);
                 ncTaskPlanDTO.setNextEscDate(null);
-            }else if(ncTaskPlanDTO.getInspectComplete().equals("F") && (ncTaskPlanOrig.getInspectComplete().equals("T") || isNew)){
+            }else if(ncTaskPlanDTO.getInspectComplete().equals("F") && (isNew || ncTaskPlanOrig.getInspectComplete().equals("T"))){
                 ncTaskPlanDTO.setInspectedBy("");
                 setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit(), request.getLoginId());
             }
         }
         
         //Clear last escalation id on assignedTo field change
-        if((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())){
+        if(((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())) || (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit(), request.getLoginId());
-            createNcTaskPlanEmail(ncRecord, ncTaskPlanDTO);
+            if(ncTypeHist.getSendTaskEmailAssigned().equals("T")){
+                            createNcTaskPlanEmail(ncRecord, ncTaskPlanDTO);
+            }
         }
         //Clear escalation fields on clear of assigned to field
         if(StringHelper.isNullorEmpty(ncTaskPlanDTO.getAssignTo()) && !StringHelper.isNullorEmpty(ncTaskPlanOrig.getAssignTo())){
@@ -342,7 +338,7 @@ public class NonconformanceTaskService {
         
         emailService.createEmailRecord(aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
                                         userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, "", aNonconformance.getNcsn(),
-                                        0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc());
+                                        0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc());
                 
     }
     

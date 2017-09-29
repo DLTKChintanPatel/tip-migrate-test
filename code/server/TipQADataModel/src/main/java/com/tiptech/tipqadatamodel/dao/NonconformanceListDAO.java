@@ -194,7 +194,7 @@ public class NonconformanceListDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("Select SITE_CODE, NCNUMBER, NC_TYPE, NC_STATUS, NC_PN, NC_DATE_CREAT, NC_DATE_CLS, NC_SUMMARY, NC_PO, NC_LN, NCSN, NC_TYPE_REV From (SELECT DISTINCT NONCONFORM.* \n" +
+        sql.append("Select SITE_CODE, NCNUMBER, NC_TYPE, NC_STATUS, NC_PN, NC_DATE_CREAT, NC_DATE_CLS, NC_SUMMARY, NC_PO, NC_LN, NCSN, NC_TYPE_REV, NC_WHO_RESP From (SELECT DISTINCT NONCONFORM.* \n" +
                     " FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON  (NONCONFORM.NCSN=NCLINE_D.NCSN) \n" +
                     " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT) \n" +
                     " LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) \n" +
@@ -229,6 +229,7 @@ public class NonconformanceListDAO extends BaseDAO{
             ncRecord.setNcLn((item[9] != null)?((BigDecimal)item[9]).longValue(): null);
             long ncsn = ((BigDecimal)item[10]).longValue();
             long typeRev = ((BigDecimal)item[11]).longValue();
+            ncRecord.setNcWhoResp((String)item[12]);
             ncRecord.setNcsn(ncsn);
             ncRecord.setNcTypeRev(typeRev);
             response.add(ncRecord);
