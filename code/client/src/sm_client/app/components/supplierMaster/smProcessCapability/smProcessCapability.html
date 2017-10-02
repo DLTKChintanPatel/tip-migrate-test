@@ -58,7 +58,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">Please select process codes</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_PROCESS_CODES}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -72,8 +72,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertProcessCodes()">Insert</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertProcessCodes()">{{vm.vari[0].INSERT}}</button>
             </div>
         </div>
     </div>

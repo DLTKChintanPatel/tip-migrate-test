@@ -65,6 +65,41 @@ class smProcessCapabilityService {
                 alignment: 'center',
                 dataField: 'statusDescription',
                 caption: lang.CAPABILITY_DESCRIPTION
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'processSpec',
+                caption: lang.PROCESS_SPECIFICATION
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'processSRev',
+                caption: lang.PROCESS_REVISION
+            }, 
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'processCategory',
+                caption: lang.PROCESS_CATEGORY_CODE
+            }, 
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'processIntS',
+                caption: lang.PROCESS_INTERNAL_SPECIFICATION
+            }, 
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'processIntSRev',
+                caption: lang.PROCESS_INTERNAL_SPECIFICATION_REV
             }, 
             {
                 allowEditing: false,
@@ -104,20 +139,35 @@ class smProcessCapabilityService {
                caption: lang.PROCESS_DESC
            }, 
            {
-               alignment: 'center',
-               dataField: 'processCategory',
-               caption: 'Process Category',
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'businessUnit',
-               caption: lang.BUSINESS_UNIT
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'specialProcess',
-               caption: 'Special Process'
-           }
+                alignment: 'center',
+                dataField: 'processSpec',
+                caption: lang.PROCESS_SPECIFICATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'processSRev',
+                caption: lang.PROCESS_REVISION
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'processCategory',
+                caption: lang.PROCESS_CATEGORY_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'processIntS',
+                caption: lang.PROCESS_INTERNAL_SPECIFICATION
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'processIntSRev',
+                caption: lang.PROCESS_INTERNAL_SPECIFICATION_REV
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }
        ];
        return columns;
    }

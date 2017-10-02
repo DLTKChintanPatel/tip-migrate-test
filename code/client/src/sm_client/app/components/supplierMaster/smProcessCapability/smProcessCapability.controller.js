@@ -43,6 +43,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smProcessCapabilityService.getListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             mode: 'cell'
         }
@@ -72,8 +73,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            this.gridInstance = getGridInstance(this.smProcessCapabilityGridContainer);
+            var keys = this.gridInstance.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
                 this.selectedRowIndex = 0;
@@ -247,6 +248,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
    getProcessCodesSelectGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smProcessCapabilityService.getProcessCodesSelectGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
         gridConfig['paging'] = {
             pageSize: 5
         }
@@ -306,6 +308,38 @@ class SmProcessCapabilityController extends SupplierMasterController {
             angular.element('#warningMess').modal('show');              
         }
         this.saveProcessCapability(true);
+    }
+
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.selectedRowIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.selectedRowIndex-1);
+    }
+    
+    clickNext() {
+        $log.info('clickNext');
+        if (this.selectedRowIndex < 0 || this.selectedRowIndex >= (this.smProcessCapabilityGridData.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.selectedRowIndex + 1);
+    }
+    
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.selectedRowIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(0);     
+    }
+
+    clickLast() {
+        $log.info('clickLast');
+        if (this.selectedRowIndex < 0 || this.selectedRowIndex == (this.smProcessCapabilityGridData.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.smProcessCapabilityGridData.length-1);     
     }
 
 }
