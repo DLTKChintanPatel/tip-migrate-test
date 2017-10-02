@@ -67,13 +67,15 @@ class sourceListService {
             "supplier": userData.restrictSupplier,
             "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
-            //"whoModified":userData.loginId,
-           // "poNumber": params.poNumber,
-           // "poLine": params.lineNumber,
+            "lotQty": params.lotQty,
+            "whoModified":userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
             "partNumber": params.partNumber,
             //"partRevision": params.partRevision,
-           // "manufacturer":params.manufacturer,
-           // "inspStatus": params.inspStatus,
+            "manufacturer":params.manufacturer,
+            "inspStatus": params.inspStatus,
+            "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
             //"serials":  ["AK2001","AK2002"] //TODO Need to update
             
         }
