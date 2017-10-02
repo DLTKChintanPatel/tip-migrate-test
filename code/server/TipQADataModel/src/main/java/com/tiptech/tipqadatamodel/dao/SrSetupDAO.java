@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
+import com.tiptech.tipqadatamodel.domain.SrConfiguration;
+import com.tiptech.tipqadatamodel.domain.SrConfigurationHist;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -149,9 +151,15 @@ public class SrSetupDAO extends BaseDAO{
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             SrSetupHist srSetupHist = new SrSetupHist();
+            SrConfigurationHist srConfigurationHist = new SrConfigurationHist();
             BeanUtils.copyProperties(supplierCategory, srSetupHist, PropertyHelper.getNullPropertyNames(supplierCategory)); 
+            SrConfiguration srConfiguration = this.getSrConfiguration(supplierCategory);
+            BeanUtils.copyProperties(srConfiguration, srConfigurationHist); 
+            session.saveOrUpdate(srConfiguration);
             session.saveOrUpdate(supplierCategory); 
             session.save(srSetupHist);
+            BeanUtils.copyProperties(srConfiguration, srConfigurationHist); 
+            session.save(srConfigurationHist);
             if(srDelScale != null){
                 List<SrDelScale> oldSrDelScale = new ArrayList<>();
                 oldSrDelScale = getRecDeliveryScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
@@ -574,5 +582,15 @@ public class SrSetupDAO extends BaseDAO{
             insertRiMasterAuditTrail.setParameter("PK", riMasterPk);
             insertRiMasterAuditTrail.executeUpdate();
         }
+    }
+    public SrConfiguration getSrConfiguration(SrSetup supplierCategory){
+        SrConfiguration srConfiguration = new SrConfiguration();
+        srConfiguration.setDfltIntQualContactApprvlGroup( supplierCategory.getDfltIntQualContactApprvlGroup());
+        srConfiguration.setDfltIntQualContactLoginId( supplierCategory.getDfltIntQualContactLoginId());
+        srConfiguration.setBusinessUnit(supplierCategory.getBusinessUnit());
+        srConfiguration.setSrCategory(supplierCategory.getSrCategory());
+        srConfiguration.setSrCategoryRev(supplierCategory.getSrCategoryRev());
+        
+        return srConfiguration;
     }
 }

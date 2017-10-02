@@ -45,6 +45,7 @@ public class RiPoLineItemAudit  implements java.io.Serializable {
      private String mfgPartNumber;
      private String supplierPartNumber;
      private Long riPoLineItemPk;
+     private long releaseNum;
 
     public RiPoLineItemAudit() {
     }
@@ -346,9 +347,14 @@ public class RiPoLineItemAudit  implements java.io.Serializable {
         this.riPoLineItemPk = riPoLineItemPk;
     }
 
+    public long getReleaseNum() {
+        return releaseNum;
+    }
 
-
-
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+    
 }
 
 

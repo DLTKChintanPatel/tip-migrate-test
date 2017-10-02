@@ -20,9 +20,9 @@ public class SpQuality {
     
     final static Logger logger = LogManager.getLogger(SpQuality.class);
     
-    private BigDecimal qtyAccepted;
-    private BigDecimal qtyRejected;
-    private BigDecimal result;
+    private BigDecimal qtyAccepted = BigDecimal.ZERO;
+    private BigDecimal qtyRejected = BigDecimal.ZERO;
+    private BigDecimal result = BigDecimal.ZERO;
 
 
     public BigDecimal getQtyAccepted() {

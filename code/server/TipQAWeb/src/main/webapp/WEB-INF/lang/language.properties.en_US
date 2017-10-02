@@ -4,6 +4,8 @@ BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
 ENTER_REQUIRED_FIELDS = Please enter all required fields.
+CANCEL = Cancel
+INSERT = Insert
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -440,6 +442,8 @@ REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
 DATE_REVISED = Date Revised
+DEFAULT_CONTACT_LOGIN = Default Quality Contact Login
+DEFAULT_APPROVAL_GROUP = Default Quality Contact Approval Group
 BID_CALCULATOR = Bid Calculator
 EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH = Evaluate Certification value from Supplier Master, Part Number Certification or Both
 CREDIT_CERTIFICATION = Credit Certification
@@ -937,6 +941,20 @@ SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
 SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
 
+#smSurveyResults.html
+DATE_LAST_SURVEYED = Date Last Surveyed
+SURVEY_BY = Survey By
+DATE_SURVEY_DUE = Date Survey Due
+SURVEY_TYPE = Survey Type
+SURVEY_REQUIRED = Survey Required
+DATE_FOLLOW_UP_DUE = Date Follow Up Due
+DATE_FOLLOW_UP_COMPLETED = Date Follow Up Completed
+SURVEY_APPROVAL_CLASS = Survey Approval Class
+SM_SEQUENCE_NUMBER = Sequence Number
+PERCENT_MAX_WEIGHTED_SCORE = % of Max Weighted Score
+PERCENT_QUALITY_PASSED = % of Quality Passed
+CERTIFIED_SUPPLIER = Certified Supplier
+
 
 #smList.html
 SM_SUPPLIER = Supplier
@@ -974,6 +992,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
+INTERNAL_CONTACT = Internal Contact
+INTERNAL_APPROVAL_GRP = Internal Approval Group
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email
@@ -984,6 +1004,7 @@ WWW = Web Site Address
 IAC_D_CAGE_CODE = D - Cage Code 
 IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
+NEW = New
 
 #smCurrentRating.html
 RATING_LAST_CALCULATED = Rating Last Calculated
@@ -1048,6 +1069,7 @@ PROCESS_REVISION = Revision
 PROCESS_CATEGORY_CODE = Category Code
 PROCESS_INTERNAL_SPECIFICATION = Internal Specification
 PROCESS_INTERNAL_SPECIFICATION_REV = Revision
+SELECT_PROCESS_CODES = Please select process codes
 
 #smAssociatedDocuments.html
 DM_NUMBER = DM Number
@@ -1187,3 +1209,5 @@ PURCHASE_ORDER_LINE_NOTES = Purchase Order Line Notes
 ACTIVE_STATUS = Active Status
 CLAUSE_ID_NOTES = Clause Id Notes
 CLAUSE_ID = Clause ID
+CLAUSE_RELATIONS = Clause Relations
+MULTIPLE_SELECTIONS = Multiple Selection

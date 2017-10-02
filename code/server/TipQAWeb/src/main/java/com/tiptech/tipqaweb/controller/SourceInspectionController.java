@@ -5,12 +5,14 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.SiIdentificationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SiIdentificationResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
@@ -37,11 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class SourceInspectionController {
     
     @Autowired
-    private SourceInspectionService sourceInspectionService;
-    
-    @Autowired
-    private InspectionService inspectionService;
-    
+    private SourceInspectionService sourceInspectionService;    
     
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
     
@@ -126,6 +124,20 @@ public class SourceInspectionController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/si/save", method = RequestMethod.PUT)
+    public SaveSourceInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveSourceInspectionRowRequestDTO req){
+        try {
+            sourceInspectionService.saveInspectionRow(req);
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return req;
     }
     
 }

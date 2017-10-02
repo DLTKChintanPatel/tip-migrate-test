@@ -371,6 +371,16 @@ public class NonconformanceDAO extends BaseDAO {
         }   
     }
     
+    public NclineC getNclineCaCo(long ncsn, String businessUnit, String ncLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineC.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        NclineC nclineCaCoRecord = (NclineC) cr.uniqueResult();
+        return nclineCaCoRecord;
+    }
+    
     public List<NclineC> getNclinesCaCo(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineC.class);

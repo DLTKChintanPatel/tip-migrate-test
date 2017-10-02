@@ -1,0 +1,468 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
+import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
+import com.tiptech.tipqadatamodel.domain.SpBlendMonthMatrix;
+import com.tiptech.tipqadatamodel.domain.SpBlendMonthSummary;
+import com.tiptech.tipqadatamodel.domain.SpBlendRate;
+import com.tiptech.tipqadatamodel.domain.SpCaDemerit;
+import com.tiptech.tipqadatamodel.domain.SpCaRate;
+import com.tiptech.tipqadatamodel.domain.SpDelivery;
+import com.tiptech.tipqadatamodel.domain.SpNcRate;
+import com.tiptech.tipqadatamodel.domain.SpPoDelivery;
+import com.tiptech.tipqadatamodel.domain.SpQualitative;
+import com.tiptech.tipqadatamodel.domain.SpQuality;
+import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
+import com.tiptech.tipqadatamodel.domain.SpRIQuality;
+import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpxDelivery;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.domain.SpVendorRateBlend;
+import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+import static java.util.Objects.isNull;
+import org.springframework.beans.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author mob
+ */
+@Service(value = "SupplierPerformanceBlendService")
+@Scope("singleton")
+public class SupplierPerformanceBlendService {
+    
+    final static Logger logger = LogManager.getLogger(SupplierPerformanceBlendService.class);
+    
+    @Autowired
+    private SupplierPerformanceBlendDAO supplierPerformanceBlendDAO;
+    
+    /* send siteCode as "" if not managed by site */
+    private List<SpVendorRateBlend> getSupplierRatesForBlendRating(SupplierPerformanceRequestDTO request,
+            SrSetup srSetup, EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+            EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, Boolean bySiteCode, String siteCode) {
+        
+        String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
+
+        int startYear = Integer.parseInt(request.getRatingYear());
+        int startMonth = Integer.parseInt(request.getRatingMonth());
+        long targetMonths;
+        if ("A".equals(calcByActiveOrCalendar)) {
+            targetMonths = srSetup.getDormantInactiveMonths();
+        }
+        else {  //calendar months...use only the month range passed and don't include current month
+            targetMonths = blendMonth.getValue() - 1; 
+        }
+        
+        Date activityDateLimit = DateUtils.truncate(DateUtils.addOrSubtractMonths(
+                DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
+        
+        //endYear and endMonth are in the past
+        int endYear = DateUtils.getYearFromDate(activityDateLimit);
+        int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
+        
+        List<SpVendorRateBlend> blendRateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(
+            calcType, 
+            request.getBusinessUnit(), 
+            request.getSupplier(), 
+            siteCode,
+            startYear, 
+            startMonth,
+            endYear, 
+            endMonth, 
+            calcByActiveOrCalendar, 
+            request.getPartNumber(), 
+            request.getCommodityCode(),
+            bySiteCode);
+        
+        return blendRateList;
+    }
+
+    private void setBlendRate(SpBlendRate blendRate, SpVendorRateBlend vendorBlend) {
+        
+        BaseVendorRate baseVendorRate = vendorBlend.getBaseVendorRate();
+        SrVendorRateQm qmVendorRate = vendorBlend.getSrVendorRateQm();
+        
+        //RiDelivery
+        SpDelivery riDelPc = blendRate.getRiDelivery().getDeliveryPieces();
+        SpDelivery riDelLot = blendRate.getRiDelivery().getDeliveryLots();
+        riDelPc.setQtyTotal(riDelPc.getQtyTotal().add(baseVendorRate.getQtyTotal()));
+        riDelPc.setQtyEarly(riDelPc.getQtyEarly().add(baseVendorRate.getQtyEarly()));
+        riDelPc.setQtyLate(riDelPc.getQtyLate().add(baseVendorRate.getQtyLate()));
+        riDelLot.setQtyTotal(riDelLot.getQtyTotal().add(baseVendorRate.getLotTotal()));
+        riDelLot.setQtyEarly(riDelLot.getQtyEarly().add(baseVendorRate.getLotEarly()));
+        riDelLot.setQtyLate(riDelLot.getQtyLate().add(baseVendorRate.getLotLate()));
+        
+        //RiQuality
+        SpRIQuality riQual = blendRate.getRiQuality();
+        SpQuality riQualPcs = riQual.getQualityPieces();
+        SpQuality riQualLot = riQual.getQualityLots();
+        riQualPcs.setQtyAccepted(riQualPcs.getQtyAccepted().add(baseVendorRate.getQtyAcc()));
+        riQualPcs.setQtyRejected(riQualPcs.getQtyRejected().add(baseVendorRate.getQtyRej()));
+        riQualLot.setQtyAccepted(riQualLot.getQtyAccepted().add(baseVendorRate.getLotAcc()));
+        riQualLot.setQtyRejected(riQualLot.getQtyRejected().add(baseVendorRate.getLotRej()));
+
+        //DPMO
+        riQual.setTotalDefects(riQual.getTotalDefects().add(qmVendorRate.getTotalDefectQty()));
+        riQual.setTotalOpportunityCount(riQual.getTotalOpportunityCount().add(qmVendorRate.getTotalOpportunityCount()));
+        riQual.setTotalQty(riQual.getTotalQty().add(qmVendorRate.getTotalReceivingQty()));
+
+        //PoDelivery
+        SpxDelivery poDel = blendRate.getPoDelivery().getDeliveryPieces();
+        poDel.setQtyOrdered(poDel.getQtyOrdered().add(qmVendorRate.getPoQtyOrdered()));
+        poDel.setQtyTotal(poDel.getQtyTotal().add(qmVendorRate.getPoQtyReceived()));
+        poDel.setQtyEarly(poDel.getQtyEarly().add(qmVendorRate.getPoQtyEarly()));
+        poDel.setQtyLate(poDel.getQtyLate().add(qmVendorRate.getPoQtyLate()));
+
+        //CA
+        SpCaDemerit demerit = blendRate.getCaRate().getDemerit();
+        demerit.setLateAction(demerit.getLateAction().add(baseVendorRate.getCaLateAction()));
+        demerit.setTaskPlanLateAction(demerit.getTaskPlanLateAction().add(qmVendorRate.getCaTaskPlanLateAction()));
+        demerit.setLateResponse(demerit.getLateResponse().add(baseVendorRate.getCaLateResponse()));
+        demerit.setTotalQty(demerit.getQtyTotal().add(baseVendorRate.getCaTotal()));
+
+        //NC
+        SpNcRate ncRate = blendRate.getNcRate();
+        ncRate.setNcPcsEval(ncRate.getNcPcsEval().add(qmVendorRate.getNcOverallPieces()));
+        ncRate.setNcLotsEval(ncRate.getNcLotsEval().add(qmVendorRate.getNcOverallLots()));
+
+        //qualitative
+        blendRate.getQaulitativeRate().setTotalScore(blendRate.getQaulitativeRate().getTotalScore().add(qmVendorRate.getQmiOverall()));
+    }
+    
+    private void calculateRiDeliveryBlendRate(SrSetup srSetup, SpBlendRate blendRate) {
+        SpRIDelivery riDel = blendRate.getRiDelivery();
+        SpDelivery riDelPc = riDel.getDeliveryPieces();
+        SpDelivery riDelLot = riDel.getDeliveryLots();
+        if (riDelLot.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
+            riDelPc.calculateEarly();
+            riDelPc.calculateLate();
+            riDelPc.calculateOnTime();
+            riDelLot.calculateEarly();
+            riDelLot.calculateLate();
+            riDelLot.calculateOnTime();
+            riDel.setWeightPieces(new BigDecimal(srSetup.getRiDelivPieces()));
+            riDel.setWeightLots(new BigDecimal(srSetup.getRiDelivLots()));
+            riDel.calculate(riDelPc.getResultOnTime(), riDelLot.getResultOnTime());
+        }
+    }
+
+    private void calculateRiQualityBlendRate(SrSetup srSetup, SpBlendRate blendRate) {
+        SpRIQuality riQual = blendRate.getRiQuality();
+        SpQuality riQualPc = riQual.getQualityPieces();
+        SpQuality riQualLot = riQual.getQualityLots();
+        riQualPc.calculate();
+        riQualLot.calculate();
+        if ((riQualPc.getResult().compareTo(BigDecimal.ZERO) > 0) 
+                || (riQualLot.getResult().compareTo(BigDecimal.ZERO) > 0)) {
+            riQual.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
+            riQual.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
+            riQual.calculate(riQualPc.getResult(), riQualLot.getResult());
+        }
+    }
+    
+    private void calculatePoDeliveryBlendRate(SrSetup srSetup, SpBlendRate blendRate) {
+        SpPoDelivery poDel = blendRate.getPoDelivery();
+        SpxDelivery poDelPc = poDel.getDeliveryPieces();
+        if (poDelPc.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
+            poDelPc.calculateEarly();
+            poDelPc.calculateLate();
+            poDelPc.calculateOnTime();
+            poDelPc.calculateOutstanding();
+            poDelPc.calculateResultOutstanding();
+            
+            poDel.setWeightPieces(srSetup.getPoLineDeliveryWeightOverall());
+            poDel.calculate(poDelPc.getResultOutstanding());
+        }
+    }
+
+    private void calculateCaBlendRate(SrSetup srSetup, EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, SpBlendRate blendRate) {
+        SpCaRate caRate = blendRate.getCaRate();
+        SpCaDemerit demerit = caRate.getDemerit();
+        if (demerit.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
+            demerit.calculate(srSetup.getCaPoints(), srSetup.getCaLateFlwPnts(), srSetup.getCaLatePoints());
+            caRate.setMonthsFound(blendMonth.getValue());
+            caRate.calculate();
+        }
+    }
+
+    private void calculateNcBlendRate(SrSetup srSetup, SpBlendRate blendRate) {
+        //Note: This code can be refactored if SupplierPerformanceService do the
+        // calculations in a separate method.
+        SpNcRate ncRate = blendRate.getNcRate();
+        SpDelivery riDelPc = blendRate.getRiDelivery().getDeliveryPieces();
+        SpDelivery riDelLot = blendRate.getRiDelivery().getDeliveryLots();
+        SpQuality riQualPc = blendRate.getRiQuality().getQualityPieces();
+        SpQuality riQualLot = blendRate.getRiQuality().getQualityLots();
+        if (ncRate.getNcLotsEval().compareTo(BigDecimal.ZERO) > 0) {
+            if ("T".equals(srSetup.getQualUsesDateRec())) {
+                ncRate.setTotalPieces(riDelPc.getQtyTotal());
+                ncRate.setTotalLots(riDelLot.getQtyTotal());
+            }
+            else {
+                ncRate.setTotalPieces(riQualPc.getQtyAccepted().add(riQualPc.getQtyRejected()));
+                ncRate.setTotalLots(riQualLot.getQtyAccepted().add(riQualLot.getQtyRejected()));
+            }
+            ncRate.setWtPcs(new BigDecimal(srSetup.getNcWeightPieces()));
+            ncRate.setWtlots(new BigDecimal(srSetup.getNcWeightLots()));
+
+            BigDecimal trueRating = BigDecimal.ZERO;
+            BigDecimal finalRating = BigDecimal.ZERO;  
+            if (!(ncRate.getTotalPieces().compareTo(BigDecimal.ZERO) == 0)){
+                trueRating = ((ncRate.getTotalPieces().subtract(ncRate.getNcPcsEval()))
+                        .divide(ncRate.getTotalPieces(), 2, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtPcs());
+            }
+            if (!(ncRate.getTotalLots().compareTo(BigDecimal.ZERO) == 0)){
+                trueRating = trueRating.add(((ncRate.getTotalLots().subtract(ncRate.getNcLotsEval())).
+                        divide(ncRate.getTotalLots(), 2, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtlots()));
+            }
+            if (!(trueRating.compareTo(BigDecimal.ZERO) < 0)){
+                finalRating = trueRating;
+            }
+            ncRate.setTrueRating(trueRating);
+            ncRate.setFinalRating(finalRating);
+        }
+    }
+   
+    private void setBlendMonthSummary(SpBlendMonthSummary blendMonthSummary, SpBlendMonthMatrix blendMonthMatrix) {
+        blendMonthSummary.setDeliverySummary(blendMonthMatrix.getReceivingDeliveryRate().add(blendMonthMatrix.getPoLineDeliveryRate()));
+
+        blendMonthSummary.setQualitySummary(blendMonthMatrix.getQualitativeAnalysisRate()
+                .add(blendMonthMatrix.getqRiQual()
+                .add(blendMonthMatrix.getFinalNcRate()
+                .add(blendMonthMatrix.getqCaRate())
+                .add(blendMonthMatrix.getDpmoRate()))));
+
+        blendMonthSummary.setOverallSummary(blendMonthMatrix.getRRiDelRate()
+                .add(blendMonthMatrix.getPoLineDeliveryRateOverall()
+                .add(blendMonthMatrix.getQualitativeAnalysisRateOverall()
+                .add(blendMonthMatrix.getRRiQualRate()
+                .add(blendMonthMatrix.getFinalNcRatingRateOverall()
+                .add(blendMonthMatrix.getRCaRate())
+                .add(blendMonthMatrix.getDpmoRateOverall()))))));
+    }
+            
+    private void setBlendMonthMatrix(EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, SrSetup srSetup, SpRatingResult spSupplierRatingResult) {
+        SpBlendMonthMatrix blendMonthMatrix;
+        SpBlendMonthSummary blendMonthSummary;
+        switch (blendMonth) {
+            case THREE:
+                blendMonthMatrix = spSupplierRatingResult.getBlendMonth3Matrix();
+                blendMonthSummary = spSupplierRatingResult.getBlendMonth3Summary();
+                break;
+            case SIX:
+                blendMonthMatrix = spSupplierRatingResult.getBlendMonth6Matrix();
+                blendMonthSummary = spSupplierRatingResult.getBlendMonth6Summary();
+                break;
+            case TWELVE:
+                blendMonthMatrix = spSupplierRatingResult.getBlendMonth12Matrix();
+                blendMonthSummary = spSupplierRatingResult.getBlendMonth12Summary();
+                break;
+            default:  //1 month
+                blendMonthMatrix = spSupplierRatingResult.getBlendMonth1Matrix();
+                blendMonthSummary = spSupplierRatingResult.getBlendMonth1Summary();
+                break;
+        }
+        
+        /* Settings */
+        blendMonthMatrix.setReceivingDeliveryWeight(srSetup.getReceivingDeliveryWeight());
+        blendMonthMatrix.setPoLineDeliveryWeight(srSetup.getPoLineDeliveryWeight());
+        blendMonthMatrix.setQualitativeAnalysisWeight(srSetup.getQualitativeAnalysisWeight());
+        blendMonthMatrix.setqRiQual(srSetup.getQRiQual());
+        blendMonthMatrix.setFinalNcRatingWeight(srSetup.getFinalNcRatingWeight());
+        blendMonthMatrix.setqCa(srSetup.getQCa());
+        blendMonthMatrix.setDpmoWeight(srSetup.getDpmoWeight());
+        blendMonthMatrix.setRRiDel(srSetup.getRRiDel());
+        blendMonthMatrix.setPoLineDeliveryWeightOverall(srSetup.getPoLineDeliveryWeightOverall());
+        blendMonthMatrix.setQualitativeAnalysisWeightOverall(srSetup.getQualitativeAnalysisWeightOverall());
+        blendMonthMatrix.setRRiQual(srSetup.getRRiQual());
+        blendMonthMatrix.setFinalNcRatingWeightOverall(srSetup.getFinalNcRatingWeightOverall());
+        blendMonthMatrix.setRCa(srSetup.getRCa());
+        blendMonthMatrix.setDpmoWeightOverall(srSetup.getDpmoWeightOverall());
+        
+        /* Results */
+        SpBlendRate blendRate = spSupplierRatingResult.getBlendRate();
+        blendMonthMatrix.setRiDeliveryResult(blendRate.getRiDelivery().getResult());
+        blendMonthMatrix.setRiQualityResult(blendRate.getRiQuality().getResult());
+        blendMonthMatrix.setPoDeliveryResult(blendRate.getPoDelivery().getResult());
+        blendMonthMatrix.setDpmoResult(blendRate.getRiQuality().getDpmo());
+        blendMonthMatrix.setNcResult(blendRate.getNcRate().getFinalRating());
+        blendMonthMatrix.setCaResult(blendRate.getCaRate().getResult());
+        blendMonthMatrix.setQualitativeResult(blendRate.getQaulitativeRate().getTotalScore());
+        
+        /* Delivery Ratings */
+        blendMonthMatrix.setReceivingDeliveryRate(SpBlendRate.calculate(blendMonthMatrix.getRiDeliveryResult(), blendMonthMatrix.getReceivingDeliveryWeight()));
+        blendMonthMatrix.setPoLineDeliveryRate(SpBlendRate.calculate(blendMonthMatrix.getPoDeliveryResult(), blendMonthMatrix.getPoLineDeliveryWeight()));
+        
+        /* Quaity Ratings */
+        blendMonthMatrix.setQualitativeAnalysisRate(SpBlendRate.calculate(blendMonthMatrix.getQualitativeResult(), blendMonthMatrix.getQualitativeAnalysisWeight()));
+        blendMonthMatrix.setqRiQual(SpBlendRate.calculate(blendMonthMatrix.getRiQualityResult(), blendMonthMatrix.getqRiQual()));
+        blendMonthMatrix.setFinalNcRate(SpBlendRate.calculate(blendMonthMatrix.getNcResult(), blendMonthMatrix.getFinalNcRatingWeight()));
+        blendMonthMatrix.setqCaRate(SpBlendRate.calculate(blendMonthMatrix.getCaResult(), blendMonthMatrix.getqCa()));
+        blendMonthMatrix.setDpmoRate(SpBlendRate.calculate(blendMonthMatrix.getDpmoResult(), blendMonthMatrix.getDpmoWeight()));
+        
+        /* Overall Ratings */
+        blendMonthMatrix.setRRiDelRate(SpBlendRate.calculate(blendMonthMatrix.getRiDeliveryResult(), blendMonthMatrix.getRRiDel()));
+        blendMonthMatrix.setPoLineDeliveryRateOverall(SpBlendRate.calculate(blendMonthMatrix.getPoDeliveryResult(), blendMonthMatrix.getPoLineDeliveryWeightOverall()));
+        blendMonthMatrix.setQualitativeAnalysisRateOverall(SpBlendRate.calculate(blendMonthMatrix.getQualitativeResult(), blendMonthMatrix.getQualitativeAnalysisWeightOverall()));
+        blendMonthMatrix.setRRiQualRate(SpBlendRate.calculate(blendMonthMatrix.getRiQualityResult(), blendMonthMatrix.getRRiQual()));
+        blendMonthMatrix.setFinalNcRatingRateOverall(SpBlendRate.calculate(blendMonthMatrix.getNcResult(), blendMonthMatrix.getFinalNcRatingWeightOverall()));
+        blendMonthMatrix.setRCaRate(SpBlendRate.calculate(blendMonthMatrix.getCaResult(), blendMonthMatrix.getRCa()));
+        blendMonthMatrix.setDpmoRateOverall(SpBlendRate.calculate(blendMonthMatrix.getDpmoResult(), blendMonthMatrix.getDpmoWeightOverall()));
+        
+        setBlendMonthSummary(blendMonthSummary, blendMonthMatrix);
+        
+    }
+
+    /* 
+    RI_ACTIVITY: 
+        R: Receiving (Active)
+        Q: Quality   (Active)
+        D: Dormant   (Inactive)
+        N: None      (Inactive)
+    PO_ACTIVITY:
+        P: PO    (Active)
+        N: None (Inactive)
+    NC_ACTIVITY: 
+        A: NC   (Active)
+        N: None (Inactive)
+    */
+    private boolean isSupplierActive(SpRatingResult spSupplierRatingResult) {
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE riActivity = spSupplierRatingResult.getRiDelivery().getActivity();
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE poActivity = spSupplierRatingResult.getPoDelivery().getActivity();
+        EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE ncActivity = spSupplierRatingResult.getNcRate().getActivity();
+        return EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE.equals(riActivity) 
+                    || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.QUALITY.equals(riActivity)
+                    || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO.equals(poActivity)
+                    || EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC.equals(ncActivity);
+    }
+    
+    private void calculateBlend(SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
+            EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, List<SpVendorRateBlend> supplierBlendRecords
+        ) throws InvocationTargetException, IllegalAccessException {
+        
+        int ratingMonthsFound = 0;
+        SpBlendRate blendRate = spSupplierRatingResult.getBlendRate();
+        SpRIDelivery blendRiDelivery = blendRate.getRiDelivery();
+        SpRIQuality blendRiQuality = blendRate.getRiQuality();
+        SpPoDelivery blendPoDelivery = blendRate.getPoDelivery();
+        SpCaRate blendCaRate = blendRate.getCaRate();
+        SpNcRate blendNcRate = blendRate.getNcRate();
+        SpQualitative blendQualitative = blendRate.getQaulitativeRate();
+        SpRIDelivery resultRiDelivery = spSupplierRatingResult.getRiDelivery();
+        SpRIQuality resultRiQuality = spSupplierRatingResult.getRiQuality();
+        SpPoDelivery resultPoDelivery = spSupplierRatingResult.getPoDelivery();
+        SpCaRate resultCaRate = spSupplierRatingResult.getCaRate();
+        SpNcRate resultNcRate = spSupplierRatingResult.getNcRate();
+        SpQualitative resultQualitative = spSupplierRatingResult.getQualitativeRate();
+        
+        String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
+        
+        /* ONE month rating can be directly fetched from already calculated and 
+            stored in spSupplierRatingResult for the curent period */
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.equals(blendMonth) || isSupplierActive(spSupplierRatingResult)) {
+            ratingMonthsFound = 1;
+            BeanUtils.copyProperties(resultRiDelivery.getDeliveryPieces(), blendRiDelivery.getDeliveryPieces());
+            BeanUtils.copyProperties(resultRiDelivery.getDeliveryLots(), blendRiDelivery.getDeliveryLots());
+            BeanUtils.copyProperties(resultRiQuality.getQualityPieces(), blendRiQuality.getQualityPieces());
+            BeanUtils.copyProperties(resultRiQuality.getQualityLots(), blendRiQuality.getQualityLots());
+            BeanUtils.copyProperties(resultPoDelivery.getDeliveryPieces(), blendPoDelivery.getDeliveryPieces());
+            BeanUtils.copyProperties(resultCaRate, blendCaRate);
+            BeanUtils.copyProperties(resultNcRate, blendNcRate);
+            BeanUtils.copyProperties(resultQualitative, blendQualitative);
+        }
+
+        if (!supplierBlendRecords.isEmpty() && (blendMonth.getValue() > EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.getValue())) {
+            SpVendorRateBlend vendorBlend = supplierBlendRecords.get(0);
+            /* This is to avoid double counting the current month which we already included above. */
+            if ((ratingMonthsFound == 1) && !isNull(vendorBlend)
+                    && (vendorBlend.getBaseVendorRate().getRMnt() == spSupplierRatingResult.getBaseVendorRate().getRMnt())
+                    && (vendorBlend.getBaseVendorRate().getRYr() == spSupplierRatingResult.getBaseVendorRate().getRYr())) {
+                vendorBlend = (supplierBlendRecords.size() > 1) ? supplierBlendRecords.get(1): null;
+            }
+            /* Now do the rest of the months */
+            if (!isNull(vendorBlend)) {
+                for (int i = 2; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
+                    vendorBlend = supplierBlendRecords.get(i);
+                    
+                    if ("C".equals(calcByActiveOrCalendar) || isSupplierActive(spSupplierRatingResult)) {
+                        ratingMonthsFound++;
+                    }
+                    setBlendRate(blendRate, vendorBlend);
+                }
+            } 
+        }
+        
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.equals(blendMonth) && "A".equals(calcByActiveOrCalendar)) {
+            blendRiDelivery.setResult(resultRiDelivery.getResult());
+            blendRiQuality.setResult(resultRiQuality.getResult());
+            blendRiQuality.setDpmo(resultRiQuality.getDpmo());
+            blendPoDelivery.setResult(resultPoDelivery.getResult());
+            blendCaRate.setResult(resultCaRate.getResult());
+            blendNcRate.setTrueRating(resultNcRate.getTrueRating());
+            blendQualitative.setTotalScore(resultQualitative.getTotalScore());
+        }
+        else {
+            calculateRiDeliveryBlendRate(srSetup, blendRate);
+            calculateRiQualityBlendRate(srSetup, blendRate);
+            /* DPMO variables totalDefects, totalOpportunityCount, and totalReceivingQty are already set
+               So by calling .getDpmo() in setBlendMonthMatrix would calculate DPMO results */
+            calculatePoDeliveryBlendRate(srSetup, blendRate);
+            calculateCaBlendRate(srSetup, blendMonth, blendRate);
+            calculateNcBlendRate(srSetup, blendRate);
+        }
+        
+        setBlendMonthMatrix(blendMonth, srSetup, spSupplierRatingResult);
+        
+        String msg = "in calculating Blended Ratings";
+        if (ratingMonthsFound != blendMonth.getValue()) {
+            if (ratingMonthsFound <= 0)
+                blendRate.setMessage(String.format("Warning: No rating periods in the %s Month Range were used %s", blendMonth.getValue(), msg));
+            else if (ratingMonthsFound == 1)
+                blendRate.setMessage(String.format("Warning: Only %s rating period in the %s Month Range was used %s", ratingMonthsFound, blendMonth.getValue(), msg));
+            else
+                blendRate.setMessage(String.format("Warning: Only %s rating periods in the %s Month Range were used %s", ratingMonthsFound, blendMonth.getValue(), msg));
+        }
+        
+    }
+    
+    public List<SpVendorRateBlend> executeBlendRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+            Boolean bySiteCode, String siteCode) throws Exception {
+        
+        String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
+
+        List<SpVendorRateBlend> supplierBlendRecords = null;
+        if ("A".equals(calcByActiveOrCalendar)) {
+            supplierBlendRecords = getSupplierRatesForBlendRating(request, srSetup, calcType, null, bySiteCode, siteCode);
+        }
+
+        for (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth : EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.values()) {
+            if ("C".equals(calcByActiveOrCalendar)) {
+                supplierBlendRecords = getSupplierRatesForBlendRating(request, srSetup, calcType, blendMonth, bySiteCode, siteCode);
+            }
+            calculateBlend(srSetup, spSupplierRatingResult, blendMonth, supplierBlendRecords);
+
+        }
+        
+        return supplierBlendRecords;        
+    }    
+    
+    
+}
+

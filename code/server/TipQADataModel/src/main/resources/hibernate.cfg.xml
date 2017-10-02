@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
   <session-factory>
-    <!--<property name="hibernate.show_sql">true</property>-->
+    <!--<property name="hibernate.show_sql">true</property> -->
     <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->
@@ -47,6 +47,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpRecordToProc.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostPurchaseUpdates.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTrans.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransDisp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpResultAudit.hbm.xml"/>
@@ -167,6 +168,8 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineItem.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineItemAudit.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiRoutingsTransTmp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSites.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiSetup.hbm.xml"/>
@@ -209,7 +212,11 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicRanks.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateQic.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcApprovals.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrConfiguration.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SrConfigurationHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommCritHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcAppr.hbm.xml"/> 
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorProcess.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorProcess.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

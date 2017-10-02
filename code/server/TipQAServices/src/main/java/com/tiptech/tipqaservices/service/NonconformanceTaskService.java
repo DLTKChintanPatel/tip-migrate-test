@@ -50,6 +50,9 @@ public class NonconformanceTaskService {
     MemoService memoService;
     
     @Autowired
+    BusinessUnitService businessUnitService;
+    
+    @Autowired
     private UserInfo userInfo;
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
@@ -68,7 +71,8 @@ public class NonconformanceTaskService {
             response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, ncLetter, null));
         }
         else{
-            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnit, masterBusinessUnit, ncsn, null, request.getNcLetterList()));
+            List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, ncsn, null, request.getNcLetterList()));
         }
 
         response.setApprovalGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));

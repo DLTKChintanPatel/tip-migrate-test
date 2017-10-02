@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
@@ -133,7 +134,7 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
       }
        
-       public  List<CriteriaIntfc> getSpecificCrit(String businessUnit,String supplier, String partNumber,long poLine, String poNumber, String partRevision ,String ignorePartRev){
+       public  List<RiCriteria> getSpecificCrit(String businessUnit,String supplier, String partNumber,long poLine, String poNumber, String partRevision ,String ignorePartRev){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiCriteria.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -146,7 +147,7 @@ public class CriteriaDAO extends BaseDAO{
        if("F".equals(ignorePartRev)){
         cr.add(Restrictions.eq("partRevision", partRevision));
        }
-        List<CriteriaIntfc> siSuppRecord =  cr.list();
+        List<RiCriteria> siSuppRecord =  cr.list();
        return siSuppRecord;
     }
        

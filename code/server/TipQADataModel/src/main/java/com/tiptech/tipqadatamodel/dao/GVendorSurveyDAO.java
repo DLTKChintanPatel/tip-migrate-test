@@ -10,6 +10,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -42,4 +43,38 @@ public class GVendorSurveyDAO {
        GVendorSurvey siSuppRecord = (GVendorSurvey) cr.uniqueResult();
        return siSuppRecord;
     }
+    
+    public GVendorSurvey getSurveyRecord(String businessUnit,String supplier, String siteCode){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(GVendorSurvey.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("supplier", supplier));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       
+       List<GVendorSurvey> surveyList = cr.list();
+       return (GVendorSurvey)surveyList.get(0);
+    }
+    
+    public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(vendorSurvey); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
 }

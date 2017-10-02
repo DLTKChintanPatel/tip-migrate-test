@@ -68,6 +68,7 @@ public class RiCommCrit  implements java.io.Serializable, RiCommCritIntfc{
      private Long minimumNumberToolsRequired;
      private String allowAttributeSpecs;
      private String defectLocation;
+     private Long minimumDecimalPrecision;
 
     public RiCommCrit() {
     }
@@ -145,7 +146,15 @@ public class RiCommCrit  implements java.io.Serializable, RiCommCritIntfc{
        this.allowAttributeSpecs = allowAttributeSpecs;
        this.defectLocation = defectLocation;
     }
-   
+    
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+    
     public long getRiCommCritPk() {
         return this.riCommCritPk;
     }
@@ -492,7 +501,7 @@ public class RiCommCrit  implements java.io.Serializable, RiCommCritIntfc{
     public void setPk(long pk) {
         this.riCommCritPk = riCommCritPk;
     }
-
+ 
 }
 
 
