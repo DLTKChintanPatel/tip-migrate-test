@@ -1320,6 +1320,20 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
+    unlockNc(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('Nonconformances/Unlock', params);
+        } else {
+            return this.doPut('Nonconformances/Unlock', params);
+        }
+    }
+
+    saveAndCleanupNc(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('nc/cleanup', params);
+        }
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
