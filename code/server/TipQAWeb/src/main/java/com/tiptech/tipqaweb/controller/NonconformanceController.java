@@ -31,6 +31,7 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
@@ -52,6 +53,7 @@ import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -629,4 +631,97 @@ public class NonconformanceController {
         }
         return response;
     }    
+    
+    @RequestMapping(value = "/nc/cleanup", method = RequestMethod.PUT)
+    public BaseDTO ncCleanup(@RequestBody NonconformanceCleanupRequestDTO aRequest, HttpServletRequest request){
+        BaseDTO response = null;
+        //Do logout
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        //Save Identification action
+        try {
+            if(aRequest.getNonconformance() != null){
+                NcCreateAndUpdateRequestDTO ncSaveRequest = new NcCreateAndUpdateRequestDTO();
+                BeanUtils.copyProperties(aRequest, ncSaveRequest);   
+                nonconformanceService.createOrUpdateNc(ncSaveRequest);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+                
+        //Save discrepancy data
+        try {
+            if(aRequest.getNcLineList()!= null){
+                NclineListDTO saveDiscripanyRequest = new NclineListDTO();
+                BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
+                nonconformanceService.saveDiscrepancyForNc(saveDiscripanyRequest);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception while saving Discripancy.");
+        }
+        
+        //Save cause/corrective action data
+        try {
+            if(aRequest.getNcLineCList()!= null){
+                NclineCListDTO saveCauseCaRequest = new NclineCListDTO();
+                BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
+                nonconformanceService.saveCaCoForNc(saveCauseCaRequest);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Save Disposition action data
+        try {
+            if(aRequest.getNcLineDList() != null){
+                NclineDListDTO saveDispositionRequest = new NclineDListDTO();
+                BeanUtils.copyProperties(aRequest, saveDispositionRequest);
+                nonconformanceService.saveNclineDForNc(saveDispositionRequest);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Save Closure data
+        try {
+            if(aRequest.getNcLineClsList() != null){
+                NclineClsListDTO saveClosureRequest = new NclineClsListDTO();
+                BeanUtils.copyProperties(aRequest, saveClosureRequest);
+                nonconformanceService.saveNclinesClsForNc(saveClosureRequest);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        //Unlock the CA record
+        try {
+            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } 
+        return response;
+        
+        
+    }  
 }

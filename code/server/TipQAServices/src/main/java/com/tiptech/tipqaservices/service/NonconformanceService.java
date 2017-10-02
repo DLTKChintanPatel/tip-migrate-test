@@ -2150,8 +2150,6 @@ public class NonconformanceService {
             }
             nclineListResponse.add(nclineUpdate);
         }
-//        List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(req.getNcsn(), req.getBusinessUnit());
-//        saveNcSerialCreate(nclineListResponse, ncSerialMasterList, req.getSerialCreate(),req.getNcsn(), req.getBusinessUnit());
         response.setNcLineList(nclineListResponse);
         return response;
     }
@@ -2482,8 +2480,9 @@ public class NonconformanceService {
         nclineCObj.setCorrectMtsn(Long.valueOf(0));
         nclineCObj.setBusinessUnit(nclineObj.getBusinessUnit());
         nclineCObj.setRevision(1);
-        nclineCObj.setCaCode(nclineObj.getCauseCode());
-        //Ask Jim about cause code
+        if(!isNull(nclineObj.getCauseCode())){
+            nclineCObj.setCaCode(nclineObj.getCauseCode());
+        }
         nclineCObj.setNdate(dateUtils.getCurrentDBDate());
         nclineCObj.setLoginid(userInfo.getLoginId());
                 if(StringHelper.isNullorEmpty(nclineCObj.getPopupComplete())){

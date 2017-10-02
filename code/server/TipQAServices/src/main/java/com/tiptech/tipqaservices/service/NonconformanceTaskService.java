@@ -199,7 +199,17 @@ public class NonconformanceTaskService {
     
     private void setNextEscalationDate(NcTaskPlanDTO ncTaskPlan, NcTypeHist ncTypeHist, String businessUnit, String loginId) throws SQLException{
         if(ncTypeHist.getTaskEscNotify()!= null){
-            Date nextEscDate = nonconformanceService.addDates(dateUtils.getCurrentDBDate(), ncTypeHist.getTaskEscNotify(), businessUnit);
+            Date baseDate;
+            if(!isNull(ncTaskPlan.getDateExtended())){
+                baseDate = ncTaskPlan.getDateExtended();
+            }
+            else if(!isNull(ncTaskPlan.getDateActionDue())){
+                baseDate = ncTaskPlan.getDateActionDue();
+            }
+            else{
+                baseDate = dateUtils.getCurrentDBDate();
+            }
+            Date nextEscDate = nonconformanceService.addDates(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit);
             ncTaskPlan.setNextEscDate(nextEscDate);
             ncTaskPlan.setLastEscLoginid(loginId);
         }
@@ -295,7 +305,7 @@ public class NonconformanceTaskService {
         if(((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())) || (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit(), request.getLoginId());
             if(ncTypeHist.getSendTaskEmailAssigned().equals("T")){
-                            createNcTaskPlanEmail(ncRecord, ncTaskPlanDTO);
+                createNcTaskPlanEmail(ncRecord, ncTaskPlanDTO);
             }
         }
         //Clear escalation fields on clear of assigned to field
