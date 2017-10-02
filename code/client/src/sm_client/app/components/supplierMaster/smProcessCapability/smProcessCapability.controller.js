@@ -151,10 +151,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let request = {
             loginId : this.userData.loginId,
             businessUnit: this.userData.businessUnit,
-            // supplierNumber: this.suppliermasterSelectedRow.supplier, 
-            // siteCode: this.suppliermasterSelectedRow.siteCode, 
-            supplierNumber: '9',            
-            siteCode: 'MFG SITE1',
+            supplierNumber: this.suppliermasterSelectedRow.supplier, 
+            siteCode: this.suppliermasterSelectedRow.siteCode, 
             processCapabilities: this.smProcessCapabilityGridData
         }
         return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)
