@@ -1070,6 +1070,7 @@ PROCESS_CATEGORY_CODE = Category Code
 PROCESS_INTERNAL_SPECIFICATION = Internal Specification
 PROCESS_INTERNAL_SPECIFICATION_REV = Revision
 SELECT_PROCESS_CODES = Please select process codes
+PROCESS_CODE_NOT_FOUND = Process code does not found in database.
 
 #smAssociatedDocuments.html
 DM_NUMBER = DM Number
