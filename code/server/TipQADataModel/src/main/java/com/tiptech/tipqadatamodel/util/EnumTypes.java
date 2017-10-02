@@ -41,9 +41,19 @@ public final class EnumTypes {
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
-        SUPPLIER,
-        PART_NUMBER,
-        COMMODITY
+        SUPPLIER ("S"),
+        PART_NUMBER ("P"),
+        COMMODITY ("C");
+
+        private final String value;
+        private SUPPLIER_PERFORMANCE_BY_CALC_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_RATING_TYPE {
@@ -67,18 +77,43 @@ public final class EnumTypes {
     };
     
     public static enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
-        NONE,
-        RECEIVE,
-        QUALITY,
-        PO,
-        ACTIVITY_NC, //used for NC Activity
-        DORMANT
+        NONE ("N"),
+        RECEIVE ("R"),
+        QUALITY ("Q"),
+        PO ("P"),
+        ACTIVITY_NC ("A"), //used for NC Activity
+        DORMANT ("D");
+        
+        private final String value;
+        private SUPPLIER_PERFORMANCE_ACTIVITY_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
     }
             
     public static enum SUPPLIER_PERFORMANCE_SR_SCALE_TYPE {
         RECEIVE,
         NC,
         PO
+    };
+    
+    public static enum SUPPLIER_PERFORMANCE_BLEND_MONTH {
+        ONE (1),
+        THREE (3),
+        SIX (6),
+        TWELVE (12);
+
+        private final int value;
+        private SUPPLIER_PERFORMANCE_BLEND_MONTH(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }
     };
     
 }

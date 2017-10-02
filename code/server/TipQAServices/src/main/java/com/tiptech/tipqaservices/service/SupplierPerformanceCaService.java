@@ -70,31 +70,34 @@ public class SupplierPerformanceCaService {
             1. SR Setup parameter is setup for Late Action Points (ca_late_flw_pnts).
             2. If CA's Followup Date is past Followup Action Due Date */
         if (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0) {
-            BigDecimal lateAction = new BigDecimal(caTransactions.stream()
+            demerit.setLateAction(new BigDecimal(caTransactions.stream()
                                 .filter(d -> (!isNull(d.getCaFlwDate()) && !isNull(d.getCaFlwActionDue()) 
                                         && DateUtils.truncate(d.getCaFlwDate()).after(DateUtils.truncate(d.getCaFlwActionDue()))))
-                                .count());
-            /* Task Planning */
-            int tpLateAction = 0;
-            for (SupplierCaTransaction caTransaction : caTransactions) {
-                List<CalineCaCo> caLines = supplierPerformanceCaDAO.getCALineCaCoWithAssociatedTaskPlan(caTransaction.getCasn());
-                
-                if (!isNull(caLines) && !caLines.isEmpty()) {
-                    List<CaTaskPlan> taskPlans = supplierPerformanceCaDAO.getTaskPlans(caLines);
-                    if (!isNull(taskPlans) && !taskPlans.isEmpty()) {
-                        for (CaTaskPlan taskPlan : taskPlans) {
-                            if (!isNull(taskPlan.getDateVerified())) {
-                                if ((!isNull(taskPlan.getDateActionDue()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateActionDue())))
-                                        || (!isNull(taskPlan.getDateExtended()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateExtended())))) { 
-                                    tpLateAction++;
+                                .count()));
+            
+            if ("T".equals(srSetup.getIncludeLateTasks())) {
+                /* Task Planning */
+                int tpLateAction = 0;
+                for (SupplierCaTransaction caTransaction : caTransactions) {
+                    List<CalineCaCo> caLines = supplierPerformanceCaDAO.getCALineCaCoWithAssociatedTaskPlan(caTransaction.getCasn());
+
+                    if (!isNull(caLines) && !caLines.isEmpty()) {
+                        List<CaTaskPlan> taskPlans = supplierPerformanceCaDAO.getTaskPlans(caLines);
+                        if (!isNull(taskPlans) && !taskPlans.isEmpty()) {
+                            for (CaTaskPlan taskPlan : taskPlans) {
+                                if (!isNull(taskPlan.getDateVerified())) {
+                                    if ((!isNull(taskPlan.getDateActionDue()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateActionDue())))
+                                            || (!isNull(taskPlan.getDateExtended()) && DateUtils.truncate(taskPlan.getDateVerified()).after(DateUtils.truncate(taskPlan.getDateExtended())))) { 
+                                        tpLateAction++;
+                                    }
                                 }
                             }
                         }
                     }
                 }
+                logger.debug("TaskPlanLateAction: " + tpLateAction);
+                demerit.setTaskPlanLateAction(new BigDecimal(tpLateAction));
             }
-            logger.debug("TaskPlan.LateAction: " + tpLateAction);
-            demerit.setLateAction(lateAction.add(new BigDecimal(tpLateAction)));
         }
         
         /* Late Response-
@@ -111,6 +114,7 @@ public class SupplierPerformanceCaService {
                 
         if ((demerit.getQtyTotal().compareTo(BigDecimal.ZERO) > 0)
                 || (demerit.getLateAction().compareTo(BigDecimal.ZERO) > 0)
+                || (demerit.getTaskPlanLateAction().compareTo(BigDecimal.ZERO) > 0)
                 || (demerit.getLateResponse().compareTo(BigDecimal.ZERO) > 0)) {
             demerit.calculate(srSetup.getCaPoints(), srSetup.getCaLateFlwPnts(), srSetup.getCaLatePoints());
             caRating.setMonthsFound(1);
@@ -137,6 +141,7 @@ public class SupplierPerformanceCaService {
             /* Base CA Calc results */
             
             logger.debug("CA_LATE_ACTION: " + caDemerit.getLateAction());
+            logger.debug("CA_TASK_PLAN_LATE_ACTION: " + caDemerit.getTaskPlanLateAction());
             logger.debug("CA_LATE_RESPONSE: " + caDemerit.getLateResponse());
             logger.debug("CA_TOTAL: " + caDemerit.getQtyTotal());
             logger.debug("CA_PENALTY: " + caDemerit.getResult());
