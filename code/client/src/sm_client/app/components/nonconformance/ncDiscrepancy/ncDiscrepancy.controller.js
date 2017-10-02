@@ -1167,7 +1167,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            
+            super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'NEW'){
                     if(this.ncRecord.ncStatus == 'WA'){

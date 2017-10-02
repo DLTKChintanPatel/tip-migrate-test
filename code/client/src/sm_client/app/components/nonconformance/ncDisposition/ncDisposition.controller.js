@@ -1004,6 +1004,7 @@ class ncDispositionController extends NonconformanceController {
                 this.makeScreenReadOnly();
                 this.isFirstLoad = true;
             }
+            super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && this.ncRecord.ncStatus == 'WD'){
                     if(!this.userData.menuAccessMap.PStsDisposition349){

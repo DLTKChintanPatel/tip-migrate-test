@@ -859,6 +859,7 @@ class ncClosureController extends NonconformanceController {
                 this.setScreenViewOnly();
                 this.isFirstLoad = true;
             }
+            super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS')){
                     if(!this.userData.menuAccessMap.PStsClosure349){

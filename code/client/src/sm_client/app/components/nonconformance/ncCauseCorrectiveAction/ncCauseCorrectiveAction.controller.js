@@ -556,6 +556,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.adminDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus != 'WCA' || this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V"){
                     this.setScreenViewOnly();
