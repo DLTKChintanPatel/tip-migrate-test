@@ -1,0 +1,36 @@
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+
+/**
+ *
+ * @author jmc
+ */
+public class VendorSurveyCreateOrUpdateResponseDTO extends BaseDTO{
+    private boolean isSuccess;
+    private GVendorSurvey smRecord;
+
+    public boolean isIsSuccess() {
+        return isSuccess;
+    }
+
+    public void setIsSuccess(boolean isSuccess) {
+        this.isSuccess = isSuccess;
+    }
+
+    public GVendorSurvey getSmRecord() {
+        return smRecord;
+    }
+
+    public void setSmRecord(GVendorSurvey smRecord) {
+        this.smRecord = smRecord;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+}

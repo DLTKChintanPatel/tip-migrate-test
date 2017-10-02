@@ -25,16 +25,14 @@ public class SpRIRate {
     private BigDecimal weightLots = BigDecimal.ZERO;;
     private BigDecimal result = BigDecimal.ZERO;;
     private EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity = EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE; 
-    private Boolean defaultCalc;
 
     public SpRIRate() {
 
     }
 
-    public SpRIRate(BigDecimal weightPieces, BigDecimal weightLots, Boolean defaultCalc) {
+    public SpRIRate(BigDecimal weightPieces, BigDecimal weightLots) {
         this.weightPieces = weightPieces;
         this.weightLots = weightLots;
-        this.defaultCalc = defaultCalc;
     }
     
     public BigDecimal getWeightPieces() {
@@ -67,14 +65,6 @@ public class SpRIRate {
 
     public void setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activity) {
         this.activity = activity;
-    }
-
-    public Boolean getDefaultCalc() {
-        return defaultCalc;
-    }
-
-    public void setDefaultCalc(Boolean defaultCalc) {
-        this.defaultCalc = defaultCalc;
     }
 
     /* formula: result = (((percentPieces * weightPieces) + (percentLots * weightLots)) / 100); */

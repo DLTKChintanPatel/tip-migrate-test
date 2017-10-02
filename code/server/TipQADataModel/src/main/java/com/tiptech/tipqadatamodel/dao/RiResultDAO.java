@@ -2,8 +2,11 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiResultAudit;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +40,16 @@ public class RiResultDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+     
+    public List<RiResult> getRiResultList(String businessUnit, long risn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiResult.class);
+        cr.add(Restrictions.eq("risn", risn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<RiResult> riResultList = cr.list();
+        return riResultList;
+
     }
     
 }

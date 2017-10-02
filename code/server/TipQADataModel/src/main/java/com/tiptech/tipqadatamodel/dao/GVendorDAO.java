@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;

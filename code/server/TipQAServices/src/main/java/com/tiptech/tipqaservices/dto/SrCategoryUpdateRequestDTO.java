@@ -127,6 +127,11 @@ public class SrCategoryUpdateRequestDTO {
     private Long commentsMtsn;
     private String commentsText;
     private Long attachmentGrp;
+    
+    //Supplier Master Address Tab
+    private String dfltIntQualContactApprvlGroup;
+    private String dfltIntQualContactLoginId;
+    
 
     public boolean isUpdatePnCert() {
         return updatePnCert;
@@ -855,4 +860,20 @@ public class SrCategoryUpdateRequestDTO {
     public void setIsCommentsUpdating(boolean isCommentsUpdating) {
         this.isCommentsUpdating = isCommentsUpdating;
     }
+    
+    public String getDfltIntQualContactApprvlGroup() {
+        return this.dfltIntQualContactApprvlGroup;
+    }
+    
+    public void setDfltIntQualContactApprvlGroup(String dfltIntQualContactApprvlGroup) {
+        this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
+    }
+    public String getDfltIntQualContactLoginId() {
+        return this.dfltIntQualContactLoginId;
+    }
+    
+    public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
+        this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
+    }
+
 }

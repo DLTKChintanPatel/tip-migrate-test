@@ -59,7 +59,7 @@ public class RiRecordDAO extends BaseDAO{
          ZNextId zNextIdNonconform = null;
             zNextIdNonconform = getNext("RI_RECORD", siRecord.getBusinessUnit(), "RISN");   
             siRecord.setRisn(zNextIdNonconform.getNextId());
-            siRecord.setReceiverNum("SCR" + siRecord.getRisn());
+            siRecord.setReceiverNum("SRC" + siRecord.getRisn());
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 

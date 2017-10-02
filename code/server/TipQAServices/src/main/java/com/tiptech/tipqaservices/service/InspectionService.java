@@ -34,7 +34,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
-import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -362,8 +362,8 @@ public class InspectionService {
                 if (("S".equals(ipResult.getCritType()) || "H".equals(ipResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                     Map criteriaMap = getInitialCriteria(ipResult.getCritSn(), ipResult.getBusinessUnit(), ipResult.getCritRev());
                     isHistorical = (Boolean) criteriaMap.get("isHistorical");
-                    IpCriteriaIntfc ipCriteriaIntfc = null;
-                    ipCriteriaIntfc = (IpCriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
+                    CriteriaIntfc ipCriteriaIntfc = null;
+                    ipCriteriaIntfc = (CriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
                     if (ipCriteriaIntfc != null) {
                         if ("S".equals(ipCriteriaIntfc.getPeriodType())) {
                             if ("D".equals(ipCriteriaIntfc.getFrequencyType())) {
@@ -591,7 +591,7 @@ public class InspectionService {
     private Map getInitialCriteria(Long critSn, String businessUnit, Long critRev) {
         Map resultMap = new HashMap();
         resultMap.put("isHistorical", false);
-        IpCriteriaIntfc ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit);
+        CriteriaIntfc ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit);
         if (ipCriteriaIntfc == null) {
             ipCriteriaIntfc = inspectionDAO.getCriteria(critSn, critRev, businessUnit, true);
             if (ipCriteriaIntfc != null) {
@@ -641,7 +641,7 @@ public class InspectionService {
         
         for (IpResult ipResult : ipResultList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
-            IpCriteriaIntfc ipCriteria = null;
+            CriteriaIntfc ipCriteria = null;
             IpCommCritIntfc ipCommCrit = null;
 
             BeanUtils.copyProperties(inspectionCriteriaDTO, ipResult);
@@ -926,7 +926,7 @@ public class InspectionService {
         inspectionType = inspectionType.toUpperCase();
         inspectionResponseDTO.setIpType(inspectionType);
         
-        List<IpCriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(
+        List<CriteriaIntfc> ipCriteriaList = inspectionDAO.getSpecificCriteria(
                 inspectionListingRequestDTO.getProcessCodes(),
                 inspectionResponseDTO.getLotQty(),
                 inspectionListingRequestDTO.getBusinessUnit(),
@@ -965,7 +965,7 @@ public class InspectionService {
 
         if ((criteriaDTOList == null || criteriaDTOList.isEmpty())) {
             if ("T".equals(ipType.getUseDefIfnoCrit())) {
-                List<IpCriteriaIntfc> defaultCriteriaList = new ArrayList();
+                List<CriteriaIntfc> defaultCriteriaList = new ArrayList();
                 String businessUnitForCriteria = null;
                 if ((inspectionListingRequestDTO.getMasterBusinessUnit() == null) || (inspectionListingRequestDTO.getMasterBusinessUnit().trim().length() == 0)) {
                     businessUnitForCriteria = inspectionListingRequestDTO.getBusinessUnit();
@@ -1029,9 +1029,9 @@ public class InspectionService {
         }
     }
         
-    private List<InspectionCriteriaDTO> filterSpecificCriteria(List<IpCriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
+    private List<InspectionCriteriaDTO> filterSpecificCriteria(List<CriteriaIntfc> ipCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipCriteriaList.size());
-        for (IpCriteriaIntfc ipCriteria : ipCriteriaList) {
+        for (CriteriaIntfc ipCriteria : ipCriteriaList) {
 //            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
@@ -1081,7 +1081,7 @@ public class InspectionService {
         return inspectionCriteriaDTOList;
     }
 
-    private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, IpCriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty, String businessUnit) throws Exception {
+    private List<InspectionCriteriaDTO> loadSpecificCriteriaDTO(List<InspectionCriteriaDTO> specificCriteriaDTOList, CriteriaIntfc ipCriteria, boolean isHidden, IpType ipType, Integer lotQty, String businessUnit) throws Exception {
         InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
         BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteria);
 
@@ -1153,9 +1153,9 @@ public class InspectionService {
         return inspectionCriteriaDTOList;
     }
 
-    private List<InspectionCriteriaDTO> loadDefaultCriteria(List<IpCriteriaIntfc> ipDefaultCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
+    private List<InspectionCriteriaDTO> loadDefaultCriteria(List<CriteriaIntfc> ipDefaultCriteriaList, Integer lotQty, IpType ipType, String businessUnit) throws Exception {
         List<InspectionCriteriaDTO> inspectionCriteriaDTOList = new ArrayList(ipDefaultCriteriaList.size());
-        for (IpCriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList) {
+        for (CriteriaIntfc ipCriteriaIntfc : ipDefaultCriteriaList) {
             InspectionCriteriaDTO inspectionCriteriaDTO = new InspectionCriteriaDTO();
 
             BeanUtils.copyProperties(inspectionCriteriaDTO, ipCriteriaIntfc);
@@ -1231,7 +1231,7 @@ public class InspectionService {
     }
    
     public MemoResponseDTO getMemoText(InspectionMemoRequestDTO inspectionMemoRequestDTO) {
-        IpCriteriaIntfc ipCriteria = null;
+        CriteriaIntfc ipCriteria = null;
         IpCommCritIntfc ipCommCrit = null;
         MemoResponseDTO memoResponseDTO = null;
 

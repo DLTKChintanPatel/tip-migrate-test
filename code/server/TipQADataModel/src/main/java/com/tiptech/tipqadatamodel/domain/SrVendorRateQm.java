@@ -47,7 +47,9 @@ public class SrVendorRateQm implements java.io.Serializable {
     private BigDecimal poPercentEarly;
     private BigDecimal poPercentLate;
     private BigDecimal poDelivery;
-    
+    private BigDecimal caTaskPlanLateAction;
+
+     
     public String getRatingType() {
         return ratingType;
     }
@@ -311,6 +313,14 @@ public class SrVendorRateQm implements java.io.Serializable {
 
     public void setPoDelivery(BigDecimal poDelivery) {
         this.poDelivery = poDelivery;
+    }
+
+    public BigDecimal getCaTaskPlanLateAction() {
+        return caTaskPlanLateAction;
+    }
+
+    public void setCaTaskPlanLateAction(BigDecimal caTaskPlanLateAction) {
+        this.caTaskPlanLateAction = caTaskPlanLateAction;
     }
 
 }

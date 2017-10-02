@@ -27,7 +27,43 @@ public class SiInitiateRequestDTO {
     private String endingSn;
     private String[] serials;
     private Integer lotQty;
+    private Integer stepOrder;
+    private Integer subStepOrder;
+    private String inspectionType;
+    private String allowRiUseCriteriaStatus;
 
+    public String getAllowRiUseCriteriaStatus() {
+        return allowRiUseCriteriaStatus;
+    }
+
+    public void setAllowRiUseCriteriaStatus(String allowRiUseCriteriaStatus) {
+        this.allowRiUseCriteriaStatus = allowRiUseCriteriaStatus;
+    }
+
+    public String getInspectionType() {
+        return inspectionType;
+    }
+
+    public void setInspectionType(String inspectionType) {
+        this.inspectionType = inspectionType;
+    }
+    
+    public Integer getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Integer subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public Integer getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Integer stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+     
     public Integer getLotQty() {
         return lotQty;
     }

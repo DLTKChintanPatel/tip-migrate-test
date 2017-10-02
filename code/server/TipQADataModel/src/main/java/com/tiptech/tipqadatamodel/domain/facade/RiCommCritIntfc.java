@@ -10,4 +10,8 @@ public interface RiCommCritIntfc extends CommCritIntfc{
 
     public void setCritSn(Long critSn);
     
+    public Long getMinimumDecimalPrecision();
+    
+    public void setMinimumDecimalPrecision(Long minDecimalPrecision);
+    
 }

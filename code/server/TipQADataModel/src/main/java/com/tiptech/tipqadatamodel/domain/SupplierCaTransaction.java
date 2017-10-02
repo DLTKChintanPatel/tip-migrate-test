@@ -45,6 +45,7 @@ public class SupplierCaTransaction {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date caFlwActionDue;
+    private String caSummary; 
     private String useDateResponseReceived;
 
     
@@ -69,7 +70,8 @@ public class SupplierCaTransaction {
         this.caDateReq = (Date)queryResult[11];
         this.caFlwDate = (Date)queryResult[12];
         this.caFlwActionDue = (Date)queryResult[13];
-        this.useDateResponseReceived = (String)queryResult[14];
+        this.caSummary = (String)queryResult[14];
+        this.useDateResponseReceived = (String)queryResult[15];
     }
 
 
@@ -187,6 +189,14 @@ public class SupplierCaTransaction {
 
     public String getUseDateResponseReceived() {
         return useDateResponseReceived;
+    }
+
+    public String getCaSummary() {
+        return caSummary;
+    }
+
+    public void setCaSummary(String caSummary) {
+        this.caSummary = caSummary;
     }
 
     public void setUseDateResponseReceived(String useDateResponseReceived) {
