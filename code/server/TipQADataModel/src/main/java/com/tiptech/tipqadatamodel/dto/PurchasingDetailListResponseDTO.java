@@ -121,7 +121,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.supplierPartNumber = (String)queryResult[26];
         if (!isNull(queryResult[27])) {
             long relNum = ((BigDecimal)queryResult[27]).longValue();
-            this.revision = relNum;
+            this.releaseNumber = relNum;
         }
         if (!isNull(queryResult[28])) {
             long num = ((BigDecimal)queryResult[28]).longValue();
@@ -141,7 +141,10 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.partDescription = (String)queryResult[37];
         this.supplierName = (String)queryResult[38];
         this.hostOrganization = (String)queryResult[39];
-        this.riPoLineItemPk = (long)queryResult[40];
+        if (!isNull(queryResult[40])) {
+            long pkNum = ((BigDecimal)queryResult[40]).longValue();
+            this.riPoLineItemPk = pkNum;
+        }
     }
 
     
