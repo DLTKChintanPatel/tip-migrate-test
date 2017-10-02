@@ -54,7 +54,7 @@ class ncTaskPlanService {
     }
 
     isTaskCompleteEditable(taskPlanType, request) {
-        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') && request.ncPwadmin.allowMarkTaskComplete == 'T') {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') ){//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return true;
@@ -71,7 +71,7 @@ class ncTaskPlanService {
         }
     }
     isInspectionCompleteEditable(taskPlanType, request) {
-        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() === 'wcl') && request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
+        if ((request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() === 'wcl') ){ //&& request.ncPwadmin.allowMarkInspectionComplete == 'T'){// || request.ncStatus.toLowerCase() === 'wcl') {
             switch (taskPlanType.toLowerCase()) {
             case 't':
                 return false;
@@ -108,35 +108,17 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'taskSequence',
                 caption: lang.TASK_SEQUENCE,
-                allowEditing: self.ncPwadmin.allowTaskPlanSequence === 'T'? true:false,
                 sortOrder: 'asc'
             }, 
             {
                 alignment: 'center',
                 dataField: 'ncLetter',
                 caption: lang.NC_LETTER,
-                cssClass: (self.ncType.consolidateTaskPlan === 'T')? '':'readonly',
-                allowEditing: (self.ncType.consolidateTaskPlan === 'T')? true:false
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'assignTo',
-                caption: lang.ASSIGNED_TO,
-                allowEditing: false,
-            },
-            {            
-                alignment: 'center',
-                dataField: 'dateActionDue',
-                caption: lang.DATE_ACTION_DUE,
-                dataType: "date",
-                allowEditing: false
-            },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_ACTION_DUE,
-                dataType: "date",
-                allowEditing: false
+                cellTemplate: function (container, options) {
+                    container.addClass('tip-blue-background');
+                    container[0].innerText = options.data.ncLetter? options.data.ncLetter : "Z";
+                },
+                // cssClass: (self.ncType.consolidateTaskPlan == 'T')? '':'readonly',
             }, 
             {
                 alignment: 'center',
@@ -144,7 +126,7 @@ class ncTaskPlanService {
                 caption: lang.TASK_COMPLETE,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.taskComplete == "T")? true: false;
+                    let cellvalue = (data.taskComplete == "T" || data.taskComplete == true)? true: false;
                     return cellvalue;
                 }
             },
@@ -162,7 +144,14 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'skillLevel',
                 caption: lang.SKILL_LEVEL,
+                allowEditing: false
 
+            },
+            {            
+                alignment: 'center',
+                dataField: 'assignTo',
+                caption: lang.ASSIGNED_TO,
+                allowEditing: true,
             },
             {            
                 alignment: 'center',
@@ -173,8 +162,35 @@ class ncTaskPlanService {
             },
             {            
                 alignment: 'center',
+                dataField: 'dateInspected',
+                caption: lang.DATE_INSPECTED,
+                dataType: "date",
+                allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateActionDue',
+                caption: lang.DATE_ACTION_DUE,
+                dataType: "date",
+                allowEditing: true
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateExtended',
+                caption: lang.DATE_EXTENDED,
+                dataType: "date",
+                allowEditing: true
+            },
+            {            
+                alignment: 'center',
                 dataField: 'completedBy',
                 caption: lang.COMPLETED_BY,
+                allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'inspectedBy',
+                caption: lang.INSPECTED_BY,
                 allowEditing: false
             },
             {            

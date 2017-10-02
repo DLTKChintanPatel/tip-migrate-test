@@ -26,6 +26,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isNcViewOnly = false; 
+        this.taskPlanEnable = true;
+        this.taskPlanHide = false;
         this.ncType = this.ncIdentificationData.ncTypeObject;
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
@@ -262,6 +264,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 displayLabelID: "TASK_PLAN_REQUIRED",
                 isVisible: true,
                 isReadOnly: false,
+                ngChangeEventName: "enableDisableTaskPlanButton",
                 dataSourceName: "ncLineItem",
                 bindValue: "detailTaskPlanReq",
             },    
@@ -415,6 +418,17 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    enableDisableTaskPlanButton(){
+        this.taskPlanEnable = true;
+        if(this.ncType.activateDis == 'T'){
+            if((this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F')){
+                this.taskPlanEnable = false;
+            }else if(this.ncLineItem.detailTaskPlanReq == 'T'){
+                this.taskPlanEnable = true;
+            }
+        }     
+    }
+    
     enableDisableFields(){
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         let ncPwdAdmin = this.ncIdentificationData.ncPwadminObject
@@ -427,6 +441,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             if(ncType.activateDis == 'T'){
                 this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+                this.taskPlanHide = true;this.taskPlanHide = true;
             }
             else{
                 this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = ncType.activateTaskPlanningDis
@@ -444,6 +459,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
             this.isProcessVisible = false;
         } 
+
     }
 
     drawAsterisks() {
@@ -580,11 +596,15 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     openTaskPlanning() {
-        let params = {
-            currentLetter: this.ncLineItem.ncLetter,
-            fromState: this.$state.current.name
-        }
-        this.$state.go('app.nonconformance.nctaskplan', params);
+        this.saveData().then(data => {
+            let params = {
+                currentLetter: this.ncLineItem.ncLetter,
+                fromState: this.$state.current.name,
+                lineNumber: 1,
+    
+            }
+            this.$state.go('app.nonconformance.nctaskplan', params);
+        })
     }
 
     process(){
@@ -857,7 +877,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     "processCode":'',
                     "isPopupRevised":'F',
                     "isAttachmentRevised":'F',
-                    "detailedTaskPlanReq":this.ncType.activateDis == 'F'? this.ncType.activateTaskPlanningDis:'F',
+                    "detailTaskPlanReq":this.ncType.activateDis == 'F'? this.ncType.activateTaskPlanningDis:'F',
                     "isLetterDeleted":'F',
                     "referenceDesignator":null,
                     "investigationMtsn":0,
@@ -967,6 +987,7 @@ class ncDiscrepancyController extends NonconformanceController {
         $log.info('updateViews');
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         // this.formatDate();
+        this.enableDisableTaskPlanButton();
         this.populateCodes();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.loadMemoTextForLetter();
