@@ -30,6 +30,15 @@ public class SiInitiateRequestDTO {
     private Integer stepOrder;
     private Integer subStepOrder;
     private String inspectionType;
+    private String allowRiUseCriteriaStatus;
+
+    public String getAllowRiUseCriteriaStatus() {
+        return allowRiUseCriteriaStatus;
+    }
+
+    public void setAllowRiUseCriteriaStatus(String allowRiUseCriteriaStatus) {
+        this.allowRiUseCriteriaStatus = allowRiUseCriteriaStatus;
+    }
 
     public String getInspectionType() {
         return inspectionType;
