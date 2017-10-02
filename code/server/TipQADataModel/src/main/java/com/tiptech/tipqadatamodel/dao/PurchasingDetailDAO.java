@@ -8,7 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostPurchaseUpdates;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
-import com.tiptech.tipqadatamodel.domain.PurchasingDetailMassUpdatePo;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailShipment;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRoutingsTransTmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -442,7 +443,7 @@ public class PurchasingDetailDAO extends BaseDAO{
         return resultList;
     }
     
-    public List<PurchasingDetailClauseListResponseDTO> getClauseCodes(String businessUnit, String masterBusinessUnit){
+    public List<PurchasingDetailClauseListResponseDTO> getClauseCodes(String businessUnit, String masterBusinessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select CLAUSE_CODE, CLAUSE_DESC, CLAUSE_MTSN, ATTACHMENT_GRP, BUSINESS_UNIT, G_CLAUSE_CODE_PK ");
         sql.append("from G_CLAUSE_CODE ");
@@ -529,7 +530,7 @@ public class PurchasingDetailDAO extends BaseDAO{
         return riRecords.size() > 0;        
     }
     
-    public void massUpdatePoLineRecord(PurchasingDetailMassUpdatePo request, String loginId, String newRouteCode, 
+    public void massUpdatePoLineRecord(PurchasingDetailUpdatePo request, String loginId, String newRouteCode, 
             String newInspRequired, boolean updateInspRequired, boolean updateRouteCode) throws Exception {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -567,7 +568,7 @@ public class PurchasingDetailDAO extends BaseDAO{
         }           
     }
     
-    public void processPurchasingOutbound(PurchasingDetailMassUpdatePo request, String newInspRequired) throws IllegalAccessException, 
+    public void processPurchasingOutbound(PurchasingDetailUpdatePo request, String newInspRequired) throws IllegalAccessException, 
             InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();

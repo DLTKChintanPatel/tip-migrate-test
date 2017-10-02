@@ -9,7 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.domain.PurchasingDetailMassUpdatePo;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
@@ -111,11 +111,11 @@ public class PurchasingDetailService {
         
         String validatePoInspRequired = riSetup.getPoInspRequiredValidate();
         
-        List<PurchasingDetailMassUpdatePo> purchasingDetailRecords = request.getPurchasingDetailRecords();
+        List<PurchasingDetailUpdatePo> purchasingDetailRecords = request.getPurchasingDetailRecords();
         
         String failedRecordMessage = "";
         
-        for (PurchasingDetailMassUpdatePo poRecord : purchasingDetailRecords){
+        for (PurchasingDetailUpdatePo poRecord : purchasingDetailRecords){
             boolean updateRouteCode = !StringHelper.isNullorEmpty(request.getNewRouteCode()) &&
                     !request.getNewRouteCode().equals(poRecord.getRouteCode());
             boolean updateInspRequired = !StringHelper.isNullorEmpty(request.getNewInspRequired()) &&
