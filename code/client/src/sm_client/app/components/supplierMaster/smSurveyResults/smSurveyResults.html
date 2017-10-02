@@ -8,33 +8,6 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="panel-group margin-from-upperlower-divs" id="accordion">
-                <div class="col-sm-12 ">
-                    <div class="panel panel-default panel-border" id="panel1">
-                        <div class="panel-heading">
-                            <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vm.vari[0].QUERY_BUILDER}}</a>
-                            </h4>
-                        </div>
-                        <div id="collapseOne" class="panel-collapse collapse">
-                            <div class="panel-body">
-                                <tipgrid gridcontainer="vm.gridContainerForPartGroupList" gridconfig="vm.gridConfigForPartGroupList" results="vm.partGroupListData"></tipgrid>     
-                            </div>
-                            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
-                                <b>{{vm.vari[0].NEW_QUERY}}</b>
-                                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.newQuery()">
-                                    <span class="glyphicon glyphicon-plus"></span>
-                                </button>
-                                <br/><br/>
-                            <div class="form-group col-xs-12 col-sm-6 col-md-4 col-sm-2" ng-repeat="element in vm.quantityView">
-                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                            </div>
-                            <div style="clear: both;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
               <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
                 <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -43,19 +16,19 @@
             </div>
         </div>     
         <div class="fixed-footer-button">
-            <div class="div-display-inline"> 
+           <!--  <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.builderQuery()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].APPLY}}</button>
+            </div> -->
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="!vm.isSmViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="!vm.isSmViewOnly">{{vm.vari[0].CANCEL}}</button>
             </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CANCEL}}</button>
-            </div>
-            <div class="div-display-inline"> 
+            <!-- <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
             <div class="div-display-inline"> 
@@ -63,7 +36,7 @@
             </div>   
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-show="vm.smPwadmin.allowProcNew == 'T'" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

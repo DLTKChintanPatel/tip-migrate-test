@@ -107,6 +107,14 @@
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
                             <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()">
                         </div>
+                        <div class="equal-margin">
+                            <label ng-attr-title="{{vm.vari[0].DEFAULT_CONTACT_LOGIN}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DEFAULT_CONTACT_LOGIN}}</label>
+                            <input type="text" class="form-control" ng-readonly="false" ng-model="vm.srCategoryDefaultContactLogin" ng-change="vm.onDefaultContactLoginChange()">
+                        </div>
+                        <div class="equal-margin">
+                            <label ng-attr-title="{{vm.vari[0].DEFAULT_APPROVAL_GROUP}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DEFAULT_APPROVAL_GROUP}}</label>
+                            <input type="text" class="form-control" ng-readonly="false" ng-model="vm.srCategoryDefaultContactApprovalGroup" ng-change="vm.onDefaultContactLoginChange()">
+                        </div>
                     </div>
                 </div>
 

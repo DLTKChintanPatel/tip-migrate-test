@@ -10,7 +10,13 @@ class PurchasingDetailService {
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
+        this.sortedFilteredGpoLineList = [];
+        this.opLineIndex = 0;
         this.currentPOLine = {};
+        this.anyPurchaseOrders = false;
+        this.anyCurrentShipments = false;
+        
+        this.multipleSelection = false;
         this.resetPurchaseDataFilters();
     }
 
@@ -27,9 +33,10 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                $log.info('poLineList return data', data);
                 this.poLineList = data.data;
-                angular.element('#tabGridView').trigger('click');
+
+               // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
+                angular.element('#tabGridView').trigger('click');                    
             }
         });
     }
@@ -37,7 +44,7 @@ class PurchasingDetailService {
     getPurchaseLineData(rowData) {
         let params = this.getParamBase();
         params.poNumber = rowData.poNumber;
-        params.poLine = rowData.poLineNumber;
+        params.poLine = rowData.poLine;
         params.releaseNumber = rowData.releaseNumber;
 
         this.currentPOLine = rowData;
@@ -53,10 +60,12 @@ class PurchasingDetailService {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.currentPOLine = angular.extend(rowData, data.data);
-                $log.info('currentPOLine return data', this.currentPOLine);
-
-                if (this.currentPOLine.purchaseNotesMtsn != 0){
-                    
+                
+                if (this.currentPOLine.shipments){
+                    this.anyCurrentShipments = this.currentPOLine.shipments.length > 0;                    
+                }
+                
+                if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
                     this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
@@ -65,14 +74,34 @@ class PurchasingDetailService {
                                 this.warningMessage = this.vari[0][message];
                             }
                             angular.element('#warningMess').modal('show');
-                        } else {                   
+                        } else {   
+                            $log.info('currentPOLine poLineNotes return data', data);
+                            
                             this.currentPOLine.poLineNotes = data.text
                         }
                     });;
-
                 }
+                if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0){
+                    this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).then(data => {
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {   
+                            $log.info('currentPOLine poHeaderNotes return data', data);
+                            
+                            this.currentPOLine.poHeaderNotes = data.text
+                        }
+                    });;
+                }
+                $log.info('this.multipleSelection', this.multipleSelection);
                 
-                angular.element('#tabPOLine').trigger('click');
+                if (!this.multipleSelection){
+                    angular.element('#tabPOLine').trigger('click');
+                }
             }
         });
     }
@@ -415,7 +444,8 @@ class PurchasingDetailService {
         params.rStatus = 'A';
         params.moduleType = "RI";
         params.mtsn = mtsn;
-
+        $log.info('getSpecificRemarks', params);
+        
         return this.dataService.getMemo(params).then(result => result.data);
     }
 

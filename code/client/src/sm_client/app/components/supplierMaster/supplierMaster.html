@@ -33,16 +33,22 @@
                     {{vm.vari[0].SM_GENERAL}}
                 </a>
         </li>
-         <!--<li id="supplierSurvey" role="presentation"  ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SURVEY_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsurveyresults"
+         <li id="supplierAddress" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smaddress"
                 aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].General}}Survey Results
+                    {{vm.vari[0].SM_ADDRESS}}
                 </a>
-        </li>-->
+        </li>
+        <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsurveyresults"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_SURVEY_RESULTS}}
+                </a>
+        </li>
         <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsupplierrecovery"
                 aria-controls="tab_disposition" role="tab">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}
-                </a>
+            </a>
         </li>
         <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].PROCESS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smprocesscapability"

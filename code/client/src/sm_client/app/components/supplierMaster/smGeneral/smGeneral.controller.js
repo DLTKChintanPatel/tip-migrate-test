@@ -19,7 +19,7 @@ class SmGeneralController extends SupplierMasterController {
        // this.smGeneralData = this.domain.getDomainData();
        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
-        
+
         this.activate();
         this.populateCodes();
         this.initUISortingOptions();
@@ -147,8 +147,6 @@ class SmGeneralController extends SupplierMasterController {
         this.assignUILayoutDataSources(quantityView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
-
-
 
     defaultUiFields() {
         this.standardView = [

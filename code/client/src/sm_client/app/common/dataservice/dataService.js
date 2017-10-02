@@ -843,6 +843,14 @@ class DataService {
         };
         return this.doPut('getStandardDisp', params, true);
     }
+
+    getStandardClosureData() {
+        let params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+        };
+        return this.doPut('getStandardClosure', params, true);
+    } 
+
     //JPC 3/7/16 ID#31955
     getStandardDispMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
@@ -1358,19 +1366,24 @@ class DataService {
         return this.doPut('supplierMaster/processCodes', request);
     }
 
+
+    getSrConfigurationDetails(request){
+        return this.doPut('/sm/getSrConfigurationDetails',request);
+    }
+    
     getSupplierRecovery(params){
         return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
 
     getSupplierSubtiers(request){
-        return this.doPut('supplierMaster/getSubtierSuppliers',request);
+        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
-        return this.doPut('supplierMaster/getSupplierList',params);
+        return this.doPut('/supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
-        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }
 
     getSMList(params){
@@ -1394,6 +1407,21 @@ class DataService {
     }
     
 
+    saveSmAddress(params){
+        return this.doPut('/sm/createOrUpdateSiteDetails', params);
+    }
+
+    getSiteDetails(params){
+        return this.doPut('/supplierMaster/getSiteDetails',params);   
+    }
+
+    getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);   
+    }
+
+    saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);   
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
