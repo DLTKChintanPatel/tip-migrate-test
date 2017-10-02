@@ -94,6 +94,7 @@ public class SupplierMasterService {
     @Autowired
     GVendorSurveyDAO gVendorSurveyDAO;
     
+    @Autowired
     private SupplierRecoveryDAO supplierRecoveryDAO;
     
     @Autowired
