@@ -10,37 +10,25 @@ class ncClosureService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    // saveNcDisposition(request){
-    //     return this.dataService.saveNcDisposition(request).then(result => result.data);
-    // }
+    saveNcClosure(request){
+        return this.dataService.saveNcClosure(request).then(result => result.data);
+    }
 
     // getNcSerialMaster(request){
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
     // }
 
-    // getAllocatedBasedOnLetter(request){
-    //     return this.dataService.getAllocatedBasedOnLetter(request).then(result => result.data);
-    // }
+    getAllocatedBasedOnLetterForCls(request){
+        return this.dataService.getAllocatedBasedOnLetterForCls(request).then(result => result.data);
+    }
 
-    // saveNcDiscrepancy(request) {
-    //     return this.dataService.saveNcDiscrepancy(request).then(result => result.data);
-    // }
+    saveNcSerialClsPerLetterPerTracebility(request){
+        return this.dataService.saveNcSerialClsPerLetterPerTracebility(request).then(result => result.data);
+    }
 
-    // getDefectCodesBasedOnProcCodeForNc(request){
-    //      return this.dataService.getDefectCodesBasedOnProcCodeForNc(request).then(result => result.data);
-    // }
-
-    // getDefectCodeBasedOnDefLocationForNc(request){
-    //     return this.dataService.getDefectCodeBasedOnDefLocationForNc(request).then(result => result.data);
-    // }
-
-    // saveNcSerialCreatePerLetterPerTracebility(request){
-    //     return this.dataService.saveNcSerialCreatePerLetterPerTracebility(request).then(result => result.data);
-    // }
-
-    // deleteNcSerialCreate(request){
-    //     return this.dataService.deleteNcSerialCreate(request).then(result => result.data);
-    // }
+    deleteNcSerialCls(request){
+        return this.dataService.deleteNcSerialCls(request).then(result => result.data);
+    }
 
     // validatePartNum(request){
     //     return this.dataService.validatePartNum(request).then(result => result.data);
@@ -58,190 +46,170 @@ class ncClosureService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
-    // getSerialAssignGridColumns(lang){
-    //     let columns = [
-    //       {            
-    //             alignment: 'center',
-    //             dataField: 'quantity',
-    //             caption: lang.QUANTITY
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'serialNumber',
-    //             caption: lang.SERIAL_NUMBER
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'lotCode',
-    //             caption: lang.LOT_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'heatCode',
-    //             caption: lang.HEAT_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'dateCode',
-    //             caption: lang.DATE_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'ncTransactSn',
-    //             caption: '',
-    //             visible: false
-    //         },
-    //          {
-    //             alignment: 'center',
-    //             dataField: 'ncsn',
-    //             caption: '',
-    //             visible: false
-    //         },
-    //          {
-    //             alignment: 'center',
-    //             dataField: 'ncLetter',
-    //             caption: '',
-    //             visible: false
-    //         }
-    //     ];
-    //     return columns;
-    // }
+    getSerialAssignGridColumns(lang){
+        let columns = [
+          {            
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: '',
+                visible: false
+            }
+        ];
+        return columns;
+    }
 
-    // getTraceGridColumns(lang){
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'quantity',
-    //             caption: lang.QUANTITY
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'serialNumber',
-    //             caption: lang.SERIAL_NUMBER
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'lotCode',
-    //             caption: lang.LOT_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'heatCode',
-    //             caption: lang.HEAT_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'dateCode',
-    //             caption: lang.DATE_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'ncTransactSn',
-    //             caption: '',
-    //             visible: false
-    //         },
-    //          {
-    //             alignment: 'center',
-    //             dataField: 'ncsn',
-    //             caption: '',
-    //             visible: false
-    //         },
-    //          {
-    //             alignment: 'center',
-    //             dataField: 'ncLetter',
-    //             caption: '',
-    //             visible: false
-    //         }
+    getTraceGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: '',
+                visible: false
+            }
              
-    //     ];
-    //     return columns;
-    // }
+        ];
+        return columns;
+    }
 
-    // getAssignGridColumns(lang){
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'quantity',
-    //             caption: lang.QUANTITY
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'serialNumber',
-    //             caption: lang.SERIAL_NUMBER
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'lotCode',
-    //             caption: lang.LOT_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'heatCode',
-    //             caption: lang.HEAT_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'dateCode',
-    //             caption: lang.DATE_CODE
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'ncTransactSn',
-    //             caption: '',
-    //             visible: false
-    //         },
-    //          {
-    //             alignment: 'center',
-    //             dataField: 'ncsn',
-    //             caption: '',
-    //             visible: false
-    //         },
-    //          {
-    //             alignment: 'center',
-    //             dataField: 'ncLetter',
-    //             caption: '',
-    //             visible: false
-    //         }
-    //     ];
-    //     return columns;
-    // }
+    getAssignGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncTransactSn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: '',
+                visible: false
+            },
+             {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: '',
+                visible: false
+            }
+        ];
+        return columns;
+    }
 
-    //  getStandardDispoGridColumns(lang) {
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'factoryCode',
-    //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'shortDesc',
-    //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang.BUSINESS_UNIT
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'standardDispMtsn',
-    //             visible: false
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'attachmentGrp',
-    //             visible: false
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'standardDispMtsn',
-    //             visible: false
-    //         }
+     getStandardClosureGridColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.SHORT_DESC
+            },  
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
 
-    //     ];
-    //     return columns;
-    // }
+        ];
+        return columns;
+    }
     // getStandardText(request){
     //     return this.dataService.getStandardText(request).then(result => result.data);
     // }

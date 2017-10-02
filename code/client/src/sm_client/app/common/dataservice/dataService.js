@@ -843,6 +843,14 @@ class DataService {
         };
         return this.doPut('getStandardDisp', params, true);
     }
+
+    getStandardClosureData() {
+        let params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+        };
+        return this.doPut('getStandardClosure', params, true);
+    } 
+
     //JPC 3/7/16 ID#31955
     getStandardDispMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
@@ -1236,6 +1244,10 @@ class DataService {
         return this.doPut('nc/getNcSerialMasterFromNcSerialDisp',params);
     }
 
+    getAllocatedBasedOnLetterForCls(params){
+        return this.doPut('nc/getNcSerialMasterFromNcSerialCls',params);
+    }
+
     saveNcSerialCreatePerLetterPerTracebility(params){
         return this.doPut('nc/saveNcSerialCreate',params);
     }
@@ -1244,12 +1256,20 @@ class DataService {
         return this.doPut('nc/saveNcSerialDisp',params);
     }
 
+    saveNcSerialClsPerLetterPerTracebility(params){
+        return this.doPut('nc/saveNcSerialCls',params);
+    }
+
     deleteNcSerialCreate(params){
         return this.doPut('nc/deleteNcSerialCreate',params);
     }
 
     deleteNcSerialDisp(params){
         return this.doPut('nc/deleteNcSerialDisp',params);
+    }
+
+    deleteNcSerialCls(params){
+        return this.doPut('nc/deleteNcSerialCls',params);
     }
 
     validatePartNum(params){
@@ -1296,6 +1316,10 @@ class DataService {
         return this.doPut('nc/saveDisposition', params);
     }
 
+    saveNcClosure(params){
+        return this.doPut('nc/saveClosure', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1330,33 +1354,74 @@ class DataService {
     }
 
     //SupplierMaster
+    getProcessCapabilities(request){
+        return this.doPut('supplierMaster/supplierProcessCapability/list', request);
+    }
+
+    updateProcessCapabilities(request, hideLoadPanel){
+        return this.doPut('supplierMaster/supplierProcessCapability/update', request, hideLoadPanel);
+    }
+
+    getSrProcessCodes(request){
+        return this.doPut('supplierMaster/processCodes', request);
+    }
+
+
+    getSrConfigurationDetails(request){
+        return this.doPut('/sm/getSrConfigurationDetails',request);
+    }
+    
     getSupplierRecovery(params){
         return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
 
     getSupplierSubtiers(request){
-        return this.doPut('supplierMaster/getSubtierSuppliers',request);
+        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
-        return this.doPut('supplierMaster/getSupplierList',params);
+        return this.doPut('/supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
-        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }
-    //Supplier Master
+
     getSMList(params){
         return this.doPut('sm/list', params);
     }
-
+    
     getSMRecord(params){
         return this.doPut('sm/get', params);
+    }
+
+    getPurchasingDetailList(params){
+        return this.doPut('SupplierManagement/getPurchasingDetailList', params);
+    }
+
+    getPurchasingDetail(params){
+        return this.doPut('SupplierManagement/getPurchasingDetail', params);
     }
 
     saveSmRecord(params){
         return this.doPut('sm/createOrUpdate', params);
     }
+    
 
+    saveSmAddress(params){
+        return this.doPut('/sm/createOrUpdateSiteDetails', params);
+    }
+
+    getSiteDetails(params){
+        return this.doPut('/supplierMaster/getSiteDetails',params);   
+    }
+
+    getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);   
+    }
+
+    saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);   
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

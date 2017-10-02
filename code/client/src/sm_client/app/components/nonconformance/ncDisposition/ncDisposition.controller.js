@@ -28,6 +28,7 @@ class ncDispositionController extends NonconformanceController {
         this.isNcViewOnly = false; 
         this.isFirstLoad = false;
         this.isProcessVisible = true; 
+        this.taskPlanEnable = true;
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -146,6 +147,8 @@ class ncDispositionController extends NonconformanceController {
         this.lookUpUIElementById['dispDescription'].isReadOnly = false;
         if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T'){
             this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+        }else{
+            this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
         }
     }
 
@@ -153,6 +156,16 @@ class ncDispositionController extends NonconformanceController {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(standardView)
         this.assignUILayoutDataSources(NCDrawerView);
+    }
+
+    enableDisableTaskPlanButton(){
+        this.taskPlanEnable = true;
+        if(this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F'){
+            this.taskPlanEnable = false;
+        }else if( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'T'){
+            this.taskPlanEnable = true;
+        }
+          
     }
 
     defaultUiFields() {
@@ -298,6 +311,7 @@ class ncDispositionController extends NonconformanceController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
+                ngChangeEventName: "enableDisableTaskPlanButton",
                 bindValue: "detailTaskPlanReq",
             },    
         ];
@@ -373,8 +387,12 @@ class ncDispositionController extends NonconformanceController {
             this.isProcessVisible = false;
         }
 
+        this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
         if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T'){
             this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+        }
+        else{
+            this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
         }
     }
 
@@ -400,6 +418,17 @@ class ncDispositionController extends NonconformanceController {
             return true
         }
         return false
+    }
+
+    openTaskPlanning() {
+        $log.info('openTaskPlanning');
+        let params = {
+            currentLetter: this.ncLineItem.ncLetter,
+            fromState: this.$state.current.name,
+            recordIsViewOnly: false,
+            lineNumber: this.ncLineItem.lineNumber
+        }
+        this.$state.go('app.nonconformance.nctaskplan', params);
     }
 
     process(){
@@ -430,7 +459,7 @@ class ncDispositionController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return false;
             }          
-            if(this.ncType.allowZeroSplit == 'T' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)){
+            if(this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)){
                 this.lookUpUIElementById["lineQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": "+ this.ncData.nclinesD[i].letterAndLine;
                 angular.element('#warningMess').modal('show');
@@ -849,11 +878,13 @@ class ncDispositionController extends NonconformanceController {
     updateViews(){
         $log.info('updateViews');
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+        this.enableDisableTaskPlanButton();
         // this.formatDate();
         this.populateCodes();
         this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.loadMemoTextForLetter();
         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
+        
     }
 
     loadMemoTextForLetter(){

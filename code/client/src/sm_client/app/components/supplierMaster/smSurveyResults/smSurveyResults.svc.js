@@ -6,8 +6,8 @@ class smSurveyResultsService {
         this.dataService = dataService;
     }
 
-    saveSmSurveyResults(smIdntificationData) {
-        return this.dataService.saveSmSurveyResults(smIdntificationData).then(result => result.data);
+    saveSmSurveyResults(smData) {
+        return this.dataService.saveSurveyRecord(smData).then(result => result.data);
     }
 
     validatePO(params) {

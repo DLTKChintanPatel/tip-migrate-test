@@ -12,12 +12,19 @@ class QueryBuildController extends PurchasingDetailController{
         this.vari = this.dataService.returnLanguage();    
         
         this.purchaseData = this.queryBuildService.purchaseData;
-        $log.info('purchaseData', this.purchaseData); 
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
                           
+    }
+
+    getQueryData(){
+        this.queryBuildService.getPurchaseData(); 
+    }
+
+    clearFields(){
+        this.queryBuildService.resetPurchaseDataFilters();
     }
 
     getParamBase(){
