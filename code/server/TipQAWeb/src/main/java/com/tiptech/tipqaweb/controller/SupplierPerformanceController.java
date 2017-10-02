@@ -66,8 +66,8 @@ public class SupplierPerformanceController {
         SupplierNameResponseDTO response;
         try {
             response = supplierPerformanceService.validateSupplier(req);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Name");
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            response.setMessage("Supplier Name");
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

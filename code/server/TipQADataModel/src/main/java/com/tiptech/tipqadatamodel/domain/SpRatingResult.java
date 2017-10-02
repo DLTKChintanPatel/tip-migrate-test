@@ -21,8 +21,8 @@ public class SpRatingResult {
     private BaseVendorRate baseVendorRate;
     private SrVendorRateActivity srVendorRateActivity;
     private SrVendorRateQm srVendorRateQm;
-    private SrSetup srSetup;
-
+    private SpSettings spSettings;
+    
     private SpRIDelivery riDelivery;
     private SpRIQuality riQuality;
     private SpPoDelivery poDelivery;
@@ -44,6 +44,7 @@ public class SpRatingResult {
         this.baseVendorRate = new BaseVendorRate();
         this.srVendorRateActivity = new SrVendorRateActivity();
         this.srVendorRateQm = new SrVendorRateQm();
+        this.spSettings = new SpSettings();
         this.riDelivery = new SpRIDelivery();
         this.riQuality = new SpRIQuality();
         this.poDelivery = new SpPoDelivery();
@@ -85,18 +86,14 @@ public class SpRatingResult {
         this.srVendorRateQm = srVendorRateQm;
     }
 
-    public static Logger getLogger() {
-        return logger;
+    public SpSettings getSpSettings() {
+        return spSettings;
     }
 
-    public SrSetup getSrSetup() {
-        return srSetup;
+    public void setSpSettings(SpSettings spSettings) {
+        this.spSettings = spSettings;
     }
 
-    public void setSrSetup(SrSetup srSetup) {
-        this.srSetup = srSetup;
-    }
-    
     public SpRIDelivery getRiDelivery() {
         return riDelivery;
     }

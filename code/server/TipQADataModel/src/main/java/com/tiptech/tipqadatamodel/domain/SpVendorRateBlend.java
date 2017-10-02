@@ -67,21 +67,22 @@ public class SpVendorRateBlend {
         this.baseVendorRate.setRiDelivery((BigDecimal)queryResult[24]);
         this.baseVendorRate.setRiQuality((BigDecimal)queryResult[25]);
         this.baseVendorRate.setCaLateAction((BigDecimal)queryResult[26]);
-        this.baseVendorRate.setCaLateResponse((BigDecimal)queryResult[27]);
-        this.baseVendorRate.setCaPenalty((BigDecimal)queryResult[28]);
-        this.baseVendorRate.setCaTotal((BigDecimal)queryResult[29]);
-        this.baseVendorRate.setCaRate((BigDecimal)queryResult[30]);
-        this.srVendorRateQm.setTotalDefectQty((BigDecimal)queryResult[31]);
-        this.srVendorRateQm.setTotalOpportunityCount((BigDecimal)queryResult[32]);
-        this.srVendorRateQm.setTotalReceivingQty((BigDecimal)queryResult[33]);
-        this.srVendorRateQm.setNcOverallPieces((BigDecimal)queryResult[34]);
-        this.srVendorRateQm.setNcOverallLots((BigDecimal)queryResult[35]);
-        this.srVendorRateQm.setNcOverallFinal((BigDecimal)queryResult[36]);
-        this.srVendorRateQm.setPoQtyOrdered((BigDecimal)queryResult[37]);
-        this.srVendorRateQm.setPoQtyReceived((BigDecimal)queryResult[38]);
-        this.srVendorRateQm.setPoQtyEarly((BigDecimal)queryResult[39]);
-        this.srVendorRateQm.setPoQtyLate((BigDecimal)queryResult[40]);
-        this.srVendorRateQm.setQmiOverall((BigDecimal)queryResult[41]);
+        this.srVendorRateQm.setCaTaskPlanLateAction((BigDecimal)queryResult[27]);
+        this.baseVendorRate.setCaLateResponse((BigDecimal)queryResult[28]);
+        this.baseVendorRate.setCaPenalty((BigDecimal)queryResult[29]);
+        this.baseVendorRate.setCaTotal((BigDecimal)queryResult[30]);
+        this.baseVendorRate.setCaRate((BigDecimal)queryResult[31]);
+        this.srVendorRateQm.setTotalDefectQty((BigDecimal)queryResult[32]);
+        this.srVendorRateQm.setTotalOpportunityCount((BigDecimal)queryResult[33]);
+        this.srVendorRateQm.setTotalReceivingQty((BigDecimal)queryResult[34]);
+        this.srVendorRateQm.setNcOverallPieces((BigDecimal)queryResult[35]);
+        this.srVendorRateQm.setNcOverallLots((BigDecimal)queryResult[36]);
+        this.srVendorRateQm.setNcOverallFinal((BigDecimal)queryResult[37]);
+        this.srVendorRateQm.setPoQtyOrdered((BigDecimal)queryResult[38]);
+        this.srVendorRateQm.setPoQtyReceived((BigDecimal)queryResult[39]);
+        this.srVendorRateQm.setPoQtyEarly((BigDecimal)queryResult[40]);
+        this.srVendorRateQm.setPoQtyLate((BigDecimal)queryResult[41]);
+        this.srVendorRateQm.setQmiOverall((BigDecimal)queryResult[42]);
         
     }
 

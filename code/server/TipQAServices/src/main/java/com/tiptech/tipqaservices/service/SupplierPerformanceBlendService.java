@@ -132,6 +132,7 @@ public class SupplierPerformanceBlendService {
         //CA
         SpCaDemerit demerit = blendRate.getCaRate().getDemerit();
         demerit.setLateAction(demerit.getLateAction().add(baseVendorRate.getCaLateAction()));
+        demerit.setTaskPlanLateAction(demerit.getTaskPlanLateAction().add(qmVendorRate.getCaTaskPlanLateAction()));
         demerit.setLateResponse(demerit.getLateResponse().add(baseVendorRate.getCaLateResponse()));
         demerit.setTotalQty(demerit.getQtyTotal().add(baseVendorRate.getCaTotal()));
 
@@ -386,15 +387,15 @@ public class SupplierPerformanceBlendService {
             BeanUtils.copyProperties(resultQualitative, blendQualitative);
         }
 
-        /* This is to avoid double counting the current month which we already 
-            included above. */
         if (!supplierBlendRecords.isEmpty() && (blendMonth.getValue() > EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.getValue())) {
             SpVendorRateBlend vendorBlend = supplierBlendRecords.get(0);
+            /* This is to avoid double counting the current month which we already included above. */
             if ((ratingMonthsFound == 1) && !isNull(vendorBlend)
                     && (vendorBlend.getBaseVendorRate().getRMnt() == spSupplierRatingResult.getBaseVendorRate().getRMnt())
                     && (vendorBlend.getBaseVendorRate().getRYr() == spSupplierRatingResult.getBaseVendorRate().getRYr())) {
                 vendorBlend = (supplierBlendRecords.size() > 1) ? supplierBlendRecords.get(1): null;
             }
+            /* Now do the rest of the months */
             if (!isNull(vendorBlend)) {
                 for (int i = 2; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
                     vendorBlend = supplierBlendRecords.get(i);

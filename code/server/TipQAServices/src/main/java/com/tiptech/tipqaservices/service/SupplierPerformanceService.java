@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.SpNcRate;
 import com.tiptech.tipqadatamodel.domain.SpQualitative;
 import com.tiptech.tipqadatamodel.domain.SpPoDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
+import com.tiptech.tipqadatamodel.domain.SpSettings;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
 import com.tiptech.tipqadatamodel.domain.SpVendorRateBlend;
@@ -69,6 +70,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 
 /**
  *
@@ -195,7 +197,7 @@ public class SupplierPerformanceService {
     public SupplierPerformanceResponseDTO calculateSupplierRating(SupplierPerformanceRequestDTO request) throws Exception {
         
         SupplierPerformanceResponseDTO spResponse = new SupplierPerformanceResponseDTO();
-//        /* Note: We can send the rating result for only one vendor to the UI */
+        /* Note: We can send the rating result for only one vendor to the UI */
         SpRatingResult spSupplierRatingResult = new SpRatingResult();
         List<SupplierRIDelivery> riDeliveries = null;
         List<SupplierRIQuality> riQualities = null;
@@ -244,11 +246,6 @@ public class SupplierPerformanceService {
                     if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
                         supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
                     }
-                    
-//                    executeRatingModules(spSupplierSearch.getCalcType(), request, srSetup, 
-//                            spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList,
-//                            startDateOfMonth, endDateOfMonth, firstResultPopulated, spResponse);
-//                    firstResultPopulated = true;
                     
                     riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
                             spSupplierSearch.getCalcType(), request, srSetup, spSupplierRatingResult, 
@@ -314,6 +311,8 @@ public class SupplierPerformanceService {
                                 supplierPerformanceBlendService.executeBlendRating(spSupplierSearch.getCalcType(), 
                                         request, srSetup, spSupplierRatingResult, true, supplierSite.getSiteCode());
                                 
+                                carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
+                                
                                 populateVendorRate(spSupplierSearch, request, spSiteRatingResult, srSetup, supplierSite.getSiteCode());
                             }    
                         }
@@ -322,26 +321,19 @@ public class SupplierPerformanceService {
                 else {  /* If rating already exists, bypass recalculation and return back the existing results to the client 
                            We don't need to do this in cron */
                     if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.UI.equals(request.getProcessType()) && !firstResultPopulated) {
-                        SrVendorRateActivity srVendorRateActivity;
-                        SrVendorRateQm srVendorRateQm;
-
                         spSupplierRatingResult.setBaseVendorRate(baseVendorRate);
 
-                        srVendorRateActivity = supplierPerformanceDAO.getSupplierRatingActivity(baseVendorRate, spSupplierSearch);
+                        SrVendorRateActivity srVendorRateActivity = supplierPerformanceDAO.getSupplierRatingActivity(baseVendorRate, spSupplierSearch);
                         spSupplierRatingResult.setSrVendorRateActivity(srVendorRateActivity);
 
-                        srVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm(baseVendorRate, spSupplierSearch);
+                        SrVendorRateQm srVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm(baseVendorRate, spSupplierSearch);
                         spSupplierRatingResult.setSrVendorRateQm(srVendorRateQm);
 
-//                        executeRatingModules(spSupplierSearch.getCalcType(), request, srSetup, 
-//                                spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList,
-//                                startDateOfMonth, endDateOfMonth, firstResultPopulated, spResponse);
-//                        firstResultPopulated = true;
-                    
                         riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
                                 spSupplierSearch.getCalcType(), request, srSetup, spSupplierRatingResult, 
                                 srDeliveries, childBusinessUnitList, businessUnitMBUList,
                                 startDateOfMonth, endDateOfMonth);
+
                         riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
                                 spSupplierSearch.getCalcType(), request, srSetup, spSupplierRatingResult, 
                                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
@@ -360,8 +352,11 @@ public class SupplierPerformanceService {
 
                         qualitativeRecords = supplierPerformanceQicService.executeQicRating(request, spSupplierRatingResult);
 
+                        carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
+                        
                         blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch.getCalcType(), 
                                 request, srSetup, spSupplierRatingResult, false, "");
+                        
                     }
                 }
 
@@ -372,7 +367,7 @@ public class SupplierPerformanceService {
                         && !isNull(spSupplierRatingResult.getBaseVendorRate())
                         && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
                     spResponse.setSpRatingResult(spSupplierRatingResult);
-                    spSupplierRatingResult.setSrSetup(srSetup);
+                    populateSupplierPerformanceSettings(spSupplierRatingResult, srSetup);
                     spResponse.setRiDeliveries(riDeliveries);
                     spResponse.setRiQualities(riQualities);
                     spResponse.setPoDeliveries(poDeliveries);
@@ -392,7 +387,7 @@ public class SupplierPerformanceService {
             SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult,
             SrSetup srSetup, String siteCode) throws Exception {
 
-        carryOverPriorMonthRating(spSupplierSearch, request, spRatingResult, siteCode);
+        //carryOverPriorMonthRating(spSupplierSearch, request, spRatingResult, siteCode);
         
         long rateFk = saveVendorRate(spSupplierSearch, request, spRatingResult, srSetup, siteCode);
         
@@ -515,6 +510,7 @@ public class SupplierPerformanceService {
             /* CA Rate Info */
             if (!isNull(caRating)) {
                 baseVendorRate.setCaLateAction(caRating.getDemerit().getLateAction());
+                spRatingResult.getSrVendorRateQm().setCaTaskPlanLateAction(caRating.getDemerit().getTaskPlanLateAction());
                 baseVendorRate.setCaLateResponse(caRating.getDemerit().getLateResponse());
                 baseVendorRate.setCaTotal(caRating.getDemerit().getQtyTotal());
                 baseVendorRate.setCaPenalty(caRating.getDemerit().getResult());
@@ -691,34 +687,39 @@ public class SupplierPerformanceService {
      * Set the days early or late; (+) is days late (-) is days early.
      * MUST be positive for days late and negative for days early. 
      * @param delivery
-     * @param srSetup
      * @param srBaseScales
      * @param dateDeadline
      * @param dateTarget
+     * @param businessUnit
+     * @param srCategory
+     * @param rateMethod
+     * @param earlyShipDays
+     * @param lateShipDays
      * @return scaleFactor
      */    
-    public BigDecimal getEarlyLateDays(BaseDelivery delivery, SrSetup srSetup,
-            List<SrBaseScale> srBaseScales, Date dateDeadline, Date dateTarget) {
+    public BigDecimal getEarlyLateDays(BaseDelivery delivery, List<SrBaseScale> srBaseScales, 
+            Date dateDeadline, Date dateTarget, String businessUnit, String srCategory,
+            String rateMethod, Long earlyShipDays, Long lateShipDays) {
         
-        long daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateTarget, srSetup.getBusinessUnit());
+        long daysDiff = gWorkDaysDAO.getNoOfWorkDays(dateDeadline, dateTarget, businessUnit);
         //long daysDiff = DateUtils.differenceInDays(dateDeadline, dateRec);
-        long deviation = 0L;
+        long deviation;
 
         // if daysDiff = 0 then no late or early
         delivery.setDaysEarly(BigDecimal.ZERO);
         delivery.setDaysLate(BigDecimal.ZERO);
         BigDecimal scaleFactor = BigDecimal.ONE;
         if (daysDiff > 0) {  //late
-            deviation = daysDiff - srSetup.getLateShipDays();
+            deviation = daysDiff - lateShipDays;
             if (deviation > 0) {
                 delivery.setDaysLate(new BigDecimal(deviation));
             }
-            if (srSetup.getWinOrScaleDel().equalsIgnoreCase("scale")) {
+            if (rateMethod.equalsIgnoreCase("scale")) {
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->
-                                        (scale.getSrCategory().equals(srSetup.getSrCategory())) 
+                                        (scale.getSrCategory().equals(srCategory)) 
                                           && (scale.getDaysEarlyLate() > 0)
                                           && (scale.getDaysEarlyLate() <= daysDiff)
-                                          && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
+                                          && (scale.getBusinessUnit().equals(businessUnit)))
                                        .sorted(Comparator.comparing(SrBaseScale::getDaysEarlyLate).reversed())
                                        .findFirst()//.get();
                                        .orElse(null);
@@ -728,16 +729,16 @@ public class SupplierPerformanceService {
             }
         }
         else if (daysDiff < 0) {  //early
-            deviation = daysDiff + srSetup.getEarlyShipDays();
+            deviation = daysDiff + earlyShipDays;
             if (deviation < 0) {
                 delivery.setDaysEarly(new BigDecimal(deviation));
             }
-            if (srSetup.getWinOrScaleDel().equalsIgnoreCase("scale")) {
+            if (rateMethod.equalsIgnoreCase("scale")) {
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->
-                                        (scale.getSrCategory().equals(srSetup.getSrCategory())) 
+                                        (scale.getSrCategory().equals(srCategory)) 
                                           && (scale.getDaysEarlyLate() < 0)
                                           && (scale.getDaysEarlyLate() >= daysDiff)
-                                          && (scale.getBusinessUnit().equals(srSetup.getBusinessUnit())))
+                                          && (scale.getBusinessUnit().equals(businessUnit)))
                                        .sorted(Comparator.comparing(SrBaseScale::getDaysEarlyLate).reversed())
                                        .findFirst()//.get();
                                        .orElse(null);
@@ -753,7 +754,7 @@ public class SupplierPerformanceService {
             SupplierPerformanceRequestDTO request, SrSetup srSetup, Boolean bySiteCode, 
             EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {
         
-        Boolean result = false;
+        Boolean result;
         
         String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
         long dormantInactiveMonths = srSetup.getDormantInactiveMonths();
@@ -819,69 +820,52 @@ public class SupplierPerformanceService {
         return response;
     }
     
-//Tried to refactor the code in calculateSupplierRating. Becasue site level ratings 
-//    need the results from each module, couldn't do it.
-//    
-//    private void executeRatingModules(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-//            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
-//            List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-//            Date startDateOfMonth, Date endDateOfMonth, boolean firstResultPopulated,
-//            SupplierPerformanceResponseDTO spResponse) throws Exception {
-//
-//        List<SupplierRIDelivery> riDeliveries = null;
-//        List<SupplierRIQuality> riQualities = null;
-//        List<SupplierPODelivery> poDeliveries = null;
-//        List<SupplierCaTransaction> caTransactions = null;
-//        List<SupplierNCLineRecords> nonconformances = null;
-//        List<SrVendorRateQic> qualitativeRecords = null;
-//        List<SrVendorRateBlend> blendRates = null;
-//
-//        List<SrDelivery> srDeliveries = new ArrayList<>();
-//        riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
-//                calcType, request, srSetup, spSupplierRatingResult, 
-//                srDeliveries, childBusinessUnitList, businessUnitMBUList,
-//                startDateOfMonth, endDateOfMonth);
-//
-//        riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
-//                calcType, request, srSetup, spSupplierRatingResult, 
-//                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-//
-//        poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
-//                calcType, request, srSetup, spSupplierRatingResult, 
-//                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-//
-//        caTransactions = supplierPerformanceCaService.executeCaRating(
-//                calcType, request, srSetup, spSupplierRatingResult, 
-//                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-//
-//        nonconformances = supplierPerformanceNonconformanceService.executeNcRating(
-//                calcType, request, srSetup, spSupplierRatingResult, 
-//                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-//
-//        qualitativeRecords = supplierPerformanceQicService.executeQicRating(
-//                request, spSupplierRatingResult);
-//
-//        blendRates = supplierPerformanceBlendService.executeBlendRating(calcType, 
-//                request, srSetup, spSupplierRatingResult, false, "");
-//        
-//        /* Return only the first rating result (Only Vendor level, no Site level) back to the client */
-//        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.UI.equals(request.getProcessType())
-//                && !firstResultPopulated 
-//                && !isNull(spSupplierRatingResult) 
-//                && !isNull(spSupplierRatingResult.getBaseVendorRate())
-//                && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
-//            spSupplierRatingResult.setSrSetup(srSetup);
-//            spResponse.setSpRatingResult(spSupplierRatingResult);
-//            spResponse.setRiDeliveries(riDeliveries);
-//            spResponse.setRiQualities(riQualities);
-//            spResponse.setPoDeliveries(poDeliveries);
-//            spResponse.setCaTransactions(caTransactions);
-//            spResponse.setNcLineRecords(nonconformances);
-//            spResponse.setSupplierQualitativeRecords(qualitativeRecords);
-//            spResponse.setBlendRates(blendRates);
-//        }
-//        
-//    }
-    
+    private void populateSupplierPerformanceSettings(SpRatingResult spRatingResult, SrSetup srSetup) {
+        
+        SpSettings spSettings = spRatingResult.getSpSettings();
+        
+        spSettings.setSrSetupPk(srSetup.getSrSetupPk());
+        spSettings.setBusinessUnit(srSetup.getBusinessUnit());
+        spSettings.setSrCategory(srSetup.getSrCategory());
+        spSettings.setSrCategoryDesc(srSetup.getSrCategoryDesc());
+        spSettings.setRStatus(srSetup.getRStatus());
+        spSettings.setSrCategoryRev(srSetup.getSrCategoryRev());
+        
+        //RI Delivery
+        spSettings.setEarlyShipDays(srSetup.getEarlyShipDays());
+        spSettings.setLateShipDays(srSetup.getLateShipDays());
+        spSettings.setUseRecDateScheduled(srSetup.getUseRecDateScheduled());
+        spSettings.setUseRecDatePromised(srSetup.getUseRecDatePromised());
+        spSettings.setUseRecDateMRP(srSetup.getUseRecDateMRP());
+        spSettings.setWinOrScaleDel(srSetup.getWinOrScaleDel());
+        spSettings.setSrRiScales(srSetupDao.getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE.RECEIVE,
+            srSetup.getSrCategory(), srSetup.getBusinessUnit()));
+        
+        //RI Quality
+        spSettings.setQualUsesDateRec(srSetup.getQualUsesDateRec());
+
+        //RI Quality
+        spSettings.setPoEarlyShipDays(srSetup.getPoEarlyShipDays());
+        spSettings.setPoLateShipDays(srSetup.getPoLateShipDays());
+        spSettings.setUsePoDateScheduled(srSetup.getUsePoDateScheduled());
+        spSettings.setUsePoDatePromised(srSetup.getUsePoDatePromised());
+        spSettings.setUsePoDateMRP(srSetup.getUsePoDateMRP());
+        spSettings.setPoRateMethod(srSetup.getPoRateMethod());
+        spSettings.setSrPoScales(srSetupDao.getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE.PO,
+            srSetup.getSrCategory(), srSetup.getBusinessUnit()));
+        
+        //CA
+        spSettings.setCaPoints(srSetup.getCaPoints());
+        spSettings.setCaLateFlwPnts(srSetup.getCaLateFlwPnts());
+        spSettings.setCaIncludeLateTasks(srSetup.getIncludeLateTasks());
+        spSettings.setCaLatePoints(srSetup.getCaLatePoints());
+        spSettings.setCaAllowNegative(srSetup.getCaAllowNegative());
+        
+        //NC
+        spSettings.setNcWeightLots(srSetup.getNcWeightLots());
+        spSettings.setNcWeightPieces(srSetup.getNcWeightPieces());
+        spSettings.setSrNcScales(srSetupDao.getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE.NC,
+            srSetup.getSrCategory(), srSetup.getBusinessUnit()));
+    }
     
 }

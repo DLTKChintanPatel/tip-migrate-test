@@ -334,8 +334,10 @@ public class SupplierPerformancePoService {
                     For prior outstanding period, use last day of the current reporting period
                 */
                 Date dateTarget = ("C".equals(po.getPoPeriod()) ? po.getDateRec() : endDateOfMonth);
-                BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(
-                        poDelivery, srSetup, srBaseScales, dateDeadline, dateTarget);
+                BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(poDelivery, 
+                        srBaseScales, dateDeadline, dateTarget, srSetup.getBusinessUnit(), 
+                            srSetup.getSrCategory(), srSetup.getPoRateMethod(), srSetup.getPoEarlyShipDays(), 
+                            srSetup.getPoLateShipDays());
 
                 /* if daysEarlyLate = 0 then no late or early */
                 if (poDelivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
@@ -449,7 +451,7 @@ public class SupplierPerformancePoService {
                 calculatePODeliveryResult(srSetup, poSiteDeliveryRating, poSiteDeliveries);
 
                 if (poSiteDeliveries.size() > 0) {
-                    poSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
+                    poSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO);
                 }
                 else if (supplierPerformanceService.isSupplierActivityDormant(
                         calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO)) {

@@ -44,9 +44,6 @@ public class SupplierPerformanceRIQualityService {
     @Autowired
     private SupplierPerformanceRIQualityDAO supplierPerformanceRIQualityDAO;
     
-    @Autowired
-    private SupplierPerformanceReceivingService supplierPerformanceReceivingService;
-    
     public List<SupplierRIQuality> getSupplierRIQualityRecords(SupplierPerformanceRequestDTO request, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {

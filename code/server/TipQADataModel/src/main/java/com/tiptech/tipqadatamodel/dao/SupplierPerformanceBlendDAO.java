@@ -106,6 +106,7 @@ public class SupplierPerformanceBlendDAO {
         sql.append(" VR.RI_DELIVERY, ");
         sql.append(" VR.RI_QUALITY, ");
         sql.append(" VR.CA_LATE_ACTION, ");
+        sql.append(" VRM.CA_TASK_PLAN_LATE_ACTION, ");
         sql.append(" VR.CA_LATE_RESPONSE, ");
         sql.append(" VR.CA_PENALTY, ");
         sql.append(" VR.CA_TOTAL, ");

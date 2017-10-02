@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.dao.SrDeliveryDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReceivingDAO;
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.SpDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
@@ -23,9 +22,18 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TY
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.Collector;
+import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -66,27 +74,93 @@ public class SupplierPerformanceReceivingService {
         return resultList;
     }
     
-    
+    private static final class Summary {
+        private BigDecimal piecesQtyEarlySum;
+        private BigDecimal piecesQtyLateSum;
+        private BigDecimal lotsQtyEarlySum;
+        private BigDecimal lotsQtyLateSum;
+
+        public Summary() {
+            this.piecesQtyEarlySum = BigDecimal.ZERO;
+            this.piecesQtyLateSum = BigDecimal.ZERO;
+            this.lotsQtyEarlySum = BigDecimal.ZERO;
+            this.lotsQtyLateSum = BigDecimal.ZERO;
+        }
+
+        @Override
+        public String toString() {
+            return "Summary {" +
+                    "piecesQtyEarlySum = " + piecesQtyEarlySum +
+                    ", piecesQtyLateSum = " + piecesQtyLateSum +
+                    ", lotsQtyEarlySum = " + lotsQtyEarlySum +
+                    ", lotsQtyLateSum = " + lotsQtyLateSum +
+                    '}';
+        }
+    }
+            
+    private static class SummaryCollector implements Collector<SrDelivery, Summary, Summary> {
+        @Override
+        public Supplier<Summary> supplier() {
+            return Summary::new;
+        }
+
+        @Override
+        public BiConsumer<Summary, SrDelivery> accumulator() {
+            return (summary, srDelivery) -> {
+                summary.piecesQtyEarlySum = summary.piecesQtyEarlySum.add(srDelivery.getQtyEarly());
+                summary.piecesQtyLateSum = summary.piecesQtyLateSum.add(srDelivery.getQtyLate());
+                summary.lotsQtyEarlySum = summary.lotsQtyEarlySum.add(srDelivery.getLotEarly());
+                summary.lotsQtyLateSum = summary.lotsQtyLateSum.add(srDelivery.getLotLate());
+            };
+        }
+
+        @Override
+        public BinaryOperator<Summary> combiner() {
+            return (summary, summary1) -> {
+                summary.piecesQtyEarlySum = summary.piecesQtyEarlySum.add(summary1.piecesQtyEarlySum);
+                summary.piecesQtyLateSum = summary.piecesQtyLateSum.add(summary1.piecesQtyLateSum);
+                summary.lotsQtyEarlySum = summary.lotsQtyEarlySum.add(summary1.lotsQtyEarlySum);
+                summary.lotsQtyLateSum = summary.lotsQtyLateSum.add(summary1.lotsQtyLateSum);
+                return summary;
+            };
+        }
+
+        @Override
+        public Function<Summary, Summary> finisher() {
+            return Function.identity();
+        }
+
+        @Override
+        public Set<Collector.Characteristics> characteristics() {
+            return EnumSet.of(IDENTITY_FINISH);
+        }
+    }      
+
     private void calculateRIDeliveryResult(SrSetup srSetup, SpRIDelivery riDeliveryRating, 
             List<SrDelivery> srDeliveryList, List<SupplierRIDelivery> riDeliveryList) {
         
         SpDelivery deliveryPieces = riDeliveryRating.getDeliveryPieces();
         SpDelivery deliveryLots = riDeliveryRating.getDeliveryLots();
 
+        final Collector<SrDelivery, Summary, Summary> collector = new SummaryCollector();
+        final Map<Integer, Summary> groupSummary = srDeliveryList.stream()
+                .collect(Collectors.groupingBy((srDel) -> -1, collector));
+        
+        groupSummary.entrySet().stream().forEach(logger::debug);
+        
+        Summary summary = (Summary)groupSummary.get(-1);
+        
+        
         //Pieces Qty Total = Sum of srLotQty in riDeliveryList (List<SupplierRIDelivery>)
         deliveryPieces.setQtyTotal(riDeliveryList.stream()
                                     .map(SupplierRIDelivery::getSrLotQty)
                                     .reduce(BigDecimal.ZERO, BigDecimal::add));
         
         //Pieces Qty Early = Sum of qtyEarly in srDeliveryList (List<SrDelivery>)
-        deliveryPieces.setQtyEarly(srDeliveryList.stream()
-                                    .map(SrDelivery::getQtyEarly)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryPieces.setQtyEarly(summary.piecesQtyEarlySum);
 
         //Pieces Qty Late = Sum of qtyLate in srDeliveryList (List<SrDelivery>)
-        deliveryPieces.setQtyLate(srDeliveryList.stream()
-                                    .map(SrDelivery::getQtyLate)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryPieces.setQtyLate(summary.piecesQtyLateSum);
 
         deliveryPieces.calculateEarly();
         deliveryPieces.calculateLate();
@@ -96,14 +170,10 @@ public class SupplierPerformanceReceivingService {
         deliveryLots.setQtyTotal(new BigDecimal(riDeliveryList.stream().count()));
         
         //Lots Qty Early = Sum of lotEarly in srDeliveryList (List<SrDelivery>)
-        deliveryLots.setQtyEarly(srDeliveryList.stream()
-                                    .map(SrDelivery::getLotEarly)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryLots.setQtyEarly(summary.lotsQtyEarlySum);
         
         //Lots Qty Late = Sum of lotLate in srDeliveryList (List<SrDelivery>)
-        deliveryLots.setQtyLate(srDeliveryList.stream()
-                                    .map(SrDelivery::getLotLate)
-                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+        deliveryLots.setQtyLate(summary.lotsQtyLateSum);
         
         deliveryLots.calculateEarly();
         deliveryLots.calculateLate();
@@ -168,8 +238,10 @@ public class SupplierPerformanceReceivingService {
                 }
 
                 if ((dto.getDateRec().compareTo(startDateOfMonth) >= 0) && (dto.getDateRec().before(endDateOfMonth))) {
-                    BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(
-                            delivery, srSetup, srBaseScales, dateDeadline, dto.getDateRec());
+                    BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(delivery,
+                            srBaseScales, dateDeadline, dto.getDateRec(), srSetup.getBusinessUnit(), 
+                            srSetup.getSrCategory(), srSetup.getWinOrScaleDel(), srSetup.getEarlyShipDays(), 
+                            srSetup.getLateShipDays());
                     
                     delivery.setRatingFactor(scaleFactor);
 
