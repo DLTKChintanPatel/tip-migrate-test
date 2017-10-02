@@ -94,6 +94,7 @@ public class SupplierMasterService {
     @Autowired
     GVendorSurveyDAO gVendorSurveyDAO;
     
+    @Autowired
     private SupplierRecoveryDAO supplierRecoveryDAO;
     
     @Autowired
@@ -405,9 +406,18 @@ public class SupplierMasterService {
             
             this.updateProcessCapabilityMemoText(supplierCapability);
             if(isNew){
-                canSave = true;
                 srPCode = new SrPCodes();
                 BeanUtils.copyProperties(supplierCapability, srPCode);
+                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
+                for (int i = 0; i < processCodes.size(); i++) {
+                    if (processCodes.get(i).getProcessCode().equalsIgnoreCase(supplierCapability.getProcessCode())) {
+                        canSave = true;
+                    }
+                }
+                if(!canSave){
+                    response.setMessage("PROCESS_CODE_NOT_FOUND");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
             }else{
                 ProcessCapabilityDTO srPCodeDtoOriginal = capabilitiesFromDb.get(supplierCapability.getListIndex());
                 SrPCodes originalSrPCode = new SrPCodes();
