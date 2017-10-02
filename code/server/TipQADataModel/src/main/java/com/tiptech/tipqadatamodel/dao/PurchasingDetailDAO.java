@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRoutingsTransTmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
