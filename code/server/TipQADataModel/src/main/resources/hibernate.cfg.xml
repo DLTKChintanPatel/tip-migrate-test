@@ -217,5 +217,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommCritHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcAppr.hbm.xml"/> 
+	<mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorProcess.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

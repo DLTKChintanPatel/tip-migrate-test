@@ -4,6 +4,8 @@ BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
 ENTER_REQUIRED_FIELDS = Please enter all required fields.
+CANCEL = Cancel
+INSERT = Insert
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -1064,9 +1066,16 @@ DATE_ADDED = Date added
 #smStatusUpdate.html
 REASON_STATUS_CHANGED = Reason Status Changed
 
-#smProcess.html
+#smProcessCapability.html
 PROCESS_DESC = Process Desc
 CAPABILITY_DESCRIPTION = Capability Description
+DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
+PROCESS_SPECIFICATION = Specification 
+PROCESS_REVISION = Revision
+PROCESS_CATEGORY_CODE = Category Code
+PROCESS_INTERNAL_SPECIFICATION = Internal Specification
+PROCESS_INTERNAL_SPECIFICATION_REV = Revision
+SELECT_PROCESS_CODES = Please select process codes
 
 #smAssociatedDocuments.html
 DM_NUMBER = DM Number
