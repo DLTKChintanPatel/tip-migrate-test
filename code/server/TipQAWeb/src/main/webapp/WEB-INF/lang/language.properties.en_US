@@ -1043,6 +1043,11 @@ REASON_STATUS_CHANGED = Reason Status Changed
 PROCESS_DESC = Process Desc
 CAPABILITY_DESCRIPTION = Capability Description
 DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
+PROCESS_SPECIFICATION = Specification 
+PROCESS_REVISION = Revision
+PROCESS_CATEGORY_CODE = Category Code
+PROCESS_INTERNAL_SPECIFICATION = Internal Specification
+PROCESS_INTERNAL_SPECIFICATION_REV = Revision
 
 #smAssociatedDocuments.html
 DM_NUMBER = DM Number
