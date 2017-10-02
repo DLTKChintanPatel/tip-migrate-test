@@ -19,7 +19,7 @@ public class SpQualitative {
     
     final static Logger logger = LogManager.getLogger(SpRIDelivery.class);
     
-    private BigDecimal totalScore;
+    private BigDecimal totalScore = BigDecimal.ZERO;
     
     public SpQualitative(){}
 

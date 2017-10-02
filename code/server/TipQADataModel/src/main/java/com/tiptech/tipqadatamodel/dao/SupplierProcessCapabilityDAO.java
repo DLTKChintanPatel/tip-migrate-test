@@ -5,10 +5,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -29,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierProcessCapabilityDAO")
 @Transactional
-public class SupplierProcessCapabilityDAO {
+public class SupplierProcessCapabilityDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
        
@@ -109,6 +113,64 @@ public class SupplierProcessCapabilityDAO {
         return capabilityCodes.size()>0? true : false;
     }
     
+    public List<ProcessCapabilityDTO> getCapabilitiesBySupplier(String supplierNumber, String siteCode, String businessUnit, List<String> businessUnitList){
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(SrPCodes.class);
+//        cr.add(Restrictions.eq("siteCode", siteCode));
+//        cr.add(Restrictions.eq("RStatus", "A"));
+//        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        List<SrPCodes> capabilityCodes = cr.list();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT SR_P_CODES.PROCESS_CODE, SR_P_CODES.ADD_DATE, SR_P_CODES.ATTACHMENT_GRP, SR_P_CODES.LOGIN_ID, SR_P_CODES.SUPPLIER_NUMBER, SR_P_CODES.BUSINESS_UNIT, SR_P_CODES.ORIG_BUSINESS_UNIT, SR_P_CODES.PROCESS_MTSN, SR_P_CODES.R_STATUS, SR_P_CODES.SITE_CODE, SR_P_CODES.SR_P_CODES_PK, SR_P_CODES.STATUS ,G_PROCESS_CODES.PROCESS_DESC, SR_P_CODE_STATUS.STATUS_DESC, G_PROCESS_CODES.PROCESS_SPEC, G_PROCESS_CODES.PROCESS_S_REV, G_PROCESS_CODES.PROCESS_CATEGORY, G_PROCESS_CODES.PROCESS_INT_S, G_PROCESS_CODES.PROCESS_INT_S_REV\n" +
+                "        FROM SR_P_CODES\n" +
+                "        LEFT JOIN SR_P_CODE_STATUS ON\n" +
+                "          (SR_P_CODES.STATUS = SR_P_CODE_STATUS.STATUS_CODE) AND\n" +
+                "          (SR_P_CODE_STATUS.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))\n" +
+                "        LEFT JOIN G_PROCESS_CODES ON\n" +
+                "          (SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE) AND\n" +
+                "          (G_PROCESS_CODES.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))\n" +
+                "        WHERE \n" +
+                "          SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND \n" +
+                "          SR_P_CODES.R_STATUS = 'A' AND \n" +
+                "          SR_P_CODES.BUSINESS_UNIT = :BUSINESS_UNIT AND \n" +
+                "          SUPPLIER_NUMBER = :SUPPLIER AND \n" +
+                "          SITE_CODE = :SUPPLIER_SITE");
+       
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SUPPLIER", supplierNumber);
+        query.setParameter("SUPPLIER_SITE", siteCode);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
+        List<Object[]> resultList = query.list();
+        List<ProcessCapabilityDTO> processCapability = new ArrayList();
+        for (Object[] process: resultList){
+            ProcessCapabilityDTO capability = new ProcessCapabilityDTO();
+            capability.setProcessCode((String)process[0]);
+            capability.setAddDate((Date)process[1]);
+            capability.setAttachmentGrp(((BigDecimal)process[2]).longValueExact());
+            capability.setLoginId((String)process[3]);
+            capability.setSupplierNumber((String)process[4]);
+            capability.setBusinessUnit((String)process[5]);
+            capability.setOrigBusinessUnit((String)process[6]);
+            capability.setProcessMtsn(((BigDecimal)process[7]).longValueExact());
+            capability.setRStatus((String)process[8]);
+            capability.setSiteCode((String)process[9]);
+            capability.setSrPCodesPk(((BigDecimal)process[10]).longValueExact());
+            capability.setStatus((String)process[11]);
+            capability.setProcessDescription((String)process[12]);
+            capability.setStatusDescription((String)process[13]);
+            capability.setProcessSpec((String)process[14]);
+            capability.setProcessSRev((String)process[15]);
+            capability.setProcessCategory((String)process[16]);
+            capability.setProcessIntS((String)process[17]);
+            capability.setProcessIntSRev((String)process[18]);
+            processCapability.add(capability);
+        }
+        return processCapability;
+    }
+    
     public SrPCodeStatus getCapabilityCode(String statusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);
@@ -139,4 +201,86 @@ public class SupplierProcessCapabilityDAO {
         } 
         return isSuccess;
     }
+    
+    public Boolean updateSupplierProcessCapability(SrPCodes srPCodes){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(srPCodes); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+     public Boolean deleteProcessCapability(SrPCodes srPCodes) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(srPCodes);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public GHostVendorProcess getGHostVendorProcess(String supplierNumber, String processCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostVendorProcess.class);
+        cr.add(Restrictions.eq("VNumber", supplierNumber));
+        cr.add(Restrictions.eq("processCode", processCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GHostVendorProcess result = (GHostVendorProcess) cr.uniqueResult();
+        return result;
+    }
+    
+    public Boolean updateGHostVendorProcess(GHostVendorProcess gHostVendorProcess){
+        Transaction tx = null;
+        ZNextId zNextIdGHostVendorProcess = null;
+        if(gHostVendorProcess.getTransId()== 0){
+            zNextIdGHostVendorProcess = getNext("G_HOST_VENDOR_PROCESS", gHostVendorProcess.getBusinessUnit(), "TRANS_ID");   
+            gHostVendorProcess.setTransId(zNextIdGHostVendorProcess.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(gHostVendorProcess); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+     
 }

@@ -44,9 +44,6 @@ public class SupplierPerformanceRIQualityService {
     @Autowired
     private SupplierPerformanceRIQualityDAO supplierPerformanceRIQualityDAO;
     
-    @Autowired
-    private SupplierPerformanceReceivingService supplierPerformanceReceivingService;
-    
     public List<SupplierRIQuality> getSupplierRIQualityRecords(SupplierPerformanceRequestDTO request, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {
@@ -90,7 +87,7 @@ public class SupplierPerformanceRIQualityService {
         
         qualityLots.calculate();
         
-        if ((qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0) || (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0)){
+        if ((qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0) || (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0)) {
             riQualityRating.setWeightPieces(new BigDecimal(srSetup.getRiWeightPieces()));
             riQualityRating.setWeightLots(new BigDecimal(srSetup.getRiWeightLots()));
             riQualityRating.calculate(qualityPieces.getResult(), qualityLots.getResult());
@@ -157,7 +154,7 @@ public class SupplierPerformanceRIQualityService {
             logger.debug("Total Qty: " + riQualityRating.getTotalQty());
             logger.debug("Defect Percentage: " + riQualityRating.getDefectPercent());
             logger.debug("Yield Percentage: " + riQualityRating.getYieldPercent());
-            logger.debug("DPMO: " + riQualityRating.getDPMO());
+            logger.debug("DPMO: " + riQualityRating.getDpmo());
             
         }    
         

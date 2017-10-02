@@ -271,8 +271,6 @@ public class SupplierPerformanceReceivingDAO {
         
          for(Object[] item: qryResponse){
             SupplierRIDelivery dto = new SupplierRIDelivery(item);
-//            dto.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-//            dto.setMessage("RI Delivery");
             resultList.add(dto);
         }
         return resultList;

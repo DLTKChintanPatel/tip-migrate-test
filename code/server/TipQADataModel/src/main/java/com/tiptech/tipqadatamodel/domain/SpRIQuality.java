@@ -25,6 +25,7 @@ public class SpRIQuality extends SpRIRate {
     private BigDecimal totalDefects = BigDecimal.ZERO;
     private BigDecimal totalQty = BigDecimal.ZERO;
     private BigDecimal totalOpportunityCount = BigDecimal.ZERO;
+    private BigDecimal dpmo = BigDecimal.ZERO;
 
 
     public SpRIQuality() {
@@ -85,10 +86,19 @@ public class SpRIQuality extends SpRIRate {
         return calculateYieldPercent();
     }
 
-    public BigDecimal getDPMO() {
-        return calculateDPMO();
+//    public BigDecimal getDPMO() {
+//        return calculateDPMO();
+//        return Dmpmo;
+//    }
+
+    public BigDecimal getDpmo() {
+        dpmo = calculateDPMO();
+        return dpmo;
     }
 
+    public void setDpmo(BigDecimal dpmo) {
+        this.dpmo = dpmo;
+    }
     
     /* formula: result = (totalDefects / (totalQty * totalOpportunityCount)) * 100 */
     private BigDecimal calculateDefectPercent() {
