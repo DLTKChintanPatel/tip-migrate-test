@@ -6,7 +6,7 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.PurchasingDetailMassUpdatePo;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import java.util.List;
 
 /**
@@ -14,18 +14,18 @@ import java.util.List;
  */
 
 public class PurchasingDetailMassUpdateRequestDTO {
-    private List<PurchasingDetailMassUpdatePo> purchasingDetailRecords;
+    private List<PurchasingDetailUpdatePo> purchasingDetailRecords;
     private String businessUnit;
     private String activateOutboundPoRouting;
     private String newRouteCode;
     private String newInspRequired;
     private String loginId;
 
-    public List<PurchasingDetailMassUpdatePo> getPurchasingDetailRecords() {
+    public List<PurchasingDetailUpdatePo> getPurchasingDetailRecords() {
         return purchasingDetailRecords;
     }
 
-    public void setPurchasingDetailRecords(List<PurchasingDetailMassUpdatePo> purchasingDetailRecords) {
+    public void setPurchasingDetailRecords(List<PurchasingDetailUpdatePo> purchasingDetailRecords) {
         this.purchasingDetailRecords = purchasingDetailRecords;
     }
 
