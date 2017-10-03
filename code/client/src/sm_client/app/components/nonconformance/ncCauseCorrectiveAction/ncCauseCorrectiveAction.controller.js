@@ -140,7 +140,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dropdownselection: "causeCodeList",
                 bindValue: "caCode",
-                inputBindValue: "",
+                inputBindValue: "causeCodeDescription",
+                ngChangeEventName: "updateCauseCodeDescription",
                 drawRedBorder: false
             },
             {
@@ -153,7 +154,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dropdownselection: "correctCodeList",
                 bindValue: "corrCode",
-                inputBindValue: "",
+                inputBindValue: "correctCodeDescription",
+                ngChangeEventName: "updateCorrectCodeDescription",
                 drawRedBorder: false
             },
             {
@@ -217,26 +219,46 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     populateCodes() {
         this.ncLineItem.causeCodeList = [];
         if(this.ncDomainData.ncCauseCodes){
-            for(var i=0; i < this.ncDomainData.ncCauseCodes.length; i++){
+            for(let i=0; i < this.ncDomainData.ncCauseCodes.length; i++){
                 this.ncLineItem.causeCodeList.push(this.ncDomainData.ncCauseCodes[i].causeCode);
             }
         }
         this.ncLineItem.correctCodeList = [];
         if(this.ncDomainData.ncCaCodes){
-            for(var i=0; i < this.ncDomainData.ncCaCodes.length; i++){
+            for(let i=0; i < this.ncDomainData.ncCaCodes.length; i++){
                 this.ncLineItem.correctCodeList.push(this.ncDomainData.ncCaCodes[i].correctCode);
             }
         }
         this.ncLineItem.subtierSupplierList = [];
         if(this.ncDomainData.subtierSuppliers){
             this.ncLineItem.subtierSupplierList.push("");
-            for(var i=0; i < this.ncDomainData.subtierSuppliers.length; i++){
+            for(let i=0; i < this.ncDomainData.subtierSuppliers.length; i++){
                 this.ncLineItem.subtierSupplierList.push(this.ncDomainData.subtierSuppliers[i]);
             }
         }
     }
 
-    saveData() {
+    updateCauseCodeDescription(){
+        if(this.ncDomainData.ncCauseCodes){
+            for(let i=0; i < this.ncDomainData.ncCauseCodes.length; i++){
+                if(this.ncLineItem.caCode == this.ncDomainData.ncCauseCodes[i].causeCode){
+                    this.ncLineItem.causeCodeDescription = this.ncDomainData.ncCauseCodes[i].causeLongDesc;
+                }
+            }
+        }
+    }
+
+    updateCorrectCodeDescription(){
+        if(this.ncDomainData.ncCaCodes){
+            for(let i=0; i < this.ncDomainData.ncCaCodes.length; i++){
+                if(this.ncLineItem.corrCode == this.ncDomainData.ncCaCodes[i].correctCode){
+                    this.ncLineItem.correctCodeDescription = this.ncDomainData.ncCaCodes[i].correctLongDesc;
+                }
+            }
+        }
+    }
+
+    saveData(cleanup) {
         let ncLineList = angular.copy(this.ncDomainData.nclinesCaCo);
         let params = {
             ncLineCList: ncLineList,
@@ -244,24 +266,28 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
-        return this.ncCaCoService.saveCaCoForNc(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+        if(cleanup){
+            super.saveAndCleanup(params, cleanup);
+        }else{
+            return this.ncCaCoService.saveCaCoForNc(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.ncDomainData.nclinesCaCo = data.ncLineCList;
+                        this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
+                        // this.updateViews();
+                        this.resetMemoTextFlags();
                     }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.ncDomainData.nclinesCaCo = data.ncLineCList;
-                    this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                    // this.updateViews();
-                    this.resetMemoTextFlags();
-                }
-            });
+                });
+        }
     }
     
     clickPrevious() {
@@ -530,6 +556,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.adminDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus != 'WCA' || this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V"){
                     this.setScreenViewOnly();
@@ -602,6 +629,33 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     // formatDate(){
     //     this.caLineItem.actionDueDate = this.caLineItem.actionDueDate? this.frmtDateToDate(this.caLineItem.actionDueDate) : null;
     // }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc) {
+                this.causeAttachSettings.viewingDoc = false;
+                this.correctiveActionAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveData(true);
+            }
+        }
+        return doLogout;
+    }  
+
 
 }
 

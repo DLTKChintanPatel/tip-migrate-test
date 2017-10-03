@@ -58,6 +58,9 @@ class SupplierMasterDomain {
     }
 
     setSmRecord(smRecord){
+        if(!this.smRecords){
+            this.smRecords = {};
+        }
         this.smRecords.smResults = smRecord;
     }
 

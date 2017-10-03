@@ -194,42 +194,22 @@ class ncClosureService {
         return columns;
     }
 
-    //  getStandardDispoGridColumns(lang) {
-    //     let columns = [
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'factoryCode',
-    //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
-    //         {            
-    //             alignment: 'center',
-    //             dataField: 'shortDesc',
-    //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang.BUSINESS_UNIT
-    //         }, 
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'standardDispMtsn',
-    //             visible: false
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'attachmentGrp',
-    //             visible: false
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'standardDispMtsn',
-    //             visible: false
-    //         }
+     getStandardClosureGridColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.SHORT_DESC
+            },  
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
 
-    //     ];
-    //     return columns;
-    // }
+        ];
+        return columns;
+    }
     // getStandardText(request){
     //     return this.dataService.getStandardText(request).then(result => result.data);
     // }

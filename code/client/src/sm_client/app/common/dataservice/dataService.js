@@ -843,6 +843,14 @@ class DataService {
         };
         return this.doPut('getStandardDisp', params, true);
     }
+
+    getStandardClosureData() {
+        let params = {
+            businessUnit: this.getUser().getUserData()['businessUnit'],
+        };
+        return this.doPut('getStandardClosure', params, true);
+    } 
+
     //JPC 3/7/16 ID#31955
     getStandardDispMemo(qryParms) {
         return this.doPut('memo', qryParms, true);
@@ -1312,6 +1320,20 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
+    unlockNc(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('Nonconformances/Unlock', params);
+        } else {
+            return this.doPut('Nonconformances/Unlock', params);
+        }
+    }
+
+    saveAndCleanupNc(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('nc/cleanup', params);
+        }
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1346,6 +1368,18 @@ class DataService {
     }
 
     //SupplierMaster
+    getProcessCapabilities(request){
+        return this.doPut('supplierMaster/supplierProcessCapability/list', request);
+    }
+
+    updateProcessCapabilities(request, hideLoadPanel){
+        return this.doPut('supplierMaster/supplierProcessCapability/update', request, hideLoadPanel);
+    }
+
+    getSrProcessCodes(request){
+        return this.doPut('supplierMaster/processCodes', request);
+    }
+
 
     getSrConfigurationDetails(request){
         return this.doPut('/sm/getSrConfigurationDetails',request);
@@ -1365,11 +1399,10 @@ class DataService {
     getSupplierBySiteCode(request){
         return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }
-    //Supplier Master
+
     getSMList(params){
         return this.doPut('sm/list', params);
     }
-
     
     getSMRecord(params){
         return this.doPut('sm/get', params);
@@ -1386,6 +1419,7 @@ class DataService {
     saveSmRecord(params){
         return this.doPut('sm/createOrUpdate', params);
     }
+    
 
     saveSmAddress(params){
         return this.doPut('/sm/createOrUpdateSiteDetails', params);
@@ -1401,6 +1435,14 @@ class DataService {
 
     saveReportSetupRecord(params){
         return this.doPut('/sm/saveReportSetupRecord',params);   
+    }
+
+    processMassUpdate(params){
+        return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
+    }
+
+    getRouteCodeList(params){
+        return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

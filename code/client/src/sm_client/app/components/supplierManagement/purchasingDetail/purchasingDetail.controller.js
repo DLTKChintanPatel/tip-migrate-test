@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys,gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope) {
@@ -9,44 +10,42 @@ class PurchasingDetailController extends SupplierManagementController{
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.parent = SupplierManagementController;
-        this.purchasingDetailService = purchasingDetailService;   
+        this.pdService = purchasingDetailService;   
         this.vari = this.dataService.returnLanguage();  
         
         this.currentShipmentIndex = 0;
-        this.purchaseData = this.purchasingDetailService.purchaseData;
-        
+        this.purchaseData = this.pdService.purchaseData;
+
+        this.gridViewDataGrid = this.pdService.gridViewDataGrid;
+       
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
           
-        if (this.purchaseData.shipments && this.purchaseData.shipments.count > 0){
+        if (this.purchaseData.shipments && this.purchaseData.shipments.length > 0){
             this.moveToFirstShipment();
         }
     }
 
-    anyShipments(){
-        return (this.purchasingDetailService.shipments 
-            && this.purchasingDetailService.shipments.count > 0)
-    }
     moveToFirstShipment(){
         this.currentShipmentIndex = 0;
-        this.updateShipmentValues(this.purchasingDetailService.shipments[this.currentShipmentIndex]);
+        this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);
     }
     movePrevShipment(){
         if (this.currentShipmentIndex > 0){
             this.currentShipmentIndex--;
-            this.updateShipmentValues(this.purchasingDetailService.shipments[this.currentShipmentIndex]);    
+            this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);    
         }
     }
     moveNextShipment(){
-        if (this.currentShipmentIndex < this.purchasingDetailService.shipments.count -1){
+        if (this.currentShipmentIndex < this.pdService.shipments.count -1){
             this.currentShipmentIndex++;
-            this.updateShipmentValues(this.purchasingDetailService.shipments[this.currentShipmentIndex]);
+            this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);
         }
     }
     moveToLastShipment(){
-        this.currentShipmentIndex = this.purchasingDetailService.shipments.count -1;
-        this.updateShipmentValues(this.purchasingDetailService.shipments[this.currentShipmentIndex]);
+        this.currentShipmentIndex = this.pdService.shipments.count -1;
+        this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);
     }
     updateShipmentValues(values){
         if (values){        
@@ -58,17 +57,34 @@ class PurchasingDetailController extends SupplierManagementController{
         }
     }
 
+    selectPOLine(rowData){
+        this.pdService.purchaseData.poNumber = rowData.poNumber; 
+        this.pdService.purchaseData.releaseNumber = rowData.releaseNumber;
+        this.pdService.purchaseData.poLineNumber = rowData.poLine;
+        this.pdService.purchaseData.shipmentNumber = rowData.shipmentNumber;
+        this.pdService.purchaseData.businessUnit = rowData.businessUnit;
+
+        this.pdService.getPurchaseLineData(rowData);
+    }
     moveToFirst(){
-        // TODO Finish
+        this.pdService.opLineIndex = 0;
+        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
     }
     movePrev(){
-// TODO Finish
+        if (this.pdService.opLineIndex > 0){
+            this.pdService.opLineIndex--;            
+        }
+        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);                
     }
     moveNext(){
-// TODO Finish
+        if (this.pdService.opLineIndex < this.pdService.sortedFilteredGpoLineList.length-1){
+            this.pdService.opLineIndex++;            
+        }
+        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]);        
     }
     moveToLast(){
-// TODO Finish
+        this.pdService.opLineIndex = this.pdService.sortedFilteredGpoLineList.length-1;
+        this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
     }
 
     deletePO(){

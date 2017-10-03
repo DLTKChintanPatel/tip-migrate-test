@@ -22,6 +22,7 @@ let ncTaskPlan = angular.module('ncTaskPlan', [
                     currentLetter : null,
                     fromState: null,
                     lineNumber : null,
+                    recordIsViewOnly: null
                 },
                 template: '<nctaskplan></nctaskplan>'
             });

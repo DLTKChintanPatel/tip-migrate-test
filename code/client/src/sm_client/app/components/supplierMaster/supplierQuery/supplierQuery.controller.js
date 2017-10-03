@@ -50,7 +50,7 @@ class SupplierQueryController extends SupplierMasterController {
 
         this.activate();
         this.initUISortingOptions();
-        this.populateCodes();
+        // this.populateCodes();
         this.bindDataToScreen();        
 
 
@@ -139,19 +139,22 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
      loadSMListGrid() {
-        this.smListGridData = this.supplierQueryService.getSupplierListData(this.domain.getQuery())
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
-                    this.smListGridData = data.slResultDTO;
-                   // this.caPwadmin = data.caPwadmin;
-                   // this.domain.setCaPwadmin(this.caPwadmin);
-                    // this.domain.setCAList(this.smListGridData);
-                }
-            });
-            this.domain.setDomainData(this.smListGridData);
+         let query = this.domain.getQuery()
+         if(!(Object.keys(query).length === 0 && query.constructor === Object)){
+            this.smListGridData = this.supplierQueryService.getSupplierListData(this.domain.getQuery())
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.smListGridData = data.slResultDTO;
+                    // this.caPwadmin = data.caPwadmin;
+                    // this.domain.setCaPwadmin(this.caPwadmin);
+                        // this.domain.setCAList(this.smListGridData);
+                        this.domain.setDomainData(this.smListGridData);                        
+                    }
+                });
+         }
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
@@ -306,7 +309,7 @@ class SupplierQueryController extends SupplierMasterController {
     activate() {
         super.activate();
         this.loadSMListGrid();
-        this.populateCodes();
+        // this.populateCodes();
     }
 
     applyQuery(){

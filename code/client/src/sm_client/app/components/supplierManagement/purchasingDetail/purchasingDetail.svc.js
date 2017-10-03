@@ -10,7 +10,16 @@ class PurchasingDetailService {
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
+        this.sortedFilteredGpoLineList = [];
+        this.opLineIndex = 0;
         this.currentPOLine = {};
+        this.anyPurchaseOrders = false;
+        this.anyCurrentShipments = false;
+        this.massUpdateData = [];
+        this.routeCodeList = [];
+        this.unprocessedMassUpdateMessage = "";
+        
+        this.multipleSelection = false;
         this.resetPurchaseDataFilters();
     }
 
@@ -27,9 +36,10 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                $log.info('poLineList return data', data);
                 this.poLineList = data.data;
-                angular.element('#tabGridView').trigger('click');
+
+               // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
+                angular.element('#tabGridView').trigger('click');                    
             }
         });
     }
@@ -37,7 +47,7 @@ class PurchasingDetailService {
     getPurchaseLineData(rowData) {
         let params = this.getParamBase();
         params.poNumber = rowData.poNumber;
-        params.poLine = rowData.poLineNumber;
+        params.poLine = rowData.poLine;
         params.releaseNumber = rowData.releaseNumber;
 
         this.currentPOLine = rowData;
@@ -53,7 +63,11 @@ class PurchasingDetailService {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.currentPOLine = angular.extend(rowData, data.data);
-
+                
+                if (this.currentPOLine.shipments){
+                    this.anyCurrentShipments = this.currentPOLine.shipments.length > 0;                    
+                }
+                
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
                     this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
                         if (message) {
@@ -86,7 +100,11 @@ class PurchasingDetailService {
                         }
                     });;
                 }
-                angular.element('#tabPOLine').trigger('click');
+                $log.info('this.multipleSelection', this.multipleSelection);
+                
+                if (!this.multipleSelection){
+                    angular.element('#tabPOLine').trigger('click');
+                }
             }
         });
     }
@@ -278,6 +296,16 @@ class PurchasingDetailService {
             },
             {
                 alignment: 'center',
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
                 dataField: 'altPartNumber',
                 caption: lang.ALT_PART_NUMBER,
             },
@@ -429,8 +457,51 @@ class PurchasingDetailService {
         params.rStatus = 'A';
         params.moduleType = "RI";
         params.mtsn = mtsn;
-
+        $log.info('getSpecificRemarks', params);
+        
         return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    processMassUpdate(params){
+        this.unprocessedMassUpdateMessage = "";
+        this.MassUpdateData = this.dataService.processMassUpdate(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.massUpdateData = data.data; 
+                this.poLineList = this.massUpdateData.purchasingDetailList;
+                let preventedRecordsMessage = this.massUpdateData.preventedRecordsMessage;
+                if (preventedRecordsMessage) {
+                    //TODO: The message variable is populating ok, but the message does not display.
+                    this.warningMessage = preventedRecordsMessage;
+                    angular.element('#warningMess').modal('show'); 
+                }
+            }
+        })
+        return this.MassUpdateData;
+    }
+
+    getRouteCodeList(params){
+        this.routeCodeList = this.dataService.getRouteCodeList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.routeCodeList = data.data;
+            }
+        })
+        return this.routeCodeList;
     }
 
     static factory(dataService) {

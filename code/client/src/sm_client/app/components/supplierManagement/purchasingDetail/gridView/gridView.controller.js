@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
 class GridViewController extends PurchasingDetailController{
     constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
@@ -14,18 +15,28 @@ class GridViewController extends PurchasingDetailController{
         this.routeCode = "";
         this.inspectionRequired = null;
         
-        this.gridContainer = 'gridContainer';
+        this.gridContainer = 'gridViewContainer';
         this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;
 
         this.poDataList = this.gridViewService.poLineList;
 
+        this.massUpdateRecords = [];
+        this.routeCodeList = this.gridViewService.routeCodeList;
+        this.gridViewService.multipleSelection = false;
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });                             
+        });   
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.poDataList,
+            paginate: false
+        });           
+
     }
 
     listGridConfig(){
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.gridViewService.getGridViewGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -33,17 +44,48 @@ class GridViewController extends PurchasingDetailController{
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);         
         }
-
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            
-            this.updateHeaderSection(e.selectedRowsData[0]);
+            var dataGrid = getGridInstance(this.gridContainer);
+            if (dataGrid._options.selection.mode == "single"){
+                this.updateHeaderSection(e.selectedRowsData[0]);
+            }
         }
+
+        gridConfig['onContentReady'] = (e) => {    
+            var dataGrid = getGridInstance(this.gridContainer);
+            let filter =  dataGrid.getCombinedFilter();
+            let sortOptions = dataGrid.getDataSource().sort();
+                
+            this.mapSource.filter(filter ? filter: null);
+            this.mapSource.sort(sortOptions ? sortOptions:null);
+            self.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
+
+            self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
+            if (filter || sortOptions){
+                    this.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+
+                        self.gridViewService.sortedFilteredGpoLineList = items;
+                        self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
+                    });
+            }
+        }
+
         return gridConfig;   
     }
 
+    toggleSelection(){
+        if (this.gridViewService.multipleSelection){
+            $('#gridViewContainer').dxDataGrid('instance').option('selection.mode', 'multiple');            
+        }
+        else{
+            $('#gridViewContainer').dxDataGrid('instance').option('selection.mode', 'single');            
+        }
+    }
     updateHeaderSection(rowData){
-      //  $log.info('rowData', rowData);
+        this.gridViewService.opLineIndex = this.gridViewService.sortedFilteredGpoLineList.indexOf(rowData);
         this.gridViewService.purchaseData.poNumber = rowData.poNumber; 
         this.gridViewService.purchaseData.releaseNumber = rowData.releaseNumber;
         this.gridViewService.purchaseData.poLineNumber = rowData.poLine;
@@ -54,12 +96,78 @@ class GridViewController extends PurchasingDetailController{
     }
 
     updatePOLines(){
-        //TODO Do something 
+        this.massUpdateRecords = [];
+        if (!(this.inspectionRequired == null && this.routeCode == "")) {
+            var dataGrid = getGridInstance(this.gridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length > 0){
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
+                    var massUpdateRecord = 
+                    {
+                        "poNumber": keys[dataIndex].poNumber, 
+                        "poLine": keys[dataIndex].poLine,
+                        "releaseNumber":keys[dataIndex].releaseNumber,
+                        "businessUnit":keys[dataIndex].businessUnit,
+                        "routeCode":keys[dataIndex].routeCode,
+                        "inspRequired":keys[dataIndex].inspRequired,
+                        "poLineStatus":keys[dataIndex].poLineStatus,
+                        "hostOrganization":keys[dataIndex].hostOrganization,
+                        "revision":keys[dataIndex].revision
+                    }
+                    this.massUpdateRecords.push(massUpdateRecord);
+                }
+        
+                var inspectionRequiredString = "";
+                if (!(this.inspectionRequired == null)) {
+                    if (this.inspectionRequired){
+                        inspectionRequiredString = "T"
+                    } else if (!this.inspectionRequired) {
+                        inspectionRequiredString = "F"
+                    }
+                }
+                var queryBuilderParams = this.gridViewService.mapToQueryFields();
+                var params = 
+                {
+                    "purchasingDetailRecords": this.massUpdateRecords,
+                    "businessUnit": this.userData.businessUnit,
+                    "masterBusinessUnit": this.userData.masterBusinessUnit,
+                    "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
+                    "newRouteCode": this.routeCode,
+                    "newInspRequired": inspectionRequiredString,
+                    "loginId": this.userData.loginId,
+                    "queryBuilderRequest": queryBuilderParams
+                }
+                this.gridViewService.processMassUpdate(params).then(data => {
+                    this.poDataList = this.gridViewService.poLineList;
+                    dataGrid.refresh();
+                })
+             }
+        }
         angular.element('#massUpdate').modal('hide');
     }
 
     massUpdatePopup(){
-        angular.element('#massUpdate').modal('show');
+        this.routeCode = "";
+        this.inspectionRequired = null;
+        if (this.routeCodeList.length == 0) {
+            var params = 
+            {
+                "businessUnit": this.userData.businessUnit
+            }
+            this.gridViewService.getRouteCodeList(params).then(data => {
+                this.routeCodeList = this.gridViewService.routeCodeList;
+                //TODO: add auto complete text box.  The autocomplete results display behind the modal window.
+                //$("#routeCode").autocomplete({
+                //    source: this.routeCodeList
+                //})
+                angular.element('#massUpdate').modal('show');
+            })
+        } else {
+            //$("#routeCode").autocomplete({
+            //    source: this.routeCodeList
+            //})
+            angular.element('#massUpdate').modal('show');
+        }
     }
 
     

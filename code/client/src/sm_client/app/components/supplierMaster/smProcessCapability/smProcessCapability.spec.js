@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import smProcess from './smProcess';
-import SmProcessController from './smProcess.controller';
-import smProcessComponent from './smProcess.component';
-import SmProcessTemplate from './smProcess.html!text';
+import smProcessCapability from './smProcessCapability';
+import SmProcessCapabilityController from './smProcessCapability.controller';
+import smProcessCapabilityComponent from './smProcessCapability.component';
+import SmProcessCapabilityTemplate from './smProcessCapability.html!text';
 
-describe('smProcess', ()=>{
+describe('smProcessCapability', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(smProcess.name));
+	beforeEach(angular.mock.module(smProcessCapability.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new SmProcessController();
+			return new SmProcessCapabilityController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('smProcess', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(SmProcessTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(SmProcessCapabilityTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = SmProcessComponent();
+			let component = SmProcessCapabilityComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(SmProcessTemplate);
+				expect(component.template).to.equal(SmProcessCapabilityTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('smProcess', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(SmProcessController);
+				expect(component.controller).to.equal(SmProcessCapabilityController);
 			});
 	});
 });
