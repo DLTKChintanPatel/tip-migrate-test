@@ -1,7 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
-import com.tiptech.tipqadatamodel.dto.StandardDispDTO;
 import com.tiptech.tipqaservices.dto.StandardDispRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardDispResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;

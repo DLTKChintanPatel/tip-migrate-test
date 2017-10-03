@@ -32,7 +32,7 @@ public class TransactionDAO extends BaseDAO {
     public List<RiTransact> getRiTransactionList(String businessUnit, long risn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("receiverNum", "SCR"+risn));
+        cr.add(Restrictions.eq("receiverNum", "SRC"+risn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<RiTransact> riTransactList = cr.list();

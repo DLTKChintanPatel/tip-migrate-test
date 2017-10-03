@@ -4,6 +4,8 @@ BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
 SAVE_CONFIGURATION = Save Configuration
 ENTER_REQUIRED_FIELDS = Please enter all required fields.
+CANCEL = Cancel
+INSERT = Insert
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -775,6 +777,14 @@ PHYSICAL_QTY_VALIDATION = Physical Qty should be greater than or equal to Line Q
 SKILL_LEVEL = Skill Level
 TASK_COMPLETE = Task Complete
 INSP_COMPLETE = Inspection Complete
+TASKPLAN_INCOMPLETE_WARN = Can not Close NC. Please complete available task plans first.
+NO_TASKPLAN_ASSOCIATED = Task plans required but none associated.
+COULD_NOT_MOVE_TO_NEXT_NC_STATUS = Nonconformance could not move to next status. Check server logs.
+STANDARD_CLOSURE = Standard Closure
+SHORT_DESC = Short Desc
+DATE_INSPECTED = Date Inspected
+NC_AT_WA = The Nonconformance is at Status WA(Waiting Approval). Please go to TipQA Client to review or process further.
+DM_IS_ACTIVE = Disposition Manager is Active. Please go to TipQa Client to review or process further.
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -1058,9 +1068,17 @@ DATE_ADDED = Date added
 #smStatusUpdate.html
 REASON_STATUS_CHANGED = Reason Status Changed
 
-#smProcess.html
+#smProcessCapability.html
 PROCESS_DESC = Process Desc
 CAPABILITY_DESCRIPTION = Capability Description
+DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
+PROCESS_SPECIFICATION = Specification 
+PROCESS_REVISION = Revision
+PROCESS_CATEGORY_CODE = Category Code
+PROCESS_INTERNAL_SPECIFICATION = Internal Specification
+PROCESS_INTERNAL_SPECIFICATION_REV = Revision
+SELECT_PROCESS_CODES = Please select process codes
+PROCESS_CODE_NOT_FOUND = Process code does not found in database.
 
 #smAssociatedDocuments.html
 DM_NUMBER = DM Number

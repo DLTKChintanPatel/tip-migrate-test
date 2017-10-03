@@ -1,11 +1,16 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
@@ -14,6 +19,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -27,6 +34,15 @@ public class NonconformanceListService {
     
     @Autowired
     private SecurityDAO securityDAO;
+    
+    @Autowired
+    BusinessUnitService businessUnitService;
+    
+    @Autowired
+    NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -98,6 +114,7 @@ public class NonconformanceListService {
        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
        List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(request.getSupplier(), request.getBusinessUnit(), ncTypesToView);
+        List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
        List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
        //Filtering with export license
@@ -106,6 +123,29 @@ public class NonconformanceListService {
                ncRecords.add(ncRecord);
            }
        }
+       
+//       List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        //Filter those which doesn't have cause code
+//        for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
+//            NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
+//            if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || request.getLoginId().equals(ncRecord.getNcWhoResp())){
+//                ncRecords.add(ncRecord);
+//            }else{
+//                List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), request.getBusinessUnit());
+//                if(!isNull(nclines)){
+//                    if (!nclines.isEmpty()) {
+//                        boolean hasCauseCode = false; 
+//                        for(int i=0; i<nclines.size() && !hasCauseCode; i++){
+//                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
+//                        }
+//                        if(hasCauseCode){
+//                            ncRecords.add(ncRecord);
+//                        }
+//                    }
+//                }
+//            }
+//
+//        }
 
        HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
 

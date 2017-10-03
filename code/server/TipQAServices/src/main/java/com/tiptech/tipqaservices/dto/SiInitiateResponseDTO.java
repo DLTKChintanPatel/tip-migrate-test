@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -26,6 +28,7 @@ import java.util.List;
  */
 public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     
+    private long risn;
     private GItemMaster siPartRecord;
     private String partGroup;
     private String commRefNum;
@@ -60,9 +63,41 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     private List<RiCommCrit> riCommCrit;
     private List<RiCriteria> riCriteria;
     private List<SourceInspectionCriteriaDTO> siCriteriaDTO;
-    private List<SerialDTO> serialList;
+    private List<SiSerialDTO> serialList;
     private List<GSkillsToEmp> gSkillsToEmpList;
     private String serialNumber;
+    private List defectCodeList;
+    private List<GOperationStatus> gOperationStatusList;
+    
+    public SiInitiateResponseDTO() {
+        gOperationStatusList = new ArrayList();
+        serialList = new ArrayList();
+        siCriteriaDTO = new ArrayList();
+    }
+
+    public List<GOperationStatus> getgOperationStatusList() {
+        return gOperationStatusList;
+    }
+
+    public void setgOperationStatusList(List<GOperationStatus> gOperationStatusList) {
+        this.gOperationStatusList = gOperationStatusList;
+    }
+
+    public List getDefectCodeList() {
+        return defectCodeList;
+    }
+
+    public void setDefectCodeList(List defectCodeList) {
+        this.defectCodeList = defectCodeList;
+    }
+    
+    public long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(long risn) {
+        this.risn = risn;
+    }
 
     public String getSerialNumber() {
         return serialNumber;
@@ -295,15 +330,15 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
-     
-    public List<SerialDTO> getSerialList() {
+
+    public List<SiSerialDTO> getSerialList() {
         return serialList;
     }
 
-    public void setSerialList(List<SerialDTO> serialList) {
+    public void setSerialList(List<SiSerialDTO> serialList) {
         this.serialList = serialList;
     }
- 
+    
     public RiRecord getRiRecord() {
         return riRecord;
     }

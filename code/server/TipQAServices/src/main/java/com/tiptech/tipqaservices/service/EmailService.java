@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -49,7 +50,7 @@ public class EmailService {
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
-                                  boolean canActivateReleaseNotification) throws Exception {
+                                  boolean canActivateReleaseNotification, String emailFor, String taskPlan, String taskPlanDesc) throws Exception {
 
         String messageText = "";
         boolean canSendPrimaryEmail = false;
@@ -62,7 +63,6 @@ public class EmailService {
         String ccLogins = "";
         AcIds loginRecord;
         List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
-        
         // key functionality from TSharedData.RecordEmailInfo that was missed.. 
         //  Don't send emails to ourselves, we already know we processed the record
         if (whoResp.equals(loginId)) {
@@ -163,8 +163,14 @@ public class EmailService {
         }
         
         if ("NC".equalsIgnoreCase(module)) {
-            messageText = generateNcEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
+            if(emailFor.equals("TASK_PLAN")){
+                messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
+            }
+            else{
+                messageText = generateNcEmailText(documentNumber, value, qtyNc, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
+            }
+            
         }else if("CA".equalsIgnoreCase(module)){
             messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, dateResponseDue,
@@ -281,6 +287,18 @@ public class EmailService {
         emailText = emailText + " and Date Action Due = " + dateActionDue;
         
         return emailText;
+    }
+    
+
+    private String generateNcTaskPlanEmailText(String documentNumber, String whoResp, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
+        String emailText = "NC document" + " " + documentNumber;
+        
+        emailText = emailText + " Task Plan task " + taskPlan + " (" + taskPlanDesc + ") was assigned to " + whoResp + " on " + dateToday.toString();
+        
+        if(!isNull(dateActionDue)){
+            emailText = emailText + " with Date Action Due = " + dateActionDue;
+        }
+        return emailText;    
     }
     
     private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 
