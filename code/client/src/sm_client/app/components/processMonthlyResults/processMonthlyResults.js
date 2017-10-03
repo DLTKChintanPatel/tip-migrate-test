@@ -9,6 +9,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import receivingDelivery from './receivingDelivery/receivingDelivery';
 import receivingQuality from './receivingQuality/receivingQuality'
+import poDelivery from './poDelivery/poDelivery'
+import porcessMonthlyResultsService from './processMonthlyResults.svc'
 import processMonthlyResultsDomain from './processMonthlyResults.domain';
 import 'angular-ui-sortable';
 
@@ -16,7 +18,8 @@ let processMonthlyResults = angular.module('app.processmonthlyresults', [
     'ui.router',
     'ui.bootstrap',
      receivingDelivery.name,
-     receivingQuality.name
+     receivingQuality.name,
+     poDelivery.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -29,5 +32,6 @@ let processMonthlyResults = angular.module('app.processmonthlyresults', [
             });
     })
 .directive('processmonthlyresults', processMonthlyResultsComponent)
-.factory('processmonthlyresultsdomain', processMonthlyResultsDomain.factory);
+.factory('processmonthlyresultsdomain', processMonthlyResultsDomain.factory)
+.factory('processmonthlyresultsservice', porcessMonthlyResultsService.factory);
 export default processMonthlyResults;

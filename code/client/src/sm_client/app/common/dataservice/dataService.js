@@ -1403,6 +1403,10 @@ class DataService {
         return this.doPut('/supplierMaster/getSiteDetails',params);   
     }
 
+    getSupplierName(params){
+        return this.doPut('//SupplierPerformance/validateSupplier',params);   
+    }
+
     getSurveyRecord(params){
         return this.doPut('/sm/getSurveyRecord',params);   
     }

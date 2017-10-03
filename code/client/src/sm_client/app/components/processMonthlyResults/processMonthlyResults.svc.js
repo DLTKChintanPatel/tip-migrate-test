@@ -6,7 +6,7 @@ import lodash from 'lodash';
 class ProcessMonthlyResultsService {
 
     constructor(dataService) {
-        this.dataservice = dataService;
+        this.dataService = dataService;
     }
 
     static factory(dataService) {
@@ -14,7 +14,18 @@ class ProcessMonthlyResultsService {
         return new ProcessMonthlyResultsService(dataService);
     }
 
+    getSupplierDescription(supplierId){
+        // Needed a service to return a supplier Description
+        let userData = this.dataService.getUser().getUserData();
+        let parms = {
+                "supplier" : supplierId,
+                "businessUnit" : userData.businessUnit
+        } 
+        return this.dataService.getSupplierName(parms).then(result => result.data);
+    }
+
     getProcessMonthlyResultsData(request) {
+        $log.info('request: ',request);
         return this.dataService.getProcessMonthlyResultsData(request).then(result => result.data);
     }
 }

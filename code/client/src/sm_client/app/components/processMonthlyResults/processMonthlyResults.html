@@ -37,7 +37,7 @@
         </div>
         <div class="col-sm-8" ng-show="vm.resultType == 'bySupplier'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" size="15" class="form-control input-sm" id="supplier" ng-model="vm.supplier">
+            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplier" ng-model="vm.supplier">
             <input type="text" size="30" class="form-control input-sm" id="supplierDescription" readonly ng-model="vm.supplierDescription">
         </div>
         <div class="col-sm-8" ng-show="vm.resultType == 'byPartNumber'">
@@ -56,9 +56,9 @@
         <div class="col-sm-10">
             <div class="col-sm-5">
                 <label for="ratingMonth">{{vm.vari[0].MONTH}}</label>
-                <input type="number" size="2" min="1" max="12" class="form-control input-sm" id="ratingMonth" ng-model="vm.ratingMonth">
+                <input type="number" size="2" min="1" max="12" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingMonth" ng-model="vm.ratingMonth">
                 <label for="ratingYear">{{vm.vari[0].YEAR}}</label>
-                <input type="number" size="2" min="1" max="2100" class="form-control input-sm" id="ratingYear" ng-model="vm.ratingYear">
+                <input type="number" size="2" min="1" max="2100" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingYear" ng-model="vm.ratingYear">
             </div>
             <div class="col-sm-7">
                 <label for="">{{vm.vari[0].DATE}} =></label>
