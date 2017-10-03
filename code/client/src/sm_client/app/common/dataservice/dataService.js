@@ -1379,7 +1379,14 @@ class DataService {
     getSrProcessCodes(request){
         return this.doPut('supplierMaster/processCodes', request);
     }
+    
+    getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);   
+    }
 
+    saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);   
+    }
 
     getSrConfigurationDetails(request){
         return this.doPut('/sm/getSrConfigurationDetails',request);
