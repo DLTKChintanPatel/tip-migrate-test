@@ -895,6 +895,21 @@ BY_COMMODITY_CODE = By Commodity Code
 DISTRIBUTION_GROUP = Distribution Group
 DATE = Date
 CALCULATE = Calculate
+RATING_FACTOR = Rating Factor
+DAYS_EARLY = Days Early
+DAYS_LATE = Days Late
+QUANTITY_EARLY = Quantity Early
+QUANTITY_LATE = Quantity Late
+LOTS_EARLY = Lots Early
+LOTS_LATE = Lots Late
+RECEIVED = Received
+DATE_RANGE = Date Range
+RI_DELIVERY_RATING = RI Delivery Rating
+BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2 = Base Quality Ratings on Received Date (Default is Date Complete)
+REJECTED = Rejected
+QUANTITY_RECEIVED = Quantity Received
+QUANTITY_OUTSTANDING = Quantity Outstanding
+PARTIAL_CREDIT = Partial Credit
 
 #supplierRecovery
 DOCUMENT_TYPE = Document Type
