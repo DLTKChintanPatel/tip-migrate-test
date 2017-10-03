@@ -5,14 +5,15 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,12 +67,38 @@ public class SupplierPerformanceController {
         SupplierNameResponseDTO response;
         try {
             response = supplierPerformanceService.validateSupplier(req);
-//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-//            response.setMessage("Supplier Name");
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierNameResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierPerformance/validatePartNumber", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req){
+        BaseDTO response;
+        try {
+            response = supplierPerformanceService.validatePartNumber(req);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierPerformance/validateCommodity", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO validateCommodity(@RequestBody ValidateCommodityRequestDTO req){
+        BaseDTO response;
+        try {
+            response = supplierPerformanceService.validateCommodity(req);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }

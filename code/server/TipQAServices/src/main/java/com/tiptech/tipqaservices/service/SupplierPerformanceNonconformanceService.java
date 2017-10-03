@@ -10,23 +10,20 @@ import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
-import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SpDelivery;
 import com.tiptech.tipqadatamodel.domain.SpNcRate;
 import com.tiptech.tipqadatamodel.domain.SpQuality;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
-import com.tiptech.tipqadatamodel.domain.SpRIRate;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
 import com.tiptech.tipqadatamodel.domain.SupplierNCRecord;
 import com.tiptech.tipqadatamodel.domain.SupplierNcLetterAndLineLevel;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE;
-import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -65,14 +62,14 @@ public class SupplierPerformanceNonconformanceService {
     @Autowired
     SrSetupDAO srSetupDao;
     
-    public List<SupplierNCLineRecords> getSupplierNonconformanceRecords(SupplierPerformanceRequestDTO request, 
-            SrSetup srSetup, SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
+    public List<SupplierNCLineRecords> getSupplierNonconformanceRecords(SpSupplierSearch spSupplierSearch, 
+            SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {
         
         List<SupplierNCLineRecords> resultList = new ArrayList<>();
         
         List<SupplierNCRecord> ncRecordList = nonconformanceRatingDAO.getSupplierNonconformanceRecords(
-             calcType, request, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+             spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         if (!Objects.isNull(ncRecordList) && !ncRecordList.isEmpty()) {
 
@@ -113,29 +110,26 @@ public class SupplierPerformanceNonconformanceService {
         return resultList;
     }
     
-    public List<SupplierNCLineRecords> executeNcRating(
-            SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, SupplierPerformanceRequestDTO request, 
+    public List<SupplierNCLineRecords> executeNcRating(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
-        List<SupplierNCLineRecords> nonconformance = null;
-        
-        nonconformance = calculateNCSupplierRating(calcType, request, srSetup, spSupplierRatingResult, 
-                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        List<SupplierNCLineRecords> nonconformance = calculateNCSupplierRating(spSupplierSearch, srSetup,  
+                spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
     
         return nonconformance;
     }
     
-    public List<SupplierNCLineRecords> calculateNCSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+    public List<SupplierNCLineRecords> calculateNCSupplierRating(SpSupplierSearch spSupplierSearch,
+            SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
         SpNcRate ncRate = spSupplierRatingResult.getNcRate();
         
-        List<SupplierNCLineRecords> resultList = getSupplierNonconformanceRecords(request, 
-                srSetup, calcType, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        List<SupplierNCLineRecords> resultList = getSupplierNonconformanceRecords(spSupplierSearch, 
+                srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
             ncRate.setActivity(SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.ACTIVITY_NC);
@@ -147,8 +141,7 @@ public class SupplierPerformanceNonconformanceService {
         return resultList;
     }
     
-    public void executeNcSiteRating (SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, List<SupplierNCLineRecords> nonconformances, 
+    public void executeNcSiteRating(SrSetup srSetup, List<SupplierNCLineRecords> nonconformances, 
             String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
         
             //Resuse the caTransactions from the parent and filter for each supplier site
