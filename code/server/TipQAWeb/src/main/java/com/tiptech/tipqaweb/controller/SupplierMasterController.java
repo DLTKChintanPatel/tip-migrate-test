@@ -18,6 +18,10 @@ import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
@@ -150,13 +154,14 @@ public class SupplierMasterController {
         return response;
     }
        
-    @RequestMapping(value = "/sm/getSurveyRecord", method = RequestMethod.PUT)
-    public @ResponseBody VendorSurveyResponseDTO getSurveyRecord(@RequestBody VendorSurveyRequestDTO req){
-        VendorSurveyResponseDTO response = null;
+
+    @RequestMapping(value = "/sm/getReportSetupRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorReportSetupResponseDTO getReportSetupRecord(@RequestBody VendorReportSetupRequestDTO req){
+        VendorReportSetupResponseDTO response = null;
         try {
-            response = supplierMasterService.getSurveyRecord(req);
+            response = supplierMasterService.getReportSetupRecord(req);
         } catch (Exception e) {
-            response = new VendorSurveyResponseDTO();
+            response = new VendorReportSetupResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
@@ -164,13 +169,13 @@ public class SupplierMasterController {
         return response;
     }
     
-    @RequestMapping(value = "/sm/saveSurveyRecord", method = RequestMethod.PUT)
-    public @ResponseBody VendorSurveyCreateOrUpdateResponseDTO getSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req){
-        VendorSurveyCreateOrUpdateResponseDTO response = null;
+    @RequestMapping(value = "/sm/saveReportSetupRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorReportSetupSaveResponseDTO saveReportSetupRecord(@RequestBody VendorReportSetupSaveRequestDTO req){
+        VendorReportSetupSaveResponseDTO response = null;
         try {
-            response = supplierMasterService.createOrUpdateVendorSurvey(req);
+            response = supplierMasterService.createOrUpdateVendorReportSetup(req);
         } catch (Exception e) {
-            response = new VendorSurveyCreateOrUpdateResponseDTO();
+            response = new VendorReportSetupSaveResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

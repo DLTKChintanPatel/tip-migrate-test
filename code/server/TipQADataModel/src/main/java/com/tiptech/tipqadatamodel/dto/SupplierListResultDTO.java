@@ -65,6 +65,7 @@ public class SupplierListResultDTO {
     Long supplierMtsn;
     boolean isSupplierViewOnly;
     String siteCode;
+    String rStatus;
 
     public String getSupplier() {
         return supplier;
@@ -472,6 +473,14 @@ public class SupplierListResultDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+    
+    public String getRStatus() {
+        return rStatus;
+    }
+
+    public void setRStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     
