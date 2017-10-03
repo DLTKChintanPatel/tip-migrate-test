@@ -221,5 +221,33 @@ public class SupplierMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/sm/getSurveyRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorSurveyResponseDTO getSurveyRecord(@RequestBody VendorSurveyRequestDTO req){
+        VendorSurveyResponseDTO response = null;
+        try {
+            response = supplierMasterService.getSurveyRecord(req);
+        } catch (Exception e) {
+            response = new VendorSurveyResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/saveSurveyRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorSurveyCreateOrUpdateResponseDTO saveSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req){
+        VendorSurveyCreateOrUpdateResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdateVendorSurvey(req);
+        } catch (Exception e) {
+            response = new VendorSurveyCreateOrUpdateResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
 
 }
