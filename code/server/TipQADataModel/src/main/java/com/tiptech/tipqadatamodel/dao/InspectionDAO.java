@@ -592,6 +592,27 @@ public class InspectionDAO extends BaseDAO {
 
         return defectCodeList;
     }
+    
+    public List<GDefectCodes> getSiDefectCodeList(
+        String businessUnit, 
+        String masterBusinessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT * ");
+        sb.append(" FROM G_DEFECT_CODES  ");
+        sb.append(" WHERE BUSINESS_UNIT IN (:BUSINESS_UNIT, :MBU)  ");
+        sb.append(" AND APPLIES_TO_IP = 'T'  ");
+        sb.append(" AND R_STATUS = 'A'  ");
+        sb.append(" ORDER BY DEFECT_CODE ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(GDefectCodes.class);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MBU", masterBusinessUnit);
+        List<GDefectCodes> defectCodeList = query.list();
+
+        return defectCodeList;
+    }
 
     public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
         Session session = sessionFactory.getCurrentSession();
@@ -818,6 +839,28 @@ public class InspectionDAO extends BaseDAO {
         if ("T".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
             cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
+        }
+        cr.addOrder(Property.forName("statusCode").asc());
+
+        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        return gOperationStatusList;
+    }
+    
+    public List<GOperationStatus> getGOperationStatusForRI(String businessUnit, String masterBusinessUnit, String allowIpUseCriteriaStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+        
+        Criteria cr = session.createCriteria(GOperationStatus.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList)); 
+        cr.add(Restrictions.eq("appliesToRi", "T"));
+        
+
+        if ("T".equals(allowIpUseCriteriaStatus)) {
+            cr.add(Restrictions.eq("excludeCriteriaReportsRi", "F"));
+            cr.add(Restrictions.eq("suppressCriteriaMeasureRi", "F"));
         }
         cr.addOrder(Property.forName("statusCode").asc());
 

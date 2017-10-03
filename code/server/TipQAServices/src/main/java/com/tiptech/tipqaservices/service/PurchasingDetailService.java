@@ -3,14 +3,17 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.domain.PurchasingDetailMassUpdatePo;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -24,6 +27,8 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -36,120 +41,195 @@ import org.springframework.stereotype.Service;
 public class PurchasingDetailService {
 
     final static Logger logger = LogManager.getLogger(ItemMasterService.class);
-    
+
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
-    
+
     @Autowired
     private PurchasingDetailDAO purchasingDetailDao;
-    
+
     @Autowired
     private RiSetupDAO riSetupDao;
     
-    public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception{
-        
+    @Autowired
+    private MemosDAO memosDao;
+
+    @Autowired
+    private GRouteCodeDAO routeCodeDao;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
+
         List<PurchasingDetailListResponseDTO> response;
+
+        Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(),
+                request.getBusinessUnit(), request.getMasterBusinessUnit());
+
+        response = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary);
+
+        return response;
+
+    }
+
+    public PurchasingDetailResponseDTO getPurchasingDetail(PurchasingDetailRequestDTO request) throws Exception {
+
+        PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
+
+        response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), request.getPoLine(),
+                request.getBusinessUnit(), request.getMasterBusinessUnit()));
+        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(), request.getPoLine(),
+                request.getBusinessUnit()));
+        response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
+                request.getReleaseNumber(), request.getBusinessUnit()));
+
+        return response;
+
+    }
+
+    public List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClauseCodeList(PurchasingDetailClauseListRequestDTO request) throws Exception {
+
+        List<PurchasingDetailClauseListResponseDTO> response;
+
+        response = purchasingDetailDao.getClauseCodes(request.getBusinessUnit(), request.getMasterBusinessUnit());
+
+        return response;
+
+    }
+
+    public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
+
+        PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
+
+        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getOrigBusinessUnit()));
+
+        return response;
+
+    }
+
+    public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
+
+        PurchasingDetailClauseDeleteResponseDTO response = new PurchasingDetailClauseDeleteResponseDTO();
+
+        response.setCompleted(purchasingDetailDao.deleteClause(request.getRiPoLineItemClausePk()));
+
+        return response;
+
+    }
+
+    private String PurchasingDetailUpdate(PurchasingDetailUpdatePo poRecord, RiSetup riSetup, String businessUnit,
+            String newRouteCode, String newInspRequired, String activateOutboundPoRouting,
+            String loginId) throws Exception {
+
+        String validatePoInspRequired = riSetup.getPoInspRequiredValidate();
+
+        boolean updateRouteCode = !StringHelper.isNullorEmpty(newRouteCode)
+                && !newRouteCode.equals(poRecord.getRouteCode());
+
+        boolean updateInspRequired = !StringHelper.isNullorEmpty(newInspRequired)
+                && !newInspRequired.equals(poRecord.getInspRequired());
+
+        String failedRecordMessage = "";
+
+        if (updateInspRequired) {
+            if (!"N".equals(validatePoInspRequired)) {
+                boolean existingRiRecords = purchasingDetailDao.checkForExistingReceivers(poRecord.getPoNumber(), poRecord.getPoLine(),
+                        poRecord.getReleaseNumber(), poRecord.getBusinessUnit());
+                updateInspRequired = !existingRiRecords;
+            }
+            if (!updateInspRequired) {
+                failedRecordMessage = failedRecordMessage + "PO Number = " + poRecord.getPoNumber() + " PO Line Number = "
+                        + poRecord.getPoLine().toString() + " Release Number = " + poRecord.getReleaseNumber().toString()
+                        + " Business Unit = " + poRecord.getBusinessUnit() + "\r\n";
+            }
+        }
+
+        //only update records if there is something to update
+        if (updateRouteCode || updateInspRequired) {
+            purchasingDetailDao.updatePoLineRecord(poRecord, loginId, newRouteCode,
+                    newInspRequired, updateInspRequired, updateRouteCode);
+            if ("T".equals(riSetup.getActivatePurchOutbound())) {
+                purchasingDetailDao.processPurchasingOutbound(poRecord, newInspRequired);
+            }
+            if ("T".equals(activateOutboundPoRouting)) {
+                purchasingDetailDao.processRoutingOutbound(poRecord.getPoNumber(), poRecord.getPoLine(), poRecord.getBusinessUnit());
+            }
+        }
+
+        return (failedRecordMessage);
+    }
+
+    public PurchasingDetailUpdateResponseDTO processPurchasingDetailUpdate(PurchasingDetailUpdateRequestDTO request) throws Exception {
+        PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
+    
+        //This call gets the RI Setup record with the highest revision
+        RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
+
+        String failedRecordMessage = PurchasingDetailUpdate(request.getPurchasingDetailRecord(),
+                riSetup, request.getBusinessUnit(), request.getNewRouteCode(),
+                request.getNewInspRequired(), request.getActivateOutboundPoRouting(),
+                request.getLoginId());
+        
+        // handle text field
+        long mtsn = request.getPurchaseNotesMtsn();
+        
+        if ( request.isPurchaseNotesChanged() ) {
+            mtsn = memosDao.updateMemo("RI", request.getPurchaseNotes(), request.getBusinessUnit(), mtsn);
+        }
+        
+        response.setPurchaseNotesMtsn((mtsn));
+
+        return(response);
+    }
+
+    public PurchasingDetailMassUpdateResponseDTO processPurchasingDetailMassUpdate(PurchasingDetailMassUpdateRequestDTO request) throws Exception {
+        PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
+
+        //This call gets the RI Setup record with the highest revision
+        RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
+
+        List<PurchasingDetailUpdatePo> purchasingDetailRecords = request.getPurchasingDetailRecords();
+
+        StringBuilder failedRecordMessage = new StringBuilder();
+        String tempMessage;
+
+        for (PurchasingDetailUpdatePo poRecord : purchasingDetailRecords) {
+            tempMessage = PurchasingDetailUpdate(poRecord, riSetup, request.getBusinessUnit(), 
+                request.getNewRouteCode(), request.getNewInspRequired(), 
+                request.getActivateOutboundPoRouting(), request.getLoginId());
+            
+            failedRecordMessage.append(tempMessage);
+            
+        }
+        
+        tempMessage = failedRecordMessage.toString();
+        
+        if (!StringHelper.isNullorEmpty(tempMessage)){
+            tempMessage = "The Inspection Required Flag could not be changed for some Purchase Orders because of existing Receiving records.\r\n" +
+                    "Receiving records exist for these Purhcase Orders:\r\n" +
+                    tempMessage;
+        }
+
+        response.setPreventedRecordsMessage(tempMessage);
+        
+        List<PurchasingDetailListResponseDTO> purchasingDetailList;
         
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), 
                 request.getBusinessUnit(), request.getMasterBusinessUnit());
         
-        response = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary); 
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary); 
         
-        return response;      
-        
-    }
-    
-    public PurchasingDetailResponseDTO getPurchasingDetail(PurchasingDetailRequestDTO request) throws Exception{
-        
-        PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
-        
-        response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), request.getPoLine(), 
-                    request.getBusinessUnit(), request.getMasterBusinessUnit()));
-        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(), request.getPoLine(), 
-                    request.getBusinessUnit()));
-        response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
-                    request.getReleaseNumber(), request.getBusinessUnit()));
-       
-        return response;      
-        
-    }
-    
-    public List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClauseCodeList(PurchasingDetailClauseListRequestDTO request) throws Exception{
-        
-        List<PurchasingDetailClauseListResponseDTO> response;
-        
-        response = purchasingDetailDao.getClauseCodes(request.getBusinessUnit(), request.getMasterBusinessUnit()); 
-        
-        return response;      
-        
-    }
-    public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
-        
-        PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
-        
-        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getOrigBusinessUnit()));
+        response.setPurchasingDetailList(purchasingDetailList);
         
         return response;
-        
     }
     
-    public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
+    public List<GRouteCodeResponseDTO> getRouteCodeList(BaseRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GRouteCodeResponseDTO> response = (List<GRouteCodeResponseDTO>)(Object)routeCodeDao.getRouteCodeList(businessUnitList);
         
-        PurchasingDetailClauseDeleteResponseDTO response = new PurchasingDetailClauseDeleteResponseDTO();
-        
-        response.setCompleted(purchasingDetailDao.deleteClause(request.getRiPoLineItemClausePk()));
-        
+
         return response;
-        
-    }
-    
-    public PurchasingDetailMassUpdateResponseDTO processPurchasingDetailMassUpdate(PurchasingDetailMassUpdateRequestDTO request) throws Exception{
-        PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
-        
-        //This call gets the RI Setup record with the highest revision
-        RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
-        
-        String validatePoInspRequired = riSetup.getPoInspRequiredValidate();
-        
-        List<PurchasingDetailMassUpdatePo> purchasingDetailRecords = request.getPurchasingDetailRecords();
-        
-        String failedRecordMessage = "";
-        
-        for (PurchasingDetailMassUpdatePo poRecord : purchasingDetailRecords){
-            boolean updateRouteCode = !StringHelper.isNullorEmpty(request.getNewRouteCode()) &&
-                    !request.getNewRouteCode().equals(poRecord.getRouteCode());
-            boolean updateInspRequired = !StringHelper.isNullorEmpty(request.getNewInspRequired()) &&
-                    !request.getNewInspRequired().equals(poRecord.getInspRequired());
-            if (updateInspRequired) {
-                if (!"N".equals(validatePoInspRequired)){
-                    boolean existingRiRecords = purchasingDetailDao.checkForExistingReceivers(poRecord.getPoNumber(), poRecord.getPoLine(),
-                            poRecord.getReleaseNumber(), poRecord.getBusinessUnit());
-                    updateInspRequired = !existingRiRecords;
-                }
-                if (!updateInspRequired){
-                    failedRecordMessage = failedRecordMessage + "PO Number = " + poRecord.getPoNumber() + " PO Line Number = " +
-                            poRecord.getPoLine().toString() + " Release Number = " + poRecord.getReleaseNumber().toString() +
-                            " Business Unit = " + poRecord.getBusinessUnit() + "\r\n";
-                }
-            }
-            
-            //only update records if there is something to update
-            if (updateRouteCode || updateInspRequired){
-                purchasingDetailDao.massUpdatePoLineRecord(poRecord, request.getLoginId(), request.getNewRouteCode(),
-                        request.getNewInspRequired(), updateInspRequired, updateRouteCode);
-                if ("T".equals(riSetup.getActivatePurchOutbound())){
-                    purchasingDetailDao.processPurchasingOutbound(poRecord, request.getNewInspRequired());
-                }
-                if ("T".equals(request.getActivateOutboundPoRouting())){
-                    purchasingDetailDao.processRoutingOutbound(poRecord.getPoNumber(), poRecord.getPoLine(), poRecord.getBusinessUnit());
-                }                
-            }        
-        }
-        
-        response.setPreventedRecordsMessage(failedRecordMessage);
-        
-        return response;
-        
-        
     }
 }

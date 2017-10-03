@@ -1187,7 +1187,7 @@ public class CorrectiveActionService {
                                   userInfo.getLoginId(), businessUnit, null, null, 
                                   null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
                                   correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
-                                  false);
+                                  false,"", "", "");
     }
     
     private void setCaEscalationDate(Correct correctObj, Date indexDate, Integer offset, String businessUnit) {

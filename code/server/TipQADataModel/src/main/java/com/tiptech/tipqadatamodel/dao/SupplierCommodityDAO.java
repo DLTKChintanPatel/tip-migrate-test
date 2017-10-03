@@ -1,13 +1,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierCommodityResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -69,4 +72,17 @@ public class SupplierCommodityDAO {
         
         return responseList;
     }
+    
+    public GCommCode getCommodity(String commRefNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GCommCode.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GCommCode commodity = (GCommCode) cr.uniqueResult();
+        return commodity;
+    }
+    
 }    

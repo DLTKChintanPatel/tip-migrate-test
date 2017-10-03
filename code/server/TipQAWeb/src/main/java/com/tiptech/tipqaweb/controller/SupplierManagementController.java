@@ -5,10 +5,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -21,6 +23,8 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
@@ -138,6 +142,17 @@ public class SupplierManagementController {
         }
     }
     
+    @RequestMapping(value = "/SupplierManagement/purchasingDetailUpdate", method = RequestMethod.PUT)
+    public @ResponseBody PurchasingDetailUpdateResponseDTO purchasingDetailUpdate(@RequestBody PurchasingDetailUpdateRequestDTO req){
+        try {
+            return purchasingDetailService.processPurchasingDetailUpdate(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
     @RequestMapping(value = "/SupplierManagement/purchasingDetailMassUpdate", method = RequestMethod.PUT)
     public @ResponseBody PurchasingDetailMassUpdateResponseDTO purchasingDetailMassUpdate(@RequestBody PurchasingDetailMassUpdateRequestDTO req){
         try {
@@ -150,4 +165,16 @@ public class SupplierManagementController {
         }
     }
     
+    @RequestMapping(value = "/SupplierManagement/getRouteCodeList", method = RequestMethod.PUT)
+    public @ResponseBody List<GRouteCodeResponseDTO> getRouteCodeList(@RequestBody BaseRequestDTO req){
+        try {
+            return purchasingDetailService.getRouteCodeList(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<GRouteCodeResponseDTO> response = new ArrayList();
+            response.add(new GRouteCodeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }    
 }

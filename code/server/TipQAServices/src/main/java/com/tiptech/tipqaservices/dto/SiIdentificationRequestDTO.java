@@ -28,8 +28,16 @@ public class SiIdentificationRequestDTO {
     private String endingSn;
     private String[] serials;
     private Integer lotQty;
-   
-   
+    private String allowRiUseCriteriaStatus;
+
+    public String getAllowRiUseCriteriaStatus() {
+        return allowRiUseCriteriaStatus;
+    }
+
+    public void setAllowRiUseCriteriaStatus(String allowRiUseCriteriaStatus) {
+        this.allowRiUseCriteriaStatus = allowRiUseCriteriaStatus;
+    }
+
     public Long getRisn() {
         return risn;
     }

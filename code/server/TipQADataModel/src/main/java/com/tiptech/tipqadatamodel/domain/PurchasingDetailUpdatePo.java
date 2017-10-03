@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.domain;
  * @author mwi
  */
 
-public class PurchasingDetailMassUpdatePo {
+public class PurchasingDetailUpdatePo {
     private String poNumber;
     private Long poLine;
     private Long releaseNumber;

@@ -31,7 +31,7 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class BidCalculatorService {
 
-    final static Logger logger = LogManager.getLogger(ItemMasterService.class);
+    final static Logger logger = LogManager.getLogger(BidCalculatorService.class);
     
     @Autowired
     private BidCalculatorDAO supplierManagementDao;
