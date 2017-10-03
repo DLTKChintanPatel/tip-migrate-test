@@ -8,15 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -44,7 +41,7 @@ public class SupplierPerformanceRIQualityDAO {
     @Autowired
     DateUtils dateUtils;
     
-    public List<SupplierRIQuality> getSupplierRIQualityRecords(SupplierPerformanceRequestDTO request,
+    public List<SupplierRIQuality> getSupplierRIQualityRecords(SpSupplierSearch spSupplierSearch,
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
             Date startDateOfMonth, Date endDateOfMonth) {    
         
@@ -90,11 +87,13 @@ public class SupplierPerformanceRIQualityDAO {
             sql.append("  AND (R.DATE_COMPLETED >= :startDateOfMonth) AND (R.DATE_COMPLETED <= :endDateOfMonth) ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
             sql.append(" AND (R.PART_NUMBER = :PART_NUMBER) ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
             sql.append(" AND (R.COMM_REF_NUM  = :COMM_REF_NUM) ");
         }
         
@@ -113,16 +112,18 @@ public class SupplierPerformanceRIQualityDAO {
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
-        query.setParameter("SUPPLIER", request.getSupplier());
+        query.setParameter("SUPPLIER", spSupplierSearch.getSupplier());
         query.setParameter("startDateOfMonth", startDateOfMonth);
         query.setParameter("endDateOfMonth", endDateOfMonth);
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-            query.setParameter("PART_NUMBER", request.getPartNumber());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            query.setParameter("PART_NUMBER", spSupplierSearch.getPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            query.setParameter("COMM_REF_NUM", request.getCommodityCode());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {

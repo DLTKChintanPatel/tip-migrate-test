@@ -58,6 +58,7 @@ public class TaskPlanDataDTO extends BaseDTO{
     private Date nextEscDate;
     private long revision;
     private String whoModified;
+    private long lineNumber;
     // index is not coming from the Db    
     private int index;
     // Not in the Db
@@ -117,6 +118,8 @@ public class TaskPlanDataDTO extends BaseDTO{
         this.revision = ((BigDecimal)queryResult[32]).longValueExact();
         this.whoModified = (String) queryResult[33];
         this.businessUnit = (String)queryResult[34];
+        this.lineNumber = ((BigDecimal)queryResult[35]).longValueExact();
+        
     }
 
     public String getTaskCode() {
@@ -445,6 +448,14 @@ public class TaskPlanDataDTO extends BaseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(long lineNumber) {
+        this.lineNumber = lineNumber;
     }
     
     

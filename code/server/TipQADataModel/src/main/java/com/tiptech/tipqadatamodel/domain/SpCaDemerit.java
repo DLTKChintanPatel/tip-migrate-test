@@ -22,6 +22,7 @@ public class SpCaDemerit {
     
     private BigDecimal qtyTotal = BigDecimal.ZERO;
     private BigDecimal lateAction = BigDecimal.ZERO;
+    private BigDecimal taskPlanLateAction = BigDecimal.ZERO;
     private BigDecimal lateResponse = BigDecimal.ZERO;
     private BigDecimal result = BigDecimal.ZERO;
 
@@ -45,6 +46,14 @@ public class SpCaDemerit {
         return lateResponse;
     }
 
+    public BigDecimal getTaskPlanLateAction() {
+        return taskPlanLateAction;
+    }
+
+    public void setTaskPlanLateAction(BigDecimal taskPlanLateAction) {
+        this.taskPlanLateAction = taskPlanLateAction;
+    }
+
     public void setLateResponse(BigDecimal lateResponse) {
         this.lateResponse = lateResponse;
     }
@@ -57,8 +66,11 @@ public class SpCaDemerit {
         this.result = result;
     }
     
-    /* formula: result = (qtyTotal * pointModCA) + (lateAction * pointModLateAction) + (lateResponse * pointModLateResponse)) */
-    public static BigDecimal calculate(BigDecimal qtyTotal, BigDecimal lateAction, BigDecimal lateResponse,
+    /* formula: result = (qtyTotal * pointModCA) 
+        + (lateAction * pointModLateAction) 
+        + (taskPlanLateAction * pointModLateAction) 
+        + (lateResponse * pointModLateResponse)) */
+    public static BigDecimal calculate(BigDecimal qtyTotal, BigDecimal lateAction, BigDecimal taskPlanLateAction, BigDecimal lateResponse,
             BigDecimal pointModCA, BigDecimal pointModLateAction, BigDecimal pointModLateResponse) {
         
         BigDecimal res = BigDecimal.ZERO;
@@ -66,8 +78,13 @@ public class SpCaDemerit {
             if (!isNull(qtyTotal) && !isNull(pointModCA)) {
                 res = qtyTotal.multiply(pointModCA);
             }
-            if (!isNull(lateAction) && !isNull(pointModLateAction)) {
-                res = res.add(lateAction.multiply(pointModLateAction));
+            if (!isNull(pointModLateAction)) {
+                if (!isNull(lateAction)) {
+                    res = res.add(lateAction.multiply(pointModLateAction));
+                }
+                if (!isNull(taskPlanLateAction)) {
+                    res = res.add(taskPlanLateAction.multiply(pointModLateAction));
+                }
             }
             if (!isNull(lateResponse) && !isNull(pointModLateResponse)) {
                 res = res.add(lateResponse.multiply(pointModLateResponse));
@@ -81,7 +98,7 @@ public class SpCaDemerit {
     }
 
     public void calculate(BigDecimal pointModCA, BigDecimal pointModLateAction, BigDecimal pointModLateResponse) {
-        this.result = SpCaDemerit.calculate(this.qtyTotal, this.lateAction, this.lateResponse,
+        this.result = SpCaDemerit.calculate(this.qtyTotal, this.lateAction, this.taskPlanLateAction, this.lateResponse,
                 pointModCA, pointModLateAction, pointModLateResponse);
     }
     

@@ -69,6 +69,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
     private String partDescription;
     private String supplierName;
     private String hostOrganization;
+    private long riPoLineItemPk;
     
     public PurchasingDetailListResponseDTO(){};
     
@@ -120,7 +121,7 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.supplierPartNumber = (String)queryResult[26];
         if (!isNull(queryResult[27])) {
             long relNum = ((BigDecimal)queryResult[27]).longValue();
-            this.revision = relNum;
+            this.releaseNumber = relNum;
         }
         if (!isNull(queryResult[28])) {
             long num = ((BigDecimal)queryResult[28]).longValue();
@@ -140,6 +141,10 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
         this.partDescription = (String)queryResult[37];
         this.supplierName = (String)queryResult[38];
         this.hostOrganization = (String)queryResult[39];
+        if (!isNull(queryResult[40])) {
+            long pkNum = ((BigDecimal)queryResult[40]).longValue();
+            this.riPoLineItemPk = pkNum;
+        }
     }
 
     
@@ -453,6 +458,14 @@ public class PurchasingDetailListResponseDTO extends BaseDTO {
 
     public void setShipmentNumber(long shipmentNumber) {
         this.shipmentNumber = shipmentNumber;
+    }
+    
+    public long getRiPoLineItemPk() {
+        return riPoLineItemPk;
+    }
+    
+    public void setRiPoLineItemPk(long riPoLineItemPk) {
+        this.riPoLineItemPk = riPoLineItemPk;
     }
 
     public String getHostOrganization() {

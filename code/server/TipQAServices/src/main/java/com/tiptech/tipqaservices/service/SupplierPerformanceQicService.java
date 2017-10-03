@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceQualitativeDAO;
 import com.tiptech.tipqadatamodel.domain.SpQualitative;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
@@ -49,18 +50,19 @@ public class SupplierPerformanceQicService {
         return resultList;
     }
     
-    public List<SrVendorRateQic> executeQicRating(SupplierPerformanceRequestDTO request, SpRatingResult spSupplierRatingResult) throws Exception {
+    public List<SrVendorRateQic> executeQicRating(SpSupplierSearch spSupplierSearch,
+            SupplierPerformanceRequestDTO request, SpRatingResult spSupplierRatingResult) throws Exception {
         
-        List<SrVendorRateQic> qualitativeRecords = null;
-        
-        qualitativeRecords = calculateQicSupplierRating(request, spSupplierRatingResult);
+        List<SrVendorRateQic> qualitativeRecords = calculateQicSupplierRating(spSupplierSearch, 
+                request, spSupplierRatingResult);
     
         return qualitativeRecords;
     }
     
-    public List<SrVendorRateQic> calculateQicSupplierRating(SupplierPerformanceRequestDTO request, SpRatingResult spSupplierRatingResult) throws Exception {
+    public List<SrVendorRateQic> calculateQicSupplierRating(SpSupplierSearch spSupplierSearch, 
+            SupplierPerformanceRequestDTO request, SpRatingResult spSupplierRatingResult) throws Exception {
         
-        List<SrQicRanks> qicRankList = getSupplierQicRankRecords(request.getSupplier(), request.getBusinessUnit());
+        List<SrQicRanks> qicRankList = getSupplierQicRankRecords(spSupplierSearch.getSupplier(), request.getBusinessUnit());
         
         List<SrVendorRateQic> resultList = new ArrayList<>();
         

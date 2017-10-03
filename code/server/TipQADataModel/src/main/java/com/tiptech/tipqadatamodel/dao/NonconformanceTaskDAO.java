@@ -97,7 +97,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, ");
         sql.append(" NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, ");
         sql.append(" NC_TASK_CODE.TASK_PLAN_TYPE, NCD.DISPOSITION, GDC.DIS_LONG_DESC, NC_TASK_PLAN.NC_TASK_PLAN_PK, ");
-        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT, NC_TASK_PLAN.LINE_NUMBER \n");
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -152,7 +152,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
+    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, String businessUnit, Long ncsn, String ncLetter, List<String> ncLetterList, long lineNumber) throws Exception{
         if (businessUnitList == null || businessUnitList.isEmpty()){
             return null;//Malformed input.
         }
@@ -166,7 +166,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append(" NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, ");
         sql.append(" NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, ");
         sql.append(" NC_TASK_CODE.TASK_PLAN_TYPE, NCD.DISPOSITION, GDC.DIS_LONG_DESC, ");
-        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT \n");
+        sql.append(" NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN, NC_TASK_PLAN.RESULT_MTSN, NC_TASK_PLAN.DATE_MODIFIED, NC_TASK_PLAN.EXTENDED_BY, NC_TASK_PLAN.IS_TASK_PLAN_TEXT_REVISED, NC_TASK_PLAN.LAST_ESC_LOGINID, NC_TASK_PLAN.NEXT_ESC_DATE, NC_TASK_PLAN.REVISION, NC_TASK_PLAN.WHO_MODIFIED, NC_TASK_PLAN.BUSINESS_UNIT, NC_TASK_PLAN.LINE_NUMBER \n");
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -179,6 +179,9 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("  ON (NCD.DISPOSITION = GDC.DIS_CODE) \n");
         sql.append("  AND (NCD.BUSINESS_UNIT = GDC.BUSINESS_UNIT) \n");
         sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
+        if(!(isNull(lineNumber) || lineNumber == 0)){
+            sql.append("AND (NC_TASK_PLAN.LINE_NUMBER = :lineNumber) \n");
+        }
         sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
         if(isNull(ncLetterList)){
             if (ncLetter != null){
@@ -201,6 +204,10 @@ public class NonconformanceTaskDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        if(!(isNull(lineNumber) || lineNumber == 0)){
+            query.setParameter("lineNumber", lineNumber);
+        }
         query.setParameter("ncsn", ncsn);
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
@@ -234,7 +241,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         List<Object[]> queryResponse = query.list();
         HashSet lettersAndLine = new HashSet();
         for(Object[] letter : queryResponse){
-            lettersAndLine.add(((String)letter[0])+((String)letter[1]));
+            lettersAndLine.add(((String)letter[0])+(String.valueOf(letter[1])));
         }
         return lettersAndLine;
   }

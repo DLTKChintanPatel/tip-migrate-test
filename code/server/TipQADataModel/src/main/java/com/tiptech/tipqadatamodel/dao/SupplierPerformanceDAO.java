@@ -145,7 +145,7 @@ public class SupplierPerformanceDAO {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorRateActivity.class);
-        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().toString().substring(0, 1)));
+        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().getValue()));
         cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
             cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
@@ -180,7 +180,7 @@ public class SupplierPerformanceDAO {
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorRateQm.class);
-        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().toString().substring(0, 1)));
+        cr.add(Restrictions.eq("ratingType", spSupplierSearch.getCalcType().getValue()));
         cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
         if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
             cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
@@ -315,8 +315,6 @@ public class SupplierPerformanceDAO {
                 tx.rollback();
 
             }
-
-
             session.close();
             throw e;
         }      
@@ -343,10 +341,10 @@ public class SupplierPerformanceDAO {
                 ratingType = "P";
                 break;
             case COMMODITY:
-                ratingType = "V";
+                ratingType = "C";
                 break;
             default :   //SUPPLIER
-                ratingType = "C";
+                ratingType = "V";
                 break;
         }
 
@@ -381,7 +379,7 @@ public class SupplierPerformanceDAO {
         long eMonth = Long.valueOf(endMonth); 
         //e.g. startYear = 2017, startMonth = 1; endYear = 2015, endMonth = 12
         if (sYear == eYear) {
-            //and (R_YR = startYear and R_MNT < startMonth) and (R_YR = endYear and R_MNT >= endMonth) 
+            //and (R_YR = startYear and R_MNT <= startMonth) and (R_YR = endYear and R_MNT >= endMonth) 
             cr.add(Restrictions.eq("RYr", sYear));
             cr.add(Restrictions.le("RMnt", sMonth));
             cr.add(Restrictions.eq("RYr", eYear));
@@ -411,12 +409,12 @@ public class SupplierPerformanceDAO {
             activityField = "poActivity";
         }
         if ("A".equals(calcByActiveOrCalendar)) {
-            cr.add(Restrictions.eq(activityField, activityType.toString().substring(0, 1)));
+            cr.add(Restrictions.eq(activityField, activityType.getValue()));
         }
         else {
             List<String> activityList = new ArrayList<>();
-            activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.toString().substring(0, 1));
-            activityList.add(activityType.toString().substring(0, 1));  //R or P
+            activityList.add(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.getValue());
+            activityList.add(activityType.getValue());  //R or P
             cr.add(Restrictions.in(activityField, activityList));
         }
 

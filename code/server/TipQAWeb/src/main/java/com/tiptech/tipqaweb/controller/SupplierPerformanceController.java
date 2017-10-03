@@ -5,12 +5,15 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierNameRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,14 +34,17 @@ public class SupplierPerformanceController {
     @Autowired
     SupplierPerformanceService supplierPerformanceService;
     
-    /** @TODO Need to return a list or an array of multiple DTOs-
-     * SupplierRIDelivery, 
+    /** SupplierRIDelivery, 
      * SupplierRIQuality,
      * SupplierPODelivery, 
-     * SupplierNcTransaction, 
-     * SuppliercaTransaction,
-     * SupplierRatingResponseDTO,
-     * SupplierBlended, and so on
+     * SpCaRate,
+     * SpNcRate, 
+     * SpQualitative
+     * SpBlendRate,
+     * SpBlendMonthMatrix
+     * SpBlendMonthSummary
+     * @param req SupplierPerformanceRequestDTO
+     * @return SupplierPerformanceResponseDTO
      */
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRating", method = RequestMethod.PUT)
     public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req){
@@ -50,10 +56,49 @@ public class SupplierPerformanceController {
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            //List<SupplierRIDelivery> response = new ArrayList();
-            //response.add(new SupplierRIDelivery());
-            //response.get(0).setMessage("Service failed due to unexpected exception.");
             response = new SupplierPerformanceResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierPerformance/validateSupplier", method = RequestMethod.PUT)
+    public @ResponseBody SupplierNameResponseDTO validateSupplier(@RequestBody SupplierNameRequestDTO req){
+        SupplierNameResponseDTO response;
+        try {
+            response = supplierPerformanceService.validateSupplier(req);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupplierNameResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierPerformance/validatePartNumber", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req){
+        BaseDTO response;
+        try {
+            response = supplierPerformanceService.validatePartNumber(req);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/SupplierPerformance/validateCommodity", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO validateCommodity(@RequestBody ValidateCommodityRequestDTO req){
+        BaseDTO response;
+        try {
+            response = supplierPerformanceService.validateCommodity(req);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }

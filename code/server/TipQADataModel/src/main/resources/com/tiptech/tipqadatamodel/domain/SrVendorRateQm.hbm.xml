@@ -165,5 +165,11 @@
         <comment>Weighted PO Delivery</comment>
       </column>
     </property>
+    <property name="caTaskPlanLateAction" type="big_decimal">
+      <column name="CA_TASK_PLAN_LATE_ACTION" precision="12">
+        <comment>Corrective Action Task Plan Late Actions: The number of Corrective Action Documents chargeable against a Supplier with a Task Plan Action Due Date that has not been met by
+                the Supplier.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

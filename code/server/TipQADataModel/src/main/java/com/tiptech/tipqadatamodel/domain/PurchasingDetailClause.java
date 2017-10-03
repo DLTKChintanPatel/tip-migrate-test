@@ -12,13 +12,14 @@ import static java.util.Objects.isNull;
  *
  * @author mwi
  */
-public class PurchasingDetailClause {
+public class PurchasingDetailClause implements java.io.Serializable {
     private String businessUnit;
     private String clauseCode;
     private String origBusinessUnit;
     private String clauseDesc;
     private long clauseMtsn;
     private long attachmentGrp;
+    private long riPoLineItemClausePk;
     
     public PurchasingDetailClause(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
@@ -33,6 +34,17 @@ public class PurchasingDetailClause {
             long aGrp = ((BigDecimal)queryResult[5]).longValue();
             this.attachmentGrp = aGrp;
         }
+        this.riPoLineItemClausePk = ((BigDecimal)queryResult[6]).longValue();
+    }
+    
+    public PurchasingDetailClause(String businessUnit, String clauseCode, String origBusinessUnit, String clauseDesc, long clauseMtsn, long attachmentGrp, long riPoLineItemClausePk) {
+        this.businessUnit = businessUnit;
+        this.clauseCode = clauseCode;
+        this.origBusinessUnit = origBusinessUnit;
+        this.clauseDesc = clauseDesc;
+        this.clauseMtsn = clauseMtsn;
+        this.attachmentGrp = attachmentGrp;
+        this.riPoLineItemClausePk = riPoLineItemClausePk;     
     }
 
     public String getBusinessUnit() {
@@ -82,5 +94,14 @@ public class PurchasingDetailClause {
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
+
+    public long getRiPoLineItemClausePk() {
+        return riPoLineItemClausePk;
+    }
+
+    public void setRiPoLineItemClausePk(long riPoLineItemClausePk) {
+        this.riPoLineItemClausePk = riPoLineItemClausePk;
+    }
         
+    
 }

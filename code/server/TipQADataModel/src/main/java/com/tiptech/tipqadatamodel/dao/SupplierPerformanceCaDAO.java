@@ -17,8 +17,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -200,7 +198,7 @@ public class SupplierPerformanceCaDAO {
         
     }
 
-    public List<SupplierCaTransaction> getSupplierCaRecords(SupplierPerformanceRequestDTO request, SrSetup srSetup,
+    public List<SupplierCaTransaction> getSupplierCaRecords(SpSupplierSearch spSupplierSearch, SrSetup srSetup,
             Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, List<String> businessUnitMBUList) {    
         
         StringBuilder sql = new StringBuilder(2048);
@@ -219,6 +217,7 @@ public class SupplierPerformanceCaDAO {
         sql.append("  C.CA_DATE_REQ,");
         sql.append("  C.CA_FLW_DATE,");
         sql.append("  C.CA_FLW_ACTION_DUE,");
+        sql.append("  C.CA_SUMMARY,");
         sql.append("  T.USE_DATE_RESPONSE_RECEIVED ");
         sql.append("FROM CORRECT C, CA_TYPE T ");
         sql.append("WHERE (C.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
@@ -232,11 +231,13 @@ public class SupplierPerformanceCaDAO {
         //  or all child BUs.
         sql.append("  AND (C.BUSINESS_UNIT IN (:CHILD_BU_LIST)) ");
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
             sql.append("  AND (C.CA_PN = :PART_NUMBER) ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
             sql.append("  AND (C.CA_COMMODITY = :COMM_REF_NUM) ");
         }
         
@@ -247,14 +248,16 @@ public class SupplierPerformanceCaDAO {
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
         query.setParameter("startDateOfMonth", startDateOfMonth);
         query.setParameter("endDateOfMonth", endDateOfMonth);
-        query.setParameter("SUPPLIER", request.getSupplier());
+        query.setParameter("SUPPLIER", spSupplierSearch.getSupplier());
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-            query.setParameter("PART_NUMBER", request.getPartNumber());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            query.setParameter("PART_NUMBER", spSupplierSearch.getPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            query.setParameter("COMM_REF_NUM", request.getCommodityCode());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
         List<Object[]> qryResponse = query.list();

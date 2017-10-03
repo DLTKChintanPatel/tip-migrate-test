@@ -1,0 +1,98 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
+import java.util.List;
+
+/**
+ *
+ * @author pkk
+ */
+public class PurchasingDetailUpdateRequestDTO {
+    private PurchasingDetailUpdatePo purchasingDetailRecord;
+    private String businessUnit;
+    private String activateOutboundPoRouting;
+    private String newRouteCode;
+    private String newInspRequired;
+    private long purchaseNotesMtsn;
+    private String purchaseNotes;
+    private boolean purchaseNotesChanged;
+    private String loginId;
+
+    public PurchasingDetailUpdatePo getPurchasingDetailRecord() {
+        return purchasingDetailRecord;
+    }
+
+    public void setPurchasingDetailRecord(PurchasingDetailUpdatePo purchasingDetailRecord) {
+        this.purchasingDetailRecord = purchasingDetailRecord;
+    }
+   
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getActivateOutboundPoRouting() {
+        return activateOutboundPoRouting;
+    }
+
+    public void setActivateOutboundPoRouting(String activateOutboundPoRouting) {
+        this.activateOutboundPoRouting = activateOutboundPoRouting;
+    }
+
+    public String getNewRouteCode() {
+        return newRouteCode;
+    }
+
+    public void setNewRouteCode(String newRouteCode) {
+        this.newRouteCode = newRouteCode;
+    }
+
+    public String getNewInspRequired() {
+        return newInspRequired;
+    }
+
+    public void setNewInspRequired(String newInspRequired) {
+        this.newInspRequired = newInspRequired;
+    }
+
+    public String getPurchaseNotes() {
+        return purchaseNotes;
+    }
+
+    public void setPurchaseNotes(String purchaseNotes) {
+        this.purchaseNotes = purchaseNotes;
+    }
+
+    public long getPurchaseNotesMtsn() {
+        return purchaseNotesMtsn;
+    }
+
+    public void setPurchaseNotesMtsn(long purchaseNotesMtsn) {
+        this.purchaseNotesMtsn = purchaseNotesMtsn;
+    }
+
+    public boolean isPurchaseNotesChanged() {
+        return purchaseNotesChanged;
+    }
+
+    public void setPurchaseNotesChanged(boolean purchaseNotesChanged) {
+        this.purchaseNotesChanged = purchaseNotesChanged;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+}
