@@ -156,7 +156,7 @@ class GridViewController extends PurchasingDetailController{
             }
             this.gridViewService.getRouteCodeList(params).then(data => {
                 this.routeCodeList = this.gridViewService.routeCodeList;
-                //TODO: add auto complete text box.  The autocomplete results display behind the modal window.
+                //TODO: add auto complete text box.  The autocomplete results do not display very well in the modal window.
                 //$("#routeCode").autocomplete({
                 //    source: this.routeCodeList
                 //})
