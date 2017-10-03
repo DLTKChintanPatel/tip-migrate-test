@@ -63,6 +63,8 @@ class SourceListController extends SourceInspectionController {
                 }else{
                     if(data){
                         this.domain.setDomainData(data);
+                        this.siResultData = data;
+                        this.domain.setResultData(this.siResultData);
                         this.navigateBasedOnStatus(e.data, this.fromState);
                         this.loadSIListGrid();
                     }

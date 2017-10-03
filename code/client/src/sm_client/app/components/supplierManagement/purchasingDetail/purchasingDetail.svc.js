@@ -15,6 +15,9 @@ class PurchasingDetailService {
         this.currentPOLine = {};
         this.anyPurchaseOrders = false;
         this.anyCurrentShipments = false;
+        this.massUpdateData = [];
+        this.routeCodeList = [];
+        this.unprocessedMassUpdateMessage = "";
         
         this.multipleSelection = false;
         this.resetPurchaseDataFilters();
@@ -293,6 +296,16 @@ class PurchasingDetailService {
             },
             {
                 alignment: 'center',
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
                 dataField: 'altPartNumber',
                 caption: lang.ALT_PART_NUMBER,
             },
@@ -447,6 +460,48 @@ class PurchasingDetailService {
         $log.info('getSpecificRemarks', params);
         
         return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    processMassUpdate(params){
+        this.unprocessedMassUpdateMessage = "";
+        this.MassUpdateData = this.dataService.processMassUpdate(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.massUpdateData = data.data; 
+                this.poLineList = this.massUpdateData.purchasingDetailList;
+                let preventedRecordsMessage = this.massUpdateData.preventedRecordsMessage;
+                if (preventedRecordsMessage) {
+                    //TODO: The message variable is populating ok, but the message does not display.
+                    this.warningMessage = preventedRecordsMessage;
+                    angular.element('#warningMess').modal('show'); 
+                }
+            }
+        })
+        return this.MassUpdateData;
+    }
+
+    getRouteCodeList(params){
+        this.routeCodeList = this.dataService.getRouteCodeList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.routeCodeList = data.data;
+            }
+        })
+        return this.routeCodeList;
     }
 
     static factory(dataService) {

@@ -1320,6 +1320,20 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
+    unlockNc(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('Nonconformances/Unlock', params);
+        } else {
+            return this.doPut('Nonconformances/Unlock', params);
+        }
+    }
+
+    saveAndCleanupNc(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('nc/cleanup', params);
+        }
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1421,6 +1435,14 @@ class DataService {
 
     saveSurveyRecord(params){
         return this.doPut('/sm/saveSurveyRecord',params);   
+    }
+
+    processMassUpdate(params){
+        return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
+    }
+
+    getRouteCodeList(params){
+        return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
