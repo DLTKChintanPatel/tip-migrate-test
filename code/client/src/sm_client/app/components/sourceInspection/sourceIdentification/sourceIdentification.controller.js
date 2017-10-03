@@ -25,6 +25,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
         this.siRecord = {};
+        this.selectedRowData = {};
     }
 
     assingViewDataSources(criticalView, quantityView) {
@@ -91,16 +92,16 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "dateInsp",
             },
-             {
-                id: "",
+            {
+                id: "partDesc",
                 elementType: "input",
                 displayLabelID: "DESCRIPTION",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
-                //dataSourceName: "siRecord", // TODO
-                //bindValue: "caPn",
+                dataSourceName: "selectedRowData",
+                bindValue: "partDesc",
             },
             {
                 id: "whoResp",
@@ -113,7 +114,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "whoResp",
             },
-             {
+            {
                 id: "lotQty",
                 elementType: "input",
                 displayLabelID: "INSPECTION_QTY",
@@ -124,7 +125,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "lotQty",
             },
-             {
+            {
                 id: "partRevision",
                 elementType: "input",
                 displayLabelID: "PART_REVISION",
@@ -135,29 +136,29 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "partRevision",
             },
-             {
-                id: "",
+            {
+                id: "inspBy",
                 elementType: "input",
                 displayLabelID: "INSPECTED_BY",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
-                //dataSourceName: "siRecord", // TODO
-                //bindValue: "caPn",
+                dataSourceName: "siRecord",
+                bindValue: "inspBy",
             },
-             {
-                id: "",
+            {
+                id: "dateCompleted",
                 elementType: "input",
                 displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
-               // dataSourceName: "caRecord", // TODO
-               // bindValue: "caPn",
+                dataSourceName: "siRecord",
+                bindValue: "dateCompleted",
             },
-             {
+            {
                 id: "manufacturer",
                 elementType: "input",
                 displayLabelID: "MANUFACTURER",
@@ -216,7 +217,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "lineNumber",
             }, 
-             {
+            {
                 id: "srcDateInserted",
                 elementType: "input",
                 displayLabelID: "DATE_SOURCE_INSERTED",
@@ -249,6 +250,7 @@ class SourceIdentificationController extends SourceInspectionController {
      /** bindDataToScreen binds the SI information to the UI: Fields, grids and the SI Objective attachment bar. */
     bindDataToScreen() {
         this.siRecord = this.siIdentificationData.riRecord? this.siIdentificationData.riRecord : this.siRecord;
+        this.selectedRowData = this.siIdentificationData;
         // this.formatDate();
         this.loadUILayout();
     }

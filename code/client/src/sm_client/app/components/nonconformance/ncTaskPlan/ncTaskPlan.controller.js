@@ -40,7 +40,6 @@ class NcTaskPlanController extends NonconformanceController {
         this.ncRecord = this.ncDomainData.ncRecord;
         if(!this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "T"){
             this.addDeleteDisable = true;
-            
         }
         if(this.ncPwadmin.allowTaskPlanSequence == "F"){
             this.reSeqDisable = true;

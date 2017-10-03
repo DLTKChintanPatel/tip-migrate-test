@@ -20,6 +20,10 @@ class sourceIdentificationService {
             "partRevision": params.partRevision,
             "manufacturer":params.manufacturer,
             "inspStatus": params.inspStatus,
+            "lotQty": params.lotQty,
+            "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
+            //beginningSN
+            //endingSN
             "serials":  ["AK2001","AK2002"] //TODO Need to update
             
         }
