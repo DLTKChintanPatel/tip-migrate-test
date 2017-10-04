@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class SmProcessCapabilityController extends SupplierMasterController {
     constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
@@ -12,9 +12,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.fromState = $stateParams.fromState;
         this.supplierMasterDomain = suppliermasterdomain;
         this.smProcessCapabilityService = smProcessCapabilityService;
-        this.smProcessCapabilityGridContainer = 'smProcessCapabilityGridContainer';
-        this.smTypeListGridContainer = 'smTypeListGridContainer';
-        this.processCodesSelectGridContainer = 'processCodesSelectGridContainer';
+        this.smProcessCapabilityGridContainer = this.enums.PROCESS_CAPABILITY_GRID_CONTAINER;
+        this.smProcessCapabilityGridGenericName = this.enums.PROCESS_CAPABILITY_GRID_GENERIC_NAME;
+        this.processCodesSelectGridContainer = this.enums.PROCESS_CODES_SELECT_GRID_CONTAINER;
+        this.processCodesSelectGridGenericName = this.enums.PROCESS_CODES_SELECT_GRID_GENERIC_NAME;
         this.smProcessCapabilityGridConfig = this.getListGridConfig();
         this.gridCanEdit = true;
         this.initAttachmentBars();
@@ -111,6 +112,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
             gridSaveEditData(this.smProcessCapabilityGridContainer);
             this.saveProcessCapability(true);        
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGridGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGridGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;   
     }
@@ -148,10 +151,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let request = {
             loginId : this.userData.loginId,
             businessUnit: this.userData.businessUnit,
-            // supplierNumber: this.suppliermasterSelectedRow.supplier, 
-            // siteCode: this.suppliermasterSelectedRow.siteCode, 
-            supplierNumber: '9',            
-            siteCode: 'MFG SITE1',
+            supplierNumber: this.suppliermasterSelectedRow.supplier, 
+            siteCode: this.suppliermasterSelectedRow.siteCode, 
             processCapabilities: this.smProcessCapabilityGridData
         }
         return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)
@@ -165,10 +166,11 @@ class SmProcessCapabilityController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     angular.element('#warningMess').modal('show');
+                    if (data.messageType == 'INFO'){
+                        this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                    }
                 }else{
                     this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
-                    // this.resetRevisionFlag();
-                    // this.updateViews();
                 }
         });
     }
@@ -227,22 +229,28 @@ class SmProcessCapabilityController extends SupplierMasterController {
     }
 
     openProcessCodeSelectGrid() {
-        this.processCodesSelectGridConfig = this.getProcessCodesSelectGridConfig();
-        let request = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+        if(this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm === 'T'){
+            //Allow user to select from list
+            this.processCodesSelectGridConfig = this.getProcessCodesSelectGridConfig();
+            let request = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit
+            }
+            this.processCodes = [];
+            this.smProcessCapabilityService.getProcessCodes(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.processCodes = data.processCodesList;
+                    }
+                });
+            angular.element('#ProcessCodesSelect').modal('show');       
+        }else{
+            //Allow user to insert manually 
+            angular.element('#InsertProcessCode').modal('show');            
         }
-        this.processCodes = [];
-        this.smProcessCapabilityService.getProcessCodes(request)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }else{
-                   this.processCodes = data.processCodesList;
-               }
-           });
-       angular.element('#ProcessCodesSelect').modal('show');
    }
 
    getProcessCodesSelectGridConfig() {
@@ -255,13 +263,32 @@ class SmProcessCapabilityController extends SupplierMasterController {
         gridConfig['selection'] = {
             mode: "multiple"
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.processCodesSelectGridContainer, this.processCodesSelectGridGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.processCodesSelectGridContainer, this.processCodesSelectGridGenericName, this.gridConfigList, this.vari[0]);
+
        return gridConfig;
    }
 
-   insertProcessCodes() {
+   insertSingleProcessCode() {
+        let processCapabilityObject = {
+            processCode: this.newProcessCode.toUpperCase(),
+            businessUnit: this.userData.businessUnit,
+            origBusinessUnit: this.userData.businessUnit
+        }
+        let rowData = [];
+        rowData.push(processCapabilityObject);
+        this.insertProcessCodes(rowData, true);
+   }
+
+   insertProcessCodes(rowData, insertingSingle) {
         $log.info('insertTask');
-        let dataGrid = getGridInstance(this.processCodesSelectGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
+        let selectedRows = null;
+        if(insertingSingle){
+            selectedRows = rowData;
+        }else{
+            let dataGrid = getGridInstance(this.processCodesSelectGridContainer);
+            selectedRows = dataGrid.getSelectedRowsData(0);
+        }
         if(!selectedRows){
             return;
         }

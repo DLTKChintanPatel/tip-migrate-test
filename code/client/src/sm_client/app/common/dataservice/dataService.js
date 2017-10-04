@@ -1383,7 +1383,14 @@ class DataService {
     getSrProcessCodes(request){
         return this.doPut('supplierMaster/processCodes', request);
     }
+    
+    getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);   
+    }
 
+    saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);   
+    }
 
     getSrConfigurationDetails(request){
         return this.doPut('/sm/getSrConfigurationDetails',request);
@@ -1433,12 +1440,27 @@ class DataService {
         return this.doPut('/supplierMaster/getSiteDetails',params);   
     }
 
+    getSupplierName(params){
+        return this.doPut('//SupplierPerformance/validateSupplier',params);   
+    }
+
     getSurveyRecord(params){
         return this.doPut('/sm/getSurveyRecord',params);   
     }
+    getReportSetupRecord(params){
+        return this.doPut('/sm/getReportSetupRecord',params);   
+    }
 
-    saveSurveyRecord(params){
-        return this.doPut('/sm/saveSurveyRecord',params);   
+    saveReportSetupRecord(params){
+        return this.doPut('/sm/saveReportSetupRecord',params);   
+    }
+
+    processMassUpdate(params){
+        return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
+    }
+
+    getRouteCodeList(params){
+        return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

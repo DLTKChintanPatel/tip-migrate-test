@@ -11,10 +11,8 @@ class smProcessCapabilityService {
         let request = {
             loginId: userData.loginId,
             businessUnit: userData.businessUnit,
-            // supplierNumber: params.supplier,            
-            // siteCode: params.siteCode
-            supplierNumber: '9',            
-            siteCode: 'MFG SITE1'
+            supplierNumber: params.supplier,            
+            siteCode: params.siteCode
         }
         return this.dataService.getProcessCapabilities(request).then(result => result.data);
     }

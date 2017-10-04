@@ -6,8 +6,9 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class ReceivingQualityController extends ProcessMonthlyResultsController {
     constructor(receivingQualityService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, $state, $stateParams, $q, $scope);
+        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope);
 
+        this.domain = processmonthlyresultsdomain;
         this.receivingQualityService = receivingQualityService;
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;

@@ -45,17 +45,12 @@
                     {{vm.vari[0].SM_SURVEY_RESULTS}}
                 </a>
         </li>
-        <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smsupplierrecovery"
-                aria-controls="tab_disposition" role="tab">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}
-            </a>
-        </li>
-        <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].PROCESS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smprocesscapability"
-                aria-controls="tab_disposition" role="tab">{{vm.vari[0].PROCESS}}
+        <li id="supplierReportSetup" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smreportsetup"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_REPORT_SETUP}}
                 </a>
         </li>
-        
     </ul>
     <ui-view></ui-view>
 </div>
