@@ -35,6 +35,8 @@ import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
@@ -631,6 +633,20 @@ public class NonconformanceController {
         }
         return response;
     }    
+    
+    @RequestMapping(value = "/nc/reassigNonconformance", method = RequestMethod.PUT)
+    public ReassignNcResponseDTO reassigNonconformance(@RequestBody ReassignNcRequestDTO request){
+        ReassignNcResponseDTO response;
+        try {
+            response = nonconformanceService.reassigNonconformance(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ReassignNcResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/nc/cleanup", method = RequestMethod.PUT)
     public BaseDTO ncCleanup(@RequestBody NonconformanceCleanupRequestDTO aRequest, HttpServletRequest request){
