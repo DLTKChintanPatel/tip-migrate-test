@@ -788,6 +788,7 @@ DM_IS_ACTIVE = Disposition Manager is Active. Please go to TipQa Client to revie
 NC_REASSIGNED_TO = Nonconformance has been reassined to 
 SAVE_NC_FIRST = Please save nonconformance first in order to reassign.
 RESEQUENCE_PLAN = Resequence Plan
+MOISTURE = Moisture Sensitivity Level
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
