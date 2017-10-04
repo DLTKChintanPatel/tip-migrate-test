@@ -1462,6 +1462,9 @@ class DataService {
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
+    getSupplierRecoveryDocumentTypeList(params){
+        return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
