@@ -12,11 +12,10 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.SpCaDemerit;
 import com.tiptech.tipqadatamodel.domain.SpCaRate;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
-import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -45,14 +44,14 @@ public class SupplierPerformanceCaService {
     @Autowired
     private SupplierPerformanceCaDAO supplierPerformanceCaDAO;
     
-    public List<SupplierCaTransaction> getSupplierCaRecords(SupplierPerformanceRequestDTO request, 
+    public List<SupplierCaTransaction> getSupplierCaRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {
         
         List<SupplierCaTransaction> resultList = null;
         if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0) || (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0) || (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultList = supplierPerformanceCaDAO.getSupplierCaRecords(
-                 request, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList);
+                 spSupplierSearch, srSetup, startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList);
         }
         return resultList;
     }
@@ -122,8 +121,8 @@ public class SupplierPerformanceCaService {
         }
     }
     
-    private List<SupplierCaTransaction> calculateCaRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+    private List<SupplierCaTransaction> calculateCaRating(SpSupplierSearch spSupplierSearch,
+            SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
 
@@ -131,7 +130,7 @@ public class SupplierPerformanceCaService {
         SpCaDemerit caDemerit = caRating.getDemerit();
 
                     
-        List<SupplierCaTransaction> resultList = getSupplierCaRecords(request, 
+        List<SupplierCaTransaction> resultList = getSupplierCaRecords(spSupplierSearch, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
@@ -151,8 +150,8 @@ public class SupplierPerformanceCaService {
         return resultList;
     }
     
-    public List<SupplierCaTransaction> executeCaRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+    public List<SupplierCaTransaction> executeCaRating(SpSupplierSearch spSupplierSearch,
+            SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
@@ -160,15 +159,14 @@ public class SupplierPerformanceCaService {
         if ((srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
                 || (srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
                 ) || (srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
-            caTransactions = calculateCaRating(calcType, request, srSetup, spSupplierRatingResult, 
+            caTransactions = calculateCaRating(spSupplierSearch, srSetup, spSupplierRatingResult, 
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         }
         
         return caTransactions;
     }
 
-    public void executeCaSiteRating (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, List<SupplierCaTransaction> caTransactions, 
+    public void executeCaSiteRating (SrSetup srSetup, List<SupplierCaTransaction> caTransactions, 
             String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
         
             SpCaRate caRating = spSiteRatingResult.getCaRate();

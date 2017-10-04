@@ -5,10 +5,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -163,4 +165,16 @@ public class SupplierManagementController {
         }
     }
     
+    @RequestMapping(value = "/SupplierManagement/getRouteCodeList", method = RequestMethod.PUT)
+    public @ResponseBody List<GRouteCodeResponseDTO> getRouteCodeList(@RequestBody BaseRequestDTO req){
+        try {
+            return purchasingDetailService.getRouteCodeList(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<GRouteCodeResponseDTO> response = new ArrayList();
+            response.add(new GRouteCodeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }    
 }

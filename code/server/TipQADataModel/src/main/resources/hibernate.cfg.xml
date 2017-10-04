@@ -131,6 +131,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendor.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GAppClass.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSurvey.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorReportSetup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrQICCodes.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrSetup.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrSetupHist.hbm.xml"/>
@@ -218,5 +219,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcAppr.hbm.xml"/> 
 	<mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorProcess.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GCommCode.hbm.xml"/> 
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GRouteCode.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

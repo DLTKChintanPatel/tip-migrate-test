@@ -7,10 +7,13 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -51,6 +54,12 @@ public class PurchasingDetailService {
     @Autowired
     private MemosDAO memosDao;
 
+    @Autowired
+    private GRouteCodeDAO routeCodeDao;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
 
         List<PurchasingDetailListResponseDTO> response;
@@ -152,9 +161,8 @@ public class PurchasingDetailService {
     }
 
     public PurchasingDetailUpdateResponseDTO processPurchasingDetailUpdate(PurchasingDetailUpdateRequestDTO request) throws Exception {
-        
         PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
-
+    
         //This call gets the RI Setup record with the highest revision
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
 
@@ -194,10 +202,34 @@ public class PurchasingDetailService {
             failedRecordMessage.append(tempMessage);
             
         }
+        
+        tempMessage = failedRecordMessage.toString();
+        
+        if (!StringHelper.isNullorEmpty(tempMessage)){
+            tempMessage = "The Inspection Required Flag could not be changed for some Purchase Orders because of existing Receiving records.\r\n" +
+                    "Receiving records exist for these Purhcase Orders:\r\n" +
+                    tempMessage;
+        }
 
-        response.setPreventedRecordsMessage(failedRecordMessage.toString());
+        response.setPreventedRecordsMessage(tempMessage);
+        
+        List<PurchasingDetailListResponseDTO> purchasingDetailList;
+        
+        Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), 
+                request.getBusinessUnit(), request.getMasterBusinessUnit());
+        
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary); 
+        
+        response.setPurchasingDetailList(purchasingDetailList);
+        
+        return response;
+    }
+    
+    public List<GRouteCodeResponseDTO> getRouteCodeList(BaseRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GRouteCodeResponseDTO> response = (List<GRouteCodeResponseDTO>)(Object)routeCodeDao.getRouteCodeList(businessUnitList);
+        
 
         return response;
-
     }
 }

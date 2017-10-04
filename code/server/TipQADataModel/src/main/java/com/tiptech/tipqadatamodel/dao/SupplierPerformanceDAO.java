@@ -315,8 +315,6 @@ public class SupplierPerformanceDAO {
                 tx.rollback();
 
             }
-
-
             session.close();
             throw e;
         }      

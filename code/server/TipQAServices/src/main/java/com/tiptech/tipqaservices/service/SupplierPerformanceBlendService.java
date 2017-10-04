@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.SpQuality;
 import com.tiptech.tipqadatamodel.domain.SpRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SpxDelivery;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SpVendorRateBlend;
@@ -54,8 +55,8 @@ public class SupplierPerformanceBlendService {
     
     /* send siteCode as "" if not managed by site */
     private List<SpVendorRateBlend> getSupplierRatesForBlendRating(SupplierPerformanceRequestDTO request,
-            SrSetup srSetup, EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, Boolean bySiteCode, String siteCode) {
+            SrSetup srSetup, SpSupplierSearch spSupplierSearch, EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, 
+            Boolean bySiteCode, String siteCode) {
         
         String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
 
@@ -77,17 +78,17 @@ public class SupplierPerformanceBlendService {
         int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
         
         List<SpVendorRateBlend> blendRateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(
-            calcType, 
+            spSupplierSearch.getCalcType(), 
             request.getBusinessUnit(), 
-            request.getSupplier(), 
+            spSupplierSearch.getSupplier(), 
             siteCode,
             startYear, 
             startMonth,
             endYear, 
             endMonth, 
             calcByActiveOrCalendar, 
-            request.getPartNumber(), 
-            request.getCommodityCode(),
+            spSupplierSearch.getPartNumber(), 
+            spSupplierSearch.getCommodity(),
             bySiteCode);
         
         return blendRateList;
@@ -441,7 +442,7 @@ public class SupplierPerformanceBlendService {
         
     }
     
-    public List<SpVendorRateBlend> executeBlendRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+    public List<SpVendorRateBlend> executeBlendRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             Boolean bySiteCode, String siteCode) throws Exception {
         
@@ -449,12 +450,14 @@ public class SupplierPerformanceBlendService {
 
         List<SpVendorRateBlend> supplierBlendRecords = null;
         if ("A".equals(calcByActiveOrCalendar)) {
-            supplierBlendRecords = getSupplierRatesForBlendRating(request, srSetup, calcType, null, bySiteCode, siteCode);
+            supplierBlendRecords = getSupplierRatesForBlendRating(request, srSetup, 
+                    spSupplierSearch, null, bySiteCode, siteCode);
         }
 
         for (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth : EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.values()) {
             if ("C".equals(calcByActiveOrCalendar)) {
-                supplierBlendRecords = getSupplierRatesForBlendRating(request, srSetup, calcType, blendMonth, bySiteCode, siteCode);
+                supplierBlendRecords = getSupplierRatesForBlendRating(request, srSetup, 
+                        spSupplierSearch, blendMonth, bySiteCode, siteCode);
             }
             calculateBlend(srSetup, spSupplierRatingResult, blendMonth, supplierBlendRecords);
 
