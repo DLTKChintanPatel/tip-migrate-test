@@ -20,11 +20,14 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.docTypes = ""      
         this.sqmData = [];
         this.lineRemarks = "";
+        this.availableDocTypes = [];
         this.gridContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
         this.supplierRecoveryListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
         this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;   
-        this.delimiter = this.supplierRecoveryService.getDelimiter();       
+        this.delimiter = this.supplierRecoveryService.getDelimiter(); 
+        this.specificRemarksAttachSettings = {};
+        this.initAttachmentBar();
 
         //If user open screen from supplier master then hide header and query fields
         if(this.currentState === "app.suppliermaster.smsupplierrecovery"){
@@ -32,7 +35,37 @@ class SupplierRecoveryController extends SupplierManagementController{
             this.createParamsAndLoadData();
         }else{
             this.isFromSupplierMaster = false;
+            var params = {
+                "businessUnit": this.userData.businessUnit
+            }
+            this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                }
+                this.availableDocTypes.push("");
+                for (var i=0; i < data.length; i++) {
+                    this.availableDocTypes.push(data[i]);
+                }
+            })
         }
+    }
+
+    initAttachmentBar() {
+        this.specificRemarksAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        super.setupAttachBars(this.specificRemarksAttachSettings);
+
     }
 
     listGridConfig(){
@@ -50,6 +83,7 @@ class SupplierRecoveryController extends SupplierManagementController{
             if(e.selectedRowsData.length){
                 this.currentIndex = this.sqmData.indexOf(e.selectedRowsData[0]);
                 this.getItemSpecificRemarks(e.selectedRowsData[0].itemMtsn);
+                this.specificRemarksAttachSettings.attachmentGrp = e.selectedRowsData[0].itemAttachmentGrp; 
             }
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierRecoveryListGenericName);                                                    
@@ -75,17 +109,17 @@ class SupplierRecoveryController extends SupplierManagementController{
 
     applyFilters(){
         let params = this.getParamBase();
-        if (this.supplier.length > 2){
-            params.supplierList = this.supplier.split(this.delimiter).map((item)=>item.trim());
+        if (this.supplier.length > 0){
+            params.supplierList = [this.supplier];
         }
-        if (this.canumber.length > 2){
-            params.caNumberList = this.canumber.split(this.delimiter).map((item)=>item.trim());
+        if (this.canumber.length > 0){
+            params.caNumberList = [this.canumber];
         }
-        if (this.refNumber.length > 2){
-            params.referenceDocumentList = this.refNumber.split(this.delimiter).map((item)=>item.trim());
+        if (this.refNumber.length > 0){
+            params.referenceDocumentList = [this.refNumber];
         }
-        if (this.docTypes.length > 2){
-            params.docTypeLIst = this.docTypes.split(this.delimiter).map((item)=>item.trim());
+        if (this.docTypes.length > 0){
+            params.docTypeList = [this.docTypes];
         }
 
         this.sqmData = this.supplierRecoveryService.getSQMData(params)
@@ -132,6 +166,7 @@ class SupplierRecoveryController extends SupplierManagementController{
         return {
                 "loginId" : userData.loginId,
                 "businessUnit" : userData.businessUnit,
+                "masterBusinessUnit" : userData.masterBusinessUnit,
                 "supplierList" : [],
                 "caNumberList" : [],
                 "referenceDocumentList": [],

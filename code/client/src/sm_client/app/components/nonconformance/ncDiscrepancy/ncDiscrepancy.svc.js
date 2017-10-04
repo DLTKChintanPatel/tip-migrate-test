@@ -10,6 +10,10 @@ class ncDiscrepancyService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    reassignNc(request){
+        return this.dataService.reassignNc(request).then(result => result.data);
+    }
+
     getNcSerialMaster(request){
         return this.dataService.getNcSerialMaster(request).then(result => result.data);
     }

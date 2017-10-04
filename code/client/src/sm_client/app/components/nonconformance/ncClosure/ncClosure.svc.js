@@ -18,6 +18,10 @@ class ncClosureService {
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
     // }
 
+    reassignNc(request){
+        return this.dataService.reassignNc(request).then(result => result.data);
+    }
+
     getAllocatedBasedOnLetterForCls(request){
         return this.dataService.getAllocatedBasedOnLetterForCls(request).then(result => result.data);
     }
