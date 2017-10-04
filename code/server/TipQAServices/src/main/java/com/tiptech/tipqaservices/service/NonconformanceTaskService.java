@@ -170,7 +170,6 @@ public class NonconformanceTaskService {
                 updateTaskPlan(ncTaskPlanDTO, ncTaskPlan, request, response, ncTypeHist, isNew, ncRecord);
                 this.updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);
-                ncTaskPlan.setLineNumber(0);
             }else{
                 NcTaskPlan ncTaskPlanOrig = ncTaskPlansFromDb.get(ncTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlan);

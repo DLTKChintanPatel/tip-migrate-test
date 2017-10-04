@@ -7,6 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
@@ -36,6 +38,8 @@ import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -114,6 +118,19 @@ public class SupplierMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/supplierMaster/getSupplierRecoveryDocumentTypeList", method = RequestMethod.PUT)
+    public @ResponseBody List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList(@RequestBody BaseRequestDTO req){
+        try {
+            return  supplierMasterService.getSupplierRecoveryDocumentTypeList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            List<SupplierRecoveryDocTypeResponseDTO> response = new ArrayList();
+            response.add(new SupplierRecoveryDocTypeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception." + e.getMessage());
+            return response;
+        }
+    }    
     
     @RequestMapping(value = "/supplierMaster/supplierProcessCapability/list", method = RequestMethod.PUT)
     public @ResponseBody SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList(@RequestBody SupplierProcessCapabilityRequestDTO req){
