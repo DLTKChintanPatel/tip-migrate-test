@@ -1334,6 +1334,10 @@ class DataService {
         }
     }
 
+    reassignNc(params){
+        return this.doPut('nc/reassigNonconformance', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

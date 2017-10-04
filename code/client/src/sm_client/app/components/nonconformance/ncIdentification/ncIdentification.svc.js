@@ -10,6 +10,10 @@ class ncIdentificationService {
         return this.dataService.saveNcIdentification(request).then(result => result.data);
     }
 
+    reassignNc(request){
+        return this.dataService.reassignNc(request).then(result => result.data);
+    }
+
     getNcRecord(request) {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
