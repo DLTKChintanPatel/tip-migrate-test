@@ -574,6 +574,8 @@ public class PurchasingDetailDAO extends BaseDAO {
 
         GHostPurchaseUpdates purchaseUpdates = new GHostPurchaseUpdates();
 
+        long pkValue = checkPurchasingOutbound(request.getPoNumber(), request.getPoLine(), request.getBusinessUnit());
+        
         try {
             purchaseUpdates.setBusinessUnit(request.getBusinessUnit());
             if (!StringHelper.isNullorEmpty(request.getHostOrganization())) {
@@ -593,8 +595,13 @@ public class PurchasingDetailDAO extends BaseDAO {
             purchaseUpdates.setPoNumber(request.getPoNumber());
             purchaseUpdates.setTranstat("R");
 
-            session.saveOrUpdate(purchaseUpdates);
-
+            if (pkValue > 0){
+                purchaseUpdates.setGHostPurchaseUpdatesPk(pkValue);
+                session.update(purchaseUpdates);
+            } else {
+                session.save(purchaseUpdates);
+            }
+                        
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -604,6 +611,20 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
     }
 
+    public long checkPurchasingOutbound(String poNumber, long poLine, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostPurchaseUpdates.class);
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GHostPurchaseUpdates> poOutboundRecords = cr.list();
+        if (poOutboundRecords.size() > 0){
+            return poOutboundRecords.get(0).getGHostPurchaseUpdatesPk();
+        } else {
+            return 0L;
+        }          
+    }
+    
     public void processRoutingOutbound(String poNumber, long poLine, String businessUnit) throws IllegalAccessException,
             InvocationTargetException {
         boolean routingExists = checkRoutingOutbound(poNumber, poLine, businessUnit);

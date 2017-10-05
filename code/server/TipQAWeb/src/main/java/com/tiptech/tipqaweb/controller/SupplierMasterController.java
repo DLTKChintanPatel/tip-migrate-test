@@ -7,6 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
@@ -16,7 +17,12 @@ import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
@@ -32,6 +38,8 @@ import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -111,6 +119,19 @@ public class SupplierMasterController {
         return response;
     }
     
+    @RequestMapping(value = "/supplierMaster/getSupplierRecoveryDocumentTypeList", method = RequestMethod.PUT)
+    public @ResponseBody List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList(@RequestBody BaseRequestDTO req){
+        try {
+            return  supplierMasterService.getSupplierRecoveryDocumentTypeList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            List<SupplierRecoveryDocTypeResponseDTO> response = new ArrayList();
+            response.add(new SupplierRecoveryDocTypeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception." + e.getMessage());
+            return response;
+        }
+    }    
+    
     @RequestMapping(value = "/supplierMaster/supplierProcessCapability/list", method = RequestMethod.PUT)
     public @ResponseBody SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList(@RequestBody SupplierProcessCapabilityRequestDTO req){
         SupplierProcessCapabilityListResponseDTO response = new SupplierProcessCapabilityListResponseDTO();
@@ -189,6 +210,35 @@ public class SupplierMasterController {
         return response;
     }
        
+
+    @RequestMapping(value = "/sm/getReportSetupRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorReportSetupResponseDTO getReportSetupRecord(@RequestBody VendorReportSetupRequestDTO req){
+        VendorReportSetupResponseDTO response = null;
+        try {
+            response = supplierMasterService.getReportSetupRecord(req);
+        } catch (Exception e) {
+            response = new VendorReportSetupResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/saveReportSetupRecord", method = RequestMethod.PUT)
+    public @ResponseBody VendorReportSetupSaveResponseDTO saveReportSetupRecord(@RequestBody VendorReportSetupSaveRequestDTO req){
+        VendorReportSetupSaveResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdateVendorReportSetup(req);
+        } catch (Exception e) {
+            response = new VendorReportSetupSaveResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/sm/getSurveyRecord", method = RequestMethod.PUT)
     public @ResponseBody VendorSurveyResponseDTO getSurveyRecord(@RequestBody VendorSurveyRequestDTO req){
         VendorSurveyResponseDTO response = null;
@@ -204,7 +254,7 @@ public class SupplierMasterController {
     }
     
     @RequestMapping(value = "/sm/saveSurveyRecord", method = RequestMethod.PUT)
-    public @ResponseBody VendorSurveyCreateOrUpdateResponseDTO getSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req){
+    public @ResponseBody VendorSurveyCreateOrUpdateResponseDTO saveSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req){
         VendorSurveyCreateOrUpdateResponseDTO response = null;
         try {
             response = supplierMasterService.createOrUpdateVendorSurvey(req);

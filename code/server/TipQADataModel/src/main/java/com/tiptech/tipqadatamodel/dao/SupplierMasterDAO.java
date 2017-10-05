@@ -135,6 +135,7 @@ public class SupplierMasterDAO {
             supplier.setSupplierType((String)item[18]);
             supplier.setSupplierMtsn((item[19] != null )?((BigDecimal)item[19]).longValueExact():0L);
             supplier.setDateReceivedOnDock((Date)item[20]);
+            supplier.setRStatus((String)item[21]);
             supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
             supplier.setLastYearRated((item[24] != null)?((BigDecimal)item[24]) : null);
             supplier.setOverall6Month((item[26] != null)?((BigDecimal)item[26]) : null);

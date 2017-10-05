@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
@@ -18,9 +19,11 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
+import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
@@ -29,6 +32,8 @@ import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
@@ -37,6 +42,10 @@ import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
@@ -95,6 +104,9 @@ public class SupplierMasterService {
     GVendorSurveyDAO gVendorSurveyDAO;
     
     @Autowired
+    GVendorReportSetupDAO gVendorReportSetupDAO;
+    
+    @Autowired    
     private SupplierRecoveryDAO supplierRecoveryDAO;
     
     @Autowired
@@ -104,7 +116,10 @@ public class SupplierMasterService {
     private GProcessCodesDAO gProcessCodesDAO;
     
     @Autowired
-    private SupplierProcessCapabilityDAO supplierProcessCapabilityDAO;
+    SupplierProcessCapabilityDAO supplierProcessCapabilityDAO;
+    
+    @Autowired
+    private GDllCodesDAO gDllCodesDao;
     
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
@@ -266,9 +281,16 @@ public class SupplierMasterService {
         response.setSubtierSuppliers(temp);
            return response;
     }
+    public List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList(BaseRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<SupplierRecoveryDocTypeResponseDTO> response = (List<SupplierRecoveryDocTypeResponseDTO>)(Object)gDllCodesDao.getGDllCodeList(businessUnitList, 57);
+        
+        return response;        
+    }
     public SupplierRecoveryList getSupplierRecoveryList(SupplierRecoveryRequestDTO req){
         SupplierRecoveryList response = new SupplierRecoveryList();
-        List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierList(), req.getCaNumberList(), req.getReferenceDocumentList(), req.getDocTypeLIst(), req.getBusinessUnit());
+        List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierList(), req.getCaNumberList(), 
+                req.getReferenceDocumentList(), req.getDocTypeList(), req.getBusinessUnit(), req.getMasterBusinessUnit());
         response.setSupplierRecovery(supRecovery); 
        return response;
     }
@@ -301,7 +323,7 @@ public class SupplierMasterService {
             if("T".equalsIgnoreCase(request.getIsSmUpdating())){
                 canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
             }
-            // Insert/update record into CORRECT/history table.
+            // Insert/update record into G_VENDOR_SITES table.
             if(canSave){
                 isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
                 if(isSuccess){
@@ -355,7 +377,7 @@ public class SupplierMasterService {
             if("T".equalsIgnoreCase(request.getIsSmUpdating())){
                 canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
             }
-            // Insert/update record into CORRECT/history table.
+            // Insert/update record into the G_VENDOR_SURVEY table.
             if(canSave){
                 isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey(smRecord);
                 if(isSuccess){
@@ -479,4 +501,56 @@ public class SupplierMasterService {
             capability.setProcessMtsn(memoService.saveMemo("G", capability.getBusinessUnit(), capability.getCommentsText(), capability.getProcessMtsn()));  
         }
     }
+    public VendorReportSetupResponseDTO getReportSetupRecord(VendorReportSetupRequestDTO req){
+        GVendorReportSetup vendorReportSetup = null;
+        
+        vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord(req.getBusinessUnit(),req.getSupplierNumber(), req.getSiteCode(), req.getrStatus());
+        VendorReportSetupResponseDTO vendorReportSetupDTO = new VendorReportSetupResponseDTO(vendorReportSetup);
+       
+        return vendorReportSetupDTO;
+        
+    }
+    
+    public VendorReportSetupSaveResponseDTO createOrUpdateVendorReportSetup (VendorReportSetupSaveRequestDTO request)throws Exception {
+        
+        VendorReportSetupSaveResponseDTO response = new VendorReportSetupSaveResponseDTO();
+        
+        boolean isSuccess = false;
+        boolean canSave = false;
+        
+        GVendorReportSetup smRecord = null;
+        GVendorReportSetup originalSmRecord = new GVendorReportSetup();
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+            smRecord = gVendorReportSetupDAO.getReportSetupRecord(request.getBusinessUnit(),
+                                                                  request.getSupplier(), 
+                                                                  request.getSiteCode(), 
+                                                                  request.getRStatus());
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+        }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
+            smRecord = new GVendorReportSetup(); 
+            canSave = true;
+        }
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
+            String[] excludedProperties = {"GVendorReportSetupPk"};
+            BeanUtils.copyProperties(request, smRecord, excludedProperties);
+            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
+            }
+            // Insert/update record into G_VENDOR_REPORT_SETUP table.
+            if(canSave){
+                isSuccess = gVendorReportSetupDAO.createOrUpdateVendorReportSetup(smRecord);
+                if(isSuccess){
+                    response.setSmRecord(smRecord);
+                }
+            }else{
+                response.setSmRecord(originalSmRecord);
+            }
+
+        }
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
+    
 }
