@@ -789,6 +789,11 @@ NC_REASSIGNED_TO = Nonconformance has been reassined to
 SAVE_NC_FIRST = Please save nonconformance first in order to reassign.
 RESEQUENCE_PLAN = Resequence Plan
 MOISTURE = Moisture Sensitivity Level
+ENTER_ACTION_DUE_DATE = Please enter Date Action Due.
+ENTER_VALID_LOGINID = Enterd loginid is Invalid. Please enter valid loginid.
+ENTER_TASK_CODE = Please enter in a Results Comment for Task Code 
+W_TASKSEQ = with task sequence 
+DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE = Date Extended cannot be before Date Action Due for Task Code
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection

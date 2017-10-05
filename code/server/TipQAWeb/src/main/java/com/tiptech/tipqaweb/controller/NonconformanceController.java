@@ -621,10 +621,10 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/getStandardClosure", method = RequestMethod.PUT)
-    public StandardClosureResponseDTO getStandardClosures(@RequestBody StandardClosureRequestDTO request){
-        StandardClosureResponseDTO response;
+    public @ResponseBody StandardClosureResponseDTO getStandardClosuresForNc(@RequestBody StandardClosureRequestDTO request){
+        StandardClosureResponseDTO response = null;
         try {
-            response = standardClosureService.getStandardClosureList(request);
+            response = standardClosureService.getStandardClosures(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new StandardClosureResponseDTO();
@@ -635,10 +635,10 @@ public class NonconformanceController {
     }    
     
     @RequestMapping(value = "/nc/reassigNonconformance", method = RequestMethod.PUT)
-    public ReassignNcResponseDTO reassigNonconformance(@RequestBody ReassignNcRequestDTO request){
-        ReassignNcResponseDTO response;
+    public @ResponseBody ReassignNcResponseDTO reassignNc(@RequestBody ReassignNcRequestDTO request){
+        ReassignNcResponseDTO response = null;
         try {
-            response = nonconformanceService.reassigNonconformance(request);
+            response = nonconformanceService.reassignNonconformance(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ReassignNcResponseDTO();
@@ -648,8 +648,22 @@ public class NonconformanceController {
         return response;
     }
     
+    @RequestMapping(value = "/nc/validateAssignTo", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request){
+        BaseDTO response = null;
+        try {
+            response = nonconformanceService.validateAssignToData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/nc/cleanup", method = RequestMethod.PUT)
-    public BaseDTO ncCleanup(@RequestBody NonconformanceCleanupRequestDTO aRequest, HttpServletRequest request){
+    public @ResponseBody BaseDTO ncCleanup(@RequestBody NonconformanceCleanupRequestDTO aRequest, HttpServletRequest request){
         BaseDTO response = null;
         //Do logout
         try {
