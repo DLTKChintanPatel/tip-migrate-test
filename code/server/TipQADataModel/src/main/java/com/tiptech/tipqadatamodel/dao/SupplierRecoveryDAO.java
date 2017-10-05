@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -27,7 +26,8 @@ public class SupplierRecoveryDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> referenceDocumentList, List<String> documentTypeList, String businessUnit){
+    public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> referenceDocumentList, 
+            List<String> documentTypeList, String businessUnit, String masterBusinessUnit){
         List<SupplierRecoveryDetails> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CASN, CANUMBER, BUSINESS_UNIT, SUPPLIER, SITE_CODE, REFERENCE_DOCUMENT, DATE_ADDED, DOCUMENT_TYPE, DESCRIPTION, ENTERED_BY, LABOR_HOURS, LABOR_RATE, LABOR_COST, OTHER_COST, MATERIAL_COST, TOTAL_COST, RECOVERY_STATUS, PROCESSED_BY, DATE_PROCESSED, ITEM_MTSN, ITEM_ATTACHMENT_GRP, RECOVERED_AMOUNT, \n" +
@@ -36,18 +36,51 @@ public class SupplierRecoveryDAO {
                     "         WHERE (CA_SUPREC_POP_DETAIL.ENTERED_BY = AC_IDS.LOGINID))\n" +
                     "           AS ENTERED_BY_FULLNAME\n" +
                     "  FROM CA_SUPREC_POP_DETAIL\n" +
-                    " WHERE (BUSINESS_UNIT = :businessUnit)\n");
+                    " WHERE (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))\n");
         
         if(supplierNumberList != null && supplierNumberList.size() > 0){
-            sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER IN (:supplierNumber))\n");
+            if (supplierNumberList.size() > 1) {
+                sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER IN (:supplierNumber))\n");
+            } else {
+                if (supplierNumberList.get(0).contains("%") || supplierNumberList.get(0).contains("_")){
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER LIKE :supplierNumber)\n");
+                } else {
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER = :supplierNumber)\n");
+                }    
+            }
         }
         if(caNumberList != null && caNumberList.size() > 0){
-            sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER IN (:caNumber))\n");
+            if (caNumberList.size() > 1) {
+                sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER IN (:caNumber))\n");
+            } else {
+                if (caNumberList.get(0).contains("%") || caNumberList.get(0).contains("_")){
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER LIKE :caNumber)\n");
+                } else {
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER = :caNumber)\n");
+                }    
+            }
         }
         if(referenceDocumentList != null && referenceDocumentList.size() > 0){
-            sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT IN (:referenceDocument))\n");
-        }if(documentTypeList != null && documentTypeList.size() > 0){
-            sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE IN (:documentType))\n");
+            if (referenceDocumentList.size() > 1) {
+                sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT IN (:referenceDocument))\n");
+            } else {
+                if (referenceDocumentList.get(0).contains("%") || referenceDocumentList.get(0).contains("_")){
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT LIKE :referenceDocument)\n");
+                } else {
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT = :referenceDocument)\n");
+                }    
+            }    
+        }
+        if(documentTypeList != null && documentTypeList.size() > 0){
+            if (documentTypeList.size() > 1) {
+                sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE IN (:documentType))\n");
+            } else {
+                if (documentTypeList.get(0).contains("%") || documentTypeList.get(0).contains("_")){
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE LIKE :documentType)\n");
+                } else {
+                    sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE = :documentType)\n");
+                }    
+            }  
         }
         sql.append("       AND CA_SUPREC_POP_DETAIL.CASN IN\n" +
                    "               (SELECT CASN\n" +
@@ -58,6 +91,7 @@ public class SupplierRecoveryDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
         if(supplierNumberList != null && supplierNumberList.size() > 0){
             query.setParameterList("supplierNumber", supplierNumberList);
         }
@@ -66,7 +100,8 @@ public class SupplierRecoveryDAO {
         }
         if(referenceDocumentList != null && referenceDocumentList.size() > 0){
             query.setParameterList("referenceDocument", referenceDocumentList);
-        }if(documentTypeList != null && documentTypeList.size() > 0){
+        }
+        if(documentTypeList != null && documentTypeList.size() > 0){
             query.setParameterList("documentType", documentTypeList);
         }
         
@@ -98,5 +133,5 @@ public class SupplierRecoveryDAO {
             response.add(supRecovery);
         }
         return response;
-    }
+    }  
 }

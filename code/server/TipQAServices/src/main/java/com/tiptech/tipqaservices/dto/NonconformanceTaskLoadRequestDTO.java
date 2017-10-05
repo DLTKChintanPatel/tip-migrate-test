@@ -11,7 +11,7 @@ public class NonconformanceTaskLoadRequestDTO {
     private String ncLetter;
     private List<String> ncLetterList;
     private String fromSQM;
-    private long lineNumber;
+    private long[] lineNumber;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -67,13 +67,14 @@ public class NonconformanceTaskLoadRequestDTO {
         this.fromSQM = fromSQM;
     }
 
-    public long getLineNumber() {
+    public long[] getLineNumber() {
         return lineNumber;
     }
 
-    public void setLineNumber(long lineNumber) {
+    public void setLineNumber(long[] lineNumber) {
         this.lineNumber = lineNumber;
     }
+
     
     
     

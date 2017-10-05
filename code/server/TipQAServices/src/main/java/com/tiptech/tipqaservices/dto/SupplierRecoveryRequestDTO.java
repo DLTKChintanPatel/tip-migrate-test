@@ -15,8 +15,9 @@ public class SupplierRecoveryRequestDTO {
     private List<String> supplierList;
     private List<String> caNumberList;
     private List<String> referenceDocumentList;
-    private List<String> docTypeLIst;
+    private List<String> docTypeList;
     private String businessUnit;
+    private String masterBusinessUnit;
 
     public String getLoginId() {
         return loginId;
@@ -50,12 +51,12 @@ public class SupplierRecoveryRequestDTO {
         this.referenceDocumentList = referenceDocumentList;
     }
 
-    public List<String> getDocTypeLIst() {
-        return docTypeLIst;
+    public List<String> getDocTypeList() {
+        return docTypeList;
     }
 
-    public void setDocTypeLIst(List<String> docTypeLIst) {
-        this.docTypeLIst = docTypeLIst;
+    public void setDocTypeList(List<String> docTypeList) {
+        this.docTypeList = docTypeList;
     }
 
     public String getBusinessUnit() {
@@ -64,6 +65,14 @@ public class SupplierRecoveryRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
     }
     
 }
