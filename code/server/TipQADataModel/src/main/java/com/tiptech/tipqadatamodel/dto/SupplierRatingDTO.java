@@ -16,14 +16,25 @@ public class SupplierRatingDTO extends BaseDTO {
     private String activity;
     private BigDecimal riDelivery;
     private BigDecimal riQuality;
+    //quality
     private BigDecimal QOverall;
     private BigDecimal q3Month;
     private BigDecimal q6Month;
     private BigDecimal q12Month;
+    //overall
     private BigDecimal overall;
     private BigDecimal o3Month;
     private BigDecimal o6Month;
     private BigDecimal o12Month;
+    //delivery
+    private BigDecimal delivery1Month;
+    private BigDecimal delivery3Month;
+    private BigDecimal delivery6Month;
+    private BigDecimal delivery12Month;
+    //activity
+    private String riActivity;
+    private String poActivity;
+    private String ncActivity;
 
     public String getVNumber() {
         return VNumber;
@@ -151,6 +162,62 @@ public class SupplierRatingDTO extends BaseDTO {
 
     public void setO12Month(BigDecimal o12Month) {
         this.o12Month = o12Month;
+    }
+
+    public BigDecimal getDelivery1Month() {
+        return delivery1Month;
+    }
+
+    public void setDelivery1Month(BigDecimal delivery1Month) {
+        this.delivery1Month = delivery1Month;
+    }
+
+    public BigDecimal getDelivery3Month() {
+        return delivery3Month;
+    }
+
+    public void setDelivery3Month(BigDecimal delivery3Month) {
+        this.delivery3Month = delivery3Month;
+    }
+
+    public BigDecimal getDelivery6Month() {
+        return delivery6Month;
+    }
+
+    public void setDelivery6Month(BigDecimal delivery6Month) {
+        this.delivery6Month = delivery6Month;
+    }
+
+    public BigDecimal getDelivery12Month() {
+        return delivery12Month;
+    }
+
+    public void setDelivery12Month(BigDecimal delivery12Month) {
+        this.delivery12Month = delivery12Month;
+    }
+
+    public String getRiActivity() {
+        return riActivity;
+    }
+
+    public void setRiActivity(String riActivity) {
+        this.riActivity = riActivity;
+    }
+
+    public String getPoActivity() {
+        return poActivity;
+    }
+
+    public void setPoActivity(String poActivity) {
+        this.poActivity = poActivity;
+    }
+
+    public String getNcActivity() {
+        return ncActivity;
+    }
+
+    public void setNcActivity(String ncActivity) {
+        this.ncActivity = ncActivity;
     }
     
 }

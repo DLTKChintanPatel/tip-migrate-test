@@ -218,9 +218,10 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiCommCritHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcAppr.hbm.xml"/> 
-	<mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorProcess.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorProcess.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCommCode.hbm.xml"/> 
     <mapping resource="com/tiptech/tipqadatamodel/domain/GRouteCode.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardClosure.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDllCodes.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
