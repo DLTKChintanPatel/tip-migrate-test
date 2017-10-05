@@ -8,17 +8,16 @@
             </div>
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="col-sm-12">
+                <div class="col-md-6 col-sm-12">
+                    <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                    <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays">
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                    <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays">
+                </div>
+                <div class="col-sm-12">&nbsp;</div>
                 <div class="col-md-6 col-sm-6">
-                    <div class="col-md-6 col-sm-12">
-                        <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                        <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays">
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                        <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays">
-                    </div>
-                    <div class="col-sm-12">&nbsp;</div>
-                    <div class="col-sm-12"><label>{{vm.vari[0].DELIVERY}}</label></div>
                     <div class="col-sm-12">
                         <div class="col-md-2 col-sm-4"></div>
                         <div class="col-md-2 col-sm-4">
@@ -36,19 +35,46 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].RECEIVED}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].ORDERED}}</label></div>
                         <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="receivePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal">
+                            <input type="text" size="4" class="form-control input-sm" id="orderedPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal">
                         </div>
                         <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="receivedLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal">
+                            <input type="text" size="4" class="form-control input-sm" id="orderedLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal">
                         </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].ON_TIME}}</label></div>
+                        <div class="col-md-6 hidden-sm">
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].ONTIME}}</label></div>
                         <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime">
+                            <input type="text" size="4" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyEarly">
                         </div>
                         <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime">
+                            <input type="text" size="4" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyEarly">
+                        </div>
+                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].ONTIME}}</label></div>
+                        <div class="col-md-2 col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="percentonTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly">
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="percentonTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly">
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].OUTSTANDING}}</label></div>
+                        <div class="col-md-2 col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="outstandingPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal">
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="outstandingLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal">
+                        </div>
+                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].OUTSTANDING}}</label></div>
+                        <div class="col-md-2 col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="outstandingPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime">
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="outstandingLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime">
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -84,9 +110,9 @@
                         </div>
                         <div class="col-sm-12">
                             <div class="col-sm-1"></div>
-                            <div class="col-sm-5"><label for="">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                            <div class="col-sm-5"><label for="">{{vm.vari[0].PO_LINE_RATING}}</label></div>
                             <div class="col-sm-3">
-                                <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result">
+                                <input type="text" size="4" class="form-control input-sm" id="poLineRating" readonly ng-model="vm.domain.riDelivery.result">
                             </div>
                             <div class="col-sm-1"></div>
                         </div>

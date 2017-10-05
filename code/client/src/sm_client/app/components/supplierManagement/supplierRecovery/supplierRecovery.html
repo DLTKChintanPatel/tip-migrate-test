@@ -50,7 +50,7 @@
                         </div>
                         <div class="col-sm-6 ">
                             <label for="">{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.docTypes">
+                            <select ng-model="vm.docTypes" class="form-control" id="docType" ng-options="codeId for codeId in vm.availableDocTypes"></select>
                         </div>
                     </div>
                     <div class="col-sm-12" >
@@ -90,14 +90,15 @@
     </div>
     <hr>
     <div>
-        <div class="row">
+       <div class="row">
             <div class="col-sm-12">
                     {{vm.vari[0].ITEM_SPECIFIC_REMARKS}}
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
-                <textarea class="form-control" rows="6" ng-model="vm.lineRemarks" readonly></textarea>
+                <textarea class="form-control" rows="6" ng-model="vm.lineRemarks" readonly></textarea>  
+                <attachmentbar class="dropdown" settings="vm.specificRemarksAttachSettings"></attachmentbar>              
             </div>
         </div>
     </div>

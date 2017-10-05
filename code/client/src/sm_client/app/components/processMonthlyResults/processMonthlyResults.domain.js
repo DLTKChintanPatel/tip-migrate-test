@@ -9,10 +9,14 @@ class ProcessMonthlyResultsDomain {
         this.receivingDeliveryGridData = [];
         this.receivingQualityData = [];
         this.poDeliveriesData = [];
+        this.caTransactionsData = [];
+        this.ncLineRecordsData = [];
         this.settings = {};
         this.riDelivery = {};
         this.riQuality = {};
         this.poDelivery = {};
+        this.caRate = {};
+        this.ncRate = {};
     }
 
     dumpToLog(){

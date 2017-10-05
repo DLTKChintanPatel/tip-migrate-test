@@ -8,6 +8,11 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
     constructor(receivingQualityService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope);
 
+        this.vari = this.dataService.returnLanguage();  
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        }); 
+        
         this.domain = processmonthlyresultsdomain;
         this.receivingQualityService = receivingQualityService;
         this.gridContainer = 'gridContainer';
@@ -34,7 +39,7 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
 
     listGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.receivingQualityService.getReceivingQualityGridColumns();
+        gridConfig['columns'] = this.receivingQualityService.getReceivingQualityGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
