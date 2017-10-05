@@ -352,10 +352,10 @@ class DataService {
         return this.doPut('getOperationCode', qryParms);
     }
     getSupplierFromReceiver (params){
-        return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
+        return this.doPut('testInspect/getSupplierFromReceiver', params, false);
     }
     getSupplierSiteCodes(params){
-        return this.doPut('/testInspect/getSupplierSiteCodes', params, false);
+        return this.doPut('testInspect/getSupplierSiteCodes', params, false);
     }
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
@@ -658,7 +658,7 @@ class DataService {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
     saveTestInspect(params){
-        return this.doPut('/testInspect/saveTestInspect', params, false);
+        return this.doPut('testInspect/saveTestInspect', params, false);
     }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -1368,6 +1368,10 @@ class DataService {
     }
 
     //SupplierMaster
+    getCurrentRating(request){
+        return this.doPut('SupplierPerformance/getCurrentRatings', request);
+    }
+
     getProcessCapabilities(request){
         return this.doPut('supplierMaster/supplierProcessCapability/list', request);
     }
@@ -1382,7 +1386,7 @@ class DataService {
 
 
     getSrConfigurationDetails(request){
-        return this.doPut('/sm/getSrConfigurationDetails',request);
+        return this.doPut('sm/getSrConfigurationDetails',request);
     }
     
     getSupplierRecovery(params){
@@ -1390,14 +1394,14 @@ class DataService {
     }
 
     getSupplierSubtiers(request){
-        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
+        return this.doPut('supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
-        return this.doPut('/supplierMaster/getSupplierList',params);
+        return this.doPut('supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
-        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
     }
 
     getSMList(params){
@@ -1422,19 +1426,19 @@ class DataService {
     
 
     saveSmAddress(params){
-        return this.doPut('/sm/createOrUpdateSiteDetails', params);
+        return this.doPut('sm/createOrUpdateSiteDetails', params);
     }
 
     getSiteDetails(params){
-        return this.doPut('/supplierMaster/getSiteDetails',params);   
+        return this.doPut('supplierMaster/getSiteDetails',params);   
     }
 
     getSurveyRecord(params){
-        return this.doPut('/sm/getSurveyRecord',params);   
+        return this.doPut('sm/getSurveyRecord',params);   
     }
 
     saveSurveyRecord(params){
-        return this.doPut('/sm/saveSurveyRecord',params);   
+        return this.doPut('sm/saveSurveyRecord',params);   
     }
 
     processMassUpdate(params){

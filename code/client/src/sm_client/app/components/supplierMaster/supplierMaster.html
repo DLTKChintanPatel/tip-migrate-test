@@ -55,6 +55,11 @@
                 aria-controls="tab_disposition" role="tab">{{vm.vari[0].PROCESS}}
                 </a>
         </li>
+        <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smcurrentrating"
+                aria-controls="tab_disposition" role="tab">{{vm.vari[0].CURRENT_RATING}}
+                </a>
+        </li>
         
     </ul>
     <ui-view></ui-view>
