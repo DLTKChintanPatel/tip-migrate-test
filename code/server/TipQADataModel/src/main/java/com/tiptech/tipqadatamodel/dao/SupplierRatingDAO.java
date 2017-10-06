@@ -139,7 +139,8 @@ public class SupplierRatingDAO {
         sql.append(String.format(" left outer join SR_VENDOR_RATE_ACTIVITY VRA on (VRA.RATE_FK = %s) ", targetPkField));
         sql.append(String.format(" left outer join SR_VENDOR_RATE_QM VRM on (VRM.RATE_FK = %s) ", targetPkField));
 
-        sql.append("  AND (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(" WHERE ");
+        sql.append(" (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
         sql.append("  AND (VR.V_NUMBER = :SUPPLIER) ");
 
 

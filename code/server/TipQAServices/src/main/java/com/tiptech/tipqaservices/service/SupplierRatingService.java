@@ -44,8 +44,10 @@ public class SupplierRatingService {
                 monthlyResultRequest.setBusinessUnit(request.getMasterBusinessUnit());
             ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest);
         }
-
-        PropertyHelper.copyProperties(ratingResponse, response);
+        if(ratingResponse.size() > 0){
+            SupplierRating currentRating = ratingResponse.get(0);
+            PropertyHelper.copyProperties(currentRating, response);
+        }
         return response;
     }
 
