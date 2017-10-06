@@ -5,12 +5,13 @@ const AP = new WeakMap();
 class SupplierMasterDomain {
     constructor(){
         AP.set(this,{});
-         this.smResults = {};
-         this.smRecords = {};
-         this.smPwadmin = {};
-         this.supplierList = [];
-         this.query = {};
-         
+        this.smResults = {};
+        this.smRecords = {};
+        this.smPwadmin = {};
+        this.supplierList = [];
+        this.query = {};
+        this.siteCodes = null;
+        this.currentSiteCode = null;
     }
     setSupplierList(supplierList) {
         this.supplierList = supplierList;
@@ -61,6 +62,8 @@ class SupplierMasterDomain {
         if(!this.smRecords){
             this.smRecords = {};
         }
+        this.siteCodes = null;
+        this.currentSiteCode = null;
         this.smRecords.smResults = smRecord;
     }
 
@@ -75,6 +78,23 @@ class SupplierMasterDomain {
     getQuery(){
         return this.query;
     }
+
+    getSiteCodeList(){
+        return this.siteCodes;
+    }
+
+    setSiteCodeList(siteCodes){
+        this.siteCodes = siteCodes;
+    }
+
+    getCurrentSiteCode(){
+        return this.currentSiteCode;
+    }
+
+    setCurrentSiteCode(currentSiteCode){
+        this.currentSiteCode = currentSiteCode;
+    }
+
     static factory () {
         return new SupplierMasterDomain();
     }
