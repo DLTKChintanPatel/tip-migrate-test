@@ -47,19 +47,15 @@ public class SupplierPerformanceBlendDAO {
         
         StringBuilder sql = new StringBuilder(2048);
         
-        String ratingType;
         String targetTable;
         switch (calcType) {
             case PART_NUMBER:
-                ratingType = "P";
                 targetTable = "SR_VENDOR_RATE_PN";
                 break;
             case COMMODITY:
-                ratingType = "C";
                 targetTable = "SR_VENDOR_RATE_CC";
                 break;
             default :   //SUPPLIER
-                ratingType = "S";
                 targetTable = "SR_VENDOR_RATE";
                 break;
         }
@@ -72,13 +68,13 @@ public class SupplierPerformanceBlendDAO {
         sql.append("SELECT VR.BUSINESS_UNIT, ");
         sql.append(" VR.V_NUMBER, ");
         sql.append(" VR.SITE_CODE, ");
-        if ("P".equals(ratingType)) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(calcType)) {
             sql.append(" VR.PART_NUMBER, ");
         }
         else {
             sql.append(" null as PART_NUMBER, ");
         }
-        if ("C".equals(ratingType)) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(calcType)) {
             sql.append(" VR.COMM_REF, ");
         }
         else {
@@ -187,7 +183,7 @@ public class SupplierPerformanceBlendDAO {
         if (bySiteCode && !StringHelper.isNullorEmpty(siteCode)) {
             query.setParameter("SITE_CODE", siteCode);
         }
-        query.setParameter("RATING_TYPE", ratingType);
+        query.setParameter("RATING_TYPE", calcType.getValue());
 
         switch (calcType) {
             /* vendor is by default, so not used here */

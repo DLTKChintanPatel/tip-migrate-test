@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
+import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResult;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -180,6 +181,139 @@ public class SupplierRatingDAO {
         return response;
     }
 
+    public List<SupplierMonthlyResult> getMonthlyResults(SupplierMonthlyResultRequestDTO request,
+            List<String> businessUnitMBUList) {
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS ");
+        sql.append("FROM G_VENDOR V, G_VENDOR_REPORT_SETUP R, G_VENDOR_SURVEY S ");
+        sql.append("WHERE (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
+        sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
+        sql.append("  AND (V.BUSINESS_UNIT IN (:BU_LIST)) ");
+        sql.append("  AND (V.R_STATUS = 'A') ");
+        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            sql.append("  AND (V.V_NUMBER = :SUPPLIER) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierName())) {
+            sql.append("  AND (V.V_NAME = :SUPPLIER_NAME) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
+            sql.append("  AND (R.LETTER_GROUP = :LETTER_GROUP) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getParentSupplierId())) {
+            sql.append("  AND (V.PARENT_V_NUMBER = :PARENT_SUPPLIER) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
+            sql.append("  AND (V.V_TYPE = :SUPPLIER_TYPE) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getSurveyApprovalClass())) {
+            sql.append("  AND (S.APP_CLASS = :SURVEY_APPROVAL_CLASS) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierCategory())) {
+            sql.append("  AND (V.SR_CATEGORY = :SR_CATEGORY) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getCity())) {
+            sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (CITY = :CITY)) ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getState())) {
+            sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (STATE = :STATE)) ");
+        }
+
+        // AND (
+        //      (V.V_NUMBER IN 
+        //        (SELECT T.V_NUMBER FROM SR_VENDOR_RATE T, SR_VENDOR_RATE_ACTIVITY A 
+        //         WHERE (A.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (A.V_NUMBER = T.V_NUMBER) AND (A.R_MNT = T.R_MNT) AND (A.R_YR = T.R_YR) AND (A.RI_ACTIVITY = 'R') 
+        //           AND (T.BUSINESS_UNIT = 'ORA') AND (T.R_MNT = '9') AND (T.R_YR = '2017')))
+        //       OR (V.V_NUMBER IN 
+        //        (SELECT T.V_NUMBER FROM SR_VENDOR_RATE_PN T, SR_VENDOR_RATE_ACTIVITY A 
+        //         WHERE (A.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (A.V_NUMBER = T.V_NUMBER) AND (A.R_MNT = T.R_MNT) AND (A.R_YR = T.R_YR) AND (A.RI_ACTIVITY = 'R') 
+        //           AND (T.BUSINESS_UNIT = 'ORA') AND (T.R_MNT = '9') AND (T.R_YR = '2017')))
+        //       OR (V.V_NUMBER IN 
+        //        (SELECT T.V_NUMBER FROM SR_VENDOR_RATE_CC T, SR_VENDOR_RATE_ACTIVITY A 
+        //         WHERE (A.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (A.V_NUMBER = T.V_NUMBER) AND (A.R_MNT = T.R_MNT) AND (A.R_YR = T.R_YR) AND (A.RI_ACTIVITY = 'R') 
+        //           AND (T.BUSINESS_UNIT = 'ORA') AND (T.R_MNT = '9') AND (T.R_YR = '2017')))
+        //     )
+        if (!StringHelper.isNullorEmpty(request.getRiActivity())
+                || !StringHelper.isNullorEmpty(request.getRatingMonth())
+                || !StringHelper.isNullorEmpty(request.getRatingYear())) {
+            StringBuilder vr = new StringBuilder(2048);
+            vr.append("(V.V_NUMBER IN (SELECT T.V_NUMBER FROM %s T, SR_VENDOR_RATE_ACTIVITY A " )
+                    .append("WHERE (A.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (A.V_NUMBER = T.V_NUMBER) AND (A.R_MNT = T.R_MNT) AND (A.R_YR = T.R_YR) ")
+                    .append(" AND (T.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+            if (!StringHelper.isNullorEmpty(request.getRiActivity())) {
+                vr.append(" AND (A.RI_ACTIVITY = :RI_ACTIVITY) ");
+            }
+            if (!StringHelper.isNullorEmpty(request.getRatingMonth())) {
+                vr.append(" AND (T.R_MNT = :RATE_MNT) ");
+            }
+            if (!StringHelper.isNullorEmpty(request.getRatingYear())) {
+                vr.append(" AND (T.R_YR = :RATE_YR) ");
+            }
+            vr.append("  )) ");
+            sql.append("  AND ( ");
+            sql.append(String.format(vr.toString(), "SR_VENDOR_RATE"));
+            sql.append("  OR ").append(String.format(vr.toString(), "SR_VENDOR_RATE_PN"));
+            sql.append("  OR ").append(String.format(vr.toString(), "SR_VENDOR_RATE_CC"));
+            sql.append("  ) ");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameterList("BU_LIST", businessUnitMBUList);
+        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            query.setParameter("SUPPLIER", request.getSupplier());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierName())) {
+            query.setParameter("SUPPLIER_NAME", request.getSupplierName());
+        }
+        if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
+            query.setParameter("LETTER_GROUP", request.getPrintGroup());
+        }
+        if (!StringHelper.isNullorEmpty(request.getParentSupplierId())) {
+            query.setParameter("PARENT_SUPPLIER", request.getParentSupplierId());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
+            query.setParameter("SUPPLIER_TYPE", request.getSupplierType());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSurveyApprovalClass())) {
+            query.setParameter("SURVEY_APPROVAL_CLASS", request.getSurveyApprovalClass());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierCategory())) {
+            query.setParameter("SR_CATEGORY", request.getSupplierCategory());
+        }
+        if (!StringHelper.isNullorEmpty(request.getCity())) {
+            query.setParameter("CITY", request.getCity());
+            query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
+        }
+        if (!StringHelper.isNullorEmpty(request.getState())) {
+            query.setParameter("STATE", request.getState());
+            query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
+        }
+        if (!StringHelper.isNullorEmpty(request.getRiActivity())
+                || !StringHelper.isNullorEmpty(request.getRatingMonth())
+                || !StringHelper.isNullorEmpty(request.getRatingYear())) {
+            query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
+            if (!StringHelper.isNullorEmpty(request.getRiActivity())) {
+                query.setParameter("RI_ACTIVITY", request.getRiActivity());
+            }
+            if (!StringHelper.isNullorEmpty(request.getRatingMonth())) {
+                query.setParameter("RATE_MNT", request.getRatingMonth());
+            }
+            if (!StringHelper.isNullorEmpty(request.getRatingYear())) {
+                query.setParameter("RATE_YR", request.getRatingYear());
+            }
+        }
+
+        List<Object[]> qryResponseList = query.list();
+        List<SupplierMonthlyResult> response = new ArrayList();
+        for (Object[] qryResponse : qryResponseList) {
+            response.add(new SupplierMonthlyResult(qryResponse)); 
+        }
+        return response;
+        
+    }
+    
 //    public List<SrVendorRate> getSupplierRating(String VNumber, String businessUnit, String siteCode, Boolean activateBySiteCode) {
 //        return getSupplierRating(VNumber, businessUnit, siteCode, activateBySiteCode, 0);
 //    }

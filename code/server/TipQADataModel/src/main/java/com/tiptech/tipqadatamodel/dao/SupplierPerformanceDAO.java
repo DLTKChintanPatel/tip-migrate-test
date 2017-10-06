@@ -334,24 +334,11 @@ public class SupplierPerformanceDAO {
             String commodity,
             Boolean bySiteCode,
             EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE activityType) {  /* RECEIVE or PO */
-        
-        String ratingType;
-        switch (calcType) {
-            case PART_NUMBER:
-                ratingType = "P";
-                break;
-            case COMMODITY:
-                ratingType = "C";
-                break;
-            default :   //SUPPLIER
-                ratingType = "V";
-                break;
-        }
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorRateActivity.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ratingType", ratingType));
+        cr.add(Restrictions.eq("ratingType", calcType.getValue()));
         cr.add(Restrictions.eq("VNumber", supplier));
         
         if (bySiteCode) {

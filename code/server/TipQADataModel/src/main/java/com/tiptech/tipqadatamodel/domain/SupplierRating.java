@@ -98,6 +98,9 @@ public class SupplierRating {
     private String poActivity;
     private String ncActivity;
 
+    /* Other rating types */
+    private String partNumber;
+    private String commodity;
 
     public SupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, Object[] queryResult) {
         this.businessUnit = ((String)queryResult[0]);
@@ -179,14 +182,14 @@ public class SupplierRating {
         this.poActivity = (String)queryResult[59];
         this.ncActivity = (String)queryResult[60];
         
-//        switch (calcType) {
-//            case PART_NUMBER:
-//                this.partNumber = (String)queryResult[3];
-//                break;
-//            case COMMODITY:
-//                this.commodity = (String)queryResult[4];
-//                break;
-//        }
+        switch (calcType) {
+            case PART_NUMBER:
+                this.partNumber = (String)queryResult[61];
+                break;
+            case COMMODITY:
+                this.commodity = (String)queryResult[62];
+                break;
+        }
 
     }
     
@@ -678,5 +681,22 @@ public class SupplierRating {
     public void setNcActivity(String ncActivity) {
         this.ncActivity = ncActivity;
     }
-       
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getCommodity() {
+        return commodity;
+    }
+
+    public void setCommodity(String commodity) {
+        this.commodity = commodity;
+    }
+
+    
 }
