@@ -1368,6 +1368,10 @@ class DataService {
     }
 
     //SupplierMaster
+    getSupplierSites(request){
+        return this.doPut('sm/getSupplierSites', request);
+    }
+
     getCurrentRating(request){
         return this.doPut('SupplierPerformance/getCurrentRatings', request);
     }

@@ -3,7 +3,7 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class SupplierMasterController extends ComponentController{
-    constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope){
+    constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element){
         super(name, dataService, $state, $q, $scope);
         this.domain = suppliermasterdomain;        
         // this.$stateParams = $stateParams;
@@ -13,8 +13,47 @@ class SupplierMasterController extends ComponentController{
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });          
-                          
+        });  
+        this.getSupplierSites();
+        this.moveToFirstSiteCode = () => {
+            $log.info('clickFirst');
+            let index = this.getCurrentIndex();
+            if(index <= 0){
+                return;
+            }else{
+                this.selectSiteCodeByIndex(0, $element);
+            }
+        }
+    
+        this.moveToPrevSiteCode = () => {
+            $log.info('clickPrev');
+            let index = this.getCurrentIndex();
+            if(index <= 0){
+                return;
+            }else{
+                this.selectSiteCodeByIndex(index-1, $element);
+            }
+        }
+        
+        this.moveToNextSiteCode = () => {
+            $log.info('clickNext');
+            let index = this.getCurrentIndex();
+            if(index >= this.siteCodes.length-1){
+                return;
+            }else{
+                this.selectSiteCodeByIndex(index+1, $element);
+            }
+        }
+    
+        this.moveToLastSiteCode = () => {
+            $log.info('clickLast');
+            let index = this.getCurrentIndex();
+            if(index >= this.siteCodes.length-1){
+                return;
+            }else{
+                this.selectSiteCodeByIndex(this.siteCodes.length - 1, $element);
+            }
+        }                      
     }
 
 
@@ -52,6 +91,36 @@ class SupplierMasterController extends ComponentController{
 
     processSm(params){
         return this.dataService.processSm(params).then(result => result.data)
+    }
+
+    getCurrentIndex() {
+        this.currentSiteCode = this.domain.getCurrentSiteCode();
+        this.siteCodes = this.domain.getSiteCodeList();
+        return this.siteCodes.indexOf(this.currentSiteCode);
+    }
+
+    selectSiteCodeByIndex(index, element) {
+        this.domain.setCurrentSiteCode(this.siteCodes[index]);
+        this.scope.$broadcast('SITE_CODE_CHANGED');
+    }
+
+    getSupplierSites(){
+        let selectedRows = this.domain.getSmRecord();
+        if(selectedRows && !this.domain.siteCodes){
+            let params = {
+                supplierNumber: selectedRows.supplier,
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.businessUnit,
+            }
+            this.dataService.getSupplierSites(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    this.domain.setSiteCodeList(data.data.siteCodeList);
+                    if(data.data.siteCodeList.length > 0){
+                        this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);                        
+                    }
+                });
+        }
     }
 
 }

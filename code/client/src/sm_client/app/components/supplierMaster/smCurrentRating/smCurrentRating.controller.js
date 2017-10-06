@@ -5,16 +5,25 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SmCurrentRatingController extends SupplierMasterController {
-    constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smCurrentRating', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $element) {
+        super('smCurrentRating', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $element);
         
         this.stateParams = $stateParams;
         this.location =  $location;
         this.smCurrentRatingService = smCurrentRatingService;
+        this.domain = suppliermasterdomain;
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();        
         this.activate();
         this.initUISortingOptions();
         this.loadSMCurrentRatingData();
 
+        let self = this;                
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if(self.suppliermasterSelectedRow){
+                self.loadCurrentRatings();                
+            }
+        });  
     }
     
      activate() {
@@ -63,7 +72,7 @@ class SmCurrentRatingController extends SupplierMasterController {
 
     defaultUiFields() {
         this.adminDrawerView = [
-                            
+                  
         ];
         this.criticalView = [
             {
@@ -76,9 +85,9 @@ class SmCurrentRatingController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
                 bindValue: "businessUnit",
-            },
+            },     
             {
-                id: "rmnt",
+                id: "ratingMonth",
                 elementType: "input",
                 displayLabelID: "MONTH",
                 isVisible: true,
@@ -86,10 +95,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "rmnt",
+                bindValue: "ratingMonth",
             },
             {
-                id: "ryr",
+                id: "ratingYear",
                 elementType: "input",
                 displayLabelID: "YEAR",
                 isVisible: true,
@@ -97,7 +106,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "ryr",
+                bindValue: "ratingYear",
             },
             {
                 id: "riActivity",
@@ -137,7 +146,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.ratingSummary = [   
              {
  
-                 id: "overall",
+                 id: "overall1Month",
                  elementType: "input",
                  displayLabelID: "OVERALL_1_MONTH",
                  isVisible: true,
@@ -145,10 +154,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "overall",
+                 bindValue: "overall1Month",
              },
              {
-                 id: "o3Month",
+                 id: "overall3Month",
                  elementType: "input",
                  displayLabelID: "OVERALL_3_MONTH_AVG",
                  isVisible: true,
@@ -156,10 +165,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "o3Month",
+                 bindValue: "overall3Month",
              },
              {
-                 id: "o6Month",
+                 id: "overall6Month",
                  elementType: "input",
                  displayLabelID: "OVERALL_6_MONTH_AVG",
                  isVisible: true,
@@ -167,10 +176,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "o6Month",
+                 bindValue: "overall6Month",
              },
              {
-                 id: "o12Month",
+                 id: "overall12Month",
                  elementType: "input",
                  displayLabelID: "OVERALL_12_MONTH_AVG",
                  isVisible: true,
@@ -178,7 +187,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "o12Month",
+                 bindValue: "overall12Month",
              },
              {
                  id: "delivery1Month",
@@ -225,7 +234,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  bindValue: "delivery12Month",
              },
              {
-                 id: "qoverall",
+                 id: "quality1Month",
                  elementType: "input",
                  displayLabelID: "QUALITY_1_MONTH",
                  isVisible: true,
@@ -233,10 +242,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "qoverall",
+                 bindValue: "quality1Month",
              },
              {
-                 id: "q3Month",
+                 id: "quality3Month",
                  elementType: "input",
                  displayLabelID: "QUALITY_3_MONTH_AVG",
                  isVisible: true,
@@ -244,10 +253,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "q3Month",
+                 bindValue: "quality3Month",
              }, 
               {
-                 id: "q6Month",
+                 id: "quality6Month",
                  elementType: "input",
                  displayLabelID: "QUALITY_6_MONTH_AVG",
                  isVisible: true,
@@ -255,10 +264,10 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "q6Month",
+                 bindValue: "quality6Month",
              },   
               {
-                 id: "q12Month",
+                 id: "quality12Month",
                  elementType: "input",
                  displayLabelID: "QUALITY_12_MONTH_AVG",
                  isVisible: true,
@@ -266,7 +275,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                  isRequired: false,
                  drawRedBorder: false,
                  dataSourceName: "currentRating",
-                 bindValue: "q12Month",
+                 bindValue: "quality12Month",
              } 
          ];
     }
@@ -275,25 +284,20 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [this.criticalView, this.ratingSummary, this.adminDrawerView];
         this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView);      
     }
 
     loadSMCurrentRatingData() {   
-        this.bindDataToScreen();  
-        this.loadCurrentRatings(); 
         this.loadUILayout();      
-    }
-
-     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
-    bindDataToScreen() {
-        // this.smRecord = this.smCurrentRatingData.smResults? this.smCurrentRatingData.smResults : this.smRecord;
+        if(this.suppliermasterSelectedRow){
+            this.loadCurrentRatings();             
+        }
     }
 
     loadCurrentRatings() {
         let params = {
             loginId : this.userData.loginId,
-            supplier : "5037",
-            siteCode : "CORP HQ",            
+            supplier : this.suppliermasterSelectedRow.supplier,
+            siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
             businessUnit : this.userData.businessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
             manageBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
