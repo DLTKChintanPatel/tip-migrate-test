@@ -1112,15 +1112,15 @@ QUALITY_6_MONTH_AVG = Quality 6 Month Avg
 QUALITY_12_MONTH_AVG = Quality 12 Month Avg
 
 #smRatingHistory.html
-ACTIVITY = Activity
-RI_PIECES_ACCEPTED = RI Pieces Accepted
-RI_PIECES_REJECTED = RI Pieces Rejected
-
-PERCENT_PIECES_ACCEPTED = % Pieces Accepted
-RI_QUALITY_LOTS_ACCEPTED = RI Quality Lots Accepted
-RI_QUALITY_LOTS_REJECTED = RI Quality Lots Rejected
-
-PERCENT_LOTS_ACCEPTED = % Lots Accepted
+RI_ACTIVITY = RI Activity
+PO_ACTIVITY = PO Activity
+NC_ACTIVITY = NC Activity
+RI_QUALITY_RATING = RI Quality Rating
+RI_DELIVERY_RATING = RI Delivery Rating
+DPM_OVERALL_RATING = DPM Overall Rating
+NC_FINAL_RATING = NC Final Rating
+CA_FINAL_RATING = CA Final Rating
+QMI_RATING = Qualitive Analysis Rating
 
 #smPNCerts.html
 CERTIFIED = Certified
