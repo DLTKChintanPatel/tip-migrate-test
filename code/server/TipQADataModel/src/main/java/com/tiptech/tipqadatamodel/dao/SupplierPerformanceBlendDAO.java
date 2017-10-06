@@ -47,19 +47,15 @@ public class SupplierPerformanceBlendDAO {
         
         StringBuilder sql = new StringBuilder(2048);
         
-        String ratingType;
         String targetTable;
         switch (calcType) {
             case PART_NUMBER:
-                ratingType = "P";
                 targetTable = "SR_VENDOR_RATE_PN";
                 break;
             case COMMODITY:
-                ratingType = "C";
                 targetTable = "SR_VENDOR_RATE_CC";
                 break;
             default :   //SUPPLIER
-                ratingType = "S";
                 targetTable = "SR_VENDOR_RATE";
                 break;
         }
@@ -72,13 +68,13 @@ public class SupplierPerformanceBlendDAO {
         sql.append("SELECT VR.BUSINESS_UNIT, ");
         sql.append(" VR.V_NUMBER, ");
         sql.append(" VR.SITE_CODE, ");
-        if ("P".equals(ratingType)) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(calcType)) {
             sql.append(" VR.PART_NUMBER, ");
         }
         else {
             sql.append(" null as PART_NUMBER, ");
         }
-        if ("C".equals(ratingType)) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(calcType)) {
             sql.append(" VR.COMM_REF, ");
         }
         else {
@@ -121,16 +117,17 @@ public class SupplierPerformanceBlendDAO {
         sql.append(" VRM.PO_QTY_RECEIVED, ");
         sql.append(" VRM.PO_QTY_EARLY, ");
         sql.append(" VRM.PO_QTY_LATE, ");
-        sql.append(" (SELECT sum(VRQ.QIC_SCORE) ");
-        sql.append("  FROM SR_VENDOR_RATE_QIC VRQ ");
-        sql.append("  WHERE (VRQ.BUSINESS_UNIT = VR.BUSINESS_UNIT) ");
-        sql.append("    AND (VRQ.SUPPLIER_NUMBER = VR.V_NUMBER) ");
-
-        /** @TODO Add SITE_CODE filter once it's added in SR_VENDOR_RATE_QIC by mwi */
-        //sql.append("    AND (VRQ.SITE_CODE = VR.SITE_CODE) ");
-
-        sql.append("    AND (VRQ.R_YR = VR.R_YR) ");
-        sql.append("    AND (VRQ.R_MNT = VR.R_MNT)) as QIC_SCORE ");
+        sql.append(" VRM.QMI_OVERALL ");
+//        sql.append(" (SELECT sum(VRQ.QIC_SCORE) ");
+//        sql.append("  FROM SR_VENDOR_RATE_QIC VRQ ");
+//        sql.append("  WHERE (VRQ.BUSINESS_UNIT = VR.BUSINESS_UNIT) ");
+//        sql.append("    AND (VRQ.SUPPLIER_NUMBER = VR.V_NUMBER) ");
+//
+//        /** @TODO Add SITE_CODE filter once it's added in SR_VENDOR_RATE_QIC by mwi */
+//        //sql.append("    AND (VRQ.SITE_CODE = VR.SITE_CODE) ");
+//
+//        sql.append("    AND (VRQ.R_YR = VR.R_YR) ");
+//        sql.append("    AND (VRQ.R_MNT = VR.R_MNT)) as QIC_SCORE ");
         sql.append(String.format("FROM %s VR, SR_VENDOR_RATE_ACTIVITY VRA, SR_VENDOR_RATE_QM VRM ", targetTable));
         sql.append("WHERE (VRA.BUSINESS_UNIT = VR.BUSINESS_UNIT) AND (VRA.V_NUMBER = VR.V_NUMBER) ");
         sql.append("       AND (VRA.R_YR = VR.R_YR) AND (VRA.R_MNT = VR.R_MNT) AND (VRA.RATING_TYPE = :RATING_TYPE) ");
@@ -186,7 +183,7 @@ public class SupplierPerformanceBlendDAO {
         if (bySiteCode && !StringHelper.isNullorEmpty(siteCode)) {
             query.setParameter("SITE_CODE", siteCode);
         }
-        query.setParameter("RATING_TYPE", ratingType);
+        query.setParameter("RATING_TYPE", calcType.getValue());
 
         switch (calcType) {
             /* vendor is by default, so not used here */

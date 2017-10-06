@@ -16,10 +16,12 @@ import java.util.List;
 public class PurchasingDetailMassUpdateRequestDTO {
     private List<PurchasingDetailUpdatePo> purchasingDetailRecords;
     private String businessUnit;
+    private String masterBusinessUnit;
     private String activateOutboundPoRouting;
     private String newRouteCode;
     private String newInspRequired;
     private String loginId;
+    private PurchasingDetailListRequestDTO queryBuilderRequest;
 
     public List<PurchasingDetailUpdatePo> getPurchasingDetailRecords() {
         return purchasingDetailRecords;
@@ -67,6 +69,22 @@ public class PurchasingDetailMassUpdateRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public PurchasingDetailListRequestDTO getQueryBuilderRequest() {
+        return queryBuilderRequest;
+    }
+
+    public void setQueryBuilderRequest(PurchasingDetailListRequestDTO queryBuilderRequest) {
+        this.queryBuilderRequest = queryBuilderRequest;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
     }
                  
 }

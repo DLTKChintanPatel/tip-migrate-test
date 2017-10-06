@@ -265,7 +265,7 @@ public class SourceInspectionService {
         emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW", 
           siRecord.getWhoModified(),siRecord.getBusinessUnit() ,siRecord.getPartNumber() , null, 
           null, siRecord.getRisn(), 0, null,  siRecord.getDueDate(), 
-          null, null,  false, false);
+          null, null,  false, false, "", "", "");
         
         return response;
     }

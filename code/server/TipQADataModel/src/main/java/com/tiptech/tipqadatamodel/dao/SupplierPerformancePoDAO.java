@@ -189,7 +189,7 @@ public class SupplierPerformancePoDAO {
         
     }
 
-    public List<SupplierPORecord> getSupplierPORecords(SupplierPerformanceRequestDTO request, 
+    public List<SupplierPORecord> getSupplierPORecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, Date startDateOfMonth, Date endDateOfMonth, List<String> childBusinessUnitList, 
             List<String> businessUnitMBUList, String whichDueDate, Boolean isPriorOutstanding) {    
         
@@ -257,11 +257,13 @@ public class SupplierPerformancePoDAO {
             or all child BUs. */
         sql.append(" AND (P.BUSINESS_UNIT IN (:CHILD_BU_LIST)) ");
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
             sql.append(" AND (R.PART_NUMBER = :PART_NUMBER) ");
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
             sql.append(" AND (R.COMM_REF_NUM  = :COMM_REF_NUM) ");
         }
         
@@ -284,19 +286,21 @@ public class SupplierPerformancePoDAO {
 
         query.setParameterList("CHILD_BU_LIST", childBusinessUnitList);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
-        query.setParameter("SUPPLIER", request.getSupplier());
+        query.setParameter("SUPPLIER", spSupplierSearch.getSupplier());
         query.setParameter("startDateOfMonth", startDateOfMonth);
         
         if (!isPriorOutstanding) {
             query.setParameter("endDateOfMonth", endDateOfMonth);
         }
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-            query.setParameter("PART_NUMBER", request.getPartNumber());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            query.setParameter("PART_NUMBER", spSupplierSearch.getPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            query.setParameter("COMM_REF_NUM", request.getCommodityCode());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
         if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {

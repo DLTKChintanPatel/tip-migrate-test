@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierNCRecord;
 import com.tiptech.tipqadatamodel.domain.SupplierNcLetterAndLineLevel;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class NonconformanceRatingDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<SupplierNCRecord> getSupplierNonconformanceRecords(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, SupplierPerformanceRequestDTO request, 
+    public List<SupplierNCRecord> getSupplierNonconformanceRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth){
         StringBuilder sql = new StringBuilder(2048);
         
@@ -51,9 +52,9 @@ public class NonconformanceRatingDAO {
         sql.append("where (N.NC_SUPPLIER in (select V_NUMBER from G_VENDOR where (V_NUMBER = :SUPPLIER or PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("and BUSINESS_UNIT in (:BU_MBU_LIST))) ");
         
-        switch (calcType) {
+        switch (spSupplierSearch.getCalcType()) {
             case PART_NUMBER:
-                if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+                if (!StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
                     sql.append(" and N.NC_PN = :partNumber ");
                 } 
                 else {
@@ -61,7 +62,7 @@ public class NonconformanceRatingDAO {
                 }
                 break;
             case COMMODITY:
-                if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+                if (!StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
                     sql.append(" and N.NC_COMMODITY = :commodity ");
                 } 
                 else {
@@ -105,14 +106,16 @@ public class NonconformanceRatingDAO {
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
         query.setParameter("fromDate", startDateOfMonth);
         query.setParameter("toDate", endDateOfMonth);
-        query.setParameter("SUPPLIER", request.getSupplier());
+        query.setParameter("SUPPLIER", spSupplierSearch.getSupplier());
 
-        if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-            query.setParameter("PART_NUMBER", request.getPartNumber());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
+            query.setParameter("PART_NUMBER", spSupplierSearch.getPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
-            query.setParameter("COMM_REF_NUM", request.getCommodityCode());
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
+                && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
+            query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
         logger.debug("SQL query is : " + sql.toString());

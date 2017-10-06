@@ -14,7 +14,7 @@ import java.util.List;
 
 public class PurchasingDetailMassUpdateResponseDTO extends BaseDTO {
     private String preventedRecordsMessage;
-    private List<Long> preventedRecordPks;
+    List<PurchasingDetailListResponseDTO> purchasingDetailList;
 
     public String getPreventedRecordsMessage() {
         return preventedRecordsMessage;
@@ -24,12 +24,12 @@ public class PurchasingDetailMassUpdateResponseDTO extends BaseDTO {
         this.preventedRecordsMessage = preventedRecordsMessage;
     }
 
-    public List<Long> getPreventedRecordPks() {
-        return preventedRecordPks;
+    public List<PurchasingDetailListResponseDTO> getPurchasingDetailList() {
+        return purchasingDetailList;
     }
 
-    public void setPreventedRecordPks(List<Long> preventedRecordPks) {
-        this.preventedRecordPks = preventedRecordPks;
+    public void setPurchasingDetailList(List<PurchasingDetailListResponseDTO> purchasingDetailList) {
+        this.purchasingDetailList = purchasingDetailList;
     }
                
 }

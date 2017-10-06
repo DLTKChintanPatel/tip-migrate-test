@@ -9,10 +9,10 @@ import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.PoDeliveryDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
-import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.PoDelivery;
 import com.tiptech.tipqadatamodel.domain.SpPoDelivery;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SpxDelivery;
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
@@ -72,18 +72,18 @@ public class SupplierPerformancePoService {
     SrSetupDAO srSetupDao;
     
 
-    public List<SupplierPORecord> getSupplierPORecords(SupplierPerformanceRequestDTO request, 
+    public List<SupplierPORecord> getSupplierPORecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth, String whichDueDate) {
         
         List<SupplierPORecord> poList = new ArrayList();
         
         /* Current Month PO Records */
-        poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(request, srSetup,
+        poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
              startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, false));
         
         /* Prior perid outstanding PO Records (prior months)*/
-        poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(request, srSetup,
+        poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
              startDateOfMonth, null, childBusinessUnitList, businessUnitMBUList, whichDueDate, true));
         
         return poList;
@@ -282,7 +282,7 @@ public class SupplierPerformancePoService {
         }
     }
 
-    private List<SupplierPODelivery> calculatePODelivery(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    private List<SupplierPODelivery> calculatePODelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList, 
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
@@ -306,7 +306,7 @@ public class SupplierPerformancePoService {
             whichDueDate = "S";  /* (S)chedule_date */
         }
 
-        List<SupplierPORecord> poRecords = getSupplierPORecords(request, srSetup,
+        List<SupplierPORecord> poRecords = getSupplierPORecords(spSupplierSearch, srSetup,
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
         
         if (!Objects.isNull(poRecords) && !poRecords.isEmpty()) {
@@ -403,7 +403,8 @@ public class SupplierPerformancePoService {
         if (poRecords.size() > 0) {
             poDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO);
         }
-        else if (supplierPerformanceService.isSupplierActivityDormant(calcType, request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO)) {
+        else if (supplierPerformanceService.isSupplierActivityDormant(spSupplierSearch, 
+                request, srSetup, false, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO, null)) {
             poDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
         }
         else {
@@ -413,19 +414,19 @@ public class SupplierPerformancePoService {
         return poDeliveries;
     }
     
-    public List<SupplierPODelivery> executePoDeliveryRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
+    public List<SupplierPODelivery> executePoDeliveryRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
                 
-        List<SupplierPODelivery> poDeliveries = calculatePODelivery(calcType, request, 
-                srSetup, spSupplierRatingResult, childBusinessUnitList, 
-                businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        List<SupplierPODelivery> poDeliveries = calculatePODelivery(spSupplierSearch, request,
+                srSetup, spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList, 
+                startDateOfMonth, endDateOfMonth);
 
         return poDeliveries;
     }
     
-    public void executePoSiteDeliveryRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
+    public void executePoSiteDeliveryRating(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, List<SupplierPODelivery> poDeliveries, 
             String supplierSite, SpRatingResult spSiteRatingResult) throws Exception {
         
@@ -454,7 +455,7 @@ public class SupplierPerformancePoService {
                     poSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO);
                 }
                 else if (supplierPerformanceService.isSupplierActivityDormant(
-                        calcType, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO)) {
+                        spSupplierSearch, request, srSetup, true, EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO, supplierSite)) {
                     poSiteDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.DORMANT);
                 }
                 else {

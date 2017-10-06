@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
 import com.tiptech.tipqadatamodel.domain.SpQuality;
 import com.tiptech.tipqadatamodel.domain.SpRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
+import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
@@ -44,12 +45,12 @@ public class SupplierPerformanceRIQualityService {
     @Autowired
     private SupplierPerformanceRIQualityDAO supplierPerformanceRIQualityDAO;
     
-    public List<SupplierRIQuality> getSupplierRIQualityRecords(SupplierPerformanceRequestDTO request, 
+    public List<SupplierRIQuality> getSupplierRIQualityRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) {
         
         List<SupplierRIQuality> resultList = supplierPerformanceRIQualityDAO.getSupplierRIQualityRecords(
-             request, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+             spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         return resultList;
     }
@@ -121,8 +122,8 @@ public class SupplierPerformanceRIQualityService {
         
     }
 
-    private List<SupplierRIQuality> calculateReceivingQuality(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+    private List<SupplierRIQuality> calculateReceivingQuality(SpSupplierSearch spSupplierSearch,
+            SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
 
@@ -131,7 +132,7 @@ public class SupplierPerformanceRIQualityService {
         SpQuality qualityLots = riQualityRating.getQualityLots();
 
                     
-        List<SupplierRIQuality> resultList = getSupplierRIQualityRecords(request, 
+        List<SupplierRIQuality> resultList = getSupplierRIQualityRecords(spSupplierSearch, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
@@ -174,13 +175,13 @@ public class SupplierPerformanceRIQualityService {
         return resultList;
     }
 
-    public List<SupplierRIQuality> executeRIQualityRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-            SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
+    public List<SupplierRIQuality> executeRIQualityRating(SpSupplierSearch spSupplierSearch,
+            SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<String> childBusinessUnitList, List<String> businessUnitMBUList,
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
-        List<SupplierRIQuality> riQualities = calculateReceivingQuality(calcType,
-            request, srSetup, spSupplierRatingResult, childBusinessUnitList, 
+        List<SupplierRIQuality> riQualities = calculateReceivingQuality(spSupplierSearch,
+            srSetup, spSupplierRatingResult, childBusinessUnitList, 
             businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
         return riQualities;
