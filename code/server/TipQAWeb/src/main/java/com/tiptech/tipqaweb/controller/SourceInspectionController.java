@@ -6,7 +6,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.RiMemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
@@ -20,7 +19,6 @@ import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
-import com.tiptech.tipqaservices.dto.SourceInspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.service.SourceInspectionService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
