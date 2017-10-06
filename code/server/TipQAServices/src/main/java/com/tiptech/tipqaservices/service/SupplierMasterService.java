@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.sun.org.apache.bcel.internal.generic.AALOAD;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
@@ -61,6 +64,8 @@ import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -120,6 +125,9 @@ public class SupplierMasterService {
     
     @Autowired
     private GDllCodesDAO gDllCodesDao;
+    
+    @Autowired
+    BusinessUnitDAO businessUnitDao;
     
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
@@ -553,4 +561,17 @@ public class SupplierMasterService {
         return response;
     }
     
+    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request){
+        SupplierSiteCodeListDTO response = new SupplierSiteCodeListDTO();
+        List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSites(request.getSupplierNumber(), request.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        List<String> siteCodes = new ArrayList<>();
+        for(GVendorSites site: supplierSites){
+            if(!site.getSiteCode().equals(gBusinessUnit.getDefaultSiteCode())){
+                siteCodes.add(site.getSiteCode());
+            }
+        }
+        response.setSiteCodeList(siteCodes);
+        return response;
+    }
 }
