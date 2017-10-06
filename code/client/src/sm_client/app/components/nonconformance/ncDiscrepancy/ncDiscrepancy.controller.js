@@ -643,11 +643,47 @@ class ncDiscrepancyController extends NonconformanceController {
             let params = {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name,
-                lineNumber: 1,
-    
+                recordIsViewOnly: this.isNcViewOnly,
+                lineNumber: 1
             }
             this.$state.go('app.nonconformance.nctaskplan', params);
         })
+    }
+
+    reassignNc(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.userData.restrictSupplier,
+                ncsn: this.ncRecord.ncsn
+            }
+            this.ncDiscrepancyService.reassignNc(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    updateNcRecordFieldAfterReassign(ncRecord){
+        this.ncRecord.whoModified = ncRecord.whoModified,
+        this.ncRecord.dateModified = ncRecord.dataModified,
+        this.ncRecord.revision = ncRecord.revision,
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.nonconformPk = ncRecord.nonconformPk
+        super.setHeaderInfo(this.ncRecord);
     }
 
     process(){

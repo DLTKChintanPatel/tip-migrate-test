@@ -7,92 +7,92 @@ class ReceivingQualityService
       this.dataService = dataService;
   }
 
-  getReceivingQualityGridColumns(){
+  getReceivingQualityGridColumns(lang){
       let columns = [
                 {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'receiverNum',
-                    caption: 'Receiver Number'
+                    caption: lang.RECEIVER_NUMBER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'lotQty',
-                    caption: 'Lot Quantity'
+                    caption: lang.LOT_QUANTITY
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'qtyAccepted',
-                    caption: 'Quantity Accepted'
+                    caption: lang.QUANTITY_ACCEPTED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'qtyRejected',
-                    caption: 'Quantity Rejected'
+                    caption: lang.QUANTITY_REJECTED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'qtyScrap',
-                    caption: 'Quantity Scrapped'
+                    caption: lang.QUANTITY_SCRAPPED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'supplier',
-                    caption: 'Supplier'
+                    caption: lang.SUPPLIER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'siteCode',
-                    caption: 'Site Code'
+                    caption: lang.SITE_CODE
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dateRec',
-                    caption: 'Date Received'
+                    caption: lang.DATE_RECEIVED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'partNumber',
-                    caption: 'Part Number'
+                    caption: lang.PART_NUMBER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dueDate',
-                    caption: 'Date MRP Needed'
+                    caption: lang.DATE_MRP_NEEDED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'poNumber',
-                    caption: 'PO Number'
+                    caption: lang.PO_NUMBER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'lineNumber',
-                    caption: 'PO Line Number'
+                    caption: lang.PO_LINE_NUMBER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'dateCompleted',
-                    caption: 'Date Completed'
+                    caption: lang.DATE_COMPLETED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'businessUnit',
-                    caption: 'Business Unit'
+                    caption: lang.BUSINESS_UNIT
                 }
             ];
           return columns; 

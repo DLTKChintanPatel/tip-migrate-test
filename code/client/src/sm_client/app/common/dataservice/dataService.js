@@ -1334,6 +1334,14 @@ class DataService {
         }
     }
 
+    reassignNc(params){
+        return this.doPut('nc/reassigNonconformance', params);
+    }
+
+    validateAssignToDataForNc(params){
+        return this.doPut('nc/validateAssignTo', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1387,7 +1395,14 @@ class DataService {
     getSrProcessCodes(request){
         return this.doPut('supplierMaster/processCodes', request);
     }
+    
+    getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);   
+    }
 
+    saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);   
+    }
 
     getSrConfigurationDetails(request){
         return this.doPut('sm/getSrConfigurationDetails',request);
@@ -1437,12 +1452,23 @@ class DataService {
         return this.doPut('supplierMaster/getSiteDetails',params);   
     }
 
+    getSupplierName(params){
+        return this.doPut('//SupplierPerformance/validateSupplier',params);   
+    }
+
     getSurveyRecord(params){
         return this.doPut('sm/getSurveyRecord',params);   
+    }
+    getReportSetupRecord(params){
+        return this.doPut('/sm/getReportSetupRecord',params);   
     }
 
     saveSurveyRecord(params){
         return this.doPut('sm/saveSurveyRecord',params);   
+    }
+
+	saveReportSetupRecord(params){
+        return this.doPut('sm/saveReportSetupRecord',params);   
     }
 
     processMassUpdate(params){
@@ -1451,6 +1477,9 @@ class DataService {
 
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
+    }
+    getSupplierRecoveryDocumentTypeList(params){
+        return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

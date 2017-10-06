@@ -14,6 +14,10 @@ class ncDispositionService {
         return this.dataService.saveNcDisposition(request).then(result => result.data);
     }
 
+    reassignNc(request){
+        return this.dataService.reassignNc(request).then(result => result.data);
+    }
+
     // getNcSerialMaster(request){
     //     return this.dataService.getNcSerialMaster(request).then(result => result.data);
     // }

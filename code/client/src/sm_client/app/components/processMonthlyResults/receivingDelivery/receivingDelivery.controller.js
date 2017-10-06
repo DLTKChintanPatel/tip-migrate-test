@@ -6,12 +6,19 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class ReceivingDeliveryController extends ProcessMonthlyResultsController {
     constructor(receivingDeliveryService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, $state, $stateParams, $q, $scope);
+        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingDeliveryService, $state, $stateParams, $q, $scope);
+        
+        this.vari = this.dataService.returnLanguage();  
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });  
 
         this.receivingDeliveryService = receivingDeliveryService;
+        this.domain = processmonthlyresultsdomain;
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
         this.gridConfig = this.listGridConfig();
+        this.gridConfigEarlyLate = this.listGridConfigEarlyLate();
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         this.activate(self);
@@ -33,12 +40,24 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
 
     listGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.receivingDeliveryService.getReceivingDeliveryGridColumns();
+        gridConfig['columns'] = this.receivingDeliveryService.getReceivingDeliveryGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);         
         }
+        return gridConfig;   
+    }
+    listGridConfigEarlyLate(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.receivingDeliveryService.getEarlyLateGridColumns(this.vari[0]);
+        //gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);         
+        }
+        delete gridConfig['export']; 
+        delete gridConfig['columnChooser']; 
         return gridConfig;   
     }
 }

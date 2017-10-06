@@ -12,7 +12,7 @@
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12" id="resultsTextArea">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].RESULTS}}">{{vm.vari[0].RESULTS}}</label>
-                    <textarea  class="form-control" rows="6" ng-model="vm.resultsText" ng-change="vm.updateResultText()" ></textarea>
+                    <textarea  class="form-control" rows="6" ng-model="vm.resultText" ng-change="vm.updateResultText()" ></textarea>
                     <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -25,7 +25,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATE}}</button>
@@ -34,7 +34,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.reSeqDisable" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.reSeqDisable" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
             </div>
         </div>
     </div>
