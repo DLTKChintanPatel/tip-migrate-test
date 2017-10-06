@@ -15,6 +15,151 @@ class SourceInspectionDomain {
         this.siCritData = {};
         
     }
+     /* MUST BE JSON/OBJECT */
+     addSiData(siData){
+        AP.set(this,angular.merge(AP.get(this),siData));
+
+        if(this.dateInspected){
+            $log.info('dateINspected set on riDomain');
+            //this.dateInspectedAsDate = new Date(this.dateInspected);
+        }
+
+        this.dumpToLog();
+    }
+
+    getSiData(){
+        return AP.get(this);
+    }
+
+    get risn(){
+        return this.getSiData()['risn'];
+    }
+
+    get inspStatus(){
+        return this.getSiData()['inspStatus'];
+    }
+
+    get lotQty(){
+        return this.getSiData()['lotQty'];
+    }
+
+    get partNumber(){
+        return this.getSiData()['partNumber'];
+    }
+
+    get partDescription(){
+        return this.getSiData()['partDesc'];
+    }
+
+    get stepOrder(){
+        return this.getSiData()['stepOrder'];
+    }
+    
+    get subStepOrder(){
+        return this.getSiData()['subStepOrder'];
+    }
+
+    get operationCode(){
+        return this.getSiData()['operation'];
+    }
+
+    get commRefNumber(){
+        return this.getSiData()['commRefNum'];
+    }
+
+    get partCriticalityCode(){
+        return this.getSiData()['partCriticalityCode'];
+    }
+
+    get location(){
+        return this.getSiData()['location'];
+    }
+
+    get warehouse(){
+        return this.getSiData()['warehouse'];
+    }
+
+    get programCode(){
+        return this.getSiData()['programCode'];
+    }
+
+    get workOrder(){
+        return this.getSiData()['orderNum'];
+    }
+
+    get hostOrderNumber(){
+        return this.getSiData()['hostOrderNumber'];
+    }
+
+    get drawingRev(){
+        return this.getSiData()['drawingRev'];
+    }
+
+    get typeCode(){
+        return this.getSiData()['typeCode'];
+    }
+
+    get dateInspected(){
+        return this.getSiData()['dateInsp'];
+    }
+
+    get startedBy(){
+        return this.getSiData()['startedBy'];
+    }
+
+    get factoryCode(){
+        return this.getSiData()['factoryCode'];
+    }
+
+    get reinspect(){
+        return this.getSiData()['reinspect'];
+    }
+
+    get qtyMrb(){
+        return this.getSiData()['qtyMrb'];
+    }
+
+    set qtyMrb(qty){
+        this.getSiData()['qtyMrb'] = qty;    
+    }
+
+    get qtyAccepted(){
+        return this.getSiData()['qtyAccepted'];
+    }
+    
+    set qtyAcccepted(qty){
+        this.getSiData()['qtyAccepted'] = qty;    
+    }
+    
+    get openQty(){
+        return this.lotQty - (this.qtyAccepted + this.qtyMrb);
+    }
+
+    get serialList(){
+        return this.getSiData()['serialList'];
+    }
+    
+    get ipType(){
+        return this.getSiData()['ipType'];
+    }
+
+    get fromState() {
+        return this.getSiData().fromState;
+    }
+
+    get readOnly() {
+        return this.getSiData().readOnly;
+    }
+
+    isSiClosed(){
+        return this.inspStatus == 'C';
+        //return angular.Equals(this.inspStatus,'C');
+    }
+
+    clearSIdata(){
+        AP.set(this,{});  
+        $log.info('Clearing SI Domain data.');
+    }
 
     dumpToLog(){
         /*
