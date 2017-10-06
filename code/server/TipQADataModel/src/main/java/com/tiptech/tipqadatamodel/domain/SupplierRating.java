@@ -13,7 +13,7 @@ import static java.util.Objects.isNull;
  *
  * @author mob
  */
-public class SupplierVendorRate {
+public class SupplierRating {
     
     private String businessUnit;
     private String supplier;
@@ -99,7 +99,7 @@ public class SupplierVendorRate {
     private String ncActivity;
 
 
-    public SupplierVendorRate(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, Object[] queryResult) {
+    public SupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, Object[] queryResult) {
         this.businessUnit = ((String)queryResult[0]);
         this.supplier = ((String)queryResult[1]);
         this.siteCode = ((String)queryResult[2]);
@@ -678,6 +678,5 @@ public class SupplierVendorRate {
     public void setNcActivity(String ncActivity) {
         this.ncActivity = ncActivity;
     }
-    
-    
+       
 }

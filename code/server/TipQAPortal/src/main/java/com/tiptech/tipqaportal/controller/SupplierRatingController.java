@@ -1,8 +1,9 @@
 package com.tiptech.tipqaportal.controller;
 
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierRatingDTO;
+import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
+import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,22 +25,25 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class SupplierRatingController {
 
     final static Logger logger = LogManager.getLogger(SupplierRatingController.class);
-    
+
     @Autowired
     SupplierRatingService supplierRatingService;
-    
+
     @RequestMapping(value = "/SupplierRating", method = RequestMethod.PUT)
-    public @ResponseBody List<SupplierRatingDTO> getSupplierRating(@RequestBody PortalRequestDTO req){
+    public @ResponseBody SupplierRatingListDTO getSupplierRating(@RequestBody PortalRequestDTO request){
         try {
-            return supplierRatingService.getSupplierRating(req);
+            SupplierRatingHistoryRequestDTO monthlyResultRequest = new SupplierRatingHistoryRequestDTO();
+            monthlyResultRequest.setSupplier(request.getSupplier());
+            monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
+
+            return supplierRatingService.getRatingHistory(monthlyResultRequest);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<SupplierRatingDTO> response = new ArrayList();
-            response.add(new SupplierRatingDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception.");
+            SupplierRatingListDTO response = new SupplierRatingListDTO();
+            response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
     }
-    
-    
+
+
 }

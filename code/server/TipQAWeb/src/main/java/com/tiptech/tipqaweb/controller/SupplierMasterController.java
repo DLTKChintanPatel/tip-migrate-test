@@ -37,6 +37,8 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import java.util.ArrayList;
 import java.util.List;
@@ -261,6 +263,19 @@ public class SupplierMasterController {
         } catch (Exception e) {
             response = new VendorSurveyCreateOrUpdateResponseDTO();
             System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/getSupplierSites", method = RequestMethod.PUT)
+    public @ResponseBody SupplierSiteCodeListDTO getSupplierSiteCodes(@RequestBody SupplierSiteCodeRequestDTO req){
+        SupplierSiteCodeListDTO response = null;
+        try {
+            response = supplierMasterService.getSupplierSiteCodes(req);
+        } catch (Exception e) {
+            response = new SupplierSiteCodeListDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }

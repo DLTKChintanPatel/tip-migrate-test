@@ -3,42 +3,28 @@ package com.tiptech.tipqadatamodel.dto;
 import java.math.BigDecimal;
 
 /**
- *
- * @author Rich Werning
+ * @author Rich Werning  2017-10-05
  */
 
-public class SupplierRatingDTO extends BaseDTO {
+public class SupplierRatingHistoryDTO extends BaseDTO {
     private String VNumber;
     private String siteCode;
     private String businessUnit;
     private long RYr;
     private long RMnt;
-    private String activity;
-    private BigDecimal riDelivery;
-    private BigDecimal riQuality;
-    //quality
-    private BigDecimal QOverall;
-    private BigDecimal q3Month;
-    private BigDecimal q6Month;
-    private BigDecimal q12Month;
-    //overall
-    private BigDecimal overall;
-    private BigDecimal o3Month;
-    private BigDecimal o6Month;
-    private BigDecimal o12Month;
-    //delivery
-    private BigDecimal delivery1Month;
-    private BigDecimal delivery3Month;
-    private BigDecimal delivery6Month;
-    private BigDecimal delivery12Month;
-    //activity
     private String riActivity;
     private String poActivity;
     private String ncActivity;
-
-    public String getVNumber() {
-        return VNumber;
-    }
+    private BigDecimal riDelivery;
+    private BigDecimal riQuality;
+    private BigDecimal q1Month;
+    private BigDecimal q3Month;
+    private BigDecimal q6Month;
+    private BigDecimal q12Month;
+    private BigDecimal o1Month;
+    private BigDecimal o3Month;
+    private BigDecimal o6Month;
+    private BigDecimal o12Month;
 
     public void setVNumber(String VNumber) {
         this.VNumber = VNumber;
@@ -76,14 +62,6 @@ public class SupplierRatingDTO extends BaseDTO {
         this.RMnt = RMnt;
     }
 
-    public String getActivity() {
-        return activity;
-    }
-
-    public void setActivity(String activity) {
-        this.activity = activity;
-    }
-
     public BigDecimal getRiDelivery() {
         return riDelivery;
     }
@@ -100,12 +78,12 @@ public class SupplierRatingDTO extends BaseDTO {
         this.riQuality = riQuality;
     }
 
-    public BigDecimal getQOverall() {
-        return QOverall;
+    public BigDecimal getQ1Month() {
+        return q1Month;
     }
 
-    public void setQOverall(BigDecimal QOverall) {
-        this.QOverall = QOverall;
+    public void setQ1Month(BigDecimal q1Month) {
+        this.q1Month = q1Month;
     }
 
     public BigDecimal getQ3Month() {
@@ -132,12 +110,12 @@ public class SupplierRatingDTO extends BaseDTO {
         this.q12Month = q12Month;
     }
 
-    public BigDecimal getOverall() {
-        return overall;
+    public BigDecimal getO1Month() {
+        return o1Month;
     }
 
-    public void setOverall(BigDecimal overall) {
-        this.overall = overall;
+    public void setO1Month(BigDecimal o1Month) {
+        this.o1Month = o1Month;
     }
 
     public BigDecimal getO3Month() {
@@ -164,44 +142,16 @@ public class SupplierRatingDTO extends BaseDTO {
         this.o12Month = o12Month;
     }
 
-    public BigDecimal getDelivery1Month() {
-        return delivery1Month;
-    }
-
-    public void setDelivery1Month(BigDecimal delivery1Month) {
-        this.delivery1Month = delivery1Month;
-    }
-
-    public BigDecimal getDelivery3Month() {
-        return delivery3Month;
-    }
-
-    public void setDelivery3Month(BigDecimal delivery3Month) {
-        this.delivery3Month = delivery3Month;
-    }
-
-    public BigDecimal getDelivery6Month() {
-        return delivery6Month;
-    }
-
-    public void setDelivery6Month(BigDecimal delivery6Month) {
-        this.delivery6Month = delivery6Month;
-    }
-
-    public BigDecimal getDelivery12Month() {
-        return delivery12Month;
-    }
-
-    public void setDelivery12Month(BigDecimal delivery12Month) {
-        this.delivery12Month = delivery12Month;
-    }
-
     public String getRiActivity() {
         return riActivity;
     }
 
     public void setRiActivity(String riActivity) {
         this.riActivity = riActivity;
+    }
+
+    public String getVNumber() {
+        return VNumber;
     }
 
     public String getPoActivity() {
@@ -219,5 +169,6 @@ public class SupplierRatingDTO extends BaseDTO {
     public void setNcActivity(String ncActivity) {
         this.ncActivity = ncActivity;
     }
+
     
 }
