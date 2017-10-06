@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -124,6 +125,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.HashSet;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -2806,7 +2808,7 @@ public class NonconformanceService {
         }
     }
     
-    public ReassignNcResponseDTO reassigNonconformance(ReassignNcRequestDTO req) throws Exception{
+    public ReassignNcResponseDTO reassignNonconformance(ReassignNcRequestDTO req) throws Exception{
         ReassignNcResponseDTO response = new ReassignNcResponseDTO();
         GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
@@ -2818,6 +2820,16 @@ public class NonconformanceService {
         response.setNcRecord(nonconform);
         return response;
     
+    }
+    
+    public BaseDTO validateAssignToData(NcBaseDTO req) throws Exception{
+        BaseDTO response = new BaseDTO();
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(req.getLoginId(), req.getBusinessUnit());
+        AcIds acIds = businessUnitDAO.getAcIds(req.getLoginId());
+        if(isNull(acIdsBum) || !acIds.getRStatus().equals("A")){
+            response.setMessage("Invalid LoginId");
+        }
+        return response;
     }
     
     private void reassignNc(Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{

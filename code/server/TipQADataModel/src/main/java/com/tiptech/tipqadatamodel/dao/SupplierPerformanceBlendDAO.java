@@ -121,16 +121,17 @@ public class SupplierPerformanceBlendDAO {
         sql.append(" VRM.PO_QTY_RECEIVED, ");
         sql.append(" VRM.PO_QTY_EARLY, ");
         sql.append(" VRM.PO_QTY_LATE, ");
-        sql.append(" (SELECT sum(VRQ.QIC_SCORE) ");
-        sql.append("  FROM SR_VENDOR_RATE_QIC VRQ ");
-        sql.append("  WHERE (VRQ.BUSINESS_UNIT = VR.BUSINESS_UNIT) ");
-        sql.append("    AND (VRQ.SUPPLIER_NUMBER = VR.V_NUMBER) ");
-
-        /** @TODO Add SITE_CODE filter once it's added in SR_VENDOR_RATE_QIC by mwi */
-        //sql.append("    AND (VRQ.SITE_CODE = VR.SITE_CODE) ");
-
-        sql.append("    AND (VRQ.R_YR = VR.R_YR) ");
-        sql.append("    AND (VRQ.R_MNT = VR.R_MNT)) as QIC_SCORE ");
+        sql.append(" VRM.QMI_OVERALL ");
+//        sql.append(" (SELECT sum(VRQ.QIC_SCORE) ");
+//        sql.append("  FROM SR_VENDOR_RATE_QIC VRQ ");
+//        sql.append("  WHERE (VRQ.BUSINESS_UNIT = VR.BUSINESS_UNIT) ");
+//        sql.append("    AND (VRQ.SUPPLIER_NUMBER = VR.V_NUMBER) ");
+//
+//        /** @TODO Add SITE_CODE filter once it's added in SR_VENDOR_RATE_QIC by mwi */
+//        //sql.append("    AND (VRQ.SITE_CODE = VR.SITE_CODE) ");
+//
+//        sql.append("    AND (VRQ.R_YR = VR.R_YR) ");
+//        sql.append("    AND (VRQ.R_MNT = VR.R_MNT)) as QIC_SCORE ");
         sql.append(String.format("FROM %s VR, SR_VENDOR_RATE_ACTIVITY VRA, SR_VENDOR_RATE_QM VRM ", targetTable));
         sql.append("WHERE (VRA.BUSINESS_UNIT = VR.BUSINESS_UNIT) AND (VRA.V_NUMBER = VR.V_NUMBER) ");
         sql.append("       AND (VRA.R_YR = VR.R_YR) AND (VRA.R_MNT = VR.R_MNT) AND (VRA.RATING_TYPE = :RATING_TYPE) ");

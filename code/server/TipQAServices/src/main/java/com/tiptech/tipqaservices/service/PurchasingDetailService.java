@@ -102,7 +102,7 @@ public class PurchasingDetailService {
 
         PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
 
-        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getOrigBusinessUnit()));
+        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit()));
 
         return response;
 

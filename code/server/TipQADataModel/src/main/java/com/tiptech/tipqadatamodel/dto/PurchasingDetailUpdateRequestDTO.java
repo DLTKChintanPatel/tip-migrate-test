@@ -14,6 +14,8 @@ import java.util.List;
  */
 public class PurchasingDetailUpdateRequestDTO {
     private PurchasingDetailUpdatePo purchasingDetailRecord;
+    private String rStatus;
+    private String masterBusinessUnit;
     private String businessUnit;
     private String activateOutboundPoRouting;
     private String newRouteCode;
@@ -30,6 +32,14 @@ public class PurchasingDetailUpdateRequestDTO {
     public void setPurchasingDetailRecord(PurchasingDetailUpdatePo purchasingDetailRecord) {
         this.purchasingDetailRecord = purchasingDetailRecord;
     }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
    
     public String getBusinessUnit() {
         return businessUnit;
@@ -37,6 +47,14 @@ public class PurchasingDetailUpdateRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
     }
 
     public String getActivateOutboundPoRouting() {

@@ -176,5 +176,18 @@ public class SupplierManagementController {
             response.get(0).setMessage("Service failed due to unexpected exception.");
             return response;
         }
-    }    
+    }
+    
+    @RequestMapping(value = "/SupplierManagement/getRatingHistoryList", method = RequestMethod.PUT)
+    public @ResponseBody List<GRouteCodeResponseDTO> getRatingHistoryList(@RequestBody BaseRequestDTO req){
+        try {
+            return purchasingDetailService.getRouteCodeList(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            List<GRouteCodeResponseDTO> response = new ArrayList();
+            response.add(new GRouteCodeResponseDTO());
+            response.get(0).setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }        
 }

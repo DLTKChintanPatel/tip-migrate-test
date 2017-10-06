@@ -19,7 +19,7 @@ public class StandardClosureService {
     @Autowired
     BusinessUnitService businessUnitService;    
     
-    public StandardClosureResponseDTO getStandardClosureList(StandardClosureRequestDTO request) throws Exception{
+    public StandardClosureResponseDTO getStandardClosures(StandardClosureRequestDTO request) throws Exception{
         StandardClosureResponseDTO response = new StandardClosureResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setStandardClosure(standardClosureDAO.getStandardClosureFromDb(buList));
