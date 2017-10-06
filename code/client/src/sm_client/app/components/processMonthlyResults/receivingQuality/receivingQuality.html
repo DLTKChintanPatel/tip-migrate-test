@@ -1,13 +1,74 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="parentId">
-        
-        <div  class="white-bk">
-            <div class="row">
+
+        <div class="white-bk row form-inline">
+            <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.receivingQualityData" gridcanedit="vm.gridCanEdit"></tipgrid>
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.domain.receivingQualityData" gridcanedit="vm.gridCanEdit"></tipgrid>
                 </div>
             </div>
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <div class="col-sm-12">
+
+                <div class="col-sm-12">
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" id="bqrDate" disabled ng-checked='vm.domain.spSettings.qualUsesDateRec = "T"'>
+                            {{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label for="">{{vm.vari[0].ACTIVITY}}</label>
+                        <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riQuality.activeAbbr">
+                    </div>
+                </div>
+                <div class="col-md-8 col-sm-12">
+                    <div class="col-sm-12">&nbsp;</div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-4"></div>
+                        <div class="col-sm-4">
+                            <label for="">{{vm.vari[0].PIECES}}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="">{{vm.vari[0].LOTS}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-4"><label for="">{{vm.vari[0].ACCEPTED}}</label></div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="accetedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyAccepted">
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="acceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.qtyAccepted">
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-4"><label for="">{{vm.vari[0].REJECTED}}</label></div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="rejectedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyRejected">
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="rejectedLots" readonly ng-model="vm.domain.riQuality.qualityLots.qtyRejected">
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-4"><label for="">% {{vm.vari[0].ACCEPTED}}</label></div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="percentAcceptedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.result">
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result">
+                        </div>
+                        <div class="col-sm-4"><label for="">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                        <div class="col-sm-4">
+                            <input type="text" size="4" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result">
+                        </div>
+                        <div class="col-sm-4"></div>
+                    </div>
+                    <div class="col-sm-12">&nbsp;</div>
+                </div>
+            </div>
         </div>
     </div>
+</div>
 </div>

@@ -129,6 +129,10 @@ class SupplierRecoveryService {
         return this.dataService.getSupplierRecovery(params).then(result => result.data);
     }
 
+    getSupplierRecoveryDocumentTypeList(params){
+        return this.dataService.getSupplierRecoveryDocumentTypeList(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new SupplierRecoveryService(dataService);

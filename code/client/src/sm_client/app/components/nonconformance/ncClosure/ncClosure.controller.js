@@ -365,7 +365,7 @@ class ncClosureController extends NonconformanceController {
         this.processToNextNcStatus();
     }
 
-    saveData() {
+    saveData(cleanup) {
         let ncLineList = angular.copy(this.ncData.nclinesCls);
         for(var i=0; i < ncLineList.length; i++){
             ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
@@ -376,25 +376,30 @@ class ncClosureController extends NonconformanceController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
-        return this.ncClosureService.saveNcClosure(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+        if(cleanup){
+            super.saveAndCleanup(params, cleanup);
+        }
+        else{
+            return this.ncClosureService.saveNcClosure(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        this.ncData.nclinesCls = data.ncLineClsList;
+                        this.ncLineItem = this.getNCLine(this.ncLineItem.letterAndLine);
+                        this.ncLineItem.lineQty = this.getLineQtyFromNclineD(this.ncLineItem.letterAndLine);
+                        this.domain.setNcData(this.ncData);
+                        this.updateViews();
                     }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.ncData.nclinesCls = data.ncLineClsList;
-                    this.ncLineItem = this.getNCLine(this.ncLineItem.letterAndLine);
-                    this.ncLineItem.lineQty = this.getLineQtyFromNclineD(this.ncLineItem.letterAndLine);
-                    this.domain.setNcData(this.ncData);
-                    this.updateViews();
-                }
-            });
+                });     
+        }
     }
 
     processToNextNcStatus(){
@@ -854,6 +859,7 @@ class ncClosureController extends NonconformanceController {
                 this.setScreenViewOnly();
                 this.isFirstLoad = true;
             }
+            super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
                 if(this.ncRecord.ncStatus && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS')){
                     if(!this.userData.menuAccessMap.PStsClosure349){
@@ -879,10 +885,46 @@ class ncClosureController extends NonconformanceController {
         let params = {
             currentLetter: this.ncLineItem.ncLetter,
             fromState: this.$state.current.name,
-            recordIsViewOnly: false,
+            recordIsViewOnly: this.isNcViewOnly,
             lineNumber: this.ncLineItem.lineNumber
         }
         this.$state.go('app.nonconformance.nctaskplan', params);
+    }
+
+    reassignNc(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.userData.restrictSupplier,
+                ncsn: this.ncRecord.ncsn
+            }
+            this.ncClosureService.reassignNc(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    updateNcRecordFieldAfterReassign(ncRecord){
+        this.ncRecord.whoModified = ncRecord.whoModified,
+        this.ncRecord.dateModified = ncRecord.dataModified,
+        this.ncRecord.revision = ncRecord.revision,
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.nonconformPk = ncRecord.nonconformPk
+        super.setHeaderInfo(this.ncRecord);
     }
 
     // // validatePartNum(){
@@ -1286,6 +1328,32 @@ class ncClosureController extends NonconformanceController {
     // //     let date = new Date(strDate);
     // //     return date;
     // // }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc) {
+                this.clsAttachSettings.viewingDoc = false;
+                this.standardClosureAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveData(true);
+            }
+        }
+        return doLogout;
+    } 
 }
 
 export default ncClosureController;

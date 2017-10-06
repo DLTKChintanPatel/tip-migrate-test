@@ -100,7 +100,7 @@ class NcIdentificationController extends NonconformanceController {
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
 
-    saveNcDataToDb(){
+    saveNcDataToDb(cleanup){
         if(this.isNcCreating || this.isNcUpdating){
             this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
             this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
@@ -133,48 +133,54 @@ class NcIdentificationController extends NonconformanceController {
                 ncRecordParams.isSerialized = this.isTraceByLotDateHeat
             }
             ncRecordParams.serialMaster = this.serialMasterList;
-            this.ncIdentificationService.saveNcIdentification(ncRecordParams)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        let reqParams = {
-                            ncnumber:data.nonconformance.ncnumber,
-                            loginId:this.userData.loginId,
-                            businessUnit:this.userData.businessUnit,
-                            ncsn: data.nonconformance.ncsn,
-                            siteCode: this.userData.restrictSupplierSite,
-                            supplierNumber: this.userData.restrictSupplier,
-                            securityGroups: this.userData.securityGroups
-                        }
-                        this.ncIdentificationService.getNcRecord(reqParams).
-                            then(ncData => {
-                                if(ncData.message){
-
-                                }else{
-                                    this.domain.setNcData(ncData);
-                                    this.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo(this.ncRecord);
-                                    this.formatDate();
-                                    this.eraseRedBorders();
-                                    if(this.isNcUpdating){
-                                        this.updateViews();
-                                    }
-                                    else{
-                                        this.$state.go('app.nonconformance.ncdiscrepancy');
-                                    }
-                                }
-                            // this.domain.setCAList(this.caListGridData);
-                            })
+            if(cleanup){
+                if(!ncRecordParams.isNcCreating){
+                    super.saveAndCleanup(ncRecordParams, cleanup);                    
                 }
-            });
+            }else{
+                this.ncIdentificationService.saveNcIdentification(ncRecordParams)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            let reqParams = {
+                                ncnumber:data.nonconformance.ncnumber,
+                                loginId:this.userData.loginId,
+                                businessUnit:this.userData.businessUnit,
+                                ncsn: data.nonconformance.ncsn,
+                                siteCode: this.userData.restrictSupplierSite,
+                                supplierNumber: this.userData.restrictSupplier,
+                                securityGroups: this.userData.securityGroups
+                            }
+                            this.ncIdentificationService.getNcRecord(reqParams).
+                                then(ncData => {
+                                    if(ncData.message){
+
+                                    }else{
+                                        this.domain.setNcData(ncData);
+                                        this.ncRecord = ncData.ncRecord;
+                                        super.setHeaderInfo(this.ncRecord);
+                                        this.formatDate();
+                                        this.eraseRedBorders();
+                                        if(this.isNcUpdating){
+                                            this.updateViews();
+                                        }
+                                        else{
+                                            this.$state.go('app.nonconformance.ncdiscrepancy');
+                                        }
+                                    }
+                                // this.domain.setCAList(this.caListGridData);
+                                })
+                    }
+                });
+            }
         }
     }
 
@@ -182,6 +188,49 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord = this.ncIdentificationData.ncRecord = angular.copy(this.ncRecordOrig);
         this.isNcUpdating = false
         this.updateViews();
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    reassignNc(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.userData.restrictSupplier,
+                ncsn: this.ncRecord.ncsn
+            }
+            this.ncIdentificationService.reassignNc(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    updateNcRecordFieldAfterReassign(ncRecord){
+        this.ncRecord.whoModified = ncRecord.whoModified,
+        this.ncRecord.dateModified = ncRecord.dataModified,
+        this.ncRecord.revision = ncRecord.revision,
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.nonconformPk = ncRecord.nonconformPk
+        super.setHeaderInfo(this.ncRecord);
     }
 
      /**Set scrren in view only mode */
@@ -906,39 +955,8 @@ class NcIdentificationController extends NonconformanceController {
                 'editing.allowDeleting': 'vm.gridcanedit', 
                 'editing.allowAdding': 'vm.gridcanedit', 
             }
-            // gridConfig['customizeColumns'] = (columns) => {
-			// $.each(columns, function(index, col) {
-            //         if (col.dataField === 'correctOrPrevent') {
-            //             col.lookup = {
-            //                 dataSource: [
-            //                 {key: 'C', value: 'C'},  
-            //                 {key: 'P', value: 'P'},
-            //                 {key: '', value: ''}],
-            //                 valueExpr: 'key',
-            //                 displayExpr: 'value'
-            //             }
-            //         }	  
-            //     }); 
-		    // }
             gridConfig['onContentReady'] = (e) => {    
-                $log.info('onContentReady', e);
-                // var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
-                // var keys = dataGrid.getSelectedRowKeys();
-                // if(keys.length == 0){
-                //     e.component.selectRowsByIndexes(0);
-                //     this.caRowData = e.component.getSelectedRowsData(0)[0];
-                //     // if(this.caRowData){
-                //     //     let defer = this.getCA(this.caRowData);
-                //     //     defer.then(data => {
-                //     //         if (!data.message) {
-                //     //             this.domain.setDomainData(data);
-                //     //             let rowData = data.caResults;
-                //     //             super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
-
-                //     //         }
-                //     //     });
-                //     // }
-                // }         
+                $log.info('onContentReady', e);       
             }
             gridConfig['onEditingStart'] = (e) => {
                 $log.info('onEditingStart', e);  
@@ -1011,20 +1029,6 @@ class NcIdentificationController extends NonconformanceController {
                 'editing.allowDeleting': 'vm.gridcanedit', 
                 'editing.allowAdding': 'vm.gridcanedit', 
             }
-            // gridConfig['customizeColumns'] = (columns) => {
-			// $.each(columns, function(index, col) {
-            //         if (col.dataField === 'correctOrPrevent') {
-            //             col.lookup = {
-            //                 dataSource: [
-            //                 {key: 'C', value: 'C'},  
-            //                 {key: 'P', value: 'P'},
-            //                 {key: '', value: ''}],
-            //                 valueExpr: 'key',
-            //                 displayExpr: 'value'
-            //             }
-            //         }	  
-            //     }); 
-		    // }
             gridConfig['onContentReady'] = (e) => {    
                 $log.info('onContentReady', e);
                 // var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
@@ -1085,16 +1089,6 @@ class NcIdentificationController extends NonconformanceController {
                 //     }
                 // });
             }
-            gridConfig['onRowRemoving'] = (e) => {
-                $log.info('onRowRemoving', e);            
-            }
-            gridConfig['onInitNewRow'] = (e) => {
-                $log.info('onInitNewRow', e);            
-            }
-            gridConfig['onRowUpdating'] =(e) => {
-                $log.info('onRowUpdating');
-            }
-            
             return gridConfig;   
     }
 
@@ -1126,24 +1120,25 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    // saveData() {
-    //     this.caRecord.caSupplier = 10;
-    //     // this.caIdentificationService.saveCaIdentification(this.caRecord)
-    //     //     .then(data => {
-    //     //         $log.info('Received: ', data);
-    //     //         if (message) {
-    //     //             if (message.indexOf("exception") >= 0) {
-    //     //                 this.warningMessage = message;
-    //     //             } else {
-    //     //                 this.warningMessage = this.vari[0][message];
-    //     //             }
-    //     //             angular.element('#warningMess').modal('show');
-    //     //         } else {
-    //     //             this.caRecord = data.caRedord;
-    //     //             // this.domain.setCAList(this.caListGridData);
-    //     //         }
-    //     //     });
-    // }
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
+                super.unlockNc(this.ncRecord.ncsn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            $log.info("unloadHandler");
+            super.cleanup();
+            this.saveNcDataToDb(true);
+        }
+        return doLogout;
+    }
     
 }
 
