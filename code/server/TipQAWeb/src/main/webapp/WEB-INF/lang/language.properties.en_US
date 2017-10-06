@@ -810,6 +810,8 @@ MANUFACTURER_REQ = Manufacturer is required
 SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
+SEQENCE = Sequence
+INSPECTION_QTY = Inspection
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers

@@ -99,12 +99,14 @@ import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInspectionSaveCritDTO;
 import com.tiptech.tipqaservices.dto.SiSerialDTO;
 import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
+import com.tiptech.tipqaservices.dto.SourceInspectionMemoRequestDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Objects;
 import org.apache.logging.log4j.Level;
@@ -363,7 +365,10 @@ public class SourceInspectionService {
                         request.getMasterBusinessUnit(),
                         allowRiUseCriteriaStatus);
         response.setgOperationStatusList(gOperationStatusList);
-        
+        response.setBusinessUnit(request.getBusinessUnit());
+        response.setWhoModified(request.getWhoModified());
+        response.setInspStatus(request.getInspStatus());
+        response.setSupplier(request.getSupplier());
         response.setRiRecord(siRecord);
         response.setRiSetup(siConfig);
         response.setSiPartRecord(siItem);
@@ -1494,8 +1499,9 @@ public class SourceInspectionService {
                 riTransact.setAction(serialNumberSaveDTO.getMrpStatus());
                 riTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
                 riTransact.setUidConfirmed("F");
+                riTransact.setRevision(riTransact.getRevision() + 1);
                 transactionDAO.saveSiTransact(riTransact);
-                //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
+                //added check to see if the MRP Status is N.  If it is, we will write the 
                 //SnTrans record when the NC is completed.
                 if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(riTransact.getAction())) {
                     logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
