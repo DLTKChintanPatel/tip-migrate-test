@@ -10,14 +10,24 @@ package com.tiptech.tipqadatamodel.dto;
  * @author pkk
  */
 public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
-    private String businessUnit;      //  BUSINESS_UNIT (1) VARCHAR2(3 CHAR)
+    private String rStatus;
+    private String businessUnit;
+    private String masterBusinessUnit;
+    private String loginId;
     private String clauseCode;        //  CLAUSE_CODE (1) VARCHAR2(20 CHAR)
-    private String origBusinessUnit;  //  ORIG_BUSINESS_UNIT (1) VARCHAR2(3 CHAR)
     private long poLine;              //  PO_LINE (1) NUMBER(10)
     private String poNumber;          //  PO_NUMBER (1) VARCHAR2(20 CHAR)
     
     // return RI_PO_LINE_ITEM_CLAUSE_PK (1) NUMBER(10)
     
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -26,20 +36,28 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
     public String getClauseCode() {
         return clauseCode;
     }
 
     public void setClauseCode(String clauseCode) {
         this.clauseCode = clauseCode;
-    }
-
-    public String getOrigBusinessUnit() {
-        return origBusinessUnit;
-    }
-
-    public void setOrigBusinessUnit(String origBusinessUnit) {
-        this.origBusinessUnit = origBusinessUnit;
     }
 
     public long getPoLine() {
