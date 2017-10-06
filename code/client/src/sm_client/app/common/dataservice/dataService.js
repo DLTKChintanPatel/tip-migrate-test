@@ -1334,6 +1334,14 @@ class DataService {
         }
     }
 
+    reassignNc(params){
+        return this.doPut('nc/reassigNonconformance', params);
+    }
+
+    validateAssignToDataForNc(params){
+        return this.doPut('nc/validateAssignTo', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);
@@ -1457,6 +1465,9 @@ class DataService {
 
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
+    }
+    getSupplierRecoveryDocumentTypeList(params){
+        return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

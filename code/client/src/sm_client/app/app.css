@@ -2482,12 +2482,12 @@ page-footer .page-footer-inner {
 .no-padding {
   padding: 0 !important; }
 
-auditresult .dx-datagrid-rowsview td[role=gridcell].readonly {
+.dx-datagrid-rowsview td[role=gridcell].readonly {
   background-color: lightgray;
   border-bottom: 1px solid lightgray;
   border-top: 1px solid lightgray; }
 
-auditresult .dx-selection td[role=gridcell].readonly {
+.dx-selection td[role=gridcell].readonly {
   color: #ffffff;
   background-color: #305496; }
 
@@ -2639,15 +2639,6 @@ tipadminuidrawer .admin-drawer-container {
 
 #supplierCategory span.glyphicon {
   font-size: 2.0em; }
-
-cataskplan .dx-datagrid-rowsview td[role=gridcell].readonly {
-  background-color: lightgray;
-  border-bottom: 1px solid lightgray;
-  border-top: 1px solid lightgray; }
-
-cataskplan .dx-selection td[role=gridcell].readonly {
-  color: #ffffff;
-  background-color: #305496; }
 
 .dx-overlay-wrapper {
   color: #333;
