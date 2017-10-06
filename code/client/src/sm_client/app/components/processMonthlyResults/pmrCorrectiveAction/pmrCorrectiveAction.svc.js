@@ -13,20 +13,14 @@ class PmrCorrectiveActionService
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'receiverNum',
+                    dataField: 'caNumber',
                     caption: lang.CA_NUMBER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'partNumber',
-                    caption: lang.CURRENT_STATUS
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'partNumber',
-                    caption: lang.PART_NUMBER
+                    dataField: 'caSummary',
+                    caption: lang.SUMMARY
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
@@ -43,92 +37,8 @@ class PmrCorrectiveActionService
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'qtyAccepted',
-                    caption: lang.DATE_ACTION_DUE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_VERIFIED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_RESPONSE_DUE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_RESPONSE_RECEIVED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_EXTENDED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_RESPONSE_RECEIVED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_PROCESSED_FROM_WCA_TO_WA
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.DATE_CREATED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.ASSIGNED_TO
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.ASSIGNEE_DEPARTMENT
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.SUMMARY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.PART_STANDARD_COST
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'qtyRejected',
-                    caption: lang.QUANTITY_NONCONFORMING
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'lotQty',
-                    caption: lang.LOT_QUANTITY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.QUANTITY_INSPECTED
+                    dataField: 'partNumber',
+                    caption: lang.PART_NUMBER
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
@@ -145,213 +55,33 @@ class PmrCorrectiveActionService
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.RECEIVER_NUMBER
+                    dataField: 'dateResponseReceived',
+                    caption: lang.DATE_RESPONSE_RECEIVED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.INSPECTED_BY
+                    dataField: 'caExtension',
+                    caption: lang.DATE_EXTENDED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.SUPPLIER_PART_NUMBER
+                    dataField: 'cDateReq',
+                    caption: lang.DATE_RESPONSE_DUE
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.DRAWING_NUMBER
+                    dataField: 'caFlwDate',
+                    caption: lang.DATE_VERIFIED
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.DRAWING_REVISION
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.DATE_EFFECTIVE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.DATE_ANSWERED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.CA_TYPE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.DATE_CREATED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.ACTION_REQUIRED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.BUYER
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.COMMODITY_CODE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.CONTRACT
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PROJECT
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PRIORITY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PO_OR_WO_NUMBER
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PART_REVISION
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.NCNUMBER
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.ACTION_BY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.EFFECTIVITY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.UNIT_EFFECTIVE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.QUANTITY_EFFECTIVE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.REINSPECT_ON_HAND
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.REINSPECT_ACCEPTABLE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.REINSPECT_DISCREPANT
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.VERIFIED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.VERIFIED_BY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.NC_FLAG
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.FACTORY_CODE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PROCESS_CODE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.QUANTITY_INSPECTED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.LOCATION_CODE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PART_REVISION
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'dateRec',
-                    caption: lang.PROGRAM_CODE
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'businessUnit',
-                    caption: lang.BUSINESS_UNIT
-                }
+                    dataField: 'caFlwActionDue',
+                    caption: lang.DATE_ACTION_DUE
+                }, 
             ];
           return columns; 
   }

@@ -8,125 +8,62 @@
             </div>
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="col-sm-12">
-                <div class="col-md-6 col-sm-12">
-                    <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                    <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays">
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                    <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays">
-                </div>
                 <div class="col-sm-12">&nbsp;</div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="col-sm-12"><label>{{vm.vari[0].DELIVERY}}</label></div>
-                    <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"></div>
-                        <div class="col-md-2 col-sm-4">
-                            <label for="">{{vm.vari[0].PIECES}}</label>
+                <div class="col-sm-12">
+                    <div class="col-sm-2"></div>
+                    <div class="col-sm-10"><label>{{vm.vari[0].NONCONFORMANCE}}</label></div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES_RATED}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="piecesRated" readonly ng-model="vm.domain.ncRate.ncPcsEval">
                         </div>
-                        <div class="col-md-2 col-sm-4">
-                            <label for="">{{vm.vari[0].LOTS}}</label>
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].LOTS_RATED}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="lotsRated" readonly ng-model="vm.domain.ncRate.ncLotsEval">
                         </div>
-                        <div class="col-md-2 hidden-sm"></div>
-                        <div class="col-md-2 hidden-sm">
-                            <label for="">{{vm.vari[0].PIECES}}</label>
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].TRUE_NC_RATING}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="trueNCRating" readonly ng-model="vm.domain.ncRate.trueRating">
                         </div>
-                        <div class="col-md-2 hidden-sm">
-                            <label for="">{{vm.vari[0].LOTS}}</label>
-                        </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].RECEIVED}}</label></div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="receivePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal">
-                        </div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="receivedLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal">
-                        </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].ON_TIME}}</label></div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime">
-                        </div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="onTimeLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultOnTime">
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="finalNCRating" readonly ng-model="vm.domain.ncRate.finalRating">
                         </div>
                     </div>
-                    <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].EARLY}}</label></div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyEarly">
+                    <div class="col-md-4 col-sm-12">
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].ACTIVITY}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.ncRate.activeAbbr">
                         </div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="earlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyEarly">
+                        <div class="col-sm-5"></div>
+                        <div class="col-sm-7"><label>{{vm.vari[0].Weight}}</label></div>
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="weightPieces" readonly ng-model="vm.domain.ncRate.spSettings.ncWeightPieces">
                         </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].EARLY}}</label></div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly">
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].LOTS}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="weightLots" readonly ng-model="vm.domain.ncRate.spSettings.ncWeightLots">
                         </div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="percentEarlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultEarly">
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].DPMO_VALUE}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="dpmoValue" readonly ng-model="vm.domain.riQuality.dpmo">
                         </div>
-                    </div>
-                    <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].LATE}}</label></div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyLate">
-                        </div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="lateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyLate">
-                        </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].LATE}}</label></div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultLate">
-                        </div>
-                        <div class="col-md-2 col-sm-4">
-                            <input type="text" size="4" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate">
-                        </div>
-                        <div class="col-sm-12">
-                            <div class="col-sm-1"></div>
-                            <div class="col-sm-5"><label for="">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
-                            <div class="col-sm-3">
-                                <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result">
-                            </div>
-                            <div class="col-sm-1"></div>
-                        </div>
-                        <div class="col-sm-12">&nbsp;</div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="col-sm-12">
-                        <label for="">{{vm.vari[0].ACTIVITY}}</label>
-                        <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr">
-                    </div>
-                    <div class="col-md-5 col-sm-12">
-                        <div class="col-sm-12">
-                            <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled" >{{vm.vari[0].DATE_SCHEDULED}}</label>
-                            </div>
-                            <br/>
-                            <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.useRecDatePromised">{{vm.vari[0].DATE_PROMISED}}</label>
-                            </div>
-                            <br/>
-                            <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.useRecDateMRP">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
-                            </div>
-                        </div>
-                        <div class="col-sm-12">&nbsp;</div>
-                        <div class="col-sm-12">{{vm.vari[0].DATE_RANGE}}</div>
-                        <div class="col-sm-12">
-                            <div class="radio">
-                                <label><input type="radio" ng-checked="vm.domain.settings.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].WINDOW}}</label>
-                            </div>
-                            <div class="radio">
-                                <label><input type="radio" ng-checked="vm.domain.settings.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].SCALE}}</label>
-                            </div>
+                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].DPMO_YEILD_PERCENT}}</label></div>
+                        <div class="col-sm-5">
+                            <input type="text" size="4" class="form-control input-sm" id="dpmoYeild" readonly ng-model="vm.domain.riQuality.defectPercent">
                         </div>
                     </div>
-                    <div class="col-md-7 col-sm-12">
-                        <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate" results="vm.domain.settings.srRiScales"
-                            gridcanedit='false'></tipgrid>
+                    <div class="col-md-4 col-sm-12">
+                        <label>
+                            <input type="checkbox" id="scaleFacors" disabled ng-checked='vm.domain.spSettings.qualUsesDateRec = "T"'>
+                            {{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}
+                        </label>
+                        <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate"
+                            results="vm.domain.settings.srNcScales" gridcanedit='false'></tipgrid>
                     </div>
+                    <div class="col-sm-12">&nbsp;</div>
+
                 </div>
 
             </div>
