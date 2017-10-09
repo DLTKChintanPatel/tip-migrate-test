@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 
-class QualitativeService
+class OneMonthService
 {
   constructor (dataService) {
       this.dataService = dataService;
@@ -9,11 +9,11 @@ class QualitativeService
 
  
   static factory (dataService) {
-    return new QualitativeService(dataService);
+    return new OneMonthService(dataService);
   }
 }
 
-QualitativeService.factory.$inject = ['dataService'];
-export default QualitativeService;
+OneMonthService.factory.$inject = ['dataService'];
+export default OneMonthService;
 
 			

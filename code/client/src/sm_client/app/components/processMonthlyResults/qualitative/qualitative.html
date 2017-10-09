@@ -1,6 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="parentId">
-
         <div class="white-bk row form-inline">
             <div class="col-sm-12">
                 <div class="col-md-8 col-sm-12">
@@ -31,12 +30,14 @@
                             <input type="text" size="4" class="form-control input-sm" id="rrScore" readonly ng-model="rec.qicScore">
                         </div>
                     </div>
-                    
+
                     <div class="col-sm-12">
-                        <div class="col-sm-12"><hr class="sqm-hr"></div>
+                        <div class="col-sm-12">
+                            <hr class="sqm-hr">
+                        </div>
                         <div class="col-sm-10"><label for="" style="float:right">{{vm.vari[0].QUALITATIVE_RATING}}</label></div>
                         <div class="col-sm-2">
-                            <input type="text" size="4" class="form-control input-sm" id="qualitativeRating" readonly ng-model="vm.domain.qualitativeRate">
+                            <input type="text" size="4" class="form-control input-sm" id="qualitativeRating" readonly ng-model="vm.domain.qualitativeRate.totalScore">
                         </div>
                     </div>
                     <div class="col-sm-12">&nbsp;</div>
@@ -44,5 +45,4 @@
             </div>
         </div>
     </div>
-</div>
 </div>

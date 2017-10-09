@@ -20,6 +20,11 @@ class ProcessMonthlyResultsDomain {
         this.ncRate = {};
         this.qualitativeRate = 0;
 
+        this.month1Matrix = {};
+        this.month3Matrix = {};
+        this.month6Matrix = {};
+        this.month12Matrix = {};
+
     }
 
     dumpToLog(){
