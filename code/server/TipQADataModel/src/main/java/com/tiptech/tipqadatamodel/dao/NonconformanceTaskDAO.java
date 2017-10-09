@@ -152,7 +152,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, String businessUnit, Long ncsn, String ncLetter, List<String> ncLetterList, long lineNumber) throws Exception{
+    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, String businessUnit, Long ncsn, String ncLetter, List<String> ncLetterList, long[] lineNumber) throws Exception{
         if (businessUnitList == null || businessUnitList.isEmpty()){
             return null;//Malformed input.
         }
@@ -179,9 +179,6 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("  ON (NCD.DISPOSITION = GDC.DIS_CODE) \n");
         sql.append("  AND (NCD.BUSINESS_UNIT = GDC.BUSINESS_UNIT) \n");
         sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
-        if(!(isNull(lineNumber) || lineNumber == 0)){
-            sql.append("AND (NC_TASK_PLAN.LINE_NUMBER = :lineNumber) \n");
-        }
         sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
         if(isNull(ncLetterList)){
             if (ncLetter != null){
@@ -189,9 +186,14 @@ public class NonconformanceTaskDAO extends BaseDAO{
             }
         }
         else if(ncLetterList != null && !ncLetterList.isEmpty()){
-            sql.append("AND (NC_TASK_PLAN.NC_LETTER IN (:ncLetterList)) \n");
+            sql.append("AND ((NC_TASK_PLAN.NC_LETTER = :ncLetter1 AND NC_TASK_PLAN.LINE_NUMBER = :lineNumber1) \n");
+            if(ncLetterList.size() > 1){
+                sql.append(" OR (NC_TASK_PLAN.NC_LETTER = :ncLetter2 AND NC_TASK_PLAN.LINE_NUMBER = :lineNumber2) ) \n");
+            }else{
+                sql.append(" ) \n");
+            }
         }
-
+        
         sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");
         /*sql.append("SELECT NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.TASK_COMPLETE, NC_TASK_PLAN.INSPECT_COMPLETE, NC_TASK_PLAN.ASSIGN_TO, NC_TASK_PLAN.DATE_ACTION_DUE, NC_TASK_PLAN.DATE_EXTENDED, NC_TASK_PLAN.DATE_COMPLETED, NC_TASK_PLAN.DATE_INSPECTED, NC_TASK_PLAN.INSPECTED_BY, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.ATTACH_GRP_TASK_PLAN, NC_TASK_PLAN.ATTACH_GRP_RESULT, NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, NC_TASK_CODE.TASK_PLAN_TYPE, NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN\n");
         sql.append("FROM NC_TASK_PLAN LEFT JOIN NC_TASK_CODE ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
@@ -205,8 +207,11 @@ public class NonconformanceTaskDAO extends BaseDAO{
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
-        if(!(isNull(lineNumber) || lineNumber == 0)){
-            query.setParameter("lineNumber", lineNumber);
+        if(!(isNull(lineNumber) || lineNumber.length == 0)){
+            query.setParameter("lineNumber1", lineNumber[0]);
+            if(lineNumber.length > 0){
+                query.setParameter("lineNumber2", lineNumber[1]);
+            }
         }
         query.setParameter("ncsn", ncsn);
         if (ncLetter != null){
@@ -214,7 +219,10 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
         if(ncLetterList != null){
             if(!ncLetterList.isEmpty()){
-                query.setParameterList("ncLetterList", ncLetterList);
+                query.setParameter("ncLetter1", ncLetterList.get(0));
+                if(ncLetterList.size() > 1 ){
+                    query.setParameter("ncLetter2", ncLetterList.get(1));
+                }
             }
         }
         //Execute query and get response:
@@ -233,7 +241,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
                 "from NC_TASK_PLAN \n" +
                 "where \n" +
                 "NCSN = :ncsn and \n" +
-                "BUSINESS_UNIT = :businessUnit"; 
+                "BUSINESS_UNIT = :businessUnit ORDER BY  NC_LETTER, LINE_NUMBER"; 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("ncsn", ncsn);

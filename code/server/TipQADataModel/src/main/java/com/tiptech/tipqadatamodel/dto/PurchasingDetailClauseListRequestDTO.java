@@ -13,8 +13,18 @@ import static java.util.Objects.isNull;
  * @author pkk
  */
 public class PurchasingDetailClauseListRequestDTO extends BaseDTO {
+    private String rStatus;
     private String businessUnit;
     private String masterBusinessUnit;
+    private String loginId;
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -31,6 +41,12 @@ public class PurchasingDetailClauseListRequestDTO extends BaseDTO {
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
     }
-    
-    
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 }

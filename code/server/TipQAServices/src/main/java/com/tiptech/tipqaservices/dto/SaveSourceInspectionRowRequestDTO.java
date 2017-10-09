@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -156,6 +151,43 @@ public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO{
 
     public void setInspBy(String inspBy) {
         this.inspBy = inspBy;
+    }
+    
+   @Override
+    public String toString(){
+        StringBuilder strBu = new StringBuilder(100)
+                .append("Class : ")
+                .append(getClass().getCanonicalName())
+                .append("/n risn : ")
+                .append(this.risn)
+                .append("/n isCompleting : ")
+                .append(this.isCompleting)
+                .append("/n isSaving : ")
+                .append(this.isSaving)
+                .append("/n isCriteriaRowSaving : ")
+                .append(this.isCriteriaRowSaving)
+                .append("/n inspStatus : ")
+                .append(this.inspStatus)
+                .append("/n qtyAccepted : ")
+                .append(this.qtyAccepted)
+                .append("/n qtyRejected : ")
+                .append(this.qtyRejected)
+                .append("/n qtyMrb : ")
+                .append(this.qtyMrb)
+                .append("/n whoModified : ")
+                .append(this.whoModified)
+                .append("/n dateModified : ")
+                .append(this.dateModified)
+                .append("/n hostOrderNumber : ")
+                .append(this.hostOrderNumber)
+                .append("/n ipCrit size : ")
+                .append(this.riCrit.size())
+                .append("/n serialNumbers size : ")
+                .append(this.serialNumbers.size())
+                .append("/n inspBy : ")
+                .append(this.inspBy);
+        
+            return strBu.toString(); 
     }
 
     

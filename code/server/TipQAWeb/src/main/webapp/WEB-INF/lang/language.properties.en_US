@@ -785,6 +785,15 @@ SHORT_DESC = Short Desc
 DATE_INSPECTED = Date Inspected
 NC_AT_WA = The Nonconformance is at Status WA(Waiting Approval). Please go to TipQA Client to review or process further.
 DM_IS_ACTIVE = Disposition Manager is Active. Please go to TipQa Client to review or process further.
+NC_REASSIGNED_TO = Nonconformance has been reassined to 
+SAVE_NC_FIRST = Please save nonconformance first in order to reassign.
+RESEQUENCE_PLAN = Resequence Plan
+MOISTURE = Moisture Sensitivity Level
+ENTER_ACTION_DUE_DATE = Please enter Date Action Due.
+ENTER_VALID_LOGINID = Enterd loginid is Invalid. Please enter valid loginid.
+ENTER_TASK_CODE = Please enter in a Results Comment for Task Code 
+W_TASKSEQ = with task sequence 
+DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE = Date Extended cannot be before Date Action Due for Task Code
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -818,6 +827,8 @@ MANUFACTURER_REQ = Manufacturer is required
 SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
+SEQENCE = Sequence
+INSPECTION_QTY = Inspection
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
@@ -897,6 +908,70 @@ ONE_MONTH = 1 Month
 THREE_MONTH = 3 Month
 SIX_MONTH = 6 Month
 TWELVE_MONTH = 12 Month
+BY_SUPPLIER = By Supplier
+BY_PART_NUMBER = By Part Number
+BY_COMMODITY_CODE = By Commodity Code
+DISTRIBUTION_GROUP = Distribution Group
+DATE = Date
+CALCULATE = Calculate
+RATING_FACTOR = Rating Factor
+DAYS_EARLY = Days Early
+DAYS_LATE = Days Late
+QUANTITY_EARLY = Quantity Early
+QUANTITY_LATE = Quantity Late
+LOTS_EARLY = Lots Early
+LOTS_LATE = Lots Late
+RECEIVED = Received
+DATE_RANGE = Date Range
+RI_DELIVERY_RATING = RI Delivery Rating
+BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2 = Base Quality Ratings on Received Date (Default is Date Complete)
+REJECTED = Rejected
+QUANTITY_RECEIVED = Quantity Received
+QUANTITY_OUTSTANDING = Quantity Outstanding
+PARTIAL_CREDIT = Partial Credit
+QUANTITY_REJECTED = Quantity Rejected
+CURRENT_STATUS = Current Status
+DATE_PROCESSED_FROM_WCA_TO_WA = Date Processed from WCA to WA
+DATE_PROCESSED_FROM_NEW_TO_WCA = Date Processed from New to WCA
+ASSIGNEE_DEPARTMENT = Assignee Department
+PART_STANDARD_COST = Part Standard Cost
+QUANTITY_NONCONFORMING = Quantity Nonconforming
+QUANTITY_INSPECTED = Quantity Inspected
+DATE_ANSWERED = Date Answered
+ACTION_REQUIRED = Action Required
+CONTRACT = Contract
+PRIORITY = Priority
+PO_OR_WO_NUMBER = PO or WO Number
+ACTION_BY = Action By
+REINSPECT_ON_HAND = Reinspect On Hand
+REINSPECT_ACCEPTABLE = Reinspect Acceptable
+REINSPECT_DISCREPANT = Reinspect Discrepant
+NC_FLAG = NC Flag
+CORRECTIVE_ACTIONS = Corrective Actions
+LATE_ACTIONS = Late Actions
+LATE_RESPONSES = Late Responses
+LATE_TASKS = Late Tasks
+TOTAL_CA_PENALTY = Total CA Penalty
+TRUE_CA_RATING = True CA Rating
+FINAL_CA_RATING = Final CA Rating
+PER_CORRECTIVE_ACTION = Per Corrective Action
+WAS_ASSIGNED_STATUS = Was Assigned Status
+PER_LATE_ACTION = Per Late Action
+PER_LATE_RESPONSE = Per Late Response
+TREAT_NEG_TRUE_CA_RATING = Treat Negative True CA Rating as '0' When Performing Final CA Rating Calculation
+INCLUDING_LATE_TASK_PLANNING = Including Late Task Planning Tasks When Action Due Points are Being Subtracted
+ORDERED = Ordered
+ONTIME = On Time
+PO_LINE_RATING = PO Line Rating
+PIECES_RATED = Pieces Rated
+LOTS_RATED = Lots Rated
+TRUE_NC_RATING = True NC Rating
+FINAL_NC_RATING = Final NC Rating
+DPMO_VALUE = DPMO Value
+DPMO_YEILD_PERCENT = DPMO Yeild %
+RANK = Rank
+SCORE = Score
+QUALITATIVE_RATING = Qualitative Rating
 
 #supplierRecovery
 DOCUMENT_TYPE = Document Type
@@ -1026,11 +1101,14 @@ IAC_UN_DUNS = UN - DUNS
 NEW = New
 
 #smCurrentRating.html
+CURRENT_RATING = Current Rating
 RATING_LAST_CALCULATED = Rating Last Calculated
 MONTH = Month
 DAY = Day
 YEAR = Year
-BLENDED_RATING = Blended Year
+RI_ACTIVITY = Receiving Activity
+PO_ACTIVITY = Purchasing Activity
+NC_ACTIVITY = Nonconformance Activity 
 OVERALL_1_MONTH = Overall 1 Month
 OVERALL_3_MONTH_AVG = Overall 3 Month Avg
 OVERALL_6_MONTH_AVG = Overall 6 Month Avg
@@ -1045,15 +1123,15 @@ QUALITY_6_MONTH_AVG = Quality 6 Month Avg
 QUALITY_12_MONTH_AVG = Quality 12 Month Avg
 
 #smRatingHistory.html
-ACTIVITY = Activity
-RI_PIECES_ACCEPTED = RI Pieces Accepted
-RI_PIECES_REJECTED = RI Pieces Rejected
-
-PERCENT_PIECES_ACCEPTED = % Pieces Accepted
-RI_QUALITY_LOTS_ACCEPTED = RI Quality Lots Accepted
-RI_QUALITY_LOTS_REJECTED = RI Quality Lots Rejected
-
-PERCENT_LOTS_ACCEPTED = % Lots Accepted
+RI_ACTIVITY = RI Activity
+PO_ACTIVITY = PO Activity
+NC_ACTIVITY = NC Activity
+RI_QUALITY_RATING = RI Quality Rating
+RI_DELIVERY_RATING = RI Delivery Rating
+DPM_OVERALL_RATING = DPM Overall Rating
+NC_FINAL_RATING = NC Final Rating
+CA_FINAL_RATING = CA Final Rating
+QMI_RATING = Qualitive Analysis Rating
 
 #smPNCerts.html
 CERTIFIED = Certified

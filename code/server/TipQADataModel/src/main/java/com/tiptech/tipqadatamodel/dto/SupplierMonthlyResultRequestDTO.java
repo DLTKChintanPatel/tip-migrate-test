@@ -1,0 +1,141 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author mob
+ */
+public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO {
+    private String supplier;
+    private String siteCode;
+    private String supplierName;
+    private String supplierType;
+    private String supplierCategory;
+    private String city;
+    private String state;
+    private String printGroup;
+    private String ratingMonth;
+    private String ratingYear;
+    private String riActivity;
+    private String parentSupplierId;
+    private String surveyApprovalClass;
+    private String orderBy;
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getSupplierType() {
+        return supplierType;
+    }
+
+    public void setSupplierType(String supplierType) {
+        this.supplierType = supplierType;
+    }
+
+    public String getSupplierCategory() {
+        return supplierCategory;
+    }
+
+    public void setSupplierCategory(String supplierCategory) {
+        this.supplierCategory = supplierCategory;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getPrintGroup() {
+        return printGroup;
+    }
+
+    public void setPrintGroup(String printGroup) {
+        this.printGroup = printGroup;
+    }
+
+    public String getRatingMonth() {
+        return ratingMonth;
+    }
+
+    public void setRatingMonth(String ratingMonth) {
+        this.ratingMonth = ratingMonth;
+    }
+
+    public String getRatingYear() {
+        return ratingYear;
+    }
+
+    public void setRatingYear(String ratingYear) {
+        this.ratingYear = ratingYear;
+    }
+
+    public String getRiActivity() {
+        return riActivity;
+    }
+
+    public void setRiActivity(String riActivity) {
+        this.riActivity = riActivity;
+    }
+
+    public String getParentSupplierId() {
+        return parentSupplierId;
+    }
+
+    public void setParentSupplierId(String parentSupplierId) {
+        this.parentSupplierId = parentSupplierId;
+    }
+
+    public String getSurveyApprovalClass() {
+        return surveyApprovalClass;
+    }
+
+    public void setSurveyApprovalClass(String surveyApprovalClass) {
+        this.surveyApprovalClass = surveyApprovalClass;
+    }
+
+    public String getOrderBy() {
+        return orderBy;
+    }
+
+    public void setOrderBy(String orderBy) {
+        this.orderBy = orderBy;
+    }
+
+
+}

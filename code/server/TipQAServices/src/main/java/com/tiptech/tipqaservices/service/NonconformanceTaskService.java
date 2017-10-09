@@ -170,7 +170,6 @@ public class NonconformanceTaskService {
                 updateTaskPlan(ncTaskPlanDTO, ncTaskPlan, request, response, ncTypeHist, isNew, ncRecord);
                 this.updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);
-                ncTaskPlan.setLineNumber(0);
             }else{
                 NcTaskPlan ncTaskPlanOrig = ncTaskPlansFromDb.get(ncTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlan);
@@ -193,7 +192,8 @@ public class NonconformanceTaskService {
             responseList.add(ncTaskPlanDTO);
         }
         response.setNcTaskPlans(responseList);
-        performActionBasedOnSetup(ncRecord, ncTypeHist);
+        Nonconform updatedNcRecord = performActionBasedOnSetup(ncRecord, ncTypeHist);
+        response.setNcRecord(updatedNcRecord);
         return response;
     }
     
@@ -215,7 +215,8 @@ public class NonconformanceTaskService {
         }
     }
     
-    private void performActionBasedOnSetup(Nonconform ncRecord, NcTypeHist ncTypeHist) throws Exception{
+    private Nonconform performActionBasedOnSetup(Nonconform ncRecord, NcTypeHist ncTypeHist) throws Exception{
+        Nonconform ncResponse = null;
         if(nonconformanceService.hastaskPlan(ncRecord)){
             if(nonconformanceService.isTaskPlansCompleted(ncRecord)){
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
@@ -225,14 +226,20 @@ public class NonconformanceTaskService {
                     nonconformanceService.insertDataInIntermediateStatses(ncRecord);
                     ncRecord.setNcStatus("CLS");
                     ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                    nonconformanceService.updateNc(ncRecord);
+                    ncResponse = nonconformanceService.updateNc(ncRecord);
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        nonconformanceService.updateNc(ncRecord);
+                        ncResponse = nonconformanceService.updateNc(ncRecord);
                     }
                 }
             }
         }
+        if(isNull(ncResponse)){
+            return ncRecord;
+        }else{
+            return ncResponse;
+        }
+        
     }
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {

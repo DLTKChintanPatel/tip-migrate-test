@@ -177,7 +177,7 @@ public class SupplierPerformanceService {
                 
         List<SpSupplierSearch> suppliers = new ArrayList();
         
-        if (calcType.equals(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER)) {
+        if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(calcType)) {
             suppliers.addAll(supplierPerformanceDAO.getSuppliersForRating(request));
         }
 

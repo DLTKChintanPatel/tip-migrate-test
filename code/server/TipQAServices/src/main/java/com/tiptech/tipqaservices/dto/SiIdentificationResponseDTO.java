@@ -37,6 +37,7 @@ public class SiIdentificationResponseDTO extends UserLoginResponseDTO{
     private String partCriticalityCode;
     private String partDesc;
     private String factoryCode;
+    private String supplier;
     private String inspStatus;
     private String fromHost;
     private String serializedFrmHst;
@@ -81,7 +82,15 @@ public class SiIdentificationResponseDTO extends UserLoginResponseDTO{
     public void setgOperationStatusList(List<GOperationStatus> gOperationStatusList) {
         this.gOperationStatusList = gOperationStatusList;
     }
-     
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+    
     public long getRisn() {
         return risn;
     }
