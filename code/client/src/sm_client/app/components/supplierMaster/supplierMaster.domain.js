@@ -10,6 +10,8 @@ class SupplierMasterDomain {
          this.smPwadmin = {};
          this.supplierList = [];
          this.query = {};
+         this.siteCodes = null;
+         this.currentSiteCode = null;
          this.smRatingHistory = {};
     }
 
@@ -64,6 +66,8 @@ class SupplierMasterDomain {
         if(!this.smRecords){
             this.smRecords = {};
         }
+        this.siteCodes = null;
+        this.currentSiteCode = null;
         this.smRecords.smResults = smRecord;
     }
 
@@ -77,6 +81,22 @@ class SupplierMasterDomain {
 
     getQuery(){
         return this.query;
+    }
+
+    getSiteCodeList(){
+        return this.siteCodes;
+    }
+
+    setSiteCodeList(siteCodes){
+        this.siteCodes = siteCodes;
+    }
+
+    getCurrentSiteCode(){
+        return this.currentSiteCode;
+    }
+
+    setCurrentSiteCode(currentSiteCode){
+        this.currentSiteCode = currentSiteCode;
     }
 
     setSmRatingHistory(data) {
