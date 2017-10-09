@@ -12,8 +12,8 @@ class PmrNonconformanceService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'daysEarlyLate',
-                caption: lang.DAYS_EARLY_LATE,
+                dataField: 'ncDisposition',
+                caption: lang.NC_DISPOSITION,
                 width: 120
             }, {
                 allowEditing: false,

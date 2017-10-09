@@ -14,6 +14,7 @@ import receivingQuality from './receivingQuality/receivingQuality'
 import poDelivery from './poDelivery/poDelivery'
 import pmrCorrectiveAction from './pmrCorrectiveAction/pmrCorrectiveAction'
 import pmrNonconformance from './pmrNonconformance/pmrNonconformance'
+import qualitative from './qualitative/qualitative'
 import 'angular-ui-sortable';
 
 let processMonthlyResults = angular.module('app.processmonthlyresults', [
@@ -23,7 +24,8 @@ let processMonthlyResults = angular.module('app.processmonthlyresults', [
      receivingQuality.name,
      poDelivery.name,
      pmrCorrectiveAction.name,
-     pmrNonconformance.name
+     pmrNonconformance.name,
+     qualitative.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

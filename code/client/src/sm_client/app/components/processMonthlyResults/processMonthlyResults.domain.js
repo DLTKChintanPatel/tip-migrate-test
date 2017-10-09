@@ -11,12 +11,15 @@ class ProcessMonthlyResultsDomain {
         this.poDeliveriesData = [];
         this.caTransactionsData = [];
         this.ncLineRecordsData = [];
+        this.supplierQualitativeRecords = [];
         this.settings = {};
         this.riDelivery = {};
         this.riQuality = {};
         this.poDelivery = {};
         this.caRate = {};
         this.ncRate = {};
+        this.qualitativeRate = 0;
+
     }
 
     dumpToLog(){

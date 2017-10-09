@@ -23,6 +23,7 @@ class SourceListController extends SourceInspectionController {
         this.internalContact = null;
         this.Gmanufacturer = [];
         this.InspQtyError = false;
+        this.results = null;
         if(this.domain.getSIAuth()){
             this.siUserAuth = this.domain.getSIAuth();
         }
@@ -70,6 +71,8 @@ class SourceListController extends SourceInspectionController {
                     }
                 }
             });
+
+            this.navToIpInspectionDetail(e.data, false);
            
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -77,6 +80,18 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);            
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+           // e.component.element().find(".dx-datagrid-header-panel").hide();
+            
+            //e.component.pageSize(5);
+            var pageIndex = e.component.pageIndex() + 1;
+            var pageSize = e.component.pageSize();
+            var selectedRowKeys = e.component.getSelectedRowKeys();
+            if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }         
         }
         return gridConfig;   
     }
@@ -256,6 +271,27 @@ class SourceListController extends SourceInspectionController {
                 $log.info('SI CREATE RESULTS: ', this.successCreate);
             });
         }       
+    }
+
+    navToIpInspectionDetail(data, autoNavigated) {
+        this.results = data;
+        if (!this.onHold){
+            let parms = {};
+            if (angular.isObject(data)) {
+                parms = this.setQueryParms(data);
+            } else {
+
+                parms = this.setQueryParms(this.results.availableSerials);
+                parms['serials'] = this.results.availableSerials;
+            }        
+            $log.info('navToSiInspectionDetail');
+            parms.autoNavigated = autoNavigated;   //SI Detail the navigation state
+            this.$state.go('app.sourceinspection.sourceresults', { data: parms, fromState: 'app.sourceinspection.sourcelist', readOnly: false });
+        }
+    }
+
+    setQueryParms(data) {
+        return angular.merge({}, super.getUser().getUserData(), data);
     }
 
     clearModelFields(){

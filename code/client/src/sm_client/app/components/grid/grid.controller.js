@@ -216,4 +216,9 @@ export function hideGridHeader(containerName) {
 export function gridDeleteRow(containerName, rowIndex) {
     getGridInstance(containerName).deleteRow(rowIndex);
 }
+
+export function gridCloseEditCell(containerName) {
+    $log.info('gridSaveEditData');
+    return getGridInstance(containerName).closeEditCell();    
+};
 export default GridController;

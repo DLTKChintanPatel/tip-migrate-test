@@ -108,11 +108,14 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.riQuality.activeAbbr = data.spRatingResult.riQuality.activity[0];
                         this.domain.poDeliveriesData = data.poDeliveries;
                         this.domain.poDelivery = data.spRatingResult.poDelivery;
+                        this.domain.poDelivery.activeAbbr = data.spRatingResult.poDelivery.activity[0];
                         this.domain.caTransactionsData = data.caTransactions;
                         this.domain.caRate = data.spRatingResult.caRate;
                         this.domain.ncLineRecordsData = data.ncLineRecords;
                         this.domain.ncRate = data.spRatingResult.ncRate;
-
+                        this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity = 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
+                        this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
+                        this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
                         this.domain.settings = data.spRatingResult.spSettings;
                     }
 
