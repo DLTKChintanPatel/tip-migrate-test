@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -70,8 +72,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
@@ -154,6 +159,9 @@ public class SupplierMasterService {
     
     @Autowired
     SrPartNumberStatusDAO srPartNumberStatusDAO;
+    
+    @Autowired
+    SrCommodityStatusDAO srCommodityStatusDAO; 
    
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
@@ -719,38 +727,40 @@ public class SupplierMasterService {
     
     }
     
-/*    
+
     public SrCommodityStatusMassUpdateResponseDTO processSrCommodityStatusMassUpdate(SrCommodityStatusMassUpdateRequestDTO req) throws Exception {
         SrCommodityStatusMassUpdateResponseDTO response = new SrCommodityStatusMassUpdateResponseDTO();
     
-        List<SrCommodityStatusSaveRequestDTO> partStatusRecords = req.getSrCommodityStatusRecords();
+        List<SrCommodityStatusSaveRequestDTO> partStatusRecords = req.getCommodityRecords();
         List<SrCommodityStatusSaveResponseDTO> responseRecords = new ArrayList<SrCommodityStatusSaveResponseDTO>();
 
-        SrPartNumberStatus partStatus = null;
+        SrCommodityStatus partStatus = null;
         SrCommodityStatusSaveResponseDTO partStatusResponse = null;
         for (SrCommodityStatusSaveRequestDTO record : partStatusRecords) {
-                  partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
-                                                                         record.getPartNumber(),
-                                                                         record.getSiteCode(),
-                                                                         record.getHostOrganization());
+                  partStatus = srCommodityStatusDAO.geCommodityStatus(record.getSupplierNumber(), 
+                                                                      record.getSiteCode(),
+                                                                      record.getBusinessUnit());
                   
-                 record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
-                 partStatusResponse = this.createOrUpdatePartStatus(record); 
+                 record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+                 SrCommodityStatus commodityStatus = new SrCommodityStatus();
+                 BeanUtils.copyProperties(record, commodityStatus, "");
                  
-                 responseRecords.add(partStatusResponse);
+                 boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus); 
+                 
+                 //responseRecords.add(partStatusResponse);
         }
-        response.setSrCommodityStatusSaveResponseDTOList(responseRecords);
+        //response.setSrCommodityStatusSaveResponseDTOList(responseRecords);
         return response;
     }
     
-    public SrCommodityStatusListResponseDTO getSrCommodityStatusList(SrCommodityStatusRequestDTO req){
+    public SrCommodityStatusListResponseDTO getCommodityStatusList(SrCommodityStatusRequestDTO req){
         SrCommodityStatusListResponseDTO response = new SrCommodityStatusListResponseDTO();
         List<SrCommodityStatusResponseDTO> responseList = null;
-        responseList = supplierMasterDAO.getSrCommodityStatusList(req.getBusinessUnit(), 
-                                                       req.getSupplierNumber(),
-                                                       req.getSiteCode());
+        responseList = srCommodityStatusDAO.getCommodityStatusList(req.getBusinessUnit(), 
+                                                                   req.getSupplierNumber(),
+                                                                   req.getSiteCode());
         
-        response.setSrCommodityStatusResponseDTO(responseList);
+        response.setCommodityStatusResponseDTO(responseList);
         response.setBusinessUnit(req.getBusinessUnit());
         return response;
     }
@@ -758,27 +768,27 @@ public class SupplierMasterService {
     public SrCommodityStatusSaveResponseDTO saveSrCommodityStatus(SrCommodityStatusSaveRequestDTO req) throws Exception{
         SrCommodityStatusSaveResponseDTO response = new SrCommodityStatusSaveResponseDTO();
         
-        SrCommodityStatus partStatus = new SrCommodityStatus(); 
-        BeanUtils.copyProperties(req, partStatus, "");
-            
-        boolean success = srPartNumberStatusDAO.updateSmRecord(partStatus);
+        SrCommodityStatus commodityStatus = new SrCommodityStatus();
+                 BeanUtils.copyProperties(req, commodityStatus, "");
+                 
+        boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus);
         response.setIsSuccess(success);
-        response.setSmRecord(partStatus);
+        response.setSmRecord(commodityStatus);
         return response;
     }
 
    public SrCommodityStatusResponseDTO getSrCommodityStatusRecord(PartStatusRequestDTO req){
         SrCommodityStatusResponseDTO response = new SrCommodityStatusResponseDTO();
         SrCommodityStatus record = null;
-        record = srPartNumberStatusDAO.getPartStatusRecord( req.getSupplierNumber(),
-                                                              req.getPartNumber(),
-                                                              req.getSiteCode(),
-                                                              req.getHostOrganization());
+        record = srCommodityStatusDAO.geCommodityStatus(req.getSupplierNumber(), 
+                                                            req.getSiteCode(),
+                                                            req.getBusinessUnit());
+        
         BeanUtils.copyProperties(record, response, "");
             
         
         return response;
     }
 
-  */  
+  
 }
