@@ -19,8 +19,8 @@ import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
-import com.tiptech.tipqaservices.service.InspectionService;
 import com.tiptech.tipqaservices.service.SourceInspectionService;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +29,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.UserService;
+import javax.servlet.ServletContext;
 
 /**
  *
@@ -39,11 +42,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class SourceInspectionController {
     
     @Autowired
-    private SourceInspectionService sourceInspectionService;    
+    private ServletContext context;
+    
+    @Autowired
+    private SourceInspectionService sourceInspectionService;
+
+    @Autowired
+    private UserService userService;
     
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
     
-    @RequestMapping(value = "/si/list", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/list", method = RequestMethod.PUT)
     public @ResponseBody SiListResponseDTO getSiList(@RequestBody SiListRequestDTO req){
         SiListResponseDTO response = null;
         try {
@@ -56,7 +65,7 @@ public class SourceInspectionController {
         }
         return response;
     }
-    @RequestMapping(value = "/si/createBegin", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/createBegin", method = RequestMethod.PUT)
     public @ResponseBody SiCreateBeginResponseDTO getSiconfig(@RequestBody SiCreateBeginRequestDTO req){
         SiCreateBeginResponseDTO response = null;
         try {
@@ -70,7 +79,7 @@ public class SourceInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/si/create", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/create", method = RequestMethod.PUT)
     public @ResponseBody SiCreateResponseDTO getSiList(@RequestBody SiCreateRequestDTO req){
         SiCreateResponseDTO response = null;
         try {
@@ -84,7 +93,7 @@ public class SourceInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/si/getSIRecords", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/getSIRecords", method = RequestMethod.PUT)
     public @ResponseBody SiRecordsResponseDTO getSiList(@RequestBody SiRecordsRequestDTO req){
         SiRecordsResponseDTO response = null;
         try {
@@ -98,7 +107,7 @@ public class SourceInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/si/getSiIdentification", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/getSiIdentification", method = RequestMethod.PUT)
     public @ResponseBody SiIdentificationResponseDTO getInspectionRecord(@RequestBody SiIdentificationRequestDTO req){
         SiIdentificationResponseDTO response = null;
         try {
@@ -112,7 +121,7 @@ public class SourceInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/si/criteriaInitiate", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/criteriaInitiate", method = RequestMethod.PUT)
     public @ResponseBody SiInitiateResponseDTO getSiInitiationParam(@RequestBody SiInitiateRequestDTO req){
         SiInitiateResponseDTO response = null;
         try {
@@ -126,12 +135,37 @@ public class SourceInspectionController {
         return response;
     }
     
-    @RequestMapping(value = "/si/save", method = RequestMethod.PUT)
+    @RequestMapping(value = "/Si/save", method = RequestMethod.PUT)
     public SaveSourceInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveSourceInspectionRowRequestDTO req){
         try {
             sourceInspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
             System.out.println(req.toString());
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return req;
+    }
+    
+    @RequestMapping(value = "/Si/cleanup", method = RequestMethod.PUT)
+    public SaveSourceInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveSourceInspectionRowRequestDTO req, HttpServletRequest request){
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(req.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""),EnumTypes.APPLICATION_ID.SFS.toString());
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error(th.getMessage(), th);
+            th.printStackTrace();
+            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        try {
+            sourceInspectionService.saveInspectionRow(req);
+        } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();
             req.setMessage("Service failed due to unexpected exception."); 

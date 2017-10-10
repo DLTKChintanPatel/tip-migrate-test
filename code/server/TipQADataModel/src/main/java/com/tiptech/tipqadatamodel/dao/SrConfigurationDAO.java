@@ -28,6 +28,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SrConfigurationDAO extends BaseDAO{
     
+    @Autowired
+    private SessionFactory sessionFactory;
+    
     public SrConfiguration getSrConfiguration(String categoryName, String businessUnit, Long srCategoryRev){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrConfiguration.class);

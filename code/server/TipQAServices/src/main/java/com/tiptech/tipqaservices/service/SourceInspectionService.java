@@ -363,7 +363,10 @@ public class SourceInspectionService {
                         request.getMasterBusinessUnit(),
                         allowRiUseCriteriaStatus);
         response.setgOperationStatusList(gOperationStatusList);
-        
+        response.setBusinessUnit(request.getBusinessUnit());
+        response.setWhoModified(request.getWhoModified());
+        response.setInspStatus(request.getInspStatus());
+        response.setSupplier(request.getSupplier());
         response.setRiRecord(siRecord);
         response.setRiSetup(siConfig);
         response.setSiPartRecord(siItem);
@@ -1494,8 +1497,9 @@ public class SourceInspectionService {
                 riTransact.setAction(serialNumberSaveDTO.getMrpStatus());
                 riTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
                 riTransact.setUidConfirmed("F");
+                riTransact.setRevision(riTransact.getRevision() + 1);
                 transactionDAO.saveSiTransact(riTransact);
-                //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
+                //added check to see if the MRP Status is N.  If it is, we will write the 
                 //SnTrans record when the NC is completed.
                 if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(riTransact.getAction())) {
                     logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");

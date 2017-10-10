@@ -827,6 +827,8 @@ MANUFACTURER_REQ = Manufacturer is required
 SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
+SEQENCE = Sequence
+INSPECTION_QTY = Inspection
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
@@ -970,6 +972,15 @@ DPMO_YEILD_PERCENT = DPMO Yeild %
 RANK = Rank
 SCORE = Score
 QUALITATIVE_RATING = Qualitative Rating
+DATE_DISPOSITIONED = Date Dispositioned
+LINE_NUMBER = Line Number
+LINE_QUANTITY = Line Quantity
+QUALITY_RATING = Quality Rating
+DELIVERY_RATING = Delivery Rating
+OVERALL_RATING = Overall Rating
+DIRECT_PER_MILLION_OPPORTUNITY_RATING = Direct per Million Opportunity Rating
+QUALITATIVE_ANALYSIS_RATING = Qualitative Analysis Rating
+CURRENT_MONTHLY_ACTIVITY = Current Monthly Activity
 
 #supplierRecovery
 DOCUMENT_TYPE = Document Type
