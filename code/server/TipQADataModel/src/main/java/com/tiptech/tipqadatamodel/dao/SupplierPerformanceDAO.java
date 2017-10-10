@@ -6,6 +6,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.BaseVendorRate;
+import com.tiptech.tipqadatamodel.domain.SpQualitative;
+import com.tiptech.tipqadatamodel.domain.SpRatingResult;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateActivity;
@@ -210,9 +212,25 @@ public class SupplierPerformanceDAO {
         return queryResult;
     }
     
-    public long saveSrVendorRate(SpSupplierSearch spSupplierSearch, 
-            BaseVendorRate baseVendorRate) throws Exception {
+    public void saveVendorRating(SpSupplierSearch spSupplierSearch, 
+            SpRatingResult spRatingResult) throws Exception {
+        
+        if (spSupplierSearch.isRatingExists() && spSupplierSearch.isDebugMode()) {
+            updateVendorRate(spSupplierSearch, spRatingResult);
+        }
+        else {
+            insertVendorRate(spSupplierSearch, spRatingResult);
+        }
+        
+    }
+    
+    public long insertVendorRate(SpSupplierSearch spSupplierSearch, 
+            SpRatingResult spRatingResult) throws Exception {
 
+        BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
+        SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
+        SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
+        
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         long rateFk = 0L;
@@ -226,7 +244,6 @@ public class SupplierPerformanceDAO {
                     vrPn.setPartNumber(spSupplierSearch.getPartNumber());
                     session.save(vrPn);
                     rateFk = vrPn.getSrVendorRatePnPk()+1;
-                    tx.commit();
                     break;
                 case COMMODITY:
                     SrVendorRateCc vrCc = new SrVendorRateCc();
@@ -234,7 +251,6 @@ public class SupplierPerformanceDAO {
                     vrCc.setCommRef(spSupplierSearch.getCommodity());
                     session.save(vrCc);
                     rateFk = vrCc.getSrVendorRateCcPk()+1;
-                    tx.commit();
                     break;
                 default :   //SUPPLIER
                     SrVendorRate vr = new SrVendorRate();
@@ -243,9 +259,14 @@ public class SupplierPerformanceDAO {
                     rateFk = vr.getSrVendorRatePk()+1;
 //                    session.save((SrVendorRate)baseVendorRate);
 //                    rateFk = ((SrVendorRate)baseVendorRate).getSrVendorRatePk()+1;
-                    tx.commit();
                     break;
             }
+            
+            srVendorRateActivity.setRateFk(rateFk);
+            session.save(srVendorRateActivity);
+            srVendorRateQm.setRateFk(rateFk);
+            session.save(srVendorRateQm);
+            tx.commit();
             session.close();
             
         } catch (Exception e) {
@@ -259,45 +280,268 @@ public class SupplierPerformanceDAO {
         return rateFk;
     } 
     
-    public void saveSrVendorRateQm(SrVendorRateQm srVendorRateQm) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+    public void updateVendorRate(SpSupplierSearch spSupplierSearch, 
+            SpRatingResult spRatingResult) throws Exception {
 
-            session.save(srVendorRateQm);
-            tx.commit();
-            session.close();
-            
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }      
-    } 
+        BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
+        SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
+        SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
+
+        updateSrVendorRate(spSupplierSearch, baseVendorRate);
+        updateSrVendorRateActivity(spSupplierSearch, srVendorRateActivity);
+        updateSrVendorRateQm(spSupplierSearch, srVendorRateQm);
+    }
     
-    public void saveSrVendorRateActivity(SrVendorRateActivity srVendorRateActivity) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            session.save(srVendorRateActivity);
-            tx.commit();
-            session.close();
+    public void updateSrVendorRate(SpSupplierSearch spSupplierSearch, 
+            BaseVendorRate baseVendorRate) throws Exception {
             
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }      
-    } 
+        String tableName;
+        switch (spSupplierSearch.getCalcType()) {
+            case PART_NUMBER:
+                tableName = "SR_VENDOR_RATE_PN";
+                break;
+            case COMMODITY:
+                tableName = "SR_VENDOR_RATE_CC";
+                break;
+            default :   //SUPPLIER
+                tableName = "SR_VENDOR_RATE";
+                break;
+        }
+
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(String.format("update %s ", tableName));
+        sql.append("set ");
+        sql.append("  QTY_ACC = :qtyAcc,");
+        sql.append("  QTY_REJ = :qtyRej,");
+        sql.append("  QTY_PERCENT_ACC = :qtyPercentAcc,");
+        sql.append("  LOT_ACC = :lotAcc, ");
+        sql.append("  LOT_REJ = :lotRej, ");
+        sql.append("  LOT_PERCENT_ACC = :lotPercentAcc, ");
+        sql.append("  RI_QUALITY = :riQuality, ");
+        sql.append("  QTY_TOTAL = :qtyTotal,");
+        sql.append("  QTY_EARLY = :qtyEarly, ");
+        sql.append("  QTY_LATE = :qtyLate, ");
+        sql.append("  LOT_TOTAL = :lotTotal, ");
+        sql.append("  LOT_EARLY = :lotEarly, ");
+        sql.append("  LOT_LATE = :lotLate, ");
+        sql.append("  PERCENT_EARLY = :percentEarly, ");
+        sql.append("  PERCENT_LATE = :percentLate, ");
+        sql.append("  RI_DELIVERY = :riDelivery, ");
+        sql.append("  CA_LATE_ACTION = :caLateAction, ");
+        sql.append("  CA_LATE_RESPONSE = :caLateResponse, ");
+        sql.append("  CA_TOTAL = :caTotal, ");
+        sql.append("  CA_PENALTY = :caPenalty, ");
+        sql.append("  CA_RATE = :caRate, ");
+        sql.append("  Q_OVERALL = :qOverall, ");
+        sql.append("  Q_3_MONTH = :q3Month, ");
+        sql.append("  Q_6_MONTH = :q6Month, ");
+        sql.append("  Q_12_MONTH = :q12Month, ");
+        sql.append("  OVERALL = :overall, ");
+        sql.append("  O_3_MONTH = :o3Month, ");
+        sql.append("  O_6_MONTH = :o6Month, ");
+        sql.append("  O_12_MONTH = :o12Month ");
+        sql.append("where (BUSINESS_UNIT = :businessUnit) ");
+        sql.append("  and (V_NUMBER = :supplier) ");
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            sql.append("  and (SITE_CODE = :siteCode) ");
+        }
+        else {
+            sql.append("  and (SITE_CODE is null or SITE_CODE = '') ");
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
+            sql.append("  and (PART_NUMBER = :partNumber) ");
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
+            sql.append("  and (COMM_REF = :commRef) ");
+        }
+        sql.append("  and (R_MNT = :ratingMonth) ");
+        sql.append("  and (R_YR = :ratingYear) ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", baseVendorRate.getBusinessUnit());
+        query.setParameter("supplier", baseVendorRate.getVNumber());
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            query.setParameter("siteCode", baseVendorRate.getSiteCode());
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("partNumber", spSupplierSearch.getPartNumber());
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("commRef", spSupplierSearch.getCommodity());
+        }
+        query.setParameter("ratingMonth", baseVendorRate.getRMnt());
+        query.setParameter("ratingYear", baseVendorRate.getRYr());
+        query.setParameter("qtyAcc", baseVendorRate.getQtyAcc());
+        query.setParameter("qtyRej", baseVendorRate.getQtyRej());
+        query.setParameter("qtyPercentAcc", baseVendorRate.getQtyPercentAcc());
+        query.setParameter("lotAcc", baseVendorRate.getLotAcc());
+        query.setParameter("lotRej", baseVendorRate.getLotRej());
+        query.setParameter("lotPercentAcc", baseVendorRate.getLotPercentAcc());
+        query.setParameter("riQuality", baseVendorRate.getRiQuality());
+        query.setParameter("qtyTotal", baseVendorRate.getQtyTotal());
+        query.setParameter("qtyEarly", baseVendorRate.getQtyEarly());
+        query.setParameter("qtyLate", baseVendorRate.getQtyLate());
+        query.setParameter("lotTotal", baseVendorRate.getLotTotal());
+        query.setParameter("lotEarly", baseVendorRate.getLotEarly());
+        query.setParameter("lotLate", baseVendorRate.getLotLate());
+        query.setParameter("percentEarly", baseVendorRate.getPercentEarly());
+        query.setParameter("percentLate", baseVendorRate.getPercentLate());
+        query.setParameter("riDelivery", baseVendorRate.getRiDelivery());
+        query.setParameter("caLateAction", baseVendorRate.getCaLateAction());
+        query.setParameter("caLateResponse", baseVendorRate.getCaLateResponse());
+        query.setParameter("caTotal", baseVendorRate.getCaTotal());
+        query.setParameter("caPenalty", baseVendorRate.getCaPenalty());
+        query.setParameter("caRate", baseVendorRate.getCaRate());
+        query.setParameter("qOverall", baseVendorRate.getQOverall());
+        query.setParameter("q3Month", baseVendorRate.getQ3Month());
+        query.setParameter("q6Month", baseVendorRate.getQ6Month());
+        query.setParameter("q12Month", baseVendorRate.getQ12Month());
+        query.setParameter("overall", baseVendorRate.getOverall());
+        query.setParameter("o3Month", baseVendorRate.getO3Month());
+        query.setParameter("o6Month", baseVendorRate.getO6Month());
+        query.setParameter("o12Month", baseVendorRate.getO12Month());
+
+        query.executeUpdate();
+    }
+    
+    public void updateSrVendorRateActivity(SpSupplierSearch spSupplierSearch, 
+            SrVendorRateActivity vendorRateActivity) throws Exception {
+            
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("update SR_VENDOR_RATE_ACTIVITY ");
+        sql.append("set ");
+        sql.append("  RI_ACTIVITY = :riActivity,");
+        sql.append("  PO_ACTIVITY = :poActivity,");
+        sql.append("  NC_ACTIVITY = :ncActivity ");
+        sql.append("where (BUSINESS_UNIT = :businessUnit) ");
+        sql.append("  and (V_NUMBER = :supplier) ");
+        if (!StringHelper.isNullorEmpty(vendorRateActivity.getSiteCode())) {
+            sql.append("  and (SITE_CODE = :siteCode) ");
+        }
+        else {
+            sql.append("  and (SITE_CODE is null or SITE_CODE = '') ");
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
+            sql.append("  and (PART_NUMBER = :partNumber) ");
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
+            sql.append("  and (COMM_REF = :commRef) ");
+        }
+        sql.append("  and (R_MNT = :ratingMonth) ");
+        sql.append("  and (R_YR = :ratingYear) ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", vendorRateActivity.getBusinessUnit());
+        query.setParameter("supplier", vendorRateActivity.getVNumber());
+        if (!StringHelper.isNullorEmpty(vendorRateActivity.getSiteCode())) {
+            query.setParameter("siteCode", vendorRateActivity.getSiteCode());
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("partNumber", spSupplierSearch.getPartNumber());
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("commRef", spSupplierSearch.getCommodity());
+        }
+        query.setParameter("ratingMonth", vendorRateActivity.getRMnt());
+        query.setParameter("ratingYear", vendorRateActivity.getRYr());
+        query.setParameter("riActivity", vendorRateActivity.getRiActivity());
+        query.setParameter("poActivity", vendorRateActivity.getPoActivity());
+        query.setParameter("ncActivity", vendorRateActivity.getNcActivity());
+
+        query.executeUpdate();
+    }
+    
+    public void updateSrVendorRateQm(SpSupplierSearch spSupplierSearch, 
+            SrVendorRateQm vendorRateQm) throws Exception {
+            
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("update SR_VENDOR_RATE_QM ");
+        sql.append("set ");
+        sql.append("  PO_QTY_RECEIVED = :poQtyReceived,");
+        sql.append("  PO_QTY_ORDERED = :poQtyOrdered,");
+        sql.append("  PO_QTY_OUTSTANDING = :poQtyOutstanding,");
+        sql.append("  PO_QTY_EARLY = :poQtyEarly,");
+        sql.append("  PO_QTY_LATE = :poQtyLate,");
+        sql.append("  PO_PERCENT_OUTSTANDING = :poPercentOutstanding,");
+        sql.append("  PO_PERCENT_EARLY = :poPercentEarly,");
+        sql.append("  PO_PERCENT_LATE = :poPercentLate,");
+        sql.append("  PO_DELIVERY = :poDelivery, ");
+        sql.append("  NC_OVERALL_LOTS = :ncOverallLots,");
+        sql.append("  NC_OVERALL_PIECES = :ncOverallPieces,");
+        sql.append("  NC_OVERALL = :ncOverall,");
+        sql.append("  NC_OVERALL_FINAL = :ncOverallFinal,");
+        sql.append("  TOTAL_RECEIVING_QTY = :totalReceivingQty,");
+        sql.append("  TOTAL_DEFECT_QTY = :totalDefectQty,");
+        sql.append("  TOTAL_OPPORTUNITY_COUNT = :totalOpportunityCount,");
+        sql.append("  DPMO = :dpmo,");
+        sql.append("  YIELD_PERCENT = :yieldPercent,");
+        sql.append("  QMI_OVERALL = :qmiOverall,");
+        sql.append("  CA_TASK_PLAN_LATE_ACTION = :caTaskPlanLateAction,");
+        sql.append("  DELIVERY_1_MONTH = :delivery1Month,");
+        sql.append("  DELIVERY_3_MONTH = :delivery3Month,");
+        sql.append("  DELIVERY_6_MONTH = :delivery6Month,");
+        sql.append("  DELIVERY_12_MONTH = :delivery12Month ");
+        sql.append("where (BUSINESS_UNIT = :businessUnit) ");
+        sql.append("  and (V_NUMBER = :supplier) ");
+        if (!StringHelper.isNullorEmpty(vendorRateQm.getSiteCode())) {
+            sql.append("  and (SITE_CODE = :siteCode) ");
+        }
+        else {
+            sql.append("  and (SITE_CODE is null or SITE_CODE = '') ");
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
+            sql.append("  and (PART_NUMBER = :partNumber) ");
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
+            sql.append("  and (COMM_REF = :commRef) ");
+        }
+        sql.append("  and (R_MNT = :ratingMonth) ");
+        sql.append("  and (R_YR = :ratingYear) ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", vendorRateQm.getBusinessUnit());
+        query.setParameter("supplier", vendorRateQm.getVNumber());
+        if (!StringHelper.isNullorEmpty(vendorRateQm.getSiteCode())) {
+            query.setParameter("siteCode", vendorRateQm.getSiteCode());
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("partNumber", spSupplierSearch.getPartNumber());
+        }
+        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("commRef", spSupplierSearch.getCommodity());
+        }
+        query.setParameter("ratingMonth", vendorRateQm.getRMnt());
+        query.setParameter("ratingYear", vendorRateQm.getRYr());
+        query.setParameter("poQtyReceived", vendorRateQm.getPoQtyReceived());
+        query.setParameter("poQtyOrdered", vendorRateQm.getPoQtyOrdered());
+        query.setParameter("poQtyOutstanding", vendorRateQm.getPoQtyOutstanding());
+        query.setParameter("poQtyEarly", vendorRateQm.getPoQtyEarly());
+        query.setParameter("poQtyLate", vendorRateQm.getPoQtyLate());
+        query.setParameter("poPercentOutstanding", vendorRateQm.getPoPercentOutstanding());
+        query.setParameter("poPercentEarly", vendorRateQm.getPoPercentEarly());
+        query.setParameter("poPercentLate", vendorRateQm.getPoPercentLate());
+        query.setParameter("poDelivery", vendorRateQm.getPoDelivery());
+        query.setParameter("ncOverallLots", vendorRateQm.getNcOverallLots());
+        query.setParameter("ncOverallPieces", vendorRateQm.getNcOverallPieces());
+        query.setParameter("ncOverall", vendorRateQm.getNcOverall());
+        query.setParameter("ncOverallFinal", vendorRateQm.getNcOverallFinal());
+        query.setParameter("totalReceivingQty", vendorRateQm.getTotalReceivingQty());
+        query.setParameter("totalDefectQty", vendorRateQm.getTotalDefectQty());
+        query.setParameter("totalOpportunityCount", vendorRateQm.getTotalOpportunityCount());
+        query.setParameter("dpmo", vendorRateQm.getDpmo());
+        query.setParameter("yieldPercent", vendorRateQm.getYieldPercent());
+        query.setParameter("qmiOverall", vendorRateQm.getQmiOverall());
+        query.setParameter("caTaskPlanLateAction", vendorRateQm.getCaTaskPlanLateAction());
+        query.setParameter("delivery1Month", vendorRateQm.getDelivery1Month());
+        query.setParameter("delivery3Month", vendorRateQm.getDelivery3Month());
+        query.setParameter("delivery6Month", vendorRateQm.getDelivery6Month());
+        query.setParameter("delivery12Month", vendorRateQm.getDelivery12Month());
+
+        query.executeUpdate();
+    }
     
     public void saveSrVendorRateQic(SrVendorRateQic srVendorRateQic) throws Exception {
         Transaction tx = null;
@@ -319,6 +563,7 @@ public class SupplierPerformanceDAO {
             throw e;
         }      
     }
+    
     
     /* for RECEIVE or PO only */
     public Boolean isSupplerDormant(String supplier, 
@@ -410,5 +655,87 @@ public class SupplierPerformanceDAO {
         return (rowCount > 0L);
     }
     
+//    public void saveSrVendorRateQm(SrVendorRateQm srVendorRateQm) throws Exception {
+//        Transaction tx = null;
+//        Session session = sessionFactory.openSession();
+//        try {
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
+//
+//            session.save(srVendorRateQm);
+//            tx.commit();
+//            session.close();
+//            
+//        } catch (Exception e) {
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
+//            throw e;
+//        }      
+//    } 
+//    
+//    public void saveSrVendorRateActivity(SrVendorRateActivity srVendorRateActivity) throws Exception {
+//        Transaction tx = null;
+//        Session session = sessionFactory.openSession();
+//        try {
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
+//
+//            session.save(srVendorRateActivity);
+//            tx.commit();
+//            session.close();
+//            
+//        } catch (Exception e) {
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
+//            throw e;
+//        }      
+//    } 
     
+//    public void updateSrVendorRateQic(SpSupplierSearch spSupplierSearch, 
+//            SrVendorRateQic vendorRateQic) throws Exception {
+//            
+//        StringBuilder sql = new StringBuilder(2048);
+//
+//        sql.append("update SR_VENDOR_RATE_QIC ");
+//        sql.append("set ");
+//        sql.append("  QIC_WEIGHT = :qicWeight,");
+//        sql.append("  QIC_RANK = :qicRank,");
+//        sql.append("  QIC_SCORE = :qicScore ");
+//        sql.append("where ");
+//        sql.append("  BUSINESS_UNIT = :businessUnit ");
+//        sql.append("  and SUPPLIER_NUMBER = :supplier ");
+//        
+//        /** @TODO Once SITE_CODE is added in SR_VENDOR_RATE_QIC, uncomment this code */ 
+////        if (!StringHelper.isNullorEmpty(vendorRateQic.getSiteCode())) {
+////            sql.append("  and SITE_CODE = :siteCode ");
+////        }
+//
+//        sql.append("  and QIC_CODE = :qicCode ");
+//        sql.append("  and R_MNT = :ratingMonth ");
+//        sql.append("  and R_YR = :ratingYear");
+//        Session session = sessionFactory.getCurrentSession();
+//        SQLQuery query = session.createSQLQuery(sql.toString());
+//        query.setParameter("businessUnit", vendorRateQic.getBusinessUnit());
+//        query.setParameter("supplier", vendorRateQic.getSupplierNumber());
+//
+//        /** @TODO Once SITE_CODE is added in SR_VENDOR_RATE_QIC, uncomment this code */ 
+////        if (!StringHelper.isNullorEmpty(vendorRateQic.getSiteCode())) {
+////            query.setParameter("siteCode", vendorRateQic.getSiteCode());
+////        }
+//
+//        query.setParameter("qicCode", vendorRateQic.getQicCode());
+//        query.setParameter("ratingMonth", vendorRateQic.getRatingMonth());
+//        query.setParameter("ratingYear", vendorRateQic.getRatingYear());
+//        query.setParameter("qicWeight", vendorRateQic.getQicWeight());
+//        query.setParameter("qicRank", vendorRateQic.getQicRank());
+//        query.setParameter("qicScore", vendorRateQic.getQicScore());
+//
+//        query.executeUpdate();
+//    }
+    
+
 }

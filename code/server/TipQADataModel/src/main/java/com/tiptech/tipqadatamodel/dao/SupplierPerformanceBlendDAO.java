@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.SpVendorRateBlend;
+import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -31,7 +31,7 @@ public class SupplierPerformanceBlendDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<SpVendorRateBlend> getSupplierRatesForBlendRating(
+    public List<SupplierRating> getSupplierRatesForBlendRating(
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
             String businessUnit, 
             String supplier, 
@@ -40,7 +40,6 @@ public class SupplierPerformanceBlendDAO {
             int startMonth,
             int endYear, 
             int endMonth, 
-            String calcByActiveOrCalendar, 
             String partNumber, 
             String commodity,
             Boolean bySiteCode) {
@@ -48,15 +47,19 @@ public class SupplierPerformanceBlendDAO {
         StringBuilder sql = new StringBuilder(2048);
         
         String targetTable;
+        String targetPkField;
         switch (calcType) {
             case PART_NUMBER:
                 targetTable = "SR_VENDOR_RATE_PN";
+                targetPkField = "SR_VENDOR_RATE_PN_PK";
                 break;
             case COMMODITY:
                 targetTable = "SR_VENDOR_RATE_CC";
+                targetPkField = "SR_VENDOR_RATE_CC_PK";
                 break;
             default :   //SUPPLIER
                 targetTable = "SR_VENDOR_RATE";
+                targetPkField = "SR_VENDOR_RATE_PK";
                 break;
         }
         
@@ -68,84 +71,94 @@ public class SupplierPerformanceBlendDAO {
         sql.append("SELECT VR.BUSINESS_UNIT, ");
         sql.append(" VR.V_NUMBER, ");
         sql.append(" VR.SITE_CODE, ");
-        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(calcType)) {
-            sql.append(" VR.PART_NUMBER, ");
-        }
-        else {
-            sql.append(" null as PART_NUMBER, ");
-        }
-        if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(calcType)) {
-            sql.append(" VR.COMM_REF, ");
-        }
-        else {
-            sql.append(" null as COMM_REF, ");
-        }
-        sql.append(" VR.R_YR, ");
         sql.append(" VR.R_MNT, ");
-        sql.append(" VRA.RI_ACTIVITY, ");
-        sql.append(" VRA.PO_ACTIVITY, ");
-        sql.append(" VRA.NC_ACTIVITY, ");
+        sql.append(" VR.R_YR, ");
+
         sql.append(" VR.QTY_ACC, ");
         sql.append(" VR.QTY_REJ, ");
-        sql.append(" VR.QTY_TOTAL, ");
         sql.append(" VR.QTY_PERCENT_ACC, ");
         sql.append(" VR.LOT_ACC, ");
         sql.append(" VR.LOT_REJ, ");
         sql.append(" VR.LOT_PERCENT_ACC, ");
+        sql.append(" VR.RI_QUALITY, ");
+
+        sql.append(" VR.QTY_TOTAL, ");
         sql.append(" VR.QTY_EARLY, ");
         sql.append(" VR.QTY_LATE, ");
+        sql.append(" VR.LOT_TOTAL, ");
         sql.append(" VR.LOT_EARLY, ");
         sql.append(" VR.LOT_LATE, ");
-        sql.append(" VR.LOT_TOTAL, ");
         sql.append(" VR.PERCENT_EARLY, ");
         sql.append(" VR.PERCENT_LATE, ");
         sql.append(" VR.RI_DELIVERY, ");
-        sql.append(" VR.RI_QUALITY, ");
+
+        sql.append(" VRM.PO_QTY_ORDERED, ");
+        sql.append(" VRM.PO_QTY_RECEIVED, ");
+        sql.append(" VRM.PO_QTY_OUTSTANDING, ");
+        sql.append(" VRM.PO_QTY_EARLY, ");
+        sql.append(" VRM.PO_QTY_LATE, ");
+        sql.append(" VRM.PO_PERCENT_OUTSTANDING, ");
+        sql.append(" VRM.PO_PERCENT_EARLY, ");
+        sql.append(" VRM.PO_PERCENT_LATE, ");
+        sql.append(" VRM.PO_DELIVERY, ");
+
+        sql.append(" VRM.NC_OVERALL_PIECES, ");
+        sql.append(" VRM.NC_OVERALL_LOTS, ");
+        sql.append(" VRM.NC_OVERALL, ");
+        sql.append(" VRM.NC_OVERALL_FINAL, ");
+
         sql.append(" VR.CA_LATE_ACTION, ");
         sql.append(" VRM.CA_TASK_PLAN_LATE_ACTION, ");
         sql.append(" VR.CA_LATE_RESPONSE, ");
-        sql.append(" VR.CA_PENALTY, ");
         sql.append(" VR.CA_TOTAL, ");
+        sql.append(" VR.CA_PENALTY, ");
         sql.append(" VR.CA_RATE, ");
-        sql.append(" VRM.TOTAL_DEFECT_QTY, ");
+
+        sql.append(" VRM.QMI_OVERALL, ");
+
         sql.append(" VRM.TOTAL_OPPORTUNITY_COUNT, ");
         sql.append(" VRM.TOTAL_RECEIVING_QTY, ");
-        sql.append(" VRM.NC_OVERALL_PIECES, ");
-        sql.append(" VRM.NC_OVERALL_LOTS, ");
-        sql.append(" VRM.NC_OVERALL_FINAL, ");
-        sql.append(" VRM.PO_QTY_ORDERED, ");
-        sql.append(" VRM.PO_QTY_RECEIVED, ");
-        sql.append(" VRM.PO_QTY_EARLY, ");
-        sql.append(" VRM.PO_QTY_LATE, ");
-        sql.append(" VRM.QMI_OVERALL ");
-//        sql.append(" (SELECT sum(VRQ.QIC_SCORE) ");
-//        sql.append("  FROM SR_VENDOR_RATE_QIC VRQ ");
-//        sql.append("  WHERE (VRQ.BUSINESS_UNIT = VR.BUSINESS_UNIT) ");
-//        sql.append("    AND (VRQ.SUPPLIER_NUMBER = VR.V_NUMBER) ");
-//
-//        /** @TODO Add SITE_CODE filter once it's added in SR_VENDOR_RATE_QIC by mwi */
-//        //sql.append("    AND (VRQ.SITE_CODE = VR.SITE_CODE) ");
-//
-//        sql.append("    AND (VRQ.R_YR = VR.R_YR) ");
-//        sql.append("    AND (VRQ.R_MNT = VR.R_MNT)) as QIC_SCORE ");
-        sql.append(String.format("FROM %s VR, SR_VENDOR_RATE_ACTIVITY VRA, SR_VENDOR_RATE_QM VRM ", targetTable));
-        sql.append("WHERE (VRA.BUSINESS_UNIT = VR.BUSINESS_UNIT) AND (VRA.V_NUMBER = VR.V_NUMBER) ");
-        sql.append("       AND (VRA.R_YR = VR.R_YR) AND (VRA.R_MNT = VR.R_MNT) AND (VRA.RATING_TYPE = :RATING_TYPE) ");
-        if (bySiteCode) {
-            sql.append("   AND (VRA.SITE_CODE = VR.SITE_CODE) ");
+        sql.append(" VRM.TOTAL_DEFECT_QTY, ");
+        sql.append(" VRM.YIELD_PERCENT, ");
+        sql.append(" VRM.DPMO, ");
+
+        sql.append(" VR.Q_OVERALL, ");
+        sql.append(" VR.Q_3_MONTH, ");
+        sql.append(" VR.Q_6_MONTH, ");
+        sql.append(" VR.Q_12_MONTH, ");
+
+        sql.append(" VRM.DELIVERY_1_MONTH, ");
+        sql.append(" VRM.DELIVERY_3_MONTH, ");
+        sql.append(" VRM.DELIVERY_6_MONTH, ");
+        sql.append(" VRM.DELIVERY_12_MONTH, ");
+
+        sql.append(" VR.OVERALL, ");
+        sql.append(" VR.O_3_MONTH, ");
+        sql.append(" VR.O_6_MONTH, ");
+        sql.append(" VR.O_12_MONTH, ");
+
+        sql.append(" VRA.RI_ACTIVITY, ");
+        sql.append(" VRA.PO_ACTIVITY, ");
+        sql.append(" VRA.NC_ACTIVITY, ");
+
+        switch (calcType) {
+            case PART_NUMBER:
+                sql.append(" VR.PART_NUMBER, ");
+                sql.append(" null as COMM_REF ");
+                break;
+            case COMMODITY:
+                sql.append(" null as PART_NUMBER, ");
+                sql.append(" VR.COMM_REF ");
+                break;
+            default :   //SUPPLIER
+                sql.append(" null as PART_NUMBER, ");
+                sql.append(" null as COMM_REF ");
+                break;
         }
-        else {
-            sql.append("   AND (VRA.SITE_CODE = '' OR VRA.SITE_CODE is null) ");
-        }
-        sql.append("  AND (VRM.BUSINESS_UNIT = VR.BUSINESS_UNIT) AND (VRM.V_NUMBER = VR.V_NUMBER) ");
-        sql.append("       AND (VRM.R_YR = VR.R_YR) AND (VRM.R_MNT = VR.R_MNT) AND (VRM.RATING_TYPE = :RATING_TYPE) ");
-        if (bySiteCode) {
-            sql.append("   AND (VRM.SITE_CODE = VR.SITE_CODE) ");
-        }
-        else {
-            sql.append("   AND (VRM.SITE_CODE = '' OR VRM.SITE_CODE is null) ");
-        }
-        sql.append("  AND (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append(String.format("FROM %s VR ", targetTable));
+        sql.append(String.format(" left outer join SR_VENDOR_RATE_ACTIVITY VRA on (VRA.RATE_FK = %s) ", targetPkField));
+        sql.append(String.format(" left outer join SR_VENDOR_RATE_QM VRM on (VRM.RATE_FK = %s) ", targetPkField));
+        sql.append(" WHERE (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
         sql.append("  AND (VR.V_NUMBER = :SUPPLIER) ");
 
         if (bySiteCode) {
@@ -183,7 +196,6 @@ public class SupplierPerformanceBlendDAO {
         if (bySiteCode && !StringHelper.isNullorEmpty(siteCode)) {
             query.setParameter("SITE_CODE", siteCode);
         }
-        query.setParameter("RATING_TYPE", calcType.getValue());
 
         switch (calcType) {
             /* vendor is by default, so not used here */
@@ -203,12 +215,10 @@ public class SupplierPerformanceBlendDAO {
             query.setParameter("START_YEAR_MIN_1", sYear-1);
         }
 
-        //List<SrVendorRateBlend> qryResponseList = query.list();
-
         List<Object[]> qryResponseList = query.list();
-        List<SpVendorRateBlend> response = new ArrayList();
+        List<SupplierRating> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
-            response.add(new SpVendorRateBlend(calcType, qryResponse)); 
+            response.add(new SupplierRating(calcType, qryResponse)); 
         }
         return response;
     }

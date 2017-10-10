@@ -105,10 +105,10 @@ REASSIGN_AUDIT = Reassign Audit
 #SrCategorySetup
 #supplierCategory.html
 INACTIVE_CATEGORY_EXIST = Inactive Supplier Category is already exist in history record. Do you wish to load category setup from history?
-ACTIVE_CATEGORY_EXIST = You can not create this Supplier Category. Active Supplier Category is already exist. 
+ACTIVE_CATEGORY_EXIST = You can not create this Supplier Category. Active Supplier Category is already exist.
 CATEGORY_NAME_CAN_NOT_BE_LEFT_BLANK = Supplier category name can not be left blank.
 CATEGORY_NOT_FOUND = Unable to find existing Supplier category.
-INVALID_CATEGORY_SETUP_WEIGHTS  = Supplier category setup is invalid. Make sure that all weights total to zero. 
+INVALID_CATEGORY_SETUP_WEIGHTS  = Supplier category setup is invalid. Make sure that all weights total to zero.
 INVALID_SKIP_LOT_PARAMS = Unable to set or reset supplier in category for use with skip lot due to incomplete skip lot parameters which are required.
 CAN_NOT_DELETE_SR_CATEGORY = Unable to delete the supplier category. It is currently being used in supplier master.
 CONFIRM_SKIPLOT_PROCESSING = Do you want all current Supplier - Part Number combinations approved for Skip Lot to remain approved and to be added to the Supplier PN Certifications tab?
@@ -127,25 +127,25 @@ ACCEPT_QTY = Accept Qty
 NCR_QTY = NCR Qty
 SHOW_HEADER = Show Header
 IP_CONFIGURATION = IP Configuration
-MANAGE_ROWS = Manage Rows 
+MANAGE_ROWS = Manage Rows
 INSERT_CRITERIA = Insert Criteria
-SAVE = Save 
+SAVE = Save
 IP_COMPLETE = IP Complete
 INSTRUCTION = Instruction
 RESULT_REMARKS = Result Remarks
-STANDARD_REMARK = Standard Remark 
+STANDARD_REMARK = Standard Remark
 RECORD_TOOLS = Record Tools
 CRITERIA_FILTER = Criteria Filter
 LOG_IN = Log In
-INCOMPLETE = Incomplete 
+INCOMPLETE = Incomplete
 ALL = All
-PASS = Pass 
-FAIL = Fail 
+PASS = Pass
+FAIL = Fail
 MANAGE_ROWS_TO_RECORD = Manage Rows to Record
 VARIABLE_DATA = Variable Data
-ADD_ADDITIONAL_ROW = Add Additional Row 
+ADD_ADDITIONAL_ROW = Add Additional Row
 REMOVE_ADDED_ROW = Remove Added Row
-CANCEL = Cancel 
+CANCEL = Cancel
 MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA = Maintain unplanned insertion of additional criteia
 INSERT_BLANK = Insert Blank
 INSERT_COMMON = Insert Common
@@ -156,12 +156,12 @@ COMMON_CRITERIA = Common Criteria
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 DONE = Done
 STANDARD_REMAARK = Standard Remark
-OK = Ok 
-EXISTING_NONCONFORMANCES = Existing Nonconformances 
-ADD_TO_EXISTING =  Add to Existing 
+OK = Ok
+EXISTING_NONCONFORMANCES = Existing Nonconformances
+ADD_TO_EXISTING =  Add to Existing
 THERE_ARE_AVAILABLE_DEFECT_CRITERIA_WOULD_YOU_LIKE_TO_CREATE_A_NONCONFORMANCE = There are available defect criteria, would you like to create a Nonconformance?
 NO = No
-YES = Yes 
+YES = Yes
 TOOL_USAGE_ENTRY = Tool Usage Entry
 DELETE_SELECTED_TOOLS = Delete Selected Tools
 TOOL_NUMBER = Tool Number
@@ -169,7 +169,7 @@ TOOL_NUMBER = Tool Number
 
 
 #ipInspectionList.html
-IP_INSPECTION_LISTING = IP Inspection Listing 
+IP_INSPECTION_LISTING = IP Inspection Listing
 CREATE_IP_INSPECTION = Create IP Inspection
 PART_NUMBER = Part Number
 
@@ -202,7 +202,7 @@ PROGRAM_CODE = Program Code
 REINSPECTION = Reinspection
 
 
-#iptracebilty.html  
+#iptracebilty.html
 IP_INSPECTION_SERIAL_NUMBERS = IP Inspection - Serial Numbers
 PREVIOUS = Previous
 NEXT = Next
@@ -214,8 +214,8 @@ NC_NUMBER = NC Number:
 NC_QTY = NC Qty:
 NC_STATUS = NC Status:
 REASSIGN = Reassign
-PROCESS = Process 
-LETTER = Letter 
+PROCESS = Process
+LETTER = Letter
 HIGHEST_LETTER = Highest Letter
 QUANTITY = Quantity
 DEFECT_QUANTITY = Defect Quantity
@@ -252,7 +252,7 @@ AUTHOR = Author
 DATE_CREATED = Date Created
 LOT_QUANTITY = Lot Quantity
 INSPECTED_QUANTITY = Inspected Quantity
-NONCONFORMING_QUANTITY = Nonconforming Quantity 
+NONCONFORMING_QUANTITY = Nonconforming Quantity
 SUB_STEP = Sub Step
 NC_WORKFLOW = NC Workflow
 FOUND = Found
@@ -262,7 +262,7 @@ REWORK_OR_REPAIR = Rework/Repair
 
 
 
-#nclist.html 
+#nclist.html
 NONCONFORMANCE_STATUS = Nonconformance Status
 CREATE_NC = Create NC
 NC_NUMBER = NC Number
@@ -314,7 +314,7 @@ ASSIGN_SERIAL_NUMBER_TO_A_NONCONFORMANCE = Assign Serial Numbers to a Nonconform
 
 
 #ncTakPlan.html
-NONCONFORMANCE_TASK_PLAN = Nonconformance Task Plan 
+NONCONFORMANCE_TASK_PLAN = Nonconformance Task Plan
 DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
 RESULTS = Results
 
@@ -324,8 +324,8 @@ VIEW_CONFIGURATION = View Configuration
 UPPER_LEVEL_COMMENTS = Upper Level Comments
 TRACEABILITY_FILTER = Traceability Filter
 COMPONENT = Component
-MISSING = Missing 
-ALL_ROWS = All Rows 
+MISSING = Missing
+ALL_ROWS = All Rows
 DEVICE_APPROVAL = Device Approval
 APPROVAL = Approval
 DRILL_UP = Drill Up
@@ -340,11 +340,11 @@ MODAL_CONFIGURATION_INFO_CONFIRMATION = Do you wish to continue and complete thi
 APPROVE_DEVICE_HISTORY = Approve Device History
 
 #tcDetailConfiguration.html
-TRACEABLE_CONFIGURATION_FULLY_INDENTURED_VIEW = Traceable Configuration - Fully Indentured View 
+TRACEABLE_CONFIGURATION_FULLY_INDENTURED_VIEW = Traceable Configuration - Fully Indentured View
 INCLUDE_NCS = Include NCs
 EXCLUDE_NCS = Exclude NCs
 
-#tcDeviceApproval.html 
+#tcDeviceApproval.html
 TRACEABLE_CONFIGURATION_DEVICE_APPROVAL = Traceable Configuration - Device Approval
 USE_DEVICE_HISTORY_RECORDS_ONLY = Use Device History Records Only
 CHECK_FOR_EXCEPTIONS = Check for Exceptions
@@ -357,13 +357,13 @@ BACK = Back
 
 #error.html is empty
 ERROR_ENCOUNTERED = Error encountered.
-PLEASE_CHECK_THE_CONSOLE_AND_SERVER_LOGS_FOR_DETAILS = Please check the console and server logs for details. 
+PLEASE_CHECK_THE_CONSOLE_AND_SERVER_LOGS_FOR_DETAILS = Please check the console and server logs for details.
 
-#attachmentBar.html 
+#attachmentBar.html
 INSERT_FILE = Insert File
 REMOVE_ATTACHMENT =  Remove Attachment
 FILENAME = Filename
-PROPRIETARY = Proprietary 
+PROPRIETARY = Proprietary
 
 WO_STATUS = WO Status
 
@@ -449,7 +449,7 @@ EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH = Evaluate Ce
 CREDIT_CERTIFICATION = Credit Certification
 DOLLAR_AMOUNT = Dollar Amount
 PERCENTAGE = Percentage
-USE_RATING_OF = Use Rating Of 
+USE_RATING_OF = Use Rating Of
 OVERALL_3_MONTH = Overall 3 Month
 OVERALL_6_MONTH = Overall 6 Month
 OVERALL_12_MONTH = Overall 12 Month
@@ -464,11 +464,11 @@ QUALITY_1_MONTH = Quality 1 Month
 DELIVERY_1_MONTH = Delivery 1 Month
 SKIP_LOT_MANAGEMENT = Skip Lot Management
 CATEGORY_USED_IN_SKIP_LOT_PROCESSING = Category used in Skip Lot Processing
-SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use 
-RESET = Reset 
+SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE =  Set/Reset suppliers in category for use
+RESET = Reset
 SET = Set
 RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING = Rating required to be eligible for Supplier Skip Lot processing
-SKIP_LOT_USE_RATING_OF = Skip Lot Use Rating of 
+SKIP_LOT_USE_RATING_OF = Skip Lot Use Rating of
 SKIP_LOTS = Skip Lots
 QUALIFYING_LOTS_REQUESTED = Qualitfying Lots Requested
 OVERRRIDE_NUMBER_OF_DAYS = Override number of days
@@ -486,10 +486,10 @@ INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = In
 #SRCAT Receiving screen
 RATE_METHOD = Rate Method
 ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
-BASE_QUALITY_RATINGS_ON_RECIVED_DATE = Base Quality Ratings on Received Date 
+BASE_QUALITY_RATINGS_ON_RECIVED_DATE = Base Quality Ratings on Received Date
 DATE_TYPE = Date Type
 DATE_SCHEDULED = Date Scheduled
-DATE_ORIGINALLY_PROMISED = Date Originally Promised 
+DATE_ORIGINALLY_PROMISED = Date Originally Promised
 DATE_MRP_NEEDED = Date MRP Needed
 RECEIVERS_WITH_NO_DATE = Recivers with no Date
 IGNORE_BLANK_DATES = Ignore Blank Dates
@@ -506,7 +506,7 @@ ENTER_PURCHASE_SEP_SEMI_S_O = Enter Purchase Types separated with semicolon e.g.
 
 
 #SRCAT NC screen
-DISPOSITION_SCALE_FACTORS = Disposition Scale Factors 
+DISPOSITION_SCALE_FACTORS = Disposition Scale Factors
 USE_NC_DISPOSITION_SCALE_FACTORS = Use NC Disposition Scale Factors
 NC_DISPOSITION = NC Disposition
 NC_SCALE_FACTOR = Scale Factor
@@ -528,12 +528,12 @@ OVERALL_SETTINGS = Overall Settings
 #SRCAT Validation screen
 VALIDATION_CODES = Validation Codes
 O_TO_TURN_VALIDATIONS_OFF = O to turn validations (O)ff
-L_TO_TURN_LOOKUPS_ON = L to turn (L)ookups On 
+L_TO_TURN_LOOKUPS_ON = L to turn (L)ookups On
 V_TO_TURN_VALIDATIONS_ON = V to turn validations On
 N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES = N to turn validations On to allow (N)ull values
-LOCK = Lock 
+LOCK = Lock
 PART_NUMBER = Part Number
-CAPABILITY = Capability 
+CAPABILITY = Capability
 SUPPLEIR_TYPE = Supplier Type
 COMMODITY_CODE = Commodity Code
 PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
@@ -555,7 +555,7 @@ USE_NC_DISPOSITION_SCALE_FACTOR = Use NC Disposition Scale Factor
 DATE_TYPE = Date Type
 
 #SRCAT HISTORY SCREEN
-COMMENTS = Comments 
+COMMENTS = Comments
 ATTACHEMENT_BAR = Attachement Bar
 ENTER_COMMENTS = Enter Comments
 Receiving_Date_Scheduled = Receiving Date Scheduled
@@ -617,10 +617,10 @@ CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
 
 #caDiscrepancy.html
-WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action. 
-WARN_ERA_IMPLEMENTED = The 'ERA Implemented' checkbox must be checked before processing this Corrective Action. 
-WARN_CONTAINMENT_IMPLEMENTED = The 'Containment Implemented' checkbox must be checked before processing this Corrective Action. 
-WARN_RISK_ASSESSMENT_COMPLETE = The 'Risk Assessment Completed' checkbox must be checked before processing this Corrective Action. 
+WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action.
+WARN_ERA_IMPLEMENTED = The 'ERA Implemented' checkbox must be checked before processing this Corrective Action.
+WARN_CONTAINMENT_IMPLEMENTED = The 'Containment Implemented' checkbox must be checked before processing this Corrective Action.
+WARN_RISK_ASSESSMENT_COMPLETE = The 'Risk Assessment Completed' checkbox must be checked before processing this Corrective Action.
 WARN_DISCREPANCY_LETTER = Please add at least 1 discrepancy letter associated to Corrective Action.
 STANDARD_TEXT = Standard Text
 STANDARD_TEXT_CODE = Standard Text Code
@@ -638,7 +638,7 @@ APPLIES_TO_FRACAS = Applies to FRACAS
 CORRECTIVE_ACTION_CODE_DESC = Description
 CA_PA_DESCRIPTION = Corrective Action / Preventive Action Description
 RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID = This task plan can be completed by only assigned to login id/approval group.
-COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed before processing can occur. 
+COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed before processing can occur.
 TASK_PLAN_TEMPLATE_NAME = Task Plan Template Name
 TASK_PLAN_DESCRIPTION = Description
 DELETE_TASKS = Delete Tasks
@@ -766,14 +766,14 @@ STATUS = Status
 CREATE = Create
 CORRECTIVE_ACTION_NOT_FOUND = Corrective Action Not Found
 CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CA type or CA revision or CA supplier should not be blank.
-NC_DISP_DESC_REQ = Dispostion Description required for Line 
+NC_DISP_DESC_REQ = Dispostion Description required for Line
 LINE_QTY_MUSTBE_GREATER_THAN_ZERO = Quantity must be greater than zero for Line
 STANDARD_DISP_TEXT = Standard Disposition Description
 FACTORY_CODE = Factory Code
 CLS_COMMENTS = Closure Comments
 PHYSICAL_QUANTITY = Physical Quantity
-CLS_COMMENTS_REQ = Closure Comments required for Line 
-PHYSICAL_QTY_VALIDATION = Physical Qty should be greater than or equal to Line Qty for line 
+CLS_COMMENTS_REQ = Closure Comments required for Line
+PHYSICAL_QTY_VALIDATION = Physical Qty should be greater than or equal to Line Qty for line
 SKILL_LEVEL = Skill Level
 TASK_COMPLETE = Task Complete
 INSP_COMPLETE = Inspection Complete
@@ -785,14 +785,14 @@ SHORT_DESC = Short Desc
 DATE_INSPECTED = Date Inspected
 NC_AT_WA = The Nonconformance is at Status WA(Waiting Approval). Please go to TipQA Client to review or process further.
 DM_IS_ACTIVE = Disposition Manager is Active. Please go to TipQa Client to review or process further.
-NC_REASSIGNED_TO = Nonconformance has been reassined to 
+NC_REASSIGNED_TO = Nonconformance has been reassined to
 SAVE_NC_FIRST = Please save nonconformance first in order to reassign.
 RESEQUENCE_PLAN = Resequence Plan
 MOISTURE = Moisture Sensitivity Level
 ENTER_ACTION_DUE_DATE = Please enter Date Action Due.
 ENTER_VALID_LOGINID = Enterd loginid is Invalid. Please enter valid loginid.
-ENTER_TASK_CODE = Please enter in a Results Comment for Task Code 
-W_TASKSEQ = with task sequence 
+ENTER_TASK_CODE = Please enter in a Results Comment for Task Code
+W_TASKSEQ = with task sequence
 DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE = Date Extended cannot be before Date Action Due for Task Code
 
 #SOURCE_INSPECTION
@@ -865,7 +865,7 @@ LOT_CODE = Lot Code
 DATE_CODE = Date Code
 HEAT_CODE = Heat Code
 DEFAULT_ALL = Default All
-NC_DESC_REQUIRED = Nonconformance Description required and found empty for letter 
+NC_DESC_REQUIRED = Nonconformance Description required and found empty for letter
 CAUSE_CODE_REQUIRED = Cause Code required and found empty for letter
 DEFECT_CODE_REQUIRED = Defect Code required and found empty for letter
 DEFECT_QTY_REQUIRED = Defect quantity required and found empty for letter
@@ -896,7 +896,7 @@ SUBTIER_SUPPLIER = Subtier Supplier
 CAUSE_DESCRIPTION = Cause Description
 DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
-TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code 
+TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code
 QTY_NOT_VALID_FOR_DIS = Sum of line quantities for all lines does not match Nonconforming Qty.
 
 #SRProcessMonthlyResults
@@ -1035,13 +1035,13 @@ SM_SUPPLIER_RECOVERY = Supplier Recovery
 SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
 
 #smReportSetup.html
-REPORT_SETUP_HINT = 
+REPORT_SETUP_HINT =
 DELIVERY_PERFORMANCE = Delivery Performance
 QUALITY_PERFORMANCE = Quality Performance
 DISTRIBUTION_GROUP = Distribution Group
 EMAIL_LOGIN = Email Login ID
 SEND_RATING_ALERT_NOTIFICATION = Send Rating Alert if Selecting Rating Falls Below
-OVERWRITE_DEFAULT_RATING_ALERT = Overwrite Default Rating Alert Notification Reporting 
+OVERWRITE_DEFAULT_RATING_ALERT = Overwrite Default Rating Alert Notification Reporting
 NOTIFICATION_RATING = Notification Rating
 
 #smSurveyResults.html
@@ -1104,7 +1104,7 @@ CONTACT2 = Quality Contact
 CONTACT2_PHONE = Quality Contact Phone
 CONTACT2_EMAIL = Quality Contact Email
 WWW = Web Site Address
-IAC_D_CAGE_CODE = D - Cage Code 
+IAC_D_CAGE_CODE = D - Cage Code
 IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
 NEW = New
@@ -1117,7 +1117,7 @@ DAY = Day
 YEAR = Year
 RI_ACTIVITY = Receiving Activity
 PO_ACTIVITY = Purchasing Activity
-NC_ACTIVITY = Nonconformance Activity 
+NC_ACTIVITY = Nonconformance Activity
 OVERALL_1_MONTH = Overall 1 Month
 OVERALL_3_MONTH_AVG = Overall 3 Month Avg
 OVERALL_6_MONTH_AVG = Overall 6 Month Avg
@@ -1138,9 +1138,34 @@ NC_ACTIVITY = NC Activity
 RI_QUALITY_RATING = RI Quality Rating
 RI_DELIVERY_RATING = RI Delivery Rating
 DPM_OVERALL_RATING = DPM Overall Rating
-NC_FINAL_RATING = NC Final Rating
-CA_FINAL_RATING = CA Final Rating
+NC_FINAL_RATING = Final NC Rating
+CA_FINAL_RATING = Final CA Rating
 QMI_RATING = Qualitive Analysis Rating
+NCCA = NC/CA
+PIECES_RECIEVED = Pieces Received
+PIECES_RECEIVED_EARLY = Pieces Early
+PIECES_RECEIVED_LATE = Pieces Late
+PCT_PIECES_RECEIVED_EARLY = % Pieces Early
+PCT_PIECES_RECIEVED_LATE = % Pieces Late
+PCT_PIECES_RECIEVED_ONTIME = % Pieces On Time
+LOTS_RECEIVED = Lots Received
+LOTS_RECEIVED_EARLY = Lots Early
+LOTS_RECEIVED_LATE = Lots Late
+PCT_LOTS_RECEIVED_EARLY = % Lots Early
+PCT_LOTS_RECEIVED_LATE = % Lots Late
+PCT_LOTS_RECEIVED_ONTIME = % Lots On Time
+PIECES_ACCEPTED = Pieces Accepted
+PIECES_REJECTED = Pieces Rejected
+PCT_PIECES_ACCEPTED = % Pieces Accepted
+LOTS_ACCEPTED = Lots Accepted
+LOTS_REJECTED = Lots Rejected
+PCT_LOTS_ACCEPTED = % Lots Accepted
+NUMBER_ISSUED = Number Issued
+PCT_OUTSTANDING = Percent Outstanding
+PCT_EARLY = Percent Early
+PCT_LATE = Percent Late
+RATING_MONTH = Rating Month
+RATING_YEAR = Rating Year
 
 #smPNCerts.html
 CERTIFIED = Certified
@@ -1170,7 +1195,7 @@ REASON_STATUS_CHANGED = Reason Status Changed
 PROCESS_DESC = Process Desc
 CAPABILITY_DESCRIPTION = Capability Description
 DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
-PROCESS_SPECIFICATION = Specification 
+PROCESS_SPECIFICATION = Specification
 PROCESS_REVISION = Revision
 PROCESS_CATEGORY_CODE = Category Code
 PROCESS_INTERNAL_SPECIFICATION = Internal Specification
@@ -1182,7 +1207,7 @@ PROCESS_CODE_NOT_FOUND = Process code does not found in database.
 DM_NUMBER = DM Number
 DOC_REVISION = Doc Revision
 DOCUMENT = Document
-TITLE = Title 
+TITLE = Title
 DOC_REVISION
 DM_STATUS DM Type
 CATEGORY = Category
