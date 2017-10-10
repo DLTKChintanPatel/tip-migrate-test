@@ -250,6 +250,7 @@ class DataService {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
             if(response.status == 401 || response.statusText == 'Unauthorized'){
+                $('#loggedoutMessage').modal('show');  //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
             return Q.get(this).reject(response);
@@ -351,8 +352,10 @@ class DataService {
         return this.doPut('getOperationCode', qryParms);
     }
     getSupplierFromReceiver (params){
+        return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
     }
     getSupplierSiteCodes(params){
+        return this.doPut('/testInspect/getSupplierSiteCodes', params, false);
     }
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
@@ -380,6 +383,7 @@ class DataService {
     getIPInstructionsTextList(qryParms) {
         return this.doPut('IPInspection/instructionslist', qryParms);
     }
+    //mwi 4/14/16 ID#31946
     getIpToolUsage(ipsn, critCode) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
@@ -397,11 +401,14 @@ class DataService {
         } else {
             return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
+    }
     springLogout(sync){
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             this.doSyncPut('j_spring_security_logout', {});
         } else {
             return this.doPut('j_spring_security_logout', {});
+        }
+    }
     // Start NonconformanceClosureController
 
     //Start NcDispositionManagerController
@@ -445,6 +452,7 @@ class DataService {
             return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO);  //cleanup performs closureSave, unlock and logout.
         } else {
             return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
+        }
     }
 
     //@RequestMapping(value = "/updateDispositionManagerData", method = RequestMethod.PUT)
@@ -648,10 +656,13 @@ class DataService {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
     saveTestInspect(params){
+        return this.doPut('/testInspect/saveTestInspect', params, false);
     }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('IPInspection/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
         } else {
+            return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.
         }
     }
     deleteInspectionRow(saveRequest) {
@@ -662,6 +673,7 @@ class DataService {
     }
     applyChangesToTcConfiguration(saveRequest, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('traceableConfiguration/cleanup', saveRequest);  //cleanup performs apply changes, unlock and logout.
         } else {
             return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
         }
@@ -709,6 +721,7 @@ class DataService {
 
     setGridLayout(user, gridName, configName, gridSetting) {
         if(gridSetting.selectedRowKeys){
+            delete gridSetting.selectedRowKeys;
         }
         var settings = JSON.stringify(gridSetting);
         const params = {
@@ -745,10 +758,12 @@ class DataService {
 
     updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
         if(gridSetting.selectedRowKeys){
+            delete gridSetting.selectedRowKeys;
         }
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
+            businessUnit: user.getUserData().businessUnit,
             screenName: gridName,
             gUserSettingsPk: gUserSettingsPk,
             configName: configName,
@@ -764,6 +779,7 @@ class DataService {
         console.log("data for wolistget svc called");
         const userData = this.getUser().getUserData();
         const request = new WoListRequestDto();
+        request.businessUnit = userData.businessUnit;
         request.partNumber = params.partNumber;
         request.workOrder = params.workOrder;
         request.workCenter = params.workCenter;
@@ -774,6 +790,7 @@ class DataService {
         request.warehouse = params.warehouse;
         request.serialNumber = params.serialNumber;
         request.workOrderStatus = params.workOrderStatus;
+        request.maxRecordCount = userData.setupObj.maxRecordCount;   //not in the query form how to get
             // them
         request.masterBusinessUnit = userData.masterBusinessUnit;
         request.projectAccess = params.projectAccess;
@@ -790,6 +807,7 @@ class DataService {
         console.log("Calling getWOSeriels");
         const userData = this.getUser().getUserData();
         const request = new WorkOrderSerialsRequestDTO();
+        request.businessUnit = userData.businessUnit;
         request.workOrder = params.workOrder;
         request.partNum = params.partNum;
         request.masterBusinessUnit = params.masterBusinessUnit;
@@ -813,6 +831,7 @@ class DataService {
             return this.doPut('unLockRecord', qryParms);
         }
     }
+    //JPC 3/7/16 ID#31955
     getStandardDispData(useNcFactoryRelationship, factoryCode) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
@@ -828,6 +847,7 @@ class DataService {
             businessUnit: this.getUser().getUserData()['businessUnit'],
         };
         return this.doPut('getStandardClosure', params, true);
+    }
 
     //JPC 3/7/16 ID#31955
     getStandardDispMemo(qryParms) {
@@ -869,6 +889,7 @@ class DataService {
         return this.doPut('reverseNonconformance', params, true);
     }
 
+    //mwi 6/6/2016 #31965
     appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub) {
         const params = {
             ncnumber: ncNumber,
@@ -877,6 +898,8 @@ class DataService {
             modLinkSn: ipsn,
             defects: defects,
             traceableElements: traceableElements,
+            operationCode: operationCode,
+            stepOrder: stepOrder,
             stepOrderSub: stepOrderSub
         };
         return this.doPut('appendToNonconformance', params, true);
@@ -903,6 +926,7 @@ class DataService {
     getSerialReworkOrScrap(params) {
 	return this.doPut('testInspect/serialRework', params, false);
     }
+    getSerialRework(params) {
 	return this.doPut('testInspect/serialRework', params, false);
     }
     getSerialScrap(params) {
@@ -1123,7 +1147,7 @@ class DataService {
 	getCaTypeList(params){
         return this.doPut('ca/getCaTypes', params);
     }
-    
+
     saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
@@ -1247,6 +1271,7 @@ class DataService {
 
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
+    }
 
     getDefectCodesBasedOnProcCodeForNc(params){
         return this.doPut('nc/getDefectCodesFromProcessCode', params);
@@ -1312,34 +1337,41 @@ class DataService {
 
      //Source Inspection
     getSIList(params){
+        return this.doPut('si/list', params);
     }
 
 	getSIRecord(params){
+        return this.doPut('si/getSIRecords', params);
     }
 
     getSIVendor(params){
+        return this.doPut('si/getSIRecords', params);
     }
 
     setSICreate(params){
+         return this.doPut('si/create', params);
     }
 
     getSIConfig(params){
+         return this.doPut('si/createBegin', params);
     }
 
 	getSiIdentiData(params){
+         return this.doPut('si/getSiIdentification', params);
     }
 
     getInitiatedCritData(params){
+            return this.doPut('si/criteriaInitiate', params);
     }
 
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('Si/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.   
+            return this.doSyncPut('Si/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
         } else {
-            return this.doPut('Si/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.            
+            return this.doPut('Si/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.
         }
     }
-    
+
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
     }
@@ -1365,23 +1397,29 @@ class DataService {
         return this.doPut('supplierMaster/processCodes', request);
     }
     getSurveyRecord(params){
+        return this.doPut('/sm/getSurveyRecord',params);
     }
 
     saveSurveyRecord(params){
+        return this.doPut('/sm/saveSurveyRecord',params);
     }
 
     getSrConfigurationDetails(request){
+        return this.doPut('/sm/getSrConfigurationDetails',request);
     }
     getSupplierRecovery(params){
         return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
 
     getSupplierSubtiers(request){
+        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
+        return this.doPut('/supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }
 
     getSMList(params){
@@ -1409,28 +1447,30 @@ class DataService {
     }
 
     saveSmAddress(params){
+        return this.doPut('/sm/createOrUpdateSiteDetails', params);
     }
 
     getSiteDetails(params){
+        return this.doPut('/supplierMaster/getSiteDetails',params);
     }
 
     getSupplierName(params){
-        return this.doPut('//SupplierPerformance/validateSupplier',params);
+        return this.doPut('/SupplierPerformance/validateSupplier',params);
     }
 
     getSurveyRecord(params){
-        return this.doPut('sm/getSurveyRecord',params);   
+        return this.doPut('sm/getSurveyRecord',params);
     }
     getReportSetupRecord(params){
         return this.doPut('/sm/getReportSetupRecord',params);
     }
 
     saveSurveyRecord(params){
-        return this.doPut('sm/saveSurveyRecord',params);   
+        return this.doPut('sm/saveSurveyRecord',params);
     }
 
 	saveReportSetupRecord(params){
-        return this.doPut('sm/saveReportSetupRecord',params);   
+        return this.doPut('/sm/saveReportSetupRecord',params);
     }
 
     processMassUpdate(params){
@@ -1440,6 +1480,7 @@ class DataService {
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
+
     getSupplierRecoveryDocumentTypeList(params){
         return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
@@ -1462,7 +1503,7 @@ class DataService {
     processPartStatusMassUpdate(params){
         return this.doPut('sm/partStatusMassUpdate', params);
     }
-    
+
     getEffectiveDateFlags(params){
         return this.doPut('sm/getEffectiveDateFlags', params);
     }
@@ -1470,7 +1511,7 @@ class DataService {
     deletePartStatus(params){
         return this.doPut('sm/deletePartStatus', params);
     }
-    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
