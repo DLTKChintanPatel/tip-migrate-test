@@ -3038,14 +3038,17 @@ public class NonconformanceService {
     public ApprovalGroupResponseDTO getApprovalGroupData(ApprovalGroupRequestDTO req){
         ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
-        if(!isNull(gApprGroupsRecord)){
-            if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
-                List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-                response.setLoginIdList(recordList);
+        if(!isNullorEmpty(req.getApprovalGroup())){
+            GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
+            if(!isNull(gApprGroupsRecord)){
+                if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
+                    List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+                    response.setLoginIdList(recordList);
+                }
+                response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
             }
-            response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
         }
+        
         return response;
         
     }

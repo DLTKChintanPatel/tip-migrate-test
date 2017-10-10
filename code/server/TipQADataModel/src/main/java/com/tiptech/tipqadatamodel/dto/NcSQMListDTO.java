@@ -29,7 +29,7 @@ public class NcSQMListDTO {
     private Date ncDateClosed;
     private String ncSummary;
     private String ncPo;
-    private long ncLn;
+    private Long ncLn;
     private long ncsn;
     private long ncTypeRev;
     private Boolean isNcViewOnly;
@@ -109,11 +109,11 @@ public class NcSQMListDTO {
         this.ncPo = ncPo;
     }
 
-    public long getNcLn() {
+    public Long getNcLn() {
         return ncLn;
     }
 
-    public void setNcLn(long ncLn) {
+    public void setNcLn(Long ncLn) {
         this.ncLn = ncLn;
     }
 
