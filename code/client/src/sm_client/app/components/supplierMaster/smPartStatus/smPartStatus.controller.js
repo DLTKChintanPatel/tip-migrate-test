@@ -325,7 +325,7 @@ class SmPartStatusController extends SupplierMasterController {
     
     clickNext() {
         $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.smDomainData.smLine.length-1)) {
+        if (this.currentIndex < 0 || this.currentIndex >= (this.smPartStatusGridData.length-1)) {
             return;
         }
         this.gridInstance.selectRowsByIndexes(++this.currentIndex);
@@ -342,10 +342,10 @@ class SmPartStatusController extends SupplierMasterController {
 
     clickLast() {
         $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.smDomainData.smLine.length-1)) {
+        if (this.currentIndex < 0 || this.currentIndex == (this.smPartStatusGridData.length-1)) {
             return;
         }
-        this.gridInstance.selectRowsByIndexes(this.smDomainData.smLine.length-1);     
+        this.gridInstance.selectRowsByIndexes(this.smPartStatusGridData.length-1);     
     }
 
     setDomainData(result){
