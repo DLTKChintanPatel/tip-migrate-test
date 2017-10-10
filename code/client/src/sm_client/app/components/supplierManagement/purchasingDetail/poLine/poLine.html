@@ -13,7 +13,7 @@
                     <label for="poLineNumber">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="poLineNumber" ng-model="vm.poLineService.currentPOLine.poLineNumber">
+                    <input type="text" readonly class="form-control input-sm" id="poLine" ng-model="vm.poLineService.currentPOLine.poLine">
                 </div>
                 <div class="col-sm-5">
                     <label for="releaseNumber">{{vm.vari[0].RELEASE_NUMBER}}</label>
@@ -124,7 +124,7 @@
                     <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode">
+                    <select class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode" ng-options="x for x in vm.poLineService.routeCodeList">
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus">{{vm.vari[0].PLANNING_STATUS}}</label>
@@ -182,19 +182,19 @@
                     <label>{{vm.vari[0].CLAUSE_RELATIONS}}</label>
                 </div>
                 <div class="col-sm-6 pull-right" style="margin: 0; padding: 0px;">
-                    <button class="btn" title="New" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-click="vm.saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-click="vm.cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="New" ng-disabled="!vm.poLineService.activeNew" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.poLineService.activeDelete" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-disabled="!vm.poLineService.activeSave" ng-click="vm.saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.poLineService.activeCancel" ng-click="vm.cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.poLineService.clauses"></tipgrid>
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.poLineService.currentPOLine.clauses"></tipgrid>
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.causeNotes">
+                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.clauseNotes">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
             </div>

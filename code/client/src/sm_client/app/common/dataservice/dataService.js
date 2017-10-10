@@ -236,6 +236,7 @@ class DataService {
             }
         });
     }
+
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
@@ -1419,6 +1420,10 @@ class DataService {
         return this.doPut('SupplierManagement/getPurchasingDetailList', params);
     }
 
+    getPurchasingDetailClauseList(params){
+        return this.doPut('SupplierManagement/getPurchasingDetailClauseCodeList', params);
+    }
+
     getPurchasingDetail(params){
         return this.doPut('SupplierManagement/getPurchasingDetail', params);
     }
@@ -1453,6 +1458,18 @@ class DataService {
 
     processMassUpdate(params){
         return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
+    }
+
+    processClauseDelete(params){
+        return this.doPut('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params){
+        return this.doPut('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params){
+        return this.doPut('SupplierManagement/purchasingDetailUpdate', params);
     }
 
     getRouteCodeList(params){

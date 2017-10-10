@@ -10,6 +10,8 @@ class PurchasingDetailService {
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
+        this.clauseList = [];
+        this.clauseValues = [];
         this.sortedFilteredGpoLineList = [];
         this.opLineIndex = 0;
         this.currentPOLine = {};
@@ -40,6 +42,25 @@ class PurchasingDetailService {
 
                // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
                 angular.element('#tabGridView').trigger('click');                    
+            }
+        });
+    }
+
+    getPurchaseLineClauseList() {
+        let params = this.getParamBase();
+
+        return this.dataService.getPurchasingDetailClauseList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.clauseList = data.data;  
+                $log.info('getPurchaseLineClauseList-' + this.clauseList.length); 
             }
         });
     }
@@ -502,6 +523,40 @@ class PurchasingDetailService {
             }
         })
         return this.routeCodeList;
+    }
+
+    deleteClause(params){
+        this.DeleteClauseData = this.dataService.processClauseDelete(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.DeleteClauseData = data.data; 
+            }
+        })
+        return this.DeleteClauseData;
+    }
+
+    createClause(params){
+        this.CreateClauseData = this.dataService.processClauseInsert(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.CreateClauseData = data.data; 
+            }
+        })
+        return this.CreateClauseData;
     }
 
     static factory(dataService) {
