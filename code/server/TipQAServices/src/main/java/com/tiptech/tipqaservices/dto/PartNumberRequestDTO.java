@@ -15,6 +15,7 @@ public class PartNumberRequestDTO {
     private String businessUnit;
     private String poNumber;
     private long poLine;
+    private Long releaseNum;
 
     public String getSupplierNum() {
         return supplierNum;
@@ -47,5 +48,15 @@ public class PartNumberRequestDTO {
     public void setPoLine(long poLine) {
         this.poLine = poLine;
     }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+    
+    
     
 }
