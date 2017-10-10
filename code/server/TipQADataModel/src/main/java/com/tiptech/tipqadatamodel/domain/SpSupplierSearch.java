@@ -1,4 +1,4 @@
-/*
+    /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
@@ -19,6 +19,8 @@ public class SpSupplierSearch {
     private String distributionGroup;
     private String partNumber;
     private String commodity;
+    private boolean ratingExists;
+    private boolean debugMode;
 
     public SpSupplierSearch(Object[] queryResult, SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType){
         this.calcType = calcType;
@@ -79,6 +81,22 @@ public class SpSupplierSearch {
         return this.calcType.toString() + this.supplier
                 + (!StringHelper.isNullorEmpty(this.partNumber) ? this.partNumber : "")
                 + (!StringHelper.isNullorEmpty(this.commodity) ? this.commodity : "");
+    }
+
+    public boolean isRatingExists() {
+        return ratingExists;
+    }
+
+    public void setRatingExists(boolean ratingExists) {
+        this.ratingExists = ratingExists;
+    }
+
+    public boolean isDebugMode() {
+        return debugMode;
+    }
+
+    public void setDebugMode(boolean debugMode) {
+        this.debugMode = debugMode;
     }
 
 }

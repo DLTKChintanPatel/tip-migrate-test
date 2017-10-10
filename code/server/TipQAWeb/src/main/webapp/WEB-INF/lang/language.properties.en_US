@@ -972,6 +972,15 @@ DPMO_YEILD_PERCENT = DPMO Yeild %
 RANK = Rank
 SCORE = Score
 QUALITATIVE_RATING = Qualitative Rating
+DATE_DISPOSITIONED = Date Dispositioned
+LINE_NUMBER = Line Number
+LINE_QUANTITY = Line Quantity
+QUALITY_RATING = Quality Rating
+DELIVERY_RATING = Delivery Rating
+OVERALL_RATING = Overall Rating
+DIRECT_PER_MILLION_OPPORTUNITY_RATING = Direct per Million Opportunity Rating
+QUALITATIVE_ANALYSIS_RATING = Qualitative Analysis Rating
+CURRENT_MONTHLY_ACTIVITY = Current Monthly Activity
 
 #supplierRecovery
 DOCUMENT_TYPE = Document Type
