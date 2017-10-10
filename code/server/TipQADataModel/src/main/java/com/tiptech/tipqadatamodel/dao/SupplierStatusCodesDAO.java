@@ -6,7 +6,10 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
+import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -56,6 +59,67 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(statusCode); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public List<SrStatChange> getStatusBySupplier(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrStatChange.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("supplier", supplier));
+        if(manageSupplierBySiteCode && siteCode != null){
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        List<SrStatChange> list = cr.list();
+        return list;
+    }
+    
+    public Boolean createOrUpdateSupplierStatus(Object object){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(object); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public Boolean updateGHostVendorStatus(GHostVendorStatus gHostVendorStatus){
+        Transaction tx = null;
+        ZNextId zNextIdGHostVendorStatus = null;
+        if(gHostVendorStatus.getTransId()== 0){
+            zNextIdGHostVendorStatus = getNext("G_HOST_VENDOR_STATUS", gHostVendorStatus.getBusinessUnit(), "TRANS_ID");   
+            gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
+        }
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(gHostVendorStatus); 
             tx.commit(); 
             session.close(); 
             isSuccess = true;

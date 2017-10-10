@@ -35,10 +35,11 @@ import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
-import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import java.util.ArrayList;
 import java.util.List;
@@ -135,7 +136,7 @@ public class SupplierMasterController {
     }    
     
     @RequestMapping(value = "/supplierMaster/supplierProcessCapability/list", method = RequestMethod.PUT)
-    public @ResponseBody SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList(@RequestBody SupplierProcessCapabilityRequestDTO req){
+    public @ResponseBody SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList(@RequestBody BaseSupplierRequestDTO req){
         SupplierProcessCapabilityListResponseDTO response = new SupplierProcessCapabilityListResponseDTO();
         try {
             response = supplierMasterService.getSupplierProcessCapabilityList(req);
@@ -159,7 +160,7 @@ public class SupplierMasterController {
     }
     
     @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
-    public @ResponseBody ProcessCodeListDTO getProcessCodesForSr(@RequestBody SupplierProcessCapabilityRequestDTO req){
+    public @ResponseBody ProcessCodeListDTO getProcessCodesForSr(@RequestBody BaseSupplierRequestDTO req){
         ProcessCodeListDTO response = new ProcessCodeListDTO();
         try {
             response = supplierMasterService.getProcessCodes(req);
@@ -282,4 +283,39 @@ public class SupplierMasterController {
         return response;
     }
 
+    @RequestMapping(value = "/supplierMaster/supplierStatus/list", method = RequestMethod.PUT)
+    public @ResponseBody SupplierStatusListResponseDTO getSupplierStatusList(@RequestBody BaseSupplierRequestDTO req){
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        try {
+            response = supplierMasterService.getSupplierStatusList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+//    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
+//    public @ResponseBody ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req){
+//        ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
+//        try {
+//            response = supplierMasterService.updateSupplierProcessCapabilities(req);
+//        } catch (Exception e){
+//            logger.error(e.getMessage(),e);
+//            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+//        }
+//        return response;
+//    }
+//    
+//    @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
+//    public @ResponseBody ProcessCodeListDTO getProcessCodesForSr(@RequestBody BaseSupplierRequestDTO req){
+//        ProcessCodeListDTO response = new ProcessCodeListDTO();
+//        try {
+//            response = supplierMasterService.getProcessCodes(req);
+//        } catch (Exception e){
+//            logger.error(e.getMessage(),e);
+//            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+//        }
+//        return response;
+//    }
 }

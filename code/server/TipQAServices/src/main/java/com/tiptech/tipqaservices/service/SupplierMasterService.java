@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.sun.org.apache.bcel.internal.generic.AALOAD;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -28,12 +27,15 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
+import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
@@ -62,10 +64,12 @@ import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
-import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityRequestDTO;
+import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -128,6 +132,9 @@ public class SupplierMasterService {
     
     @Autowired
     BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
+    SupplierStatusCodesDAO supplierStatusCodesDao;
     
     
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
@@ -400,7 +407,7 @@ public class SupplierMasterService {
         return response;
     }
     
-    public SupplierProcessCapabilityListResponseDTO getSupplierProcessCapabilityList(SupplierProcessCapabilityRequestDTO req){
+    public SupplierProcessCapabilityListResponseDTO getSupplierProcessCapabilityList(BaseSupplierRequestDTO req){
         SupplierProcessCapabilityListResponseDTO response = new SupplierProcessCapabilityListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<ProcessCapabilityDTO> capabilities = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);
@@ -489,7 +496,7 @@ public class SupplierMasterService {
         supplierProcessCapabilityDAO.updateGHostVendorProcess(gHostVendorProcess);
     }
             
-    public ProcessCodeListDTO getProcessCodes(SupplierProcessCapabilityRequestDTO request){
+    public ProcessCodeListDTO getProcessCodes(BaseSupplierRequestDTO request){
         ProcessCodeListDTO response = new ProcessCodeListDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
@@ -573,5 +580,39 @@ public class SupplierMasterService {
         }
         response.setSiteCodeList(siteCodes);
         return response;
+    }
+    
+    public SupplierStatusListResponseDTO getSupplierStatusList(BaseSupplierRequestDTO req){
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        List<SrStatChange> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), req.isManageSupplierBySiteCode());
+        response.setSupplierStatusList(status); 
+        return response;
+    }
+    
+    public SupplierStatusListResponseDTO updateSupplierStatus(SupplierStatusUpdateRequestDTO req) throws Exception{
+        //Insert SR_STAT_CHANGE
+        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(req.getSupplierStatus());
+        //Update G_VENDOR
+        //To do
+        //Insert G_HOST_VENDOR_STATUS
+        
+        
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        return response;
+    }
+    
+    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusUpdateRequestDTO req) throws SQLException{                
+//        GHostVendorStatus gHostVendorStatus = supplierProcessCapabilityDAO.getGHostVendorProcess(srPCodes.getSupplierNumber(), srPCodes.getProcessCode(), srPCodes.getBusinessUnit());
+//        if(gHostVendorStatus == null){
+//            gHostVendorStatus = new GHostVendorStatus();
+//            gHostVendorStatus.setVNumber(srPCodes.getSupplierNumber());
+//        }
+        GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
+        BeanUtils.copyProperties(srPCodes, gHostVendorProcess);
+        gHostVendorStatus.setLoginId(request.getLoginId());
+        gHostVendorStatus.setProcessDesc(srPCodes.getProcessDescription());
+        gHostVendorStatus.setAddDate(dateUtils.getCurrentDBDate());
+        gHostVendorStatus.setTranstat("R");
+        supplierStatusCodesDao.updateGHostVendorStatus(gHostVendorStatus);
     }
 }
