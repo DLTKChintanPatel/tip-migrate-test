@@ -296,11 +296,11 @@ class SmCurrentRatingController extends SupplierMasterController {
     loadCurrentRatings() {
         let params = {
             loginId : this.userData.loginId,
-            supplier : this.suppliermasterSelectedRow.supplier,
+            supplierNumber : this.suppliermasterSelectedRow.supplier,
             siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
             businessUnit : this.userData.businessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
-            manageBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
+            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
         }
         this.currentRating = {};
         this.smCurrentRatingService.getCurrentRating(params)
