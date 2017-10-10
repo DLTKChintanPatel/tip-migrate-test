@@ -10,19 +10,24 @@ class SupplierMasterDomain {
          this.smPwadmin = {};
          this.supplierList = [];
          this.query = {};
-         
+         this.siteCodes = null;
+         this.currentSiteCode = null;
+         this.smRatingHistory = {};
     }
+
     setSupplierList(supplierList) {
         this.supplierList = supplierList;
-    } 
+    }
 
     getSupplierList(){
         return this.supplierList;
     }
+
     clear() {
         AP.set(this, {});
         this.setSMList({});
         this.setDomainData({});
+        this.setSmRatingHistory({});
     }
 
     dumpToLog(){
@@ -31,7 +36,7 @@ class SupplierMasterDomain {
 
     setSmPwadmin(smPwadmin) {
         this.smPwadmin = smPwadmin;
-    } 
+    }
 
     getSmPwadmin(){
         return this.smPwadmin;
@@ -39,7 +44,7 @@ class SupplierMasterDomain {
 
     setSMList(smList) {
         this.smResults = smList;
-    } 
+    }
 
     getSMList(){
         return this.smResults;
@@ -61,6 +66,8 @@ class SupplierMasterDomain {
         if(!this.smRecords){
             this.smRecords = {};
         }
+        this.siteCodes = null;
+        this.currentSiteCode = null;
         this.smRecords.smResults = smRecord;
     }
 
@@ -70,11 +77,36 @@ class SupplierMasterDomain {
 
     setQuery(query) {
         this.query = query;
-    } 
+    }
 
     getQuery(){
         return this.query;
     }
+
+    getSiteCodeList(){
+        return this.siteCodes;
+    }
+
+    setSiteCodeList(siteCodes){
+        this.siteCodes = siteCodes;
+    }
+
+    getCurrentSiteCode(){
+        return this.currentSiteCode;
+    }
+
+    setCurrentSiteCode(currentSiteCode){
+        this.currentSiteCode = currentSiteCode;
+    }
+
+    setSmRatingHistory(data) {
+        this.smRatingHistory = data;
+    }
+
+    getSmRatingHistory() {
+        return this.smRatingHistory;
+    }
+
     static factory () {
         return new SupplierMasterDomain();
     }

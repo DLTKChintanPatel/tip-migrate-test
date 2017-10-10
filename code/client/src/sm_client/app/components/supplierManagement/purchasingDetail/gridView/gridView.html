@@ -21,8 +21,8 @@
             <div class="modal-body">
                 <div class="col-sm-6">
                     <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
-                    <!-- TODO: Add autocomplete text box.  The autocomplete results display behind the modal window -->
-                    <!-- <input type="text" class="form-control input-sm" id="routeCode" style="z-index:9999;" ng-model="vm.routeCode"> -->
+                    <!-- TODO: Add autocomplete text box.  The autocomplete results do not display very well in the modal window -->
+                    <!-- <input type="text" class="form-control input-sm ui-autocomplete" id="routeCode" ng-model="vm.routeCode">   -->
                     <select type="text" class="form-control input-sm" id="routeCode" ng-model="vm.routeCode" ng-options="routeCode for routeCode in vm.routeCodeList"></select>
                 </div>
                 <div class="col-sm-12">

@@ -2,21 +2,38 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import processMonthlyResultsComponent from './processMonthlyResults.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import processMonthlyResultsComponent from './processMonthlyResults.component';
+import porcessMonthlyResultsService from './processMonthlyResults.svc'
+import processMonthlyResultsDomain from './processMonthlyResults.domain';
 import receivingDelivery from './receivingDelivery/receivingDelivery';
 import receivingQuality from './receivingQuality/receivingQuality'
-import processMonthlyResultsDomain from './processMonthlyResults.domain';
+import poDelivery from './poDelivery/poDelivery'
+import pmrCorrectiveAction from './pmrCorrectiveAction/pmrCorrectiveAction'
+import pmrNonconformance from './pmrNonconformance/pmrNonconformance'
+import qualitative from './qualitative/qualitative'
+import oneMonth from './oneMonth/oneMonth'
+import threeMonth from './threeMonth/threeMonth'
+import sixMonth from './sixMonth/sixMonth'
+import twelveMonth from './twelveMonth/twelveMonth'
 import 'angular-ui-sortable';
 
 let processMonthlyResults = angular.module('app.processmonthlyresults', [
     'ui.router',
     'ui.bootstrap',
      receivingDelivery.name,
-     receivingQuality.name
+     receivingQuality.name,
+     poDelivery.name,
+     pmrCorrectiveAction.name,
+     pmrNonconformance.name,
+     qualitative.name,
+     oneMonth.name,
+     threeMonth.name,
+     sixMonth.name,
+     twelveMonth.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -29,5 +46,6 @@ let processMonthlyResults = angular.module('app.processmonthlyresults', [
             });
     })
 .directive('processmonthlyresults', processMonthlyResultsComponent)
-.factory('processmonthlyresultsdomain', processMonthlyResultsDomain.factory);
+.factory('processmonthlyresultsdomain', processMonthlyResultsDomain.factory)
+.factory('processmonthlyresultsservice', porcessMonthlyResultsService.factory);
 export default processMonthlyResults;

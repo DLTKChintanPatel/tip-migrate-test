@@ -53,6 +53,10 @@ class ncTaskPlanService {
         return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
     }
 
+    validateAssignToDataForNc(request){
+        return this.dataService.validateAssignToDataForNc(request).then(result => result.data);
+    }
+
     isTaskCompleteEditable(taskPlanType, request) {
         if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') ){//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {

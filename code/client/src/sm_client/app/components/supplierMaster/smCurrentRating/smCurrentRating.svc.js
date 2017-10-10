@@ -6,14 +6,10 @@ class smCurrentRatingService {
         this.dataService = dataService;
     }
 
-    saveSmCurrentRating(smIdntificationData) {
-        return this.dataService.saveSmCurrentRating(smIdntificationData).then(result => result.data);
+    getCurrentRating(params) {
+        return this.dataService.getCurrentRating(params).then(result => result.data);
     }
-
-    validatePO(params) {
-        return this.dataService.validatePO(params).then(result => result.data);
-    }
-
+    
     static factory(dataService) {
         return new smCurrentRatingService(dataService);
     }

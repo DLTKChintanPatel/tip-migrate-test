@@ -2,87 +2,151 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
-class ProcessMonthlyResultsController extends ComponentController{
-    constructor(name, dataService, processmonthlyresultsdomain, $state, $stateParams, $q, $scope){
+class ProcessMonthlyResultsController extends ComponentController {
+    constructor(name, dataService, processmonthlyresultsdomain, processmonthlyresultsservice, $state, $stateParams, $q, $scope) {
         super(name, dataService, $state, $q, $scope);
-        this.domain = processmonthlyresultsdomain;        
-        this.dataService = dataService; 
+        this.domain = processmonthlyresultsdomain;
+        this.dataService = dataService;
+        this.processmonthlyresultsservice = processmonthlyresultsservice;
         //TODO : The ratingBySupplier, ratingByPartNumber, and ratingByCommodity fields
         //should be set based on a radio group selection.  IN the legacy product this
         //radio group comes up as a separate screen when the Process Monthly Results
         //menu item is selected.  I brought up the possibility to design of having
         //the radio group added to the header section of processMonthlyResults.
         //As of 8/24/2017, a decision has not been made.
-        this.ratingBySupplier = false;
+        this.resultType = 'bySupplier';
+        this.warningMessage = "";
+
+        this.ratingBySupplier = true;
         this.ratingByPartNumber = false;
-        this.ratingByCommodity = true;
+        this.ratingByCommodity = false;
         this.supplier = "";
+        this.supplierDescription = "";
         this.siteCode = "";
         this.partNumber = "";
         this.commodityCode = "";
         this.distributionGroup = "";
         var currDate = new Date();
-        this.ratingMonth = currDate.getMonth() + 1;  
-        this.ratingYear = currDate.getFullYear();
-        this.fromDate = "";
-        this.toDate = ""; 
+        this.ratingMonth = (currDate.getMonth() == 0) ? 12 : currDate.getMonth();
+        this.ratingYear = (currDate.getMonth() == 0) ? currDate.getFullYear() - 1 : currDate.getFullYear();
+        this.fromDate = null;
+        this.toDate = null;
+        this.fromDateFormat = "";
+        this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();        
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        this.userData = this.dataService.getUser().getUserData();
+        $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
-        });          
-                          
+        });
+
+        this.setToFromDates();
     }
 
-    clickCalculate(){
-        if(this.validateRequestData()){
+    dateChange() {
+        //TODO do some future data validation
+        if (this.validateRequestData()) {
+            this.setToFromDates();
+        }
+    }
+    setToFromDates() {
+        this.fromDate = new Date(this.ratingYear, this.ratingMonth, 1);
+        this.toDate = new Date((new Date(this.ratingYear, this.ratingMonth, 1)) - 1);
+        this.fromDateFormat = this.ratingMonth + '/01/' + this.ratingYear;
+        this.toDateFormat = this.ratingMonth + '/' + this.toDate.getDate() + '/' + this.ratingYear;
+    }
+    findSupplier() {
+        //TODO will need the 'then' clause when service it created.
+        this.supplierDescription = this.processmonthlyresultsservice.getSupplierDescription(this.supplier)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message == 'Invalid Supplier') {
+                    this.supplierDescription = data.message;                    
+                } else {
+                    this.supplierDescription = data.supplierName;
+                }
+            });
+    }
+
+    clickCalculate() {
+        if (this.validateRequestData()) {
             this.fromDate = this.ratingMonth.toString() + "/1/" + this.ratingYear.toString();
             let tmpMonth = this.ratingMonth + 1;
             let tmpYear = this.ratingYear + 1;
             this.toDate = tmpMonth.toString() + "/1/" + tmpYear.toString();
             let userData = this.dataService.getUser().getUserData();
             let params = {
-                businessUnit:  userData.businessUnit,
-                ratingBySupplier: this.ratingBySupplier,
-                ratingByPartNumber: this.ratingByPartNumber,
-                ratingByCommodityCode: this.ratingByCommodity,
+                businessUnit: userData.businessUnit,
+                ratingBySupplier: this.resultType == "bySupplier",
+                ratingByPartNumber: this.resultType == "byPartNumber",
+                ratingByCommodityCode: this.resultType == "byCommodityCode",
                 supplier: this.supplier,
                 siteCode: this.siteCode,
                 partNumber: this.partNumber,
                 commodityCode: this.commodityCode,
                 printGroup: this.distributionGroup,
-                ratingMonth: this.ratingMonth, 
+                ratingMonth: this.ratingMonth,
                 ratingYear: this.ratingYear,
                 fromDate: this.fromDate,
                 toDate: this.toDate,
                 processType: "UI",
-                debugMode:  false//boolean
-            } 
-            this.dataService.getProcessMonthlyResultsData(params)
-            .then(data => {
-                $log.info('Received: ', data.data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
-                }
-                this.receivingDeliveryGridData = data.data.riDeliveries;             
-                $log.info('RESULTS - Receiving Delivery Grid Data: ', this.receivingDeliveryGridData);
-                this.receivingDeliveryRateData = data.data.spRatingResult.riDelivery;
-                $log.info('RESULTS - Receiving Delivery Rate Data: ', this.receivingDeliveryRateData);
-            });
+                debugMode: false//boolean
+            }
+            this.processmonthlyresultsservice.getProcessMonthlyResultsData(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.domain.receivingDeliveryGridData = data.riDeliveries;
+                        this.domain.riDelivery = data.spRatingResult.riDelivery
+                        this.domain.riDelivery.activeAbbr = data.spRatingResult.riDelivery.activity[0];
+                        this.domain.receivingQualityData = data.riQualities;
+                        this.domain.riQuality = data.spRatingResult.riQuality;
+                        this.domain.riQuality.activeAbbr = data.spRatingResult.riQuality.activity[0];
+                        this.domain.poDeliveriesData = data.poDeliveries;
+                        this.domain.poDelivery = data.spRatingResult.poDelivery;
+                        this.domain.poDelivery.activeAbbr = data.spRatingResult.poDelivery.activity[0];
+                        //Ontime pieces are all delivered pieces not early or late.
+                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyTotal - 
+                                        (data.spRatingResult.poDelivery.deliveryPieces.qtyEarly + data.spRatingResult.poDelivery.deliveryPieces.qtyLate);
+                        this.domain.caTransactionsData = data.caTransactions;
+                        this.domain.caRate = data.spRatingResult.caRate;
+                        this.domain.ncLineRecordsData = data.ncLineRecords;
+                        this.domain.ncRate = data.spRatingResult.ncRate;
+                        this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity = 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
+                        this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
+                        this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
+                        this.domain.settings = data.spRatingResult.spSettings;
+
+                        this.domain.month1Matrix = data.spRatingResult.blendMonth1Matrix;
+                        this.domain.month1Matrix.summary = data.spRatingResult.blendMonth1Summary;
+                        this.domain.month3Matrix = data.spRatingResult.blendMonth3Matrix;
+                        this.domain.month3Matrix.summary = data.spRatingResult.blendMonth3Summary;
+                        this.domain.month6Matrix = data.spRatingResult.blendMonth6Matrix;
+                        this.domain.month6Matrix.summary = data.spRatingResult.blendMonth6Summary;
+                        this.domain.month12Matrix = data.spRatingResult.blendMonth12Matrix;
+                        this.domain.month12Matrix.summary = data.spRatingResult.blendMonth12Summary;
+                        
+                    }
+
+                });
         }
     }
 
-    validateRequestData(){
+    validateRequestData() {
         let isValid = true;
-        if (!this.yearValidation()){
+        if (!this.yearValidation()) {
             isValid = isValid ? false : isValid;
             angular.element('#warningMess').modal('show');
         } else {
-            if (!this.monthValidation()){
+            if (!this.monthValidation()) {
                 isValid = isValid ? false : isValid;
                 angular.element('#warningMess').modal('show');
             }
-        } 
+        }
         if (isValid && this.ratingBySupplier) {
             if (!this.ratingBySupplierValidation()) {
                 isValid = isValid ? false : isValid;
@@ -101,49 +165,49 @@ class ProcessMonthlyResultsController extends ComponentController{
                 angular.element('#warningMess').modal('show');
             }
         }
-                
+
         return isValid;
     }
 
-    yearValidation(){
+    yearValidation() {
         let isValid = true;
-        if (this.ratingYear == null){
+        if (this.ratingYear == null) {
             isValid = isValid ? false : isValid;
-            this.warningMessage = "Please enter a valid year.";              
+            this.warningMessage = "Please enter a valid year.";
         } else {
             if (this.ratingYear.toString().length < 4) {
                 isValid = isValid ? false : isValid;
                 this.warningMessage = "Please enter a 4 digit year.";
             } else {
                 var currDate = new Date();
-                if(this.ratingYear > currDate.getFullYear()){
+                if (this.ratingYear > currDate.getFullYear()) {
                     isValid = isValid ? false : isValid;
                     this.warningMessage = "The year cannot be greater than the current year.";
                 }
             }
         }
-        return isValid;        
+        return isValid;
     }
 
-    monthValidation(){
+    monthValidation() {
         let isValid = true;
-        if (this.ratingMonth == null){
+        if (this.ratingMonth == null) {
             isValid = isValid ? false : isValid;
-            this.warningMessage = "Please enter a valid month.";              
+            this.warningMessage = "Please enter a valid month.";
         } else {
             var currDate = new Date();
-            if(this.ratingYear == currDate.getFullYear() && this.ratingMonth > (currDate.getMonth() + 1)){
+            if (this.ratingYear == currDate.getFullYear() && this.ratingMonth > (currDate.getMonth() + 1)) {
                 isValid = isValid ? false : isValid;
                 this.warningMessage = "The month and year combination cannot be greater than the current month and year.";
             }
         }
-        
-        return isValid;        
+
+        return isValid;
     }
 
-    ratingBySupplierValidation(){
+    ratingBySupplierValidation() {
         let isValid = true;
-        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0){
+        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0) {
             isValid = isValid ? false : isValid;
             this.warningMessage = "Please enter Supplier or Distribution Group.";
         }
@@ -151,9 +215,9 @@ class ProcessMonthlyResultsController extends ComponentController{
         return isValid;
     }
 
-    ratingByPartNumberValidation(){
+    ratingByPartNumberValidation() {
         let isValid = true;
-        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.partNumber.length > 0){
+        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.partNumber.length > 0) {
             isValid = isValid ? false : isValid;
             this.warningMessage = "Please enter Supplier, Distribution Group, or Part Number.";
         }
@@ -161,16 +225,16 @@ class ProcessMonthlyResultsController extends ComponentController{
         return isValid;
     }
 
-    ratingByCommodityValidation(){
+    ratingByCommodityValidation() {
         let isValid = true;
-        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.commodityCode.length > 0){
+        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.commodityCode.length > 0) {
             isValid = isValid ? false : isValid;
             this.warningMessage = "Please enter Supplier, Distribution Group, or Commodity Code.";
         }
 
         return isValid;
     }
-    
+
     navigateToReceivingDelivery(params) {
         this.$state.go('app.processmonthlyresults.receivingdelivery', params);
     }
