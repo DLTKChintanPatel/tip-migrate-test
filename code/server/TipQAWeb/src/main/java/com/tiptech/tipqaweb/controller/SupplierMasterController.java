@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import java.util.ArrayList;
 import java.util.List;
@@ -300,6 +301,18 @@ public class SupplierMasterController {
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
         try {
             response = supplierMasterService.getSupplierStatusList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/supplierMaster/supplierStatus/update", method = RequestMethod.PUT)
+    public @ResponseBody SupplierStatusListResponseDTO updateSupplierStatus(@RequestBody SupplierStatusUpdateRequestDTO req){
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        try {
+            response = supplierMasterService.updateSupplierStatus(req);
         } catch (Exception e){
             logger.error(e.getMessage(),e);
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());

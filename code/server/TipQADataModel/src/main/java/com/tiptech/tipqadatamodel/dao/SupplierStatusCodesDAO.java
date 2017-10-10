@@ -10,8 +10,13 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -73,26 +78,73 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public List<SrStatChange> getStatusBySupplier(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrStatChange.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("supplier", supplier));
+    public List<SupplierStatusDTO> getStatusBySupplier(String supplier, String siteCode, String businessUnit, List<String> businessUnits, boolean manageSupplierBySiteCode){
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(SrStatChange.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("supplier", supplier));
+//        if(manageSupplierBySiteCode && siteCode != null){
+//            cr.add(Restrictions.eq("siteCode", siteCode));
+//        }
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT SC.V_NUMBER, ");
+        sql.append(" SC.C_DATETIME, ");
+        sql.append(" SC.LOGINID, ");
+        sql.append(" SC.NEW_STATUS, ");
+        sql.append(" SC.C_REASON, ");
+        sql.append(" SC.BUSINESS_UNIT, ");
+        sql.append(" SC.SUPPLIER_STATUS, ");
+        sql.append(" SC.SITE_CODE, ");
+        sql.append(" VS.STATUS_DESC ");
+        sql.append(" FROM SR_STAT_CHANGE SC ");
+        sql.append(" LEFT JOIN SR_VALID_STATUS VS ON ");
+        sql.append(" VS.SUPPLIER_STATUS = SC.SUPPLIER_STATUS AND ");
+        sql.append(" VS.BUSINESS_UNIT IN :BUSINESS_UNIT_LIST WHERE ");
+        sql.append(" SC.BUSINESS_UNIT = :BUSINESS_UNIT AND ");
+        sql.append(" SC.V_NUMBER = :SUPPLIER ");
         if(manageSupplierBySiteCode && siteCode != null){
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            sql.append("AND SC.SITE_CODE = :SITE_CODE ");
         }
-        List<SrStatChange> list = cr.list();
-        return list;
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
+        query.setParameter("SUPPLIER", supplier);
+        if (manageSupplierBySiteCode && siteCode != null) {
+            query.setParameter("SITE_CODE", siteCode);
+        }  
+        List<Object[]> queryList = query.list();
+        
+        List<SupplierStatusDTO> response = new ArrayList<>();
+        
+        for(Object[] queryResult : queryList){
+            if(queryResult != null){
+                SupplierStatusDTO supplierStatus = new SupplierStatusDTO();
+                supplierStatus.setVNumber((String)queryResult[0]);
+                supplierStatus.setCDatetime((Date)queryResult[1]);
+                supplierStatus.setLoginid((String)queryResult[2]);
+                supplierStatus.setNewStatus((String)queryResult[3]);
+                supplierStatus.setCReason((String)queryResult[4]);
+                supplierStatus.setBusinessUnit((String)queryResult[5]);
+                supplierStatus.setSupplierStatus((String)queryResult[6]);
+                supplierStatus.setSiteCode((String)queryResult[7]);
+                supplierStatus.setStatusDescription((String)queryResult[8]);
+                response.add(supplierStatus);
+            }
+        }
+        return response;
     }
     
-    public Boolean createOrUpdateSupplierStatus(Object object){
+    public Boolean createOrUpdateSupplierStatus(SrStatChange srStatChange){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.saveOrUpdate(object); 
+            session.saveOrUpdate(srStatChange); 
             tx.commit(); 
             session.close(); 
             isSuccess = true;
