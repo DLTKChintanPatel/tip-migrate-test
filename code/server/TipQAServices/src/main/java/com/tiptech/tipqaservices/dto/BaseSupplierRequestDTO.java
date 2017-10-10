@@ -7,12 +7,14 @@
 package com.tiptech.tipqaservices.dto;
 
 
-public class SupplierProcessCapabilityRequestDTO {
+public class BaseSupplierRequestDTO {
     
     private String loginId;
     private String businessUnit;
     private String supplierNumber;
     private String siteCode;
+    private boolean manageSupplierBySiteCode;
+    private String defaultBusinessUnitSiteCode;
 
     public String getLoginId() {
         return loginId;
@@ -46,4 +48,19 @@ public class SupplierProcessCapabilityRequestDTO {
         this.siteCode = siteCode;
     }
 
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
+    }
+
+    public String getDefaultBusinessUnitSiteCode() {
+        return defaultBusinessUnitSiteCode;
+    }
+
+    public void setDefaultBusinessUnitSiteCode(String defaultBusinessUnitSiteCode) {
+        this.defaultBusinessUnitSiteCode = defaultBusinessUnitSiteCode;
+    }
 }
