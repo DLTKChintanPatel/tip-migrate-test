@@ -19,6 +19,7 @@ class ncClosureController extends NonconformanceController {
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
+        this.loginIdContainer = 'loginIdContainer';
         this.serialAssignGridData = [];
         this.scope = {};
         this.location =  $location;
@@ -403,7 +404,50 @@ class ncClosureController extends NonconformanceController {
     }
 
     processToNextNcStatus(){
-        $log.info('processToNextNcStatus');
+        if(this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase()){
+            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
+            processToNextStatus();
+        }
+        else{
+            this.loginIdGridConfig = this.getLoginIdGridConfig();
+            this.loginIdGridData = [];
+            let params ={
+                    businessUnit: this.userData.businessUnit,
+                    approvalGroup: this.ncType.dfltApprGrpWcl
+                }
+            this.ncClosureService.getApprovalData(params).
+                then(data => {
+                    if(data.message){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.loginIdGridData = data.loginIdList;
+                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            angular.element('#loginIdModal').modal('show');
+                        }
+                        else{
+                            this.ncRecord.ncWhoResp = data.approvalGroup
+                            this.processToNextStatus();
+                        }
+                    }
+                })
+        }
+    }
+
+    loginIdModalClickOk(){
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        angular.element('#loginIdModal').modal('hide');
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickCancel(){
+        this.assignToTemp = null;
+        angular.element('#loginIdModal').modal('hide');
+    }
+
+    processToNextStatus(){
+        $log.info('processToNextStatus');
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
@@ -412,7 +456,7 @@ class ncClosureController extends NonconformanceController {
         this.ncClosureService.processToNextNcStatus(params)
             .then(data =>{
                 if(data.message){
-                    if(data.message == "TASKPLAN_INCOMPLETE_WARN" || data.message == "NO_TASKPLAN_ASSOCIATED"){
+                    if(data.message == "TASKPLAN_INCOMPLETE_WARN" || data.message == "NO_TASKPLAN_ASSOCIATED" || data.message == "CLOSE_CA"){
                         this.warningMessage = this.vari[0][data.message]
                     }else{
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -987,6 +1031,8 @@ class ncClosureController extends NonconformanceController {
     getSerialAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncClosureService.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
@@ -1015,6 +1061,8 @@ class ncClosureController extends NonconformanceController {
     getTraceGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncClosureService.getTraceGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
         }
         gridConfig['scrolling'] = { 
@@ -1048,6 +1096,8 @@ class ncClosureController extends NonconformanceController {
     getAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncClosureService.getAssignGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {
         }
         gridConfig['scrolling'] = { 
@@ -1234,13 +1284,13 @@ class ncClosureController extends NonconformanceController {
     showStandardClosure() {
         this.standardClosureGridConfig = this.getStandardClosureGridConfig();
         this.standardClosureModalValue = '';
-        this.dataService.getStandardClosureData()
+        this.ncClosureService.getStandardClosureData()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }else{
-                    this.standardClosureGridData = data.data.gStandardClosure;
+                    this.standardClosureGridData = data.gStandardClosure;
                     
                     // this.domain.setCAList(this.caListGridData);
                 }
@@ -1316,6 +1366,40 @@ class ncClosureController extends NonconformanceController {
                     this.ncLineItem.isAttachmentRevised = 'T';
                 });
         }
+    }
+
+    getLoginIdGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncClosureService.getLoginIdGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(this.loginIdContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.setData(e.component.getSelectedRowsData(0)[0]);
+            }
+        }
+        gridConfig['paging'] = { 
+            pageSize: 10 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
+            this.setData(e.data)
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);         
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    setData(data){
+        this.assignToTemp = data.loginid;
     }
 
 

@@ -19,6 +19,7 @@ class ncDispositionController extends NonconformanceController {
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
+        this.loginIdContainer = 'loginIdContainer';
         this.serialAssignGridData = [];
         this.scope = {};
         this.location =  $location;
@@ -598,6 +599,49 @@ class ncDispositionController extends NonconformanceController {
     }
 
     processToNextNcStatus(){
+        if(this.ncType.dfltApprGrpWd && this.ncType.dfltApprGrpWd === this.ncType.dfltApprGrpWd.toLowerCase()){
+            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWd;
+            processToNextStatus();
+        }else{
+            this.loginIdGridConfig = this.getLoginIdGridConfig();
+            this.loginIdGridData = [];
+            let params ={
+                businessUnit: this.userData.businessUnit,
+                approvalGroup: this.ncType.dfltApprGrpWd
+            }
+            this.ncDispositionService.getApprovalData(params).
+                then(data => {
+                    if(data.message){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.loginIdGridData = data.loginIdList;
+                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            angular.element('#loginIdModal').modal('show');
+                        }
+                        else{
+                            this.ncRecord.ncWhoResp = data.approvalGroup
+                            this.processToNextStatus();
+                        }
+                    }
+                })
+            }
+        }
+    
+
+    loginIdModalClickOk(){
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        angular.element('#loginIdModal').modal('hide');
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickCancel(){
+        this.assignToTemp = null;
+        angular.element('#loginIdModal').modal('hide');
+    }
+
+    processToNextStatus(){
         $log.info('processToNextNcStatus');
         let params = {
             ncsn: this.ncRecord.ncsn,
@@ -1451,6 +1495,40 @@ class ncDispositionController extends NonconformanceController {
                     
                 });
         }
+    }
+
+    getLoginIdGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncDispositionService.getLoginIdGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(this.loginIdContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.setData(e.component.getSelectedRowsData(0)[0]);
+            }
+        }
+        gridConfig['paging'] = { 
+            pageSize: 10 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
+            this.setData(e.data)
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);         
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    setData(data){
+        this.assignToTemp = data.loginid;
     }
 
 

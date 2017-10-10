@@ -1342,6 +1342,10 @@ class DataService {
         return this.doPut('nc/validateAssignTo', params);
     }
 
+    getApprovalData(params){
+        return this.doPut('nc/getLoginidListForApprovalGroup', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('si/list', params);

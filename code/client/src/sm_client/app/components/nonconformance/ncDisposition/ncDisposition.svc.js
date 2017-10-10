@@ -50,6 +50,10 @@ class ncDispositionService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
+    getApprovalData(request){
+        return this.dataService.getApprovalData(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {            
@@ -229,6 +233,38 @@ class ncDispositionService {
                 alignment: 'center',
                 dataField: 'standardDispMtsn',
                 visible: false
+            }
+
+        ];
+        return columns;
+    }
+
+    getLoginIdGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'approvalGroup',
+                caption: lang.APPROVAL_GROUP
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_MODIFIED
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.WHO_MODIFIED
             }
 
         ];
