@@ -4,9 +4,9 @@
 import angular from 'angular';
 import 'angular-mocks';
 import smPartStatus from './smPartStatus';
-import SmListController from './smPartStatus.controller';
+import SmPartStatusController from './smPartStatus.controller';
 import smPartStatusComponent from './smPartStatus.component';
-import SmListTemplate from './smPartStatus.html!text';
+import SmPartStatusTemplate from './smPartStatus.html!text';
 
 describe('smPartStatus', ()=>{
 	let $rootScope,
@@ -42,17 +42,17 @@ describe('smPartStatus', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(SmListTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(SmPartStatusTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = SmListComponent();
+			let component = SmPartStatusComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(SmListTemplate);
+				expect(component.template).to.equal(SmPartStatusTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('smPartStatus', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(SmListController);
+				expect(component.controller).to.equal(SmPartStatusController);
 			});
 	});
 });

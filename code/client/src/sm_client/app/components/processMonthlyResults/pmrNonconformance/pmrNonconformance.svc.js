@@ -32,128 +32,110 @@ class PmrNonconformanceService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'receiverNum',
-                caption: lang.RECEIVER_NUMBER
+                dataField: 'typeSrClass',
+                caption: lang.RATING_TYPE
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
+                dataField: 'ncNumber',
+                caption: lang.NC_NUMBER
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.PO_LINE_NUMBER
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'status',
+                dataField: 'ncStatus',
                 caption: lang.STATUS
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'dateRec',
-                caption: lang.DATE_RECEIVED
+                dataField: 'ncPn',
+                caption: lang.PART_NUMBER
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'dueDate',
-                caption: lang.DATE_MRP_NEEDED
+                dataField: 'lotsRated',
+                caption: lang.LOTS_RATED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'scheduleDate',
-                caption: lang.DATE_SCHEDULED
+                dataField: 'piecesRated',
+                caption: lang.PIECES_RATED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'dateOrgPromised',
-                caption: lang.DATE_ORIGINALLY_PROMISED
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY_NONCONFORMING
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'dateCompleted',
-                caption: lang.DATE_COMPLETED
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'ratingFactor',
-                caption: lang.RATING_FACTOR
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'daysEarly',
-                caption: lang.DAYS_EARLY
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'daysLate',
-                caption: lang.DAYS_LATE
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'qtyEarly',
-                caption: lang.QUANTITY_EARLY
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'qtyLate',
-                caption: lang.QUANTITY_LATE
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'srLotQty',
+                dataField: 'ncLotQty',
                 caption: lang.LOT_QUANTITY
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'lotsEarly',
-                caption: lang.LOTS_EARLY
+                dataField: 'ncDateDisp',
+                caption: lang.DATE_DISPOSITIONED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'lotsLate',
-                caption: lang.LOTS_LATE
+                dataField: 'ncDateCLS',
+                caption: lang.NC_DATE_CLOSED
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                dataField: 'ncDateAppr',
+                caption: lang.DATE_APPROVED
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'ncType',
+                caption: lang.TYPE
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'ncTypeRev',
+                caption: lang.TYPE_REV
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.LETTER
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'lineNumber',
+                caption: lang.LINE_NUMBER
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'causeCode',
+                caption: lang.CAUSE_CODE
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'disposition',
+                caption: lang.DISPOSITION
+            }, {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'lineQty',
+                caption: lang.LINE_QUANTITY
             }
         ];
         return columns;
