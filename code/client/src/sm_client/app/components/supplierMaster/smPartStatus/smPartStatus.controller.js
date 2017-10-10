@@ -3,8 +3,10 @@ import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 
-class SmListController extends SupplierMasterController {
+class SmPartStatusController extends SupplierMasterController {
     constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
         super('smPartStatus', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
         
@@ -12,121 +14,272 @@ class SmListController extends SupplierMasterController {
         this.fromState = $stateParams.fromState;
         this.smPartStatusService = smPartStatusService;
         this.smPartStatusGridContainer = 'smPartStatusGridContainer';
-        this.smTypeListGridContainer = 'smTypeListGridContainer';
-        this.smPartStatusGridConfig = this.getListGridConfig();
-        this.smPartStatusgridCanEdit = this.gridCanEdit;
+        this.loadEffectiveDateFlags().then(data => { 
+            this.smPartStatusGridConfig = this.getListGridConfig();
+        });
+        
+        this.userData = this.dataService.getUser().getUserData();
+        this.scope = {};
+        this.smLineItem = {};
+        this.currentIndex = 0;
+        this.smDomainData =  {};
+        this.smDomainData.smLine =  {};
+        this.gridCanEdit = true;
+    
+        this.checkPrerequisites();
 
-        if(this.domain.getSMList().length > 0){
-            this.smPartStatusGridData = this.domain.getSMList();
-        }else{
-            this.loadSMListGrid();
-        }
+        this.loadSupplierStatusList();
+        this.loadHostOrganizationList();
+        
+        this.loadSMPartStatusGrid();
+            
+        this.smDomainData.smLine =  this.smPartStatusGridData;
 }
     
   getListGridConfig(){
+    let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0]);
-        gridConfig['editing'] =  {
-            mode: 'row'
-        }
+        gridConfig['selection'] =  { mode: 'multiple'};
+        //gridConfig['editing'] =  { mode: 'cell'};
+        gridConfig['editing'] =  { mode: 'row', editEnabled: true};
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': false, 
-            'editing.allowAdding': false, 
+            'editing.allowUpdating': 'vm.gridcanedit',  
+            'editing.allowDeleting': 'vm.gridcanedit', 
+            'editing.allowAdding': 'vm.gridcanedit'
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.smPartStatusGridContainer);
+            this.gridInstance = e.component;
+            e.component.selectRowsByIndexes(0);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
                 this.smRowData = e.component.getSelectedRowsData(0)[0];
                 if(this.smRowData){
-                    let defer = this.getSM(this.smRowData);
-                    defer.then(data => {
-                        if (!data.message) {
-                            this.domain.setDomainData(data);
-                            let rowData = data.smResults;
-                            super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-
-                        }
-                    });
-                }
-            }         
+                    let rowData = this.smRowData;
+                    super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
+                } 
+            }        
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);           
+            if(e.selectedRowsData.length){
+                this.currentIndex = this.smPartStatusGridData.indexOf(e.selectedRowsData[0]);
+                //this.currentIndex = this.smDomainData.smLine.indexOf(e.selectedRowsData[0]);
+            }       
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let defer = this.getSM(e.data);
-            defer.then(data => {
-                $log.info('Received Selected Row Data: ', data);
-                if (data.message) {                    
-                    this.$state.go('error', { data: data.message }); 
-                }else{
-                    if(data){
-                        this.domain.setDomainData(data);
-                        this.navigateToIdentificationTab(data.smResults);
+            self.domain.setDomainData(e.data);
+        }
+        gridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'supplierStatus') {
+                    col.lookup = {
+                        dataSource: self.supplierStatusList.supplierStatusCodes,
+                        valueExpr: 'supplierStatus',
+                        displayExpr: 'supplierStatus'
+                    }
+                }
+                if (col.dataField === 'hostOrganization') {
+                    col.lookup = {
+                        dataSource: self.hostOrganizationList,
+                        valueExpr: 'name',
+                        displayExpr: 'name'
+                    }
+                }
+                if (col.dataField === 'effectiveTo') {
+                    if ( self.effectiveDateToFlag == 'F' ) {
+                        col.allowEditing = false;
+                    } else {
+                        col.allowEditing = true;
+                    }
+                }
+                if (col.dataField === 'effectiveFrom') {
+                    if ( self.effectiveDateFromFlag == 'F' ) {
+                        col.allowEditing = false;
+                    } else {
+                        col.allowEditing = true;
                     }
                 }
             });
-        }
-        gridConfig['onRowRemoving'] = (e) => {
+    } 
+    gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
+            this.rowToDelete = e.data;
+            let partStatusDeleteRequestDTO = {
+                businessUnit: this.userData.businessUnit,
+                siteCode: this.rowToDelete.siteCode,
+                supplierNumber: this.rowToDelete.supplierNumber,
+                partNumber: this.rowToDelete.partNumber,
+                hostOrganization:this.rowToDelete.hostOrganization
+            }
+            this.dataService.deletePartStatus(partStatusDeleteRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                $log.info('row deleted');
+            });    
+    
         }
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);            
+    gridConfig['onInitNewRow'] = (e) => {
+            let newRow = {};
+            $log.info('onInitNewRow', e);     
+            e.data.businessUnit = this.userData.businessUnit;
+            e.component.columnOption("businessUnit", "allowEditing", false);
+            e.data.whoModified = this.userData.loginId;
+            e.component.columnOption("whoModified", "allowEditing", false);
+            e.data.dateModified = new Date();
+            e.component.columnOption("dateModified", "allowEditing", false);
+            if ( this.hostOrganizationList.length == 1){
+                e.data.hostOrganization = this.hostOrganizationList[0].name;
+                e.component.columnOption("hostOrganization", "allowEditing", false);                   
+            }
+
+            this.newRow = e.data;
+            this.newRow.supplierNumber = this.domain.smRecords.smResults.supplier;
+            this.newRow.siteCode = this.domain.smRecords.smResults.siteCode;
+            this.newRow.isSmCreating = 'T';
+            this.newRow.isSmUpdating = 'F';
+            this.newRow.srPartNumberStatusPk = null;
+
+            this.newRow.dateModified = this.newRow.dateModified? this.dateToFrmtDate(this.newRow.dateModified) : null;
+            this.newRow.effectiveTo = this.newRow.effectiveTo? this.dateToFrmtDate(this.newRow.effectiveTo) : null;
+            this.newRow.effectiveFrom = this.newRow.effectiveFrom? this.dateToFrmtDate(this.newRow.effectiveFrom) : null;
+            
+    }
+
+/*         gridConfig['onEditorPreparing'] = (e) => {
+            //this.setDropdowns(e, this.businessUnitObject);
+            if(angular.isArray(self.supplierStatusList)){
+                if (e.dataField === 'supplierStatus' && self.supplierStatusList.length > 1) {
+                    e.editorElement.dxSelectBox({
+                        dataSource: self.supplierStatusList,
+                        value: e.value,
+                        valueExpr: 'supplierStatus',
+                        displayExpr: 'supplierStatus',
+                        onValueChanged: function (ea) { e.setValue(ea.value); }
+                    });
+                    e.cancel = true;
+                }
         }
+    }  */
+    gridConfig['rowUpdating'] = (e) => {
+                $.each(e, function (index, col) {
+                    if (col.dataField === 'hostOrganization') {
+                        col.lookup = {
+                            dataSource: this.hostOrganizationList,
+                            valueExpr: 'pfCode',
+                            displayExpr: 'pfCode'
+                        }
+                    }
+                }
+            )}
         return gridConfig;   
     }
 
-    getSmTypeListGrid() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smPartStatusService.getSmTypeListGridColumns(this.vari[0]);
-        gridConfig['editing'] =  {
-            mode: 'row'
+    loadEffectiveDateFlags() {
+        
+        let codeRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            supplierNumber: this.domain.smRecords.smResults.supplier
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.smTypeListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
-                e.component.selectRowsByIndexes(0);
-                // this.caType = e.component.getSelectedRowsData(0)[0];
-                // if(this.caType){
-                //     this.getCA(this.caType);
-                // }
-            }         
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        return gridConfig;
+        return this.dataService.getEffectiveDateFlags(codeRequestDTO)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }else{
+                this.effectiveDateToFlag = data.data.effectiveToFlag;
+                this.effectiveDateFromFlag = data.data.effectiveFromFlag;
+            }
+        });
     }
 
-     loadSMListGrid() {
-        this.smPartStatusGridData = this.smPartStatusService.getSMListData()
+    loadSupplierStatusList() {
+        this.supplierStatusList = [];
+        let codeRequestDTO = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getSupplierStatusList(codeRequestDTO)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }else{
+                this.supplierStatusList = data.data;
+            }
+        });
+    }
+
+    loadHostOrganizationList() {
+        this.hostOrganizationList = [];
+        let codeRequestDTO = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getHostOrganizationList(codeRequestDTO)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }else{
+                this.buRecord = data.data.buRecord;
+                if ( this.buRecord.hostOrganizationAslDefault){
+                    this.hostOrganizationList.push({name: this.buRecord.hostOrganizationAslDefault })
+                }   
+                if ( this.buRecord.hostOrganizationAslEnabled == 'T'){
+                    let secondary = this.buRecord.hostOrganizationAslList.split(";");
+                    var new_arr = [];
+                    let i = 0;
+                    for (i in secondary) {
+                        var temp = {};
+                        temp.name = secondary[i];
+                        new_arr.push(temp);
+                    }
+                    var temp = this.hostOrganizationList.concat(new_arr);
+                    this.hostOrganizationList = temp;
+                    //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
+                }  
+
+            }
+        });
+    }
+
+
+
+     loadSMPartStatusGrid() {
+        let partStatusRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            supplierNumber: this.domain.smRecords.smResults.supplier,
+            siteCode: this.domain.smRecords.smResults.siteCode
+        };
+            this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }else{
-                    this.smPartStatusGridData = data.smresponseDTO;
-                    this.smPwadmin = data.smPwadmin;
-                    this.domain.setSmPwadmin(this.smPwadmin);
-                    // this.domain.setCAList(this.caListGridData);
+                    this.smPartStatusGridData = data.data.partStatusResponseDTO;
+                if (this.isSmViewOnly)
+                {
+                    this.setScreenViewOnly();
                 }
-            });
-    }
+            }
+            });    
+
+}
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
     getSM(rowData){
-        return this.smPartStatusService.getSmData(rowData); 
+       // return this.smPartStatusService.getSmData(rowData);
+       return rowData; 
     }
 
     createSM(){
@@ -153,20 +306,139 @@ class SmListController extends SupplierMasterController {
         super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
         this.navigateToIdentification(params);
     }
+    
+    clickAdd() {
+        $log.info('clickAdd');
+        
+        this.gridInstance.addRow(this.smPartStatusGridContainer);
+        //this.smPartStatusGridConfig.gridAddRow(this.smPartStatusGridContainer);
+        
+    }
+    
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.currentIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
+    }
+    
+    clickNext() {
+        $log.info('clickNext');
+        if (this.currentIndex < 0 || this.currentIndex >= (this.smDomainData.smLine.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
+        
+    }
+    
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.currentIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(0);     
+    }
 
-    smTypeSelectOKClick() {
-        $log.info('Submit SM type');
-        let dataGrid = getGridInstance(this.smTypeListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
-        angular.element('#SmTypeSelect').modal('hide');
-        if(selectedRows.length > 0){
-            let smType = selectedRows[0];
-            this.domain.clear();
-            this.domain.setSmType(smType);
+    clickLast() {
+        $log.info('clickLast');
+        if (this.currentIndex < 0 || this.currentIndex == (this.smDomainData.smLine.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.smDomainData.smLine.length-1);     
+    }
 
-            this.navigateToIdentification();
+    setDomainData(result){
+        this.smRecords = result;
+    }
+
+    getDomainData(){
+        return this.smRecords;
+    }
+
+    updateViews(){
+        $log.info('updateViews');
+        this.smLineItemOrig = jQuery.extend(true, {}, this.smLineItem);
+        //this.formatDate();
+        //this.populateCodes();
+       // this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);
+    }
+
+    saveData(){
+        this.gridInstance.saveEditData();
+        
+        this.smPartStatusGridData = this.dataService.savePartStatus(this.newRow)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+                angular.element('#SmTypeSelect').modal('show');
+            }else{
+            }
+        });    
+        this.loadSMPartStatusGrid();        
+    }
+
+    checkPrerequisites() {
+        if (angular.isObject(this.domain.smRecords.smResults.siteCode)) {
+            this.$state.go('error', { data: "SITE_CODE not set" });                    
+            angular.element('#SmTypeSelect').modal('show');
+        }
+        if (angular.isObject(this.domain.smRecords.smResults.supplier)) {
+            this.$state.go('error', { data: "SUPPLIER not set" });                    
+            angular.element('#SmTypeSelect').modal('show');
         }
     }
+
+    dateToFrmtDate(dateObj) {
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
+        }
+    }
+    
+    processMassUpdate(){
+        this.massUpdateRecords = [];
+            var dataGrid = getGridInstance(this.gridContainer);
+            var keys = this.gridInstance.getSelectedRowKeys();
+            if (keys.length > 0){
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
+                    var massUpdateRecord = 
+                    {
+                        "supplierNumber": keys[dataIndex].supplierNumber, 
+                        "siteCode": keys[dataIndex].siteCode,
+                        "supplierStatus":keys[dataIndex].supplierStatus,
+                        "businessUnit":keys[dataIndex].businessUnit,
+                        "partNumber":keys[dataIndex].partNumber,
+                        "whoModified":keys[dataIndex].whoModified,
+                        "hostOrganization":keys[dataIndex].hostOrganization,
+                        "dateModified":keys[dataIndex].dateModified? this.dateToFrmtDate(keys[dataIndex].dateModified) : null,
+                        "effectiveTo":keys[dataIndex].effectiveTo? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
+                        "effectiveFrom":keys[dataIndex].effectiveFrom? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
+                        "isSmUpdating":'T',
+                        "isSmCreating":'F'
+                    }
+                    this.massUpdateRecords.push(massUpdateRecord);
+                }
+        
+                var params = 
+                {
+                    "partStatusRecords": this.massUpdateRecords,
+                    "businessUnit": this.userData.businessUnit,
+                    "masterBusinessUnit": this.userData.masterBusinessUnit,
+                    "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
+                    "loginId": this.userData.loginId
+                }
+                this.dataService.processPartStatusMassUpdate(params).then(data => {
+                    this.gridInstance.refresh();
+                })
+                }
+        angular.element('#massUpdate').modal('hide');
+    }
+
 }
 
-export default SmListController;
+export default SmPartStatusController;

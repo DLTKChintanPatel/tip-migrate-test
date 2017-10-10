@@ -1451,6 +1451,34 @@ class DataService {
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
+    getPartStatusList(params){
+        return this.doPut('/sm/partStatusList', params);
+    }
+
+    savePartStatus(params){
+        return this.doPut('/sm/savePartStatus/', params);
+    }
+
+    getSupplierStatusList(params){
+        return this.doPut('/configuration/supplierStatus/list', params);
+    }
+
+    getHostOrganizationList(params){
+        return this.doPut('/sm/getHostOrganization', params);
+    }
+
+    processPartStatusMassUpdate(params){
+        return this.doPut('sm/partStatusMassUpdate', params);
+    }
+    
+    getEffectiveDateFlags(params){
+        return this.doPut('sm/getEffectiveDateFlags', params);
+    }
+
+    deletePartStatus(params){
+        return this.doPut('sm/deletePartStatus', params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

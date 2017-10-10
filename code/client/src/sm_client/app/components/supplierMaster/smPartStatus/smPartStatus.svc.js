@@ -6,14 +6,14 @@ class smPartStatusService {
         this.dataService = dataService;
     }
 
-    getSMListData() {
+    getSMPartStatusData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             supplier: userData.restrictSupplier,
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups
         }
-        return this.dataService.getSMList(request).then(result => result.data);
+        return this.dataService.getSMPartStatus(request).then(result => result.data);
     }
 
     getSmTypeList() {
@@ -41,52 +41,63 @@ class smPartStatusService {
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'supplierNumber',
+                dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             }, 
             {
                 alignment: 'center',
-                dataField: 'supplierName',
+                dataField: 'partDesc',
+                allowEditing: false,
                 caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
-                dataField: 'smType',
+                dataField: 'commRefNum',
+                allowEditing: false,
                 caption: lang.COMMODITY_CODE
             }, 
             {
                 alignment: 'center',
-                dataField: 'smnumber',
-                caption: lang.SM_SUPPLIER_STATUS
+                dataField: 'supplierStatus',
+                caption: lang.SM_SUPPLIER_STATUS,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.supplierStatus? options.data.supplierStatus : "";
+                }
             }, 
             {
                 alignment: 'center',
-                dataField: 'smStatus',
+                dataField: 'effectiveFrom',
+                dataType: 'date',
                 caption: lang.PART_STATUS_EFFECTIVE_FROM
             },
             {            
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
+                dataField: 'effectiveTo',
+                dataType: 'date',
                 caption: lang.PART_STATUS_EFFECTIVE_TO
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateCreat',
+                dataField: 'whoModified',
                 caption: lang.REVISED_BY
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateReq',
-                caption: lang.DATE_REVISED
+                dataField: 'dateModified',
+                dataType: 'date',
+                aption: lang.DATE_REVISED
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateCreat',
-                caption: lang.HOST_ORGANIZATION
+                dataField: 'hostOrganization',
+                caption: lang.HOST_ORGANIZATION,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.hostOrganization? options.data.hostOrganization : "";
+                }
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateReq',
+                dataField: 'businessUnit',
                 caption: lang.BU
             }
         ];
