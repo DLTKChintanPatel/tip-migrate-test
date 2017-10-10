@@ -330,7 +330,7 @@ public class SupplierMasterController {
 //        }
 //        return response;
 //    }
-/**
+
     @RequestMapping(value = "/sm/partStatusList", method = RequestMethod.PUT)
     public @ResponseBody PartStatusListResponseDTO getPartStatusList(@RequestBody PartStatusRequestDTO req){
         PartStatusListResponseDTO response = new PartStatusListResponseDTO();
@@ -415,5 +415,5 @@ public class SupplierMasterController {
             return false;
         }
     }
-    */
+   
 }
