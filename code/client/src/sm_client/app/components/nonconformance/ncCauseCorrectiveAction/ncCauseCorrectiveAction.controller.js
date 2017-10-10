@@ -14,6 +14,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncRecord = this.ncIdentificationData.ncRecord;
         this.userData = this.dataService.getUser().getUserData();
         this.ncType = this.ncIdentificationData.ncTypeObject;
+        this.loginIdContainer = 'loginIdContainer';
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -468,6 +469,48 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     processToNextNcStatus(){
+        if(this.ncType.dfltApprGrpWca && this.ncType.dfltApprGrpWca === this.ncType.dfltApprGrpWca.toLowerCase()){
+            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWca;
+            processToNextStatus();
+        }else{
+            let params ={
+                businessUnit: this.userData.businessUnit,
+                approvalGroup: this.ncType.dfltApprGrpWca
+            }
+            this.ncCaCoService.getApprovalData(params).
+                then(data => {
+                    if(data.message){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.loginIdGridData = data.loginIdList;
+                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
+                            angular.element('#loginIdModal').modal('show');
+                        }
+                        else{
+                            this.ncRecord.ncWhoResp = data.approvalGroup
+                            this.processToNextStatus();
+                        }
+                    }
+                })
+        }
+    }
+    
+
+    loginIdModalClickOk(){
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        angular.element('#loginIdModal').modal('hide');
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickCancel(){
+        this.assignToTemp = null;
+        angular.element('#loginIdModal').modal('hide');
+    }
+
+    processToNextStatus(){
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
@@ -632,7 +675,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 supplierNumber: this.userData.restrictSupplier,
                 ncsn: this.ncRecord.ncsn
             }
-            this.ncCauseCorrectiveActionService.reassignNc(params).then(data =>{
+            this.ncCaCoService.reassignNc(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
@@ -659,6 +702,45 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
         super.setHeaderInfo(this.ncRecord);
+    }
+
+    getLoginIdGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncCaCoService.getLoginIdGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(this.loginIdContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.setData(e.component.getSelectedRowsData(0)[0]);
+            }
+            else{
+                this.setData(e.component.getSelectedRowsData(0));
+            }
+        }
+        gridConfig['paging'] = { 
+            pageSize: 10 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
+            this.setData(e.data)
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);         
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    setData(data){
+        if(data){
+            this.assignToTemp = data.loginid;
+        }
     }
 
     // /** Convert all string date into javascript object to display in UI*/

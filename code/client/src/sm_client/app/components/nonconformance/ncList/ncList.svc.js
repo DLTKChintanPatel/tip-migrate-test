@@ -92,6 +92,11 @@ class ncListService {
             },
             {            
                 alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM
+            },
+            {            
+                alignment: 'center',
                 dataField: 'ncTypeRev',
                 visible: false
             },

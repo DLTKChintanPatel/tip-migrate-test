@@ -14,6 +14,7 @@ class NcIdentificationController extends NonconformanceController {
         this.traceByLotGridContainer = 'traceByLotGridContainer';
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.traceByLotGridCanEdit = true;
+        this.isSaveDisable = false;
         this.activate();
         this.initUISortingOptions();
         this.loadNcIdentificationData();
@@ -98,10 +99,17 @@ class NcIdentificationController extends NonconformanceController {
         this.formatDate();
         this.ncRecordOrig = angular.copy(this.ncRecord);
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        if(!this.ncRecord.releaseNum){
+            this.ncRecord.releaseNum = 0;
+        }
     }
 
     saveNcDataToDb(cleanup){
         if(this.isNcCreating || this.isNcUpdating){
+            if(!this.isSaveDisable){
+                this.warningMessage = this.vari[0].INVALID_PART_NUM;
+                angular.element('#warningMess').modal('show');
+            }
             this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
             this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
             this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
@@ -162,7 +170,8 @@ class NcIdentificationController extends NonconformanceController {
                             this.ncIdentificationService.getNcRecord(reqParams).
                                 then(ncData => {
                                     if(ncData.message){
-
+                                        this.warningMessage = ncData.message;
+                                        angular.element('#warningMess').modal('show');
                                     }else{
                                         this.domain.setNcData(ncData);
                                         this.ncRecord = ncData.ncRecord;
@@ -404,16 +413,20 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     generateSerialNums(){
-        let serialsList = [
-             {
-                serialNumber:"1001"
-            },
-                         {
-                serialNumber:"1002"
-            }
-        ]
-           
-        this.traceBySerialGridData = serialsList;
+        if(!this.endSerialNum){
+            let serialsList = []
+            let serialNum = this.startSerialNum
+            do{
+                let serialNumObj = {
+                    serialNumber: serialNum
+                }
+                serialNum = serialNum + 1
+            }while(serialNum != this.endSerialNum)
+               
+            this.traceBySerialGridData = serialsList;
+            this.numberOfSn = this.traceBySerialGridData.length
+        }
+        
         // this.traceBySerialGridData.push(serialsList)
     }
 
@@ -474,7 +487,7 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#warningMessForSerial').modal('hide');
             angular.element('#traceBySerial').modal('show');
         }
-        else if(this.traceBySerialGridData.length <= this.ncRecord.ncLotQty){
+        else if(this.traceBySerialGridData.length < this.ncRecord.ncLotQty){
             angular.element('#warningMessForSerial').modal('hide');
             this.processNextFromSerialModel();
         }
@@ -539,6 +552,9 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["ncLn"].isReadOnly = ncType.lockPoLineFld === 'T'? true : false;
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
+            if(this.lookUpUIElementById["ncPo"].isReadOnly == true){
+                this.lookUpUIElementById["releaseNum"].isReadOnly == true
+            }
         }
     }
 
@@ -551,6 +567,8 @@ class NcIdentificationController extends NonconformanceController {
         }
         if(this.lookUpUIElementById["ncPo"].isReadOnly == false && (ncType.poNumberValidate == 'V' || ncType.poNumberValidate == 'N')){
             this.lookUpUIElementById["ncPo"].isRequired = true
+            this.lookUpUIElementById["releaseNum"].isRequired = true
+
         }else{
             this.lookUpUIElementById["ncPo"].isRequired = false
         }
@@ -674,6 +692,18 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupplier",
+            },
+            {
+                id: "releaseNum",
+                elementType: "number",
+                displayLabelID: "RELEASE_NUM",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: false,
+                dataSourceName: "ncRecord",
+                bindValue: "releaseNum",
+                ngBlurEventName: "lookUpPart",
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "ncSupPn",
@@ -867,13 +897,14 @@ class NcIdentificationController extends NonconformanceController {
 
      lookUpPart() {
         console.log('ngblur');
-        let params = {
-            supplierNum: this.userData.restrictSupplier,
-            businessUnit: this.userData.businessUnit,
-            poNumber: this.ncRecord.ncPo,
-            poLine: this.ncRecord.ncLn
-        }
-        if(params.poNumber && params.poLine){
+        if(this.ncRecord.ncPo && this.ncRecord.ncLn && this.ncRecord.releaseNum){
+            let params = {
+                supplierNum: this.userData.restrictSupplier,
+                businessUnit: this.userData.businessUnit,
+                poNumber: this.ncRecord.ncPo,
+                poLine: this.ncRecord.ncLn,
+                releaseNum: this.ncRecord.releaseNum
+            }
             this.ncIdentificationService.validatePO(params)
                 .then(data => {
                     let message = data.message;
@@ -883,8 +914,10 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
+                        this.isSaveDisable = true;
                         angular.element('#warningMess').modal('show');
                     } else {
+                        this.isSaveDisable = false;
                         this.ncRecord.ncPn = data.partNumber;
                         this.ncRecord.ncPnDesc = data.partDesc;
                         this.ncRecord.mfgPartNumber = data.mfgPartNumber;
@@ -892,7 +925,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.ncPnRev = data.partRevision;
                         this.ncRecord.mslLevel = data.mslLevel;
                         this.ncRecord.ncBuyer = data.partBuyer;
-                        // this.domain.setCAList(this.caListGridData);
+                        
                     }
                 });
         }

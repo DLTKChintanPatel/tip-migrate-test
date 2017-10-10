@@ -174,16 +174,6 @@ class NcTaskPlanController extends NonconformanceController {
                     this.initDragging(e.element, this); 
                 }        
             }
-            // gridConfig['onEditingStart'] = (e) => {
-            //     $log.info('onEditingStart', e);  
-            //     let currentRow = gridGetRowIndexByKey(this.ncTaskPlanGridContainer, e.key);
-            //     if(this.selectedRowIndex !== currentRow){
-            //         gridSelectRows(this.ncTaskPlanGridContainer, e.key, false);
-            //     }
-            //     // if(this.caPwadmin.allowTaskPlanSequence === "F"){
-            //     //     e.component.columnOption("taskSequence", "allowEditing", false);
-            //     // }
-            // }
             gridConfig['onRowClick'] = (e) => {
                 $log.info('onRowClick', e);
                 e.component.selectRows(e.key, true);
@@ -196,72 +186,7 @@ class NcTaskPlanController extends NonconformanceController {
             }
             gridConfig['onSelectionChanged'] = (e) => {    
                 $log.info('onSelectionChanged', e);
-                // //On grid data update this event is getting fired with null selected data 
-                // if (!this.isScreenReadOnly && (e.currentDeselectedRowKeys.length > 0)) { 
-                //     let prevKey = e.currentDeselectedRowKeys[0];
-                //     if (this.ncType.mustEnterTaskResults != "N") {
-                //         if (!this.resultsMemo && (prevKey.taskCompleteBool || prevKey.inspectCompleteBool)) {
-                //             this.warningMessage = (this.vari[0].TASK_PLAN_RESULT_REQ).concat(prevKey.taskCode);
-                //             angular.element('#warningMess').modal('show');
-                //         }
-                //     }
-                // }
 
-                // this.currentRowIsReadOnly = false;
-                // $log.info('NcTaskPlanController::onSelectionChanged e', e);        
-                // this.selectedTaskPlan = e.selectedRowsData[0];
-
-                // //mob 4/5/16 # 32249/32250: skillLevels is the list of valid Skill Levels (obtained, non-expired).
-                // //if selectedTaskPlan.skillLevel is null, it means user doesn't need be check for any expired skills.
-                // //if selectedTaskPlan.skillLevel is NOT null, then it should be one of the skill in skillLevels to be considered as valid.
-                // let hasSkillz = this.selectedTaskPlan && !this.selectedTaskPlan.skillLevel;
-                // if (this.selectedTaskPlan && this.selectedTaskPlan.skillLevel) {
-                //     if (this.skillLevels.indexOf(this.selectedTaskPlan.skillLevel) >= 0){
-                //         hasSkillz = true;
-                //     }
-
-                // }
-
-                // //mwi 5/3/2016 #32488 - allowTaskPlanWoSkill of 2 indicates the user does not need the task plan skill to be able to edit task plan
-                // if (hasSkillz  || this.ncPwadmin.allowTaskPlanWoSkill == '2') {
-                //     $log.info('user has appropriate skill level');
-                // } else {
-                //     this.currentRowIsReadOnly = true;   
-                //     this.resultAttachSettings.isViewOnly = true;                                      
-                //     if (this.selectTask) {  //mob 4/5/16 # 32249: Only show the message on row select in the grid and not during initial page load (constructor).
-                //         $log.info('user does not have appropriate skill level', [this.selectedTaskPlan.skillLevel, this.vm.skillLevels]);
-                //         this.vm.warningMessage = `This ${this.selectedTaskPlan.skillLevel} is not allowed. You have not been assigned the required Skill Level or the required Skill Level has expired.`;
-                //         angular.element('#warningMess').modal('show');
-                //     }
-                // }
-
-                // // $("#taskPlanGrid").dxDataGrid('instance').saveEditData();
-                // gridSaveEditData(this.ncTaskPlanGridContainer);
-                // $log.info('onSelectionChanged: selected data', this.selectedTaskPlan);
-                // // $log.info('NcTaskPlanController::onSelectionChanged this.gridDataSourceConfiguration', this.gridDataSourceConfiguration);
-                // if (e.currentDeselectedRowKeys.length > 0 && this.isRowUpdated == true && !this.skipRowSaving) {
-                //     const deselectedRow = e.currentDeselectedRowKeys[0];
-                //     let dataGrid = getGridInstance(this.ncTaskPlanGridContainer)
-                //     const deselectedRowIndex = dataGrid.gridGetRowIndexByKey(deselectedRow);
-                //     $log.info('onSelectionChanged away from: ', e.currentDeselectedRowKeys);
-                //     this.saveTaskPlans(true).then(data => {
-                //         this.isRowUpdated = false;
-                //     });
-                // }else{
-                //     this.skipRowSaving = false;
-                // }
-
-
-                // if(e.selectedRowsData.length > 0){
-                //     let currentRow = gridGetRowIndexByKey(this.ncTaskPlanGridContainer, e.selectedRowsData[0]);
-                //     if((this.selectedRowIndex !== currentRow) && (currentRow != -1)){
-                //         // gridSaveEditData(this.ncTaskPlanGridContainer);
-                //         this.saveTaskPlans(true);
-                //     }
-                // }
-                // if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
-                //     e.component.selectRowsByIndexes(this.selectedRowIndex);
-                // }
                 this.updateViews();
                 let clickedRow = e.selectedRowsData[0];
                 let hasSkillz = clickedRow && !clickedRow.skillLevel;
@@ -310,8 +235,7 @@ class NcTaskPlanController extends NonconformanceController {
                             if(data.message.includes("Invalid")){
                                 e.component.cancelEditData();
                                 this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                                angular.element('#warningMess').modal('show');
-                                
+                                angular.element('#warningMess').modal('show'); 
                             }
                         }else{
                             e.cancel = false;
@@ -374,7 +298,7 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                        
                 //mwi 5/3/2016 #32488 - changed the handling for allowEditKeyTaskdata. It is used to allow editting when the status is not WCL.  
-                if ((this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'WD' || (this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL')) && !this.recordIsViewOnly && isEditable) {
+                if ((this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'WD' || this.ncRecord.ncStatus == 'WCL') && !this.recordIsViewOnly && isEditable) {
                     if (e.column.dataField === 'inspectComplete' && e.data.inspectCompleteIsEditable)  {
                         $log.info(' Before inspectComplete', e.data.inspectComplete);
                         if( this.ncPwadmin.allowMarkInspectComplete == 'F' &&  this.ncPwadmin.allowRemoveTaskComplete == 'F'){
@@ -453,16 +377,16 @@ class NcTaskPlanController extends NonconformanceController {
                         $log.info('taskComplete', e.data.taskComplete);
 
                     }
-                    else if (e.column.dataField === 'ncLetter' && this.ncType.consolidateTaskPlan == 'T') {
+                    else if (e.column.dataField === 'ncLetter' && this.ncType.consolidateTaskPlan == 'T' && (this.ncRecord.ncStatus != 'WCL' || (this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL'))) {
                         e.cancel = false;
                     }
-                    else if(e.column.dataField === 'taskSequence' && this.ncPwadmin.allowTaskPlanSequence == 'T'){
+                    else if(e.column.dataField === 'taskSequence' && this.ncPwadmin.allowTaskPlanSequence == 'T' && (this.ncRecord.ncStatus != 'WCL' || (this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL'))){
                         e.cancel = false;
                     }
-                    else if(e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended'){
+                    else if(e.column.dataField === 'dateActionDue' || e.column.dataField === 'dateExtended' && (this.ncRecord.ncStatus != 'WCL' || (this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL'))){
                         e.cancel = false;
                     }
-                    else if(e.column.dataField === 'assignTo' ){
+                    else if(e.column.dataField === 'assignTo' && (this.ncRecord.ncStatus != 'WCL' || (this.ncPwadmin.allowEditKeyTaskData == 'T' && this.ncRecord.ncStatus == 'WCL'))){
                         e.cancel = false;
                     }
 
@@ -666,7 +590,7 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     drawRedAstrisk(){
-
+        
     }
 
     updateViews() {
@@ -725,10 +649,10 @@ class NcTaskPlanController extends NonconformanceController {
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
             this.ncTaskPlanService.getMemoText(resultTextReqDto)
                 .then(data => {
-                    this.resultText = data.text;
+                    this.resultsText = data.text;
                 });
         } else {
-            this.resultText = '';
+            this.resultsText = '';
         }
         
         let row = this.getSelectedRow();
@@ -761,9 +685,14 @@ class NcTaskPlanController extends NonconformanceController {
                     return;
                 }
             }
+            if(this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue){
+                this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " +this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
+                angular.element('#warningMess').modal('show');
+                return;
+            }
             if(this.ncTaskPlanGridData[i].dateExtended && this.ncTaskPlanGridData[i].dateActionDue){
                 if(this.ncTaskPlanGridData[i].dateExtended < this.ncTaskPlanGridData[i].dateActionDue){
-                    this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
+                    this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                     angular.element('#warningMess').modal('show');
                     return;
                 }
@@ -776,6 +705,27 @@ class NcTaskPlanController extends NonconformanceController {
             this.ncTaskPlanGridData[i].dateActionDue = this.ncTaskPlanGridData[i].dateActionDue instanceof Date? this.dateToFrmtDate(this.ncTaskPlanGridData[i].dateActionDue) : this.ncTaskPlanGridData[i].dateActionDue? this.dateToFrmtDate(new Date(this.ncTaskPlanGridData[i].dateActionDue)) : null; 
 
         }
+        let ncLettersList;
+        let lineNumbers;
+        if(this.ncType.consolidateTaskPlan == 'T'){
+            ncLettersList = null;
+            lineNumbers = null;
+        }
+        else if(this.ncType.applyTaskPlanToEntireNc == 'T'){
+            if(this.ncRecord.ncStatus == 'NEW' || this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'SPR' || (this.ncType.activateDis == 'F' && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'))){
+                ncLettersList = [this.currentLetter, this.ncDomainData.nclines[0].ncLetter],
+                lineNumbers = [this.lineNumber,1]
+            }
+            else if(this.ncRecord.ncStatus == 'WD' || (this.ncType.activateDis == 'T' && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'))){
+                ncLettersList = [this.currentLetter, this.ncDomainData.nclinesD[0].ncLetter]
+                lineNumbers = [this.lineNumber,this.ncDomainData.nclinesD[0].lineNumber]
+            }
+        }
+        else{
+            ncLettersList = [this.currentLetter];
+            lineNumbers = [this.lineNumber]
+
+        }
 
         $log.info('saveTaskPlans');
         let request = {
@@ -785,7 +735,8 @@ class NcTaskPlanController extends NonconformanceController {
             ncTaskPlans: this.ncTaskPlanGridData,
             ncStatus: this.ncRecord.ncStatus,
             ncPwadmin: this.ncPwadmin,
-            letters: this.ncType.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)
+            letters: ncLettersList,
+            lineNumbers: lineNumbers
         }
         if(cleanup){
             $log.info('cleanup');
@@ -908,7 +859,7 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if(row != null){
             row.isResultTextRevised = 'T';
-            row.resultText = this.resultText;
+            row.resultsText = this.resultsText;
         }
     }
 
@@ -916,7 +867,7 @@ class NcTaskPlanController extends NonconformanceController {
         let row = this.getSelectedRow();
         if(row != null){ 
             row.taskPlanText = this.taskPlanText;
-            row.resultText = this.resultText;
+            row.resultsText = this.resultsText;
         }
     }
 
@@ -1084,10 +1035,10 @@ class NcTaskPlanController extends NonconformanceController {
                 "taskSequence": ++lastSequence,
                 "tpsn": 0,
                 "whoModified": this.userData.loginId,
-                "resultText": '',
+                "resultsText": '',
                 "taskPlanText": selectedRows[i].ncTaskCodeText,
                 "taskPlanType":selectedRows[i].taskPlanType,
-                "isEditable":false
+                "isEditable":true
             }
             this.ncTaskPlanGridData.push(taskObject);
         }     
@@ -1258,32 +1209,32 @@ class NcTaskPlanController extends NonconformanceController {
        
     }
 
-    //     cleanup(eventType) {  
-    //         $log.info("cleanup eventType =" + eventType);
-    //         var doLogout = true;
-    //         if (eventType === "stateChange") {
-    //             super.cleanup();
-    //             $log.info("goingtostate=", super.getGoingToState());
-    //             // this.saveData();            
-    //             if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
-    //                 super.unlockCa(this.caRecord.casn);
-    //             }
-    //             doLogout = false;
-    //         }
-    //         if (eventType === "unloadHandler") {
-    //             if (this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc) {
-    //                 this.dispoTaskInsAttachSettings.viewingDoc = false;
-    //                 this.resultsAttachSettings.viewingDoc = false;
-    //                 doLogout = false;
-    //             }
-    //             else {
-    //                 super.cleanup();
-    //                 this.saveTaskPlans(true, true);
-    //             }
-                
-    //         }
-    //         return doLogout;
-    //     }  
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "stateChange") {
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+                super.unlockNc(this.ncRecord.casn);
+            }
+            doLogout = false;
+        }
+        if (eventType === "unloadHandler") {
+            if (this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc) {
+                this.dispoTaskInsAttachSettings.viewingDoc = false;
+                this.resultsAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+                this.saveTaskPlans(true, true);
+            }
+            
+        }
+        return doLogout;
+    }  
 }
 
 export default NcTaskPlanController;
