@@ -110,12 +110,12 @@ public class NonconformanceRatingDAO {
 
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
                 && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
-            query.setParameter("PART_NUMBER", spSupplierSearch.getPartNumber());
+            query.setParameter("partNumber", spSupplierSearch.getPartNumber());
         }
 
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
                 && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
-            query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
+            query.setParameter("commodity", spSupplierSearch.getCommodity());
         }
         
         logger.debug("SQL query is : " + sql.toString());
@@ -183,7 +183,7 @@ public class NonconformanceRatingDAO {
                 theOtherFields = ", null as partNumber, null as commodity";
                 break;
             case PART_NUMBER:
-                theOtherFields = ", N.PART_NUMBER as partNumber, null as commodity";
+                theOtherFields = ", N.NC_PN as partNumber, null as commodity";
                 break;
             case COMMODITY:
                 theOtherFields = ", null as partNumber, N.NC_COMMODITY as commodity";

@@ -7,22 +7,11 @@
 package com.tiptech.tipqaservices.dto;
 
 
-public class CurrentRatingRequestDTO {
-    
-    private String loginId;
+public class SupplierRatingHistoryRequestDTO {
+
     private String supplier;
     private String businessUnit;
     private String masterBusinessUnit;
-    private String siteCode;
-    private boolean manageBySiteCode;
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
 
     public String getSupplier() {
         return supplier;
@@ -48,20 +37,4 @@ public class CurrentRatingRequestDTO {
         this.masterBusinessUnit = masterBusinessUnit;
     }
 
-    public String getSiteCode() {
-        return siteCode;
-    }
-
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
-    }
-
-    public boolean isManageBySiteCode() {
-        return manageBySiteCode;
-    }
-
-    public void setManageBySiteCode(boolean manageBySiteCode) {
-        this.manageBySiteCode = manageBySiteCode;
-    }
- 
 }

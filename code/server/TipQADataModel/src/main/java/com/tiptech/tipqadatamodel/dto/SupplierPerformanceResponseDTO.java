@@ -8,11 +8,11 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.SupplierRIDelivery;
 import com.tiptech.tipqadatamodel.domain.SupplierRIQuality;
 import com.tiptech.tipqadatamodel.domain.SpRatingResult;
-import com.tiptech.tipqadatamodel.domain.SpVendorRateBlend;
 import com.tiptech.tipqadatamodel.domain.SupplierCaTransaction;
 import com.tiptech.tipqadatamodel.domain.SupplierNCLineRecords;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.domain.SupplierPODelivery;
+import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import java.util.List;
 
 /**
@@ -29,7 +29,7 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
     private List<SrVendorRateQic> supplierQualitativeRecords;
     
     /** @TODO probably we don't need this !!! */
-    private List<SpVendorRateBlend> blendRates;
+    private List<SupplierRating> blendRates;
 
 
     public SpRatingResult getSpRatingResult() {
@@ -88,11 +88,11 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
         this.supplierQualitativeRecords = supplierQualitativeRecords;
     }
 
-    public List<SpVendorRateBlend> getBlendRates() {
+    public List<SupplierRating> getBlendRates() {
         return blendRates;
     }
 
-    public void setBlendRates(List<SpVendorRateBlend> blendRates) {
+    public void setBlendRates(List<SupplierRating> blendRates) {
         this.blendRates = blendRates;
     }
 

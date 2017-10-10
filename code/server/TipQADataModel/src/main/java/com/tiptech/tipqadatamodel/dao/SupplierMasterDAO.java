@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
@@ -242,5 +246,115 @@ public class SupplierMasterDAO {
         return siteDetails;
     }
     
+    public List<PartStatusResponseDTO> getPartStatusList(String businessUnit, String supplierNumber, String siteCode){
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( 
+        "SELECT SR_PART_NUMBER_STATUS.*, \n" +
+                "G_ITEM_MASTER.PART_DESC, \n" +
+                "G_ITEM_MASTER.COMM_REF_NUM \n" +
+                "FROM \n" +
+                "G_ITEM_MASTER, \n" +
+                "SR_PART_NUMBER_STATUS \n" +
+                "WHERE \n" +
+                    "SR_PART_NUMBER_STATUS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND \n" +
+                    "SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND \n" +
+                    "SR_PART_NUMBER_STATUS.BUSINESS_UNIT = :businessUnit AND \n" +
+                    "SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = :supplierNumber AND \n" +
+                    "SR_PART_NUMBER_STATUS.SITE_CODE = :siteCode \n");
+                                        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("supplierNumber", supplierNumber);
+        query.setParameter("siteCode", siteCode);
+        List<Object[]> queryResponse = query.list();
+        List<PartStatusResponseDTO> response = new ArrayList();
+        for(Object item[] : queryResponse){
+            PartStatusResponseDTO partStatus = new PartStatusResponseDTO();
+            
+            partStatus.setSupplierNumber((String)item[0]);
+            partStatus.setSiteCode((String)item[3]);
+            partStatus.setPartNumber((String)item[1]);
+            partStatus.setPartDesc((String)item[13]);
+            partStatus.setCommRefNum((String)item[14]);
+            partStatus.setSupplierStatus((String)item[2]);
+            partStatus.setEffectiveFrom((Date)item[10]);
+            partStatus.setEffectiveTo((Date)item[11]);
+            partStatus.setWhoModified((String)item[4]);
+            partStatus.setDateModified((Date)item[5]);
+            partStatus.setHostOrganization((String)item[7]);
+            partStatus.setBusinessUnit((String)item[9]);
+            partStatus.setSrPartNumberStatusPk(((BigDecimal)item[12]).longValueExact());
+           response.add(partStatus);
+        }
+        
+        return response;
+    }
+    
+        public GBusinessUnitResponseDTO getHostOrganization(String businessUnit){
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( 
+                     "SELECT BUSINESS_UNIT, HOST_ORGANIZATION_ASL_DEFAULT, \n" +
+                        " HOST_ORGANIZATION_ASL_ENABLED, HOST_ORGANIZATION_ASL_LIST \n" +
+                        " FROM G_BUSINESS_UNIT \n" +
+                        " WHERE R_STATUS = 'A' AND \n" +
+                        " BUSINESS_UNIT = :businessUnit " );
+                
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        Object[]  item = (Object[]) query.uniqueResult();
+        
+        GBusinessUnitResponseDTO gbuResponse = new GBusinessUnitResponseDTO();
+         
+        GBusinessUnit gbu = new GBusinessUnit();
+        gbu.setBusinessUnit((String)item[0]);
+        gbu.setHostOrganizationAslDefault((String)item[1]);
+        gbu.setHostOrganizationAslEnabled((String)item[2]);
+        gbu.setHostOrganizationAslList((String)item[3]);
+  
+        gbuResponse.setBuRecord(gbu);
+        return gbuResponse;    
+    }
+        
+    public EffectiveDateFlagsResponseDTO getEffectiveDateFlags(String businessUnit, String supplierNumber){
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append( 
+        "select sr_setup.part_status_effective_from, sr_setup.part_status_effective_to \n" +
+            " from g_vendor, sr_setup \n" + 
+            " where sr_setup.business_unit = g_vendor.business_unit and \n" + 
+            " sr_setup.sr_category = g_vendor.sr_category and \n" +
+            " g_vendor.v_number = :supplierNumber and \n" + 
+            " g_vendor.business_unit = :businessUnit and \n " + 
+            " sr_setup.r_status = 'A' \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("supplierNumber", supplierNumber);
+        Object[]  item = (Object[]) query.uniqueResult();
+        
+        EffectiveDateFlagsResponseDTO response = new EffectiveDateFlagsResponseDTO();
+         
+        response.setEffectiveFromFlag((String)item[0]);
+        response.setEffectiveToFlag((String)item[1]);
+        
+        return response;    
+    }
+    
+        public Boolean deletePartStatus(Long srPartNumberStatusPk){
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM SR_PART_NUMBER_STATUS \n" +
+                    "WHERE SR_PART_NUMBER_STATUS_PK= :SR_PART_NUMBER_STATUS_PK");     
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("SR_PART_NUMBER_STATUS_PK", srPartNumberStatusPk);
+        query.executeUpdate();
+        return true;
+    }
     
 }

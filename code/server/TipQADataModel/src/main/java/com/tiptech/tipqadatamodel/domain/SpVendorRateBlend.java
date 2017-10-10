@@ -20,13 +20,11 @@ public class SpVendorRateBlend {
     private String commodity;
     private SrVendorRateActivity srVendorRateActivity;
     private SrVendorRateQm srVendorRateQm;
-    //private SrVendorRateQic srVendorRateQic;
 
     public SpVendorRateBlend(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, Object[] queryResult) {
         this.baseVendorRate = new BaseVendorRate();
         this.srVendorRateActivity = new SrVendorRateActivity();
         this.srVendorRateQm = new SrVendorRateQm();
-        //this.SrVendorRateQic = new SrVendorRateQic();
 
         this.baseVendorRate.setBusinessUnit((String)queryResult[0]);
         this.baseVendorRate.setVNumber((String)queryResult[1]);
