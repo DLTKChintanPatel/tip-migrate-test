@@ -409,11 +409,9 @@ class ncClosureController extends NonconformanceController {
             processToNextStatus();
         }
         else{
-            this.loginIdGridConfig = this.getLoginIdGridConfig();
-            this.loginIdGridData = [];
             let params ={
-                    businessUnit: this.userData.businessUnit,
-                    approvalGroup: this.ncType.dfltApprGrpWcl
+                businessUnit: this.userData.businessUnit,
+                approvalGroup: this.ncType.dfltApprGrpWcl
                 }
             this.ncClosureService.getApprovalData(params).
                 then(data => {
@@ -424,6 +422,7 @@ class ncClosureController extends NonconformanceController {
                     else{
                         this.loginIdGridData = data.loginIdList;
                         if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
                             angular.element('#loginIdModal').modal('show');
                         }
                         else{
@@ -1381,6 +1380,10 @@ class ncClosureController extends NonconformanceController {
                 e.component.selectRowsByIndexes(0);
                 this.setData(e.component.getSelectedRowsData(0)[0]);
             }
+            else{
+                this.setData(e.component.getSelectedRowsData(0));
+            }
+
         }
         gridConfig['paging'] = { 
             pageSize: 10 
@@ -1399,7 +1402,9 @@ class ncClosureController extends NonconformanceController {
     }
 
     setData(data){
-        this.assignToTemp = data.loginid;
+        if(data){
+            this.assignToTemp = data.loginid;
+        }
     }
 
 

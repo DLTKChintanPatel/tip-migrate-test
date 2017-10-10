@@ -828,8 +828,6 @@ class ncDiscrepancyController extends NonconformanceController {
             processToNextStatus();
         }
         else{
-            this.loginIdGridConfig = this.getLoginIdGridConfig();
-            this.loginIdGridData = [];
             let params ={};
             if(this.ncRecord.ncStatus == 'SPR'){
                 params ={
@@ -840,7 +838,7 @@ class ncDiscrepancyController extends NonconformanceController {
             else if(this.ncRecord.ncStatus == 'WPD'){
                 params ={
                     businessUnit: this.userData.businessUnit,
-                    approvalGroup: this.ncType.dfltSupvr
+                    approvalGroup: this.ncType.dfltApprGrpWpd
                 }
             }
             
@@ -853,6 +851,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     else{
                         this.loginIdGridData = data.loginIdList;
                         if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
                             angular.element('#loginIdModal').modal('show');
                         }
                         else{
@@ -1712,6 +1711,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 e.component.selectRowsByIndexes(0);
                 this.setData(e.component.getSelectedRowsData(0)[0]);
             }
+            else{
+                this.setData(e.component.getSelectedRowsData(0));
+            }
         }
         gridConfig['paging'] = { 
             pageSize: 10 
@@ -1730,7 +1732,9 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     setData(data){
-        this.assignToTemp = data.loginid;
+        if(data){
+            this.assignToTemp = data.loginid;
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/

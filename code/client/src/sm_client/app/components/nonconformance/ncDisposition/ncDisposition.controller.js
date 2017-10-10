@@ -603,8 +603,6 @@ class ncDispositionController extends NonconformanceController {
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWd;
             processToNextStatus();
         }else{
-            this.loginIdGridConfig = this.getLoginIdGridConfig();
-            this.loginIdGridData = [];
             let params ={
                 businessUnit: this.userData.businessUnit,
                 approvalGroup: this.ncType.dfltApprGrpWd
@@ -618,6 +616,7 @@ class ncDispositionController extends NonconformanceController {
                     else{
                         this.loginIdGridData = data.loginIdList;
                         if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
                             angular.element('#loginIdModal').modal('show');
                         }
                         else{
@@ -1510,6 +1509,9 @@ class ncDispositionController extends NonconformanceController {
                 e.component.selectRowsByIndexes(0);
                 this.setData(e.component.getSelectedRowsData(0)[0]);
             }
+            else{
+                this.setData(e.component.getSelectedRowsData(0));
+            }
         }
         gridConfig['paging'] = { 
             pageSize: 10 
@@ -1528,7 +1530,9 @@ class ncDispositionController extends NonconformanceController {
     }
 
     setData(data){
-        this.assignToTemp = data.loginid;
+        if(data){
+            this.assignToTemp = data.loginid;
+        }
     }
 
 
