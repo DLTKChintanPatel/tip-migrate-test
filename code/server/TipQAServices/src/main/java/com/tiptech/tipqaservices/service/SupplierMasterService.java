@@ -623,11 +623,11 @@ public class SupplierMasterService {
 //            gHostVendorStatus.setVNumber(srPCodes.getSupplierNumber());
 //        }
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
-        BeanUtils.copyProperties(srPCodes, gHostVendorProcess);
-        gHostVendorStatus.setLoginId(request.getLoginId());
-        gHostVendorStatus.setProcessDesc(srPCodes.getProcessDescription());
-        gHostVendorStatus.setAddDate(dateUtils.getCurrentDBDate());
-        gHostVendorStatus.setTranstat("R");
+//        BeanUtils.copyProperties(srPCodes, gHostVendorProcess);
+//        gHostVendorStatus.setLoginId(request.getLoginId());
+//        gHostVendorStatus.setProcessDesc(srPCodes.getProcessDescription());
+//        gHostVendorStatus.setAddDate(dateUtils.getCurrentDBDate());
+//        gHostVendorStatus.setTranstat("R");
         supplierStatusCodesDao.updateGHostVendorStatus(gHostVendorStatus);
     }
 
