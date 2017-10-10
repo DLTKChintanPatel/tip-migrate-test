@@ -13,6 +13,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,6 +64,7 @@ public class SupplierRatingService {
         for(SupplierRating supplierRating : ratingResponse){
             SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
             PropertyHelper.copyProperties(supplierRating, ratingDTO);
+            updateRiPercentages(ratingDTO);
             historyList.add(ratingDTO);
         }
 
@@ -71,6 +73,36 @@ public class SupplierRatingService {
 
         return response;
     }
+
+    private BigDecimal calcPercentage(BigDecimal total, BigDecimal value) {
+        BigDecimal percentage = BigDecimal.ZERO;
+        BigDecimal pct = new BigDecimal(100);
+
+        if (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0) {
+          percentage = value.divide(total);
+          percentage = percentage.multiply(pct);
+          percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
+        }
+       return percentage;
+    }
+
+    private BigDecimal calcOnTime(BigDecimal total, BigDecimal value1, BigDecimal value2) {
+        BigDecimal calcTotal;
+        calcTotal = value1.add(value2);
+        calcTotal = total.subtract(calcTotal);
+        return calcPercentage(total, calcTotal);
+    }
+
+    public void updateRiPercentages(SupplierRatingDTO ratingDTO) {
+        ratingDTO.setQtyPercentEarly(calcPercentage(ratingDTO.getPiecesTotal(), ratingDTO.getPiecesEarly()));
+        ratingDTO.setQtyPercentLate(calcPercentage(ratingDTO.getPiecesTotal(), ratingDTO.getPiecesLate()));
+        ratingDTO.setQtyPercentOnTime(calcOnTime(ratingDTO.getPiecesTotal(), ratingDTO.getPiecesLate(), ratingDTO.getPiecesEarly()));
+
+        ratingDTO.setLotPercentEarly(calcPercentage(ratingDTO.getLotTotal(), ratingDTO.getLotEarly()));
+        ratingDTO.setLotPercentLate(calcPercentage(ratingDTO.getLotTotal(), ratingDTO.getLotLate()));
+        ratingDTO.setLotPercentOnTime(calcOnTime(ratingDTO.getLotTotal(), ratingDTO.getLotLate(), ratingDTO.getLotEarly()));
+    }
+
 
 //    public List<SupplierRatingDTO> getSupplierRating(PortalRequestDTO aRequest) {
 //        long count = 0L;
