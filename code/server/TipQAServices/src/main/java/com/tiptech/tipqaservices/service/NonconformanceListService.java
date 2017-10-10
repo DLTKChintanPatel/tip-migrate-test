@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
+import com.tiptech.tipqadatamodel.domain.NclineC;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -120,32 +122,46 @@ public class NonconformanceListService {
        //Filtering with export license
        for(NcSQMListDTO ncRecord : tempNcRecords){
            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
-               ncRecords.add(ncRecord);
+               ncRecordsWithCauseCode.add(ncRecord);
            }
        }
        
-//       List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-//        //Filter those which doesn't have cause code
-//        for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
-//            NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
-//            if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || request.getLoginId().equals(ncRecord.getNcWhoResp())){
-//                ncRecords.add(ncRecord);
-//            }else{
-//                List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), request.getBusinessUnit());
-//                if(!isNull(nclines)){
-//                    if (!nclines.isEmpty()) {
-//                        boolean hasCauseCode = false; 
-//                        for(int i=0; i<nclines.size() && !hasCauseCode; i++){
-//                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
-//                        }
-//                        if(hasCauseCode){
-//                            ncRecords.add(ncRecord);
-//                        }
-//                    }
-//                }
-//            }
-//
-//        }
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Filter those which doesn't have cause code
+        for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
+            NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
+            if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || request.getLoginId().equals(ncRecord.getNcWhoResp())){
+                ncRecords.add(ncRecord);
+            }else{
+                boolean hasCauseCode = false; 
+                List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), request.getBusinessUnit());
+                if(!isNull(nclinesD)){        
+                    for(int i=0; i<nclinesD.size() && !hasCauseCode; i++){
+                        hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesD.get(i).getCauseCode());
+                    }
+                }
+                if(!hasCauseCode){
+                    List<NclineC> nclinesC =  nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), request.getBusinessUnit());
+                    if(!isNull(nclinesC)){        
+                        for(int i=0; i<nclinesC.size() && !hasCauseCode; i++){
+                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesC.get(i).getCaCode());
+                        }
+                    }
+                }
+                if(!hasCauseCode){
+                    List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), request.getBusinessUnit());
+                    if(!isNull(nclines)){        
+                        for(int i=0; i<nclines.size() && !hasCauseCode; i++){
+                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
+                        }
+                    }
+                }
+                if(hasCauseCode){
+                    ncRecords.add(ncRecord);
+                }
+            }
+
+        }
 
        HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
 

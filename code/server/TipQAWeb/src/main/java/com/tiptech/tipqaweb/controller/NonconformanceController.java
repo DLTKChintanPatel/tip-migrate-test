@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -656,6 +658,20 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getLoginidListForApprovalGroup", method = RequestMethod.PUT)
+    public @ResponseBody ApprovalGroupResponseDTO getLoginidListForApprovalGroup(@RequestBody ApprovalGroupRequestDTO request){
+        ApprovalGroupResponseDTO response = null;
+        try {
+            response = nonconformanceService.getApprovalGroupData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ApprovalGroupResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

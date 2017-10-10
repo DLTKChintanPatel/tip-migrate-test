@@ -631,7 +631,7 @@ public class SupplierMasterService {
 //        gHostVendorStatus.setLoginId(request.getLoginId());
 //        gHostVendorStatus.setProcessDesc(srPCodes.getProcessDescription());
 //        gHostVendorStatus.setAddDate(dateUtils.getCurrentDBDate());
-        gHostVendorStatus.setTranstat("R");
+//        gHostVendorStatus.setTranstat("R");
         supplierStatusCodesDao.updateGHostVendorStatus(gHostVendorStatus);
     }
 
