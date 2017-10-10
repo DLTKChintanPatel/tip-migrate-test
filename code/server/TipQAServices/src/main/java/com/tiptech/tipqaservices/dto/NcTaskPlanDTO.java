@@ -19,14 +19,10 @@ public class NcTaskPlanDTO {
     
     // Not in the Db
     private int index;
-    private boolean isTaskCompleting;
-    private boolean isTaskReopening;
     private boolean isExistInDb;
     private String resultsText;
     private String taskPlanText;
     private String taskPlanType;
-    private boolean inspectCompleteBool;
-    private boolean taskCompleteBool;
     //Db Fields
     private long ncTaskPlanPk;
     private long tpsn;
@@ -83,22 +79,6 @@ public class NcTaskPlanDTO {
 
     public void setIndex(int index) {
         this.index = index;
-    }
-
-    public boolean isIsTaskCompleting() {
-        return isTaskCompleting;
-    }
-
-    public void setIsTaskCompleting(boolean isTaskCompleting) {
-        this.isTaskCompleting = isTaskCompleting;
-    }
-
-    public boolean isIsTaskReopening() {
-        return isTaskReopening;
-    }
-
-    public void setIsTaskReopening(boolean isTaskReopening) {
-        this.isTaskReopening = isTaskReopening;
     }
 
     public boolean isIsExistInDb() {
@@ -421,21 +401,6 @@ public class NcTaskPlanDTO {
         this.taskPlanType = taskPlanType;
     }
 
-    public boolean isInspectCompleteBool() {
-        return inspectCompleteBool;
-    }
-
-    public void setInspectCompleteBool(boolean inspectCompleteBool) {
-        this.inspectCompleteBool = inspectCompleteBool;
-    }
-
-    public boolean isTaskCompleteBool() {
-        return taskCompleteBool;
-    }
-
-    public void setTaskCompleteBool(boolean taskCompleteBool) {
-        this.taskCompleteBool = taskCompleteBool;
-    }
     
     
 }

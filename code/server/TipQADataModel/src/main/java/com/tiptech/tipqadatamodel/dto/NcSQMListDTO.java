@@ -34,6 +34,7 @@ public class NcSQMListDTO {
     private long ncTypeRev;
     private Boolean isNcViewOnly;
     private String ncWhoResp;
+    private Long releaseNum;
     
 
     public String getSiteCode() {
@@ -147,6 +148,15 @@ public class NcSQMListDTO {
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
     }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+    
     
     
      
