@@ -6,115 +6,134 @@ class smRatingHistoryService {
         this.dataService = dataService;
     }
 
-    getSMListData() {
+    getSMRatingHistoryData(data) {
+        $log.info('getSMRatingHistoryData');
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            supplier: userData.restrictSupplier,
-            businessUnit: userData.businessUnit,
+            supplier: data.supplier,
+            businessUnit: data.businessUnit,
             securityGroups: userData.securityGroups
         }
-        return this.dataService.getSMList(request).then(result => result.data);
-    }
-
-    getSmTypeList() {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            businessUnit: userData.businessUnit
-        }
-        return this.dataService.getSmTypeList(request).then(result => result.data);
-    }
-
-    getSmData(data) {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            supplierNumber: userData.restrictSupplier,
-            siteCode: data.siteCode,
-            businessUnit: userData.businessUnit,
-            smsn: data.smsn,
-            typeRev: data.typeRev,
-            smType : data.smType
-        }
-        return this.dataService.getSmRecord(request).then(result => result.data);
+        return this.dataService.getSMRatingHistory(request).then(result => result.data);
     }
 
     getListGridColumns(lang){
          let columns = [
-            {            
+            {
                 alignment: 'center',
-                dataField: 'supplierNumber',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'ratingYear',
                 caption: lang.YEAR
-            }, 
+            },
             {
                 alignment: 'center',
-                dataField: 'supplierName',
+                dataField: 'ratingMonth',
                 caption: lang.MONTH
-            }, 
+            },
             {
                 alignment: 'center',
-                dataField: 'smType',
-                caption: lang.ACTIVITY
-            }, 
+                dataField: 'riActivity',
+                caption: lang.RI_ACTIVITY
+            },
             {
                 alignment: 'center',
-                dataField: 'smnumber',
-                caption: lang.RI_PIECES_ACCEPTED
-            }, 
+                dataField: 'ncActivity',
+                caption: lang.NC_ACTIVITY
+            },
             {
                 alignment: 'center',
-                dataField: 'smStatus',
-                caption: lang.RI_PIECES_REJECTED
+                dataField: 'poActivity',
+                caption: lang.PO_ACTIVITY
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
-                caption: lang.PERCENT_PIECES_ACCEPTED
-            },
-            {            
-                alignment: 'center',
-                dataField: 'smDateCreat',
-                caption: lang.RI_QUALITY_LOTS_ACCEPTED
-            },
-            {            
-                alignment: 'center',
-                dataField: 'smDateReq',
-                caption: lang.RI_QUALITY_LOTS_REJECTED
-            },
-            {            
-                alignment: 'center',
-                dataField: 'mfgPartNumber',
-                caption: lang.PERCENT_LOTS_ACCEPTED
-            },
-            {            
-                alignment: 'center',
-                dataField: 'smDateCreat',
+                dataField: 'overall1Month',
                 caption: lang.OVERALL_1_MONTH
-            }
-        ];
-        return columns;
-    }
-
-    getSmTypeListGridColumns(lang){
-         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'type',
-                caption: lang.SM_TYPE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.SM_TYPE_DESCRIPTION
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeStyle',
-                caption: lang.TYPE_STYLE
             },
             {
                 alignment: 'center',
-                dataField: 'smTypeClass',
-                caption: lang.TYPE_CLASSIFICATION
-            } 
+                dataField: 'overall3Month',
+                caption: lang.OVERALL_3_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'overall6Month',
+                caption: lang.OVERALL_6_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'overall12Month',
+                caption: lang.OVERALL_12_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'quality1Month',
+                caption: lang.QUALITY_1_MONTH
+            },
+            {
+                alignment: 'center',
+                dataField: 'quality3Month',
+                caption: lang.QUALITY_3_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'quality6Month',
+                caption: lang.QUALITY_6_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'quality12Month',
+                caption: lang.QUALITY_12_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'delivery1Month',
+                caption: lang.DELIVERY_1_MONTH
+            },
+            {
+                alignment: 'center',
+                dataField: 'delivery3Month',
+                caption: lang.DELIVERY_3_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'delivery6Month',
+                caption: lang.DELIVERY_6_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'delivery12Month',
+                caption: lang.DELIVERY_12_MONTH_AVG
+            },
+            {
+                alignment: 'center',
+                dataField: 'riDelivery',
+                caption: lang.RI_DELIVERY_RATING
+            },
+            {
+                alignment: 'center',
+                dataField: 'dpmo',
+                caption: lang.DPM_OVERALL_RATING
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncOverallFinal',
+                caption: lang.NC_FINAL_RATING
+            },
+            {
+                alignment: 'center',
+                dataField: 'caRate',
+                caption: lang.CA_FINAL_RATING
+            },
+            {
+                alignment: 'center',
+                dataField: 'qmiOverall',
+                caption: lang.QMI_RATING
+            }
         ];
         return columns;
     }

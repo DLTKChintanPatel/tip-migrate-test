@@ -120,7 +120,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     loadProcessCapabilities(params) {
         this.smProcessCapabilityGridData = [];
-        this.store = [];
         this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -298,10 +297,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
             let processCapabilityObject = {
                 srPCodesPk: 0,
                 processCode: selectedRows[i].processCode, 
-                // supplierNumber: this.suppliermasterSelectedRow.supplier,
-                // siteCode: this.suppliermasterSelectedRow.siteCode,                
-                supplierNumber: '9',            
-                siteCode: 'MFG SITE1',
+                supplierNumber: this.suppliermasterSelectedRow.supplier,
+                siteCode: this.suppliermasterSelectedRow.siteCode,
                 addDate: null,
                 status: null,
                 statusDescription: null,

@@ -18,6 +18,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
+        this.loginIdContainer = 'loginIdContainer';
         this.serialAssignGridData = [];
         this.scope = {};
         this.location =  $location;
@@ -643,11 +644,47 @@ class ncDiscrepancyController extends NonconformanceController {
             let params = {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name,
-                lineNumber: 1,
-    
+                recordIsViewOnly: this.isNcViewOnly,
+                lineNumber: 1
             }
             this.$state.go('app.nonconformance.nctaskplan', params);
         })
+    }
+
+    reassignNc(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.userData.restrictSupplier,
+                ncsn: this.ncRecord.ncsn
+            }
+            this.ncDiscrepancyService.reassignNc(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    updateNcRecordFieldAfterReassign(ncRecord){
+        this.ncRecord.whoModified = ncRecord.whoModified,
+        this.ncRecord.dateModified = ncRecord.dataModified,
+        this.ncRecord.revision = ncRecord.revision,
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.nonconformPk = ncRecord.nonconformPk
+        super.setHeaderInfo(this.ncRecord);
     }
 
     process(){
@@ -744,41 +781,102 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     saveData(cleanup) {
-        let ncLineList = angular.copy(this.ncDiscrepancyData.nclines);
-        for(var i=0; i < ncLineList.length; i++){
-            ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
-        }
-        let params = {
-            ncLineList: ncLineList,
-            ncsn:   this.ncRecord.ncsn,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId
-        }
-        if(cleanup){
-            super.saveAndCleanup(params, cleanup);
-        }
-        else{
-            return this.ncDiscrepancyService.saveNcDiscrepancy(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+        if(this.ncRecord.ncsn){
+            let ncLineList = angular.copy(this.ncDiscrepancyData.nclines);
+            for(var i=0; i < ncLineList.length; i++){
+                ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+            }
+            let params = {
+                ncLineList: ncLineList,
+                ncsn:   this.ncRecord.ncsn,
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId
+            }
+            if(cleanup){
+                super.saveAndCleanup(params, cleanup);
+            }
+            else{
+                return this.ncDiscrepancyService.saveNcDiscrepancy(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            this.ncDiscrepancyData.nclines = data.ncLineList;
+                            this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
+                            this.updateViews();
                         }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.ncDiscrepancyData.nclines = data.ncLineList;
-                        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
-                        this.updateViews();
-                    }
-                });
+                    });
+            }
         }
     }
 
+
     processToNextNcStatus(){
+        if(this.ncRecord.ncStatus == 'SPR' && this.ncType.dfltSupvr && this.ncType.dfltSupvr === this.ncType.dfltSupvr.toLowerCase()){
+            this.ncRecord.ncWhoResp = this.ncType.dfltSupvr;
+            processToNextStatus();
+        }
+        else if(this.ncRecord.ncStatus == 'WPD' && this.ncType.dfltApprGrpWpd && this.ncType.dfltApprGrpWpd === this.ncType.dfltApprGrpWpd.toLowerCase()){
+            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWpd;
+            processToNextStatus();
+        }
+        else{
+            let params ={};
+            if(this.ncRecord.ncStatus == 'SPR'){
+                params ={
+                    businessUnit: this.userData.businessUnit,
+                    approvalGroup: this.ncType.dfltSupvr
+                }
+            }
+            else if(this.ncRecord.ncStatus == 'WPD'){
+                params ={
+                    businessUnit: this.userData.businessUnit,
+                    approvalGroup: this.ncType.dfltApprGrpWpd
+                }
+            }
+            
+            this.ncDiscrepancyService.getApprovalData(params).
+                then(data => {
+                    if(data.message){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.loginIdGridData = data.loginIdList;
+                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
+                            angular.element('#loginIdModal').modal('show');
+                        }
+                        else{
+                            this.ncRecord.ncWhoResp = data.approvalGroup
+                            this.processToNextStatus();
+                        }
+                    }
+                })
+            }
+        }
+    
+
+    loginIdModalClickOk(){
+        this.ncRecord.ncWhoResp = this.assignToTemp;
+        angular.element('#loginIdModal').modal('hide');
+        this.processToNextStatus();
+    }
+
+    loginIdModalClickCancel(){
+        this.assignToTemp = null;
+        angular.element('#loginIdModal').modal('hide');
+    }
+
+
+    processToNextStatus(){
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
@@ -803,7 +901,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.ncDiscrepancyService.getNcRecord(reqParams).
                             then(ncData => {
                                 if(ncData.message){
-
+                                    this.warningMessage = ncData.message;
+                                    angular.element('#warningMess').modal('show');
                                 }else{
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
@@ -1254,6 +1353,8 @@ class ncDiscrepancyController extends NonconformanceController {
     getSerialAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
@@ -1282,6 +1383,8 @@ class ncDiscrepancyController extends NonconformanceController {
     getTraceGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
         }
         gridConfig['scrolling'] = { 
@@ -1315,6 +1418,8 @@ class ncDiscrepancyController extends NonconformanceController {
     getAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
         }
         gridConfig['scrolling'] = { 
@@ -1524,6 +1629,8 @@ class ncDiscrepancyController extends NonconformanceController {
     getStandardDispoGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getStandardDispoGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
@@ -1591,6 +1698,44 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    getLoginIdGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncDiscrepancyService.getLoginIdGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(this.loginIdContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.setData(e.component.getSelectedRowsData(0)[0]);
+            }
+            else{
+                this.setData(e.component.getSelectedRowsData(0));
+            }
+        }
+        gridConfig['paging'] = { 
+            pageSize: 10 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick getLoginIdGridConfig', e);
+            this.setData(e.data)
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);         
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    setData(data){
+        if(data){
+            this.assignToTemp = data.loginid;
+        }
+    }
 
     /** Convert all string date into javascript object to display in UI*/
     // formatDate(){
