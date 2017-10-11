@@ -21,6 +21,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
@@ -497,15 +498,24 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return (Timestamp)query.uniqueResult();
     }
     
-    public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters ){
+    public List<NcTaskPlan> getNcTaskPlansFromDb(String businessUnit, long ncsn, List<String> letters, long[] lineNumbers ){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskPlan.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ncsn", ncsn));
-        //If there is no letter in list, then return task plan for all letter
-        if(letters != null){
-            cr.add(Restrictions.in("ncLetter", letters));
+        
+        if(!isNull(letters) && letters.size() > 0){
+            if(letters.size() > 1){
+                Criterion rest1= Restrictions.and(Restrictions.eq("ncLetter", letters.get(0)), Restrictions.eq("lineNumber", lineNumbers[0]));
+                Criterion rest2= Restrictions.and(Restrictions.eq("ncLetter", letters.get(1)), Restrictions.eq("lineNumber", lineNumbers[1]));
+                cr.add(Restrictions.or(rest1, rest2));
+            }else{
+                cr.add(Restrictions.eq("ncLetter", letters.get(0)));
+                cr.add(Restrictions.eq("lineNumber", lineNumbers[0]));
+            }
         }
+        //If there is no letter in list, then return task plan for all letter
+
         List<NcTaskPlan> ncTaskPlanList = cr.list();   
         return ncTaskPlanList;
     }

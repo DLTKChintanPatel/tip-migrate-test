@@ -29,11 +29,12 @@ public class NcSQMListDTO {
     private Date ncDateClosed;
     private String ncSummary;
     private String ncPo;
-    private long ncLn;
+    private Long ncLn;
     private long ncsn;
     private long ncTypeRev;
     private Boolean isNcViewOnly;
     private String ncWhoResp;
+    private Long releaseNum;
     
 
     public String getSiteCode() {
@@ -108,11 +109,11 @@ public class NcSQMListDTO {
         this.ncPo = ncPo;
     }
 
-    public long getNcLn() {
+    public Long getNcLn() {
         return ncLn;
     }
 
-    public void setNcLn(long ncLn) {
+    public void setNcLn(Long ncLn) {
         this.ncLn = ncLn;
     }
 
@@ -147,6 +148,15 @@ public class NcSQMListDTO {
     public void setNcWhoResp(String ncWhoResp) {
         this.ncWhoResp = ncWhoResp;
     }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+    
     
     
      

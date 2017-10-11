@@ -100,17 +100,14 @@ public class PurchasingDetailService {
 
     public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
 
-        PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
-
-        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit()));
-
-        return response;
+        return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit());
 
     }
 
     public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
 
         PurchasingDetailClauseDeleteResponseDTO response = new PurchasingDetailClauseDeleteResponseDTO();
+        response.setCompleted(false);
 
         response.setCompleted(purchasingDetailDao.deleteClause(request.getRiPoLineItemClausePk()));
 

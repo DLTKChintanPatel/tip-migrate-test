@@ -794,6 +794,10 @@ ENTER_VALID_LOGINID = Enterd loginid is Invalid. Please enter valid loginid.
 ENTER_TASK_CODE = Please enter in a Results Comment for Task Code
 W_TASKSEQ = with task sequence
 DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE = Date Extended cannot be before Date Action Due for Task Code
+DATE_ACTION_DUE_REQ = Date Action Due Required for Task Code
+CLOSE_CA = Nonconformance cannot be closed. Please close associated Corrective Action record.
+RELEASE_NUM =  Release Number
+SELECT_LOGINID = Select LoginId to assign
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -829,6 +833,10 @@ ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
 SEQENCE = Sequence
 INSPECTION_QTY = Inspection
+PASS = Pass
+FAIL = Fail
+INSTRUCTIONS = Instructions
+
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
@@ -898,6 +906,9 @@ DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
 TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code
 QTY_NOT_VALID_FOR_DIS = Sum of line quantities for all lines does not match Nonconforming Qty.
+ENTER_REAS_COMMENT = Reassignment comment is required.
+ENTER_REASSIGNMENT_COMMENT = Enter Reassignment Comment
+
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
