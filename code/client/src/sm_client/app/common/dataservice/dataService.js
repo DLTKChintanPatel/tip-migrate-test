@@ -1342,31 +1342,31 @@ class DataService {
 
      //Source Inspection 
     getSIList(params){
-        return this.doPut('si/list', params);
+        return this.doPut('Si/list', params);
     }
 
 	getSIRecord(params){
-        return this.doPut('si/getSIRecords', params);
+        return this.doPut('Si/getSIRecords', params);
     }
 
     getSIVendor(params){
-        return this.doPut('si/getSIRecords', params);
+        return this.doPut('Si/getSIRecords', params);
     }
 
     setSICreate(params){
-         return this.doPut('si/create', params);
+         return this.doPut('Si/create', params);
     }
 
     getSIConfig(params){
-         return this.doPut('si/createBegin', params);
+         return this.doPut('Si/createBegin', params);
     }
 
 	getSiIdentiData(params){
-         return this.doPut('si/getSiIdentification', params);
+         return this.doPut('Si/getSiIdentification', params);
     }
 
     getInitiatedCritData(params){
-            return this.doPut('si/criteriaInitiate', params);
+            return this.doPut('Si/criteriaInitiate', params);
     }
 
     saveInspection(saveRequest, hideLoadPanel, sync) {
@@ -1382,6 +1382,14 @@ class DataService {
     }
 
     //SupplierMaster
+    getSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/list', request);
+    }
+
+    updateSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/update', request);
+    }
+
     getSupplierSites(request){
         return this.doPut('sm/getSupplierSites', request);
     }
@@ -1435,8 +1443,11 @@ class DataService {
     }
 
     getSMRatingHistory(params){
-        $log.info('loadRatingHistoryGrid');
         return this.doPut('SupplierPerformance/getRatingHistory', params);
+    }
+
+    getSMPartCertification(params){
+        return this.doPut('/sm/getPartCertification', params);
     }
 
     getPurchasingDetailList(params){
@@ -1505,20 +1516,22 @@ class DataService {
     getSupplierRecoveryDocumentTypeList(params){
         return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
+    getMonthlyResultsLists(params){
+        return this.doPut('SupplierPerformance/getMonthlyResults', params);
+    }
+    getMonthlyResultsByCalcTypeLists(params){
+        return this.doPut('SupplierPerformance/getMonthlyResultsByCalcType', params);
+    }
     getPartStatusList(params){
-        return this.doPut('/sm/partStatusList', params);
+        return this.doPut('sm/partStatusList', params);
     }
 
     savePartStatus(params){
-        return this.doPut('/sm/savePartStatus/', params);
-    }
-
-    getSupplierStatusList(params){
-        return this.doPut('/configuration/supplierStatus/list', params);
+        return this.doPut('sm/savePartStatus/', params);
     }
 
     getHostOrganizationList(params){
-        return this.doPut('/sm/getHostOrganization', params);
+        return this.doPut('sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){

@@ -21,9 +21,11 @@ class Enums {
         this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer'
         this.SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery'
         this.PROCESS_CAPABILITY_GRID_CONTAINER = 'smProcessCapabilityGridContainer';
-        this.PROCESS_CAPABILITY_GRID_GENERIC_NAME = 'processcapability'
+        this.PROCESS_CAPABILITY_GRID_GENERIC_NAME = 'processcapability';
         this.PROCESS_CODES_SELECT_GRID_CONTAINER = 'processCodesSelectGridContainer';
-        this.PROCESS_CODES_SELECT_GRID_GENERIC_NAME = 'processcodeselect'
+        this.PROCESS_CODES_SELECT_GRID_GENERIC_NAME = 'processcodeselect';
+        this.SUPPLIER_STATUS_GRID_CONTAINER = 'smSupplierStatusGridContainer';
+        this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
     }
 }
 

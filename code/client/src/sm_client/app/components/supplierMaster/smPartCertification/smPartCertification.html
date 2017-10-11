@@ -1,0 +1,22 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMListParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-7">
+                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickNext()">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickLast()">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+            </div>
+        </div>
+        <tipgrid gridcontainer="vm.smPartCertificationGridContainer" gridconfig="vm.smPartCertificationGridConfig" results="vm.smPartCertificationGridData"></tipgrid>
+        <div style="clear: both;"></div>
+    </div>
+</div>
