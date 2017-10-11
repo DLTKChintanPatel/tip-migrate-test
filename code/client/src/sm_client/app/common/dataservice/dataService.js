@@ -1341,31 +1341,31 @@ class DataService {
 
      //Source Inspection 
     getSIList(params){
-        return this.doPut('si/list', params);
+        return this.doPut('Si/list', params);
     }
 
 	getSIRecord(params){
-        return this.doPut('si/getSIRecords', params);
+        return this.doPut('Si/getSIRecords', params);
     }
 
     getSIVendor(params){
-        return this.doPut('si/getSIRecords', params);
+        return this.doPut('Si/getSIRecords', params);
     }
 
     setSICreate(params){
-         return this.doPut('si/create', params);
+         return this.doPut('Si/create', params);
     }
 
     getSIConfig(params){
-         return this.doPut('si/createBegin', params);
+         return this.doPut('Si/createBegin', params);
     }
 
 	getSiIdentiData(params){
-         return this.doPut('si/getSiIdentification', params);
+         return this.doPut('Si/getSiIdentification', params);
     }
 
     getInitiatedCritData(params){
-            return this.doPut('si/criteriaInitiate', params);
+            return this.doPut('Si/criteriaInitiate', params);
     }
 
     saveInspection(saveRequest, hideLoadPanel, sync) {
