@@ -829,6 +829,10 @@ ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
 SEQENCE = Sequence
 INSPECTION_QTY = Inspection
+PASS = Pass
+FAIL = Fail
+INSTRUCTIONS = Instructions
+
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
