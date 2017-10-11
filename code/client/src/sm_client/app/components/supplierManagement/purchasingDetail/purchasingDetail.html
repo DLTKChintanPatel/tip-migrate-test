@@ -45,10 +45,10 @@
                 <input type="text" style="width:100%" class="form-control input-sm" id="shipmentNumber" readonly ng-model="vm.purchaseData.shipmentNumber">
             </div>
             <div class="col-sm-12">
-                <button class="btn btn-xs" ng-disabled="!vm.pdService.anyCurrentShipments" title="First Shipment" ng-click="vm.moveToFirstShipment()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn btn-xs" ng-disabled="!vm.pdService.anyCurrentShipments" title="Previous Shipment" ng-click="vm.movePrevShipment()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button class="btn btn-xs" ng-disabled="!vm.pdService.anyCurrentShipments" title="Next Shipment" ng-click="vm.moveNextShipment()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button class="btn btn-xs" ng-disabled="!vm.pdService.anyCurrentShipments" title="Last Shipment" ng-click="vm.moveToLastShipment()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.pdService.shipFirst" title="First Shipment" ng-click="vm.moveToFirstShipment()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.pdService.shipPrev" title="Previous Shipment" ng-click="vm.movePrevShipment()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.pdService.shipNext" title="Next Shipment" ng-click="vm.moveNextShipment()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                <button class="btn btn-xs" ng-disabled="!vm.pdService.shipLast" title="Last Shipment" ng-click="vm.moveToLastShipment()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
         <div class="col-sm-3">

@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+
 
 class PoLineController extends PurchasingDetailController{
     constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
@@ -10,19 +12,44 @@ class PoLineController extends PurchasingDetailController{
         this.dataService = dataService;  
         this.poLineService = poLineService;   
         this.vari = this.dataService.returnLanguage();    
-        
+
+              
      //   this.poLineDetails = this.poLineService.currentPOLine;
         this.poLineNoteAttachSettings = {};
-        this.causeNotesAttachSettings = {};
+        this.clauseNotesAttachSettings = {};
         this.selectedClauseNote = "";
 
+        $log.info('this.poLineService.currentPOLine.clauses :' + this.poLineService.currentPOLine.clauses);
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.poLineService.currentPOLine.clauses,
+            paginate: false
+        }); 
+        $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList);
+
         this.gridContainer = 'gridContainer';
-        this.gridConfig = this.listGridConfig();
+        this.poLineService.getPurchaseLineClauseList().then(data => {
+            $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList.length);
+            this.gridConfig = this.listGridConfig();
+        });
         this.gridcanedit = false;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });       
+        });    
+        
+        if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
+            var params = 
+            {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.poLineService.getRouteCodeList(params).then(data => {
+                $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList.length);
+                $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList[0]); 
+            });
+        } else {
+            $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList.length);
+        }  
+        $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList[0]);     
 
         this.initAttachmentBars();
 
@@ -40,7 +67,7 @@ class PoLineController extends PurchasingDetailController{
                 ngChangeEventName: "", 
             }
         ];
-        this.causeNotes =[
+        this.clauseNotes = [
             {
                 id: "clauseNotes",
                 elementType: "attachmentbarWithTextarea",
@@ -49,14 +76,19 @@ class PoLineController extends PurchasingDetailController{
                 isReadOnly: true,
                 dataSourceName: "selectedClauseNote",
                 bindValue: "descriptionText",
-                attachmentSettingsName: "causeNotesAttachSettings",
+                attachmentSettingsName: "clauseNotesAttachSettings",
                 attachmentSaveEventName: "",
                 ngChangeEventName: "", 
             }
         ];
 
         this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
-        this.assignUILayoutDataSources(this.causeNotes);
+        this.assignUILayoutDataSources(this.clauseNotes);
+
+        this.poLineService.activeNew = true;
+        this.poLineService.activeDelete = false;
+        this.poLineService.activeSave = false;
+        this.poLineService.activeCancel = false;
     }
 
     initAttachmentBars() {
@@ -72,7 +104,7 @@ class PoLineController extends PurchasingDetailController{
             viewingDoc: false
         };
 
-        this.causeNotesAttachSettings = {
+        this.clauseNotesAttachSettings = {
             isViewOnly: true,
             moduleType: "RI",
             canInsertAttachment: false,
@@ -85,7 +117,7 @@ class PoLineController extends PurchasingDetailController{
         };
 
         this.setupAttachBars(this.poLineNoteAttachSettings);
-        this.setupAttachBars(this.causeNotesAttachSettings);
+        this.setupAttachBars(this.clauseNotesAttachSettings);
 
     }
 
@@ -95,19 +127,52 @@ class PoLineController extends PurchasingDetailController{
     }
 
     listGridConfig(){
+        let self = this;
+
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
+        gridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'clauseCode') {
+                    col.lookup = {
+                        dataSource: self.poLineService.clauseList,
+                        valueExpr: 'clauseCode',
+                        displayExpr: 'clauseCode'
+                    }
+                }
+            });
+        } 
+       
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
+            this.mapSource.load();
+            $log.info('onContentReady', e);     
         }
 
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
             this.getClauseNote(e.selectedRowsData[0]);
+            $log.info('onSelectionChanged', e);
         }
-        
+
+        /** adding the onValueChanged call back to onEditorPreparing event so that we get an event to process 
+         *  in a new row dropdown (when dropdown value changes onValueChanged is called) */
+        gridConfig['onEditorPreparing'] = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.dataField == "clauseCode") {
+                
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    self.selectClause(args.value);
+                }
+            }
+        }
+
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            self.selectClauseRow();
+        }
+
         return gridConfig;   
     }
 
@@ -139,17 +204,149 @@ class PoLineController extends PurchasingDetailController{
         } 
     }
 
-    newClause(){
-//TODO Finish
-    }
     deleteClause(){
-//TODO Finish
+        let self = this;
+        //
+        var dataGrid = getGridInstance(this.gridContainer);
+        var cdata = dataGrid.getSelectedRowsData();
+        $log.info('cdata length: ' + cdata.length);
+        var keys = dataGrid.getSelectedRowKeys();
+        $log.info("keys length: " + keys.length);
+        if (cdata.length === 1){
+            var pk = cdata[0].riPoLineItemClausePk;
+            $log.info('delete pk: ' + pk); 
+
+            // delete from db
+            var params = self.poLineService.getParamBase();
+            params.riPoLineItemClausePk = pk;
+            $log.info("delete params: " + params);
+            var response = self.poLineService.deleteClause(params);
+            $log.info("delete response: " + response.completed)
+
+            // delete from model
+            var idx = dataGrid.getRowIndexByKey(keys[0]);
+            $log.info("delete RowIndex: " + idx);
+            if (self.poLineService.currentPOLine.clauses[idx].riPoLineItemClausePk === pk) {
+                self.poLineService.currentPOLine.clauses.splice(idx, 1);
+            } else {
+                // find the right index
+                for (var i = 0; i < self.poLineService.clauseList.length; i++) {
+                    if (self.poLineService.currentPOLine.clauses[i].riPoLineItemClausePk === pk) {
+                        $log.info("delete RowIndex: " + i);
+                        self.poLineService.currentPOLine.clauses.splice(i, 1);
+                        break;
+                    }
+                }
+            }
+            dataGrid.repaint();
+
+            this.poLineService.activeNew = true;
+            this.poLineService.activeDelete = false;
+            this.poLineService.activeSave = false;
+            this.poLineService.activeCancel = false;
+        }
+    
     }
+
+    newClause(){
+        var dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.deselectAll();
+        dataGrid.addRow();
+        $log.info('newClause'); 
+        this.poLineService.activeNew = false;
+        this.poLineService.activeDelete = false;
+        this.poLineService.activeSave = true;
+        this.poLineService.activeCancel = true;
+    }
+
+    selectClause(val){
+        var dataGrid = getGridInstance(this.gridContainer);
+        let self = this;
+        for (var i = 0; i < self.poLineService.clauseList.length; i++) { 
+            var clauseInfo = self.poLineService.clauseList[i];
+            if (clauseInfo.clauseCode !== val) {
+                continue;
+            }
+
+            dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
+            dataGrid.cellValue(0, "businessUnit", clauseInfo.businessUnit);
+            let userData = self.dataService.getUser().getUserData();
+            dataGrid.cellValue(0, "origBusinessUnit", userData.masterBusinessUnit);
+            dataGrid.cellValue(0, "clauseMtsn", clauseInfo.clauseMtsn);
+            dataGrid.cellValue(0, "attachmentGrp", clauseInfo.attachmentGrp);
+            dataGrid.cellValue(0, "gClauseCodePk", clauseInfo.gClauseCodePk);
+            dataGrid.cellValue(0, "clauseCode", val);
+            dataGrid.cellValue(0, "riPoLineItemClausePk", 0);
+            
+            break;
+        }
+    }
+
+    selectClauseRow() {
+        if (this.poLineService.activeSave ) {
+            // We're adding a row
+            cancelClause();
+        }
+        this.poLineService.activeNew = true;
+        this.poLineService.activeDelete = true;
+        this.poLineService.activeSave = false;
+        this.poLineService.activeCancel = false;
+    }
+
     saveClause(){
-//TODO Finish
+        let self = this;
+        var dataGrid = getGridInstance(this.gridContainer);
+        // save to db
+        var params = self.poLineService.getParamBase();
+        var cc = dataGrid.cellValue(0, "clauseCode");
+        var po = self.poLineService.currentPOLine.poNumber;
+        var pol = self.poLineService.currentPOLine.poLine;
+        params.clauseCode = cc;
+        params.poLine = pol;
+        params.poNumber = po;
+        var response = self.poLineService.createClause(params);
+        // save to model
+        dataGrid.saveEditData();
+        //
+        var cl = self.poLineService.currentPOLine.clauses;
+        for (var i = 0; i < cl.length; i++ ) {
+            var c = cl[i];
+            if ( c.clauseCode !== cc ) {
+                continue;
+            }
+            c.riPoLineItemClausePk = response.riPoLineItemClausePk;
+            break;
+        }
+        this.poLineService.activeNew = true;
+        this.poLineService.activeDelete = false;
+        this.poLineService.activeSave = false;
+        this.poLineService.activeCancel = false;
     }
+
     cancelClause(){
-//TODO Finish
+        var dataGrid = getGridInstance(this.gridContainer);
+        $log.info('cancelClause'); 
+        dataGrid.cancelEditData();
+        this.poLineService.activeNew = true;
+        this.poLineService.activeDelete = false;
+        this.poLineService.activeSave = false;
+        this.poLineService.activeCancel = false;
+    }
+
+    Update(){
+        var self = this;
+        var updateRecord = 
+        {
+            "poNumber": self.poLineService.currentPOLine.poNumber, 
+            "poLine": self.poLineService.currentPOLine.poLine,
+            "releaseNumber": self.poLineService.currentPOLine.releaseNumber,
+            "businessUnit": self.poLineService.currentPOLine.businessUnit,
+            "routeCode": self.poLineService.currentPOLine.routeCode,
+            "inspRequired": self.poLineService.currentPOLine.inspRequired,
+            "poLineStatus": self.poLineService.currentPOLine.poLineStatus,
+            "hostOrganization": self.poLineService.currentPOLine.hostOrganization,
+            "revision": self.poLineService.currentPOLine.revision
+        }
     }
 }
 
