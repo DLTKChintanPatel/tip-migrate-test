@@ -106,21 +106,23 @@ class SupplierMasterController extends ComponentController{
     }
 
     getSupplierSites(){
-        let selectedRows = this.domain.getSmRecord();
-        if(selectedRows && !this.domain.siteCodes){
-            let params = {
-                supplierNumber: selectedRows.supplier,
-                businessUnit: this.userData.businessUnit,
-                loginId: this.userData.businessUnit,
+        if(this.domain.smRecords){
+            let selectedRows = this.domain.getSmRecord();
+            if(selectedRows && !this.domain.siteCodes){
+                let params = {
+                    supplierNumber: selectedRows.supplier,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                }
+                this.dataService.getSupplierSites(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        this.domain.setSiteCodeList(data.data.siteCodeList);
+                        if(data.data.siteCodeList.length > 0){
+                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);                        
+                        }
+                    });
             }
-            this.dataService.getSupplierSites(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    this.domain.setSiteCodeList(data.data.siteCodeList);
-                    if(data.data.siteCodeList.length > 0){
-                        this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);                        
-                    }
-                });
         }
     }
 

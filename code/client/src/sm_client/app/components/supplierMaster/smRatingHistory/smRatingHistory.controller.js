@@ -622,7 +622,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 bindValue: "piecesLate",
             },
             {
-                id: "piecesEarlyPct",
+                id: "qtyPercentEarly",
                 elementType: "input",
                 displayLabelID: "PCT_PIECES_RECEIVED_EARLY",
                 isVisible: true,
@@ -630,10 +630,10 @@ class SmRatingHistoryController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "piecesEarlyPct",
+                bindValue: "qtyPercentEarly",
             },
             {
-                id: "piecesLatePct",
+                id: "qtyPercentLate",
                 elementType: "input",
                 displayLabelID: "PCT_PIECES_RECIEVED_LATE",
                 isVisible: true,
@@ -641,10 +641,10 @@ class SmRatingHistoryController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "piecesLatePct",
+                bindValue: "qtyPercentLate",
             },
             {
-                id: "piecesOntimePct",
+                id: "qtyPercentOnTime",
                 elementType: "input",
                 displayLabelID: "PCT_PIECES_RECIEVED_ONTIME",
                 isVisible: true,
@@ -652,7 +652,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "piecesOntimePct",
+                bindValue: "qtyPercentOnTime",
             },
             {
                 id: "riDelivery",
@@ -702,7 +702,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 bindValue: "lotLate",
             },
             {
-                id: "lotEarlyPct",
+                id: "lotPercentEarly",
                 elementType: "input",
                 displayLabelID: "PCT_LOTS_RECEIVED_EARLY",
                 isVisible: true,
@@ -710,10 +710,10 @@ class SmRatingHistoryController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "lotEarlyPct",
+                bindValue: "lotPercentEarly",
             },
             {
-                id: "lotLatePct",
+                id: "lotPercentLate",
                 elementType: "input",
                 displayLabelID: "PCT_LOTS_RECEIVED_LATE",
                 isVisible: true,
@@ -721,10 +721,10 @@ class SmRatingHistoryController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "lotLatePct",
+                bindValue: "lotPercentLate",
             },
             {
-                id: "lotOntimePct",
+                id: "lotPercentOnTime",
                 elementType: "input",
                 displayLabelID: "PCT_LOTS_RECEIVED_ONTIME",
                 isVisible: true,
@@ -732,7 +732,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "currentRating",
-                bindValue: "lotOntimePct",
+                bindValue: "lotPercentOnTime",
             }
         ];
 
