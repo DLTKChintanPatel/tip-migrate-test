@@ -3,20 +3,20 @@
 'use strict';
 import angular from 'angular';
 import 'angular-mocks';
-import smPNCerts from './smPNCerts';
-import SmPNCertsController from './smPNCerts.controller';
-import smPNCertsComponent from './smPNCerts.component';
-import SmPNCertsTemplate from './smPNCerts.html!text';
+import smPartCertification from './smPartCertification';
+import smPartCertificationController from './smPartCertification.controller';
+import smPartCertificationComponent from './smPartCertification.component';
+import smPartCertificationTemplate from './smPartCertification.html!text';
 
-describe('smPNCerts', ()=>{
+describe('smPartCertification', ()=>{
 	let $rootScope,
 	makeController;
 
-	beforeEach(angular.mock.module(smPNCerts.name));
+	beforeEach(angular.mock.module(smPartCertification.name));
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new SmPNCertsController();
+			return new smPartCertificationController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('smPNCerts', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(SmPNCertsTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(smPartCertificationTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = SmPNCertsComponent();
+			let component = smPartCertificationComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(SmPNCertsTemplate);
+				expect(component.template).to.equal(smPartCertificationTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('smPNCerts', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(SmPNCertsController);
+				expect(component.controller).to.equal(smPartCertificationController);
 			});
 	});
 });

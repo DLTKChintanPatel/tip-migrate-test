@@ -1442,8 +1442,11 @@ class DataService {
     }
 
     getSMRatingHistory(params){
-        $log.info('loadRatingHistoryGrid');
         return this.doPut('SupplierPerformance/getRatingHistory', params);
+    }
+
+    getSMPartCertification(params){
+        return this.doPut('/sm/getPartCertification', params);
     }
 
     getPurchasingDetailList(params){
