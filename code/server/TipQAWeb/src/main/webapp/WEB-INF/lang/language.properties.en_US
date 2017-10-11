@@ -1178,7 +1178,8 @@ PCT_LATE = Percent Late
 RATING_MONTH = Rating Month
 RATING_YEAR = Rating Year
 
-#smPNCerts.html
+#smPartCertifcation.html
+PART_CERTIFICATION = Part Certification
 CERTIFIED = Certified
 CERT_REV_CODE = Cert Rev Code
 HOST_ORGANIZATION = Host Organization
