@@ -116,4 +116,10 @@ public final class EnumTypes {
         }
     };
     
+    public static enum STATUS_CODE_TYPE {
+        SUPPLIER,
+        PART,
+        COMMODITY,
+        ALL
+    };
 }

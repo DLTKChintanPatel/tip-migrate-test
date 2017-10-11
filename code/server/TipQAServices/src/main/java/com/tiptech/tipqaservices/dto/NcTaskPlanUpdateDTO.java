@@ -20,6 +20,7 @@ public class NcTaskPlanUpdateDTO {
     private String restrictTaskCompletion;
     private List<NcTaskPlanDTO> ncTaskPlans;
     private List<String> letters;
+    private long[] lineNumbers;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -68,6 +69,15 @@ public class NcTaskPlanUpdateDTO {
     public void setLetters(List<String> letters) {
         this.letters = letters;
     }
+
+    public long[] getLineNumbers() {
+        return lineNumbers;
+    }
+
+    public void setLineNumbers(long[] lineNumbers) {
+        this.lineNumbers = lineNumbers;
+    }
+    
     
     
 }
