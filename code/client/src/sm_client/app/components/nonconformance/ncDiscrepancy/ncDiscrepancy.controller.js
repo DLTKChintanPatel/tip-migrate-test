@@ -651,12 +651,51 @@ class ncDiscrepancyController extends NonconformanceController {
         })
     }
 
+    
+    reassignNcPrompt(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            if(this.ncType.reasCmntPrmpt == 'T'){
+                angular.element('#reassignModel').modal('show');
+            }
+            else{
+                this.reassignNc();
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignCmntOkClick(){
+        if(this.ncType.forceReassignComment == 'T'){
+            if(!this.reassignComntText || this.reassignComntText.length == 0){
+                $("#reassignCmntTextArea").css("border-color","red");
+                return
+            }
+            else{
+                angular.element('#reassignModel').modal('hide');
+                this.reassignNc(); 
+            }
+        }
+        else{
+            angular.element('#reassignModel').modal('hide');
+            this.reassignNc(); 
+        }
+    }
+
+    reassignCmntCancelClick(){
+        this.reassignComntText ="";
+        angular.element('#reassignModel').modal('hide');
+    }
+
     reassignNc(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.userData.restrictSupplier,
-                ncsn: this.ncRecord.ncsn
+                ncsn: this.ncRecord.ncsn,
+                reassignComntText: this.reassignComntText
             }
             this.ncDiscrepancyService.reassignNc(params).then(data =>{
                 if(data.message){
@@ -841,8 +880,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     approvalGroup: this.ncType.dfltApprGrpWpd
                 }
             }
-            
-            this.ncDiscrepancyService.getApprovalData(params).
+            if(params.approvalGroup){
+                this.ncDiscrepancyService.getApprovalData(params).
                 then(data => {
                     if(data.message){
                         this.warningMessage = data.message;
@@ -861,7 +900,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 })
             }
+            else{
+                this.processToNextStatus();
+            }
         }
+    }
     
 
     loginIdModalClickOk(){
