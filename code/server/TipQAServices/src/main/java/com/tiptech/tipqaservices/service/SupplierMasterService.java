@@ -70,6 +70,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
@@ -714,4 +718,67 @@ public class SupplierMasterService {
             return supplierMasterDAO.deletePartStatus(partStatus.getSrPartNumberStatusPk());
     
     }
+    
+/*    
+    public SrCommodityStatusMassUpdateResponseDTO processSrCommodityStatusMassUpdate(SrCommodityStatusMassUpdateRequestDTO req) throws Exception {
+        SrCommodityStatusMassUpdateResponseDTO response = new SrCommodityStatusMassUpdateResponseDTO();
+    
+        List<SrCommodityStatusSaveRequestDTO> partStatusRecords = req.getSrCommodityStatusRecords();
+        List<SrCommodityStatusSaveResponseDTO> responseRecords = new ArrayList<SrCommodityStatusSaveResponseDTO>();
+
+        SrPartNumberStatus partStatus = null;
+        SrCommodityStatusSaveResponseDTO partStatusResponse = null;
+        for (SrCommodityStatusSaveRequestDTO record : partStatusRecords) {
+                  partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
+                                                                         record.getPartNumber(),
+                                                                         record.getSiteCode(),
+                                                                         record.getHostOrganization());
+                  
+                 record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
+                 partStatusResponse = this.createOrUpdatePartStatus(record); 
+                 
+                 responseRecords.add(partStatusResponse);
+        }
+        response.setSrCommodityStatusSaveResponseDTOList(responseRecords);
+        return response;
+    }
+    
+    public SrCommodityStatusListResponseDTO getSrCommodityStatusList(SrCommodityStatusRequestDTO req){
+        SrCommodityStatusListResponseDTO response = new SrCommodityStatusListResponseDTO();
+        List<SrCommodityStatusResponseDTO> responseList = null;
+        responseList = supplierMasterDAO.getSrCommodityStatusList(req.getBusinessUnit(), 
+                                                       req.getSupplierNumber(),
+                                                       req.getSiteCode());
+        
+        response.setSrCommodityStatusResponseDTO(responseList);
+        response.setBusinessUnit(req.getBusinessUnit());
+        return response;
+    }
+
+    public SrCommodityStatusSaveResponseDTO saveSrCommodityStatus(SrCommodityStatusSaveRequestDTO req) throws Exception{
+        SrCommodityStatusSaveResponseDTO response = new SrCommodityStatusSaveResponseDTO();
+        
+        SrCommodityStatus partStatus = new SrCommodityStatus(); 
+        BeanUtils.copyProperties(req, partStatus, "");
+            
+        boolean success = srPartNumberStatusDAO.updateSmRecord(partStatus);
+        response.setIsSuccess(success);
+        response.setSmRecord(partStatus);
+        return response;
+    }
+
+   public SrCommodityStatusResponseDTO getSrCommodityStatusRecord(PartStatusRequestDTO req){
+        SrCommodityStatusResponseDTO response = new SrCommodityStatusResponseDTO();
+        SrCommodityStatus record = null;
+        record = srPartNumberStatusDAO.getPartStatusRecord( req.getSupplierNumber(),
+                                                              req.getPartNumber(),
+                                                              req.getSiteCode(),
+                                                              req.getHostOrganization());
+        BeanUtils.copyProperties(record, response, "");
+            
+        
+        return response;
+    }
+
+  */  
 }
