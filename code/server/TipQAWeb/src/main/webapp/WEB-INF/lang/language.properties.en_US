@@ -857,9 +857,9 @@ ROW_ORDER = Row Order
 #NC
 MOSITURE = Moisture Sensitivity
 RECEIVER_NUMBER = Receiver Number
-LOT_QTY_NOT_EMPTY = Quantity Lot cannot not be empty or Zero.
-NC_QTY_NOT_EMPTY = Quantity Nonconforming cannot be empty or Zero.
-NC_QTY_GREATER_THAN_LOT_QTY = Quantity Nonconforming cannot be greater than Quantity Lot.
+LOT_QTY_NOT_EMPTY = Lot quantity cannot not be empty or zero.
+NC_QTY_NOT_EMPTY = Nonconforming quantity cannot be empty or zero.
+NC_QTY_GREATER_THAN_LOT_QTY = Nonconforming Quantity cannot be greater than Lot Quantity.
 SERIAL_NUM_TRACE = Serial Number Traceable
 LOT_DATE_HEAT_TRACE = Lot, Date and Heat Code Traceable
 NO_TRACE = No Traceable
