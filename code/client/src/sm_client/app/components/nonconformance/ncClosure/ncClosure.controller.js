@@ -939,6 +939,7 @@ class ncClosureController extends NonconformanceController {
 
      
     reassignNcPrompt(){
+        $log.info('reassignNcPrompt');
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             if(this.ncType.reasCmntPrmpt == 'T'){
                 angular.element('#reassignModel').modal('show');
