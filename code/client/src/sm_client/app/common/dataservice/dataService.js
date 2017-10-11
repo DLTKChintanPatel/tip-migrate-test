@@ -1493,6 +1493,12 @@ class DataService {
     getSupplierRecoveryDocumentTypeList(params){
         return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
+    getMonthlyResultsLists(params){
+        return this.doPut('SupplierPerformance/getMonthlyResults', params);
+    }
+    getMonthlyResultsByCalcTypeLists(params){
+        return this.doPut('SupplierPerformance/getMonthlyResultsByCalcType', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
