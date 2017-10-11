@@ -602,5 +602,14 @@
     <property name="referentialTraceability" type="string">
       <column length="1" name="REFERENTIAL_TRACEABILITY" not-null="true"/>
     </property>
+    <property name="hostOrganizationAslDefault" type="string">
+      <column length="10" name="HOST_ORGANIZATION_ASL_DEFAULT"/>
+    </property>
+    <property name="hostOrganizationAslEnabled" type="string">
+      <column length="1" name="HOST_ORGANIZATION_ASL_ENABLED" not-null="true"/>
+    </property>
+    <property name="hostOrganizationAslList" type="string">
+      <column length="200" name="HOST_ORGANIZATION_ASL_LIST"/>
+    </property>
   </class>
 </hibernate-mapping>

@@ -3,23 +3,30 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+package com.tiptech.tipqadatamodel.dto;
 
-package com.tiptech.tipqaservices.dto;
+import java.util.List;
 
-
-public class SupplierProcessCapabilityRequestDTO {
+/**
+ *
+ * @author jmc
+ */
+public class SrCommodityStatusMassUpdateRequestDTO {
     
-    private String loginId;
+    private List<SrCommodityStatusSaveRequestDTO> commodityRecords;
     private String businessUnit;
     private String supplierNumber;
     private String siteCode;
 
-    public String getLoginId() {
-        return loginId;
+    public SrCommodityStatusMassUpdateRequestDTO() {
     }
 
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
+    public List<SrCommodityStatusSaveRequestDTO> getCommodityRecords() {
+        return commodityRecords;
+    }
+
+    public void setCommodityRecords(List<SrCommodityStatusSaveRequestDTO> commodityRecords) {
+        this.commodityRecords = commodityRecords;
     }
 
     public String getBusinessUnit() {
@@ -45,5 +52,6 @@ public class SupplierProcessCapabilityRequestDTO {
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
-
+    
+    
 }

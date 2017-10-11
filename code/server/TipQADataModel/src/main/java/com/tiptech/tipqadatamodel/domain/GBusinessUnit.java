@@ -152,6 +152,11 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String oraMaterialLotTransaction;
      private String receiverAsLotCode;
      private String referentialTraceability;//Added for issue 31427.
+     private String hostOrganizationAslDefault;
+     private String hostOrganizationAslEnabled;
+     private String hostOrganizationAslList;
+
+
 
     public GBusinessUnit() {
     }
@@ -1393,7 +1398,29 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setReferentialTraceability(String referentialTraceability) {
         this.referentialTraceability = referentialTraceability;
     }
+
+    public String getHostOrganizationAslDefault() {
+        return hostOrganizationAslDefault;
+    }
+
+    public void setHostOrganizationAslDefault(String hostOrganizationAslDefault) {
+        this.hostOrganizationAslDefault = hostOrganizationAslDefault;
+    }
+
+    public String getHostOrganizationAslEnabled() {
+        return hostOrganizationAslEnabled;
+    }
+
+    public void setHostOrganizationAslEnabled(String hostOrganizationAslEnabled) {
+        this.hostOrganizationAslEnabled = hostOrganizationAslEnabled;
+    }
+
+    public String getHostOrganizationAslList() {
+        return hostOrganizationAslList;
+    }
+
+    public void setHostOrganizationAslList(String hostOrganizationAslList) {
+        this.hostOrganizationAslList = hostOrganizationAslList;
+    }
    
 }
-
-

@@ -6,6 +6,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
+import java.math.BigDecimal;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -21,14 +23,24 @@ public class PurchasingDetailClauseCreateResponseDTO extends BaseDTO {
     private long attachmentGrp;
     private long riPoLineItemClausePk;   //  RI_PO_LINE_ITEM_CLAUSE_PK (1) NUMBER(10)
 
-    public void loadResponse(PurchasingDetailClause detail) {
-        this.businessUnit = detail.getBusinessUnit();
-        this.clauseCode = detail.getClauseCode();
-        this.origBusinessUnit = detail.getOrigBusinessUnit();
-        this.clauseDesc = detail.getClauseDesc();
-        this.clauseMtsn = detail.getClauseMtsn();
-        this.attachmentGrp = detail.getAttachmentGrp();
-        this.riPoLineItemClausePk = detail.getRiPoLineItemClausePk();
+    public PurchasingDetailClauseCreateResponseDTO() {
+        super();
+    }
+    
+    public PurchasingDetailClauseCreateResponseDTO(Object[] queryResult) {
+        this.businessUnit = (String)queryResult[0];
+        this.clauseCode = (String)queryResult[1];
+        this.origBusinessUnit = (String)queryResult[2];
+        this.clauseDesc = (String)queryResult[3];
+        if (!isNull(queryResult[4])) {
+            this.clauseMtsn = ((BigDecimal)queryResult[4]).longValue();
+        }
+        if (!isNull(queryResult[5])) {
+            this.attachmentGrp = ((BigDecimal)queryResult[5]).longValue();
+        }
+        if (!isNull(queryResult[6])) {
+            this.riPoLineItemClausePk = ((BigDecimal)queryResult[6]).longValue();
+        }
     }
     
     public String getBusinessUnit() {

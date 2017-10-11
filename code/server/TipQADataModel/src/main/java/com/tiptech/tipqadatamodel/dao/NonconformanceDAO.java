@@ -279,6 +279,7 @@ public class NonconformanceDAO extends BaseDAO {
         Criteria cr = session.createCriteria(Ncline.class);
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("ncLetter"));
         List<Ncline> nclineRecords = cr.list();
         return nclineRecords;
     }

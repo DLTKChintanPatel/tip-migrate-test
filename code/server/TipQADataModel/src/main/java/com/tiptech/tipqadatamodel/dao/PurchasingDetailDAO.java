@@ -12,9 +12,11 @@ import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailShipment;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRoutingsTransTmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
@@ -466,7 +468,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
-    private PurchasingDetailClause getClausePK(String businessUnit, String poNum, long poLine, String clause, String origBU) {
+   /* private PurchasingDetailClause getClausePK(String businessUnit, String poNum, long poLine, String clause, String origBU) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
         sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
@@ -488,22 +490,50 @@ public class PurchasingDetailDAO extends BaseDAO {
         PurchasingDetailClause qres = (PurchasingDetailClause) query.uniqueResult();
 
         return qres;
-    }
+    } */
 
-    public PurchasingDetailClause createClause(String businessUnit, String poNum, long poLine, String clause, String origBU) {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("INSERT INTO RI_PO_LINE_ITEM_CLAUSE (BUSINESS_UNIT, PO_NUMBER, PO_LINE, CLAUSE_CODE, ORIG_BUSINESS_UNIT) \n");
-        sb.append("VALUES (:BUSINESS_UNIT, :PONUM, :POLINE, :CLAUSE, :ORIGBU) \n");
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("PONUM", poNum);
-        query.setParameter("POLINE", poLine);
+    public PurchasingDetailClauseCreateResponseDTO createClause(String businessUnit, String poNum, long poLine, String clause, String origBU) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        RiPoLineItemClause newClause = new RiPoLineItemClause();
+        
+        newClause.setBusinessUnit(businessUnit);
+        newClause.setPoNumber(poNum);
+        newClause.setPoLine(poLine);
+        newClause.setClauseCode(clause);
+        newClause.setOrigBusinessUnit(origBU);
+        
+        session.save(newClause);
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
+        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+        sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
+        sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
+        sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
+        sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("order by RC.CLAUSE_CODE");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("poNumber", poNum);
+        query.setParameter("poLine", poLine);
         query.setParameter("CLAUSE", clause);
-        query.setParameter("ORIGBU", origBU);
-        query.executeUpdate();
-
-        return getClausePK(businessUnit, poNum, poLine, clause, origBU);
+        query.setParameter("mbu", origBU);
+        
+        List<Object[]> dtos = query.list();
+        
+        PurchasingDetailClauseCreateResponseDTO response = null;
+        if (dtos.size() > 0) {
+            response = new PurchasingDetailClauseCreateResponseDTO(dtos.get(0));
+        }
+        
+        tx.commit();
+        session.close();
+        
+        return response;
     }
 
     public boolean deleteClause(long riPoLineItemClausePk) {

@@ -35,6 +35,13 @@ public class SupplierRatingDTO extends BaseDTO {
     private BigDecimal percentEarly;
     private BigDecimal percentLate;
     private BigDecimal riDelivery;
+    /*Calculated RI Delivery fields */
+    private BigDecimal qtyPercentEarly;
+    private BigDecimal qtyPercentLate;
+    private BigDecimal qtyPercentOnTime;
+    private BigDecimal lotPercentEarly;
+    private BigDecimal lotPercentLate;
+    private BigDecimal lotPercentOnTime;
 
     /* Po Delivery */
     private BigDecimal poQtyOrdered;
@@ -579,6 +586,54 @@ public class SupplierRatingDTO extends BaseDTO {
 
     public void setNcActivity(String ncActivity) {
         this.ncActivity = ncActivity;
+    }
+
+    public BigDecimal getQtyPercentEarly() {
+        return qtyPercentEarly;
+    }
+
+    public void setQtyPercentEarly(BigDecimal qtyPercentEarly) {
+        this.qtyPercentEarly = qtyPercentEarly;
+    }
+
+    public BigDecimal getQtyPercentLate() {
+        return qtyPercentLate;
+    }
+
+    public void setQtyPercentLate(BigDecimal qtyPercentLate) {
+        this.qtyPercentLate = qtyPercentLate;
+    }
+
+    public BigDecimal getQtyPercentOnTime() {
+        return qtyPercentOnTime;
+    }
+
+    public void setQtyPercentOnTime(BigDecimal qtyPercentOnTime) {
+        this.qtyPercentOnTime = qtyPercentOnTime;
+    }
+
+    public BigDecimal getLotPercentEarly() {
+        return lotPercentEarly;
+    }
+
+    public void setLotPercentEarly(BigDecimal lotPercentEarly) {
+        this.lotPercentEarly = lotPercentEarly;
+    }
+
+    public BigDecimal getLotPercentLate() {
+        return lotPercentLate;
+    }
+
+    public void setLotPercentLate(BigDecimal lotPercentLate) {
+        this.lotPercentLate = lotPercentLate;
+    }
+
+    public BigDecimal getLotPercentOnTime() {
+        return lotPercentOnTime;
+    }
+
+    public void setLotPercentOnTime(BigDecimal lotPercentOnTime) {
+        this.lotPercentOnTime = lotPercentOnTime;
     }
 
 }

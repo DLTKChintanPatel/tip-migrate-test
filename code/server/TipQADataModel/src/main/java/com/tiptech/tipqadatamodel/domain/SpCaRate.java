@@ -19,9 +19,9 @@ public class SpCaRate {
 
     final static Logger logger = LogManager.getLogger(SpCaRate.class);
 
-    private int monthsFound;
+    private int monthsFound = 0;
     private SpCaDemerit demerit;
-    private BigDecimal result;
+    private BigDecimal result = BigDecimal.ZERO;
 
     
     public SpCaRate() {
