@@ -37,15 +37,19 @@ class PoLineController extends PurchasingDetailController{
             this.vari = this.dataService.returnLanguage();
         });    
         
-        if ( ! this.poLineService.routeCodeList ) {
+        if ( ! this.poLineService.routeCodeList || this.poLineService.routeCodeList.length == 0 ) {
             var params = 
             {
                 "businessUnit": this.userData.businessUnit
             };
             this.poLineService.getRouteCodeList(params).then(data => {
                 $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList.length);
+                $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList[0]); 
             });
-        }        
+        } else {
+            $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList.length);
+        }  
+        $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList[0]);     
 
         this.initAttachmentBars();
 
@@ -327,6 +331,22 @@ class PoLineController extends PurchasingDetailController{
         this.poLineService.activeDelete = false;
         this.poLineService.activeSave = false;
         this.poLineService.activeCancel = false;
+    }
+
+    Update(){
+        var self = this;
+        var updateRecord = 
+        {
+            "poNumber": self.poLineService.currentPOLine.poNumber, 
+            "poLine": self.poLineService.currentPOLine.poLine,
+            "releaseNumber": self.poLineService.currentPOLine.releaseNumber,
+            "businessUnit": self.poLineService.currentPOLine.businessUnit,
+            "routeCode": self.poLineService.currentPOLine.routeCode,
+            "inspRequired": self.poLineService.currentPOLine.inspRequired,
+            "poLineStatus": self.poLineService.currentPOLine.poLineStatus,
+            "hostOrganization": self.poLineService.currentPOLine.hostOrganization,
+            "revision": self.poLineService.currentPOLine.revision
+        }
     }
 }
 

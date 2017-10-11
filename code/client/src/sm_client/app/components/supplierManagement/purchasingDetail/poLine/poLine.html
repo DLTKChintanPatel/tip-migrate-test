@@ -25,7 +25,7 @@
                     <label for="shipNumber">{{vm.vari[0].SHIPMENT_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="shipNumber" ng-model="vm.poLineService.currentPOLine.shipNumber">
+                    <input type="text" readonly class="form-control input-sm" id="shipNumber" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].shipmentNumber">
                 </div>
                 <div class="col-sm-5">
                     <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
@@ -124,7 +124,7 @@
                     <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <select class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode" ng-options="x for x in vm.poLineService.routeCodeList">
+                    <select class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus">{{vm.vari[0].PLANNING_STATUS}}</label>
@@ -156,25 +156,25 @@
                     <label for="dateScheduled">{{vm.vari[0].DATE_SCHEDULED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateScheduled" ng-model="vm.poLineService.currentPOLine.dateScheduled">
+                    <input type="text" readonly class="form-control input-sm" id="dateScheduled" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].scheduleDate">
                 </div>
                 <div class="col-sm-5">
                     <label for="dateOriginallyPromised">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.poLineService.currentPOLine.dateOriginallyPromised">
+                    <input type="text" readonly class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].dateOrigPromised">
                 </div>
                 <div class="col-sm-5">
                     <label for="dateMRPNeeded">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.poLineService.currentPOLine.dateMRPNeeded">
+                    <input type="text" readonly class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].dateMrpNeeded">
                 </div>
                 <div class="col-sm-5">
                     <label for="orderQty">{{vm.vari[0].ORDER_QTY}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="orderQty" ng-model="vm.poLineService.currentPOLine.orderQty">
+                    <input type="text" readonly class="form-control input-sm" id="orderQty" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].shipmentQuantity">
                 </div>
             </div>
             <div class="col-sm-12">

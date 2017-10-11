@@ -86,7 +86,18 @@ class PurchasingDetailService {
                 this.currentPOLine = angular.extend(rowData, data.data);
                 
                 if (this.currentPOLine.shipments){
-                    this.anyCurrentShipments = this.currentPOLine.shipments.length > 0;                    
+                    this.shipLastIdx = this.currentPOLine.shipments.length - 1;
+                    $log.info("shipLastIdx: " + this.shipLastIdx);
+                    this.shipIndex = 0;
+                    this.shipFirst = false;
+                    this.shipPref = false;
+                    if (this.shipLastIdx > 0) {
+                        this.shipNext = true;
+                        this.shipLast = true;
+                    } else {
+                        this.shipNext = false;
+                        this.shipLast = false;
+                    }
                 }
                 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
@@ -557,6 +568,23 @@ class PurchasingDetailService {
             }
         })
         return this.CreateClauseData;
+    }
+
+    updatePD(params){
+        var response = this.dataService.updatePurchaseDetail(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.UpdatePDData = data.data; 
+            }
+        })
+        return this.UpdatePDData;
     }
 
     static factory(dataService) {

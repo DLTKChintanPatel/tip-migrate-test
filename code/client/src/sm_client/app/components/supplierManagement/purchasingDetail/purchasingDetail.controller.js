@@ -21,39 +21,81 @@ class PurchasingDetailController extends SupplierManagementController{
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
-          
-        if (this.purchaseData.shipments && this.purchaseData.shipments.length > 0){
-            this.moveToFirstShipment();
+        
+        this.pdService.shipFirst = false;
+        this.pdService.shipPrev = false;
+        this.pdService.shipNext = false;
+        this.pdService.shipLast = false;
+        if ( this.pdService.currentPOLine.shipments ) {
+            this.moveToFirstShipment();           
         }
     }
 
     moveToFirstShipment(){
-        this.currentShipmentIndex = 0;
-        this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);
-    }
-    movePrevShipment(){
-        if (this.currentShipmentIndex > 0){
-            this.currentShipmentIndex--;
-            this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);    
+        this.pdService.shipIndex = 0;
+        this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+        this.pdService.shipFirst = false;
+        this.pdService.shipPrev = false;
+        if (this.pdService.shipLastIdx > 0) {
+            this.pdService.shipNext = true;
+            this.pdService.shipLast = true;
+        } else {
+            this.pdService.shipNext = false;
+            this.pdService.shipLast = false;
         }
     }
+    movePrevShipment(){
+        if (this.pdService.shipIndex > 0){
+            this.pdService.shipIndex--;
+            this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+        }
+        if ( this.pdService.shipIndex == 0 ) {
+            this.pdService.shipFirst = false;
+            this.pdService.shipPrev = false;
+        } else {
+            this.pdService.shipFirst = true;
+            this.pdService.shipPrev = true;
+        }
+        if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
+            this.pdService.shipNext = false;
+            this.pdService.shipLast = false;
+        } else {
+            this.pdService.shipNext = true;
+            this.pdService.shipLast = true;
+        }
+        
+    }
     moveNextShipment(){
-        if (this.currentShipmentIndex < this.pdService.shipments.count -1){
-            this.currentShipmentIndex++;
-            this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);
+        if (this.pdService.shipIndex < this.pdService.shipLastIdx ){
+            this.pdService.shipIndex++;
+            this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+        }
+        if ( this.pdService.shipIndex == 0 ) {
+            this.pdService.shipFirst = false;
+            this.pdService.shipPrev = false;
+        } else {
+            this.pdService.shipFirst = true;
+            this.pdService.shipPrev = true;
+        }
+        if ( this.pdService.shipIndex == this.pdService.shipLastIdx ) {
+            this.pdService.shipNext = false;
+            this.pdService.shipLast = false;
+        } else {
+            this.pdService.shipNext = true;
+            this.pdService.shipLast = true;
         }
     }
     moveToLastShipment(){
-        this.currentShipmentIndex = this.pdService.shipments.count -1;
-        this.updateShipmentValues(this.pdService.shipments[this.currentShipmentIndex]);
-    }
-    updateShipmentValues(values){
-        if (values){        
-            this.dataService.currentPOLine.shipNumber = values.shipmentNumber;
-            this.dataService.currentPOLine.orderQty = values.shipmentQuantity;
-            this.dataService.currentPOLine.dateScheduled = values.scheduleDate;
-            this.dataService.currentPOLine.dateMRPNeeded = values.dateMrpNeeded;
-            this.dataService.currentPOLine.dateOriginallyPromised = values.dateOrigPromised;
+        this.pdService.shipIndex = this.pdService.shipLastIdx;
+        this.purchaseData.shipmentNumber = this.pdService.currentPOLine.shipments[this.pdService.shipIndex].shipmentNumber;
+        this.pdService.shipNext = false;
+        this.pdService.shipLast = false;
+        if ( this.pdService.shipIndex == 0 ) {
+            this.pdService.shipFirst = false;
+            this.pdService.shipPrev = false;
+        } else {
+            this.pdService.shipFirst = true;
+            this.pdService.shipPrev = true;
         }
     }
 
@@ -91,7 +133,23 @@ class PurchasingDetailController extends SupplierManagementController{
 // TODO Finish
     }
     savePO(){
-// TODO Finish
+        var params = this.pdService.getParamBase();
+        params.purchasingDetailRecord.poNumber = 
+        params.purchasingDetailRecord.poLine = 
+        params.purchasingDetailRecord.releaseNumber = 
+        params.purchasingDetailRecord.businessUnit = 
+        params.purchasingDetailRecord.routeCode = 
+        params.purchasingDetailRecord.inspRequired = 
+        params.purchasingDetailRecord.poLineStatus = 
+        params.purchasingDetailRecord.hostOrganization = 
+        params.purchasingDetailRecord.revision = 
+        params.activateOutboundPoRouting =
+        params.newRouteCode = 
+        params.newInspRequired = 
+        params.purchaseNotesMtsn = 
+        params.purchaseNotes = 
+        params.purchaseNotesChanged = 
+        this.pdService.updatePD(params);
     }
 }
 
