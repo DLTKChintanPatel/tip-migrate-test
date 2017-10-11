@@ -35,6 +35,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUp = {};
         this.ncRecord = {};
         this.ncIdentificationData = this.domain.getNcData();
+        this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         this.serialMaster = [];
         this.serialMasterList = [];
     }
@@ -106,9 +107,10 @@ class NcIdentificationController extends NonconformanceController {
 
     saveNcDataToDb(cleanup){
         if(this.isNcCreating || this.isNcUpdating){
-            if(!this.isSaveDisable){
+            if(this.isSaveDisable){
                 this.warningMessage = this.vari[0].INVALID_PART_NUM;
                 angular.element('#warningMess').modal('show');
+                return;
             }
             this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
             this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
@@ -206,12 +208,51 @@ class NcIdentificationController extends NonconformanceController {
         return false
     }
 
+    reassignNcPrompt(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            if(this.ncType.reasCmntPrmpt == 'T'){
+                angular.element('#reassignModel').modal('show');
+            }
+            else{
+                this.reassignNc();
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignCmntOkClick(){
+        if(this.ncType.forceReassignComment == 'T'){
+            if(!this.reassignComntText || this.reassignComntText.length == 0){
+                $("#reassignCmntTextArea").css("border-color","red");
+                return
+            }
+            else{
+                angular.element('#reassignModel').modal('hide');
+                this.reassignNc(); 
+            }
+        }
+        else{
+            angular.element('#reassignModel').modal('hide');
+            this.reassignNc(); 
+        }
+    }
+
+    reassignCmntCancelClick(){
+        this.reassignComntText ="";
+        angular.element('#reassignModel').modal('hide');
+    }
+
+
     reassignNc(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.userData.restrictSupplier,
-                ncsn: this.ncRecord.ncsn
+                ncsn: this.ncRecord.ncsn,
+                reassignComntText: this.reassignComntText
             }
             this.ncIdentificationService.reassignNc(params).then(data =>{
                 if(data.message){
@@ -897,7 +938,7 @@ class NcIdentificationController extends NonconformanceController {
 
      lookUpPart() {
         console.log('ngblur');
-        if(this.ncRecord.ncPo && this.ncRecord.ncLn && this.ncRecord.releaseNum){
+        if(this.ncRecord.ncPo && this.ncRecord.ncLn){
             let params = {
                 supplierNum: this.userData.restrictSupplier,
                 businessUnit: this.userData.businessUnit,

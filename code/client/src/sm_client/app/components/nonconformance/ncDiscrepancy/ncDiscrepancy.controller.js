@@ -841,8 +841,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     approvalGroup: this.ncType.dfltApprGrpWpd
                 }
             }
-            
-            this.ncDiscrepancyService.getApprovalData(params).
+            if(params.approvalGroup){
+                this.ncDiscrepancyService.getApprovalData(params).
                 then(data => {
                     if(data.message){
                         this.warningMessage = data.message;
@@ -861,7 +861,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 })
             }
+            else{
+                this.processToNextStatus();
+            }
         }
+    }
     
 
     loginIdModalClickOk(){
