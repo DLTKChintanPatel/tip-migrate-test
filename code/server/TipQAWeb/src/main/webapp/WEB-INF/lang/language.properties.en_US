@@ -1191,6 +1191,7 @@ DATE_ADDED = Date added
 #smStatusUpdate.html
 REASON_STATUS_CHANGED = Reason Status Changed
 
+
 #smProcessCapability.html
 PROCESS_DESC = Process Desc
 CAPABILITY_DESCRIPTION = Capability Description

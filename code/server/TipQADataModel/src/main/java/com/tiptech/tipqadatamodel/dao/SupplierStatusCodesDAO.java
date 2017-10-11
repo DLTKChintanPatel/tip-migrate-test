@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
@@ -26,11 +27,29 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierStatusCodesDAO")
 @Transactional
 public class SupplierStatusCodesDAO extends BaseDAO{
-    public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList){
+    public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, EnumTypes.STATUS_CODE_TYPE appliesTo){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        String targetField;
+        switch(appliesTo) {
+            case SUPPLIER:
+                targetField = "appliesToSupplier";
+                break;
+            case PART:
+                targetField = "appliesToPart";
+                break;
+            case COMMODITY:
+                targetField = "appliesToCommodity";
+                break;
+            default :
+                targetField = null;
+                break;
+        }
+        if(targetField != null){
+            cr.add(Restrictions.eq(targetField, "T"));
+        }
         List<SrValidStatus> supplierStatusCodes = cr.list();
         return supplierStatusCodes;
     }
