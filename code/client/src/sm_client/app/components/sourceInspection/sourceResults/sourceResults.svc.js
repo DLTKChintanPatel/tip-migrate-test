@@ -149,11 +149,11 @@ class sourceResultsService {
     //     return gridConfig;
     // }  
        
-    validateNumberOfToolsForCriteria(criteriaRow, ipToolUsageData, ipSetup) {
+    validateNumberOfToolsForCriteria(criteriaRow, riToolUsageData, riSetup) {
         let pass = true;
-        if (ipSetup.toolNumbersEntered != "N") {
+        if (riSetup.toolNumbersEntered != "N") {
             if (criteriaRow.toolNumbersRequired === "T") {
-                let critTools = ipToolUsageData.filter(tool => {
+                let critTools = riToolUsageData.filter(tool => {
                     return (tool.critCode === criteriaRow.critCode) && (tool.critSn === criteriaRow.critSN) && (tool.critType === criteriaRow.critType);
                 });
                 pass = critTools.length >= criteriaRow.minimumNumberToolsRequired;
@@ -161,15 +161,6 @@ class sourceResultsService {
         }
         return pass;
     }
- 
-    // allowCriteriaValidationFromOperationStatus(operationStatus, OperationStatusList) {  //JPC 5/2/16 ID#32409
-    //     const osCode = this.getOperationStatusRecordFromCode(operationStatus, OperationStatusList);
-    //     let ok = true;
-    //     if (osCode) {
-    //         ok = !(osCode.ipComplete === "T" && osCode.suppressCriteriaMeasureIp === "T");
-    //     }
-    //     return ok;
-    // }    
 
     IsSuppressCriteriaMeasureIp(rowOperationStatus, operationStatusList){
         const operationStatusCode = this.getOperationStatusRecordFromCode(rowOperationStatus, operationStatusList);
@@ -418,16 +409,16 @@ class sourceResultsService {
                 }
             },
             {   
-                id: 'dfltCritStatus',          
+                id: 'operationStatus',          
                 alignment: 'center',
-                dataField: 'dfltCritStatus',
+                dataField: 'operationStatus',
                 caption: lang.STATUS,
             },
             {   
                 id: 'defectCode',           
                 alignment: 'center',
                 dataField: 'defectCode',
-                // cellTemplate: (container, options) => {  //Hide for non complete row  #32371
+                // cellTemplate: (container, options) => {  //Hide for non complete row
                 //     let o = options.data;
                 //     if (!this.allowCriteriaValidationFromOperationStatus(options.data.operationStatus) || (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0))) {
                 //         container[0].innerText = options.data.defectCode;

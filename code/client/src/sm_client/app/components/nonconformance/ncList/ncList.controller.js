@@ -16,11 +16,8 @@ class NcListController extends NonconformanceController {
         this.ncListGridConfig = this.listGetGridConfig();
         this.ncListgridCanEdit = this.gridCanEdit;
         
-        if(this.domain.getNcList().length > 0){
-            this.ncListGridData = this.domain.getNcList();
-        }else{
-            this.loadNcListGrid();
-        }
+
+        this.loadNcListGrid();
         $('#ncDisposition').show();
     
 }
@@ -28,6 +25,8 @@ class NcListController extends NonconformanceController {
   listGetGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncListService.getListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -89,6 +88,8 @@ class NcListController extends NonconformanceController {
      getNcTypeListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncListService.getNcTypeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] =  {
             mode: 'row'
         }

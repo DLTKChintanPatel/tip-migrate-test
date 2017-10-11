@@ -352,10 +352,10 @@ class DataService {
         return this.doPut('getOperationCode', qryParms);
     }
     getSupplierFromReceiver (params){
-        return this.doPut('testInspect/getSupplierFromReceiver', params, false);
+        return this.doPut('/testInspect/getSupplierFromReceiver', params, false);
     }
     getSupplierSiteCodes(params){
-        return this.doPut('testInspect/getSupplierSiteCodes', params, false);
+        return this.doPut('/testInspect/getSupplierSiteCodes', params, false);
     }
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
@@ -449,10 +449,8 @@ class DataService {
     //public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
     saveDispositionManagerData(ncDispositionManagerSaveRequestDTO, cleanup) {
         if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-
             return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO);  //cleanup performs closureSave, unlock and logout.
         } else {
-
             return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
         }
     }
@@ -658,7 +656,7 @@ class DataService {
         return this.doPut('getAttachment', attachmentRequest, true);
     }
     saveTestInspect(params){
-        return this.doPut('testInspect/saveTestInspect', params, false);
+        return this.doPut('/testInspect/saveTestInspect', params, false);
     }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -991,7 +989,6 @@ class DataService {
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }
-
     getAmMemoText(params){
         return this.doPut('audit/memotext', params);
     }
@@ -999,7 +996,6 @@ class DataService {
     saveAuditCriteriaRow(params){
         return this.doPut('audit/updateCriteria', params);
     }
-
     saveAuditRecord(params, cleanup){
         if (cleanup) {
             return this.doSyncPut('audit/cleanup', params);
@@ -1007,7 +1003,6 @@ class DataService {
             return this.doPut('audit/save', params);
         }
     }
-
     reassignAudit(params){
         return this.doPut('audit/reassign', params);
     }
@@ -1128,7 +1123,6 @@ class DataService {
     deleteSrCategory(params){
         return this.doPut('configuration/suppliercategory/delete', params)
     }
-
     getSupplierHistoryComments(params){
         return this.doPut('memo', params)
     }
@@ -1185,7 +1179,6 @@ class DataService {
     getCaTaskPlans(params){
         return this.doPut('ca/getCaTaskPlan', params);
     }
-
     getCaTaskPlanTemplate(params){
         return this.doPut('ca/getCaTaskPlanTemplate', params);
     }
@@ -1342,7 +1335,11 @@ class DataService {
         return this.doPut('nc/validateAssignTo', params);
     }
 
-     //Source Inspection
+    getApprovalData(params){
+        return this.doPut('nc/getLoginidListForApprovalGroup', params);
+    }
+
+     //Source Inspection 
     getSIList(params){
         return this.doPut('Si/list', params);
     }
@@ -1368,22 +1365,30 @@ class DataService {
     }
 
     getInitiatedCritData(params){
-        return this.doPut('Si/criteriaInitiate', params);
+            return this.doPut('Si/criteriaInitiate', params);
     }
 
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('Si/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.   
+            return this.doSyncPut('Si/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
         } else {
-            return this.doPut('Si/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.            
+            return this.doPut('Si/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.
         }
     }
-    
+
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
     }
 
     //SupplierMaster
+    getSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/list', request);
+    }
+
+    updateSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/update', request);
+    }
+
     getSupplierSites(request){
         return this.doPut('sm/getSupplierSites', request);
     }
@@ -1403,7 +1408,6 @@ class DataService {
     getSrProcessCodes(request){
         return this.doPut('supplierMaster/processCodes', request);
     }
-
     getSurveyRecord(params){
         return this.doPut('/sm/getSurveyRecord',params);
     }
@@ -1413,35 +1417,36 @@ class DataService {
     }
 
     getSrConfigurationDetails(request){
-        return this.doPut('sm/getSrConfigurationDetails',request);
+        return this.doPut('/sm/getSrConfigurationDetails',request);
     }
-
     getSupplierRecovery(params){
         return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
 
     getSupplierSubtiers(request){
-        return this.doPut('supplierMaster/getSubtierSuppliers',request);
+        return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
     getSupplierListData(params){
-        return this.doPut('supplierMaster/getSupplierList',params);
+        return this.doPut('/supplierMaster/getSupplierList',params);
     }
 
     getSupplierBySiteCode(request){
-        return this.doPut('supplierMaster/getSupplierBySiteCode',request);
+        return this.doPut('/supplierMaster/getSupplierBySiteCode',request);
     }
 
     getSMList(params){
         return this.doPut('sm/list', params);
     }
-
     getSMRecord(params){
         return this.doPut('sm/get', params);
     }
 
     getSMRatingHistory(params){
-        $log.info('loadRatingHistoryGrid');
         return this.doPut('SupplierPerformance/getRatingHistory', params);
+    }
+
+    getSMPartCertification(params){
+        return this.doPut('/sm/getPartCertification', params);
     }
 
     getPurchasingDetailList(params){
@@ -1457,30 +1462,30 @@ class DataService {
     }
 
     saveSmAddress(params){
-        return this.doPut('sm/createOrUpdateSiteDetails', params);
+        return this.doPut('/sm/createOrUpdateSiteDetails', params);
     }
 
     getSiteDetails(params){
-        return this.doPut('supplierMaster/getSiteDetails',params);   
+        return this.doPut('/supplierMaster/getSiteDetails',params);
     }
 
     getSupplierName(params){
-        return this.doPut('//SupplierPerformance/validateSupplier',params);
+        return this.doPut('/SupplierPerformance/validateSupplier',params);
     }
 
     getSurveyRecord(params){
-        return this.doPut('sm/getSurveyRecord',params);   
+        return this.doPut('sm/getSurveyRecord',params);
     }
     getReportSetupRecord(params){
         return this.doPut('/sm/getReportSetupRecord',params);
     }
 
     saveSurveyRecord(params){
-        return this.doPut('sm/saveSurveyRecord',params);   
+        return this.doPut('sm/saveSurveyRecord',params);
     }
 
 	saveReportSetupRecord(params){
-        return this.doPut('sm/saveReportSetupRecord',params);   
+        return this.doPut('/sm/saveReportSetupRecord',params);
     }
 
     processMassUpdate(params){
@@ -1490,6 +1495,7 @@ class DataService {
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
+
     getSupplierRecoveryDocumentTypeList(params){
         return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
@@ -1499,6 +1505,30 @@ class DataService {
     getMonthlyResultsByCalcTypeLists(params){
         return this.doPut('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
+    getPartStatusList(params){
+        return this.doPut('sm/partStatusList', params);
+    }
+
+    savePartStatus(params){
+        return this.doPut('sm/savePartStatus/', params);
+    }
+
+    getHostOrganizationList(params){
+        return this.doPut('sm/getHostOrganization', params);
+    }
+
+    processPartStatusMassUpdate(params){
+        return this.doPut('sm/partStatusMassUpdate', params);
+    }
+
+    getEffectiveDateFlags(params){
+        return this.doPut('sm/getEffectiveDateFlags', params);
+    }
+
+    deletePartStatus(params){
+        return this.doPut('sm/deletePartStatus', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

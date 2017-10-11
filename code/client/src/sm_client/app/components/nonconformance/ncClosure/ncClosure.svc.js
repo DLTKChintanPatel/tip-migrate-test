@@ -50,6 +50,10 @@ class ncClosureService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
+    getApprovalData(request){
+        return this.dataService.getApprovalData(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {            
@@ -214,9 +218,42 @@ class ncClosureService {
         ];
         return columns;
     }
-    // getStandardText(request){
-    //     return this.dataService.getStandardText(request).then(result => result.data);
-    // }
+
+    getLoginIdGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'approvalGroup',
+                caption: lang.APPROVAL_GROUP
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_MODIFIED
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
+
+    getStandardClosureData(request){
+        return this.dataService.getStandardClosureData(request).then(result => result.data);
+    }
 
     // getStandardTextGridColumns(lang) {
     //     let columns = [
