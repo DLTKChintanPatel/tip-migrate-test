@@ -563,6 +563,7 @@ class SupplierQueryController extends SupplierMasterController {
             {
                 id: this.counter++,
                 elementType: "dropdownOper",
+                displayLabelID: "BLANK",
                 isRequired: true,
                 isVisible: true,
                 isReadOnly: false,
@@ -574,6 +575,7 @@ class SupplierQueryController extends SupplierMasterController {
             {
                 id: this.counter++,
                 elementType: "dropdownOper",
+                displayLabelID: "BLANK",
                 isRequired: true,
                 isVisible: true,
                 isReadOnly: false,

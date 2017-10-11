@@ -47,6 +47,12 @@
                     {{vm.vari[0].SM_ADDRESS}}
                 </a>
         </li>
+        <li id="supplierHistory" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smratinghistory"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_RATINGHISTORY}}
+                </a>
+        </li>
         <li id="supplierSurvey" role="presentation"  ui-sref-active="active">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smsurveyresults"
                 aria-controls="tab_disposition" role="tab">
@@ -70,9 +76,15 @@
         </li>
         
         <li id="supplierReportSetup" role="presentation"  ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smreportsetup"
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smreportsetup"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_REPORT_SETUP}}
+                </a>
+        </li>
+        <li id="supplierPartStatus" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smpartstatus"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_PART_STATUS}}
                 </a>
         </li>
     </ul>

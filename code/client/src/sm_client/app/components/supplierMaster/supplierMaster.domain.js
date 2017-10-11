@@ -5,25 +5,29 @@ const AP = new WeakMap();
 class SupplierMasterDomain {
     constructor(){
         AP.set(this,{});
-        this.smResults = {};
-        this.smRecords = {};
-        this.smPwadmin = {};
-        this.supplierList = [];
-        this.query = {};
-        this.siteCodes = null;
-        this.currentSiteCode = null;
+         this.smResults = {};
+         this.smRecords = {};
+         this.smPwadmin = {};
+         this.supplierList = [];
+         this.query = {};
+         this.siteCodes = null;
+         this.currentSiteCode = null;
+         this.smRatingHistory = {};
     }
+
     setSupplierList(supplierList) {
         this.supplierList = supplierList;
-    } 
+    }
 
     getSupplierList(){
         return this.supplierList;
     }
+
     clear() {
         AP.set(this, {});
         this.setSMList({});
         this.setDomainData({});
+        this.setSmRatingHistory({});
     }
 
     dumpToLog(){
@@ -32,7 +36,7 @@ class SupplierMasterDomain {
 
     setSmPwadmin(smPwadmin) {
         this.smPwadmin = smPwadmin;
-    } 
+    }
 
     getSmPwadmin(){
         return this.smPwadmin;
@@ -40,7 +44,7 @@ class SupplierMasterDomain {
 
     setSMList(smList) {
         this.smResults = smList;
-    } 
+    }
 
     getSMList(){
         return this.smResults;
@@ -65,6 +69,7 @@ class SupplierMasterDomain {
         this.siteCodes = null;
         this.currentSiteCode = null;
         this.smRecords.smResults = smRecord;
+        this.smRatingHistory = {};
     }
 
     getSmRecord(){
@@ -73,7 +78,7 @@ class SupplierMasterDomain {
 
     setQuery(query) {
         this.query = query;
-    } 
+    }
 
     getQuery(){
         return this.query;
@@ -93,6 +98,14 @@ class SupplierMasterDomain {
 
     setCurrentSiteCode(currentSiteCode){
         this.currentSiteCode = currentSiteCode;
+    }
+
+    setSmRatingHistory(data) {
+        this.smRatingHistory = data;
+    }
+
+    getSmRatingHistory() {
+        return this.smRatingHistory;
     }
 
     static factory () {

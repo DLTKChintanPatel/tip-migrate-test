@@ -4,7 +4,7 @@
 import angular from 'angular';
 import 'angular-mocks';
 import smRatingHistory from './smRatingHistory';
-import SmListController from './smRatingHistory.controller';
+import SmRatingHistoryController from './smRatingHistory.controller';
 import smRatingHistoryComponent from './smRatingHistory.component';
 import SmListTemplate from './smRatingHistory.html!text';
 
@@ -16,7 +16,7 @@ describe('smRatingHistory', ()=>{
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new SmListController();
+			return new SmRatingHistoryController();
 		};
 	}));
 
@@ -60,7 +60,7 @@ describe('smRatingHistory', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(SmListController);
+				expect(component.controller).to.equal(SmRatingHistoryController);
 			});
 	});
 });

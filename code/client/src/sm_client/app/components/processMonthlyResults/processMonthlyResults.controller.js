@@ -109,6 +109,9 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.poDeliveriesData = data.poDeliveries;
                         this.domain.poDelivery = data.spRatingResult.poDelivery;
                         this.domain.poDelivery.activeAbbr = data.spRatingResult.poDelivery.activity[0];
+                        //Ontime pieces are all delivered pieces not early or late.
+                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyTotal - 
+                                        (data.spRatingResult.poDelivery.deliveryPieces.qtyEarly + data.spRatingResult.poDelivery.deliveryPieces.qtyLate);
                         this.domain.caTransactionsData = data.caTransactions;
                         this.domain.caRate = data.spRatingResult.caRate;
                         this.domain.ncLineRecordsData = data.ncLineRecords;
@@ -117,6 +120,16 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
                         this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
                         this.domain.settings = data.spRatingResult.spSettings;
+
+                        this.domain.month1Matrix = data.spRatingResult.blendMonth1Matrix;
+                        this.domain.month1Matrix.summary = data.spRatingResult.blendMonth1Summary;
+                        this.domain.month3Matrix = data.spRatingResult.blendMonth3Matrix;
+                        this.domain.month3Matrix.summary = data.spRatingResult.blendMonth3Summary;
+                        this.domain.month6Matrix = data.spRatingResult.blendMonth6Matrix;
+                        this.domain.month6Matrix.summary = data.spRatingResult.blendMonth6Summary;
+                        this.domain.month12Matrix = data.spRatingResult.blendMonth12Matrix;
+                        this.domain.month12Matrix.summary = data.spRatingResult.blendMonth12Summary;
+                        
                     }
 
                 });

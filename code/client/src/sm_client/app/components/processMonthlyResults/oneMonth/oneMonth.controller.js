@@ -4,7 +4,7 @@ import ProcessMonthlyResultsController from '../processMonthlyResults.controller
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
-class QualitativeController extends ProcessMonthlyResultsController {
+class OneMonthController extends ProcessMonthlyResultsController {
     constructor(oneMonthService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, oneMonthService, $state, $stateParams, $q, $scope);
 
@@ -23,4 +23,4 @@ class QualitativeController extends ProcessMonthlyResultsController {
     }
 }
 
-export default QualitativeController;
+export default OneMonthController;
