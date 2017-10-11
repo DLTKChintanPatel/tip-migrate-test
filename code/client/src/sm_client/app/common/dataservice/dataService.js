@@ -1381,6 +1381,14 @@ class DataService {
     }
 
     //SupplierMaster
+    getSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/list', request);
+    }
+
+    updateSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/update', request);
+    }
+
     getSupplierSites(request){
         return this.doPut('sm/getSupplierSites', request);
     }
@@ -1489,19 +1497,15 @@ class DataService {
         return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
     }
     getPartStatusList(params){
-        return this.doPut('/sm/partStatusList', params);
+        return this.doPut('sm/partStatusList', params);
     }
 
     savePartStatus(params){
-        return this.doPut('/sm/savePartStatus/', params);
-    }
-
-    getSupplierStatusList(params){
-        return this.doPut('/configuration/supplierStatus/list', params);
+        return this.doPut('sm/savePartStatus/', params);
     }
 
     getHostOrganizationList(params){
-        return this.doPut('/sm/getHostOrganization', params);
+        return this.doPut('sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){
