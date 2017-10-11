@@ -1472,6 +1472,8 @@ class ncDispositionController extends NonconformanceController {
     getStandardDispoGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDispositionService.getStandardDispoGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);

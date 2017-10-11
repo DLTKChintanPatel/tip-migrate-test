@@ -980,7 +980,8 @@ class ncClosureController extends NonconformanceController {
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.userData.restrictSupplier,
-                ncsn: this.ncRecord.ncsn
+                ncsn: this.ncRecord.ncsn,
+                reassignComntText: this.reassignComntText
             }
             this.ncClosureService.reassignNc(params).then(data =>{
                 if(data.message){
