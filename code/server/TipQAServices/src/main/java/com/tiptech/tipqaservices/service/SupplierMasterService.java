@@ -777,7 +777,7 @@ public class SupplierMasterService {
         return response;
     }
 
-   public SrCommodityStatusResponseDTO getSrCommodityStatusRecord(PartStatusRequestDTO req){
+   public SrCommodityStatusResponseDTO getSrCommodityStatusRecord(SrCommodityStatusRequestDTO req){
         SrCommodityStatusResponseDTO response = new SrCommodityStatusResponseDTO();
         SrCommodityStatus record = null;
         record = srCommodityStatusDAO.geCommodityStatus(req.getSupplierNumber(), 
