@@ -833,6 +833,10 @@ ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
 SEQENCE = Sequence
 INSPECTION_QTY = Inspection
+PASS = Pass
+FAIL = Fail
+INSTRUCTIONS = Instructions
+
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
@@ -853,9 +857,9 @@ ROW_ORDER = Row Order
 #NC
 MOSITURE = Moisture Sensitivity
 RECEIVER_NUMBER = Receiver Number
-LOT_QTY_NOT_EMPTY = Quantity Lot cannot not be empty or Zero.
-NC_QTY_NOT_EMPTY = Quantity Nonconforming cannot be empty or Zero.
-NC_QTY_GREATER_THAN_LOT_QTY = Quantity Nonconforming cannot be greater than Quantity Lot.
+LOT_QTY_NOT_EMPTY = Lot quantity cannot not be empty or zero.
+NC_QTY_NOT_EMPTY = Nonconforming quantity cannot be empty or zero.
+NC_QTY_GREATER_THAN_LOT_QTY = Nonconforming Quantity cannot be greater than Lot Quantity.
 SERIAL_NUM_TRACE = Serial Number Traceable
 LOT_DATE_HEAT_TRACE = Lot, Date and Heat Code Traceable
 NO_TRACE = No Traceable
@@ -1174,7 +1178,8 @@ PCT_LATE = Percent Late
 RATING_MONTH = Rating Month
 RATING_YEAR = Rating Year
 
-#smPNCerts.html
+#smPartCertifcation.html
+PART_CERTIFICATION = Part Certification
 CERTIFIED = Certified
 CERT_REV_CODE = Cert Rev Code
 HOST_ORGANIZATION = Host Organization
@@ -1199,6 +1204,7 @@ DATE_ADDED = Date added
 
 #smStatusUpdate.html
 REASON_STATUS_CHANGED = Reason Status Changed
+
 
 #smProcessCapability.html
 PROCESS_DESC = Process Desc
@@ -1352,3 +1358,45 @@ CLAUSE_ID_NOTES = Clause Id Notes
 CLAUSE_ID = Clause ID
 CLAUSE_RELATIONS = Clause Relations
 MULTIPLE_SELECTIONS = Multiple Selection
+
+#View Monthly Resutls
+VIEW_MONTHLY_RESULTS = View Monthly Results
+PRINT_GROUP = Print Group
+RATE_MONTH = Rate Month
+RATE_YEAR = Rate Year
+ORDER_BY = Order By
+CA_PENALTY = CA Penalty
+CA_TASK_PLAN_LATE_ACTIONS = CA Task Plan Late Actions
+CA_TOTAL = CA Total
+DPMO = DPMO
+RI_QUALITY_LOTS_ACCEPTED = RI Quality Lots Accepted
+PERCENT_QUALITY_LOTS_ACCEPTED = % Quality Lots Accepted
+RI_QUALITY_LOTS_REJECTED = RI Quality Lots Rejected
+TOTAL_LOTS_RECEIVED = Total Lots Received
+NC_OVERALL = NC Overall
+NC_LOTS_RATED = NC Lots Rated
+NC_PIECES_RATED = NC Pieces Rated
+RI_PERCENT_EARLY = RI % Early
+RI_PERCENT_LATE = RI % Late
+RI_PIECES_ACCEPTED = RI Pieces Accepted
+RI_PIECES_EARLY = RI Pieces Early
+RI_PIECES_LATE = RI Pieces Late
+RI_PERCENT_ACCEPTED = RI % Accepted
+RI_PIECES_REJECTED = RI Pieces Rejected
+RI_TOTAL_PIECES_RECEIVED = RI Total Pieces Received
+RI_PO_DELIVERY_RATING = RI PO Delivery Rating
+PO_PERCENT_EARLY = PO % Early
+PO_PERCENT_LATE = PO % Late
+PO_PERCENT_OUTSTANDING = PO % Outstanding
+PO_QUANTITY_EARLY = PO Quantity Early
+PO_QUANTITY_LATE = PO Quantity Late
+PO_QUANTITY_ORDERED = PO Quantity Ordered
+PO_QUANTITY_OUTSTANDING = PO Quantity Outstanding
+PO_QUANTITY_RECEIVED = PO Quantity Received
+DPMO_DEFECT_QUANTITY = DPMO Defect Quantity
+DPMO_OPPORTUNITY_COUNT = DPMO Opportunity Count
+DPMO_RECEIVING_QUANTITY = DPMO Receiving Quantity
+SUPPLIER_LIST = Supplier List
+RECEIVER_ACTIVITY = Receiver Activity
+NO_ACTIVITY = No Activity
+QUALITY_ACTIVITY = Quality Activity

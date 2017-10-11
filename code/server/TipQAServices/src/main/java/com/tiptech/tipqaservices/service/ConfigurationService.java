@@ -394,14 +394,14 @@ public class ConfigurationService {
         return response;
     }
 
-	 public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request){
+    
+    public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request){
         SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
         List<SrValidStatus> supplierStatus = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits);
+        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getStatusCodeType());
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;
-
     }
 
     public CodeUpdateResponseDTO createSupplierStatusCode(SupplierStatusCreateRequestDTO request) throws SQLException{

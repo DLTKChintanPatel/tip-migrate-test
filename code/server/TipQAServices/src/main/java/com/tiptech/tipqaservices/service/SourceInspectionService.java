@@ -429,7 +429,7 @@ public class SourceInspectionService {
             // get Memo Text
             if (!Objects.isNull(sourceInspectionCriteriaDTO.getResultMtsn()) && sourceInspectionCriteriaDTO.getResultMtsn() != 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
-                memoRequestDTO.setModuleType("IP");
+                memoRequestDTO.setModuleType("RI");
                 memoRequestDTO.setrStatus("A");
 
                 memoRequestDTO.setMtsn(sourceInspectionCriteriaDTO.getResultMtsn());
@@ -1197,7 +1197,7 @@ public class SourceInspectionService {
         AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
         AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
         AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
-        copyFromRequestDTO.setModuleType("IP");
+        copyFromRequestDTO.setModuleType("RI");
         copyFromRequestDTO.setrStatus("A");
 
         for (SourceInspectionCriteriaDTO sourceInspectionCriteriaDTO : responseDTO.getSiCriteriaDTO()) {
@@ -1632,8 +1632,8 @@ public class SourceInspectionService {
             }
         }
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
-            logger.debug("saveInspectionRow Attempting to release the record lock in IP");
-            RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getRisn(), "IP", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
+            logger.debug("saveInspectionRow Attempting to release the record lock in RI");
+            RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getRisn(), "RI", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
             if (!recordUnlockDTO.isSuccess()) {
                 saveInspectionRowRequestDTO.setMessage(recordUnlockDTO.getMessage());
                 saveInspectionRowRequestDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
