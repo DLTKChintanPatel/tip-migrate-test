@@ -35,11 +35,11 @@ class NcTaskPlanController extends NonconformanceController {
         this.ncPwadmin = this.ncDomainData.ncPwadminObject;
         this.ncType = this.ncDomainData.ncTypeObject
         //TEST DATA
-        this.ncType.consolidateTaskPlan = 'T';
-        this.ncPwadmin.allowMarkTaskComplete = 'T';
-        this.ncPwadmin.allowMarkInspectComplete = 'F';
-        this.ncPwadmin.allowRemoveTaskComplete = 'T';
-        this.ncPwadmin.allowTaskEditOutOfSeq = 'F'
+        // this.ncType.consolidateTaskPlan = 'T';
+        // this.ncPwadmin.allowMarkTaskComplete = 'T';
+        // this.ncPwadmin.allowMarkInspectComplete = 'F';
+        // this.ncPwadmin.allowRemoveTaskComplete = 'T';
+        // this.ncPwadmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
         this.ncRecord = this.ncDomainData.ncRecord;
         if(!this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "T"){
@@ -195,7 +195,6 @@ class NcTaskPlanController extends NonconformanceController {
                         hasSkillz = true;
                     }
                 }
-                this.ncPwadmin.allowTaskPlanWoSkill = '1'
                 if(hasSkillz && this.ncPwadmin.allowTaskPlanWoSkill == '2'){
                     $log.info('user has appropriate skill level');
                 }
@@ -393,17 +392,6 @@ class NcTaskPlanController extends NonconformanceController {
                 }
             
             }
-            // gridConfig['onRowValidating'] = (e) =>{
-            //     var dataGrid = e.component;
-            //     var rowIndex = dataGrid.getRowIndexByKey(e.key);
-            //     let dateActionDue = e.newData.dateActionDue ? e.newData.dateActionDue : e.oldData.dateActionDue;
-     
-            //     if (e.newData.assignTo != e.oldData.assignTo && e.newData.assignTo && this.ncType.reqTaskActionDueDate == 'T') {
-            //         e.isValid = false;
-            //         // e.component.getCellElement(rowIndex, "dateActionDue").css("background", "rgba(255, 0, 0, 0.5)");
-            //         e.errorText = "Please enter Date Action Due"
-            //     }
-            // }
             gridConfig['onCellPrepared'] = (e) =>{
                 if (e.rowType == "data") {
                     if (e.column.dataField === 'inspectComplete') {
@@ -573,7 +561,7 @@ class NcTaskPlanController extends NonconformanceController {
                 } else {
                     // convert to Boolean from String
                     this.ncTaskPlanGridData = this.decideRowEditOrNot(data.taskPlanData);
-                    this.skillLevels = ["asdd"]//data.skillLevels;
+                    this.skillLevels = data.skillLevels;
                     this.store = new DevExpress.data.ArrayStore({
                         key: 'taskSequence',
                         data: this.ncTaskPlanGridData
@@ -620,9 +608,9 @@ class NcTaskPlanController extends NonconformanceController {
 
     }
         
-    //     cancelAndNavBack() {
-    //         this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
-    //     }
+    cancelAndNavBack() {
+        this.$state.go(this.fromState);
+    }
 
     updateMemoText(rowData) {
         let taskPlanTextReqDto = {
