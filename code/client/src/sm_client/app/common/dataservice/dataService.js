@@ -1472,6 +1472,7 @@ class DataService {
     }
 
     getReportSetupRecord(params){
+        return this.doPut('/sm/getReportSetupRecord',params);
     }
 
     processMassUpdate(params){
