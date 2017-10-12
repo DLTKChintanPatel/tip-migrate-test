@@ -1191,9 +1191,11 @@ BU = BU
 
 #smCommodity.html
 RECEIVED_BY = Received By
+DATE_RECEIVED = Date Received
 ENTER_COMM_CODE = Please enter Comm Code
 ENTER_SUPPLIER_STATUS = Please enter Supplier Status
 DUPLICATE = Row already Exists, Duplicate
+INSERT_MULTIPLE = Insert Multiple
 
 #smSupplierRecovery.html
 REFERENCE_DOCUMENT = Reference Document
