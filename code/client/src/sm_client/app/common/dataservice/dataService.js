@@ -1391,8 +1391,8 @@ class DataService {
         return this.doPut('supplierMaster/supplierStatus/list', request);
     }
 
-    updateSupplierStatus(request){
-        return this.doPut('supplierMaster/supplierStatus/update', request);
+    updateSupplierStatus(request, hideLoadPanel){
+        return this.doPut('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
     getSupplierSites(request){
