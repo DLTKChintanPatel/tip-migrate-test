@@ -742,10 +742,12 @@ public class SupplierMasterService {
                                                               req.getPartNumber(),
                                                               req.getSiteCode(),
                                                               req.getHostOrganization());
-        BeanUtils.copyProperties(record, response, "");
-            
-        
-        return response;
+        if (record == null){
+            return response;
+        } else {
+            BeanUtils.copyProperties(record, response, "");
+            return response;
+        }
     }
 
    public GBusinessUnitResponseDTO getHostOrganization(CodeRequestDTO req){
@@ -786,8 +788,11 @@ public class SupplierMasterService {
                                                               record.getSiteCode(),
                                                               record.getBusinessUnit());
         
-                  
-                 record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());    
+                 if( partStatus == null ) { 
+                    record.setSrCommodityStatusPk(0L);    
+                 } else {
+                     record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+                 }    
                  SrCommodityStatus commodityStatus = new SrCommodityStatus();
                  BeanUtils.copyProperties(record, commodityStatus, "");
                  
