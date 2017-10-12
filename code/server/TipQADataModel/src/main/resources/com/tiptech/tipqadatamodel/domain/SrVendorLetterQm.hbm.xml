@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.SrVendorLetterQm" optimistic-lock="version" table="SR_VENDOR_LETTER_QM">
+        <comment>Supplier Rating Monthly Letter Setup Table.</comment>
+        <composite-id>
+            <key-property name="configName" column="CONFIG_NAME" type="string" length="10"/>
+            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        </composite-id>
+        <property name="showPoDelivery" type="string">
+            <column length="1" name="SHOW_PO_DELIVERY" not-null="true"/>
+        </property>
+        <property name="showPoDeliveryOntime" type="string">
+            <column length="1" name="SHOW_PO_DELIVERY_ONTIME" not-null="true"/>
+        </property>
+        <property name="showPoDeliveryEarly" type="string">
+            <column length="1" name="SHOW_PO_DELIVERY_EARLY" not-null="true"/>
+        </property>
+        <property name="showPoDeliveryLate" type="string">
+            <column length="1" name="SHOW_PO_DELIVERY_LATE" not-null="true"/>
+        </property>
+        <property name="showPoDeliveryOutstanding" type="string">
+            <column length="1" name="SHOW_PO_DELIVERY_OUTSTANDING" not-null="true"/>
+        </property>
+        <property name="periodsPoDelivery" type="long">
+            <column name="PERIODS_PO_DELIVERY" not-null="true" precision="2" scale="0"/>
+        </property>
+        <property name="srVendorLetterPk" type="long">
+            <column name="SR_VENDOR_LETTER_PK" not-null="true" precision="10" scale="0"/>
+        </property>
+    </class>
+</hibernate-mapping>
