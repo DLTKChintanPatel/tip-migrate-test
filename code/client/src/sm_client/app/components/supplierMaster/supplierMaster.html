@@ -105,6 +105,18 @@
                         {{vm.vari[0].PART_CERTIFICATION}}
                     </a>
             </li>
+            <li id="supplierPartCertification" role="presentation"  ui-sref-active="active">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_DOCUMENTS}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smassociateddocuments"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].SM_DOCUMENTS}}
+                    </a>
+            </li>
+            <li id="supplierPartCertification" role="presentation"  ui-sref-active="active">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_SUBTIERS}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smassociatedsubtiers"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].SM_SUBTIERS}}
+                    </a>
+            </li>
         </ul>
     <ui-view></ui-view>
 </div>

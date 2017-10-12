@@ -226,8 +226,8 @@ class SmCommodityController extends SupplierMasterController {
 
     createSM(){
         //Clear domain data
-        this.smTypeListGridConfig = this.getSmTypeListGrid();
-        this.smCommodityService.getSmTypeList()
+        //this.smTypeListGridConfig = this.getSmTypeListGrid();
+        /* this.smCommodityService.getSmTypeList()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
@@ -237,7 +237,7 @@ class SmCommodityController extends SupplierMasterController {
                     // this.domain.setCAList(this.caListGridData);
                 }
             });
-        angular.element('#SmTypeSelect').modal('show');
+        angular.element('#SmTypeSelect').modal('show'); */
         // this.domain.setDomainData([]);
         // this.navigateToIdentificationTab();  
     };

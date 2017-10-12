@@ -13,15 +13,7 @@ class smAssociatedDocumentsService {
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups
         }
-        return this.dataService.getSMList(request).then(result => result.data);
-    }
-
-    getSmTypeList() {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            businessUnit: userData.businessUnit
-        }
-        return this.dataService.getSmTypeList(request).then(result => result.data);
+     //   return this.dataService.getSMList(request).then(result => result.data);
     }
 
     getSmData(data) {
@@ -41,85 +33,60 @@ class smAssociatedDocumentsService {
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'supplierNumber',
+                dataField: 'documentIdentifier',
                 caption: lang.DM_NUMBER
             }, 
             {
                 alignment: 'center',
-                dataField: 'supplierName',
+                dataField: 'filename',
                 caption: lang.DOCUMENT
             }, 
             {
                 alignment: 'center',
-                dataField: 'smType',
+                dataField: 'docTitle',
                 caption: lang.TITLE
             }, 
             {
                 alignment: 'center',
-                dataField: 'smnumber',
+                dataField: 'documentRevision',
                 caption: lang.DOC_REVISION
             }, 
             {
                 alignment: 'center',
-                dataField: 'smStatus',
+                dataField: 'dmStatus',
                 caption: lang.DM_STATUS
             },
             {            
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
+                dataField: 'dmTypeCode',
                 caption: lang.DM_TYPE
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateCreat',
+                dataField: 'dmTypeCode',
                 caption: lang.CATEGORY
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateReq',
+                dataField: 'dmTypeCode',
                 caption: lang.DEPARTMENT
             },
             {            
                 alignment: 'center',
-                dataField: 'type',
+                dataField: 'docAuthor',
                 caption: lang.AUTHOR
             }, 
             {
                 alignment: 'center',
-                dataField: 'typeDesc',
+                dataField: 'owner',
                 caption: lang.OWNER
             }, 
             {
                 alignment: 'center',
-                dataField: 'typeStyle',
+                dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_REVISED
             }
-        ];
-        return columns;
-    }
-
-    getSmTypeListGridColumns(lang){
-         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'type',
-                caption: lang.SM_TYPE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.SM_TYPE_DESCRIPTION
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeStyle',
-                caption: lang.TYPE_STYLE
-            },
-            {
-                alignment: 'center',
-                dataField: 'smTypeClass',
-                caption: lang.TYPE_CLASSIFICATION
-            } 
         ];
         return columns;
     }

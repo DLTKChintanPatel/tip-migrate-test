@@ -24,6 +24,8 @@ class SupplierQueryController extends SupplierMasterController {
             this.vari = this.dataService.returnLanguage();
         });       
         //
+        this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
+
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
         this.parent = SupplierMasterController;
@@ -54,7 +56,9 @@ class SupplierQueryController extends SupplierMasterController {
         this.bindDataToScreen();        
 
 
-        this.loadSupplierList(this.domain.getQuery()); 
+        //if (this.domain.getQuery()){
+            this.loadSupplierList(this.domain.getQuery());
+        //} 
     }
 
     getListGridConfig(){
