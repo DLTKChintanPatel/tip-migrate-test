@@ -89,11 +89,7 @@ class SupplierQueryController extends SupplierMasterController {
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
-            //Unlock ca record unselected row
-            if(e.currentDeselectedRowKeys.length > 0){
-                super.unlockCa(e.currentDeselectedRowKeys[0].casn);                  
-            }       
-        }
+       }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.smRowData = e.data;

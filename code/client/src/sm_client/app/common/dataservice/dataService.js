@@ -1474,8 +1474,6 @@ class DataService {
     getReportSetupRecord(params){
     }
 
-    }
-
     processMassUpdate(params){
         return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
     }
@@ -1502,12 +1500,15 @@ class DataService {
         return this.doPut('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
     getPartStatusList(params){
+        return this.doPut('/sm/partStatusList', params);
     }
 
     savePartStatus(params){
+        return this.doPut('/sm/savePartStatus', params);
     }
 
     getHostOrganizationList(params){
+        return this.doPut('/sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){
