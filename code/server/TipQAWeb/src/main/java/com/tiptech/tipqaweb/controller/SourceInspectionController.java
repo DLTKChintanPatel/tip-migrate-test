@@ -80,7 +80,7 @@ public class SourceInspectionController {
     }
     
     @RequestMapping(value = "/Si/create", method = RequestMethod.PUT)
-    public @ResponseBody SiCreateResponseDTO getSiList(@RequestBody SiCreateRequestDTO req){
+    public @ResponseBody SiCreateResponseDTO siCreate(@RequestBody SiCreateRequestDTO req){
         SiCreateResponseDTO response = null;
         try {
             response = sourceInspectionService.SiCreate(req);
@@ -94,7 +94,7 @@ public class SourceInspectionController {
     }
     
     @RequestMapping(value = "/Si/getSIRecords", method = RequestMethod.PUT)
-    public @ResponseBody SiRecordsResponseDTO getSiList(@RequestBody SiRecordsRequestDTO req){
+    public @ResponseBody SiRecordsResponseDTO getSIRecord(@RequestBody SiRecordsRequestDTO req){
         SiRecordsResponseDTO response = null;
         try {
             response = sourceInspectionService.getSIRecord(req);

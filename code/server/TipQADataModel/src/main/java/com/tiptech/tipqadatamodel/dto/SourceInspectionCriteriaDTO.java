@@ -49,8 +49,8 @@ public class SourceInspectionCriteriaDTO {
     private boolean measurementRequired;
     private Long critGroupOrder;
     private Long critCodeOrder;
-    private Long passQty;
-    private Long failQty;
+    private BigDecimal passQty;
+    private BigDecimal failQty;
     private Long revision;
     private String internalCritType;
     private Long instructionsMTSN;
@@ -122,7 +122,6 @@ public class SourceInspectionCriteriaDTO {
     private String result;
     private long pk;
     private String loginID;
-    private Long critSN;
     private Long blankInstructionsMTSN;
     private String blankInstructions;
     private String blankCritDesc;
@@ -133,7 +132,68 @@ public class SourceInspectionCriteriaDTO {
     private String attribute;
     private String piece;
     private Long numResultSn;
+    private String operationStatus;
+    private String defectCode;
+    private String instructions;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    private Date dateModified;
+    private Long minimumDecimalPrecision;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateSerializer.class)
+    private Date revisionDate;
 
+    
+    public Date getRevisionDate() {
+        return revisionDate;
+    }
+
+    public void setRevisionDate(Date revisionDate) {
+        this.revisionDate = revisionDate;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getDefectCode() {
+        return defectCode;
+    }
+
+    public void setDefectCode(String defectCode) {
+        this.defectCode = defectCode;
+    }
+
+    public String getInstructions() {
+        return instructions;
+    }
+
+    public void setInstructions(String instructions) {
+        this.instructions = instructions;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+    
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+    
+    
+    
     public Long getNumResultSn() {
         return numResultSn;
     }
@@ -231,16 +291,6 @@ public class SourceInspectionCriteriaDTO {
     public void setLoginID(String loginID) {
         this.loginID = loginID;
     }
-
-    public Long getCritSN() {
-        return critSN;
-    }
-
-    public void setCritSN(Long critSN) {
-        this.critSN = critSN;
-    }
-    
-    
     
     public String getResult() {
         return result;
@@ -289,23 +339,23 @@ public class SourceInspectionCriteriaDTO {
     public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
     }
-    
-    public Long getPassQty() {
+
+    public BigDecimal getPassQty() {
         return passQty;
     }
 
-    public void setPassQty(Long passQty) {
+    public void setPassQty(BigDecimal passQty) {
         this.passQty = passQty;
     }
 
-    public Long getFailQty() {
+    public BigDecimal getFailQty() {
         return failQty;
     }
 
-    public void setFailQty(Long failQty) {
+    public void setFailQty(BigDecimal failQty) {
         this.failQty = failQty;
     }
-
+    
     public Long getRevision() {
         return revision;
     }
@@ -965,5 +1015,4 @@ public class SourceInspectionCriteriaDTO {
         this.hostOrganization = hostOrganization;
     }
 
-    
 }
