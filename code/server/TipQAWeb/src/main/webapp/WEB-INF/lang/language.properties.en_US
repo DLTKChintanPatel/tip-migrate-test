@@ -1245,7 +1245,7 @@ APPLY = Apply
 DROP_FILTER_HERE = Drop Filter Here
 
 #Letter Distribution
-
+LETTER_DISTRIBUTION = Letter Distribution
 END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
 QUALITY = Quality
 DELIVERY = Delivery
