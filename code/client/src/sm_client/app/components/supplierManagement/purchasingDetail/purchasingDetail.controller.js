@@ -26,6 +26,19 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.shipPrev = false;
         this.pdService.shipNext = false;
         this.pdService.shipLast = false;
+        this.pdService.canDelete = false;
+        this.pdService.canSave = false;
+        if (!this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
+            this.pdService.userCanEdit = false;
+            this.warningMessage = "You are not authorized to access Purchasing Detail";
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType == "E") {
+            this.pdService.userCanEdit = true;
+        } else {
+            this.pdService.userCanEdit = false;
+        }
+        $log.info("SRfrmRiPoLineItem3: " + this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType);
+        //this.pdService.userCanEdit = true;
         if ( this.pdService.currentPOLine.shipments ) {
             this.moveToFirstShipment();           
         }
@@ -129,27 +142,59 @@ class PurchasingDetailController extends SupplierManagementController{
         this.selectPOLine(this.pdService.sortedFilteredGpoLineList[this.pdService.opLineIndex]); 
     }
 
+
     deletePO(){
 // TODO Finish
     }
-    savePO(){
-        var params = this.pdService.getParamBase();
-        params.purchasingDetailRecord.poNumber = 
-        params.purchasingDetailRecord.poLine = 
-        params.purchasingDetailRecord.releaseNumber = 
-        params.purchasingDetailRecord.businessUnit = 
-        params.purchasingDetailRecord.routeCode = 
-        params.purchasingDetailRecord.inspRequired = 
-        params.purchasingDetailRecord.poLineStatus = 
-        params.purchasingDetailRecord.hostOrganization = 
-        params.purchasingDetailRecord.revision = 
-        params.activateOutboundPoRouting =
-        params.newRouteCode = 
-        params.newInspRequired = 
-        params.purchaseNotesMtsn = 
-        params.purchaseNotes = 
-        params.purchaseNotesChanged = 
-        this.pdService.updatePD(params);
+
+    savePO() {
+        var self = this;
+        $log.info("savePO");
+        // is a save actually needed?
+        if   ( self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
+               self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
+               self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes) {
+            var params = this.pdService.getParamBase();
+            var updateRecord = 
+            {
+                "poNumber": self.pdService.currentPOLine.poNumber, 
+                "poLine": self.pdService.currentPOLine.poLine,
+                "releaseNumber": self.pdService.currentPOLine.releaseNumber,
+                "businessUnit": self.pdService.currentPOLine.businessUnit,
+                "routeCode": self.pdService.currentPOLine.routeCode,
+                "inspRequired": self.pdService.currentPOLine.inspRequired,
+                "poLineStatus": self.pdService.currentPOLine.poLineStatus,
+                "hostOrganization": self.pdService.currentPOLine.hostOrganization,
+                "revision": self.pdService.currentPOLine.revision
+            }
+            params.purchasingDetailRecord = updateRecord;
+            params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting
+            params.newRouteCode = self.pdService.newRouteCode;
+            var inspectionRequiredString = "";
+            if (!(self.pdService.newInspRequired == null)) {
+                if (self.pdService.newInspRequired){
+                    inspectionRequiredString = "T"
+                } else  {
+                    inspectionRequiredString = "F"
+                }
+            }
+            params.newInspRequired = inspectionRequiredString;
+            params.purchaseNotesMtsn = self.pdService.currentPOLine.purchaseNotesMtsn;
+            params.purchaseNotes = self.pdService.currentPOLine.poLineNotes;
+            params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
+            this.pdService.updatePD(params);
+        }   
+        self.pdService.canSave = false;     
+    }
+
+
+    needUpdate() {
+        if ( this.pdService.userCanEdit ) {
+            this.pdService.canSave = true;
+        } else {
+            this.pdService.canSave = false;
+        }
+        $log.info("canSave: " + this.pdService.canSave);
     }
 }
 

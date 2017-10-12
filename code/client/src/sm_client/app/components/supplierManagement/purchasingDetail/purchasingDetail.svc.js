@@ -25,6 +25,14 @@ class PurchasingDetailService {
         this.resetPurchaseDataFilters();
     }
 
+    TFtoBoolean(val) {
+        if ( val == "T" || val == "Y") {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     getPurchaseData() {
         let params = this.mapToQueryFields();
 
@@ -72,6 +80,8 @@ class PurchasingDetailService {
         params.releaseNumber = rowData.releaseNumber;
 
         this.currentPOLine = rowData;
+        this.newRouteCode = rowData.routeCode;
+        this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
         $log.info('currentPOLine params', params);
         this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
@@ -100,7 +110,7 @@ class PurchasingDetailService {
                     }
                 }
                 
-                if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
+                if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
                     this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).then(data => {
                         if (message) {
                             if (message.indexOf("exception") >= 0) {
@@ -112,7 +122,8 @@ class PurchasingDetailService {
                         } else {   
                             $log.info('currentPOLine poLineNotes return data', data);
                             
-                            this.currentPOLine.poLineNotes = data.text
+                            this.currentPOLine.poLineNotes = data.text;
+                            this.origPoLineNotes = data.text;
                         }
                     });;
                 }
@@ -571,21 +582,25 @@ class PurchasingDetailService {
     }
 
     updatePD(params){
-        var response = this.dataService.updatePurchaseDetail(params).then(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
+        if ( this.userCanEdit ) {
+            var response = this.dataService.updatePurchaseDetail(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.UpdatePDData = data.data; 
+                    this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.purchaseNotesMtsn;
                 }
-                angular.element('#warningMess').modal('show');
-            } else {
-                this.UpdatePDData = data.data; 
-            }
-        })
+            });
+        }
         return this.UpdatePDData;
     }
+
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

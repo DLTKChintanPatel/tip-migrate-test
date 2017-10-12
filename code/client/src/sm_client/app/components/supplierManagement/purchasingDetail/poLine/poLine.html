@@ -112,7 +112,7 @@
                 </div>
                 <div class="col-sm-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.purchaseOrderLineNotes">
-                                <textarea id="poHeaderNotes" readonly ng-model="vm.poLineService.currentPOLine.poHeaderNotes" rows="4" cols="55"></textarea>
+                                <textarea readonly id="poHeaderNotes" readonly ng-model="vm.poLineService.currentPOLine.poHeaderNotes" rows="4" cols="55"></textarea>
                         </div>
                 </div>
                 <div class="col-sm-12">
@@ -124,7 +124,12 @@
                     <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <select class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
+                    <div ng-if="vm.poLineService.userCanEdit">
+                        <select class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
+                    </div>
+                    <div ng-if="!vm.poLineService.userCanEdit">
+                        <input type="text" readonly class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.newRouteCode">
+                    </div>
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus">{{vm.vari[0].PLANNING_STATUS}}</label>
@@ -137,7 +142,7 @@
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <input type="checkbox" readonly id="inspectionRequired" ng-model="vm.poLineService.currentPOLine.inspectionRequired">
+                        <input type="checkbox" ng-disabled="!vm.poLineService.userCanEdit" id="inspectionRequired" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newInspRequired">
                     </label>
                 </div>
                 <div class="col-sm-5">
