@@ -8,93 +8,133 @@ class SupplierCommAdminService {
     constructor(dataService) {
         this.dataService = dataService;
         this.commAdminData = {};
+        this.origCommAdminData = {};
+        this.letterSetupData = [];
+        this.commAdminMemoData = {};
+        this.origCommAdminMemoData = {};
+        this.letterSetupQmData = {};
+        this.origLetterSetupQmData = {};
+        this.addLetter = false;
+        this.isLetterUpdated = true;
+        this.isLetterReadOnly = true;
+        this.origIsLetterReadOnly = true;
         this.resetCommAdminData();
+        this.resetCommAdminMemoData();
+    }
+
+    resetCommAdminMemoData(){
+        this.commAdminMemoData.addressText = "";
+        this.commAdminMemoData.updateAddressText = false;
+        this.commAdminMemoData.introText = "";
+        this.commAdminMemoData.updateIntroText = false;
+        this.commAdminMemoData.trendsText = "";
+        this.commAdminMemoData.updateTrendsText = false;
+        this.commAdminMemoData.goalsText = "";
+        this.commAdminMemoData.updateGoalsText = false;
+        this.commAdminMemoData.closeText = "";
+        this.commAdminMemoData.updateCloseText = false;
+    }
+
+    resetLetterSetupQmData(){
+        this.letterSetupQmData.configName = "";
+        this.letterSetupQmData.businessUnit = "";
+        this.letterSetupQmData.srVendorLetterPk = "";
+        this.letterSetupQmData.showPoDelivery = "F";
+        this.letterSetupQmData.showPoDeliveryOntime = "F";
+        this.letterSetupQmData.showPoDeliveryEarly = "F";
+        this.letterSetupQmData.showPoDeliveryLate = "F";
+        this.letterSetupQmData.showPoDeliveryOutstanding = "F";
+        this.letterSetupQmData.periodsPoDelivery = 12;
+
     }
 
     resetCommAdminData()
     {
         //Main Page Variables
-        this.commAdminData.letterSetupType = "";
+        this.commAdminData.configName = "";
         this.commAdminData.businessUnit = "";
 
         //Header variables
-        this.commAdminData.headerLines = "";
-        this.commAdminData.showAddressLines = true;
-        this.commAdminData.addressLines = "";
+        this.commAdminData.dfltLinesHeader = "";
+        this.commAdminData.showAddressMtsn = "F";
+        this.commAdminData.addressMtsn = 0;
 
         //Introduction Variables
-        this.commAdminData.showAttenLines = true;
-        this.commAdminData.attenLines = "";
-        this.commAdminData.showIntroText = true;
-        this.commAdminData.introText = "";
-        this.commAdminData.showDate = true;
-        this.commAdminData.showSubjectLine = true;
+        this.commAdminData.showAttention = "F";
+        this.commAdminData.attention = "";
+        this.commAdminData.showIntroMtsn = "F";
+        this.commAdminData.introMtsn = 0;
+        this.commAdminData.showTodaysDate = "F";
+        this.commAdminData.showSubjectLine = "F";
         this.commAdminData.subjectLine = "";
-        this.commAdminData.showSalutation = true;
+        this.commAdminData.showSalutation = "F";
         this.commAdminData.salutation = "";
-        this.commAdminData.showReportTitle = true;
+        this.commAdminData.showReportTitle = "F";
         this.commAdminData.reportTitle = "";
-        this.commAdminData.showDateRangeLbl = true;
-        this.commAdminData.dateRangeLbl = "";
-        this.commAdminData.dispSupplierAddress = true;
-        this.commAdminData.dispSupplierBefore = true;
+        this.commAdminData.showRangeLbl = "F";
+        this.commAdminData.rangeLbl = "";
+        this.commAdminData.showAddressLbl = "F";
+        this.commAdminData.showSupplierLbl = "F";
 
         // Bodytext Variables
-        this.commAdminData.showTrendsPara = false;
-        this.commAdminData.trendsPara = '';
-        this.commAdminData.showDevWindow = false;
-        this.commAdminData.showCurrMonthDetail = false;
-        this.commAdminData.showYearMonth = false;
-        this.commAdminData.showCorrAction = false;
-        this.commAdminData.showNonconSumm = false;
-        this.commAdminData.showBlendedRating = false;
-        this.commAdminData.showMonthRating = false;
-        this.commAdminData.showRecDetails = false;
-        this.commAdminData.showPODetails = false;
-        this.commAdminData.addGoals = false;
-        this.commAdminData.yearMonth = "";
-        this.commAdminData.correctAction = "";
-        this.commAdminData.nonconSummary = "";
-        this.commAdminData.monthRating = "";
-        this.commAdminData.blendedRating = "";
-        this.commAdminData.recDetails = "";
-        this.commAdminData.poDetails = "";
+        this.commAdminData.showTrendsMtsn = "F";
+        this.commAdminData.trendsMtsn = 0;
+        this.commAdminData.showMonthDetail = "F";
+        this.commAdminData.showYearMonth = "F";
+        this.commAdminData.periodsYearMonth = 12;
+        this.commAdminData.showCaSummary = "F";
+        this.commAdminData.periodsCaSummary = 12;
+        this.commAdminData.showNcSummary = "F";
+        this.commAdminData.periodsNcSummary = 12;
+        this.commAdminData.showDelvryWindow = "F";
+        this.commAdminData.show6MonthTrend = "F";
+        this.commAdminData.periods6MonthTrend = 12;
+        this.commAdminData.showBlendedRating = "F";
+        this.commAdminData.periodsBlendedRating = 12;
+        this.commAdminData.showDeliveryDtl = "F";
+        this.commAdminData.periodsDeliveryDtl = 12;
+        this.commAdminData.showEarly = "F";
+        this.commAdminData.showLate = "F";
+        this.commAdminData.showOntime = "F";
+        this.commAdminData.showGoalsMtsn = "F";
+        this.commAdminData.goalsMtsn = 0;       
 
         //Chart Variables
-        this.commAdminData.showDelPerformChart = false;
-        this.commAdminData.delPerformChart = "";
-        this.commAdminData.performChartLabel = "";
-        this.commAdminData.showQualPerformChart = false;
-        this.commAdminData.qualPerformChart = "";
-        this.commAdminData.useAsDefaltLetter = false;
+        this.commAdminData.showDelvryChart = "F";
+        this.commAdminData.periodsDelvryChart = 12;
+        this.commAdminData.prfmChartAvgLbl = "";
+        this.commAdminData.showQualityChart = "F";
+        this.commAdminData.periodsQualityChart = 12;
+        this.commAdminData.useAsPortalDefault = "F";
 
         //Closing variables
-        this.commAdminData.showCompClose = false;
+        this.commAdminData.showCompClose = "F";
         this.commAdminData.compClose = "";
-        this.commAdminData.showAuthor = false;
+        this.commAdminData.showAuthor = "F";
         this.commAdminData.author = "";
-        this.commAdminData.showAuthorTitle = false;
-        this.commAdminData.authorTitle = "";
-        this.commAdminData.showClosing = false;
-        this.commAdminData.closing = "";
-        this.commAdminData.footerLines = 0;
+        this.commAdminData.showAuthTitle = "F";
+        this.commAdminData.authTitle = "";
+        this.commAdminData.showCloseMtsn = "F";
+        this.commAdminData.closeMtsn = 0;
+        this.commAdminData.dfltLinesFooter = "";
+
+        //General varaibles
+        this.commAdminData.srVendorLetterPk = "";
+        this.commAdminData.revisedBy = "";
+        this.commAdminData.revisionDate = "";
+        this.commAdminData.showGoalSummary = "F";
+
     }
 
     getAvailablePeriods(){    
-        return ['1', '3', '6', '12', '24'  ]
-    }
-
-    getCommAdminData(params){
-        //Need letter setup Type 
-        // BusinessUnit
-
+        return [1, 3, 6, 12, 24]
     }
 
     getLetterListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'letterSetupType',
+                dataField: 'configName',
                 caption: lang.LETTER_SETUP_TYPE,
             },
             {
@@ -104,7 +144,7 @@ class SupplierCommAdminService {
             },
             {
                 alignment: 'center',
-                dataField: 'attentionLine',
+                dataField: 'attention',
                 caption: lang.ATTENTION_LINE
             },
             {
@@ -126,20 +166,23 @@ class SupplierCommAdminService {
         return columns;
     }
 
-    getSpecificRemarks(params){
-        //Needs 
-        //businessUnit
-        //moduleType
-        //rStatus
-        //mtsn
-        params.moduleType = "SR";
-        params.rStatus = "R";
-        return this.dataService.getMemo(params).then(result => result.data);
+    getLetterSetupDetails(params){
+        return this.dataService.getLetterSetupDetails(params).then(result => result.data);
     }
 
-    getSQMData(params) {
-        // TODO make call;
-        return [];
+    getLetterSetupListData(params) {
+        return this.dataService.getLetterSetupList(params).then(result => result.data);
+    }
+
+    deleteLetterSetup(params){
+        return this.dataService.deleteLetterSetup(params).then(result => result.data);
+    }
+
+    saveLetterSetup(params){
+        return this.dataService.saveLetterSetup(params).then(result => result.data);
+    }
+    checkForDuplicateLetterType(params){
+        return this.dataService.checkForDuplicateLetterType(params).then(result => result.data);
     }
 
     static factory(dataService) {

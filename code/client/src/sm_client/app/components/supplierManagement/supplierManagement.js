@@ -14,6 +14,7 @@ import bidCalculator from './bidCalculator/bidCalculator';
 import letterDistribution from './letterDistribution/letterDistribution';
 import supplierCommAdmin from './supplierCommAdmin/supplierCommAdmin';
 import purchasingDetail from './purchasingDetail/purchasingDetail';
+import viewMonthlyResults from './viewMonthlyResults/viewMonthlyResults';
 
 let supplierManagement = angular.module('app.suppliermanagement', [
     'ui.router',
@@ -22,7 +23,8 @@ let supplierManagement = angular.module('app.suppliermanagement', [
     bidCalculator.name,
     letterDistribution.name,
     supplierCommAdmin.name,
-    purchasingDetail.name
+    purchasingDetail.name,
+    viewMonthlyResults.name
 
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

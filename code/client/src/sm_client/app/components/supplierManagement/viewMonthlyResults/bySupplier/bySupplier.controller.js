@@ -1,0 +1,66 @@
+'use strict';
+import $log from 'hlog';
+import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
+import GridController from '../../../grid/grid.controller';
+
+class BySupplierController extends ViewMonthlyResultsController{
+    constructor(bySupplierService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
+        super(bySupplierService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+        this.domain = suppliermanagementdomain;        
+        this.dataService = dataService;  
+        this.bySupplierService = bySupplierService;   
+        this.vari = this.dataService.returnLanguage(); 
+ 
+        this.gridContainer = "bySupplierGridView";
+        this.gridConfig = this.listGridConfig();
+        this.gridcanedit = false;   
+ 
+
+        this.displayMonth = '';
+        this.displayYear = '';
+        
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });          
+                          
+    }
+
+    listGridConfig(){
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.bySupplierService.getSupplierGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e); 
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            if(e.selectedRowsData.length){
+                this.displayYear = e.selectedRowsData[0].ratingYear; 
+                this.displayMonth = e.selectedRowsData[0].ratingMonth; 
+            } 
+        }
+        return gridConfig;   
+    }
+
+    getQueryData(){
+        this.bySupplierService.getMontnlyResultsData(); 
+    }
+
+    clearFields(){
+        this.bySupplierService.resetMonthlyResultsDataFilters();
+    }
+
+    getParamBase(){
+        let userData = this.dataService.getUser().getUserData();
+        return {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit,
+                "partNumber" : this.partNumber
+        } 
+    }
+    
+}
+
+export default BySupplierController;

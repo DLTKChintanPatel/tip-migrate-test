@@ -1,0 +1,39 @@
+'use strict';
+import $log from 'hlog';
+import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
+import GridController from '../../../grid/grid.controller';
+
+class VmrQueryBuildController extends ViewMonthlyResultsController{
+    constructor(vmrQueryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
+        super(vmrQueryBuildService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+        this.domain = suppliermanagementdomain;        
+        this.dataService = dataService;  
+        this.vmrQueryBuildService = vmrQueryBuildService;   
+        this.vari = this.dataService.returnLanguage();    
+        
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });          
+                          
+    }
+
+    getQueryData(){
+        this.vmrQueryBuildService.getMontnlyResultsData(); 
+    }
+
+    clearFields(){
+        this.vmrQueryBuildService.resetMonthlyResultsDataFilters();
+    }
+
+    getParamBase(){
+        let userData = this.dataService.getUser().getUserData();
+        return {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit,
+                "partNumber" : this.partNumber
+        } 
+    }
+    
+}
+
+export default VmrQueryBuildController;

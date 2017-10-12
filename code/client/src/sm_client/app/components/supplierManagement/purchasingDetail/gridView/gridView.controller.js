@@ -32,7 +32,11 @@ class GridViewController extends PurchasingDetailController{
             store: this.poDataList,
             paginate: false
         });           
-
+        this.gridViewService.shipFirst = false;
+        this.gridViewService.shipPrev = false;
+        this.gridViewService.shipNext = false;
+        this.gridViewService.shipLast = false;
+        
     }
 
     listGridConfig(){

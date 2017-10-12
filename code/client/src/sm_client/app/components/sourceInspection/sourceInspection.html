@@ -9,8 +9,10 @@
         </li>
     </ul>
 </div>
-<span class="page-title"><i class="glyphicon glyphicon-check"></i></span>
-<h3 class="page-title">Source Inspection
+
+<h4 class="page-title">
+    <span class="page-title"><i class="glyphicon glyphicon-check"></i></span>
+    {{vm.vari[0].SOURCE_INSPECTION}}
     <span id="headerAuditType" class="blue-text"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
@@ -19,7 +21,7 @@
         <p>{{vm.vari[0].REVISED_BY}}<span id="headerRevisedBy" class="blue-text"></span></p>
         <p>{{vm.vari[0].INSPECTION_QTY}} <span id="headerInspectionQty" class="blue-text"></span></p>
     </div>
-</h3>
+</h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active">
