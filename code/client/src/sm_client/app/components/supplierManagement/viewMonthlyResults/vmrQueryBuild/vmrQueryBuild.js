@@ -7,13 +7,13 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-import queryBuildComponent from './queryBuild.component';
-import QueryBuildService from './queryBuild.svc';
+import vmrQueryBuildComponent from './vmrQueryBuild.component';
+import QueryBuildService from './vmrQueryBuild.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 
-let queryBuild = angular.module('querybuild', [
+let vmrQueryBuild = angular.module('vmrquerybuild', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
     'ui.sortable','adminuidrawer','tipqauicomponent'
 ])
@@ -21,11 +21,11 @@ let queryBuild = angular.module('querybuild', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.suppliermanagement.viewmonthlyresults.querybuild', {
-                url: '/querybuild',
-                template: '<querybuild></querybuild>'
+            .state('app.suppliermanagement.viewmonthlyresults.vmrquerybuild', {
+                url: '/vmrquerybuild',
+                template: '<vmrquerybuild></vmrquerybuild>'
             });
     })
-.directive('querybuild', queryBuildComponent)
-.factory('queryBuildService', QueryBuildService.factory);
-export default queryBuild;
+.directive('vmrquerybuild', vmrQueryBuildComponent)
+.factory('vmrQueryBuildService', QueryBuildService.factory);
+export default vmrQueryBuild;

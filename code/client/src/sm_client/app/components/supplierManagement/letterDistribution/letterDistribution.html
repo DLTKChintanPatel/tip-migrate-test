@@ -1,23 +1,26 @@
-<p> Letter Distribution </p>
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
             <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
+        <li>
+            <a ui-sref="app.suppliermanagement.letterdistribution">{{vm.vari[0].LETTER_DISTRIBUTION}}</a>
+        </li>
     </ul>
 </div>
-<div>
-    <div class="row" id="menuBtns">
-            <div class="col-sm-9">
-            </div>
-        <div class="col-sm-3">
-                <button class="btn" title="Send"  ng-click="vm.send()"><i class="glyphicon glyphicon-print noMargin"></i></button>
-                <button class="btn" title="Preview"  ng-click="vm.preview()"><i class="glyphicon glyphicon-file noMargin"></i></button>
-                <button class="btn" title="Download"  ng-click="vm.download()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                <button class="btn" title="Clear"  ng-click="vm.clear()"><i class="glyphicon glyphicon-erase noMargin"></i></button>
-            </div>
+<h4 class="page-title">
+    <div class="col-sm-9">
+        <i class="glyphicon glyphicon-envelope"></i> {{vm.vari[0].LETTER_DISTRIBUTION}}
     </div>
+    <div class="col-sm-3">
+        <button class="btn" title="Send" ng-click="vm.send()"><i class="glyphicon glyphicon-print noMargin"></i></button>
+        <button class="btn" title="Preview" ng-click="vm.preview()"><i class="glyphicon glyphicon-file noMargin"></i></button>
+        <button class="btn" title="Download" ng-click="vm.download()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" title="Clear" ng-click="vm.clear()"><i class="glyphicon glyphicon-erase noMargin"></i></button>
+    </div>
+</h4>
+<div>
     <div class="row" id='Rating_Month_Year_Selection'>
         <div class="col-sm-6">
             <div class="col-sm-4">
@@ -69,8 +72,8 @@
                     <label for="setupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp for temp in vm.letterSetupTypeList" ></select>
-                 </div>
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp for temp in vm.letterSetupTypeList"></select>
+                </div>
             </div>
             <div class="col-sm-12">
                 <label>
@@ -112,7 +115,7 @@
                 <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
             </div>
             <div class="col-sm-5">
-                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList" ></select>
+                <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList"></select>
             </div>
         </div>
         <div class="col-sm-12">
@@ -128,7 +131,7 @@
                 <label for="mrpStatus">{{vm.vari[0].SM_MRP_STATUS}}</label>
             </div>
             <div class="col-sm-1">
-                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList" ></select>
+                <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList"></select>
             </div>
         </div>
         <div class="col-sm-12">
@@ -136,7 +139,7 @@
                 <label for="srCategory">{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-7">
-                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList" ></select>
+                <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList"></select>
             </div>
         </div>
     </div>
@@ -177,7 +180,7 @@
                 <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth">
             </div>
         </div>
-        <div class="col-sm-12" style="white-space:nowrap"> 
+        <div class="col-sm-12" style="white-space:nowrap">
             <div class="col-sm-1">
                 <label for="qualThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
             </div>

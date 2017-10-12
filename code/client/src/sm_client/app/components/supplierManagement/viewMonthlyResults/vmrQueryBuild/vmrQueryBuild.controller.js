@@ -3,12 +3,12 @@ import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
 
-class QueryBuildController extends ViewMonthlyResultsController{
-    constructor(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(queryBuildService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+class VmrQueryBuildController extends ViewMonthlyResultsController{
+    constructor(vmrQueryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
+        super(vmrQueryBuildService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
-        this.queryBuildService = queryBuildService;   
+        this.vmrQueryBuildService = vmrQueryBuildService;   
         this.vari = this.dataService.returnLanguage();    
         
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -18,11 +18,11 @@ class QueryBuildController extends ViewMonthlyResultsController{
     }
 
     getQueryData(){
-        this.queryBuildService.getMontnlyResultsData(); 
+        this.vmrQueryBuildService.getMontnlyResultsData(); 
     }
 
     clearFields(){
-        this.queryBuildService.resetMonthlyResultsDataFilters();
+        this.vmrQueryBuildService.resetMonthlyResultsDataFilters();
     }
 
     getParamBase(){
@@ -36,4 +36,4 @@ class QueryBuildController extends ViewMonthlyResultsController{
     
 }
 
-export default QueryBuildController;
+export default VmrQueryBuildController;
