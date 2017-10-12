@@ -10,10 +10,8 @@ class BodytextController extends SupplierCommAdminController{
         this.bodytextService = bodytextService;   
         this.vari = this.dataService.returnLanguage();  
 
-        this.yearMonthValues = this.bodytextService.getAvailablePeriods();
+        this.availablePeriods = this.bodytextService.getAvailablePeriods();
 
-        this.commAdminData = this.bodytextService.commAdminData;
-        
         $log.info(this.commAdminData);
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -21,27 +19,14 @@ class BodytextController extends SupplierCommAdminController{
                           
     }
 
-    getSupplierInfo(suppliers){
-        let params = this.getParamBase();
-        params.supplierList = suppliers;
-       /* this.supplierBidsAndData = this.bodytextService.getSupplierData(params)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }
-               this.supplierBidsAndData = data.amTypes;
-               $log.info('RESULTS: ', this.supplierBidsAndData);
-           })*/;
+    updateTrendsText(){
+        this.bodytextService.commAdminMemoData.updateTrendsText = true;
+        this.updateField();
     }
 
-    getParamBase(){
-        let userData = this.dataService.getUser().getUserData();
-        return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "partNumber" : this.partNumber
-        } 
+    updateGoalsText(){
+        this.bodytextService.commAdminMemoData.updateGoalsText = true;
+        this.updateField();
     }
     
 }

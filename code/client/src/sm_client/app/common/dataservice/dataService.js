@@ -1546,6 +1546,21 @@ class DataService {
         return this.doPut('sm/deletePartStatus', params);
     }
 
+    getLetterSetupList(params){
+        return this.doPut('supplierCommunication/getLetterSetupList', params);
+    }
+    getLetterSetupDetails(params){
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    }
+    deleteLetterSetup(params){
+        return this.doPut('supplierCommunication/deleteLetterSetup', params);
+    }
+    saveLetterSetup(params){
+        return this.doPut('supplierCommunication/saveLetterSetup', params);
+    }
+    checkForDuplicateLetterType(params){
+        return this.doPut('supplierCommunication/checkForDuplicateLetterType', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

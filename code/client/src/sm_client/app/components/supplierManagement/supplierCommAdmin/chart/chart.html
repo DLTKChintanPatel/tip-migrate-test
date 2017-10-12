@@ -2,12 +2,12 @@
     <div class="col-sm-6">
         <label class="pull-right">
             {{vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART}}
-            <input type="checkbox" id="showDelPerformChart"  ng-model="vm.commAdminData.showDelPerformChart">
+            <input type="checkbox" id="showDelPerformChart" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.showDelvryChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
         </label>
     </div>
     <div class="col-sm-3">
-        <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showDelPerformChart" id='delPerformChart' ng-model="vm.commAdminData.delPerformChart"
-            ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        <select type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F'" id='delPerformChart' ng-model="vm.chartService.commAdminData.periodsDelvryChart"
+            ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()"></select>
     </div>
     <div class="col-sm-3"></div>
     <div class="col-sm-6">
@@ -16,17 +16,17 @@
             </label>
     </div>
     <div class="col-sm-5">
-        <input type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showDelPerformChart" id="performChartLabel" ng-model="vm.commAdminData.performChartLabel">
+        <input type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F'" id="performChartLabel" ng-model="vm.chartService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()">
         </div>
     <div class="col-sm-6">
         <label class="pull-right">
             {{vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART}}
-            <input type="checkbox" id="showQualPerformChart"  ng-model="vm.commAdminData.showQualPerformChart">
+            <input type="checkbox" id="showQualPerformChart" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.showQualityChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
         </label>
     </div>
     <div class="col-sm-3">
-        <select type="text" class="form-control input-sm" ng-disabled="!vm.commAdminData.showQualPerformChart" id='qualPerformChart' ng-model="vm.commAdminData.qualPerformChart"
-            ng-options="temp for temp in vm.commAdminData.yearMonthValues"></select>
+        <select type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showQualityChart == 'F'" id='qualPerformChart' ng-model="vm.chartService.commAdminData.periodsQualityChart"
+            ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()"></select>
     </div>
     <div class="col-sm-12" style="padding: 5px;"> 
     <div class="col-sm-3"></div>  
@@ -36,7 +36,7 @@
 </div>
     <div class="col-sm-12">
             <label class="pull-right">
-                <input type="checkbox" id="useAsDefaltLetter"  ng-model="vm.commAdminData.useAsDefaltLetter">
+                <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.chartService.isLetterReadOnly" ng-model="vm.chartService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                 {{vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE}}
             </label>
         </div> 
