@@ -101,6 +101,9 @@ PERCENT_OF_MAX_WEIGHTED_SCORE = % of Max Weighted Score
 TOTAL_PASSED = Total Passed
 TOTAL_FAILED = Total Failed
 REASSIGN_AUDIT = Reassign Audit
+AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned back to 
+ERROR_SAVING_UI_LAYOUT = Error saving.  The layout was not saved. Error:
+BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of IndexedDB.
 
 #SrCategorySetup
 #supplierCategory.html
