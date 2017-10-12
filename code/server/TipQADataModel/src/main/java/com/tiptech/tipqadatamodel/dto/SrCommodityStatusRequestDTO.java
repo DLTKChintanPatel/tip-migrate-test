@@ -14,6 +14,7 @@ public class SrCommodityStatusRequestDTO {
      private String supplierNumber;
      private String siteCode;
      private String businessUnit;
+     private String commRefNum;
 
     public SrCommodityStatusRequestDTO() {
     }
@@ -32,6 +33,14 @@ public class SrCommodityStatusRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
     }
 
     public String getBusinessUnit() {
