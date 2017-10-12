@@ -1,0 +1,31 @@
+<div>
+    <div class="row form-inline">
+        <div class="row">
+            <div class="col-sm-12">&nbsp;</div>
+            <div class="col-sm-10">
+                <div class="col-sm-2">
+                    <label for="month">{{vm.vari[0].MONTH}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input type="number" readonly min='1' max="12" class="form-control input-sm" id="month" ng-model="vm.displayMonth">
+                </div>
+                <div class="col-sm-1">
+                    <label for="year">{{vm.vari[0].YEAR}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input type="number" readonly min='1' max="3000" class="form-control input-sm" id="year" ng-model="vm.displayYear">
+                </div>
+                <div class="col-sm-3">
+                    <label for="commodity">{{vm.vari[0].COMMODITY_CODE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input type="text" readonly min='1' max="3000" class="form-control input-sm" id="commodity" ng-model="vm.displayCommodityCode">
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.byCommodityCodeService.monthlyResultByCommodity"></tipgrid>
+        </div>
+    </div>
+</div>
+</div>

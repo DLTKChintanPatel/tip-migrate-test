@@ -69,6 +69,7 @@ class SupplierMasterDomain {
         this.siteCodes = null;
         this.currentSiteCode = null;
         this.smRecords.smResults = smRecord;
+        this.smRatingHistory = {};
     }
 
     getSmRecord(){

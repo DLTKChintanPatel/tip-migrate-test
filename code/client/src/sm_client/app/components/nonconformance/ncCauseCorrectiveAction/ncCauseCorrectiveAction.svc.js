@@ -30,6 +30,42 @@ class ncCauseCorrectiveActionService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
+    getApprovalData(request){
+        return this.dataService.getApprovalData(request).then(result => result.data);
+    }
+
+    getLoginIdGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'approvalGroup',
+                caption: lang.APPROVAL_GROUP
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_MODIFIED
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
+
     static factory(dataService) {
         return new ncCauseCorrectiveActionService(dataService);
     }

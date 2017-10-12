@@ -14,7 +14,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.smRatingHistoryService = smRatingHistoryService;
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
 //        this.smTypeListGridContainer = 'smTypeListGridContainer';
-        this.smRatingHistoryGridConfig = this.getListGridConfig();
+        this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
 
         if(this.domain.getSmRatingHistory().length > 0){
@@ -23,9 +23,18 @@ class SmRatingHistoryController extends SupplierMasterController {
             // this.loadSMListGrid();
             this.loadRatingHistoryGrid(this.suppliermasterSelectedRow);
         }
-}
+        this.showRatingHistoryDetailView = false;
+        this.activate();
+        this.initUISortingOptions();
+    }
 
-  getListGridConfig(){
+    activate() {
+        super.activate();
+        this.lookUp = {};
+        this.currentRating = {};
+    }
+
+  getRatingHistoryGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
@@ -48,43 +57,39 @@ class SmRatingHistoryController extends SupplierMasterController {
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
-                this.smRowData = e.component.getSelectedRowsData(0)[0];
-                if(this.smRowData){
-                    let defer = this.getSM(this.smRowData);
-                    defer.then(data => {
-                        if (!data.message) {
-                            this.domain.setDomainData(data);
-                            let rowData = data.smResults;
-                            super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-
-                        }
-                    });
-                }
+                this.currentRating = e.component.getSelectedRowsData(0)[0];
+                // if(this.smRowData){
+                //     let defer = this.getSM(this.smRowData);
+                //     defer.then(data => {
+                //         if (!data.message) {
+                //             this.domain.setDomainData(data);
+                //             let rowData = data.smResults;
+                //             super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
+                //         }
+                //     });
+                // }
             }
         }
+
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
         }
+
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let defer = this.getSM(e.data);
-            defer.then(data => {
-                $log.info('Received Selected Row Data: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                }else{
-                    if(data){
-                        this.domain.setDomainData(data);
-                        this.navigateToIdentificationTab(data.smResults);
-                    }
-                }
-            });
-        }
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        }
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
+            this.currentRating = e.data;
+            // let defer = this.getSM(e.data);
+            // defer.then(data => {
+            //     $log.info('Received Selected Row Data: ', data);
+            //     if (data.message) {
+            //         this.$state.go('error', { data: data.message });
+            //     }else{
+            //         if(data){
+            //             this.domain.setDomainData(data);
+            //             this.navigateToIdentificationTab(data.smResults);
+            //         }
+            //     }
+            // });
         }
         return gridConfig;
     }
@@ -106,12 +111,911 @@ class SmRatingHistoryController extends SupplierMasterController {
             });
     }
 
-    navigateToIdentificationTab(rowData) {
-        $log.info('navigateToIdentificationTab');
-        var params = {auditDTO: rowData, fromState: this.fromState};
-        $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-        this.navigateToIdentification(params);
+    switchDetailView() {
+        this.showRatingHistoryDetailView = !this.showRatingHistoryDetailView;
+        $log.info('switchDetailView', this.showRatingHistoryDetailView);
+        if (this.showRatingHistoryDetailView == true) {
+            this.loadSMCurrentRatingData();
+        }
+    }
+
+    // navigateToIdentificationTab(rowData) {
+    //     $log.info('navigateToIdentificationTab');
+    //     var params = {auditDTO: rowData, fromState: this.fromState};
+    //     $log.info('navigateToCaIdentification', params);
+    //     super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
+    //     this.navigateToIdentification(params);
+    // }
+
+     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+     initUISortingOptions() {
+        this.sortableOptionsSMDrawer = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsHistoryHeaderView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.historyHeader.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsIndividualView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.individualView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRatingOverallView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.ratingOverall.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRatingDeliveryView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.ratingDelivery.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRatingQualityView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.ratingQuality.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRiDeliveryPiecesView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.riDeliveryPieces.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRiDeliveryLotsView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.riDeliveryLots.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRiQualityPiecesView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.riQualityPieces.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsRiQualityLotsView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.riQualityLots.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsNcRatingView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.NcRating.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsCaRatingView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.CaRating.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsPoQuantityView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.CaRating.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsPoPercentageView = {
+            connectWith: '#SMRatingHistoryDetailParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.CaRating.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+    }
+
+    assignViewDataSources(historyHeader, individualView, ratingOverall, ratingDelivery, ratingQuality, riDeliveryPieces, riDeliveryLots, riQualityPieces, riQualityLots, ncRating, caRating, poRatingQty, poRatingPct, adminDrawerView) {
+        $log.info('assignViewDataSources');
+        this.assignUILayoutDataSources(historyHeader);
+        this.assignUILayoutDataSources(individualView);
+        this.assignUILayoutDataSources(ratingOverall);
+        this.assignUILayoutDataSources(ratingDelivery);
+        this.assignUILayoutDataSources(ratingQuality);
+        this.assignUILayoutDataSources(riDeliveryPieces);
+        this.assignUILayoutDataSources(riDeliveryLots);
+        this.assignUILayoutDataSources(riQualityPieces);
+        this.assignUILayoutDataSources(riQualityLots);
+        this.assignUILayoutDataSources(ncRating);
+        this.assignUILayoutDataSources(caRating);
+        this.assignUILayoutDataSources(poRatingQty);
+        this.assignUILayoutDataSources(poRatingPct);
+        this.assignUILayoutDataSources(adminDrawerView);
+    }
+
+    loadUILayout() {
+        $log.info('loadUILayout');
+        this.defaultUiFields();
+        let combinedArrayOfAllSection = [this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView];
+        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    }
+
+    loadSMCurrentRatingData() {
+        $log.info('loadSMCurrentRatingData');
+        this.loadUILayout();
+        this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
+        // if(this.suppliermasterSelectedRow){
+        //     this.loadCurrentRatings();
+        // }
+    }
+
+    defaultUiFields() {
+        this.adminDrawerView = [
+
+        ];
+        this.historyHeader = [
+            {
+                id: "siteCode",
+                elementType: "input",
+                displayLabelID: "SITE_CODE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "siteCode",
+            },
+            {
+                id: "ratingMonth",
+                elementType: "input",
+                displayLabelID: "RATING_MONTH",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ratingMonth",
+            },
+            {
+                id: "ratingYear",
+                elementType: "input",
+                displayLabelID: "RATING_YEAR",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ratingYear",
+            },
+            {
+                id: "riActivity",
+                elementType: "input",
+                displayLabelID: "RI_ACTIVITY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "riActivity",
+            },
+            {
+                id: "ncActivity",
+                elementType: "input",
+                displayLabelID: "NC_ACTIVITY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ncActivity",
+            },
+            {
+                id: "poActivity",
+                elementType: "input",
+                displayLabelID: "PO_ACTIVITY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poActivity",
+            }
+        ];
+
+        this.individualView = [
+            {
+                id: "riQuality",
+                elementType: "input",
+                displayLabelID: "RI_QUALITY_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "riQuality",
+            },
+            {
+                id: "riDelivery",
+                elementType: "input",
+                displayLabelID: "RI_DELIVERY_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "riDelivery",
+            },
+            {
+                id: "poDelivery",
+                elementType: "input",
+                displayLabelID: "PO_DELIVERY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poDelivery",
+            },
+            {
+                id: "dpmo",
+                elementType: "input",
+                displayLabelID: "DPM_OVERALL_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "dpmo",
+            },
+            {
+                id: "ncOverallFinal",
+                elementType: "input",
+                displayLabelID: "FINAL_NC_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ncOverallFinal",
+            },
+            {
+                id: "caRate",
+                elementType: "input",
+                displayLabelID: "CA_FINAL_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "caRate",
+            },
+            {
+                id: "qmiOverall",
+                elementType: "input",
+                displayLabelID: "QMI_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "qmiOverall",
+            }
+        ];
+
+        this.ratingOverall = [
+             {
+
+                 id: "overall1Month",
+                 elementType: "input",
+                 displayLabelID: "OVERALL_1_MONTH",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "overall1Month",
+             },
+             {
+                 id: "overall3Month",
+                 elementType: "input",
+                 displayLabelID: "OVERALL_3_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "overall3Month",
+             },
+             {
+                 id: "overall6Month",
+                 elementType: "input",
+                 displayLabelID: "OVERALL_6_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "overall6Month",
+             },
+             {
+                 id: "overall12Month",
+                 elementType: "input",
+                 displayLabelID: "OVERALL_12_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "overall12Month",
+             }
+        ];
+
+        this.ratingDelivery = [
+             {
+                 id: "delivery1Month",
+                 elementType: "input",
+                 displayLabelID: "DELIVERY_1_MONTH",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "delivery1Month",
+             },
+             {
+                 id: "delivery3Month",
+                 elementType: "input",
+                 displayLabelID: "DELIVERY_3_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "delivery3Month",
+             },
+             {
+                 id: "delivery6Month",
+                 elementType: "input",
+                 displayLabelID: "DELIVERY_6_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "delivery6Month",
+             },
+             {
+                 id: "delivery12Month",
+                 elementType: "input",
+                 displayLabelID: "DELIVERY_12_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "delivery12Month",
+             }
+        ];
+
+        this.ratingQuality = [
+             {
+                 id: "quality1Month",
+                 elementType: "input",
+                 displayLabelID: "QUALITY_1_MONTH",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "quality1Month",
+             },
+             {
+                 id: "quality3Month",
+                 elementType: "input",
+                 displayLabelID: "QUALITY_3_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "quality3Month",
+             },
+              {
+                 id: "quality6Month",
+                 elementType: "input",
+                 displayLabelID: "QUALITY_6_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "quality6Month",
+             },
+              {
+                 id: "quality12Month",
+                 elementType: "input",
+                 displayLabelID: "QUALITY_12_MONTH_AVG",
+                 isVisible: true,
+                 isReadOnly: true,
+                 isRequired: false,
+                 drawRedBorder: false,
+                 dataSourceName: "currentRating",
+                 bindValue: "quality12Month",
+             }
+         ];
+
+        this.riDeliveryPieces = [
+            {
+                id: "piecesTotal",
+                elementType: "input",
+                displayLabelID: "PIECES_RECIEVED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "piecesTotal",
+            },
+            {
+                id: "piecesEarly",
+                elementType: "input",
+                displayLabelID: "PIECES_RECEIVED_EARLY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "piecesEarly",
+            },
+            {
+                id: "piecesLate",
+                elementType: "input",
+                displayLabelID: "PIECES_RECEIVED_LATE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "piecesLate",
+            },
+            {
+                id: "qtyPercentEarly",
+                elementType: "input",
+                displayLabelID: "PCT_PIECES_RECEIVED_EARLY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "qtyPercentEarly",
+            },
+            {
+                id: "qtyPercentLate",
+                elementType: "input",
+                displayLabelID: "PCT_PIECES_RECIEVED_LATE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "qtyPercentLate",
+            },
+            {
+                id: "qtyPercentOnTime",
+                elementType: "input",
+                displayLabelID: "PCT_PIECES_RECIEVED_ONTIME",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "qtyPercentOnTime",
+            },
+            {
+                id: "riDelivery",
+                elementType: "input",
+                displayLabelID: "RI_DELIVERY_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "riDelivery",
+            }
+        ];
+
+        this.riDeliveryLots = [
+            {
+                id: "lotTotal",
+                elementType: "input",
+                displayLabelID: "LOTS_RECEIVED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotTotal",
+            },
+            {
+                id: "lotEarly",
+                elementType: "input",
+                displayLabelID: "LOTS_RECEIVED_EARLY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotEarly",
+            },
+            {
+                id: "lotLate",
+                elementType: "input",
+                displayLabelID: "LOTS_RECEIVED_LATE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotLate",
+            },
+            {
+                id: "lotPercentEarly",
+                elementType: "input",
+                displayLabelID: "PCT_LOTS_RECEIVED_EARLY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotPercentEarly",
+            },
+            {
+                id: "lotPercentLate",
+                elementType: "input",
+                displayLabelID: "PCT_LOTS_RECEIVED_LATE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotPercentLate",
+            },
+            {
+                id: "lotPercentOnTime",
+                elementType: "input",
+                displayLabelID: "PCT_LOTS_RECEIVED_ONTIME",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotPercentOnTime",
+            }
+        ];
+
+        this.riQualityPieces = [
+            {
+                id: "piecesAccept",
+                elementType: "input",
+                displayLabelID: "PIECES_ACCEPTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "piecesAccept",
+            },
+            {
+                id: "piecesReject",
+                elementType: "input",
+                displayLabelID: "PIECES_REJECTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "piecesReject",
+            },
+            {
+                id: "piecesPercentAccept",
+                elementType: "input",
+                displayLabelID: "PCT_PIECES_ACCEPTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "piecesPercentAccept",
+            }
+        ];
+
+        this.riQualityLots = [
+            {
+                id: "lotAccept",
+                elementType: "input",
+                displayLabelID: "LOTS_ACCEPTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotAccept",
+            },
+            {
+                id: "lotReject",
+                elementType: "input",
+                displayLabelID: "LOTS_REJECTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotReject",
+            },
+            {
+                id: "lotPercentAccept",
+                elementType: "input",
+                displayLabelID: "PCT_LOTS_ACCEPTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "lotPercentAccept",
+            },
+            {
+                id: "riQuality",
+                elementType: "input",
+                displayLabelID: "RI_QUALITY_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "riQuality",
+            },
+            {
+                id: "dpmo",
+                elementType: "input",
+                displayLabelID: "DPM_OVERALL_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "dpmo",
+            }
+        ];
+
+        this.ncRating = [
+            {
+                id: "ncOverallLots",
+                elementType: "input",
+                displayLabelID: "LOTS_RATED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ncOverallLots",
+            },
+            {
+                id: "ncOverallPieces",
+                elementType: "input",
+                displayLabelID: "PIECES_RATED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ncOverallPieces",
+            },
+            {
+                id: "ncOverallFinal",
+                elementType: "input",
+                displayLabelID: "FINAL_NC_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "ncOverallFinal",
+            }
+        ];
+
+        this.caRating = [
+            {
+                id: "caTotal",
+                elementType: "input",
+                displayLabelID: "NUMBER_ISSUED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "caTotal",
+            },
+            {
+                id: "caLateResponse",
+                elementType: "input",
+                displayLabelID: "LATE_RESPONSES",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "caLateResponse",
+            },
+            {
+                id: "caLateAction",
+                elementType: "input",
+                displayLabelID: "LATE_ACTIONS",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "caLateAction",
+            },
+            {
+                id: "caRate",
+                elementType: "input",
+                displayLabelID: "CA_FINAL_RATING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "caRate",
+            }
+        ];
+
+        this.poRatingQty = [
+            {
+                id: "poQtyOrdered",
+                elementType: "input",
+                displayLabelID: "QUANTITY_ORDERED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poQtyOrdered",
+            },
+            {
+                id: "poQtyReceived",
+                elementType: "input",
+                displayLabelID: "QUANTITY_RECEIVED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poQtyReceived",
+            },
+            {
+                id: "poQtyOutstanding",
+                elementType: "input",
+                displayLabelID: "QUANTITY_OUTSTANDING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poQtyOutstanding",
+            },
+            {
+                id: "poQtyEarly",
+                elementType: "input",
+                displayLabelID: "QUANTITY_EARLY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poQtyEarly",
+            },
+            {
+                id: "poQtyLate",
+                elementType: "input",
+                displayLabelID: "QUANTITY_LATE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poQtyLate",
+            }
+        ];
+
+        this.poRatingPct = [
+            {
+                id: "poPercentOutstanding",
+                elementType: "input",
+                displayLabelID: "PCT_OUTSTANDING",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poPercentOutstanding",
+            },
+            {
+                id: "poPercentEarly",
+                elementType: "input",
+                displayLabelID: "PCT_EARLY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poPercentEarly",
+            },
+            {
+                id: "poPercentLate",
+                elementType: "input",
+                displayLabelID: "PCT_LATE",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poPercentLate",
+            },
+            {
+                id: "poDelivery",
+                elementType: "input",
+                displayLabelID: "PO_DELIVERY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "poDelivery",
+            }
+        ];
     }
 
 }

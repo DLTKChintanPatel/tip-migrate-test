@@ -13,7 +13,7 @@
                     <label for="poLineNumber">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="poLineNumber" ng-model="vm.poLineService.currentPOLine.poLineNumber">
+                    <input type="text" readonly class="form-control input-sm" id="poLine" ng-model="vm.poLineService.currentPOLine.poLine">
                 </div>
                 <div class="col-sm-5">
                     <label for="releaseNumber">{{vm.vari[0].RELEASE_NUMBER}}</label>
@@ -25,7 +25,7 @@
                     <label for="shipNumber">{{vm.vari[0].SHIPMENT_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="shipNumber" ng-model="vm.poLineService.currentPOLine.shipNumber">
+                    <input type="text" readonly class="form-control input-sm" id="shipNumber" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].shipmentNumber">
                 </div>
                 <div class="col-sm-5">
                     <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
@@ -124,7 +124,7 @@
                     <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode">
+                    <select class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.currentPOLine.routeCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus">{{vm.vari[0].PLANNING_STATUS}}</label>
@@ -156,25 +156,25 @@
                     <label for="dateScheduled">{{vm.vari[0].DATE_SCHEDULED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateScheduled" ng-model="vm.poLineService.currentPOLine.dateScheduled">
+                    <input type="text" readonly class="form-control input-sm" id="dateScheduled" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].scheduleDate">
                 </div>
                 <div class="col-sm-5">
                     <label for="dateOriginallyPromised">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.poLineService.currentPOLine.dateOriginallyPromised">
+                    <input type="text" readonly class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].dateOrigPromised">
                 </div>
                 <div class="col-sm-5">
                     <label for="dateMRPNeeded">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.poLineService.currentPOLine.dateMRPNeeded">
+                    <input type="text" readonly class="form-control input-sm" id="dateMRPNeeded" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].dateMrpNeeded">
                 </div>
                 <div class="col-sm-5">
                     <label for="orderQty">{{vm.vari[0].ORDER_QTY}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="orderQty" ng-model="vm.poLineService.currentPOLine.orderQty">
+                    <input type="text" readonly class="form-control input-sm" id="orderQty" ng-model="vm.poLineService.currentPOLine.shipments[vm.poLineService.shipIndex].shipmentQuantity">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -182,19 +182,19 @@
                     <label>{{vm.vari[0].CLAUSE_RELATIONS}}</label>
                 </div>
                 <div class="col-sm-6 pull-right" style="margin: 0; padding: 0px;">
-                    <button class="btn" title="New" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-click="vm.saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-click="vm.cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="New" ng-disabled="!vm.poLineService.activeNew" ng-click="vm.newClause()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.poLineService.activeDelete" ng-click="vm.deleteClause()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-disabled="!vm.poLineService.activeSave" ng-click="vm.saveClause()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.poLineService.activeCancel" ng-click="vm.cancelClause()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.poLineService.clauses"></tipgrid>
+                    <tipgrid gridcontainer="vm.gridContainer" gridconfig="vm.gridConfig" results="vm.poLineService.currentPOLine.clauses"></tipgrid>
                 </div>
             </div>
             <div class="col-sm-12">
-                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.causeNotes">
+                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.clauseNotes">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
             </div>

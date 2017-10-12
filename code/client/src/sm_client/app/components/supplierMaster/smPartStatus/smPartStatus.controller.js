@@ -210,7 +210,8 @@ class SmPartStatusController extends SupplierMasterController {
         this.supplierStatusList = [];
         let codeRequestDTO = {
             loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            statusCodeType : 'PART'
         }
         this.dataService.getSupplierStatusList(codeRequestDTO)
         .then(data => {

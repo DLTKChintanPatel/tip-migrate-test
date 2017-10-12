@@ -16,7 +16,7 @@ import smGeneral from './smGeneral/smGeneral';
 import smAddress from './smAddress/smAddress';
 import smCurrentRating from './smCurrentRating/smCurrentRating';
 import smRatingHistory from './smRatingHistory/smRatingHistory';
-import smPNCerts from './smPNCerts/smPNCerts';
+import smPartCertification from './smPartCertification/smPartCertification';
 import smPartStatus from './smPartStatus/smPartStatus';
 import smCommodity from './smCommodity/smCommodity';
 import smAssociatedDocuments from './smAssociatedDocuments/smAssociatedDocuments';
@@ -45,7 +45,7 @@ let supplierMaster = angular.module('app.suppliermaster', [
     smAddress.name,
     smCurrentRating.name,
     smRatingHistory.name,
-    smPNCerts.name,
+    smPartCertification.name,
     smPartStatus.name,
     smCommodity.name,
     smAssociatedDocuments.name,

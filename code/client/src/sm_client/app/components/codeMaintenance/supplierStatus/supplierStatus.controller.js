@@ -151,7 +151,8 @@ class SupplierStatusController extends CodeMaintenanceController {
     loadSupplierStatusList(){
         let params = {
             loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
+            businessUnit : this.userData.businessUnit,
+            statusCodeType : 'ALL'
         }
         this.supplierStatusService.getSupplierStatusList(params)
             .then(data => {

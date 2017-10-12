@@ -48,7 +48,7 @@
                 </a>
         </li>
         <li id="supplierHistory" role="presentation"  ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smratinghistory"
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smratinghistory"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_RATINGHISTORY}}
                 </a>
@@ -74,7 +74,12 @@
                 aria-controls="tab_disposition" role="tab">{{vm.vari[0].CURRENT_RATING}}
                 </a>
         </li>
-        
+        <li id="supplierPartStatus" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smstatusupdate"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_STATUS_UPDATE}}
+                </a>
+        </li>
         <li id="supplierReportSetup" role="presentation"  ui-sref-active="active">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smreportsetup"
                 aria-controls="tab_disposition" role="tab">
@@ -82,7 +87,7 @@
                 </a>
         </li>
         <li id="supplierPartStatus" role="presentation"  ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smpartstatus"
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smpartstatus"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_PART_STATUS}}
                 </a>
@@ -93,6 +98,13 @@
                     {{vm.vari[0].SM_COMMODITY}}
                 </a>
         </li>
-    </ul>
+
+        <li id="supplierPartCertification" role="presentation"  ui-sref-active="active">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smpartcertification"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].PART_CERTIFICATION}}
+                    </a>
+            </li>
+        </ul>
     <ui-view></ui-view>
 </div>

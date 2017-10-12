@@ -236,6 +236,7 @@ class DataService {
             }
         });
     }
+
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
@@ -250,7 +251,7 @@ class DataService {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
             if(response.status == 401 || response.statusText == 'Unauthorized'){
-               // $('#loggedoutMessage').modal('show');  //Modal will redirect user to home.html 
+                $('#loggedoutMessage').modal('show');  //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
             return Q.get(this).reject(response);
@@ -383,7 +384,7 @@ class DataService {
     getIPInstructionsTextList(qryParms) {
         return this.doPut('IPInspection/instructionslist', qryParms);
     }
-    //mwi 4/14/16 ID#31946 
+    //mwi 4/14/16 ID#31946
     getIpToolUsage(ipsn, critCode) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
@@ -401,14 +402,14 @@ class DataService {
         } else {
             return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
-    }    
+    }
     springLogout(sync){
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             this.doSyncPut('j_spring_security_logout', {});
         } else {
             return this.doPut('j_spring_security_logout', {});
-        }        
-    }    
+        }
+    }
     // Start NonconformanceClosureController
 
     //Start NcDispositionManagerController
@@ -449,12 +450,10 @@ class DataService {
     //public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO request){
     saveDispositionManagerData(ncDispositionManagerSaveRequestDTO, cleanup) {
         if (cleanup) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            
             return this.doSyncPut('saveDispositionManagerData/cleanup', ncDispositionManagerSaveRequestDTO);  //cleanup performs closureSave, unlock and logout.
         } else {
-            
             return this.doPut('saveDispositionManagerData', ncDispositionManagerSaveRequestDTO);
-        }    
+        }
     }
 
     //@RequestMapping(value = "/updateDispositionManagerData", method = RequestMethod.PUT)
@@ -662,9 +661,9 @@ class DataService {
     }
     saveInspection(saveRequest, hideLoadPanel, sync) {
         if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('IPInspection/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.   
+            return this.doSyncPut('IPInspection/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
         } else {
-            return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.            
+            return this.doPut('IPInspection/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.
         }
     }
     deleteInspectionRow(saveRequest) {
@@ -675,7 +674,7 @@ class DataService {
     }
     applyChangesToTcConfiguration(saveRequest, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('traceableConfiguration/cleanup', saveRequest);  //cleanup performs apply changes, unlock and logout. 
+            return this.doSyncPut('traceableConfiguration/cleanup', saveRequest);  //cleanup performs apply changes, unlock and logout.
         } else {
             return this.doPut('traceableConfiguration/configurationApplyChanges', saveRequest);
         }
@@ -723,7 +722,7 @@ class DataService {
 
     setGridLayout(user, gridName, configName, gridSetting) {
         if(gridSetting.selectedRowKeys){
-            delete gridSetting.selectedRowKeys;            
+            delete gridSetting.selectedRowKeys;
         }
         var settings = JSON.stringify(gridSetting);
         const params = {
@@ -760,12 +759,12 @@ class DataService {
 
     updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
         if(gridSetting.selectedRowKeys){
-            delete gridSetting.selectedRowKeys;            
+            delete gridSetting.selectedRowKeys;
         }
         var settings = JSON.stringify(gridSetting);
         const params = {
             loginId: user.getLoginId(),
-            businessUnit: user.getUserData().businessUnit,       
+            businessUnit: user.getUserData().businessUnit,
             screenName: gridName,
             gUserSettingsPk: gUserSettingsPk,
             configName: configName,
@@ -781,7 +780,7 @@ class DataService {
         console.log("data for wolistget svc called");
         const userData = this.getUser().getUserData();
         const request = new WoListRequestDto();
-        request.businessUnit = userData.businessUnit; 
+        request.businessUnit = userData.businessUnit;
         request.partNumber = params.partNumber;
         request.workOrder = params.workOrder;
         request.workCenter = params.workCenter;
@@ -792,7 +791,7 @@ class DataService {
         request.warehouse = params.warehouse;
         request.serialNumber = params.serialNumber;
         request.workOrderStatus = params.workOrderStatus;
-        request.maxRecordCount = userData.setupObj.maxRecordCount;   //not in the query form how to get 
+        request.maxRecordCount = userData.setupObj.maxRecordCount;   //not in the query form how to get
             // them
         request.masterBusinessUnit = userData.masterBusinessUnit;
         request.projectAccess = params.projectAccess;
@@ -809,7 +808,7 @@ class DataService {
         console.log("Calling getWOSeriels");
         const userData = this.getUser().getUserData();
         const request = new WorkOrderSerialsRequestDTO();
-        request.businessUnit = userData.businessUnit; 
+        request.businessUnit = userData.businessUnit;
         request.workOrder = params.workOrder;
         request.partNum = params.partNum;
         request.masterBusinessUnit = params.masterBusinessUnit;
@@ -833,7 +832,7 @@ class DataService {
             return this.doPut('unLockRecord', qryParms);
         }
     }
-    //JPC 3/7/16 ID#31955 
+    //JPC 3/7/16 ID#31955
     getStandardDispData(useNcFactoryRelationship, factoryCode) {
         const params = {
             businessUnit: this.getUser().getUserData()['businessUnit'],
@@ -849,7 +848,7 @@ class DataService {
             businessUnit: this.getUser().getUserData()['businessUnit'],
         };
         return this.doPut('getStandardClosure', params, true);
-    } 
+    }
 
     //JPC 3/7/16 ID#31955
     getStandardDispMemo(qryParms) {
@@ -891,7 +890,7 @@ class DataService {
         return this.doPut('reverseNonconformance', params, true);
     }
 
-    //mwi 6/6/2016 #31965    
+    //mwi 6/6/2016 #31965
     appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub) {
         const params = {
             ncnumber: ncNumber,
@@ -900,8 +899,8 @@ class DataService {
             modLinkSn: ipsn,
             defects: defects,
             traceableElements: traceableElements,
-            operationCode: operationCode, 
-            stepOrder: stepOrder, 
+            operationCode: operationCode,
+            stepOrder: stepOrder,
             stepOrderSub: stepOrderSub
         };
         return this.doPut('appendToNonconformance', params, true);
@@ -928,7 +927,7 @@ class DataService {
     getSerialReworkOrScrap(params) {
 	return this.doPut('testInspect/serialRework', params, false);
     }
-    getSerialRework(params) {  
+    getSerialRework(params) {
 	return this.doPut('testInspect/serialRework', params, false);
     }
     getSerialScrap(params) {
@@ -1153,7 +1152,7 @@ class DataService {
 	getCaTypeList(params){
         return this.doPut('ca/getCaTypes', params);
     }
-    
+
     saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
     }
@@ -1278,7 +1277,7 @@ class DataService {
 
 	saveCaDiscrepancy(params) {
         return this.doPut('ca/saveDiscrepancy', params);
-    }    
+    }
 
     getDefectCodesBasedOnProcCodeForNc(params){
         return this.doPut('nc/getDefectCodesFromProcessCode', params);
@@ -1334,33 +1333,45 @@ class DataService {
         }
     }
 
+    reassignNc(params){
+        return this.doPut('nc/reassigNonconformance', params);
+    }
+
+    validateAssignToDataForNc(params){
+        return this.doPut('nc/validateAssignTo', params);
+    }
+
+    getApprovalData(params){
+        return this.doPut('nc/getLoginidListForApprovalGroup', params);
+    }
+
      //Source Inspection 
     getSIList(params){
-        return this.doPut('si/list', params);
+        return this.doPut('Si/list', params);
     }
 
 	getSIRecord(params){
-        return this.doPut('si/getSIRecords', params);
+        return this.doPut('Si/getSIRecords', params);
     }
 
     getSIVendor(params){
-        return this.doPut('si/getSIRecords', params);
+        return this.doPut('Si/getSIRecords', params);
     }
 
     setSICreate(params){
-         return this.doPut('si/create', params);
+         return this.doPut('Si/create', params);
     }
 
     getSIConfig(params){
-         return this.doPut('si/createBegin', params);
+         return this.doPut('Si/createBegin', params);
     }
 
 	getSiIdentiData(params){
-         return this.doPut('si/getSiIdentification', params);
+         return this.doPut('Si/getSiIdentification', params);
     }
 
     getInitiatedCritData(params){
-        return this.doPut('si/criteriaInitiate', params);
+            return this.doPut('Si/criteriaInitiate', params);
     }
     
     getProcessMonthlyResultsData(params){
@@ -1368,6 +1379,14 @@ class DataService {
     }
 
     //SupplierMaster
+    getSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/list', request);
+    }
+
+    updateSupplierStatus(request){
+        return this.doPut('supplierMaster/supplierStatus/update', request);
+    }
+
     getSupplierSites(request){
         return this.doPut('sm/getSupplierSites', request);
     }
@@ -1389,11 +1408,11 @@ class DataService {
     }
     
     getSurveyRecord(params){
-        return this.doPut('/sm/getSurveyRecord',params);   
+        return this.doPut('/sm/getSurveyRecord',params);
     }
 
     saveSurveyRecord(params){
-        return this.doPut('/sm/saveSurveyRecord',params);   
+        return this.doPut('/sm/saveSurveyRecord',params);
     }
 
     getSrConfigurationDetails(request){
@@ -1423,8 +1442,16 @@ class DataService {
         return this.doPut('sm/get', params);
     }
 
+    getSMPartCertification(params){
+        return this.doPut('/sm/getPartCertification', params);
+    }
+
     getPurchasingDetailList(params){
         return this.doPut('SupplierManagement/getPurchasingDetailList', params);
+    }
+
+    getPurchasingDetailClauseList(params){
+        return this.doPut('SupplierManagement/getPurchasingDetailClauseCodeList', params);
     }
 
     getPurchasingDetail(params){
@@ -1441,44 +1468,52 @@ class DataService {
     }
 
     getSiteDetails(params){
-        return this.doPut('/supplierMaster/getSiteDetails',params);   
+        return this.doPut('/supplierMaster/getSiteDetails',params);
     }
 
     getReportSetupRecord(params){
-        return this.doPut('/sm/getReportSetupRecord',params);   
     }
 
-    saveReportSetupRecord(params){
-        return this.doPut('/sm/saveReportSetupRecord',params);   
     }
 
     processMassUpdate(params){
         return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
     }
 
+    processClauseDelete(params){
+        return this.doPut('SupplierManagement/deletePurchasingDetailClause', params);
+    }
+
+    processClauseInsert(params){
+        return this.doPut('SupplierManagement/createPurchasingDetailClause', params);
+    }
+
+    updatePurchaseDetail(params){
+        return this.doPut('SupplierManagement/purchasingDetailUpdate', params);
+    }
+
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
+    getMonthlyResultsLists(params){
+        return this.doPut('SupplierPerformance/getMonthlyResults', params);
+    }
+    getMonthlyResultsByCalcTypeLists(params){
+        return this.doPut('SupplierPerformance/getMonthlyResultsByCalcType', params);
+    }
     getPartStatusList(params){
-        return this.doPut('/sm/partStatusList', params);
     }
 
     savePartStatus(params){
-        return this.doPut('/sm/savePartStatus/', params);
-    }
-
-    getSupplierStatusList(params){
-        return this.doPut('/configuration/supplierStatus/list', params);
     }
 
     getHostOrganizationList(params){
-        return this.doPut('/sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){
         return this.doPut('sm/partStatusMassUpdate', params);
     }
-    
+
     getEffectiveDateFlags(params){
         return this.doPut('sm/getEffectiveDateFlags', params);
     }
@@ -1486,7 +1521,22 @@ class DataService {
     deletePartStatus(params){
         return this.doPut('sm/deletePartStatus', params);
     }
-    
+
+    getLetterSetupList(params){
+        return this.doPut('supplierCommunication/getLetterSetupList', params);
+    }
+    getLetterSetupDetails(params){
+        return this.doPut('supplierCommunication/getLetterSetupDetails', params);
+    }
+    deleteLetterSetup(params){
+        return this.doPut('supplierCommunication/deleteLetterSetup', params);
+    }
+    saveLetterSetup(params){
+        return this.doPut('supplierCommunication/saveLetterSetup', params);
+    }
+    checkForDuplicateLetterType(params){
+        return this.doPut('supplierCommunication/checkForDuplicateLetterType', params);
+    }
     getCommodityStatus(params){
         return this.doPut('sm/getCommodityStatus', params);
     }
