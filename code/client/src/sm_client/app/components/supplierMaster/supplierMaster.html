@@ -92,6 +92,13 @@
                     {{vm.vari[0].SM_PART_STATUS}}
                 </a>
         </li>
+        <li id="supplierCommodity" role="presentation"  ui-sref-active="active">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_COMMODITY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermaster.smcommodity"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].SM_COMMODITY}}
+                </a>
+        </li>
+
         <li id="supplierPartCertification" role="presentation"  ui-sref-active="active">
                 <a id="tab_3" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" style="width:150px;height:40px;" ui-sref="app.suppliermaster.smpartcertification"
                     aria-controls="tab_disposition" role="tab">

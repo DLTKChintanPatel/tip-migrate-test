@@ -100,6 +100,7 @@ class SupplierQueryController extends SupplierMasterController {
             if(this.smRowData){
                 this.domain.setSmRecord(this.smRowData);
                 this.navigateToGeneralTab(this.smRowData);
+                this.domain.currentSupplierNumber = this.smRowData.supplier;
             }
         }
         gridConfig['onRowRemoving'] = (e) => {

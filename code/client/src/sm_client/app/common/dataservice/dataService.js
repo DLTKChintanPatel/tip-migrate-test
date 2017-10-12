@@ -12,7 +12,7 @@ import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsReq
 class DataService {
     constructor($q, $http, restService) {
         this.API_BASE_URL = restService.getUrl();
-
+        
         Q.set(this, $q);
 
         HTTP.set(this, $http);
@@ -24,10 +24,10 @@ class DataService {
         this.childIndex=0;
         this.woListState={};
         this.hasLangObj = false;
-
+         
         this.systemDelimiter = '';
     }
-
+   
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
     }
@@ -81,7 +81,7 @@ class DataService {
         this.childIndex = childIndex;
         console.log("ds---SETPAGE INdex", this.childIndex);
     }
-
+    
 
     setWoListState(woListState){
         this.woListState = woListState;
@@ -115,7 +115,7 @@ class DataService {
         this.languageObject = lang;
     }
     returnLanguage(){
-        return this.languageObject;
+        return this.languageObject;    
     }
     getLanguage(language){
         return this.doPut('iframe/getLangProps',language);
@@ -130,7 +130,7 @@ class DataService {
     }
 
     setMRUToDataService(mruData){
-        this.MRU = mruData;
+        this.MRU = mruData; 
     }
 
     setMRU(mruType,mruInfo){
@@ -142,10 +142,10 @@ class DataService {
                 if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
                     this.MRU.workorder.unshift(mruInfo)
                 }
-
+                
             }
             else
-            {
+            {   
                 if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
                     this.MRU.workorder.unshift(mruInfo);
                     this.MRU.workorder.pop();
@@ -167,13 +167,13 @@ class DataService {
     }
 
     getMRUfromDb(loginId){
-
+        
         return this.doPut('getMRUList',{"loginId": "admin"});
     }
 
 
     changePassword(userInfo){
-
+        
         return this.doPut('changePassword',userInfo);
     }
 
@@ -182,7 +182,7 @@ class DataService {
     }
 
     getBUList(loginId){
-        return this.doPut('changeBU',loginId);
+        return this.doPut('changeBU',loginId);    
     }
 
     setDefaultBusinessUnit(BUInfo){
@@ -227,7 +227,7 @@ class DataService {
             data: queryJson,
             success: () => {
                 this.updateReponses(hideLoadPanel);
-                //return data;
+                //return data;                                        
             },
             error: (xhr, status, error) => {
                 $log.error('Server Request Error: ', error);
@@ -990,6 +990,7 @@ class DataService {
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }
+    
     getAmMemoText(params){
         return this.doPut('audit/memotext', params);
     }
@@ -997,6 +998,7 @@ class DataService {
     saveAuditCriteriaRow(params){
         return this.doPut('audit/updateCriteria', params);
     }
+    
     saveAuditRecord(params, cleanup){
         if (cleanup) {
             return this.doSyncPut('audit/cleanup', params);
@@ -1004,6 +1006,7 @@ class DataService {
             return this.doPut('audit/save', params);
         }
     }
+    
     reassignAudit(params){
         return this.doPut('audit/reassign', params);
     }
@@ -1124,6 +1127,7 @@ class DataService {
     deleteSrCategory(params){
         return this.doPut('configuration/suppliercategory/delete', params)
     }
+    
     getSupplierHistoryComments(params){
         return this.doPut('memo', params)
     }
@@ -1180,6 +1184,7 @@ class DataService {
     getCaTaskPlans(params){
         return this.doPut('ca/getCaTaskPlan', params);
     }
+    
     getCaTaskPlanTemplate(params){
         return this.doPut('ca/getCaTaskPlanTemplate', params);
     }
@@ -1368,15 +1373,7 @@ class DataService {
     getInitiatedCritData(params){
             return this.doPut('Si/criteriaInitiate', params);
     }
-
-    saveInspection(saveRequest, hideLoadPanel, sync) {
-        if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut('Si/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
-        } else {
-            return this.doPut('Si/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.
-        }
-    }
-
+    
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
     }
@@ -1409,6 +1406,7 @@ class DataService {
     getSrProcessCodes(request){
         return this.doPut('supplierMaster/processCodes', request);
     }
+    
     getSurveyRecord(params){
         return this.doPut('/sm/getSurveyRecord',params);
     }
@@ -1420,6 +1418,7 @@ class DataService {
     getSrConfigurationDetails(request){
         return this.doPut('/sm/getSrConfigurationDetails',request);
     }
+    
     getSupplierRecovery(params){
         return this.doPut('supplierMaster/supplierRecoveryList',params);
     }
@@ -1438,12 +1437,9 @@ class DataService {
     getSMList(params){
         return this.doPut('sm/list', params);
     }
+    
     getSMRecord(params){
         return this.doPut('sm/get', params);
-    }
-
-    getSMRatingHistory(params){
-        return this.doPut('SupplierPerformance/getRatingHistory', params);
     }
 
     getSMPartCertification(params){
@@ -1465,6 +1461,7 @@ class DataService {
     saveSmRecord(params){
         return this.doPut('sm/createOrUpdate', params);
     }
+    
 
     saveSmAddress(params){
         return this.doPut('/sm/createOrUpdateSiteDetails', params);
@@ -1474,23 +1471,9 @@ class DataService {
         return this.doPut('/supplierMaster/getSiteDetails',params);
     }
 
-    getSupplierName(params){
-        return this.doPut('/SupplierPerformance/validateSupplier',params);
-    }
-
-    getSurveyRecord(params){
-        return this.doPut('sm/getSurveyRecord',params);
-    }
     getReportSetupRecord(params){
-        return this.doPut('/sm/getReportSetupRecord',params);
     }
 
-    saveSurveyRecord(params){
-        return this.doPut('sm/saveSurveyRecord',params);
-    }
-
-	saveReportSetupRecord(params){
-        return this.doPut('/sm/saveReportSetupRecord',params);
     }
 
     processMassUpdate(params){
@@ -1512,10 +1495,6 @@ class DataService {
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
-
-    getSupplierRecoveryDocumentTypeList(params){
-        return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
-    }
     getMonthlyResultsLists(params){
         return this.doPut('SupplierPerformance/getMonthlyResults', params);
     }
@@ -1523,15 +1502,12 @@ class DataService {
         return this.doPut('SupplierPerformance/getMonthlyResultsByCalcType', params);
     }
     getPartStatusList(params){
-        return this.doPut('sm/partStatusList', params);
     }
 
     savePartStatus(params){
-        return this.doPut('sm/savePartStatus/', params);
     }
 
     getHostOrganizationList(params){
-        return this.doPut('sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){
@@ -1561,6 +1537,30 @@ class DataService {
     checkForDuplicateLetterType(params){
         return this.doPut('supplierCommunication/checkForDuplicateLetterType', params);
     }
+    getCommodityStatus(params){
+        return this.doPut('sm/getCommodityStatus', params);
+    }
+
+    getCommodityStatusList(params){
+        return this.doPut('sm/commodityStatusList', params);
+    }
+
+    saveCommodityStatus(params){
+        return this.doPut('sm/saveCommodityStatus/', params);
+    }
+
+    processCommodityStatusMassUpdate(params){
+        return this.doPut('sm/commodityStatusMassUpdate', params);
+    }
+    
+    deleteCommodityStatus(params){
+        return this.doPut('sm/deleteCommodityStatus', params);
+    }
+
+    getCommCodeList(params){
+        return this.doPut('sm/getCommCodeList', params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
