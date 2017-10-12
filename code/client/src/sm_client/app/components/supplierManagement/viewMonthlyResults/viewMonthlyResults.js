@@ -12,7 +12,7 @@ import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
-import queryBuild from './queryBuild/queryBuild';
+import vmrQueryBuild from './vmrQueryBuild/vmrQueryBuild';
 import supplierGridView from './supplierGridView/supplierGridView';
 import bySupplier from './bySupplier/bySupplier';
 import byPartNumber from './byPartNumber/byPartNumber';
@@ -26,7 +26,7 @@ let viewMonthlyResults = angular.module('viewmonthlyresults', [
     byPartNumber.name,
     supplierGridView.name,
     byCommodityCode.name,
-    queryBuild.name
+    vmrQueryBuild.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 
 
-class QueryBuildService {
+class VmrQueryBuildService {
 
     constructor(dataService) {
         this.dataService = dataService;
@@ -13,9 +13,9 @@ class QueryBuildService {
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new QueryBuildService(dataService);
+        return new VmrQueryBuildService(dataService);
     }
 }
 
-QueryBuildService.factory.$inject = ['dataService', 'viewMonthlyResults'];
-export default QueryBuildService;
+VmrQueryBuildService.factory.$inject = ['dataService', 'viewMonthlyResults'];
+export default VmrQueryBuildService;
