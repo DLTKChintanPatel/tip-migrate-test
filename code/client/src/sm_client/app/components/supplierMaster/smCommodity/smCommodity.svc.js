@@ -39,62 +39,44 @@ class smCommodityService {
 
     getListGridColumns(lang){
          let columns = [
-            {            
+            {
                 alignment: 'center',
-                dataField: 'supplierNumber',
-                caption: lang.COMMODITY_CODE
+                dataField: 'commRefNum',
+                caption: lang.COMMODITY_CODE,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.commRefNum? options.data.commRefNum : "";
+                }
             }, 
             {
                 alignment: 'center',
-                dataField: 'supplierName',
+                dataField: 'commDesc',
+                allowEditing: false,
                 caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
-                dataField: 'smType',
-                caption: lang.SM_SUPPLIER_STATUS
+                dataField: 'supplierStatus',
+                caption: lang.SM_SUPPLIER_STATUS,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.supplierStatus? options.data.supplierStatus : "";
+                }
             }, 
-            {
+            {            
                 alignment: 'center',
-                dataField: 'smnumber',
+                dataField: 'whoModified',
                 caption: lang.RECEIVED_BY
-            }, 
-            {
+            },
+            {            
                 alignment: 'center',
-                dataField: 'smStatus',
+                dataField: 'dateModified',
+                dataType: 'date',
                 caption: lang.DATE_RECEIVED
             },
             {            
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
+                dataField: 'businessUnit',
                 caption: lang.BU
             }
-        ];
-        return columns;
-    }
-
-    getSmTypeListGridColumns(lang){
-         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'type',
-                caption: lang.SM_TYPE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.SM_TYPE_DESCRIPTION
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'typeStyle',
-                caption: lang.TYPE_STYLE
-            },
-            {
-                alignment: 'center',
-                dataField: 'smTypeClass',
-                caption: lang.TYPE_CLASSIFICATION
-            } 
         ];
         return columns;
     }

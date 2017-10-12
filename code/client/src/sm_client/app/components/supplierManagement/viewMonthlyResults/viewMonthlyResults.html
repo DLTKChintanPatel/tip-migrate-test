@@ -1,16 +1,16 @@
-<div id="" class="white-bk">
-    <div class="page-bar">
-        <ul class="page-breadcrumb">
-            <li>
-                <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
-                <i class="fa fa-circle"></i>
-            </li>
-            <li>
-                <a ui-sref="app.viewmonthlyresults.querybuild">{{vm.vari[0].VIEW_MONTHLY_RESULTS}}</a>
-            </li>
-        </ul>
-    </div>
-    <h3 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].VIEW_MONTHLY_RESULTS}}</h3>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.viewmonthlyresults.vmrquerybuild">{{vm.vari[0].VIEW_MONTHLY_RESULTS}}</a>
+        </li>
+    </ul>
+</div>
+<h4 class="page-title"><i class="fa fa-thumbs-o-down"></i> {{vm.vari[0].VIEW_MONTHLY_RESULTS}}</h4>
+<div id="">
     <div class="col-sm-12">
         <div class="col-sm-9" style="padding:0em">
             <div class="col-sm-7" style="padding:0em">
@@ -25,7 +25,7 @@
                 </div>
             </div>
             <div class="col-sm-5" style="padding:0em">
-                
+
             </div>
         </div>
         <div class="col-sm-3">
@@ -40,7 +40,7 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="commLetterList" role="presentation" ui-sref-active="active">
-                <a id="tabQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.viewmonthlyresults.querybuild"
+                <a id="tabQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.suppliermanagement.viewmonthlyresults.vmrquerybuild"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].QUERY}}
                 </a>
