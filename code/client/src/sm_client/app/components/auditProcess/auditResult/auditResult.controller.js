@@ -447,7 +447,7 @@ class AuditResultController extends AuditProcessController {
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
             if(result.message){
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMess').modal('show');
             }
         });
@@ -468,11 +468,12 @@ class AuditResultController extends AuditProcessController {
         }
         $log.info("UI Layout save obj:", params);
         this.auditResultService.reassignAudit(params).then(data =>{
+            $log.info(' this.auditResultService.reassignAudit data: ', data);
             if(data.message){
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + data.message;
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + data.message;
                 angular.element('#warningMess').modal('show');
             }else{
-                this.warningMessage = "Audit has been reassigned back to SQE.";
+                this.warningMessage = this.vari[0].AUDIT_HAS_BEEN_REASSIGNED_BACK_TO + " " + "SQE" + ".";
                 angular.element('#warningMess').modal('show');
             }
         });
@@ -801,7 +802,7 @@ class AuditResultController extends AuditProcessController {
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
        
         if (!window.indexedDB) {
-        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
         }
 
         var open = indexedDB.open(criteria.auditRecord.amsn,1);
@@ -835,7 +836,7 @@ class AuditResultController extends AuditProcessController {
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
        
         if (!window.indexedDB) {
-        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
         }
 
         var open = indexedDB.open(identification.amRecord.amsn,1);
@@ -866,7 +867,7 @@ class AuditResultController extends AuditProcessController {
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         if (!window.indexedDB) {
-        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
         }
         var open = indexedDB.open(params.amSn,1);
 
@@ -895,7 +896,7 @@ class AuditResultController extends AuditProcessController {
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
         
         if (!window.indexedDB) {
-        window.alert("Browser doesn't support a stable version of IndexedDB.")
+        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
         }
         var open = indexedDB.open(criteria.auditRecord.amsn,1);
 

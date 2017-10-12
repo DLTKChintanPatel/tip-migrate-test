@@ -1370,6 +1370,14 @@ class DataService {
          return this.doPut('Si/getSiIdentification', params);
     }
 
+    saveInspection(saveRequest, hideLoadPanel, sync) {
+        if (sync) {   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut('Si/cleanup', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
+        } else {
+            return this.doPut('Si/save', saveRequest, hideLoadPanel);  //Supress loading panel if just rowsaving.
+        }
+    }
+
     getInitiatedCritData(params){
             return this.doPut('Si/criteriaInitiate', params);
     }
@@ -1406,6 +1414,10 @@ class DataService {
     getSrProcessCodes(request){
         return this.doPut('supplierMaster/processCodes', request);
     }
+
+    getSupplierName(params){
+        return this.doPut('/SupplierPerformance/validateSupplier',params);
+    }
     
     getSurveyRecord(params){
         return this.doPut('/sm/getSurveyRecord',params);
@@ -1413,6 +1425,10 @@ class DataService {
 
     saveSurveyRecord(params){
         return this.doPut('/sm/saveSurveyRecord',params);
+    }
+
+    saveReportSetupRecord(params){
+        return this.doPut('/sm/saveReportSetupRecord',params);
     }
 
     getSrConfigurationDetails(request){
@@ -1440,6 +1456,10 @@ class DataService {
     
     getSMRecord(params){
         return this.doPut('sm/get', params);
+    }
+
+    getSMRatingHistory(params){
+        return this.doPut('SupplierPerformance/getRatingHistory', params);
     }
 
     getSMPartCertification(params){
@@ -1494,6 +1514,11 @@ class DataService {
     getRouteCodeList(params){
         return this.doPut('SupplierManagement/getRouteCodeList', params);
     }
+
+    getSupplierRecoveryDocumentTypeList(params){
+        return this.doPut('supplierMaster/getSupplierRecoveryDocumentTypeList', params);
+    }
+
     getMonthlyResultsLists(params){
         return this.doPut('SupplierPerformance/getMonthlyResults', params);
     }
