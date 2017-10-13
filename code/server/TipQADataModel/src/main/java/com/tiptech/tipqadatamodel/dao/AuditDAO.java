@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import static com.tiptech.tipqadatamodel.dao.NcTypeDAO.logger;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -22,6 +23,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -42,6 +46,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuditDAO {
     
+    final static Logger logger = LogManager.getLogger(AuditDAO.class);
     @Autowired
     private SessionFactory sessionFactory;  
     
@@ -122,14 +127,28 @@ public class AuditDAO {
         return amTypeRecord; 
     }
     
-    public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmType.class);
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
-        List<AmType> amTypeRecord = cr.list();
-        return amTypeRecord; 
+    public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit) throws Exception {
+        List<AmType> amTypeRecord = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AmType.class);
+            cr.add(Restrictions.eq("RStatus", "A"));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
+
+            amTypeRecord = cr.list();
+        } catch (Exception ex) {
+            StringBuilder strBuild = new StringBuilder(150);
+            strBuild.append("Exception occured while trying to extract AM types for editing.")
+                    .append("\n The input parameters are : ")
+                    .append("Audit Type Codes :")
+                    .append(auditTypesToEdit.toString())
+                    .append(" and Business Unit :")
+                    .append(businessUnit);
+            logger.log(Level.ERROR, strBuild.toString(), ex);
+            throw new Exception("There are no AM types configured for editing. Please verify user setup.");//BADRI : TODO from Lang
+        }
+        return amTypeRecord;
     }
     
     public List<Object[]> getAmAuditToPartNumTab(long amSn, String businessUnit){
