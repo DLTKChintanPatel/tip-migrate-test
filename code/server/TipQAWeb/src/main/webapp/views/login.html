@@ -43,6 +43,10 @@ body {
 	background: #eee !important;	
 }
 
+#name {
+    text-transform: lowercase;
+}
+
 </style>
 <link rel="stylesheet" href="styles/bootstrap.css">
 <script src="scripts/jquery.js"></script>
@@ -63,9 +67,9 @@ $(document)
     $loading.hide();
   });
 	 $("#login").click(doLogin);
-
+  
   function doLogin() {	
-		  username = $("#name").val();
+		  username = $("#name").val().toLowerCase();
 		  password = $("#word").val();
        $.ajax('/TipQAWeb/sfs/login', {
             method: 'PUT',
@@ -113,10 +117,10 @@ $(document)
             <div class="form-login">
             <h2>Please Login</h2>
             <label for="name">Username </label>
-            <input type="text" class="form-control input-sm chat-input" placeholder="Username" name="name" id="name"/>
+            <input type="text" class="form-control input-sm chat-input" placeholder="username" name="name" id="name"/>
             <br/>
             <label for="name">Password </label>
-            <input type="password" class="form-control input-sm chat-input" placeholder="Password" name="word" id="word"/>
+            <input type="password" class="form-control input-sm chat-input" placeholder="password" name="word" id="word"/>
             <br/>
             <div class="wrapper">
             <span class="group-btn">    
@@ -128,7 +132,7 @@ $(document)
 </div>
 </div>
 </form>
-      <div id="FooterBlueBar"" class="col-md-6 col-md-offset-3 bluebar text-right">&#169; 2016 TIP Technologies - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
+      <div id="FooterBlueBar"" class="col-md-6 col-md-offset-3 bluebar text-right">&#169; 2017 TIP Technologies - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
     
 </body>
 

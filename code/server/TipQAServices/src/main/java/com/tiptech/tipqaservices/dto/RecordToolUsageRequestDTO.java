@@ -32,7 +32,7 @@ public class RecordToolUsageRequestDTO {
     private Long stepOrderSub;
     private Boolean gtCalibrationInfo;
     private Boolean PMInfo;
-    private Boolean isMasterUpdated;
+    private boolean isMasterUpdated;
     private Boolean requiresRevUpdate;
     private ASSET_TRANSACTION_TYPE transactionType;
     private String requestingEmployee;
@@ -243,11 +243,11 @@ public class RecordToolUsageRequestDTO {
         this.PMInfo = PMInfo;
     }
 
-    public Boolean getIsMasterUpdated() {
+    public boolean getIsMasterUpdated() {
         return isMasterUpdated;
     }
 
-    public void setIsMasterUpdated(Boolean isMasterUpdated) {
+    public void setIsMasterUpdated(boolean isMasterUpdated) {
         this.isMasterUpdated = isMasterUpdated;
     }
 

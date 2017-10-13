@@ -35,7 +35,7 @@ import org.apache.logging.log4j.Logger;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.9.6"; 
+    public static final String TARGET_TIPQA_VERSION = "7.10.0"; 
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -51,13 +51,14 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION; 
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, absoluteContextPath);
+        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
-        
+               
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true);
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -126,14 +127,14 @@ public class LicenseService {
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
-
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, absoluteContextPath);
+        Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);     
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false);
+        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77);
         if (!StringHelper.isNullorEmpty(resp)) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(resp);
@@ -292,6 +293,22 @@ public class LicenseService {
             }
         
         return isAccessAllowed;
+    }
+    
+    public Boolean isVersionAbove77(String targetedQaVersion){
+        String[] qaVersionArr = targetedQaVersion.split("\\.");
+        String qaVersion78 = TipQALicenseInfo.TIPQA_VERSION_78;
+        String[] version78Arr = qaVersion78.split("\\.");
+        boolean isVersionAbove77 = Boolean.FALSE;
+        for(int i=0; i<qaVersionArr.length; i++){
+            if(Integer.parseInt(qaVersionArr[i]) < (Integer.parseInt(version78Arr[i]))){
+                isVersionAbove77 = Boolean.FALSE;
+                break;
+            }else {
+                isVersionAbove77 = Boolean.TRUE; //7.8.X or higher
+            }
+        }
+        return isVersionAbove77;
     }
 
 }
