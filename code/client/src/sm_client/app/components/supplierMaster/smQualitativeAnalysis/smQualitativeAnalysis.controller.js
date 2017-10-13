@@ -15,7 +15,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAContainer = 'smQAContainer';
         this.smQAGridConfig = this.getListGridConfig();
         this.smPwadmin = this.domain.getSmPwadmin();
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();    
+        // this.suppliermasterSelectedRow = this.domain.getSmRecord();    
         this.gridCanEdit = true;
         this.totalScore = 0; 
         this.activate();
