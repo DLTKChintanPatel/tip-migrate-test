@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
@@ -31,11 +32,11 @@ public class SupplierRatingService {
     @Autowired
     private SupplierRatingDAO supplierRatingDAO;
 
-    public SupplierRatingDTO getCurrentRating(SupplierRatingCurrentRequestDTO request){
+    public SupplierRatingDTO getCurrentRating(BaseSupplierRequestDTO request){
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
         SupplierRatingDTO response = new SupplierRatingDTO();
 
-        monthlyResultRequest.setSupplier(request.getSupplier());
+        monthlyResultRequest.setSupplier(request.getSupplierNumber());
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
         monthlyResultRequest.setSiteCode(request.getSiteCode());
 

@@ -37,11 +37,12 @@ public class SrCommodityStatusDAO {
     public SrCommodityStatusDAO() {
     }
 
-    public SrCommodityStatus geCommodityStatus(String supplierNumber, String siteCode,String businessUnit){
+    public SrCommodityStatus getCommodityStatus(String commRefNum, String supplierNumber, String siteCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrCommodityStatus.class);
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("commRefNum", commRefNum));
         cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("siteCode", siteCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         SrCommodityStatus srCommodityStatus = (SrCommodityStatus) cr.uniqueResult();
         return srCommodityStatus;

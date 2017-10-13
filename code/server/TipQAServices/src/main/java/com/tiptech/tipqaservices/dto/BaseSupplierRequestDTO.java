@@ -11,6 +11,7 @@ public class BaseSupplierRequestDTO {
     
     private String loginId;
     private String businessUnit;
+    private String masterBusinessUnit;
     private String supplierNumber;
     private String siteCode;
     private boolean manageSupplierBySiteCode;
@@ -62,5 +63,13 @@ public class BaseSupplierRequestDTO {
 
     public void setDefaultBusinessUnitSiteCode(String defaultBusinessUnitSiteCode) {
         this.defaultBusinessUnitSiteCode = defaultBusinessUnitSiteCode;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
     }
 }

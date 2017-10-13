@@ -6,20 +6,20 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import java.util.List;
 
 
 public class SupplierStatusListResponseDTO extends BaseDTO{
     
-    private List<SrStatChange> supplierStatusList;
+    private List<SupplierStatusDTO> supplierStatusList;
 
-    public List<SrStatChange> getSupplierStatusList() {
+    public List<SupplierStatusDTO> getSupplierStatusList() {
         return supplierStatusList;
     }
 
-    public void setSupplierStatusList(List<SrStatChange> supplierStatusList) {
+    public void setSupplierStatusList(List<SupplierStatusDTO> supplierStatusList) {
         this.supplierStatusList = supplierStatusList;
     }
 

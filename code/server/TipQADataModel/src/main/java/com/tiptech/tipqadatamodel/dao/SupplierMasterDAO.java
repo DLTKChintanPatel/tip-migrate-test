@@ -357,4 +357,15 @@ public class SupplierMasterDAO {
         return true;
     }
     
+    public Boolean deleteCommodityStatus(Long srCommodityStatusPk){
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM SR_COMMODITY_STATUS \n" +
+                    "WHERE SR_COMMODITY_STATUS_PK= :SR_COMMODITY_STATUS_PK");     
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("SR_COMMODITY_STATUS_PK", srCommodityStatusPk);
+        query.executeUpdate();
+        return true;
+    }
 }

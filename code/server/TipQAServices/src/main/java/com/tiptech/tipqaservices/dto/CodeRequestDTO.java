@@ -4,10 +4,12 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+import com.tiptech.tipqadatamodel.util.EnumTypes.STATUS_CODE_TYPE;
 
 public class CodeRequestDTO {
     private String businessUnit;
     private String loginId;
+    private STATUS_CODE_TYPE statusCodeType;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -24,4 +26,13 @@ public class CodeRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public STATUS_CODE_TYPE getStatusCodeType() {
+        return statusCodeType;
+    }
+
+    public void setStatusCodeType(STATUS_CODE_TYPE statusCodeType) {
+        this.statusCodeType = statusCodeType;
+    }
+    
 }

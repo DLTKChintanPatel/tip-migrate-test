@@ -57,6 +57,7 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     private String inspBy;
     private String startedBy;
     private String whoModified;
+    private String supplier;
     private Long lotResultMtsn;
     private RiRecord riRecord;
     private RiSetup riSetup;
@@ -68,7 +69,15 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     private String serialNumber;
     private List defectCodeList;
     private List<GOperationStatus> gOperationStatusList;
-    
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
     public SiInitiateResponseDTO() {
         gOperationStatusList = new ArrayList();
         serialList = new ArrayList();
