@@ -93,10 +93,10 @@ import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+/**import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
@@ -851,7 +851,7 @@ public class SupplierMasterService {
         return response;
     }
    
-    public SrQICRanksResponseDTO getQADataFromDB(SrQICRanksRequestDTO req){
+    /*public SrQICRanksResponseDTO getQADataFromDB(SrQICRanksRequestDTO req){
        SrQICRanksResponseDTO  response = new SrQICRanksResponseDTO();
        List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
        response.setSrQICRanksList(qicRanksList);
@@ -896,7 +896,7 @@ public class SupplierMasterService {
         }
         response.setSrQicRanksList(srQicListResponse);
        return response;
-    }
+    }*/
 
    public Boolean deleteCommodityStatus(SrCommodityStatusSaveRequestDTO req){
 
