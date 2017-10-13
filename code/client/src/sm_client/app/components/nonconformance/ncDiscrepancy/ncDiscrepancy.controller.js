@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '.
 class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
         super('ncDiscrepancy', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
-        
+        this.name = 'ncDiscrepancy';
         this.ncDiscrepancyService = ncDiscrepancyService;
         this.lookUp = {};
         this.domain = nonconformancedomain;
@@ -29,6 +29,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isNcViewOnly = false; 
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
+        this.isProcessVisible = true;
         this.ncType = this.ncIdentificationData.ncTypeObject;
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
@@ -495,11 +496,11 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         this.isNcNonTraceable = false
-        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
+        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
             this.lookUpUIElementById["lineQty"].isReadOnly = false
             this.isNcNonTraceable = true;
         }
-        this.isProcessVisible = true;
+        
         if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
             this.isProcessVisible = false;
         } 
@@ -1077,6 +1078,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     "modLinkFrom":null,
                     "modLinkSn":0
                 };
+            if(this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A'){
+                this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
+                this.ncLineItem.isTextRevised = 'T'
+            }
             this.getAllocatedBasedOnLetter(); 
             this.ncDiscrepancyData.nclines.push(this.ncLineItem);
             this.scope.letterHighest = this.ncLineItem.ncLetter;
@@ -1311,22 +1316,27 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
-                if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'NEW'){
+                if(this.ncRecord.ncStatus ){
                     if(this.ncRecord.ncStatus == 'WA'){
                         this.warningMessage = this.vari[0].NC_AT_WA
                         angular.element('#warningMess').modal('show');
                         this.setScreenViewOnly();
                     }
-                    else if(this.ncRecord.ncStatus == 'SPR' && !this.userData.menuAccessMap.PStsCreatePreSupRvw349){
+                    if(!this.userData.menuAccessMap.PStsCreatePreNew349){
+                        this.$state.go('error', { data:"User do not have access to the screen: Discrepancy(NEW)" }); 
+                    }
+                    else if(!this.userData.menuAccessMap.PStsCreatePreSupRvw349){
                         this.$state.go('error', { data: "User do not have access to the screen: Supervisor Review(SPR)" }); 
                     }
-                    else if(this.ncRecord.ncStatus == 'WPD' && !this.userData.menuAccessMap.PStsCreatePrePredis349){
+                    else if( !this.userData.menuAccessMap.PStsCreatePrePredis349){
                         this.$state.go('error', { data: "User do not have access to the screen: Waiting Predisposition(WPD)" }); 
                     }
-                    else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V') || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V')){
+                    else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V') || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V') || (this.ncRecord.ncStatus == 'NEW' && this.userData.menuAccessMap.PStsCreatePreNew349.accessType == 'V')){
                         this.setScreenViewOnly();
                     }
-                    
+                }
+                else{
+                    this.setScreenViewOnly();
                 }
             }
             

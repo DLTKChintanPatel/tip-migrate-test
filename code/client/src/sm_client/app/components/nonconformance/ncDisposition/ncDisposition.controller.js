@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '.
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
         super('ncDisposition', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
-        
+        this.name = 'ncDisposition'
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
         this.domain = nonconformancedomain;
@@ -1128,16 +1128,17 @@ class ncDispositionController extends NonconformanceController {
             }
             super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
-                if(this.ncRecord.ncStatus && this.ncRecord.ncStatus == 'WD'){
+                if(this.ncRecord.ncStatus){
                     if(!this.userData.menuAccessMap.PStsDisposition349){
                         this.$state.go('error', { data: "User do not have access to the screen: Disposition (WD)" }); 
                     }
-                    else if(this.userData.menuAccessMap.PStsDisposition349.accessType == 'V'){
+                    else if(this.userData.menuAccessMap.PStsDisposition349.accessType == 'V' || this.ncRecord.ncStatus != 'WD'){
                         this.setScreenViewOnly();
                     }
                     else if(this.ncType.activateDispositionManager == 'T'){
                         this.warningMessage = this.vari[0].DM_IS_ACTIVE
                         angular.element('#warningMess').modal('show');
+                        this.setScreenViewOnly();
                     }
                 }
                 else{

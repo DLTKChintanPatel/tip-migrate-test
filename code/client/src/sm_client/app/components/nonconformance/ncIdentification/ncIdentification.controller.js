@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSel
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
         super('ncIdentification', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
-        
+        this.name = 'ncIdentification';
         this.stateParams = $stateParams;
         this.location =  $location;
         this.ncIdentificationService = ncIdentificationService;
@@ -100,9 +100,6 @@ class NcIdentificationController extends NonconformanceController {
         this.formatDate();
         this.ncRecordOrig = angular.copy(this.ncRecord);
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-        if(!this.ncRecord.releaseNum){
-            this.ncRecord.releaseNum = 0;
-        }
     }
 
     saveNcDataToDb(cleanup){
@@ -184,6 +181,7 @@ class NcIdentificationController extends NonconformanceController {
                                             this.updateViews();
                                         }
                                         else{
+                                            this.domain.setNcType({});
                                             this.$state.go('app.nonconformance.ncdiscrepancy');
                                         }
                                     }
@@ -337,6 +335,7 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#warningMess').modal('show');
         }
 
+
         return isValid;
     }
 
@@ -387,23 +386,32 @@ class NcIdentificationController extends NonconformanceController {
         if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == false){
             //Modal for Serail Number generation
             angular.element('#traceBySerial').modal('show');
+            this.setDonaminTracebility();
             this.loadTraceBySerialGrid()
         }
         else if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == true){
             //Modal for Heat,Lot and Date Code
             angular.element('#traceByLot').modal('show');
+            this.setDonaminTracebility();
             this.loadTraceByLotGrid()
         }
         else if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == true){
             //Modal for both
             angular.element('#traceBySerial').modal('show');
+            this.setDonaminTracebility();
             this.loadTraceBySerialGrid()
         }
+        else  if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == false){
+            this.setDonaminTracebility();
+            this.saveNcDataToDb();
+        }
+ 
+    }
 
+    setDonaminTracebility(){
         this.domain.setIsNcSerialized(this.isTraceBySerial);
         this.domain.setIsNcLotControlled(this.isTraceByLotDateHeat);
         this.domain.setIsNcNonTraceble(this.isTraceByNone);
- 
     }
 
     traceByLotOk(){
@@ -461,6 +469,7 @@ class NcIdentificationController extends NonconformanceController {
                 let serialNumObj = {
                     serialNumber: serialNum
                 }
+                serialsList.push(serialNumObj)
                 serialNum = serialNum + 1
             }while(serialNum != this.endSerialNum)
                
@@ -576,8 +585,13 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);            
             this.enableDisableField();
             if(this.ncRecord){
-                if(this.ncRecord.ncStatus && this.ncRecord.ncStatus != 'NEW'){
-                    this.setScreenViewOnly();
+                if(this.ncRecord.ncStatus){
+                    if(!this.userData.menuAccessMap.PStsCreatePreNew349){
+                        this.$state.go('error', { data: "User do not have access to the screen: Identification(NEW)" }); 
+                    }
+                    else if(this.userData.menuAccessMap.PStsCreatePreNew349.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
+                        this.setScreenViewOnly();
+                    }
                 }
             }
             this.drawAsterisks();
@@ -593,9 +607,6 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["ncLn"].isReadOnly = ncType.lockPoLineFld === 'T'? true : false;
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
-            if(this.lookUpUIElementById["ncPo"].isReadOnly == true){
-                this.lookUpUIElementById["releaseNum"].isReadOnly == true
-            }
         }
     }
 
@@ -722,7 +733,7 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncLn",
-                ngBlurEventName: "lookUpPart",
+                // ngBlurEventName: "lookUpPart",
                 ngChangeEventName: "dataModified",
             },
             {
@@ -905,9 +916,13 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncDateCreat = this.getCurrentDate();
             this.ncRecord.ncSupplier = this.userData.restrictSupplier;
             this.ncRecord.siteCode = this.userData.restrictSupplierSite;
+            this.ncRecord.customerNumber = this.userData.restrictCustomer;
         }  
         this.formatDate();
         this.loadUILayout();
+        if(this.ncType.lockPoFld == 'F' && this.isNcCreating == true){
+            this.ncRecord.releaseNum = 0;
+        }
     }
 
        /** Convert all string date into javascript object to display in UI*/
@@ -954,7 +969,7 @@ class NcIdentificationController extends NonconformanceController {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
                         }
                         this.isSaveDisable = true;
                         angular.element('#warningMess').modal('show');
@@ -970,6 +985,10 @@ class NcIdentificationController extends NonconformanceController {
                         
                     }
                 });
+        }
+        else{
+            this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
+            angular.element('#warningMess').modal('show');
         }
     }
 

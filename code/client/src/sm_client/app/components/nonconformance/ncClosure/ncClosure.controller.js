@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '.
 class ncClosureController extends NonconformanceController {
     constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
         super('ncClosure', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
-        
+        this.name = 'ncClosure'
         this.ncClosureService = ncClosureService;
         this.lookUp = {};
         this.domain = nonconformancedomain;
@@ -314,7 +314,7 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields(){
         this.isNcNonTraceable = false
         this.lookUpUIElementById["physicalQty"].isReadOnly = true
-        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
+        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
             this.lookUpUIElementById["physicalQty"].isReadOnly = false
             this.isNcNonTraceable = true;
         }
@@ -907,17 +907,21 @@ class ncClosureController extends NonconformanceController {
             }
             super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
-                if(this.ncRecord.ncStatus && (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS')){
+                if(this.ncRecord.ncStatus){
                     if(!this.userData.menuAccessMap.PStsClosure349){
-                        this.$state.go('error', { data: "User do not have access to the screen: Closure" }); 
+                        this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" }); 
                     }
-                    else if(this.userData.menuAccessMap.PStsClosure349.accessType == 'V' || this.ncRecord.ncStatus == 'CLS'){
+                    else if(this.userData.menuAccessMap.PStsClosure349.accessType == 'V' || this.ncRecord.ncStatus != 'WCL'){
                         this.setScreenViewOnly();
                     }
+
                 }
                 else{
                     this.setScreenViewOnly();
                 }
+            }
+            else{
+                this.setScreenViewOnly();
             }
             
             this.enableDisableFields();

@@ -27,6 +27,9 @@ class NonconformanceController extends ComponentController{
         $("#headerBusinessUnit").text(ncRecord.businessUnit);
         $("#headerGeneratedFrom").text(ncRecord.modLinkFrom? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
         $("#headerNcNumber").text(ncRecord.ncnumber);
+        $("#seqNumber").text(ncRecord.modLinkSn)
+        $("#module").text(ncRecord.modLinkFrom)
+
     }
 
     getPaddedSn(ncsn) {

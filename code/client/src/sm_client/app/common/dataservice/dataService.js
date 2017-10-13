@@ -1391,8 +1391,8 @@ class DataService {
         return this.doPut('supplierMaster/supplierStatus/list', request);
     }
 
-    updateSupplierStatus(request){
-        return this.doPut('supplierMaster/supplierStatus/update', request);
+    updateSupplierStatus(request, hideLoadPanel){
+        return this.doPut('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
     getSupplierSites(request){
@@ -1547,6 +1547,10 @@ class DataService {
 
     deletePartStatus(params){
         return this.doPut('sm/deletePartStatus', params);
+    }
+
+    getQualitativeAnanlysisData(params){
+        return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
     getLetterSetupList(params){
