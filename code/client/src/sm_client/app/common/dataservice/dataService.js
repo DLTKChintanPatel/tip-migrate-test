@@ -1516,6 +1516,10 @@ class DataService {
         return this.doPut('sm/deletePartStatus', params);
     }
 
+    getQualitativeAnanlysisData(params){
+        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

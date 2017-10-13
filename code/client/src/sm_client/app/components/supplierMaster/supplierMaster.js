@@ -26,6 +26,7 @@ import smProcessCapability from './smProcessCapability/smProcessCapability';
 import smStatusUpdate from './smStatusUpdate/smStatusUpdate';
 import smSupplierRecovery from './smSupplierRecovery/smSupplierRecovery';
 import smReportSetup from './smReportSetup/smReportSetup';
+import smQualitativeAnalysis from './smQualitativeAnalysis/smQualitativeAnalysis';
 //import smCauseCorrectiveAction from './smCauseCorrectiveAction/smCauseCorrectiveAction';
 //import smClosure from './smClosure/smClosure';
 //import smDiscrepancy from './smDiscrepancy/smDiscrepancy';
@@ -54,7 +55,8 @@ let supplierMaster = angular.module('app.suppliermaster', [
     smProcessCapability.name,
     smStatusUpdate.name,
     smSupplierRecovery.name,
-    smReportSetup.name
+    smReportSetup.name,
+    smQualitativeAnalysis.name
 //     smClosure.name,
 //     smDiscrepancy.name,
 //     smFollowUp.name,
