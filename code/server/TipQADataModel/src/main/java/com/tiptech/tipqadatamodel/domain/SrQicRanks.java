@@ -6,6 +6,8 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
+
 
 public class SrQicRanks implements java.io.Serializable {
     private String supplierNumber;
@@ -14,6 +16,8 @@ public class SrQicRanks implements java.io.Serializable {
     private long rank;
     private String businessUnit;
     private String srCategory;
+    private String siteCode;
+    private BigDecimal score;
 
     public String getSupplierNumber() {
         return supplierNumber;
@@ -62,4 +66,23 @@ public class SrQicRanks implements java.io.Serializable {
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
     }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public BigDecimal getScore() {
+        return score;
+    }
+
+    public void setScore(BigDecimal score) {
+        this.score = score;
+    }
+    
+    
+    
 }

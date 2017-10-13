@@ -908,6 +908,9 @@ TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code
 QTY_NOT_VALID_FOR_DIS = Sum of line quantities for all lines does not match Nonconforming Qty.
 ENTER_REAS_COMMENT = Reassignment comment is required.
 ENTER_REASSIGNMENT_COMMENT = Enter Reassignment Comment
+MODULE_CODE = Module Code
+SEQUENCE_NUMBER = Sequence Number
+PLEASE_ENTER_CORRECT_INFO = Please enter correct PO Line Number, PO Number and Release Number.
 
 
 #SRProcessMonthlyResults
@@ -1224,6 +1227,9 @@ DM_STATUS DM Type
 CATEGORY = Category
 DEPARTMENT = Department
 OWNER = Owner
+
+#smQualitativeAnalysis.html
+ENTER_RANK_IN_RANGE = Please enter Rank in between 0 and 100.
 
 #smAccociatedTiers.html
 TIER = Tier
