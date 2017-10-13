@@ -603,7 +603,7 @@ class NcIdentificationController extends NonconformanceController {
     enableDisableField(){
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType) {
-            this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' || !this.isNcCreating? true : false;
+            this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' && !this.isNcCreating? true : false;
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["ncLn"].isReadOnly = ncType.lockPoLineFld === 'T'? true : false;
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
@@ -624,6 +624,7 @@ class NcIdentificationController extends NonconformanceController {
         }else{
             this.lookUpUIElementById["ncPo"].isRequired = false
         }
+        this.lookUpUIElementById["ncLotQty"].isRequired = this.lookUpUIElementById["ncLotQty"].isReadOnly == false? true: false;
         this.lookUpUIElementById["ncLn"].isRequired = this.lookUpUIElementById["ncLn"].isReadOnly == false? true: false;
         this.lookUpUIElementById["ncDrawNum"].isRequired = ncType.forceDrawingNum == 'T'? true: false;
         this.lookUpUIElementById["ncDrawRev"].isRequired = ncType.forceDrawingRev == 'T'? true: false;

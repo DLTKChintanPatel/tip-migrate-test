@@ -10,6 +10,8 @@ class PurchasingDetailService {
         this.purchaseData = {};
         this.purchaseData.activeStatus = true;
         this.poLineList = [];
+        this.clauseList = [];
+        this.clauseValues = [];
         this.sortedFilteredGpoLineList = [];
         this.opLineIndex = 0;
         this.currentPOLine = {};
@@ -44,6 +46,25 @@ class PurchasingDetailService {
         });
     }
 
+    getPurchaseLineClauseList() {
+        let params = this.getParamBase();
+
+        return this.dataService.getPurchasingDetailClauseList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.clauseList = data.data;  
+                $log.info('getPurchaseLineClauseList-' + this.clauseList.length); 
+            }
+        });
+    }
+
     getPurchaseLineData(rowData) {
         let params = this.getParamBase();
         params.poNumber = rowData.poNumber;
@@ -65,7 +86,18 @@ class PurchasingDetailService {
                 this.currentPOLine = angular.extend(rowData, data.data);
                 
                 if (this.currentPOLine.shipments){
-                    this.anyCurrentShipments = this.currentPOLine.shipments.length > 0;                    
+                    this.shipLastIdx = this.currentPOLine.shipments.length - 1;
+                    $log.info("shipLastIdx: " + this.shipLastIdx);
+                    this.shipIndex = 0;
+                    this.shipFirst = false;
+                    this.shipPref = false;
+                    if (this.shipLastIdx > 0) {
+                        this.shipNext = true;
+                        this.shipLast = true;
+                    } else {
+                        this.shipNext = false;
+                        this.shipLast = false;
+                    }
                 }
                 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0){
@@ -502,6 +534,57 @@ class PurchasingDetailService {
             }
         })
         return this.routeCodeList;
+    }
+
+    deleteClause(params){
+        this.DeleteClauseData = this.dataService.processClauseDelete(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.DeleteClauseData = data.data; 
+            }
+        })
+        return this.DeleteClauseData;
+    }
+
+    createClause(params){
+        this.CreateClauseData = this.dataService.processClauseInsert(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.CreateClauseData = data.data; 
+            }
+        })
+        return this.CreateClauseData;
+    }
+
+    updatePD(params){
+        var response = this.dataService.updatePurchaseDetail(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.UpdatePDData = data.data; 
+            }
+        })
+        return this.UpdatePDData;
     }
 
     static factory(dataService) {

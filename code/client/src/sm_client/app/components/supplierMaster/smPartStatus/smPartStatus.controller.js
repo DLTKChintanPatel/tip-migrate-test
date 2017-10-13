@@ -31,7 +31,12 @@ class SmPartStatusController extends SupplierMasterController {
         this.loadSupplierStatusList();
         this.loadHostOrganizationList();
         
-        this.loadSMPartStatusGrid();
+        let self = this;
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            self.loadSMPartStatusGrid();
+            
+           });  
             
         this.smDomainData.smLine =  this.smPartStatusGridData;
 }
@@ -205,7 +210,8 @@ class SmPartStatusController extends SupplierMasterController {
         this.supplierStatusList = [];
         let codeRequestDTO = {
             loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            statusCodeType : 'PART'
         }
         this.dataService.getSupplierStatusList(codeRequestDTO)
         .then(data => {
@@ -258,7 +264,7 @@ class SmPartStatusController extends SupplierMasterController {
         let partStatusRequestDTO = {
             businessUnit: this.userData.businessUnit,
             supplierNumber: this.domain.smRecords.smResults.supplier,
-            siteCode: this.domain.smRecords.smResults.siteCode
+            siteCode: this.domain.currentSiteCode
         };
             this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)
             .then(data => {

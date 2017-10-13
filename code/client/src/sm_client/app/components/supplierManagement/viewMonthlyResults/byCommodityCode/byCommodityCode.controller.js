@@ -1,0 +1,68 @@
+'use strict';
+import $log from 'hlog';
+import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
+import GridController from '../../../grid/grid.controller';
+
+class ByCommodityCodeController extends ViewMonthlyResultsController{
+    constructor(byCommodityCodeService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
+        super(byCommodityCodeService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+        this.domain = suppliermanagementdomain;        
+        this.dataService = dataService;  
+        this.byCommodityCodeService = byCommodityCodeService;   
+        this.vari = this.dataService.returnLanguage(); 
+ 
+        this.gridContainer = "byCommodityCodeGridView";
+        this.gridConfig = this.listGridConfig();
+        this.gridcanedit = false;   
+ 
+
+        this.displayMonth = '';
+        this.displayYear = '';
+        this.displayCommodityCode = '';
+        
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            this.vari = this.dataService.returnLanguage();
+        });          
+                          
+    }
+
+    listGridConfig(){
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.byCommodityCodeService.getCommodityNumberGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e); 
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            if(e.selectedRowsData.length){
+                this.displayYear = e.selectedRowsData[0].ratingYear; 
+                this.displayMonth = e.selectedRowsData[0].ratingMonth; 
+                this.displayCommodityCode = e.selectedRowsData[0].commodity; 
+            } 
+        }
+        return gridConfig;   
+    }
+
+    getQueryData(){
+        this.byCommodityCodeService.getMontnlyResultsData(); 
+    }
+
+    clearFields(){
+        this.byCommodityCodeService.resetMonthlyResultsDataFilters();
+    }
+
+    getParamBase(){
+        let userData = this.dataService.getUser().getUserData();
+        return {
+                "loginId" : userData.loginId,
+                "businessUnit" : userData.businessUnit,
+                "partNumber" : this.partNumber
+        } 
+    }
+    
+}
+
+export default ByCommodityCodeController;

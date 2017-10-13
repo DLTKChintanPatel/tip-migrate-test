@@ -16,7 +16,10 @@ class QueryBuildController extends PurchasingDetailController{
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });          
-                          
+        this.queryBuildService.shipFirst = false;
+        this.queryBuildService.shipPrev = false;
+        this.queryBuildService.shipNext = false;
+        this.queryBuildService.shipLast = false;                  
     }
 
     getQueryData(){

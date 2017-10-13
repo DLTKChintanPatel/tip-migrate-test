@@ -14,7 +14,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.smRatingHistoryService = smRatingHistoryService;
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
 //        this.smTypeListGridContainer = 'smTypeListGridContainer';
-        this.smRatingHistoryGridConfig = this.getListGridConfig();
+        this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
 
         if(this.domain.getSmRatingHistory().length > 0){
@@ -26,7 +26,6 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.showRatingHistoryDetailView = false;
         this.activate();
         this.initUISortingOptions();
-//        this.loadSMCurrentRatingData;
     }
 
     activate() {
@@ -35,7 +34,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.currentRating = {};
     }
 
-  getListGridConfig(){
+  getRatingHistoryGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
