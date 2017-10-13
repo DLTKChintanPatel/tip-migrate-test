@@ -15,6 +15,7 @@ public class PartNumberRequestDTO {
     private String businessUnit;
     private String poNumber;
     private long poLine;
+    @Deprecated
     private Long releaseNum;
 
     public String getSupplierNum() {
@@ -49,10 +50,12 @@ public class PartNumberRequestDTO {
         this.poLine = poLine;
     }
 
+    @Deprecated
     public Long getReleaseNum() {
         return releaseNum;
     }
 
+    @Deprecated
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
     }
