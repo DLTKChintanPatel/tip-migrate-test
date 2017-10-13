@@ -57,6 +57,10 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
 /*import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -492,7 +496,7 @@ public class SupplierMasterController {
         }
     }
     
-    /*@RequestMapping(value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT)
+    @RequestMapping(value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT)
     public @ResponseBody SrQICRanksResponseDTO getQualitativeAnanlysisData(@RequestBody SrQICRanksRequestDTO req){
         SrQICRanksResponseDTO response = null;
         try {
@@ -516,7 +520,7 @@ public class SupplierMasterController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
-    }*/
+    }
     
     @RequestMapping(value = "sm/deleteCommodityStatus", method = RequestMethod.PUT)
     public @ResponseBody Boolean deleteCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req){

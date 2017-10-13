@@ -2978,7 +2978,7 @@ public class NonconformanceService {
         
         emailService.createEmailRecord(nonconformance.getNcnumber(), "NC", nonconformance.getNcWhoResp(), nonconformance.getNcStatus(), 
                                   userInfo.getLoginId(), businessUnit, null, null, 
-                                  null, nonconformance.getNcsn(), 0, null,  null,
+                                  null, nonconformance.getNcsn(), 0, nonconformance.getNcQtyNc(),  null,
                                   null, null,  false,
                                   false,"", "", "");
     }
