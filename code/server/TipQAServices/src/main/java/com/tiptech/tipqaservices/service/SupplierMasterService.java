@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -91,6 +93,10 @@ import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
@@ -124,6 +130,9 @@ public class SupplierMasterService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private QicRanksDAO qicRanksDAO;
     
     @Autowired
     private SupplierRatingService supplierRatingService;
@@ -742,10 +751,12 @@ public class SupplierMasterService {
                                                               req.getPartNumber(),
                                                               req.getSiteCode(),
                                                               req.getHostOrganization());
-        BeanUtils.copyProperties(record, response, "");
-            
-        
-        return response;
+        if (record == null){
+            return response;
+        } else {
+            BeanUtils.copyProperties(record, response, "");
+            return response;
+        }
     }
 
    public GBusinessUnitResponseDTO getHostOrganization(CodeRequestDTO req){
@@ -786,8 +797,11 @@ public class SupplierMasterService {
                                                               record.getSiteCode(),
                                                               record.getBusinessUnit());
         
-                  
-                 record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());    
+                 if( partStatus == null ) { 
+                    record.setSrCommodityStatusPk(0L);    
+                 } else {
+                     record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+                 }    
                  SrCommodityStatus commodityStatus = new SrCommodityStatus();
                  BeanUtils.copyProperties(record, commodityStatus, "");
                  
@@ -835,6 +849,53 @@ public class SupplierMasterService {
             
         
         return response;
+    }
+   
+    public SrQICRanksResponseDTO getQADataFromDB(SrQICRanksRequestDTO req){
+       SrQICRanksResponseDTO  response = new SrQICRanksResponseDTO();
+       List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+       response.setSrQICRanksList(qicRanksList);
+       return response;
+    }
+    
+    public SrQICRanksSaveResponseDTO updateSrQICRanksRecords(SrQICRanksSaveRequestDTO req){
+      SrQICRanksSaveResponseDTO response = new SrQICRanksSaveResponseDTO();
+        List<SrQicRanks> srQicListResponse = new ArrayList<>();
+        List<SrQicRanks> srQicRanksList = req.getSrQicRanksList();
+        List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+        for(SrQicRanks srQicRanks: srQicRanksList){
+            SrQicRanks srQicRanksUpdate = null;
+            SrQicRanks fetchedSrQicRanks = null;
+//            nclineC.setNcsn(req.getNcsn());
+            boolean found = false;
+            for(int i = 0; i < srQicRanksFromDb.size() && !found; i++) {
+                if (srQicRanksFromDb.get(i).getQicCode().equals(srQicRanks.getQicCode())) {
+                    fetchedSrQicRanks = srQicRanksFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean canSave = false;
+            SrQicRanks updatesSrQicRanks = new SrQicRanks();
+            BeanUtils.copyProperties(srQicRanks, updatesSrQicRanks,PropertyHelper.getNullPropertyNames(srQicRanks));
+            
+            String[] excludedProperties = {};
+            canSave = PropertyHelper.isModified(fetchedSrQicRanks, updatesSrQicRanks, false, excludedProperties);
+            srQicRanksUpdate = fetchedSrQicRanks;
+            if (!canSave) {
+                srQicListResponse.add(srQicRanksUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+
+            String[] excludedProperties_ = {};
+            BeanUtils.copyProperties(updatesSrQicRanks, srQicRanksUpdate, excludedProperties_);
+            qicRanksDAO.updateSrQICRanksRecord(srQicRanksUpdate);
+            srQicListResponse.add(srQicRanksUpdate);
+        }
+        response.setSrQicRanksList(srQicListResponse);
+       return response;
     }
 
    public Boolean deleteCommodityStatus(SrCommodityStatusSaveRequestDTO req){
