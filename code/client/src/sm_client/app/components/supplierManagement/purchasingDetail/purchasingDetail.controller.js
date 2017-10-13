@@ -28,6 +28,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.pdService.shipLast = false;
         this.pdService.canDelete = false;
         this.pdService.canSave = false;
+
         if (!this.userData.menuAccessMap.SRfrmRiPoLineItem3) {
             this.pdService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
@@ -38,9 +39,12 @@ class PurchasingDetailController extends SupplierManagementController{
             this.pdService.userCanEdit = false;
         }
         $log.info("SRfrmRiPoLineItem3: " + this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType);
-        //this.pdService.userCanEdit = true;
+       
         if ( this.pdService.currentPOLine.shipments ) {
-            this.moveToFirstShipment();           
+            $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
+            if (this.pdService.currentPOLine.shipments.length > 0) {
+                this.moveToFirstShipment();
+            }
         }
     }
 
@@ -155,6 +159,7 @@ class PurchasingDetailController extends SupplierManagementController{
                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
                self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes) {
             var params = this.pdService.getParamBase();
+            $log.info("loginId: " + params.loginId);
             var updateRecord = 
             {
                 "poNumber": self.pdService.currentPOLine.poNumber, 
@@ -180,9 +185,13 @@ class PurchasingDetailController extends SupplierManagementController{
             }
             params.newInspRequired = inspectionRequiredString;
             params.purchaseNotesMtsn = self.pdService.currentPOLine.purchaseNotesMtsn;
+            $log.info("PurchaseNoteMtsn: " + params.purchaseNotesMtsn);
             params.purchaseNotes = self.pdService.currentPOLine.poLineNotes;
+            $log.info("purchaseNotes: " + params.purchaseNotes);
             params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
+            $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
             this.pdService.updatePD(params);
+
         }   
         self.pdService.canSave = false;     
     }

@@ -33,6 +33,16 @@ class PurchasingDetailService {
         }
     }
 
+    BooleanToTF(val) {
+        if (!val) {
+            return "";
+        } else if ( val ) {
+            return "T";
+        } else {
+            return "F"
+        }
+    }
+
     getPurchaseData() {
         let params = this.mapToQueryFields();
 
@@ -595,6 +605,9 @@ class PurchasingDetailService {
                 } else {
                     this.UpdatePDData = data.data; 
                     this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.purchaseNotesMtsn;
+                    this.currentPOLine.routeCode = this.newRouteCode;
+                    this.currentPOLine.inspRequired = this.BooleanToTF(this.newInspRequired);
+                    this.origPoLineNotes = this.currentPOLine.poLineNotes;
                 }
             });
         }
