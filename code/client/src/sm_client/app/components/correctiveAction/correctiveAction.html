@@ -29,6 +29,12 @@
     </h4>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
+            <li id="caList" role="presentation" ui-sref-active="active">
+                <a id="tab_6" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.correctiveaction.calist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LIST}}
+                    </a>
+            </li>
             <li id="caIdentification" role="presentation" ui-sref-active="active">
                 <a id="tab_1" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.correctiveaction.caidentification"
                     aria-controls="tab_disposition" role="tab">
@@ -57,12 +63,6 @@
                 <a id="tab_5" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.correctiveaction.caclosure"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].CLOSURE}}
-                    </a>
-            </li>
-            <li id="caList" role="presentation" ui-sref-active="active">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.correctiveaction.calist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LIST}}
                     </a>
             </li>
         </ul>
