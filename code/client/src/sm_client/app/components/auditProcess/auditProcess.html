@@ -9,8 +9,10 @@
         </li>
     </ul>
 </div>
-<span class="page-title"><i class="glyphicon glyphicon-edit"></i></span>
-<h3 class="page-title">{{vm.vari[0].AUDIT_TYPE}}
+
+<h4 class="page-title">
+        <span class="page-title"><i class="glyphicon glyphicon-edit"></i></span>
+    {{vm.vari[0].AUDIT_TYPE}}
     <span id="headerAuditType" class="blue-text"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
@@ -18,7 +20,7 @@
         <p>{{vm.vari[0].SEQUENCE_NUMBER}} <span id="headerSequence" class="blue-text"></span></p>
         <p>{{vm.vari[0].BUSINESS_UNIT}} <span id="headerBusinessUnit" class="blue-text"></span></p>
     </div>
-</h3>
+</h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active">

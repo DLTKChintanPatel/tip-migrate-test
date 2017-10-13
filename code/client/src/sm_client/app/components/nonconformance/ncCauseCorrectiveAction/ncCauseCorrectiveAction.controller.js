@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor(ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
         super('ncCauseCorrectiveAction', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
+        this.name = 'ncCauseCorrectiveAction';
         this.ncCaCoService = ncCauseCorrectiveActionService;
         this.lookUp = {};
         this.ncIdentificationData = this.domain.getNcData();
@@ -605,12 +606,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             super.setHeaderInfo(this.ncRecord);
             if(this.ncRecord){
-                if(this.ncRecord.ncStatus != 'WCA' || this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V"){
+                if(this.ncRecord.ncStatus){
+                    if(!this.userData.menuAccessMap.PStsCauseCorrect349){
+                        this.$state.go('error', { data: "User do not have access to the screen : Cause/Corrective Action (WCA)" });
+                    }
+                    else if(this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" || this.ncRecord.ncStatus != 'WCA'){
+                        this.setScreenViewOnly();
+                    }
+                }
+                else{
                     this.setScreenViewOnly();
                 }
-                else if(!this.userData.menuAccessMap.PStsCauseCorrect349){
-                     this.$state.go('error', { data: "User do not have access to the screen : Cause/Corrective Action" }); 
-                } 
+
+            }else{
+                this.setScreenViewOnly();
             }
             this.showHideFieldsBasedOnNcType();
             this.drawAsterisks();
