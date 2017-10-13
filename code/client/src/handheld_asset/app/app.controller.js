@@ -28,6 +28,7 @@ class AppController extends ComponentController {
 
         this.setInitialData = () =>{
             //this.MRUData = this.dataService.getMRU().workorder;
+            $log.info("Checking for language after timeout trigger.");
             this.vari = this.dataService.returnLanguage(); 
         }
 

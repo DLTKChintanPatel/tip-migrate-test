@@ -5,7 +5,7 @@ copy /Y .\src\handheld_asset\app\app.js .\src\handheld_asset\app\app.bak.js
 
 REM To make a production build, references to localhost need to be removed. 
 powershell -command "& {(Get-Content .\src\handheld_asset\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\handheld_asset\app\app.js}"
-powershell -command "& {(Get-Content .\src\handheld_asset\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setApiPath\(''/TipQAWeb/''\)', 'restServiceProvider.setApiPath(''/TipQAWebHandHeld/'')'} | Set-Content .\src\handheld_asset\app\app.js}"
+REM powershell -command "& {(Get-Content .\src\handheld_asset\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setApiPath\(''/TipQAWeb/''\)', 'restServiceProvider.setApiPath(''/TipQAWebHandHeld/'')'} | Set-Content .\src\handheld_asset\app\app.js}"
 
 REM Build!
 del /Q .\product\*

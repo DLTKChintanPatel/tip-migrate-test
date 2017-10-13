@@ -657,6 +657,7 @@ class AppController extends ComponentController {
             }
         });
         */
+        this.setURL('app.wolist'); 
     }
 
     updateBU(BU){
@@ -670,6 +671,7 @@ class AppController extends ComponentController {
     activate(){
         $log.info("Activate");
     }
+    
 }
 
 export default AppController;
