@@ -210,7 +210,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         if(!(isNull(lineNumber) || lineNumber.length == 0)){
             query.setParameter("lineNumber1", lineNumber[0]);
-            if(lineNumber.length > 0){
+            if(lineNumber.length > 1){
                 query.setParameter("lineNumber2", lineNumber[1]);
             }
         }

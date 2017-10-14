@@ -538,7 +538,7 @@ public class ItemDAO extends BaseDAO {
         return (isSucess > 0)? true : false;
     }
     
-    public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, String supplierNumber, Long releaseNum){
+    public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER ");
@@ -547,7 +547,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("AND RI.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
         sql.append("AND RI.PO_NUMBER = :poNumber ");
         sql.append("AND RI.PO_LINE = :poLine ");
-        sql.append("AND RI.RELEASE_NUM = :releaseNum ");
+        sql.append("AND RI.RELEASE_NUM = 0 ");
         sql.append("AND RI.SUPPLIER = :supplierNumber ");
         sql.append("AND RI.BUSINESS_UNIT IN (:businessUnitList) ");
         
@@ -555,7 +555,6 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLine);
         query.setParameter("supplierNumber", supplierNumber);
-        query.setParameter("releaseNum", releaseNum);
         query.setParameterList("businessUnitList", businessUnitList);
         Object[] queryResult = (Object[]) query.uniqueResult();
         

@@ -16,6 +16,7 @@ import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
@@ -139,7 +140,7 @@ public class SupplierPerformanceController {
     }
 
     @RequestMapping(value = "/SupplierPerformance/getCurrentRatings", method = RequestMethod.PUT)
-    public @ResponseBody SupplierRatingDTO getCurrentRating(@RequestBody SupplierRatingCurrentRequestDTO req){
+    public @ResponseBody SupplierRatingDTO getCurrentRating(@RequestBody BaseSupplierRequestDTO req){
         SupplierRatingDTO response;
         try {
             response = supplierRatingService.getCurrentRating(req);

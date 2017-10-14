@@ -7,6 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
@@ -19,12 +20,20 @@ import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
@@ -48,10 +57,19 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+/*import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import java.util.ArrayList;
 import java.util.List;
@@ -307,6 +325,18 @@ public class SupplierMasterController {
         return response;
     }
     
+    @RequestMapping(value = "/supplierMaster/supplierStatus/update", method = RequestMethod.PUT)
+    public @ResponseBody SupplierStatusListResponseDTO updateSupplierStatus(@RequestBody SupplierStatusUpdateRequestDTO req){
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        try {
+            response = supplierMasterService.updateSupplierStatus(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
 //    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
 //    public @ResponseBody ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req){
 //        ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
@@ -330,7 +360,7 @@ public class SupplierMasterController {
 //        }
 //        return response;
 //    }
-/**
+
     @RequestMapping(value = "/sm/partStatusList", method = RequestMethod.PUT)
     public @ResponseBody PartStatusListResponseDTO getPartStatusList(@RequestBody PartStatusRequestDTO req){
         PartStatusListResponseDTO response = new PartStatusListResponseDTO();
@@ -415,5 +445,104 @@ public class SupplierMasterController {
             return false;
         }
     }
-    */
+   
+        @RequestMapping(value = "sm/commodityStatusList", method = RequestMethod.PUT)
+    public @ResponseBody SrCommodityStatusListResponseDTO getCommodityStatusList(@RequestBody SrCommodityStatusRequestDTO req){
+        SrCommodityStatusListResponseDTO response = new SrCommodityStatusListResponseDTO();
+        try {
+            response = supplierMasterService.getCommodityStatusList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/saveCommodityStatus", method = RequestMethod.PUT)
+    public @ResponseBody SrCommodityStatusSaveResponseDTO saveCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req){
+        SrCommodityStatusSaveResponseDTO response = null;
+        try {
+            response = supplierMasterService.saveSrCommodityStatus(req);
+        } catch (Exception e) {
+            response = new SrCommodityStatusSaveResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/getCommodityStatus", method = RequestMethod.PUT)
+    public @ResponseBody SrCommodityStatusResponseDTO getCommodityStatusRecord(@RequestBody SrCommodityStatusRequestDTO req){
+        SrCommodityStatusResponseDTO response = new SrCommodityStatusResponseDTO();
+        try {
+            response = supplierMasterService.getSrCommodityStatusRecord(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sm/commodityStatusMassUpdate", method = RequestMethod.PUT)
+    public @ResponseBody SrCommodityStatusMassUpdateResponseDTO processCommodityStatusMassUpdate(@RequestBody SrCommodityStatusMassUpdateRequestDTO req){
+        try {
+            return supplierMasterService.processSrCommodityStatusMassUpdate(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            SrCommodityStatusMassUpdateResponseDTO response = new SrCommodityStatusMassUpdateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT)
+    public @ResponseBody SrQICRanksResponseDTO getQualitativeAnanlysisData(@RequestBody SrQICRanksRequestDTO req){
+        SrQICRanksResponseDTO response = null;
+        try {
+            response = supplierMasterService.getQADataFromDB(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+             response = new SrQICRanksResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/updateSrQICRanks", method = RequestMethod.PUT)
+    public @ResponseBody SrQICRanksSaveResponseDTO updateSrQICRanks(@RequestBody SrQICRanksSaveRequestDTO req){
+        SrQICRanksSaveResponseDTO response = null;
+        try {
+            response = supplierMasterService.updateSrQICRanksRecords(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+             response = new SrQICRanksSaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sm/deleteCommodityStatus", method = RequestMethod.PUT)
+    public @ResponseBody Boolean deleteCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req){
+        try {
+            return supplierMasterService.deleteCommodityStatus(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            return false;
+        }
+    }
+    
+    @RequestMapping(value = "sm/getCommCodeList", method = RequestMethod.PUT)
+    public @ResponseBody CommCodeListResponseDTO getCommCodeList(@RequestBody CodeRequestDTO req){
+        
+         CommCodeListResponseDTO response = null;
+        try {
+            response = supplierMasterService.getCommCodeList(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
 }

@@ -11,6 +11,7 @@ package com.tiptech.tipqaservices.dto;
  */
 public class ReassignNcRequestDTO extends NcBaseDTO{
     private String supplierNumber;
+    private String reassignComntText;
 
     public String getSupplierNumber() {
         return supplierNumber;
@@ -18,6 +19,14 @@ public class ReassignNcRequestDTO extends NcBaseDTO{
 
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
+    }
+
+    public String getReassignComntText() {
+        return reassignComntText;
+    }
+
+    public void setReassignComntText(String reassignComntText) {
+        this.reassignComntText = reassignComntText;
     }
     
     

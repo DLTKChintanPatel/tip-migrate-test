@@ -1879,9 +1879,9 @@ public class NonconformanceService {
     public NcTypesResponseDTO getNcTypesToCreate(NcBaseDTO request)throws Exception {       
         NcTypesResponseDTO response = new NcTypesResponseDTO();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> caTypesToCreate = allowDenyMap.get("NCTypesCreate");
+        List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(caTypesToCreate, businessUnitList);
+        List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList);
         response.setNcTypeList(ncTypeList);
         return response;
     }
@@ -2276,14 +2276,14 @@ public class NonconformanceService {
         }            
         
         if(isNullorEmpty(response.getMessage())){
-            Nonconform nonconformRes = updateNc(nonconformObj);        
+            Nonconform nonconformRes = updateNc(nonconformObj , null);        
             doMrbUploadHold(nonconformRes);   //JPC 12/27/15       
             response.setNcRecord(nonconformRes);
         }
         return response;
     }
     
-    public Nonconform updateNc(Nonconform updates) throws Exception {
+    public Nonconform updateNc(Nonconform updates, String agingMemo) throws Exception {
         
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
         updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
@@ -2309,7 +2309,7 @@ public class NonconformanceService {
         if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
             agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(), 
                                     fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
-                                    null, userInfo.getLoginId(), fetched.getBusinessUnit());
+                                    agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
 
         if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
@@ -2876,7 +2876,7 @@ public class NonconformanceService {
         NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), req.getBusinessUnit());
         reassignNc(ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, srConfiguration.getDfltIntQualContactLoginId());
-        updateNc(ncRecord);
+        updateNc(ncRecord, req.getReassignComntText());
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         response.setNcRecord(nonconform);
         return response;
@@ -2895,8 +2895,8 @@ public class NonconformanceService {
     
     private void reassignNc(Nonconform nonconformance, String businessUnit, NcTypeHist ncTypeObj, String assignedTo) throws SQLException, Exception{
         if(StringHelper.isNullorEmpty(assignedTo)){
-            nonconformance.setNcWhoResp("njp");
-            nonconformance.setNcDeptResp("1");
+//            nonconformance.setNcWhoResp("njp");
+//            nonconformance.setNcDeptResp("1");
         }else{
             nonconformance.setNcWhoResp(assignedTo);
         }
@@ -2978,7 +2978,7 @@ public class NonconformanceService {
         
         emailService.createEmailRecord(nonconformance.getNcnumber(), "NC", nonconformance.getNcWhoResp(), nonconformance.getNcStatus(), 
                                   userInfo.getLoginId(), businessUnit, null, null, 
-                                  null, nonconformance.getNcsn(), 0, null,  null,
+                                  null, nonconformance.getNcsn(), 0, nonconformance.getNcQtyNc(),  null,
                                   null, null,  false,
                                   false,"", "", "");
     }
@@ -2992,6 +2992,14 @@ public class NonconformanceService {
                 if("T".equals(nclineList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(0).getNcLetter()+"1")){
                      return false;
                 }
+                else if("F".equals(nclineList.get(0).getDetailTaskPlanReq())){
+                   for(int i=0; i<nclineList.size(); i++){
+                        if("T".equals(nclineList.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(i).getNcLetter()+"1")){
+                            return false;
+                        }
+                    } 
+                }
+
             }else{
                 for(int i=0; i<nclineList.size(); i++){
                     if("T".equals(nclineList.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineList.get(i).getNcLetter()+"1")){
@@ -3006,6 +3014,13 @@ public class NonconformanceService {
             if(ncTypeHist.getApplyTaskPlanToEntireNc().equals("T")){
                 if("T".equals(nclineDList.get(0).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineDList.get(0).getNcLetter()+"1")){
                      return false;
+                }
+                else if("F".equals(nclineDList.get(0).getDetailTaskPlanReq())){
+                   for(int i=0; i<nclineDList.size(); i++){
+                        if("T".equals(nclineDList.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(nclineDList.get(i).getNcLetter()+"1")){
+                            return false;
+                        }
+                    } 
                 }
             }else{
                 for(int i=0; i<nclineDList.size(); i++){

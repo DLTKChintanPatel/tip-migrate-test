@@ -93,6 +93,7 @@ public class NcTypeDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcType.class);
         cr.add(Restrictions.in("typeCode", ncTypesToCreate));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("appliesToPs", "T"));
         List<NcType> NcTypesForNc = cr.list();   
         return NcTypesForNc;
     }

@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -23,6 +24,8 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
+import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
@@ -30,16 +33,21 @@ import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
@@ -70,13 +78,31 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+/**import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
+import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
@@ -108,6 +134,12 @@ public class SupplierMasterService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private QicRanksDAO qicRanksDAO;
+    
+    @Autowired
+    private SupplierRatingService supplierRatingService;
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
@@ -150,8 +182,15 @@ public class SupplierMasterService {
     
     @Autowired
     SrPartNumberStatusDAO srPartNumberStatusDAO;
+    
+    @Autowired
+    SrCommodityStatusDAO srCommodityStatusDAO; 
+   
+    @Autowired
+    GCommCodeDAO gCommCodeDAO; 
    
     
+
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
         
         SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
@@ -598,36 +637,66 @@ public class SupplierMasterService {
     }
     
     public SupplierStatusListResponseDTO getSupplierStatusList(BaseSupplierRequestDTO req){
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
+        businessUnits.add(req.getMasterBusinessUnit());
+        
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        List<SrStatChange> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), req.isManageSupplierBySiteCode());
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
         response.setSupplierStatusList(status); 
         return response;
     }
     
     public SupplierStatusListResponseDTO updateSupplierStatus(SupplierStatusUpdateRequestDTO req) throws Exception{
-        //Insert SR_STAT_CHANGE
-        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(req.getSupplierStatus());
-        //Update G_VENDOR
-        //To do
-        //Insert G_HOST_VENDOR_STATUS
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
+        businessUnits.add(req.getMasterBusinessUnit());
         
+        //Insert record in SR_STAT_CHANGE
+        SrStatChange supplierStatus = req.getSupplierStatus();
+        supplierStatus.setVNumber(req.getSupplierNumber());
+        supplierStatus.setCDatetime(dateUtils.getCurrentDBDate());
+        supplierStatus.setLoginid(req.getLoginId());
+        supplierStatus.setSiteCode(req.getSiteCode());
+        Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus);
+        
+        //Update status in G_VENDOR
+        GVendor vendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
+        if(!req.isManageSupplierBySiteCode()){
+            vendor.setVStatus(supplierStatus.getNewStatus());
+            gVendorDAO.updateSmRecord(vendor);
+        }
+        
+        //Create outbound record
+        if(success){
+            this.updateGHostVendorStatus(supplierStatus, req, vendor, businessUnits);
+        }
         
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
+        response.setSupplierStatusList(status);
         return response;
     }
     
-    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusUpdateRequestDTO req) throws SQLException{                
-//        GHostVendorStatus gHostVendorStatus = supplierProcessCapabilityDAO.getGHostVendorProcess(srPCodes.getSupplierNumber(), srPCodes.getProcessCode(), srPCodes.getBusinessUnit());
-//        if(gHostVendorStatus == null){
-//            gHostVendorStatus = new GHostVendorStatus();
-//            gHostVendorStatus.setVNumber(srPCodes.getSupplierNumber());
-//        }
+    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
-//        BeanUtils.copyProperties(srPCodes, gHostVendorProcess);
-//        gHostVendorStatus.setLoginId(request.getLoginId());
-//        gHostVendorStatus.setProcessDesc(srPCodes.getProcessDescription());
-//        gHostVendorStatus.setAddDate(dateUtils.getCurrentDBDate());
-//        gHostVendorStatus.setTranstat("R");
+        BeanUtils.copyProperties(supplierStatus, gHostVendorStatus);
+        gHostVendorStatus.setVStatus(supplierStatus.getNewStatus());
+        gHostVendorStatus.setTranstat("R");
+        gHostVendorStatus.setHostOrganization(gVendor.getHostOrganization());
+        
+        //Put status description
+        SrValidStatus statusCode = supplierStatusCodesDao.getSupplierStatusCode(supplierStatus.getSupplierStatus(), businessUnits);
+        gHostVendorStatus.setStatusDesc(statusCode.getStatusDesc());
+        
+        //Set the rating in outbound record
+        BaseSupplierRequestDTO params = new BaseSupplierRequestDTO();
+        BeanUtils.copyProperties(req, params);
+        SupplierRatingDTO ratings = supplierRatingService.getCurrentRating(params);
+        gHostVendorStatus.setVOverall(ratings.getOverall1Month());
+        gHostVendorStatus.setVOverall3(ratings.getOverall3Month());
+        gHostVendorStatus.setVOverall6(ratings.getOverall6Month());
+        gHostVendorStatus.setVOverall12(ratings.getOverall12Month());
         supplierStatusCodesDao.updateGHostVendorStatus(gHostVendorStatus);
     }
 
@@ -686,10 +755,12 @@ public class SupplierMasterService {
                                                               req.getPartNumber(),
                                                               req.getSiteCode(),
                                                               req.getHostOrganization());
-        BeanUtils.copyProperties(record, response, "");
-            
-        
-        return response;
+        if (record == null){
+            return response;
+        } else {
+            BeanUtils.copyProperties(record, response, "");
+            return response;
+        }
     }
 
    public GBusinessUnitResponseDTO getHostOrganization(CodeRequestDTO req){
@@ -714,4 +785,147 @@ public class SupplierMasterService {
             return supplierMasterDAO.deletePartStatus(partStatus.getSrPartNumberStatusPk());
     
     }
+    
+
+    public SrCommodityStatusMassUpdateResponseDTO processSrCommodityStatusMassUpdate(SrCommodityStatusMassUpdateRequestDTO req) throws Exception {
+        SrCommodityStatusMassUpdateResponseDTO response = new SrCommodityStatusMassUpdateResponseDTO();
+    
+        List<SrCommodityStatusSaveRequestDTO> commodityRecords = req.getCommodityRecords();
+        List<SrCommodityStatusSaveResponseDTO> responseRecords = new ArrayList<SrCommodityStatusSaveResponseDTO>();
+
+        SrCommodityStatus partStatus = null;
+        SrCommodityStatusSaveResponseDTO partStatusResponse = null;
+        for (SrCommodityStatusSaveRequestDTO record : commodityRecords) {
+        partStatus = srCommodityStatusDAO.getCommodityStatus( record.getCommRefNum(),
+                                                              record.getSupplierNumber(),
+                                                              record.getSiteCode(),
+                                                              record.getBusinessUnit());
+        
+                 if( partStatus == null ) { 
+                    record.setSrCommodityStatusPk(0L);    
+                 } else {
+                     record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+                 }    
+                 SrCommodityStatus commodityStatus = new SrCommodityStatus();
+                 BeanUtils.copyProperties(record, commodityStatus, "");
+                 
+                 boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus); 
+                 
+                 //responseRecords.add(partStatusResponse);
+        }
+        //response.setSrCommodityStatusSaveResponseDTOList(responseRecords);
+        return response;
+    }
+    
+    public SrCommodityStatusListResponseDTO getCommodityStatusList(SrCommodityStatusRequestDTO req){
+        SrCommodityStatusListResponseDTO response = new SrCommodityStatusListResponseDTO();
+        List<SrCommodityStatusResponseDTO> responseList = null;
+        responseList = srCommodityStatusDAO.getCommodityStatusList(req.getBusinessUnit(), 
+                                                                   req.getSupplierNumber(),
+                                                                   req.getSiteCode());
+        
+        response.setCommodityStatusResponseDTO(responseList);
+        response.setBusinessUnit(req.getBusinessUnit());
+        return response;
+    }
+
+    public SrCommodityStatusSaveResponseDTO saveSrCommodityStatus(SrCommodityStatusSaveRequestDTO req) throws Exception{
+        SrCommodityStatusSaveResponseDTO response = new SrCommodityStatusSaveResponseDTO();
+        
+        SrCommodityStatus commodityStatus = new SrCommodityStatus();
+                 BeanUtils.copyProperties(req, commodityStatus, "");
+                 
+        boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus);
+        response.setIsSuccess(success);
+        response.setSmRecord(commodityStatus);
+        return response;
+    }
+
+   public SrCommodityStatusResponseDTO getSrCommodityStatusRecord(SrCommodityStatusRequestDTO req){
+        SrCommodityStatusResponseDTO response = new SrCommodityStatusResponseDTO();
+        SrCommodityStatus record = null;
+        record = srCommodityStatusDAO.getCommodityStatus( req.getCommRefNum(),
+                                                          req.getSupplierNumber(),
+                                                          req.getSiteCode(),
+                                                          req.getBusinessUnit());
+        
+        BeanUtils.copyProperties(record, response, "");
+            
+        
+        return response;
+    }
+   
+    public SrQICRanksResponseDTO getQADataFromDB(SrQICRanksRequestDTO req){
+       SrQICRanksResponseDTO  response = new SrQICRanksResponseDTO();
+       List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+       response.setSrQICRanksList(qicRanksList);
+       return response;
+    }
+    
+    public SrQICRanksSaveResponseDTO updateSrQICRanksRecords(SrQICRanksSaveRequestDTO req){
+      SrQICRanksSaveResponseDTO response = new SrQICRanksSaveResponseDTO();
+        List<SrQicRanks> srQicListResponse = new ArrayList<>();
+        List<SrQicRanks> srQicRanksList = req.getSrQicRanksList();
+        List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+        for(SrQicRanks srQicRanks: srQicRanksList){
+            SrQicRanks srQicRanksUpdate = null;
+            SrQicRanks fetchedSrQicRanks = null;
+//            nclineC.setNcsn(req.getNcsn());
+            boolean found = false;
+            for(int i = 0; i < srQicRanksFromDb.size() && !found; i++) {
+                if (srQicRanksFromDb.get(i).getQicCode().equals(srQicRanks.getQicCode())) {
+                    fetchedSrQicRanks = srQicRanksFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean canSave = false;
+            SrQicRanks updatesSrQicRanks = new SrQicRanks();
+            BeanUtils.copyProperties(srQicRanks, updatesSrQicRanks,PropertyHelper.getNullPropertyNames(srQicRanks));
+            
+            String[] excludedProperties = {};
+            canSave = PropertyHelper.isModified(fetchedSrQicRanks, updatesSrQicRanks, false, excludedProperties);
+            srQicRanksUpdate = fetchedSrQicRanks;
+            if (!canSave) {
+                srQicListResponse.add(srQicRanksUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+
+            String[] excludedProperties_ = {};
+            BeanUtils.copyProperties(updatesSrQicRanks, srQicRanksUpdate, excludedProperties_);
+            qicRanksDAO.updateSrQICRanksRecord(srQicRanksUpdate);
+            srQicListResponse.add(srQicRanksUpdate);
+        }
+        response.setSrQicRanksList(srQicListResponse);
+       return response;
+    }
+
+   public Boolean deleteCommodityStatus(SrCommodityStatusSaveRequestDTO req){
+
+            SrCommodityStatus commodityStatus = srCommodityStatusDAO.getCommodityStatus( req.getCommRefNum(),
+                                                                                        req.getSupplierNumber(),
+                                                                                        req.getSiteCode(),
+                                                                                        req.getBusinessUnit());
+            if (commodityStatus == null)
+                return false;
+            else
+                return supplierMasterDAO.deleteCommodityStatus(commodityStatus.getSrCommodityStatusPk());
+    
+    }
+    
+
+    public CommCodeListResponseDTO getCommCodeList(CodeRequestDTO req){
+        
+         CommCodeListResponseDTO response = new CommCodeListResponseDTO();
+         List<GCommCode> commCodeList = null;
+         commCodeList = gCommCodeDAO.getCommCodeList(req.getBusinessUnit());
+         response.setCommCodeList(commCodeList);
+         
+         return response;
+    }
+    
+
+  
 }

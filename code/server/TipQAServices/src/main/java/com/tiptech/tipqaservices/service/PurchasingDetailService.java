@@ -60,6 +60,9 @@ public class PurchasingDetailService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private MemoService memoService;
+    
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
 
         List<PurchasingDetailListResponseDTO> response;
@@ -100,17 +103,14 @@ public class PurchasingDetailService {
 
     public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
 
-        PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
-
-        response.loadResponse(purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit()));
-
-        return response;
+        return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit());
 
     }
 
     public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
 
         PurchasingDetailClauseDeleteResponseDTO response = new PurchasingDetailClauseDeleteResponseDTO();
+        response.setCompleted(false);
 
         response.setCompleted(purchasingDetailDao.deleteClause(request.getRiPoLineItemClausePk()));
 
@@ -120,7 +120,7 @@ public class PurchasingDetailService {
 
     private String PurchasingDetailUpdate(PurchasingDetailUpdatePo poRecord, RiSetup riSetup, String businessUnit,
             String newRouteCode, String newInspRequired, String activateOutboundPoRouting,
-            String loginId) throws Exception {
+            String loginId, long mtsn) throws Exception {
 
         String validatePoInspRequired = riSetup.getPoInspRequiredValidate();
 
@@ -146,9 +146,9 @@ public class PurchasingDetailService {
         }
 
         //only update records if there is something to update
-        if (updateRouteCode || updateInspRequired) {
+        if ( updateRouteCode || updateInspRequired || mtsn > -1 ) {
             purchasingDetailDao.updatePoLineRecord(poRecord, loginId, newRouteCode,
-                    newInspRequired, updateInspRequired, updateRouteCode);
+                    newInspRequired, updateInspRequired, updateRouteCode, mtsn);
             if ("T".equals(riSetup.getActivatePurchOutbound())) {
                 purchasingDetailDao.processPurchasingOutbound(poRecord, newInspRequired);
             }
@@ -163,23 +163,26 @@ public class PurchasingDetailService {
     public PurchasingDetailUpdateResponseDTO processPurchasingDetailUpdate(PurchasingDetailUpdateRequestDTO request) throws Exception {
         PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
     
+        logger.debug("loginId: " + request.getLoginId());
         //This call gets the RI Setup record with the highest revision
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
 
+        // handle text field
+        long mtsn = request.getPurchaseNotesMtsn();
+        long newMtsn = -1;
+        
+        if ( request.isPurchaseNotesChanged() ) {
+            newMtsn = memoService.saveMemo("RI", request.getBusinessUnit(), request.getPurchaseNotes(), mtsn);
+            response.setPurchaseNotesMtsn((newMtsn));
+        }
+        
         String failedRecordMessage = PurchasingDetailUpdate(request.getPurchasingDetailRecord(),
                 riSetup, request.getBusinessUnit(), request.getNewRouteCode(),
                 request.getNewInspRequired(), request.getActivateOutboundPoRouting(),
-                request.getLoginId());
+                request.getLoginId(), newMtsn);
         
-        // handle text field
-        long mtsn = request.getPurchaseNotesMtsn();
-        
-        if ( request.isPurchaseNotesChanged() ) {
-            mtsn = memosDao.updateMemo("RI", request.getPurchaseNotes(), request.getBusinessUnit(), mtsn);
-        }
-        
-        response.setPurchaseNotesMtsn((mtsn));
 
+        
         return(response);
     }
 
@@ -194,10 +197,13 @@ public class PurchasingDetailService {
         StringBuilder failedRecordMessage = new StringBuilder();
         String tempMessage;
 
+        // negative value indicates to not change the MTSN value
+        long mtsn = -1;
+        
         for (PurchasingDetailUpdatePo poRecord : purchasingDetailRecords) {
             tempMessage = PurchasingDetailUpdate(poRecord, riSetup, request.getBusinessUnit(), 
                 request.getNewRouteCode(), request.getNewInspRequired(), 
-                request.getActivateOutboundPoRouting(), request.getLoginId());
+                request.getActivateOutboundPoRouting(), request.getLoginId(), mtsn);
             
             failedRecordMessage.append(tempMessage);
             

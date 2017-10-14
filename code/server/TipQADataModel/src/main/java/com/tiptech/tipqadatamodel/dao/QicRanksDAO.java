@@ -6,14 +6,52 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "QicRanksDAO")
 @Transactional
 public class QicRanksDAO extends BaseDAO{
+    
+    
+    public List<SrQicRanks> getSrQICRankList(String srCategory, String businessUnit, String siteCode, String supplierNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQicRanks.class);
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        if(!StringHelper.isNullorEmpty(siteCode)){
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        List<SrQicRanks> qicRanksList = cr.list();
+        return qicRanksList;
+    }
+    
+    public void updateSrQICRanksRecord(SrQicRanks rrQicRanksRecord){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.update(rrQicRanksRecord);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        }
+    }
     
     public Boolean deleteQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit){
         String sql = "delete from SR_QIC_RANKS \n"

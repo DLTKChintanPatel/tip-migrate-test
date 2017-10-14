@@ -230,17 +230,17 @@ public class NonconformanceTaskService {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord);
                             ncRecord.setNcStatus("CLS");
                             ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                            ncResponse = nonconformanceService.updateNc(ncRecord);
+                            ncResponse = nonconformanceService.updateNc(ncRecord, null);
                         }
                     }else{  
                         nonconformanceService.insertDataInIntermediateStatses(ncRecord);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord);
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null);
                     }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        ncResponse = nonconformanceService.updateNc(ncRecord);
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null);
                     }
                 }
             }
