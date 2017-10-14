@@ -20,6 +20,7 @@ import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import com.tiptech.tipqaservices.service.SupplierMonthlyResultService;
+import com.tiptech.tipqaservices.service.SupplierPerformanceCronService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
 import org.apache.logging.log4j.LogManager;
@@ -41,6 +42,9 @@ public class SupplierPerformanceController {
 
     @Autowired
     SupplierPerformanceService supplierPerformanceService;
+
+    @Autowired
+    SupplierPerformanceCronService supplierPerformanceCronService;
 
     @Autowired
     SupplierRatingService supplierRatingService;
@@ -65,6 +69,22 @@ public class SupplierPerformanceController {
         SupplierPerformanceResponseDTO response;
         try {
             response = supplierPerformanceService.calculateSupplierRating(req);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("Supplier Performance Results");
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupplierPerformanceResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+
+    @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingCron", method = RequestMethod.PUT)
+    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingCron(@RequestBody SupplierPerformanceRequestDTO req){
+        SupplierPerformanceResponseDTO response;
+        try {
+            response = supplierPerformanceCronService.calculateSupplierRating(req);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("Supplier Performance Results");
             return response;

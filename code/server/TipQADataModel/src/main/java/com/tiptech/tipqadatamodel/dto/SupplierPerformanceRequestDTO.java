@@ -5,13 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
 
 /**
  *
@@ -22,21 +17,19 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
     private Boolean ratingByPartNumber;
     private Boolean ratingByCommodityCode;
     private String supplier;
-    private String srCategoryPartNumber;
-    private String srCategoryCommodity;
     private String partNumber;
     private String commodityCode;
     private String printGroup;
-    private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE monthType;
+    private SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE processType;
     private String ratingMonth;
     private String ratingYear;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date fromDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date toDate;
-    private SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE processType;
+    private String ratingEndMonth;  /* cron */
+    private String ratingEndYear;  /* cron */
+    private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE monthType;  /* cron */
+    private String siteCode;  /* cron */
+    private String srCategorySupplier;  /* cron */
+    private String srCategoryPartNumber;  /* cron */
+    private String srCategoryCommodity;  /* cron */
     private Boolean debugMode;
 
     public Boolean getRatingBySupplier() {
@@ -71,22 +64,6 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         this.supplier = supplier;
     }
 
-    public String getSrCategoryPartNumber() {
-        return srCategoryPartNumber;
-    }
-
-    public void setSrCategoryPartNumber(String srCategoryPartNumber) {
-        this.srCategoryPartNumber = srCategoryPartNumber;
-    }
-
-    public String getSrCategoryCommodity() {
-        return srCategoryCommodity;
-    }
-
-    public void setSrCategoryCommodity(String srCategoryCommodity) {
-        this.srCategoryCommodity = srCategoryCommodity;
-    }
-
     public String getPartNumber() {
         return partNumber;
     }
@@ -111,12 +88,12 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         this.printGroup = printGroup;
     }
 
-    public SUPPLIER_PERFORMANCE_BY_MONTH_TYPE getMonthType() {
-        return monthType;
+    public SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE getProcessType() {
+        return processType;
     }
 
-    public void setMonthType(SUPPLIER_PERFORMANCE_BY_MONTH_TYPE monthType) {
-        this.monthType = monthType;
+    public void setProcessType(SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE processType) {
+        this.processType = processType;
     }
 
     public String getRatingMonth() {
@@ -135,28 +112,60 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         this.ratingYear = ratingYear;
     }
 
-    public Date getFromDate() {
-        return fromDate;
+    public String getRatingEndMonth() {
+        return ratingEndMonth;
     }
 
-    public void setFromDate(Date fromDate) {
-        this.fromDate = fromDate;
+    public void setRatingEndMonth(String ratingEndMonth) {
+        this.ratingEndMonth = ratingEndMonth;
     }
 
-    public Date getToDate() {
-        return toDate;
+    public String getRatingEndYear() {
+        return ratingEndYear;
     }
 
-    public void setToDate(Date toDate) {
-        this.toDate = toDate;
+    public void setRatingEndYear(String ratingEndYear) {
+        this.ratingEndYear = ratingEndYear;
     }
 
-    public SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE getProcessType() {
-        return processType;
+    public SUPPLIER_PERFORMANCE_BY_MONTH_TYPE getMonthType() {
+        return monthType;
     }
 
-    public void setProcessType(SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE processType) {
-        this.processType = processType;
+    public void setMonthType(SUPPLIER_PERFORMANCE_BY_MONTH_TYPE monthType) {
+        this.monthType = monthType;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSrCategorySupplier() {
+        return srCategorySupplier;
+    }
+
+    public void setSrCategorySupplier(String srCategorySupplier) {
+        this.srCategorySupplier = srCategorySupplier;
+    }
+
+    public String getSrCategoryPartNumber() {
+        return srCategoryPartNumber;
+    }
+
+    public void setSrCategoryPartNumber(String srCategoryPartNumber) {
+        this.srCategoryPartNumber = srCategoryPartNumber;
+    }
+
+    public String getSrCategoryCommodity() {
+        return srCategoryCommodity;
+    }
+
+    public void setSrCategoryCommodity(String srCategoryCommodity) {
+        this.srCategoryCommodity = srCategoryCommodity;
     }
 
     public Boolean getDebugMode() {
@@ -167,4 +176,5 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         this.debugMode = debugMode;
     }
 
+ 
 }
