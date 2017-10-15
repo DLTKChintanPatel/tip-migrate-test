@@ -54,7 +54,7 @@ public class SupplierPerformanceDAO {
     public List<SpSupplierSearch> getSuppliersForRating(SupplierPerformanceRequestDTO request) {
         StringBuilder sql = new StringBuilder(2048);
 
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contains("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
 
         if (StringHelper.isNullorEmpty(request.getPrintGroup())) {
             sql.append("SELECT DISTINCT V.V_NUMBER as supplier, null as distributionGroup, null as partNumber, null as commodity ");

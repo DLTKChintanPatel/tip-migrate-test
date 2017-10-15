@@ -75,7 +75,7 @@ public class SupplierPerformanceCaDAO {
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
         
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contains("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
         String theOtherFields = "";
         switch (calcType) {
             case SUPPLIER:
@@ -143,13 +143,19 @@ public class SupplierPerformanceCaDAO {
 
         if (bySupplier) {
             sql.append(" AND (C.CA_SUPPLIER = :SUPPLIER) ");
-        } //else No filter for suppliers
+        }
+        else {  /* else No filter for suppliers */
+            sql.append(" AND (C.CA_SUPPLIER IS NOT NULL) ");
+        }
 
-        sqlChildSupplier.append(" AND (C.CA_SUPPLIER in (select V_NUMBER from G_VENDOR where ");
+        sqlChildSupplier.append(" AND (C.CA_SUPPLIER in (select V_NUMBER from G_VENDOR CV where ");
         if (bySupplier) {
-            sqlChildSupplier.append(" (PARENT_V_NUMBER = :SUPPLIER) AND ");
-        }  //else No filter for suppliers
-        sqlChildSupplier.append(" (V.BUSINESS_UNIT = C.BUSINESS_UNIT))) ");
+            sqlChildSupplier.append(" (CV.PARENT_V_NUMBER = :SUPPLIER) ");
+        }
+        else {  /* else No filter for suppliers */
+            sqlChildSupplier.append(" (CV.PARENT_V_NUMBER IS NOT NULL) ");
+        }
+        sqlChildSupplier.append(" AND (CV.BUSINESS_UNIT = C.BUSINESS_UNIT))) ");
         
         sql.append(sqlChildSupplier);
         

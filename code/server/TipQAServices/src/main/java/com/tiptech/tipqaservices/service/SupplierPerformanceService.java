@@ -240,13 +240,21 @@ public class SupplierPerformanceService {
             
             for (SpSupplierSearch spSupplierSearch : suppliers) {
                 GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
+                logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor.getSrCategory()));
+
                 /* Filter to fetch the desired srSetup */
                 SrSetup srSetup = srSetupList.stream().filter(setup ->
                                         setup.getSrCategory().equals(gVendor.getSrCategory())
                                             && (setup.getBusinessUnit().equals(request.getBusinessUnit()))
                                             && ("A".equals(setup.getRStatus())))
-                                       .findFirst()  //orElse(null)
-                                       .get();
+                                       .findFirst()
+                                       .orElse(null);
+                
+                if (isNull(srSetup)) {
+                    logger.debug(String.format("SR Category: %s not found in SR_SETUP for Supplier: %s",
+                            gVendor.getSrCategory(), spSupplierSearch.getSupplier()));
+                    continue;
+                }
 
                 /* Get only vendor rating to check for existence, don't pass-in site code */
                 BaseVendorRate baseVendorRate = supplierPerformanceDAO.getSupplierRating(spSupplierSearch,
@@ -823,12 +831,17 @@ public class SupplierPerformanceService {
     public SupplierNameResponseDTO validateSupplier(SupplierNameRequestDTO request) {
         
         SupplierNameResponseDTO response = new SupplierNameResponseDTO(); 
-        GVendor gVendor = gVendorDAO.getGVendor(request.getSupplier(), request.getBusinessUnit());
-        if (!isNull(gVendor)) {
+        GVendor gVendor = null;
+        if (!request.getSupplier().contentEquals("%")) {
+            gVendor = gVendorDAO.getGVendor(request.getSupplier(), request.getBusinessUnit());
+        }
+        if (request.getSupplier().contentEquals("%") || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Name");
-            response.setSupplierName(gVendor.getVName());
-            response.setBusinessUnit(gVendor.getBusinessUnit());
+            if (!isNull(gVendor)) {
+                response.setMessage("Supplier Name");
+                response.setSupplierName(gVendor.getVName());
+                response.setBusinessUnit(gVendor.getBusinessUnit());
+            }
         }
         else {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

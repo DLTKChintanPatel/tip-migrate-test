@@ -64,7 +64,7 @@ public class SupplierPerformanceQualitativeDAO {
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contains("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
         String theOtherFields = ", null as partNumber, null as commodity";
         
         sql.append("select distinct SQR.SUPPLIER_NUMBER as supplier, ");
@@ -104,6 +104,9 @@ public class SupplierPerformanceQualitativeDAO {
         
         if (bySupplier) {
             sql.append(" AND (SQR.SUPPLIER_NUMBER = :SUPPLIER) ");
+        }
+        else {  /* else No filter for suppliers */
+            sql.append(" AND (SQR.SUPPLIER_NUMBER IS NOT NULL) ");
         }
         
         Session session = sessionFactory.getCurrentSession();
