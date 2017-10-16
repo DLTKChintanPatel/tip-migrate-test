@@ -653,11 +653,13 @@ public class SupplierMasterService {
         businessUnits.add(req.getMasterBusinessUnit());
         
         //Insert record in SR_STAT_CHANGE
-        SrStatChange supplierStatus = req.getSupplierStatus();
+        SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
+        SrStatChange supplierStatus = new SrStatChange();
+        BeanUtils.copyProperties(supplierStatusDto, supplierStatus);
         supplierStatus.setVNumber(req.getSupplierNumber());
         supplierStatus.setCDatetime(dateUtils.getCurrentDBDate());
         supplierStatus.setLoginid(req.getLoginId());
-        supplierStatus.setSiteCode(req.getSiteCode());
+        supplierStatus.setSiteCode(req.isManageSupplierBySiteCode()? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode());
         Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus);
         
         //Update status in G_VENDOR
@@ -669,16 +671,14 @@ public class SupplierMasterService {
         
         //Create outbound record
         if(success){
-            this.updateGHostVendorStatus(supplierStatus, req, vendor, businessUnits);
+            this.updateGHostVendorStatus(supplierStatus, supplierStatusDto, req, vendor, businessUnits);
         }
         
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
-        response.setSupplierStatusList(status);
         return response;
     }
     
-    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
+    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         BeanUtils.copyProperties(supplierStatus, gHostVendorStatus);
         gHostVendorStatus.setVStatus(supplierStatus.getNewStatus());
@@ -686,8 +686,7 @@ public class SupplierMasterService {
         gHostVendorStatus.setHostOrganization(gVendor.getHostOrganization());
         
         //Put status description
-        SrValidStatus statusCode = supplierStatusCodesDao.getSupplierStatusCode(supplierStatus.getSupplierStatus(), businessUnits);
-        gHostVendorStatus.setStatusDesc(statusCode.getStatusDesc());
+        gHostVendorStatus.setStatusDesc(supplierStatusDto.getStatusDescription());
         
         //Set the rating in outbound record
         BaseSupplierRequestDTO params = new BaseSupplierRequestDTO();

@@ -98,13 +98,6 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     }
     
     public List<SupplierStatusDTO> getStatusBySupplier(String supplier, String siteCode, String businessUnit, List<String> businessUnits, boolean manageSupplierBySiteCode){
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(SrStatChange.class);
-//        cr.add(Restrictions.eq("businessUnit", businessUnit));
-//        cr.add(Restrictions.eq("supplier", supplier));
-//        if(manageSupplierBySiteCode && siteCode != null){
-//            cr.add(Restrictions.eq("siteCode", siteCode));
-//        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SC.V_NUMBER, ");
@@ -125,6 +118,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         if(manageSupplierBySiteCode && siteCode != null){
             sql.append("AND SC.SITE_CODE = :SITE_CODE ");
         }
+        sql.append(" ORDER BY SC.C_DATETIME DESC");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 

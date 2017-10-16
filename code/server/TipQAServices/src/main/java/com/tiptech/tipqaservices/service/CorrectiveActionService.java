@@ -490,7 +490,7 @@ public class CorrectiveActionService {
     
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum(), request.getReleaseNum());
+        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum());
         if(response == null){
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");

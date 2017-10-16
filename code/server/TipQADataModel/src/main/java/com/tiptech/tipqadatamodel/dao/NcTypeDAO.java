@@ -9,6 +9,9 @@ import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -27,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class NcTypeDAO extends BaseDAO {
     
+    final static Logger logger = LogManager.getLogger(NcTypeDAO.class);
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -88,13 +92,26 @@ public class NcTypeDAO extends BaseDAO {
         return (List<NcType>) cr.list();
     }
     
-    public List<NcType> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcType.class);
-        cr.add(Restrictions.in("typeCode", ncTypesToCreate));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("appliesToPs", "T"));
-        List<NcType> NcTypesForNc = cr.list();   
+    public List<NcType> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList) throws Exception {
+        List<NcType> NcTypesForNc = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(NcType.class);
+            cr.add(Restrictions.in("typeCode", ncTypesToCreate));
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            cr.add(Restrictions.eq("appliesToPs", "T"));
+            NcTypesForNc = cr.list();
+        } catch (Exception ex) {
+            StringBuilder strBuild = new StringBuilder(150);
+            strBuild.append("Exception occured while trying to extract NC types for create.")
+                    .append("\n The input parameters are : ")
+                    .append("Type Codes :")
+                    .append(ncTypesToCreate.toString())
+                    .append(" and Business Unit :")
+                    .append(businessUnitList.toString());
+            logger.log(Level.ERROR, strBuild.toString(), ex);
+            throw new Exception("There are no NC types configured for creation. Please verify user setup.");//BADRI : TODO from Lang
+        }
         return NcTypesForNc;
     }
 }
