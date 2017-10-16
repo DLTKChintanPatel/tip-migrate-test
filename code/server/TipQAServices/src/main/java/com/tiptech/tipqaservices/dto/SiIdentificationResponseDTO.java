@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
+import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
@@ -68,11 +69,20 @@ public class SiIdentificationResponseDTO extends UserLoginResponseDTO{
     private List<GSkillsToEmp> gSkillsToEmpList;
     private List defectCodeList;
     private List<GOperationStatus> gOperationStatusList;
+    private RiPwadmin riPwadmin;
     
        public SiIdentificationResponseDTO() {
         gOperationStatusList = new ArrayList();
         serialList = new ArrayList();
         siCriteriaDTO = new ArrayList();
+    }
+
+    public RiPwadmin getRiPwadmin() {
+        return riPwadmin;
+    }
+
+    public void setRiPwadmin(RiPwadmin riPwadmin) {
+        this.riPwadmin = riPwadmin;
     }
 
     public List<GOperationStatus> getgOperationStatusList() {
