@@ -328,29 +328,29 @@ class SourceResultsController extends SourceInspectionController {
             someCriteriaFailed = true;
         }
         // -  pass + fail is not > sample size.
-        failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
-            if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validatePassFail(row);
-            }
-            return failed;
-        });
-        if (failedCrit.length > 0) {
-            validationMessage = validationMessage.concat("Pass + Fail quantities are less than the Sample Size. \n");
-            someCriteriaFailed = true;
-        }
+        // failedCrit = this.siCriteriaDTO.filter(row => {
+        //     let failed = false;
+        //     if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+        //         failed = this.validatePassFail(row);
+        //     }
+        //     return failed;
+        // });
+        // if (failedCrit.length > 0) {
+        //     validationMessage = validationMessage.concat("Pass + Fail quantities are less than the Sample Size. \n");
+        //     someCriteriaFailed = true;
+        // }
         //Pass + Fail can't be more than the Lot Qty. 
-        failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
-            if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validatePassFailForLotQty(row);
-            }
-            return failed;
-        });
-        if (failedCrit.length > 0) {
-            validationMessage = validationMessage.concat("Pass + Fail quantities are greater than the Inspection's Lot Quantity. \n");
-            someCriteriaFailed = true;
-        }
+        // failedCrit = this.siCriteriaDTO.filter(row => {
+        //     let failed = false;
+        //     if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+        //         failed = this.validatePassFailForLotQty(row);
+        //     }
+        //     return failed;
+        // });
+        // if (failedCrit.length > 0) {
+        //     validationMessage = validationMessage.concat("Pass + Fail quantities are greater than the Inspection's Lot Quantity. \n");
+        //     someCriteriaFailed = true;
+        // }
         //Attribute or Measurement is failed, but failed qty is not > 0.
         failedCrit = this.siCriteriaDTO.filter(row => {
             let failed = false;
@@ -956,7 +956,7 @@ class SourceResultsController extends SourceInspectionController {
     NavBack() {
         $log.info("NavBack. to:" + this.fromState);
         
-        this.siInspection.clearIPdata();  //Clear domain data when navigating back to caller.
+        this.siInspection.clearSIdata();  //Clear domain data when navigating back to caller.
 
         // if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
         //     this.$state.go('app.ipinspection.ipinspectionlist', { data: this.entryStateParameters });
@@ -2274,7 +2274,7 @@ class SourceResultsController extends SourceInspectionController {
             if (osCode) {
                 osCodeIpComplete = (osCode.ipComplete === 'T') || false;
             }
-            if (osCodeIpComplete && this.siInspection.isSiClosed() && this.data.ipPwadmin.allowEditClsInspCrit.toUpperCase() == "F") {
+            if (osCodeIpComplete && this.siInspection.isSiClosed() && this.data.riPwadmin.allowEditClsInspCrit.toUpperCase() == "F") {
                 e.cancel = true;
                 this.currentRowIsReadOnly = true;
                 this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                                             
@@ -2498,8 +2498,8 @@ class SourceResultsController extends SourceInspectionController {
                 this.sourceinspectiondomain.addSiData(this.data);
                 $log.info("Received SI Record data:", data);
  //               this.isSaveHide = (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F") ? true : false;
-                this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.sourceinspectiondomain.isSiClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F"));
-                if (this.sourceinspectiondomain.isSiClosed() && (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F")) {
+                this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F"));
+                if (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F")) {
                     $log.info('You do not have the security authorization to edit closed inspections.');
 //                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
 //                    angular.element('#warnAndGoToList').modal('show');
