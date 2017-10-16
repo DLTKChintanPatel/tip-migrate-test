@@ -898,7 +898,7 @@ public class SupplierMasterService {
             qicRanksDAO.updateSrQICRanksRecord(srQicRanksUpdate);
             srQicListResponse.add(srQicRanksUpdate);
         }
-        response.setSrQicRanksList(srQicListResponse);
+        response.setSrQICRanksList(srQicListResponse);
        return response;
     }
 
