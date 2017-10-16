@@ -12,8 +12,7 @@
 
 <h4 class="page-title">
     <span class="page-title"><i class="glyphicon glyphicon-remove-circle"></i></span>
-    {{vm.vari[0].NCNUMBER}}
-    <span id="headerNCNumber" class="blue-text"></span>
+    {{vm.vari[0].NCNUMBER}} : <span id="headerNcNumberHead" class="blue-text"></span>
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
         <p>{{vm.vari[0].REVISION}} <span id="headerRevision" class="blue-text"></span></p>
@@ -23,7 +22,9 @@
         <p>{{vm.vari[0].ASSIGNED_TO}} <span id="headerAssignedTo" class="blue-text"></span></p>
         <p>{{vm.vari[0].BUSINESS_UNIT}} <span id="headerBusinessUnit" class="blue-text"></span></p>
         <p>{{vm.vari[0].GENERATED_FROM}} <span id="headerGeneratedFrom" class="blue-text"></span></p>
+        <p>{{vm.vari[0].SEQUENCE_NUMBER}} <span id="seqNumber" class="blue-text"></span></p>
         <p>{{vm.vari[0].NCNUMBER}} <span id="headerNcNumber" class="blue-text"></span></p>
+        <p>{{vm.vari[0].MODULE_CODE}} <span id="module" class="blue-text"></span></p>
     </div>
 </h4>
 <div class="Header-drawable-wrapper">

@@ -27,6 +27,9 @@ class NonconformanceController extends ComponentController{
         $("#headerBusinessUnit").text(ncRecord.businessUnit);
         $("#headerGeneratedFrom").text(ncRecord.modLinkFrom? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
         $("#headerNcNumber").text(ncRecord.ncnumber);
+        $("#seqNumber").text(ncRecord.modLinkSn)
+        $("#module").text(ncRecord.modLinkFrom)
+        $("#headerNcNumberHead").text(ncRecord.ncnumber);
     }
 
     getPaddedSn(ncsn) {
@@ -144,7 +147,7 @@ class NonconformanceController extends ComponentController{
         let params = {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId,
-            lockSN: ncsn,
+            ncsn: ncsn,
             moduleCode: "NC"
         }
         this.dataService.unlockNc(params, cleanup);

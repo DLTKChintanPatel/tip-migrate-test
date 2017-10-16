@@ -14,10 +14,10 @@ class NcTaskPlanController extends NonconformanceController {
         this.ncTaskCodesGridContainer = 'ncTaskCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
-        this.gridCanEdit = true;
         this.canCompleteReopen = true;
         this.userData = this.dataService.getUser().getUserData();
         this.recordIsViewOnly = $stateParams.recordIsViewOnly != null ? $stateParams.recordIsViewOnly: true;//fromState Params
+        this.gridCanEdit = this.recordIsViewOnly;
         this.isRowUpdated = false
         this.currentRowIsReadOnly = false;
         this.selectTask = false;
@@ -728,7 +728,7 @@ class NcTaskPlanController extends NonconformanceController {
         }
         if(cleanup){
             $log.info('cleanup');
-            // super.saveAndCleanup(request, cleanup);
+            super.saveAndCleanup(request, cleanup);
         }else{
             return this.ncTaskPlanService.saveNcTaskPlans(request, hideLoadPanel)
                 .then(data => {
