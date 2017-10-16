@@ -216,13 +216,17 @@ public class AuditService {
         return response;
     }
     
-    public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit){
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+    public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit) {
+        
         AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
         try {
-            List<AmType> auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
             List<AmTypeDTO> amTypesResp = new ArrayList<>();
+            List<AmType> auditTypes = new ArrayList<>();
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+            if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+            }
             for (AmType amType : auditTypes) {
                 AmTypeDTO amTypeDto = new AmTypeDTO();
                 BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
