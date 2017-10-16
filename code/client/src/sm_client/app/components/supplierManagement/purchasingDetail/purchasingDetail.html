@@ -53,8 +53,8 @@
         </div>
         <div class="col-sm-3">
             <div class="col-sm-12" style="margin: 0; padding: 0px">
-                <button class="btn" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" ng-disabled="!vm.pdService.canDelete" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             </div>
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-12">

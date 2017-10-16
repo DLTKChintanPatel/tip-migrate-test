@@ -20,9 +20,9 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.loadStatusCodeList();
 
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();   
-        // if(this.suppliermasterSelectedRow){
+        if(this.suppliermasterSelectedRow){
             this.loadSupplierStatus();            
-        // } 
+        } 
         let self = this;
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
@@ -140,20 +140,13 @@ class SmStatusUpdateController extends SupplierMasterController {
     loadSupplierStatus() {
         this.smSupplierStatusGridData = [];
         let request = {
-            // loginId : this.userData.loginId,
-            // supplierNumber : this.suppliermasterSelectedRow.supplier,
-            // siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
-            // businessUnit : this.userData.businessUnit,
-            // masterBusinessUnit : this.userData.masterBusinessUnit,
-            // manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
-            // defaultBusinessUnitSiteCode : this.userData.defaultSiteCode
-            "loginId" : "njp",
-            "supplierNumber" : "5037",
-            "businessUnit" : "ORA",
-            "masterBusinessUnit" : "MBU",
-            "siteCode" : "3M MAIN",
-            "manageSupplierBySiteCode" : true,
-            "defaultBusinessUnitSiteCode" : "N/A"
+            loginId : this.userData.loginId,
+            supplierNumber : this.suppliermasterSelectedRow.supplier,
+            siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
+            businessUnit : this.userData.businessUnit,
+            masterBusinessUnit : this.userData.masterBusinessUnit,
+            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
+            defaultBusinessUnitSiteCode : this.userData.defaultSiteCode
         }
         this.smStatusUpdateService.loadSupplierStatus(request)
             .then(data => {
@@ -188,7 +181,7 @@ class SmStatusUpdateController extends SupplierMasterController {
             masterBusinessUnit: this.userData.masterBusinessUnit,
             supplierNumber: this.suppliermasterSelectedRow.supplier, 
             siteCode: this.suppliermasterSelectedRow.siteCode, 
-            manageSupplierBySiteCode: this.userData.businessUnitObj.activateSupplierBySiteCode, 
+            manageSupplierBySiteCode: this.userData.businessUnitObj.activateSupplierBySiteCode === 'T'? true:false, 
             defaultBusinessUnitSiteCode: this.userData.businessUnitObj.defaultSiteCode,
             supplierStatus: rowData
         }

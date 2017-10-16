@@ -15,7 +15,7 @@ class smStatusUpdateService {
     }
     
     saveSupplierStatus(request, hideLoadPanel){
-        return this.dataService.updateSupplierStatus(request, hideLoadPanel).then(result => result.data);
+        return this.dataService.saveSupplierStatus(request, hideLoadPanel).then(result => result.data);
     } 
 
     getSupplierStatusGridColumns(lang){

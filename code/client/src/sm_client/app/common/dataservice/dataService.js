@@ -1391,7 +1391,7 @@ class DataService {
         return this.doPut('supplierMaster/supplierStatus/list', request);
     }
 
-    updateSupplierStatus(request, hideLoadPanel){
+    saveSupplierStatus(request, hideLoadPanel){
         return this.doPut('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
@@ -1547,10 +1547,6 @@ class DataService {
 
     deletePartStatus(params){
         return this.doPut('sm/deletePartStatus', params);
-    }
-
-    getQualitativeAnanlysisData(params){
-        return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
     saveQualitativeAnanlysisData(params){
