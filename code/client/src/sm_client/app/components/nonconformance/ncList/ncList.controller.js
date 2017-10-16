@@ -15,10 +15,10 @@ class NcListController extends NonconformanceController {
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGridConfig = this.listGetGridConfig();
         this.ncListgridCanEdit = this.gridCanEdit;
-        
+        this.userData = dataService.getUser().getUserData();
 
         this.loadNcListGrid();
-        $('#ncDisposition').show();
+        // $('#ncDisposition').show();
     
 }
     
@@ -51,6 +51,7 @@ class NcListController extends NonconformanceController {
                     defer.then(data => {
                         if (!data.message) {
                             this.domain.setNcData(data);
+                            super.setHeaderInfo(data.ncRecord);
                             let rowData = data
                             // super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
 
@@ -61,6 +62,9 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
+            if(e.currentDeselectedRowKeys.length > 0){
+                super.unlockNc(e.currentDeselectedRowKeys[0].ncsn);
+            }
             this.domain.clear();
         }
         gridConfig['onRowClick'] = (e) => {
@@ -175,7 +179,7 @@ class NcListController extends NonconformanceController {
         }
         let params = {ncDTO: rowData, fromState: this.fromState};
         $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData);
+        super.setHeaderInfo(rowData.ncRecord);
         this.navigateToIdentification(params);
     }
 }

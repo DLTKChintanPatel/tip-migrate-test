@@ -4,7 +4,9 @@
         <div class="row">
             <div class="col-sm-12 col-md-12">
                 <tipgrid gridcontainer="vm.smQAContainer" gridconfig="vm.smQAGridConfig" results="vm.smQAGridData" gridcanedit="vm.gridCanEdit"></tipgrid>                
-                <label>{{ vm.vari[0].TOTAL_SCORE }}</label><input type="text" ng-model="vm.totalScore">
+                <div style="float:right" class="equal-margin">
+                    <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}">{{vm.vari[0].TOTAL_SCORE}}</label><input type="text" class="form-control" ng-model="vm.totalScore" ng-readonly="true">
+                </div>
             </div>
         </div>
         <!-- <div>

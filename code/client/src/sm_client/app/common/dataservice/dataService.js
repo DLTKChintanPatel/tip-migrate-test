@@ -1553,6 +1553,10 @@ class DataService {
         return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
+    saveQualitativeAnanlysisData(params){
+        return this.doPut('sm/updateSrQICRanks', params);
+    }
+
     getLetterSetupList(params){
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }

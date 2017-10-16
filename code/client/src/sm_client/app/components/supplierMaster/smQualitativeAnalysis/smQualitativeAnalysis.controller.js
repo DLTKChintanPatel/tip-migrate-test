@@ -97,6 +97,10 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 e.component.selectRowsByIndexes(0);  
             }      
         }
+        // gridConfig['onCellClick'] = (e) =>{
+        //     $log.info('onCellClick ', e);
+        //     e.component.selectRows(e.key, false);
+        // }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, true);
@@ -114,24 +118,12 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         gridConfig['onRowUpdating'] = (e) =>{
             $log.info('onRowUpdating', e);
             e.cancel = true;
-            if(e.newData.rank >= 0 && e.newData.rank <= 100){
+            if(e.newData.rank != null && e.newData.rank >= 0 && e.newData.rank <= 100){
                 e.cancel = false;
                 e.key.rank = e.newData.rank;
                 e.key.score = (e.key.qicWeight/100)*e.key.rank;
                 this.calculateTotalScore();
-                // this.ncTaskPlanService.validateAssignToDataForNc(params).then(data =>{
-                //     if(data.message){
-                //         if(data.message.includes("Invalid")){
-                            
-                //             this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                //             angular.element('#warningMess').modal('show'); 
-                //         }
-                //     }else{
-                //         e.cancel = false;
-                //         e.key.assignTo = e.newData.assignTo;
-                //     }
-                    
-                // })
+                this.saveData();
             }
             else{
                 this.warningMessage = this.vari[0].ENTER_RANK_IN_RANGE;
@@ -144,6 +136,28 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
 
         return gridConfig;
         
+    }
+
+    saveData(){
+        let params = {
+            srQicRanksList: this.smQAGridData,
+            businessUnit: this.userData.businessUnit,
+            srCategory: "DEFAULT",
+            supplierNumber: "1007",
+            siteCode: "DHAIVAT"
+        }
+
+        this.smQAService.saveSmQICRanks(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                let result = this.calculateIndividualScore(data)
+                this.smQAGridData = result.srQICRanksList
+                this.calculateTotalScore();
+            }
+        })
     }
 
     calculateTotalScore(){

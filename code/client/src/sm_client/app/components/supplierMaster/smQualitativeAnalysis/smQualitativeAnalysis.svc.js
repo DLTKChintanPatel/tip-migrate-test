@@ -18,6 +18,10 @@ class smQAService {
         return this.dataService.getQualitativeAnanlysisData(request).then(result => result.data);
     }
 
+    saveSmQICRanks(request){
+        return this.dataService.saveQualitativeAnanlysisData(request).then(result => result.data);
+    }
+
     getListGridColumns(lang){
         let columns = [
             {            

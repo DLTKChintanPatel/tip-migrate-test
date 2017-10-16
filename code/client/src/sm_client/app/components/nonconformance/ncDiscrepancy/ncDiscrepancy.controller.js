@@ -31,11 +31,22 @@ class ncDiscrepancyController extends NonconformanceController {
         this.taskPlanHide = false;
         this.isProcessVisible = true;
         this.ncType = this.ncIdentificationData.ncTypeObject;
-        // if(this.ncRecord.ncLotControlled == 'T'){
-        //     this
-        // }
-        this.activate();
+
+        if(this.ncRecord && this.ncRecord.ncsn){
+            this.activate();
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+            angular.element('#warningMess').modal('show');
+        }
     }
+
+    clickOkWarnModal(){
+        if(this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST){
+            this.$state.go('app.nonconformance.ncidentification');
+        }
+    }
+
     
     activate() {
         super.activate();

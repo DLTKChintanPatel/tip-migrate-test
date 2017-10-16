@@ -728,7 +728,7 @@ class NcTaskPlanController extends NonconformanceController {
         }
         if(cleanup){
             $log.info('cleanup');
-            // super.saveAndCleanup(request, cleanup);
+            super.saveAndCleanup(request, cleanup);
         }else{
             return this.ncTaskPlanService.saveNcTaskPlans(request, hideLoadPanel)
                 .then(data => {
