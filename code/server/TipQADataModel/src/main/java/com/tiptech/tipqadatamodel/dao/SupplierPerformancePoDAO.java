@@ -50,7 +50,7 @@ public class SupplierPerformancePoDAO {
         StringBuilder sqlCommon = new StringBuilder(2048);
         StringBuilder sqlChildSupplier = new StringBuilder(2048);
         
-        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contains("%"));
+        Boolean bySupplier = (!StringHelper.isNullorEmpty(request.getSupplier()) && !request.getSupplier().contentEquals("%"));
         Boolean calcByCommodity = false;
         String theOtherFields = "";
         String joinIMForCommodity = "";
@@ -136,12 +136,18 @@ public class SupplierPerformancePoDAO {
         if (bySupplier) {
             sql.append(" AND (P.SUPPLIER = :SUPPLIER) ");
         }  /* else No filter for suppliers */
+        else {
+            sql.append("AND (P.SUPPLIER IS NOT NULL) ");
+        }
 
-        sqlChildSupplier.append(" AND (P.SUPPLIER in (select V_NUMBER from G_VENDOR where ");
+        sqlChildSupplier.append(" AND (P.SUPPLIER in (select V_NUMBER from G_VENDOR CV where ");
         if (bySupplier) {
-            sqlChildSupplier.append(" (PARENT_V_NUMBER = :SUPPLIER) AND ");
-        }  /*else No filter for suppliers */
-        sqlChildSupplier.append(" (V.BUSINESS_UNIT = P.BUSINESS_UNIT))) ");
+            sqlChildSupplier.append(" (CV.PARENT_V_NUMBER = :SUPPLIER) ");
+        }
+        else {  /* else No filter for suppliers */
+            sqlChildSupplier.append(" (CV.PARENT_V_NUMBER IS NOT NULL) ");
+        }
+        sqlChildSupplier.append(" AND (CV.BUSINESS_UNIT = P.BUSINESS_UNIT))) ");
         
         sql.append(sqlChildSupplier);
         
