@@ -32,6 +32,20 @@ class NonconformanceController extends ComponentController{
         $("#headerNcNumberHead").text(ncRecord.ncnumber);
     }
 
+    emptyHeaderInfo() { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        $("#headerRevision").text("");
+        $("#headerStatus").text("");
+        $("#headerRevisedBy").text("");
+        $("#headerDateRevised").text("");
+        $("#headerAssignedTo").text("");
+        $("#headerBusinessUnit").text("");
+        $("#headerGeneratedFrom").text("");
+        $("#headerNcNumber").text("");
+        $("#seqNumber").text("")
+        $("#module").text("")
+        $("#headerNcNumberHead").text("");
+    }
+
     getPaddedSn(ncsn) {
         if(ncsn != null){
             let padding = "00000000";

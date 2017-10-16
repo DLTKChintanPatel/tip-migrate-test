@@ -163,6 +163,12 @@ class NcListController extends NonconformanceController {
         let selectedRows = dataGrid.getSelectedRowsData(0);
         
         if(selectedRows.length > 0){
+            if(this.domain.getNcData().ncRecord.ncsn){
+                super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+            }
+            if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F'){
+                $('#ncDisposition').hide();
+            }
             let ncType = selectedRows[0];
             this.domain.clear();
             this.domain.setNcType(ncType);
@@ -172,7 +178,7 @@ class NcListController extends NonconformanceController {
     }
 
     navigateToIdentificationTab(rowData) {
-        if(this.domain.getNcData().ncPwadminObject.allowViewWdPriorToWcl == 'F'){
+        if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F'){
             $('#ncDisposition').hide();
         }
         let params = {ncDTO: rowData, fromState: this.fromState};

@@ -1591,6 +1591,14 @@ class DataService {
     getCommCodeList(params){
         return this.doPut('sm/getCommCodeList', params);
     }
+
+    getQualitativeAnanlysisData(params){
+        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    }
+
+    saveQualitativeAnanlysisData(params){
+        return this.doPut('sm/updateSrQICRanks', params);
+    }
     
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

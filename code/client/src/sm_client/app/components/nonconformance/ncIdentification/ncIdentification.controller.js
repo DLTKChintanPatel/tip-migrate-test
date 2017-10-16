@@ -30,6 +30,7 @@ class NcIdentificationController extends NonconformanceController {
             this.isTraceByNone = true;
             this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
+            super.emptyHeaderInfo();
         }
         this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
@@ -378,10 +379,11 @@ class NcIdentificationController extends NonconformanceController {
     popUpTracebilityModal(){
         this.isTraceBySerial = false;
         this.isTraceByLotDateHeat = false;
-        if(this.ncType.propmtForTraceability == 'T'){
+        if(this.ncType.promptForTraceability == 'T'){
             angular.element('#tracebility').modal('show');
         }
         else{
+            this.setDonaminTracebility();
             this.saveNcDataToDb();
         }
     }
@@ -622,7 +624,7 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["mslLevel"].isVisible = ncType.mslLevelValidate == 'D'? false : true;            
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
             this.lookUpUIElementById["mfgPartNumber"].isVisible = ncType.manPartNumValidate === 'D'?  false: true;
-            if(ncType.lockPoFld == 'T' || ncType.lockPoLineFld == 'T'){
+            if(ncType.lockPoFld == 'T'){
                 this.lookUpUIElementById["releaseNum"].isReadOnly = true 
             }
         }
@@ -1011,6 +1013,13 @@ class NcIdentificationController extends NonconformanceController {
                             this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
                         }
                         this.isSaveDisable = true;
+                        this.ncRecord.ncPn = "";
+                        this.ncRecord.ncPnDesc = "";
+                        this.ncRecord.mfgPartNumber = "";
+                        this.ncRecord.ncCommodity = "";
+                        this.ncRecord.ncPnRev = "";
+                        this.ncRecord.mslLevel = "";
+                        this.ncRecord.ncBuyer = "";
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.isSaveDisable = false;
@@ -1028,7 +1037,7 @@ class NcIdentificationController extends NonconformanceController {
         else{
             this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
             angular.element('#warningMess').modal('show');
-            $("#releaseNum").focus();
+            // $("#ncPo").focus();
         }
     }
 
