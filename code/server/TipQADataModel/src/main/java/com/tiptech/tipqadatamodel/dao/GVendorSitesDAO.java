@@ -55,6 +55,16 @@ public class GVendorSitesDAO {
         return vendorSites;
     }
     
+    public List<GVendorSites> getVendorSitesList(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorSites.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List vendorSites = cr.list();
+        return vendorSites;
+    }
+    
     /**
      *
      * @param smRecord

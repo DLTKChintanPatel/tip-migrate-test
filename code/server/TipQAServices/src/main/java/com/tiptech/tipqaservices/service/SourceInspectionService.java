@@ -286,8 +286,9 @@ public class SourceInspectionService {
         GItemMaster siItem = itemDAO.getItemMaster(request.getPartNumber(),request.getBusinessUnit(),request.getMasterBusinessUnit());
         RiRecord siRecord = riRecordDAO.getSiRecordByRisn(request.getRisn(),request.getBusinessUnit(),request.getSupplier());
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
+        RiPwadmin riPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), RiPwadmin.class);
         
-        if("S".equals(request.getInspStatus())){
+        if("S".equals(request.getInspStatus()) || "C".equals(request.getInspStatus())){
             
             //don't try to lock completed inspection.  
 //            IpRecord ipRecord = inspectionDAO.getIpRecord(
@@ -302,20 +303,20 @@ public class SourceInspectionService {
             boolean recordLockOk = true;
             String errorMessage = "";
 
-//            if (!"C".equals(ipRecord.getInspStatus()) || (ipPwadmin != null && "T".equals(ipPwadmin.getEditClosedInsp()) && "C".equals(ipRecord.getInspStatus()))) {
-//                RecordLockingResponseDTO recordLockingResponseDTO
-//                        = recordLockingService.lockRecord(
-//                                inspectionListingRequestDTO.getIpsn(),
-//                                "IP",
-//                                inspectionListingRequestDTO.getLoginId(),
-//                                inspectionListingRequestDTO.getBusinessUnit());
-//
-//                recordLockOk = recordLockingResponseDTO.isSuccess();
-//                if (!recordLockOk) {
-//                    errorMessage = recordLockingResponseDTO.getMessage();
-//                    inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-//                }
-//            }
+            if (!"C".equals(siRecord.getInspStatus()) || (riPwAdmin != null && "T".equals(riPwAdmin.getEditClosedInsp()) && "C".equals(siRecord.getInspStatus()))) {
+                RecordLockingResponseDTO recordLockingResponseDTO
+                        = recordLockingService.lockRecord(
+                                request.getRisn(),
+                                "RI",
+                                request.getWhoModified(),
+                                request.getBusinessUnit());
+
+                recordLockOk = recordLockingResponseDTO.isSuccess();
+                if (!recordLockOk) {
+                    errorMessage = recordLockingResponseDTO.getMessage();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }
             
             if (errorMessage != "") {
                 response.setMessage(response.getMessage() + ". " + errorMessage);
@@ -366,6 +367,7 @@ public class SourceInspectionService {
         response.setSupplier(request.getSupplier());
         response.setRiRecord(siRecord);
         response.setRiSetup(siConfig);
+        response.setRiPwadmin(riPwAdmin);
         response.setSiPartRecord(siItem);
         return response;
     }
@@ -1498,11 +1500,13 @@ public class SourceInspectionService {
                 riTransact.setRevision(riTransact.getRevision() + 1);
                 transactionDAO.saveSiTransact(riTransact);
                 //added check to see if the MRP Status is N.  If it is, we will write the 
+                
+                //TODO UPDATE WHEN WORK ON NC
                 //SnTrans record when the NC is completed.
-                if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(riTransact.getAction())) {
-                    logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
-                    writeSnTestInspectRecord(siRecord, riTransact);
-                }
+//                if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(riTransact.getAction())) {
+//                    logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
+//                    writeSnTestInspectRecord(siRecord, riTransact);
+//                }
             }
 
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + saveInspectionRowRequestDTO.isIsCompleting());

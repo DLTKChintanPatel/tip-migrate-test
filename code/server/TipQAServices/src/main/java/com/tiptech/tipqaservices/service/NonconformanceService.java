@@ -1854,8 +1854,11 @@ public class NonconformanceService {
         if(!aRequest.isIsNcViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
             if (!lockResponse.isSuccess()) {
+                ncResponse.setRecordAlreadyLocked(true);
                 ncResponse.setMessage(lockResponse.getMessage());
                 ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }else{
+                ncResponse.setRecordAlreadyLocked(false);
             }
         }
 

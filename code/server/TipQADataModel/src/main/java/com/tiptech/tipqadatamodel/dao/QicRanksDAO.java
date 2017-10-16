@@ -85,9 +85,9 @@ public class QicRanksDAO extends BaseDAO{
         return true;
     }
     
-    public Boolean addQicOnCategoryUpdate(String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight){
-        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY) \n"+
-                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory \n" +
+    public Boolean addQicOnCategoryUpdate(String supplierNumber, String srCategory, String qicCode, String businessUnit, long qicWeight, String siteCode){
+        String sql = "INSERT INTO SR_QIC_RANKS (SUPPLIER_NUMBER, QIC_CODE, QIC_WEIGHT, QIC_RANK, BUSINESS_UNIT, SR_CATEGORY, SITE_CODE) \n"+
+                    "values (:supplierNumber, :qicCode, :qicWeight, :qicRank, :businessUnit, :srCategory, :siteCode \n" +
                     ")";
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
@@ -97,6 +97,7 @@ public class QicRanksDAO extends BaseDAO{
         query.setParameter("qicCode", qicCode);
         query.setParameter("qicRank", 100);
         query.setParameter("qicWeight", qicWeight);
+        query.setParameter("siteCode", siteCode);
         query.executeUpdate();
         return true;
     }
