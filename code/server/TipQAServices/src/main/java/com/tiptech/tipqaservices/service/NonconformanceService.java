@@ -1854,8 +1854,11 @@ public class NonconformanceService {
         if(!aRequest.isIsNcViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
             if (!lockResponse.isSuccess()) {
+                ncResponse.setRecordAlreadyLocked(true);
                 ncResponse.setMessage(lockResponse.getMessage());
                 ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }else{
+                ncResponse.setRecordAlreadyLocked(false);
             }
         }
 
@@ -1878,11 +1881,16 @@ public class NonconformanceService {
     
     public NcTypesResponseDTO getNcTypesToCreate(NcBaseDTO request)throws Exception {       
         NcTypesResponseDTO response = new NcTypesResponseDTO();
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList);
-        response.setNcTypeList(ncTypeList);
+        try {
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList);
+            response.setNcTypeList(ncTypeList);
+        } catch (Exception ex) {
+            logger.error("Exception occured while getting NC Types for Creation ", ex);
+            response.setMessage(ex.getMessage());
+        }
         return response;
     }
     
@@ -2978,7 +2986,7 @@ public class NonconformanceService {
         
         emailService.createEmailRecord(nonconformance.getNcnumber(), "NC", nonconformance.getNcWhoResp(), nonconformance.getNcStatus(), 
                                   userInfo.getLoginId(), businessUnit, null, null, 
-                                  null, nonconformance.getNcsn(), 0, null,  null,
+                                  null, nonconformance.getNcsn(), 0, nonconformance.getNcQtyNc(),  null,
                                   null, null,  false,
                                   false,"", "", "");
     }

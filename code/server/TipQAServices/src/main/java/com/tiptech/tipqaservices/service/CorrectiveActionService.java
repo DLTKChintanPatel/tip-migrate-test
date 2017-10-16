@@ -490,7 +490,7 @@ public class CorrectiveActionService {
     
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum(), request.getReleaseNum());
+        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum());
         if(response == null){
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");
@@ -1023,6 +1023,7 @@ public class CorrectiveActionService {
     
     public CaProcessResponseDTO processToNextCaState(CaProcessRequestDTO req) throws Exception{
 //        CaProcessRequestDTO response = new CaProcessRequestDTO();
+        //TODO Badri - Doesnt work when its new - CASN is null
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

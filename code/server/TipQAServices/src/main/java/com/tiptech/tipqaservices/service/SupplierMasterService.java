@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -91,6 +93,14 @@ import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+/**import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
@@ -124,6 +134,9 @@ public class SupplierMasterService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private QicRanksDAO qicRanksDAO;
     
     @Autowired
     private SupplierRatingService supplierRatingService;
@@ -640,11 +653,13 @@ public class SupplierMasterService {
         businessUnits.add(req.getMasterBusinessUnit());
         
         //Insert record in SR_STAT_CHANGE
-        SrStatChange supplierStatus = req.getSupplierStatus();
+        SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
+        SrStatChange supplierStatus = new SrStatChange();
+        BeanUtils.copyProperties(supplierStatusDto, supplierStatus);
         supplierStatus.setVNumber(req.getSupplierNumber());
         supplierStatus.setCDatetime(dateUtils.getCurrentDBDate());
         supplierStatus.setLoginid(req.getLoginId());
-        supplierStatus.setSiteCode(req.getSiteCode());
+        supplierStatus.setSiteCode(req.isManageSupplierBySiteCode()? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode());
         Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus);
         
         //Update status in G_VENDOR
@@ -656,16 +671,14 @@ public class SupplierMasterService {
         
         //Create outbound record
         if(success){
-            this.updateGHostVendorStatus(supplierStatus, req, vendor, businessUnits);
+            this.updateGHostVendorStatus(supplierStatus, supplierStatusDto, req, vendor, businessUnits);
         }
         
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
-        response.setSupplierStatusList(status);
         return response;
     }
     
-    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
+    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         BeanUtils.copyProperties(supplierStatus, gHostVendorStatus);
         gHostVendorStatus.setVStatus(supplierStatus.getNewStatus());
@@ -673,8 +686,7 @@ public class SupplierMasterService {
         gHostVendorStatus.setHostOrganization(gVendor.getHostOrganization());
         
         //Put status description
-        SrValidStatus statusCode = supplierStatusCodesDao.getSupplierStatusCode(supplierStatus.getSupplierStatus(), businessUnits);
-        gHostVendorStatus.setStatusDesc(statusCode.getStatusDesc());
+        gHostVendorStatus.setStatusDesc(supplierStatusDto.getStatusDescription());
         
         //Set the rating in outbound record
         BaseSupplierRequestDTO params = new BaseSupplierRequestDTO();
@@ -840,6 +852,53 @@ public class SupplierMasterService {
             
         
         return response;
+    }
+   
+    public SrQICRanksResponseDTO getQADataFromDB(SrQICRanksRequestDTO req){
+       SrQICRanksResponseDTO  response = new SrQICRanksResponseDTO();
+       List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+       response.setSrQICRanksList(qicRanksList);
+       return response;
+    }
+    
+    public SrQICRanksSaveResponseDTO updateSrQICRanksRecords(SrQICRanksSaveRequestDTO req){
+      SrQICRanksSaveResponseDTO response = new SrQICRanksSaveResponseDTO();
+        List<SrQicRanks> srQicListResponse = new ArrayList<>();
+        List<SrQicRanks> srQicRanksList = req.getSrQicRanksList();
+        List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList(req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
+        for(SrQicRanks srQicRanks: srQicRanksList){
+            SrQicRanks srQicRanksUpdate = null;
+            SrQicRanks fetchedSrQicRanks = null;
+//            nclineC.setNcsn(req.getNcsn());
+            boolean found = false;
+            for(int i = 0; i < srQicRanksFromDb.size() && !found; i++) {
+                if (srQicRanksFromDb.get(i).getQicCode().equals(srQicRanks.getQicCode())) {
+                    fetchedSrQicRanks = srQicRanksFromDb.get(i);
+                    found = true; 
+                }
+            }
+            
+            boolean canSave = false;
+            SrQicRanks updatesSrQicRanks = new SrQicRanks();
+            BeanUtils.copyProperties(srQicRanks, updatesSrQicRanks,PropertyHelper.getNullPropertyNames(srQicRanks));
+            
+            String[] excludedProperties = {};
+            canSave = PropertyHelper.isModified(fetchedSrQicRanks, updatesSrQicRanks, false, excludedProperties);
+            srQicRanksUpdate = fetchedSrQicRanks;
+            if (!canSave) {
+                srQicListResponse.add(srQicRanksUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+
+            String[] excludedProperties_ = {};
+            BeanUtils.copyProperties(updatesSrQicRanks, srQicRanksUpdate, excludedProperties_);
+            qicRanksDAO.updateSrQICRanksRecord(srQicRanksUpdate);
+            srQicListResponse.add(srQicRanksUpdate);
+        }
+        response.setSrQICRanksList(srQicListResponse);
+       return response;
     }
 
    public Boolean deleteCommodityStatus(SrCommodityStatusSaveRequestDTO req){

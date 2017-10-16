@@ -57,6 +57,14 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+/*import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
@@ -486,6 +494,32 @@ public class SupplierMasterController {
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT)
+    public @ResponseBody SrQICRanksResponseDTO getQualitativeAnanlysisData(@RequestBody SrQICRanksRequestDTO req){
+        SrQICRanksResponseDTO response = null;
+        try {
+            response = supplierMasterService.getQADataFromDB(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+             response = new SrQICRanksResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/updateSrQICRanks", method = RequestMethod.PUT)
+    public @ResponseBody SrQICRanksSaveResponseDTO updateSrQICRanks(@RequestBody SrQICRanksSaveRequestDTO req){
+        SrQICRanksSaveResponseDTO response = null;
+        try {
+            response = supplierMasterService.updateSrQICRanksRecords(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+             response = new SrQICRanksSaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
     
     @RequestMapping(value = "sm/deleteCommodityStatus", method = RequestMethod.PUT)
