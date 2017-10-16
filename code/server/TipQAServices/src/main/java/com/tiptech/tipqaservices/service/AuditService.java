@@ -219,7 +219,10 @@ public class AuditService {
     public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit){
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AmType> auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+        List<AmType> auditTypes = new ArrayList<>();
+        if(auditTypesToEdit.size() > 0){
+            auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+        }
         List<AmTypeDTO> amTypesResp = new ArrayList<>();
         AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
         for(AmType amType : auditTypes){

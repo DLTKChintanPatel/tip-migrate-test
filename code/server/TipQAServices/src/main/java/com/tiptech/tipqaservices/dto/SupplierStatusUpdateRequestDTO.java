@@ -6,18 +6,18 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SrStatChange;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 
 
 public class SupplierStatusUpdateRequestDTO extends BaseSupplierRequestDTO{
        
-    private SrStatChange supplierStatus;
+    private SupplierStatusDTO supplierStatus;
 
-    public SrStatChange getSupplierStatus() {
+    public SupplierStatusDTO getSupplierStatus() {
         return supplierStatus;
     }
 
-    public void setSupplierStatus(SrStatChange supplierStatus) {
+    public void setSupplierStatus(SupplierStatusDTO supplierStatus) {
         this.supplierStatus = supplierStatus;
     }
 
