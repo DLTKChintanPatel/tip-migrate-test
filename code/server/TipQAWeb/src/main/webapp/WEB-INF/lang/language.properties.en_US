@@ -897,6 +897,7 @@ UNASSIGNED_SERIAL_NUMS = Serial Numbers available.
 NOT_ALLOCATED = not allocated.
 QTY_DO_NOT_MATCH = Sum of letter quantity does not match Nonconformance Quantity
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of quantity must be less than or equal to Nonconformance Quantity
+DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = Defect Qty must be greater than or equal to Line Qty for Letter
 ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code tacebility
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
@@ -1242,7 +1243,8 @@ OWNER = Owner
 
 #smQualitativeAnalysis.html
 ENTER_RANK_IN_RANGE = Please enter Rank in between 0 and 100.
-
+TOTAL_WEIGHT = Total Weight
+ 
 #smAccociatedTiers.html
 TIER = Tier
 PARENT_TYPE = Parent Type
