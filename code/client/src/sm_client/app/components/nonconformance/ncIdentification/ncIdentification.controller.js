@@ -423,6 +423,7 @@ class NcIdentificationController extends NonconformanceController {
     traceByLotOk(){
         if(this.validateTraceByLot()){
             if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
+                angular.element('#traceByLot').modal('hide');
                 this.populateNcSerialMaster(this.traceByLotGridData);
                 this.saveNcDataToDb();
             }
@@ -432,6 +433,7 @@ class NcIdentificationController extends NonconformanceController {
     traceBySerialOk(){
         // validation
         if(this.validateTraceBySerial()){
+            angular.element('#traceBySerial').modal('hide');
             this.processNextFromSerialModel();
         }
     }
@@ -468,7 +470,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     generateSerialNums(){
-        if(!this.endSerialNum){
+        if(this.endSerialNum && this.endSerialNum != 0){
             let serialsList = []
             let serialNum = this.startSerialNum
             do{
@@ -477,7 +479,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 serialsList.push(serialNumObj)
                 serialNum = serialNum + 1
-            }while(serialNum != this.endSerialNum)
+            }while(serialNum <= this.endSerialNum)
                
             this.traceBySerialGridData = serialsList;
             this.numberOfSn = this.traceBySerialGridData.length
