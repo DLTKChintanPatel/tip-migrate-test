@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+        super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
@@ -15,7 +15,14 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         var self = this;
-        this.activate(self);
+        if (this.vari) {
+            this.activate(self);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.activate(self);;
+            });
+        }
         this.params = this.domain.getAuditIdentificationParams();
         
         this.gridCanEdit = this.params.isAuditViewOnly? false : true;

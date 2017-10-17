@@ -6,8 +6,8 @@ import {getToolBarConfig, initGridStateStoring } from '../../grid/grid.controlle
 
 
 class AuditIdentificationController extends AuditProcessController {
-    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
+    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+        super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
 
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);

@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.caClosureService = caClosureService;
         this.lookUp = {};

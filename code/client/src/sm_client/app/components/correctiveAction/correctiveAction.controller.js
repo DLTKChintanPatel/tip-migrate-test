@@ -3,16 +3,21 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class CorrectiveActionController extends ComponentController{
-    constructor(name, dataService, correctiveactiondomain, $state, $stateParams, $q, $scope){
+    constructor(name, dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
         this.domain = correctiveactiondomain;        
         // this.$stateParams = $stateParams;
-        // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;   
-        this.vari = this.dataService.returnLanguage();        
         this.userData = this.dataService.getUser().getUserData();
+        
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }  
+
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });               
     }
     //Set the header information using jQuery. 
