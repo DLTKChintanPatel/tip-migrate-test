@@ -186,6 +186,7 @@ public class Correct  implements java.io.Serializable {
      private String mslLevel;
 
     public Correct() {
+        super();
     }
 
 	
