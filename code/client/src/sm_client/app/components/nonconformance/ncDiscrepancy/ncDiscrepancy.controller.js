@@ -213,7 +213,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
                 bindValue: "defectLocation",
-                ngBlurEventName:"loadDefectCodeBasedOnDefLocation",
+                ngChangeEventName:"loadDefectCodeBasedOnDefLocation",
                 dropdownselection: "ncDefectLocations",
                 drawRedBorder: false
             },   
@@ -256,7 +256,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
                 dropdownselection: "ncProcessCodes",
-                ngBlurEventName: "loadDefectCodeBasedOnProc",
                 bindValue: "processCode",
                 inputBindValue: "processCodeDescription",
                 ngChangeEventName: "updateProcessCodeDescription",
@@ -304,15 +303,16 @@ class ncDiscrepancyController extends NonconformanceController {
     loadDefectCodeBasedOnDefLocation(){
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType){
-            if(ncType.useProcessToDefect == "T"){
+            if(ncType.useDefectLocRel == "T" && this.ncLineItem.defectLocation){
                 let req = {
                     defectLocation: this.ncLineItem.defectLocation,
-                    businessUnit: this.getUserData.businessUnit
+                    businessUnit: this.userData.businessUnit
                 }
                 this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc(req)
                     .then(data =>{
                         if(data.message){
-
+                            this.warningMessage = data.message
+                            angular.element('#warningMess').modal('show');
                         }
                         else{
                             this.ncIdentificationData.ncDefectCodes = data.defectCodeList;
@@ -326,15 +326,16 @@ class ncDiscrepancyController extends NonconformanceController {
     loadDefectCodeBasedOnProc(){
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType){
-            if(ncType.useDefectLocRel == "T"){
+            if(ncType.useProcessToDefect == "T" && this.ncLineItem.processCode){
                 let req = {
                     processCode: this.ncLineItem.processCode,
-                    businessUnit: this.getUserData.businessUnit
+                    businessUnit: this.userData.businessUnit
                 }
                 this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc(req)
                     .then(data =>{
                         if(data.message){
-
+                            this.warningMessage = data.message
+                            angular.element('#warningMess').modal('show');
                         }
                         else{
                             this.ncIdentificationData.ncDefectCodes = data.defectCodeList;
@@ -424,54 +425,71 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateDefectCodeDescription(){
-        if(this.ncDiscrepancyData.ncDefectCodes){
+        if(this.ncDiscrepancyData.ncDefectCodes && this.ncLineItem.defectCode){
             for(let i=0; i < this.ncDiscrepancyData.ncDefectCodes.length; i++){
                 if(this.ncLineItem.defectCode == this.ncDiscrepancyData.ncDefectCodes[i].defectCode){
                     this.ncLineItem.defectCodeDescription = this.ncDiscrepancyData.ncDefectCodes[i].defLongDesc;
                 }
             }
+        }else{
+            this.ncLineItem.defectCodeDescription = ""
         }
     }
 
     updatePreDispCodeDescription(){
-        if(this.ncDiscrepancyData.ncPreDispCodes){
+        if(this.ncDiscrepancyData.ncPreDispCodes && this.ncLineItem.disposition){
             for(let i=0; i < this.ncDiscrepancyData.ncPreDispCodes.length; i++){
                 if(this.ncLineItem.disposition == this.ncDiscrepancyData.ncPreDispCodes[i].disCode){
                     this.ncLineItem.preDispCodeDescription = this.ncDiscrepancyData.ncPreDispCodes[i].disLongDesc;
                 }
             }
         }
+        else{
+            this.ncLineItem.preDispCodeDescription = ""
+        }
     }
 
     updateCauseCodeDescription(){
-        if(this.ncDiscrepancyData.ncCauseCodes){
+        if(this.ncDiscrepancyData.ncCauseCodes && this.ncLineItem.causeCode){
             for(let i=0; i < this.ncDiscrepancyData.ncCauseCodes.length; i++){
                 if(this.ncLineItem.causeCode == this.ncDiscrepancyData.ncCauseCodes[i].causeCode){
                     this.ncLineItem.causeCodeDescription = this.ncDiscrepancyData.ncCauseCodes[i].causeLongDesc;
                 }
             }
         }
+        else{
+            this.ncLineItem.causeCodeDescription = ""
+        }
     }
 
     updateProcessCodeDescription(){
-        if(this.ncDiscrepancyData.processCodes){
+        if(this.ncDiscrepancyData.processCodes && this.ncLineItem.processCode){
             for(let i=0; i < this.ncDiscrepancyData.processCodes.length; i++){
                 if(this.ncLineItem.processCode == this.ncDiscrepancyData.processCodes[i].processCode){
                     this.ncLineItem.processCodeDescription = this.ncDiscrepancyData.processCodes[i].processDesc;
                 }
             }
         }
+        else{
+            this.ncLineItem.processCodeDescription =""
+        }
+
+        this.loadDefectCodeBasedOnProc();
+
     }
 
 
     
 
     updateDefectCodeList(){
+        let defectCodes = []
         if(this.ncDiscrepancyData.ncDefectCodes){
             for(let i=0; i < this.ncDiscrepancyData.ncDefectCodes.length; i++){
-                this.ncLineItem.ncDefectCodes.push(this.ncDiscrepancyData.ncDefectCodes[i].defectCode);
+                defectCodes.push(this.ncDiscrepancyData.ncDefectCodes[i].defectCode);
             }
         }
+        this.ncLineItem.ncDefectCodes = defectCodes;
+        this.updateDefectCodeDescription();
     }
 
     enableDisableTaskPlanButton(){
@@ -1093,6 +1111,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
                 this.ncLineItem.isTextRevised = 'T'
             }
+            // let ncPwdAdmin = this.ncIdentificationData.ncPwadminObject
+            // if(ncPwdAdmin.forCcPre)
             this.getAllocatedBasedOnLetter(); 
             this.ncDiscrepancyData.nclines.push(this.ncLineItem);
             this.scope.letterHighest = this.ncLineItem.ncLetter;
@@ -1195,6 +1215,11 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
+        this.updateDefectCodeDescription();
+        this.updatePreDispCodeDescription();
+        this.loadDefectCodeBasedOnDefLocation();
+        this.updateCauseCodeDescription();
+        this.updateProcessCodeDescription();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.loadMemoTextForLetter();
         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);

@@ -22,7 +22,7 @@ class smQAService {
         return this.dataService.saveQualitativeAnanlysisData(request).then(result => result.data);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, viewonly){
         let columns = [
             {            
                 alignment: 'center',
@@ -43,7 +43,7 @@ class smQAService {
                 dataField: 'rank',
                 caption: lang.QIC_RANK,
                 dataType: 'number',
-                
+                allowEditing: !viewonly
             },
             {
                 alignment: 'center',

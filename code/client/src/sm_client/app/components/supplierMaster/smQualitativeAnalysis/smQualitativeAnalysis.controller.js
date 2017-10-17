@@ -17,8 +17,15 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smPwadmin = this.domain.getSmPwadmin();
         this.suppliermasterSelectedRow = this.domain.getSmRecord();    
         this.gridCanEdit = true;
+        this.screenViewOnly = true;
         this.totalScore = 0; 
         this.smQAGridData=[];
+        if(!this.userData.menuAccessMap.SRtsCurrentRatings7){
+            this.$state.go('error', { data:"User do not have access to the screen: Qualitative Analysis" }); 
+        }
+        else if(this.userData.menuAccessMap.SRtsCurrentRatings7.accessType == 'V'){
+            this.screenViewOnly = true
+        }
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
@@ -64,13 +71,14 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 let result = this.calculateIndividualScore(data)
                 this.smQAGridData = result.srQICRanksList
                 this.calculateTotalScore();
+                this.calculateTotalWeight();
             }
         })
     }
 
     getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], this.screenViewOnly);
         gridConfig['editing'] =  {
             mode: 'cell'
         }
@@ -164,6 +172,17 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         }
         return data;
     }    
+
+    calculateTotalWeight(){
+        let totalWeight = 0
+        if(this.smQAGridData){
+            for(let i=0;i<this.smQAGridData.length;i++){
+                // this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
+                totalWeight = totalWeight + this.smQAGridData[i].qicWeight;
+            }
+        }
+        this.totalWeight = totalWeight;
+    }
 }
 
 export default SmQualitativeAnalysisController;
