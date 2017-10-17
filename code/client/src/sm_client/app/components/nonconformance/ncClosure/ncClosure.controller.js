@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 
 class ncClosureController extends NonconformanceController {
-    constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
-        super('ncClosure', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
+    constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('ncClosure', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'ncClosure'
         this.ncClosureService = ncClosureService;
         this.lookUp = {};

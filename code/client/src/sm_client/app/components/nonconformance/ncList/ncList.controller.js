@@ -2,51 +2,60 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
-    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
-        super('ncList', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
-        
-        this.location =  $location;
+    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('ncList', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+
+        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
-        this.ncListGridConfig = this.listGetGridConfig();
+        
+        let self = this;
+        if (this.vari) {
+            this.ncListGridConfig = this.listGetGridConfig();
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.ncListGridConfig = self.listGetGridConfig();                
+            });
+        }
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
 
         this.loadNcListGrid();
         // $('#ncDisposition').show();
-    
-}
-    
-  listGetGridConfig(){
+
+    }
+
+    listGetGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncListService.getListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] =  {
+        gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['paging'] = { 
-            pageSize: 10 
+        gridConfig['paging'] = {
+            pageSize: 10
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.ncListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.ncRowData = e.component.getSelectedRowsData(0)[0];
-                if(this.ncRowData){
+                if (this.ncRowData) {
                     let defer = this.getNc(this.ncRowData);
                     defer.then(data => {
                         if (!data.message) {
@@ -58,11 +67,11 @@ class NcListController extends NonconformanceController {
                         }
                     });
                 }
-            }            
+            }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);  
-            if(e.currentDeselectedRowKeys.length > 0){
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.currentDeselectedRowKeys.length > 0) {
                 super.unlockNc(e.currentDeselectedRowKeys[0].ncsn);
             }
             this.domain.clear();
@@ -72,10 +81,10 @@ class NcListController extends NonconformanceController {
             let defer = this.getNc(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {                    
-                    this.$state.go('error', { data: data.message }); 
-                }else{
-                    if(data){
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    if (data) {
                         this.domain.setNcType({});
                         this.domain.setNcData(data);
                         this.navigateToIdentificationTab(data);
@@ -84,36 +93,36 @@ class NcListController extends NonconformanceController {
             });
         }
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);            
+            $log.info('onRowRemoving', e);
         }
         gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);            
+            $log.info('onInitNewRow', e);
         }
-        return gridConfig;   
+        return gridConfig;
     }
 
-     getNcTypeListGridConfigs() {
+    getNcTypeListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncListService.getNcTypeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] =  {
+        gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.ncTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 // this.caType = e.component.getSelectedRowsData(0)[0];
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
-            }         
+            }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -126,8 +135,8 @@ class NcListController extends NonconformanceController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
+                    this.$state.go('error', { data: data.message });
+                } else {
                     this.ncListGridData = data.ncList;
                     this.ncPwAdmin = data.ncPwadmin;
                     this.domain.setNcList(this.ncListGridData);
@@ -136,37 +145,37 @@ class NcListController extends NonconformanceController {
             });
     }
 
-    getNc(rowData){
-        return this.ncListService.getNcData(rowData); 
+    getNc(rowData) {
+        return this.ncListService.getNcData(rowData);
     }
 
-    createNc(){
-            //Clear domain data
-            this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-            this.ncListService.getNcTypeList()
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
-                    }else{
-                        this.ncTypeListGridData = data.ncTypeList;
-                        angular.element('#NcTypeSelect').modal('show');
-                    }
-                    
-                });
+    createNc() {
+        //Clear domain data
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+        this.ncListService.getNcTypeList()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    angular.element('#NcTypeSelect').modal('show');
+                }
+
+            });
     };
 
-    
+
     ncTypeSelectOkClick() {
         $log.info('Submit NC type');
         let dataGrid = getGridInstance(this.ncTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
-        
-        if(selectedRows.length > 0){
-            if(this.domain.getNcData().ncRecord.ncsn){
+
+        if (selectedRows.length > 0) {
+            if (this.domain.getNcData().ncRecord.ncsn) {
                 super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
             }
-            if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F'){
+            if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
                 $('#ncDisposition').hide();
             }
             let ncType = selectedRows[0];
@@ -178,10 +187,10 @@ class NcListController extends NonconformanceController {
     }
 
     navigateToIdentificationTab(rowData) {
-        if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F'){
+        if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
             $('#ncDisposition').hide();
         }
-        let params = {ncDTO: rowData, fromState: this.fromState};
+        let params = { ncDTO: rowData, fromState: this.fromState };
         $log.info('navigateToCaIdentification', params);
         super.setHeaderInfo(rowData.ncRecord);
         this.navigateToIdentification(params);

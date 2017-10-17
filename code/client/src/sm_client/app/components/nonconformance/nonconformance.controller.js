@@ -3,13 +3,16 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class NonconformanceController extends ComponentController{
-    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope){
+    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
         this.domain = nonconformancedomain;        
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;   
-        this.vari = this.dataService.returnLanguage();        
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }     
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();

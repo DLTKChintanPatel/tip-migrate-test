@@ -25,10 +25,19 @@ class AuditIdentificationController extends AuditProcessController {
         if(this.domain.getAuditIdentificationParams().auditTypeCode){
             this.loadUILayout(this.domain.getAuditIdentificationParams().auditTypeCode);
         }
-        this.activate();
+        let self = this;
+        if (this.vari) {
+            this.activate(self);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.activate(self);;
+            });
+        }
+
     }
 
-    activate() {
+    activate(self) {
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
@@ -41,10 +50,10 @@ class AuditIdentificationController extends AuditProcessController {
                 this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
             }
         }
-        this.setProcessCodeListGridAndData();
-        this.setCommodityCodeListGridAndData();
-        this.setPartGroupListGridAndData();
-        this.setPartNumberListGridAndData();
+        this.setProcessCodeListGridAndData(self.vari);
+        this.setCommodityCodeListGridAndData(self.vari);
+        this.setPartGroupListGridAndData(self.vari);
+        this.setPartNumberListGridAndData(self.vari);
     }
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
@@ -582,38 +591,38 @@ class AuditIdentificationController extends AuditProcessController {
         this.loadUILayout(data.amRecord.auditType)
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
     }
-    setProcessCodeListGridAndData() {
+    setProcessCodeListGridAndData(vari) {
         this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
-        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(this.vari[0]);
+        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0]);
         this.gridConfigForProcessCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);                                                    
         this.gridConfigForProcessCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.gridConfigList, this.vari[0]);
     }
 
-    setCommodityCodeListGridAndData() {
+    setCommodityCodeListGridAndData(vari) {
         this.gridContainerForCommodityCodeList = this.enums.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
         this.commodityCodeListGenericName = this.enums.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
         this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig();
-        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(this.vari[0]);
+        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(vari[0]);
         this.gridConfigForCommodityCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName);                                                    
         this.gridConfigForCommodityCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.gridConfigList, this.vari[0]);
     }
 
-    setPartGroupListGridAndData() {
+    setPartGroupListGridAndData(vari) {
         this.gridContainerForPartGroupList = this.enums.AUDIT_PART_GROUP_GRID_CONTAINER;
         this.partGroupListGenericName = this.enums.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
         this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig();
-        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(this.vari[0]);
+        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(vari[0]);
         this.gridConfigForPartGroupList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartGroupList, this.partGroupListGenericName);                                                    
         this.gridConfigForPartGroupList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.gridConfigList, this.vari[0]);
     }
 
-    setPartNumberListGridAndData() {
+    setPartNumberListGridAndData(vari) {
         this.gridContainerForPartNumberList = this.enums.AUDIT_PART_NUMBER_GRID_CONTAINER;
         this.partNumberListGenericName = this.enums.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
         this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig();
-        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(this.vari[0]);
+        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(vari[0]);
         this.gridConfigForPartNumberList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartNumberList, this.partNumberListGenericName);                                                    
         this.gridConfigForPartNumberList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.gridConfigList, this.vari[0]);
     }

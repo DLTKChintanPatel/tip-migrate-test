@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SourceIdentificationController extends SourceInspectionController {
-    constructor(sourceIdentificationService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location) {
-        super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(sourceIdentificationService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -30,8 +30,7 @@ class SourceIdentificationController extends SourceInspectionController {
 
     assingViewDataSources(criticalView, quantityView) {
         this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(quantityView);
-        
+        this.assignUILayoutDataSources(quantityView);  
     }
 
     initUISortingOptions() {
