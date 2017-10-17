@@ -51,8 +51,7 @@ class AppController extends ComponentController {
         this.vari=[{}];
         this.languageArray = [];
         this.languageCodeArray =[];
-        //TODO This needs to be set from a system setting
-        this.companyName = "MK Aerospace";
+        this.companyName = this.dataService.getCompanyDisplayName();
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
         this.vari[0].ORDER_QTY = "LOADING...";
