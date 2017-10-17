@@ -7,14 +7,13 @@ import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controll
 import ComponentController from '../../components.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
-        this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
         
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
@@ -37,9 +36,15 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
 
         this.checkPrerequisites();
-        this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
-
-        //this.loadSMAssociatedDocumentsGrid();
+        if (this.vari) {
+            this.smAssociatedDocumentsGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smAssociatedDocumentsGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
             
         this.smDomainData.smLine =  this.smAssociatedDocumentsGridData;
 }

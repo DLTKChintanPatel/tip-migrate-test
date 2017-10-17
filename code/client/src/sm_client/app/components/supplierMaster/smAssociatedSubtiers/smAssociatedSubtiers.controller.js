@@ -7,15 +7,14 @@ import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controll
 import ComponentController from '../../components.controller';
 
 class SmAssociatedSubtiersController extends SupplierMasterController {
-    constructor(smAssociatedSubtiersService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smAssociatedSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smAssociatedSubtiersService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smAssociatedSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.smAssociatedSubtiersService = smAssociatedSubtiersService;
         this.smAssociatedSubtiersGridContainer = 'smAssociatedSubtiersGridContainer';
-        this.smAssociatedSubtiersGridConfig = this.getListGridConfig();
-        
+
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
@@ -37,14 +36,22 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
 
 
         this.checkPrerequisites();
-        this.smAssociatedSubtiersGridConfig = this.getListGridConfig();
+        if (this.vari) {
+            this.smAssociatedSubtiersGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smAssociatedSubtiersGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
 
         this.loadSMAssociatedSubtiersGrid();
             
         this.smDomainData.smLine =  this.smAssociatedSubtiersGridData;
 }
     
-  getListGridConfig(){
+  getListGridConfig(vari){
     let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smAssociatedSubtiersService.getListGridColumns(this.vari[0]);

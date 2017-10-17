@@ -5,15 +5,23 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class SmQualitativeAnalysisController extends SupplierMasterController {
-    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
         this.location =  $location;
         this.userData = this.dataService.getUser().getUserData();   
         this.smQAService = smQAService;
         this.smQAContainer = 'smQAContainer';
-        this.smQAGridConfig = this.getListGridConfig();
+        if (this.vari) {
+            this.smQAGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smQAGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
         this.smPwadmin = this.domain.getSmPwadmin();
         this.suppliermasterSelectedRow = this.domain.getSmRecord();    
         this.gridCanEdit = true;
@@ -57,10 +65,10 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.siteCode = this.userData.businessUnitObj.defaultSiteCode
         }
         let params = {
-            supplierNumber : this.suppliermasterSelectedRow.supplier,
+            supplierNumber : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.supplier : null,
             siteCode : this.siteCode,            
             businessUnit : this.userData.businessUnit,
-            srCategory : this.suppliermasterSelectedRow.srCategory
+            srCategory : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.srCategory : null
         }
         this.smQAService.getQualitativeAnanlysisData(params).then(data => {
             $log.info('getQualitativeAnanlysisData', data);

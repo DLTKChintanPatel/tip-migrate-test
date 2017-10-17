@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SmSubtiersController extends SupplierMasterController {
-    constructor(smSubtiersService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smSubtiersService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
         this.location =  $location;
