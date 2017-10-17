@@ -2401,7 +2401,8 @@ public class NonconformanceService {
     
     private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {   
         if(hastaskPlan(aNonconformance)){
-            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD")){
+            List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            if(nclineCList == null || nclineCList.isEmpty()){
                 List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
                 insertIntoNclineCFromNcline(nclineList);
             }
@@ -2416,7 +2417,11 @@ public class NonconformanceService {
                 aNonconformance.setNextEscDate(nextEscDate);
             }
             aNonconformance.setNcDateDis(dateUtils.getCurrentDBDate());
-            }
+        }
+        else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }   
         
         return aNonconformance;
     } 
@@ -2457,15 +2462,15 @@ public class NonconformanceService {
     }
     
     private Nonconform processNcToWCL(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws SQLException, IllegalAccessException, InvocationTargetException{
-        if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
-            if(hastaskPlan(aNonconformance)){
+        if(hastaskPlan(aNonconformance)){
+//            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
                 // insertIntoNclineDFromNcline();
                 insertDataInIntermediateStatses(aNonconformance);
-            }else{
-                response.setMessage("NO_TASKPLAN_ASSOCIATED");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return aNonconformance;
-            }
+//            }
+        }else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return aNonconformance;
         }
          
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
