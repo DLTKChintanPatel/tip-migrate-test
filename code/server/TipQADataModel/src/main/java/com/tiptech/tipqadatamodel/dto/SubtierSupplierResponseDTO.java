@@ -5,7 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -14,13 +17,14 @@ import java.util.List;
 public class SubtierSupplierResponseDTO {
     
     List<String> subtierSuppliers;
-
+    
+    public SubtierSupplierResponseDTO() {};
+   
     public List<String> getSubtierSuppliers() {
         return subtierSuppliers;
     }
-
+    
     public void setSubtierSuppliers(List<String> subtierSuppliers) {
         this.subtierSuppliers = subtierSuppliers;
     }
-    
 }

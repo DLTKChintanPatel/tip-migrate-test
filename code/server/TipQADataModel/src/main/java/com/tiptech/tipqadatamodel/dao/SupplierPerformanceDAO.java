@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
@@ -243,25 +244,29 @@ public class SupplierPerformanceDAO {
                     BeanUtils.copyProperties(baseVendorRate, vrPn);
                     vrPn.setPartNumber(spSupplierSearch.getPartNumber());
                     session.save(vrPn);
-                    rateFk = vrPn.getSrVendorRatePnPk()+1;
+                    rateFk = vrPn.getSrVendorRatePnPk();
                     break;
                 case COMMODITY:
                     SrVendorRateCc vrCc = new SrVendorRateCc();
                     BeanUtils.copyProperties(baseVendorRate, vrCc);
                     vrCc.setCommRef(spSupplierSearch.getCommodity());
                     session.save(vrCc);
-                    rateFk = vrCc.getSrVendorRateCcPk()+1;
+                    rateFk = vrCc.getSrVendorRateCcPk();
                     break;
                 default :   //SUPPLIER
                     SrVendorRate vr = new SrVendorRate();
                     BeanUtils.copyProperties(baseVendorRate, vr);
                     session.save(vr);
-                    rateFk = vr.getSrVendorRatePk()+1;
+                    rateFk = vr.getSrVendorRatePk();
 //                    session.save((SrVendorRate)baseVendorRate);
 //                    rateFk = ((SrVendorRate)baseVendorRate).getSrVendorRatePk()+1;
                     break;
             }
             
+            /* hibernate returns the actual pk minus one for Oracle, so added 1 here to sync up... */
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                rateFk++;
+            }
             srVendorRateActivity.setRateFk(rateFk);
             session.save(srVendorRateActivity);
             srVendorRateQm.setRateFk(rateFk);

@@ -48,17 +48,17 @@ public class GCauseCodesDAO {
         return CaCauseCodes;
       }
      
-     public List<GCauseCodes> getCauseCodesForNc(String businessUnit, String ncType, String useNcToCc){
+     public List<GCauseCodes> getCauseCodesForNc(List<String> businessUnitList, String ncType, String useNcToCc){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCauseCodes.class);
         if(useNcToCc.equalsIgnoreCase("T")){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypeCcCdRel.class);
-            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("ncType", ncType));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("causeCode")));
             cr.add(Subqueries.propertyIn("causeCode", detachedCr));
         }
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("ncTrace","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GCauseCodes> causeCodesForNc = cr.list();   

@@ -638,9 +638,6 @@ public class SupplierPerformanceService {
         SpBlendMonthSummary blendMonth12Summary = spRatingResult.getBlendMonth12Summary();
 
         if (!isNull(baseVendorRate) && !isNull(srVendorRateQm)) {
-            //logger.debug(assert(srVendorRate.getSrVendorRatePk() == n) : "Primary key mismatch in SR_VENDOR_RATE and SR_VENDOR_RATE_QM !");
-            //hibernate always returns the actual pk minus one, so added 1 here...
-            /** @TODO test pk+1 w/ MSSql */
             srVendorRateQm.setRatingType(spSupplierSearch.getCalcType().getValue());
             srVendorRateQm.setVNumber(baseVendorRate.getVNumber());
             if (!StringHelper.isNullorEmpty(siteCode)) {

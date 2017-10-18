@@ -533,10 +533,10 @@ public class NonconformanceTaskDAO extends BaseDAO{
 //        return ncTaskPlanList;
 //    }
     
-    public List<NcTaskCode> getNcTaskCodes(String businessUnit){
+    public List<NcTaskCode> getNcTaskCodes(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<NcTaskCode> ncTaskCodeList = cr.list();   
         return ncTaskCodeList;

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 
 /**
@@ -73,5 +74,15 @@ public final class StringHelper {
         } else {
             return s;
         }
-    }    
+    }
+    
+    public static boolean areEqual(String one, String two) {
+        if ( ( !isNull(one) && !one.equals(two) ) ||
+             ( !isNull(two) && !two.equals(one) )
+           ) 
+        {
+            return false;
+        }
+        return true;
+    }
 }
