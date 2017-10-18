@@ -953,7 +953,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        //this.warningMessage = this.vari[0][message];
+                        this.warningMessage = ((this.vari[0][message]) ? this.vari[0][message] : message);
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
