@@ -615,7 +615,7 @@ TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
 
 #caIdentification.html
-PART_NOT_FOUND = PO number and PO line combination is invalid.
+PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
 

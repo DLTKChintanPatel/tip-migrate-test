@@ -490,7 +490,7 @@ public class CorrectiveActionService {
     
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum());
+        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
         if(response == null){
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");
@@ -549,6 +549,8 @@ public class CorrectiveActionService {
                     response.setCaProcessCodes(caData.getCaProcessCodes());
                     response.setCaCategories(caData.getCaCategories());
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
+                    response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
+                    response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
                 } 
             }
         }else{
@@ -590,7 +592,6 @@ public class CorrectiveActionService {
             caRecord.setIsEffectAttachmentRevised("F");
             caRecord.setPcaEffectivityVerified("F");
             caRecord.setCaRev("A");
-            caRecord.setCaLn(null);
             caRecord.setFollowupMtsn(new Long(0)); 
             caRecord.setApprovalMtsn(new Long(0)); 
             caRecord.setEffectMtsn(new Long(0));
