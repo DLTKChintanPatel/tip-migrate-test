@@ -1442,6 +1442,11 @@ class DataService {
     getSupplierSubtiers(request){
         return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
+
+    getSupplierSubtiersList(request) {
+        return this.doPut('/supplierMaster/getSubtierSuppliersList',request);
+    }
+
     getSupplierListData(params){
         return this.doPut('/supplierMaster/getSupplierList',params);
     }
@@ -1591,7 +1596,19 @@ class DataService {
     getCommCodeList(params){
         return this.doPut('sm/getCommCodeList', params);
     }
-    
+
+    getQualitativeAnanlysisData(params){
+        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    }
+
+    saveQualitativeAnanlysisData(params){
+        return this.doPut('sm/updateSrQICRanks', params);
+    }
+    getCompanyDisplayName(){
+        //TODO call server to get client companies name
+        //return this.doPut('/getClientCompanyName');
+        return 'MK Aeroplanes';
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

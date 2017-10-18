@@ -5,15 +5,23 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SmListController extends SupplierMasterController {
-    constructor(smListService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smList', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smListService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smList', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.smListService = smListService;
         this.smListGridContainer = 'smListGridContainer';
         this.smTypeListGridContainer = 'smTypeListGridContainer';
-        this.smListGridConfig = this.getListGridConfig();
+        if (this.vari) {
+            this.smListGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smListGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
         this.smListgridCanEdit = this.gridCanEdit;
 
         if(this.domain.getSMList().length > 0){

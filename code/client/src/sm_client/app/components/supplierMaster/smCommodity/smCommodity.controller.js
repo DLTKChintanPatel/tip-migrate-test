@@ -7,14 +7,13 @@ import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controll
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
-    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smCommodity', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smCommodity', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.smCommodityService = smCommodityService;
         this.smCommodityGridContainer = 'smCommodityGridContainer';
-        this.smCommodityGridConfig = this.getListGridConfig();
         
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
@@ -35,12 +34,16 @@ class SmCommodityController extends SupplierMasterController {
                 //self.domain.currentSupplierNumber = self.smCommodityGridData[0].supplierNumber;           
            });  
 
-
-       /*  this.loadSupplierStatusList().then(data => { 
-            this.smCommodityGridConfig = this.getListGridConfig();
-        }); */
         this.checkPrerequisites();
-        this.smCommodityGridConfig = this.getListGridConfig();
+        if (this.vari) {
+            this.smCommodityGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smCommodityGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
 
         this.loadSupplierStatusList();
         this.loadCommCodeList();           
@@ -49,10 +52,10 @@ class SmCommodityController extends SupplierMasterController {
         this.smDomainData.smLine =  this.smCommodityGridData;
 }
     
-  getListGridConfig(){
+  getListGridConfig(vari){
     let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smCommodityService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smCommodityService.getListGridColumns(vari[0]);
         gridConfig['selection'] =  { mode: 'multiple'};
         //gridConfig['editing'] =  { mode: 'cell'};
         gridConfig['editing'] =  { mode: 'row', editEnabled: true};

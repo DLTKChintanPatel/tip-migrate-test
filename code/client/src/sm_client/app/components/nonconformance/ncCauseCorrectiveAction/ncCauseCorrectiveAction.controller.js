@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor(ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
-        super('ncCauseCorrectiveAction', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
+    constructor(ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('ncCauseCorrectiveAction', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'ncCauseCorrectiveAction';
         this.ncCaCoService = ncCauseCorrectiveActionService;
         this.lookUp = {};

@@ -6,15 +6,23 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 
 
 class SupplierGridViewController extends ViewMonthlyResultsController{
-    constructor(supplierGridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(supplierGridViewService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(supplierGridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(supplierGridViewService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.supplierGridViewService = supplierGridViewService;   
         this.vari = this.dataService.returnLanguage(); 
  
         this.gridContainer = "supplierGridViewGridView";
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = false;   
         
         $scope.$on('UPDATE_LANG',function(event,arg){

@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class smCauseCorrectiveActionController extends supplierMasterController {
-    constructor(smCauseCorrectiveActionService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smCauseCorrectiveAction', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smCauseCorrectiveActionService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smCauseCorrectiveAction', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         this.smCauseCorrectiveActionService = smCauseCorrectiveActionService;
         this.lookUp = {};
         this.smIdentificationData = this.domain.getDomainData();

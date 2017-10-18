@@ -3,13 +3,16 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class NonconformanceController extends ComponentController{
-    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope){
+    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
         this.domain = nonconformancedomain;        
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;   
-        this.vari = this.dataService.returnLanguage();        
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }     
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -30,6 +33,20 @@ class NonconformanceController extends ComponentController{
         $("#seqNumber").text(ncRecord.modLinkSn)
         $("#module").text(ncRecord.modLinkFrom)
         $("#headerNcNumberHead").text(ncRecord.ncnumber);
+    }
+
+    emptyHeaderInfo() { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        $("#headerRevision").text("");
+        $("#headerStatus").text("");
+        $("#headerRevisedBy").text("");
+        $("#headerDateRevised").text("");
+        $("#headerAssignedTo").text("");
+        $("#headerBusinessUnit").text("");
+        $("#headerGeneratedFrom").text("");
+        $("#headerNcNumber").text("");
+        $("#seqNumber").text("")
+        $("#module").text("")
+        $("#headerNcNumberHead").text("");
     }
 
     getPaddedSn(ncsn) {

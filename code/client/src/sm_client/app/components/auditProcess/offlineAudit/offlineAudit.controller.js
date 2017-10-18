@@ -3,8 +3,8 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 
 class OfflineAuditController extends AuditProcessController {
-    constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('offlineAudit', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
+    constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+        super('offlineAudit', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
         this.offlineAuditService = offlineAuditService;
         this.isRecordViewOnly = false;
         this.userData = this.dataService.getUser().getUserData();

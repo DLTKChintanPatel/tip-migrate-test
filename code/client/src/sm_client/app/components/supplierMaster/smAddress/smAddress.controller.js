@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SmAddressController extends SupplierMasterController {
-    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smAddress', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smAddress', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -19,7 +19,7 @@ class SmAddressController extends SupplierMasterController {
         let userData = this.dataService.getUser().getUserData();
 
 
-    if (this.domain.smRecords.smResults.siteCode){
+    if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
 
         let siteDetailsRequestDTO = {
             businessUnit: this.userData.businessUnit,

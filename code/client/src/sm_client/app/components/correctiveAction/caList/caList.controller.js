@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class CaListController extends CorrectiveActionController {
-    constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caList', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caList', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -17,7 +17,17 @@ class CaListController extends CorrectiveActionController {
         this.gridConfigName = "";
         this.caListConfigGenericName = 'calist';
         this.caTypeListConfigGenericName = 'catypelist';
-        this.caListGridConfig = this.getListGridConfig();
+
+        if (this.vari){
+        //    $log.info("this.vari", this.vari );
+            this.caListGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY',function(event,arg){
+                self.vari = self.dataService.returnLanguage();
+                self.caListGridConfig = self.getListGridConfig(self.vari);
+            });       
+        }        
         
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
@@ -26,12 +36,10 @@ class CaListController extends CorrectiveActionController {
         }
 }
     
-  getListGridConfig(){
-        // this.configList = [];
-        
+  getListGridConfig(vari){
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caListService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.caListService.getListGridColumns(vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -59,7 +67,7 @@ class CaListController extends CorrectiveActionController {
                     });
                 }
             }   
-        }
+        }        
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
             //Unlock ca record unselected row
@@ -81,10 +89,10 @@ class CaListController extends CorrectiveActionController {
                     }
                 }
             });
-        }
+        }        
         gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0]);
-
+        
         return gridConfig;   
     }
 
