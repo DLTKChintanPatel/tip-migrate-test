@@ -2,23 +2,23 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
-        
+    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location, $timeout);
+
         this.lookUp = {}; this.activate();
-        this.location =  $location;
+        this.location = $location;
     }
-    
+
     activate() {
         super.activate();
         this.initUISortingOptions();
-            this.loadCAClosureData();   
+        this.loadCAClosureData();
     }
-    
-     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsCADrawer = {
             connectWith: '#CAClosureParentId .tipitem',
@@ -27,7 +27,7 @@ class CaClosureController extends CorrectiveActionController {
                 var logEntry = this.CADrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
-}
+            }
         }
         this.sortableOptionsGeneralViewView = {
             connectWith: '#CAClosureParentId .tipitem',
@@ -38,7 +38,7 @@ class CaClosureController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-         this.sortableOptionsd3TeamRecognitionView = {
+        this.sortableOptionsd3TeamRecognitionView = {
             connectWith: '#CAClosureParentId .tipitem',
             'ui-floating': true,
             stop: (e, ui) => {
@@ -49,14 +49,14 @@ class CaClosureController extends CorrectiveActionController {
         }
     }
 
-    loadUILayout() {  
-            this.defaultUiFields();
-            this.lookUp = super.createAndLoadLookUpMap(this.generalView, this.d3TeamRecognitionView, this.CADrawerView);           
+    loadUILayout() {
+        this.defaultUiFields();
+        this.lookUp = super.createAndLoadLookUpMap(this.generalView, this.d3TeamRecognitionView, this.CADrawerView);
     }
 
     defaultUiFields() {
         this.CADrawerView = [
-                            
+
         ];
         this.generalView = [
             {
@@ -67,7 +67,7 @@ class CaClosureController extends CorrectiveActionController {
                 isReadOnly: true,
                 //dataSourceName: "auditIdentificationData.amRecord",
                 //bindValue: "summary",
-            },           
+            },
             {
                 id: 2,
                 elementType: "input",
@@ -77,7 +77,7 @@ class CaClosureController extends CorrectiveActionController {
             },
         ];
         this.d3TeamRecognitionView = [
-         {
+            {
                 id: 3,
                 elementType: "checkbox",
                 displayLabelID: "TEAM_RECOGNIZED",
@@ -106,25 +106,25 @@ class CaClosureController extends CorrectiveActionController {
                 isReadOnly: false,
             },
         ];
-     }
-
-    loadCAClosureData() {   
-        this.bindDataToScreen();
-                
     }
 
-    processClosure( path ) {
-        this.location.path( path );
+    loadCAClosureData() {
+        this.bindDataToScreen();
+
+    }
+
+    processClosure(path) {
+        this.location.path(path);
     };
 
-     /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
+    /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
     bindDataToScreen() {
         this.loadUILayout()
-        
-    }    
+
+    }
 
 
-    
+
 }
 
 export default CaClosureController;

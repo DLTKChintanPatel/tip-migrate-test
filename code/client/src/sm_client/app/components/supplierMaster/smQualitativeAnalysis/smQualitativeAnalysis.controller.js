@@ -5,44 +5,46 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class SmQualitativeAnalysisController extends SupplierMasterController {
-    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
         this.location =  $location;
         this.userData = this.dataService.getUser().getUserData();   
         this.smQAService = smQAService;
         this.smQAContainer = 'smQAContainer';
-        this.smQAGridConfig = this.getListGridConfig();
+        if (this.vari) {
+            this.smQAGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smQAGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
         this.smPwadmin = this.domain.getSmPwadmin();
-        // this.suppliermasterSelectedRow = this.domain.getSmRecord();    
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();    
         this.gridCanEdit = true;
+        this.screenViewOnly = true;
         this.totalScore = 0; 
+        this.smQAGridData=[];
+        if(!this.userData.menuAccessMap.SRtsCurrentRatings7){
+            this.$state.go('error', { data:"User do not have access to the screen: Qualitative Analysis" }); 
+        }
+        else if(this.userData.menuAccessMap.SRtsCurrentRatings7.accessType == 'V'){
+            this.screenViewOnly = true
+        }
+        let self = this;                
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if(self.suppliermasterSelectedRow){
+                    self.loadQAData(); 
+            }
+        }); 
         this.activate();
         
         
     //     let userData = this.dataService.getUser().getUserData();
-
-
-    // if (this.domain.smRecords.smResults.siteCode){
-
-    //     let siteDetailsRequestDTO = {
-    //         businessUnit: this.userData.businessUnit,
-    //         siteCode: this.domain.smRecords.smResults.siteCode,
-    //         supplierNumber: this.domain.smRecords.smResults.supplier
-    //     };
-    //     this.dataService.getSiteDetails(siteDetailsRequestDTO)
-    //             .then(data => {
-    //                 this.smRecord = data.data; 
-    //                 this.smRecord.isSmUpdating = "T";
-    //                 this.smRecord.isSmCreating = "F";
-    //                 this.loadUILayout();    
-    //             });      
-    //     } else {
-    //         this.smRecord.isSmUpdating = "F";
-    //         this.smRecord.isSmCreating = "T";
-    //         this.emptySiteInfo();
-    //         }
     }
     
      activate() {
@@ -51,24 +53,22 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
     }
 
     loadQAData(){
-        let siteCode;
-        this.smQAGridData=[];
         if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'T'){
             if(this.domain.getCurrentSiteCode()){
-                siteCode = this.domain.getCurrentSiteCode();
+                this.siteCode = this.domain.getCurrentSiteCode();
             }
             else{
-                siteCode = null;
+                this.siteCode = null;
             }
         }
         else{
-            siteCode = this.userData.businessUnitObj.defaultSiteCode
+            this.siteCode = this.userData.businessUnitObj.defaultSiteCode
         }
         let params = {
-            supplierNumber : "1007",//this.suppliermasterSelectedRow.supplier,
-            siteCode : "DHAIVAT",            
+            supplierNumber : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.supplier : null,
+            siteCode : this.siteCode,            
             businessUnit : this.userData.businessUnit,
-            srCategory : "DEFAULT"//this.suppliermasterSelectedRow.srCategory
+            srCategory : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.srCategory : null
         }
         this.smQAService.getQualitativeAnanlysisData(params).then(data => {
             $log.info('getQualitativeAnanlysisData', data);
@@ -79,13 +79,14 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 let result = this.calculateIndividualScore(data)
                 this.smQAGridData = result.srQICRanksList
                 this.calculateTotalScore();
+                this.calculateTotalWeight();
             }
         })
     }
 
     getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], this.screenViewOnly);
         gridConfig['editing'] =  {
             mode: 'cell'
         }
@@ -97,10 +98,10 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 e.component.selectRowsByIndexes(0);  
             }      
         }
-        // gridConfig['onCellClick'] = (e) =>{
-        //     $log.info('onCellClick ', e);
-        //     e.component.selectRows(e.key, false);
-        // }
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            e.component.selectRows(e.key, false);
+        }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, true);
@@ -142,9 +143,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         let params = {
             srQicRanksList: this.smQAGridData,
             businessUnit: this.userData.businessUnit,
-            srCategory: "DEFAULT",
-            supplierNumber: "1007",
-            siteCode: "DHAIVAT"
+            srCategory: this.suppliermasterSelectedRow.srCategory,
+            supplierNumber:  this.suppliermasterSelectedRow.supplier,
+            siteCode: this.siteCode
         }
 
         this.smQAService.saveSmQICRanks(params).then(data =>{
@@ -178,18 +179,18 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             }
         }
         return data;
+    }    
+
+    calculateTotalWeight(){
+        let totalWeight = 0
+        if(this.smQAGridData){
+            for(let i=0;i<this.smQAGridData.length;i++){
+                // this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
+                totalWeight = totalWeight + this.smQAGridData[i].qicWeight;
+            }
+        }
+        this.totalWeight = totalWeight;
     }
-
-
-    /** Convert all string date into javascript object to display in UI*/
-    formatDate(){
-/*         this.smRecord.dateIdentified = this.smRecord.dateIdentified? this.frmtDateToDate(this.smRecord.dateIdentified) : null;
-        this.smRecord.smDateReq = this.smRecord.smDateReq ? this.frmtDateToDate(this.smRecord.smDateReq) : null;
-        this.smRecord.dateResponseReceived = this.smRecord.dateResponseReceived ? this.frmtDateToDate(this.smRecord.dateResponseReceived) : null;
-        this.smRecord.smExtension = this.smRecord.smExtension ? this.frmtDateToDate(this.smRecord.smExtension) : null;
- */    }
-
-    
 }
 
 export default SmQualitativeAnalysisController;

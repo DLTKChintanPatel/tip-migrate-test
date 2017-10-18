@@ -2,12 +2,12 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class AuditTypeListController extends AuditProcessController {
-    constructor(auditTypeListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('auditTypeList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
-        
+    constructor(auditTypeListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+        super('auditTypeList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
         this.gridConfig = null;
@@ -15,33 +15,43 @@ class AuditTypeListController extends AuditProcessController {
         this.fromState = $stateParams.fromState;
         var self = this;
         this.parent = AuditProcessController;
-        this.activate(self);
+
+        if (this.vari) {
+            this.activate(self);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.activate(self);;
+            });
+        }
+
+        
         this.loadAuditTypeList();
     }
 
     navigateToIdentificationTab(rowData, fromState) {
-        var params = {auditDTO: rowData, fromState: fromState};
+        var params = { auditDTO: rowData, fromState: fromState };
         $log.info('navigateToAuditIdentification', params);
         this.navigateToIdentification(params);
     }
-    
+
 
     activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-       
-        this.gridConfig['columns'] = this.auditTypeListService.getAuditTypeListGridColumns(this.vari[0]);
+
+        this.gridConfig['columns'] = this.auditTypeListService.getAuditTypeListGridColumns(self.vari[0]);
         this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
             super.setHeaderInfo(e.data.auditTypeCode, 'NA', 'NA', this.dataService.getUser().getUserData().businessUnit);
             this.navigateToIdentificationTab(e.data, this.fromState);
-        }       
-        this.gridConfig['onContentReady'] = (e) => {    
+        }
+        this.gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
             }
@@ -54,7 +64,7 @@ class AuditTypeListController extends AuditProcessController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    this.$state.go('error', { data: data.message });
                 }
                 this.auditTypeListGridData = data.amTypes;
                 $log.info('RESULTS: ', this.auditTypeListGridData);

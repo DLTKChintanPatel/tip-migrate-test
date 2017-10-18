@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class AuditListController extends AuditProcessController {
-    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope) {
-        super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope);
+    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+        super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
         
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
@@ -16,7 +16,14 @@ class AuditListController extends AuditProcessController {
         this.fromState = $stateParams.fromState;
         var self = this;
         this.parent = AuditProcessController;
-        this.activate(self);
+        if (this.vari) {
+            this.activate(self);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.activate(self);;
+            });
+        }
         if(this.domain.getAuditList().length > 0){
             this.auditListGridData = this.domain.getAuditList();
         }else{
@@ -54,7 +61,7 @@ class AuditListController extends AuditProcessController {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
        
-        this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(this.vari[0]);
+        this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(self.vari[0]);
         this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');

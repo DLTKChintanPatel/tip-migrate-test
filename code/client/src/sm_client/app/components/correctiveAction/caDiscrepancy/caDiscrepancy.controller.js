@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
-    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
@@ -953,7 +953,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        //this.warningMessage = this.vari[0][message];
+                        this.warningMessage = ((this.vari[0][message]) ? this.vari[0][message] : message);
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -967,7 +968,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord.caType
+        let caType = this.caRecord ? this.caRecord.caType : null;
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,

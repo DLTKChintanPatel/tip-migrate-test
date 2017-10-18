@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SmSurveyResultsController extends SupplierMasterController {
-    constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smSurveyResults', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smSurveyResults', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -18,7 +18,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.isSmViewOnly = !this.internalUser;
 
-        if (this.domain.smRecords.smResults.siteCode){
+        if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
             
             let vendorSurveyRequestDTO = {
                     businessUnit: this.userData.businessUnit,

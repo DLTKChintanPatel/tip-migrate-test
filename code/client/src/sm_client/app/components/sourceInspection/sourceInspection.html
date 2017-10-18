@@ -24,22 +24,20 @@
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active">
-            <!--<li id="auditList" role="presentation">-->
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.sourceinspection.sourcelist"
+        <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.sourceinspection.sourcelist"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].LIST}}
-                    
                 </a>
         </li>
-        <li id="auditIdentification" role="presentation" ui-sref-active="active">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" style="width:180px;" ui-sref="app.sourceinspection.sourceidentification"
+        <li id="auditIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.sourceinspection.sourceidentification"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].IDENTIFICATION}}
                 </a>
         </li>
-        <li id="auditResults" role="presentation" ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.sourceinspection.sourceresults"
+        <li id="auditResults" role="presentation" ui-sref-active="active" style="max-width:8em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.sourceinspection.sourceresults"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].RESULTS}}
                 </a>

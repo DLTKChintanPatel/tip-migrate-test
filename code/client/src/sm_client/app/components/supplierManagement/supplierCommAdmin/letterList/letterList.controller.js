@@ -5,8 +5,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance } from '../../../grid/grid.controller';
 
 class LetterListController extends SupplierCommAdminController{
-    constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(letterListService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(letterListService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.letterListService = letterListService;   
@@ -15,7 +15,15 @@ class LetterListController extends SupplierCommAdminController{
         $log.info('letterListService', letterListService); 
 
         this.gridContainer = 'gridContainer';
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = false;
 
         this.letterListService.addLetter = false; 
