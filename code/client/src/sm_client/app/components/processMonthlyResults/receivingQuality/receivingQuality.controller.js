@@ -5,27 +5,35 @@ import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class ReceivingQualityController extends ProcessMonthlyResultsController {
-    constructor(receivingQualityService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope);
+    constructor(receivingQualityService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
+        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope, $timeout);
 
-        this.vari = this.dataService.returnLanguage();  
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        this.vari = this.dataService.returnLanguage();
+        $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
-        }); 
-        
+        });
+
         this.domain = processmonthlyresultsdomain;
         this.receivingQualityService = receivingQualityService;
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         this.activate(self);
-        
+
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;
-        
-        this.sortableOptions={
+
+        this.sortableOptions = {
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
             stop: function (e, ui) {
@@ -37,15 +45,15 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
         }
     }
 
-    listGridConfig(){
+    listGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.receivingQualityService.getReceivingQualityGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
         }
-        return gridConfig;   
+        return gridConfig;
     }
 }
 

@@ -5,8 +5,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
 
 class GridViewController extends PurchasingDetailController{
-    constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(gridViewService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(gridViewService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.gridViewService = gridViewService;   
@@ -16,7 +16,15 @@ class GridViewController extends PurchasingDetailController{
         this.inspectionRequired = null;
         
         this.gridContainer = 'gridViewContainer';
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = false;
 
         this.poDataList = this.gridViewService.poLineList;

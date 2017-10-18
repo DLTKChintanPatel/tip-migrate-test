@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class ReceivingDeliveryController extends ProcessMonthlyResultsController {
-    constructor(receivingDeliveryService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingDeliveryService, $state, $stateParams, $q, $scope);
+    constructor(receivingDeliveryService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
+        super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingDeliveryService, $state, $stateParams, $q, $scope, $timeout);
         
         this.vari = this.dataService.returnLanguage();  
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -17,8 +17,24 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         this.domain = processmonthlyresultsdomain;
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
-        this.gridConfig = this.listGridConfig();
-        this.gridConfigEarlyLate = this.listGridConfigEarlyLate();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
+        if (this.vari) {
+            this.gridConfigEarlyLate = this.listGridConfigEarlyLate(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
+            });
+        }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         this.activate(self);
