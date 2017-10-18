@@ -32,6 +32,7 @@ class CaListController extends CorrectiveActionController {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.caListService.getListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             mode: 'row'
         }
