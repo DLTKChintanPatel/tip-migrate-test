@@ -15,7 +15,7 @@ class SourceResultsController extends SourceInspectionController {
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
 
-        //    CKEDITOR.inline( 'instructionsMemo' );
+    //    CKEDITOR.inline( 'instructionsMemo' );
 
         this.instructionAttachSettings = {
             isViewOnly: true,
@@ -64,6 +64,8 @@ class SourceResultsController extends SourceInspectionController {
         this.recordIsLocked = false;
         this.gridCols = null;
         this.gridCanEdit = null;
+        this.sourceResultsGridConfig = this.listGridConfig();
+        $log.info('GridConfiguration: ' + this.listGridConfig);
 
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
@@ -86,10 +88,10 @@ class SourceResultsController extends SourceInspectionController {
         this.changedRow = null;
         this.warningMessage = "";
         this.isRowUpdated = false;
-        //     // this.isUnload = false;       
+    //     this.isUnload = false;       
         this.currentRowIsReadOnly = false;
-        //     this.suppressCriteria = false;  //JPC 5/2/16 ID#32409 for suppressed Criteria via operation status, this signals the results text is read only.         
-        //     this.isCollapsed = true;  //Insert Criteria insert instructions box. 
+    //     this.suppressCriteria = false;  //JPC 5/2/16 ID#32409 for suppressed Criteria via operation status, this signals the results text is read only.         
+    //     this.isCollapsed = true;  //Insert Criteria insert instructions box. 
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -103,39 +105,36 @@ class SourceResultsController extends SourceInspectionController {
         this.data = this.domain.getResultData();
         this.sourceinspectiondomain = sourceinspectiondomain;
         this.loadSICriteriaGrid();
+        this.data = null;
 
-        //     this.entryStateParameters = null;
-        //     this.data = null;
-
-        //     this.StopNav = false;
-        //     this.criteriaErrorModalAllowsUserToContinue = false;
-        //     this.selectedCritCodeDesc = '';
-        //     this.upper = false;
-        //     this.isRecordToolsHidden = true;
+    //     this.StopNav = false;
+    //     this.criteriaErrorModalAllowsUserToContinue = false;
+    //     this.selectedCritCodeDesc = '';
+    //     this.upper = false;
+    //     this.isRecordToolsHidden = true;
         this.siToolUsageData = [];
-        //     this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog        
-        //     this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
-        //     this.currentCriteriaRow = {};  //Current criteria row selected by user. used for async events. 
-        //     this.ipToolUsageGridConfiguration = null;
-        //     //Current criteria row selected.  Master criteria records vs child measurement records.
-        //     this.currentCriteria = {
-        //         critCode: "",
-        //         critSN: 0,
-        //         critType: ""
-        //     };
-        //     this.failedCriteria = [];
-        //     //mwi 6/6/2016 #31965
-        //     this.failedCritList = [];
-        //     this.ncExists = false;
-        //     this.openNcData = null;
-        //     this.createNcPromptGridConfiguration = null;
-        //     this.saveMode = null;
+    //     this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog        
+    //     this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
+    //     this.currentCriteriaRow = {};  //Current criteria row selected by user. used for async events. 
+    //     this.ipToolUsageGridConfiguration = null;
+    //     //Current criteria row selected.  Master criteria records vs child measurement records.
+    //     this.currentCriteria = {
+    //         critCode: "",
+    //         critSN: 0,
+    //         critType: ""
+    //     };
+        this.failedCriteria = [];
+        this.failedCritList = [];
+        this.ncExists = false;
+        this.openNcData = null;
+        this.createNcPromptGridConfiguration = null;
+        this.saveMode = null;
 
-        //     //standard remarks
-        //     this.standardRemarkData = null;
-        //     //this.standardRemark = null;
+    //     //standard remarks
+    //     this.standardRemarkData = null;
+    //     //this.standardRemark = null;
         this.standardRemarkGridConfiguration = null;
-        //     this.standardRemarkModalValue = null;
+    //     this.standardRemarkModalValue = null;
 
         this.saveInspectionRowRequestDTO = {
             risn: 0,
@@ -155,14 +154,14 @@ class SourceResultsController extends SourceInspectionController {
             supplier: ""
         };
 
-        //     this.insertCriteria = {
-        //         insertCriteriaSelection: "",
-        //         insertDescription: "",
-        //         commonCriteriaList: [],
-        //         selectedCommonCriteria: "",
-        //         editDescription: "",
-        //         newInstructions: ""
-        //     }
+    //     this.insertCriteria = {
+    //         insertCriteriaSelection: "",
+    //         insertDescription: "",
+    //         commonCriteriaList: [],
+    //         selectedCommonCriteria: "",
+    //         editDescription: "",
+    //         newInstructions: ""
+    //     }
 
         //red-borders
         this.focusId = "";
@@ -245,21 +244,21 @@ class SourceResultsController extends SourceInspectionController {
     activate() {
         super.activate();
         //Do we need to check on three parms for this.
-        // if (angular.isObject(this.$stateParams.data)) {
-        //make sure we have these
-        this.entryStateParameters = this.$stateParams.data;
-        //these are called in parallel
+       // if (angular.isObject(this.$stateParams.data)) {
+            //make sure we have these
+            this.entryStateParameters = this.$stateParams.data;
+            //these are called in parallel
 
-        this.setupAttachBars(this.instructionAttachSettings);
-        this.setupAttachBars(this.resultAttachSettings);
-        //this.setupAttachBars(this.standardRemarkAttachSettings);
+            this.setupAttachBars(this.instructionAttachSettings);
+            this.setupAttachBars(this.resultAttachSettings);
+            //this.setupAttachBars(this.standardRemarkAttachSettings);
 
-        this.getGridAndData();
-        //this.getStandardRemarkGridAndData();
-        // this.getCommonCriteriaLookup();
-        // this.getIPRecordToolsGridSettings();
-        // this.createNcPromptGridConfiguration = this.renderCreateNcPromptGrid();
-        //  }
+            this.getGridAndData();
+            //this.getStandardRemarkGridAndData();
+            // this.getCommonCriteriaLookup();
+            // this.getIPRecordToolsGridSettings();
+            // this.createNcPromptGridConfiguration = this.renderCreateNcPromptGrid();
+      //  }
     }
 
     saveButtonClick() {
@@ -269,24 +268,23 @@ class SourceResultsController extends SourceInspectionController {
                 //check to see if we are already displaying a modal.  
                 //We don't want to display another modal or navigate the screen if a modal is already showing
 
-                // TODO update when work on NC
-                // if (!this.criteriaErrorModalAllowsUserToContinue && !(angular.element('#warningMess').data('bs.modal') || {}).isShown) {
-                //     //after we save the record, check to see
-                //     //if we have any valid criteria with defect codes assigned.
-                //     //if so, ask the user if they want t create a nonconformance.
-                //     this.validateCriteria();
-                //     this.getAvailableNcCriteria();
-                //     if (this.failedCriteria.length > 0) {
-                //         angular.element('#CreateNcQuestion').modal('show');
-                //     }
-                //     else {
-                //         if (!this.StopNav) {
-                //             this.NavBack();  
-                //         } else {
-                //             this.StopNav = false;
-                //         }
-                //     }
-                // }
+                if (!this.criteriaErrorModalAllowsUserToContinue && !(angular.element('#warningMess').data('bs.modal') || {}).isShown) {
+                    //after we save the record, check to see
+                    //if we have any valid criteria with defect codes assigned.
+                    //if so, ask the user if they want t create a nonconformance.
+                    this.validateCriteria();
+                    this.getAvailableNcCriteria();
+                    if (this.failedCriteria.length > 0) {
+                        angular.element('#CreateNcQuestion').modal('show');
+                    }
+                    else {
+                        if (!this.StopNav) {
+                            this.NavBack();  
+                        } else {
+                            this.StopNav = false;
+                        }
+                    }
+                }
             })
         } else {
             this.NavBack();
@@ -338,29 +336,29 @@ class SourceResultsController extends SourceInspectionController {
             someCriteriaFailed = true;
         }
         // -  pass + fail is not > sample size.
-        // failedCrit = this.siCriteriaDTO.filter(row => {
-        //     let failed = false;
-        //     if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-        //         failed = this.validatePassFail(row);
-        //     }
-        //     return failed;
-        // });
-        // if (failedCrit.length > 0) {
-        //     validationMessage = validationMessage.concat("Pass + Fail quantities are less than the Sample Size. \n");
-        //     someCriteriaFailed = true;
-        // }
+        failedCrit = this.siCriteriaDTO.filter(row => {
+            let failed = false;
+            if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                failed = this.validatePassFail(row);
+            }
+            return failed;
+        });
+        if (failedCrit.length > 0) {
+            validationMessage = validationMessage.concat("Pass + Fail quantities are less than the Sample Size. \n");
+            someCriteriaFailed = true;
+        }
         //Pass + Fail can't be more than the Lot Qty. 
-        // failedCrit = this.siCriteriaDTO.filter(row => {
-        //     let failed = false;
-        //     if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-        //         failed = this.validatePassFailForLotQty(row);
-        //     }
-        //     return failed;
-        // });
-        // if (failedCrit.length > 0) {
-        //     validationMessage = validationMessage.concat("Pass + Fail quantities are greater than the Inspection's Lot Quantity. \n");
-        //     someCriteriaFailed = true;
-        // }
+        failedCrit = this.siCriteriaDTO.filter(row => {
+            let failed = false;
+            if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                failed = this.validatePassFailForLotQty(row);
+            }
+            return failed;
+        });
+        if (failedCrit.length > 0) {
+            validationMessage = validationMessage.concat("Pass + Fail quantities are greater than the Inspection's Lot Quantity. \n");
+            someCriteriaFailed = true;
+        }
         //Attribute or Measurement is failed, but failed qty is not > 0.
         failedCrit = this.siCriteriaDTO.filter(row => {
             let failed = false;
@@ -515,6 +513,7 @@ class SourceResultsController extends SourceInspectionController {
         angular.element('#InspectionCompleteConfirm').modal('hide');
         this.doInspectionComplete();
     }
+
     clickInspectionCompleteConfirmCancel() {
         $log.info('clickInspectionCompleteConfirmCancel');
         angular.element('#InspectionCompleteConfirm').modal('hide');
@@ -523,55 +522,50 @@ class SourceResultsController extends SourceInspectionController {
             this.focusId = "";
         }
     }
+
     doInspectionComplete() {
-
-
-
-        //TODO when work on NC
-        //this.getAvailableNcCriteria(); //added a new method so the functionality could be called from multiple places
-        // $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
-        // if (this.failedCriteria.length > 0) {
-        //     //if we have failed criteria and only one serial number, then check for open NCs 
-        //     //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
-        //     // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
-        //     if (this.isSerialized && this.serialList.length === 1) {
-        //         this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
-        //             if (result.nonconformanceList.length > 0) {
-        //                 this.openNcData = result.nonconformanceList;
-        //                 this.promptForNcCreation("complete");
-        //             } else {
-        //                 setTimeout(() => {
-        //                     this.openIpNcCriteriaSelect("save", null, null, "complete");
-        //                 }, 250);
-        //             }
-        //         })
-        //     } else {
-        //         this.openIpNcCriteriaSelect("save", null, null, "complete");
-        //     }
-        // } else {
-
-
+        this.getAvailableNcCriteria(); //added a new method so the functionality could be called from multiple places
+        $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
+        if (this.failedCriteria.length > 0) {
+            //if we have failed criteria and only one serial number, then check for open NCs 
+            //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
+            // If no NC exists, open the SiNcCriteriaSelect screen without prompting the user.
+            if (this.isSerialized && this.serialList.length === 1) {
+                this.sourceResultsService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
+                    if (result.nonconformanceList.length > 0) {
+                        this.openNcData = result.nonconformanceList;
+                        this.promptForNcCreation("complete");
+                    } else {
+                        setTimeout(() => {
+                            this.openIpNcCriteriaSelect("save", null, null, "complete");
+                        }, 250);
+                    }
+                })
+            } else {
+                this.openIpNcCriteriaSelect("save", null, null, "complete");
+            }
+        } else {
         //No Failed Criteria!  And no unused failed criteria. 
-        //Tell Server Inspection Complete. 
-        $log.info('SI Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the SI.');
-        this.saveInspectionRowRequestDTO.isCompleting = true;
-        this.saveInspectionRowRequestDTO.qtyAccepted = this.data.lotQty;  // set SI qtys
-        this.saveInspectionRowRequestDTO.qtyMrb = 0;                    //set SI qtys
-        return this.saveInspection().then(result => {
-            this.saveInspectionRowRequestDTO.isCompleting = false;
+            //Tell Server Inspection Complete. 
+            $log.info('SI Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the SI.');
+            this.saveInspectionRowRequestDTO.isCompleting = true;
+            this.saveInspectionRowRequestDTO.qtyAccepted = this.data.lotQty;  // set SI qtys
+            this.saveInspectionRowRequestDTO.qtyMrb = 0;                    //set SI qtys
+            return this.saveInspection().then(result => {
+                this.saveInspectionRowRequestDTO.isCompleting = false;
             this.NavBack();
-        });
+            });
 
-        //}
+        }
     }
-    //mwi 6/6/2016 #31965 - Broke out from doInspectionComplete, so the code could be called from multiple places.
+  
     //Added the parameters - processMode (can be save or update - update indicates we want to update an existing NC),
     //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
     //is used to indicate if we are saving the inspection or trying to complete the inspection.
     openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode) {
-        //mwi 6/8/2016 #31965 - check to see if there are any criteria that have not passed validation 
+        //check to see if there are any criteria that have not passed validation 
         let critList = [];
-        critList = this.specificCriteriaDTOList.filter(c => {
+        critList = this.siCriteriaDTO.filter(c => {
             return (c.failed == true);
         });
         const param = {
@@ -588,7 +582,7 @@ class SourceResultsController extends SourceInspectionController {
                 businessUnit: this.data.businessUnit,
                 loginId: this.data.loginId,
                 risn: this.data.risn,
-                factoryCode: this.data.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+                factoryCode: this.data.factoryCode, // use SI fields to create NC.
                 location: this.data.location,
                 programCode: this.data.programCode,
                 workCenter: this.data.workCenter,
@@ -609,16 +603,16 @@ class SourceResultsController extends SourceInspectionController {
             },
             measurementRows: this.failedCritList,
             allCriteriaUsed: false,
-            //mwi 6/8/2016 #31965 - used in the nc create screens to determine if we can complete the inspection
+            // used in the nc create screens to determine if we can complete the inspection
             //we do not want to complete the inspection if we have not processed all of the criteria
             allCriteriaProcessed: critList.length == 0,
-            //mwi 6/6/2016 - added new parameters for use in ipnccriteriaselect
+            // added new parameters for use in ipnccriteriaselect
             processMode: processMode,
             ncStatus: ncStatus,
             ncNumber: ncNumber,
             saveMode: saveMode
         }
-        return this.saveInspection().then(result => {  //JPC 4/7/16 ID#31949 Save any row data pending before generating NC just in case.
+        return this.saveInspection().then(result => {  //Save any row data pending before generating NC just in case.
             //Pass save object without criteria so that when NC generation is done ipnccriteriaselect can complete the inspection. 
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             this.saveInspectionRowRequestDTO.riCrit = [];
@@ -629,49 +623,48 @@ class SourceResultsController extends SourceInspectionController {
         });
     }
 
-    //mwi 6/6/2016 - broke out from doInspectionComplete so the code could be called from multiple places
-    // getAvailableNcCriteria() {
-    //     this.ncExists = false;
-    //     //Create list of all failed criteria not already used in a NC.  
-    //     var critList = this.specificCriteriaDTOList.filter(c => {
-    //         let serialAvailable = false;
-    //         //JPC 4/7/16 ID#31949 if serialized then find the criteria's serial number in seriallist 
-    //         if (this.isSerialized) {
-    //             //if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
-    //             let childNcsn = 0;
-    //             let found = false;
-    //             for (let i = 0; i < this.serialList.length && !found; i++) {
-    //                 if (found = this.serialList[i].serialNum === c.serialNumber) {
-    //                     childNcsn = this.serialList[i].childNcsn;
-    //                 }
-    //             }
-    //             serialAvailable = childNcsn <= 0;
-    //         }
-    //         //mwi 6/6/2016 - set ncExists parameter to true if there is a NC associated to the criteria
-    //         if (c.childNcsn > 0) {
-    //             this.ncExists = true;
-    //         }
-    //         let criteriaHasNoChildNcsn = angular.isUndefined(c.childNcsn) || c.childNcsn == null || c.childNcsn <= 0;
-    //         return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) && !c.failed;  //JPC 4/6/16 ID#31949
-    //     });
-    //     this.failedCritList = critList;
-    //     var prevCrit = {};
-    //     //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
-    //     critList.forEach(c => {
-    //         var crit = {
-    //             critCode: c.critCode,
-    //             critSN: c.critSN,
-    //             critType: c.critType,
-    //             critSerial: c.serialNumber
-    //         };
-    //         var diff = !angular.equals(crit, prevCrit);
-    //         if (diff) {
-    //             prevCrit = crit;
-    //             c.consumed = false;   //Mark criteria as not yet used in a NC. 
-    //             this.failedCriteria.push(c);
-    //         }
-    //     });
-    // }
+    getAvailableNcCriteria() {
+        this.ncExists = false;
+        //Create list of all failed criteria not already used in a NC.  
+        var critList = this.siCriteriaDTO.filter(c => {
+            let serialAvailable = false;
+            //if serialized then find the criteria's serial number in seriallist 
+            if (this.isSerialized) {
+                //if the serial number doesn't have a rincsn then the criteria can be used for nc generation.
+                let riNcsn = 0;
+                let found = false;
+                for (let i = 0; i < this.serialList.length && !found; i++) {
+                    if (found = this.serialList[i].serialNum === c.serialNumber) {
+                        riNcsn = this.serialList[i].riNcsn;
+                    }
+                }
+                serialAvailable = riNcsn <= 0;
+            }
+            //set ncExists parameter to true if there is a NC associated to the criteria
+            if (c.riNcsn > 0) {
+                this.ncExists = true;
+            }
+            let criteriaHasNoChildNcsn = angular.isUndefined(c.riNcsn) || c.riNcsn == null || c.riNcsn <= 0;
+            return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) && !c.failed;
+        });
+        this.failedCritList = critList;
+        var prevCrit = {};
+        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+        critList.forEach(c => {
+            var crit = {
+                critCode: c.critCode,
+                critSN: c.critSN,
+                critType: c.critType,
+                critSerial: c.serialNumber
+            };
+            var diff = !angular.equals(crit, prevCrit);
+            if (diff) {
+                prevCrit = crit;
+                c.consumed = false;   //Mark criteria as not yet used in a NC. 
+                this.failedCriteria.push(c);
+            }
+        });
+    }
 
     //check that all criteria have been given a attribute or measurement
     validateMeasureRecorded(row) {
@@ -786,47 +779,46 @@ class SourceResultsController extends SourceInspectionController {
         return !ok;
     }
 
-    // checkPriorOperationsComplete(rowData) {
-    //     // Check prior operations are complete.  Order is based on the rowOrder field. 
-    //     if (rowData.critCode != this.siCriteriaDTO[0].critCode) {  //Skip checking if on the first criteria. 
-    //         let currCritRow = rowData.rowOrder - 1;
-    //         //get a unique list of criteria, from the first criteria to previous of selected. Can't count each measurement row.   
-    //         let critList = [];
-    //         let prevCrit = {};
-    //         for (let i = 0; i < currCritRow; i++) {
-    //             var crit = { critCode: this.siCriteriaDTO[i].critCode, critSN: this.siCriteriaDTO[i].critSN, critType: this.siCriteriaDTO[i].critType };
-    //             var diff = !angular.equals(crit, prevCrit);
-    //             if (diff && rowData.critCode != crit.critCode) { // Don't include the selected criteria.
-    //                 prevCrit = crit;
-    //                 critList.push(this.siCriteriaDTO[i]);
-    //             }
-    //         }
+    checkPriorOperationsComplete(rowData) {
+        // Check prior operations are complete.  Order is based on the rowOrder field. 
+        if (rowData.critCode != this.siCriteriaDTO[0].critCode) {  //Skip checking if on the first criteria. 
+            let currCritRow = rowData.rowOrder - 1;
+            //get a unique list of criteria, from the first criteria to previous of selected. Can't count each measurement row.   
+            let critList = [];
+            let prevCrit = {};
+            for (let i = 0; i < currCritRow; i++) {
+                var crit = { critCode: this.siCriteriaDTO[i].critCode, critSN: this.siCriteriaDTO[i].critSN, critType: this.siCriteriaDTO[i].critType };
+                var diff = !angular.equals(crit, prevCrit);
+                if (diff && rowData.critCode != crit.critCode) { // Don't include the selected criteria.
+                    prevCrit = crit;
+                    critList.push(this.siCriteriaDTO[i]);
+                }
+            }
 
-    //         //Find all incomplete criteria prior to the currently selected criteria. Create a list of incomplete criteria. 
-    //         let incompleteCrit = [];
-    //         critList.forEach(row => {
-    //             //row.prvntIfPriorCritIncmp === 'T' && 
-    //             if ((row.critType != 'X' && row.critType != 'I')) {
-    //                 if (this.validateOperationStatus(row)) {
-    //                     incompleteCrit.push(row.critCode);
-    //                 } else {
-    //                     let opCode = this.sourceResultsService.getOperationStatusRecordFromCode(row.operationStatus, this.operationStatus);
-    //                     if (opCode && opCode.ipComplete === 'F') {
-    //                         incompleteCrit.push(row.critCode);
-    //                     }
-    //                 }
-    //             }
-    //         });
-    //         if (incompleteCrit.length > 0) {
-    //             this.currentRowIsReadOnly = true;
-    //             this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                         
-    //             this.warningMessage = "Warning. Criteria ".concat(rowData.critCode).
-    //                 concat(" has other Criteria Code line item(s) which need to be completed first.  Criteria parameters are enabled for Criteria Code(s) ").
-    //                 concat(incompleteCrit.join(","));
-    //             angular.element('#warningMess').modal('show');
-    //         }
-    //     }
-    // }
+            //Find all incomplete criteria prior to the currently selected criteria. Create a list of incomplete criteria. 
+            let incompleteCrit = [];
+            critList.forEach(row => {
+                if (row.prvntIfPriorCritIncmp === 'T' && (row.critType != 'X' && row.critType != 'I')) {
+                    if (this.validateOperationStatus(row)) {
+                        incompleteCrit.push(row.critCode);
+                    } else {
+                        let opCode = this.sourceResultsService.getOperationStatusRecordFromCode(row.operationStatus, this.operationStatus);
+                        if (opCode && opCode.ipComplete === 'F') {
+                            incompleteCrit.push(row.critCode);
+                        }
+                    }
+                }
+            });
+            if (incompleteCrit.length > 0) {
+                this.currentRowIsReadOnly = true;
+                this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.                         
+                this.warningMessage = "Warning. Criteria ".concat(rowData.critCode).
+                    concat(" has other Criteria Code line item(s) which need to be completed first.  Criteria parameters are enabled for Criteria Code(s) ").
+                    concat(incompleteCrit.join(","));
+                angular.element('#warningMess').modal('show');
+            }
+        }
+    }
 
     saveInspection(sync) {
         $log.info('saveRecord');
@@ -835,7 +827,7 @@ class SourceResultsController extends SourceInspectionController {
         try {
             //$('#gridContainer').dxDataGrid('instance').saveEditData();
             gridSaveEditData(this.sourceResultsGridContainer);
-            // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+           // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
             let rows = gridGetSelectedRowsDataAll(this.sourceResultsGridContainer);
             row = rows[0];
 
@@ -975,15 +967,15 @@ class SourceResultsController extends SourceInspectionController {
         // }
     }
 
-    // WarnAndNavToList() {  //JPC 4/5/16 ID#31948 If no criteria on file, only naivgate the user back to IP List if there were other inspections.
-    //     $log.info("WarnAndNavToList");
-    //     angular.element('#warnAndGoToList').modal('hide');
-    //     if (!this.entryStateParameters.autoNavigated) {
-    //         setTimeout(() => {  //Cannot hide a modal and navigate in the same javascript event.
-    //             this.NavBack();
-    //         }, 250);
-    //     }
-    // }
+    WarnAndNavToList() {  //If no criteria on file, only naivgate the user back to IP List if there were other inspections.
+        $log.info("WarnAndNavToList");
+        angular.element('#warnAndGoToList').modal('hide');
+        if (!this.entryStateParameters.autoNavigated) {
+            setTimeout(() => {  //Cannot hide a modal and navigate in the same javascript event.
+                this.NavBack();
+            }, 250);
+        }
+    }
     // setQueryParms(qryParms) {
     //     return angular.merge({}, this.ipInspection, qryParms);
     // }
@@ -1340,7 +1332,7 @@ class SourceResultsController extends SourceInspectionController {
         //$log.info(angular.toJson(rowData));
         $('#instructionsMemo').scrollTop(0);
         $('#resultsMemo').scrollTop(0);
-        // $("#gridContainer").dxDataGrid('instance').saveEditData();
+       // $("#gridContainer").dxDataGrid('instance').saveEditData();
         gridSaveEditData(this.sourceResultsGridContainer);
         this.currentRowIsReadOnly = false;
         this.suppressCriteria = false;
@@ -1363,7 +1355,7 @@ class SourceResultsController extends SourceInspectionController {
                         }
                     }
                 }
-                // this.checkPriorOperationsComplete(rowData); TODO need to update
+                 this.checkPriorOperationsComplete(rowData);
                 if (!this.allowCriteriaValidationFromOperationStatus(rowData.operationStatus)) {
                     this.resultAttachSettings.isViewOnly = true;  //TODO: Work around until Attachment bar uses ng-disable.
                     this.suppressCriteria = true;
@@ -1435,7 +1427,7 @@ class SourceResultsController extends SourceInspectionController {
                     this.sourceResultsService.getInstructionMemo(instructionParams)
                         .then(data => {
                             //$log.info(angular.toJson(data));
-                            let htmlMemo;
+                             let htmlMemo;
                             if (!(data.text == null)) {
                                 htmlMemo = this.stripMetaTitleTag(data.text);
                                 this.instructions = htmlMemo;
@@ -1546,8 +1538,8 @@ class SourceResultsController extends SourceInspectionController {
                     }
                 }
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
-                    //e.key.measurePassQty = e.key.sampleSize;
-                    e.key.measurePassQty = '1';
+                    e.key.measurePassQty = e.key.sampleSize;
+                    //e.key.measurePassQty = '1';
                     if (this.data.riSetup) {
                         if (!e.key.operationStatus) {
                             e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnPass || "";
@@ -1561,8 +1553,8 @@ class SourceResultsController extends SourceInspectionController {
             if (e.newData.attribute.toUpperCase() === 'FAIL') {
                 e.key.measurePassQty = 0;
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
-                    // e.key.measureFailQty = e.key.measureFailQty == 0 ? e.key.sampleSize : e.key.measureFailQty;
-                    e.key.measureFailQty = '1';
+                    e.key.measureFailQty = e.key.measureFailQty == 0 ? e.key.sampleSize : e.key.measureFailQty;
+                    //e.key.measureFailQty = '1';
                     if (this.data.riSetup) {
                         if (!e.key.operationStatus) {
                             e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnFail || "";
@@ -1648,13 +1640,13 @@ class SourceResultsController extends SourceInspectionController {
         }
         //JS Bug?  this doesn't work when one is undefined, which is all cases: if((e.newData.measure) || (e.newData.attribute)){
         if ((newAttribute || newMeasure) && (this.isSerialized || e.key.preloadQtyType != '1')) {
-            //     //For attribute and variable criteria with multiple measurement rows. (Preload <> 1)
-            //     //Sum pass and fail qtys for the criteria variable measurements. 
-            //     //Get all rows for this criteria. 
+        //     //For attribute and variable criteria with multiple measurement rows. (Preload <> 1)
+        //     //Sum pass and fail qtys for the criteria variable measurements. 
+        //     //Get all rows for this criteria. 
             let critList = this.siCriteriaDTO.filter(c => {
                 return (c.critCode === e.key.critCode) && (c.critSN === e.key.critSN) && (c.critType === e.key.critType);
             });
-            //     //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
+        //     //Make sure this list is sorted by piece. (else use lodash.KeyBy to get groups of pieces?)              
             critList.sort((a, b) => {
                 const ap = a.piece || "";
                 const bp = b.piece || "";
@@ -1671,11 +1663,11 @@ class SourceResultsController extends SourceInspectionController {
             let pass = 0;
             critList.forEach((row) => {
                 if (row.piece != currentPiece) {  //If we are on a new piece  or the last one. 
-                    //             //Get all measurements for this piece
+        //             //Get all measurements for this piece
                     let pieceCritList = critList.filter(c => {
                         return c.piece === row.piece;
                     });
-                    //             //are all the measurements recorded for this piece?
+        //             //are all the measurements recorded for this piece?
                     const allMeasurementsTaken = pieceCritList.every(r => {
                         if (row.measurementType === 'V') {
                             if (r.numResultSn === e.key.numResultSn) {
@@ -1694,9 +1686,9 @@ class SourceResultsController extends SourceInspectionController {
 
                     if (allMeasurementsTaken) {
                         let qty = 1;
-                        //                 // if (!this.isSerialized && (row.measurementType === 'A' && row.preloadQtyType === '1')) {
-                        //                 //     qty = row.sampleSize;
-                        //                 // }
+        //                 // if (!this.isSerialized && (row.measurementType === 'A' && row.preloadQtyType === '1')) {
+        //                 //     qty = row.sampleSize;
+        //                 // }
                         let failedPiece = pieceCritList.some(r => r.measureFailQty > 0);
                         if (failedPiece) {  //If just one measurement failed, then the part is bad.
                             fail += qty;  //increment fail qty. 
@@ -1715,12 +1707,12 @@ class SourceResultsController extends SourceInspectionController {
             });
             e.key.passQty = pass;
             e.key.failQty = fail;
-            //     //Update all criteria's rows with these values.
+        //     //Update all criteria's rows with these values.
             critList.forEach(row => {
                 row.passQty = e.key.passQty;
                 row.failQty = e.key.failQty;
             });
-            //     //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.riSetup.dfltCritStatusOnPass value.
+        //     //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.riSetup.dfltCritStatusOnPass value.
             const allMeasurementsTaken = critList.every(r => {
                 if (r.measurementType === 'V') {
                     if (r.numResultSn === e.key.numResultSn) {
@@ -1852,8 +1844,8 @@ class SourceResultsController extends SourceInspectionController {
         if (showMessageDialog) {
             if (keepUserOnRow) {
                 setTimeout(() => {  //This allows the first change row to finish before changing rows again.  
-                    // $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
-                    gridSelectRows(this.sourceResultsGridContainer, e.key, false);
+                   // $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
+                   gridSelectRows(this.sourceResultsGridContainer, e.key, false);
                 }, 100);
             }
             this.criteriaErrorModalAllowsUserToContinue = allowUserToContinue;
@@ -1861,7 +1853,7 @@ class SourceResultsController extends SourceInspectionController {
         }
         $log.info("Changed Row data", e.key);
         this.changedRow = e.key;  //Since the key is the entire row.
-    }
+     }
 
     resetOperationStatusAndDefectCode(e) {
         //If there are multiple pieces for the criteria code, then don't clear these values. 
@@ -1891,12 +1883,12 @@ class SourceResultsController extends SourceInspectionController {
             //$("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);
             gridFilter(this.sourceResultsGridContainer, ["failed", "=", true]);
             setTimeout(() => {
-                // $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);
-                gridSelectRowsByIndexes(this.sourceResultsGridContainer, [0]);
+               // $("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);
+               gridSelectRowsByIndexes(this.sourceResultsGridContainer, [0]);
             }, 0);
         } else {
             //$("#gridContainer").dxDataGrid('instance').clearFilter();
-            gridClearFilter(this.sourceResultsGridContainer);
+                gridClearFilter(this.sourceResultsGridContainer);
         }
 
     }
@@ -1966,9 +1958,9 @@ class SourceResultsController extends SourceInspectionController {
                     return (c.serialNumber === serial.serialNum)
                 });
                 if (critList.length > 0) {
-                    //added check for childNcsn and mrpStatus.  If we have already completed an NC with an
+                    //added check for riNcsn and mrpStatus.  If we have already completed an NC with an
                     //Accepted status, we don't want to set the NCR qty back unless there are additional fails without an Accepted NC
-                    const oneFailed = critList.some(r => r.measureFailQty > 0 && !(r.childNcsn > 0 && serial.mrpStatus == "A"));
+                    const oneFailed = critList.some(r => r.measureFailQty > 0 && !(r.riNcsn > 0 && serial.mrpStatus == "A"));
                     if (oneFailed) {
                         qtyMrb += 1;
                         serial.mrpStatus = "N";
@@ -2176,25 +2168,24 @@ class SourceResultsController extends SourceInspectionController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         var self = this;
 
-        gridConfig['columns'] = this.sourceResultsService.getListGridColumns(this.vari[0]);
-        gridConfig['editing'] = {
+        gridConfig['columns'] = this.sourceResultsService.getResultGridColumns(this.vari[0], this.domain.getResultData().siCriteriaDTO, this.domain.getResultData().gOperationStatusList);
+        gridConfig['editing'] =  {
             mode: 'cell',
             allowColumnResizing: true,
             allowColumnReordering: true,
             columnAutoWidth: false,
             editing: { mode: 'batch' },
             pager: { visible: true },
-            paging: { pageSize: 5 },
-            //paging: {pageSize: 0},   //bk 6/2/2016 ID#32570        
+            paging: { pageSize: 5 },     
             rowAlternationEnabled: true,
         }
-        gridConfig['bindingOptions'] = {
+        gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-            // e.component.element().find(".dx-datagrid-header-panel").hide();
+           // e.component.element().find(".dx-datagrid-header-panel").hide();
 
             //e.component.pageSize(5);
             var pageIndex = e.component.pageIndex() + 1;
@@ -2202,30 +2193,30 @@ class SourceResultsController extends SourceInspectionController {
             var selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }
+        }
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.changeRow(e.selectedRowsData[0]);
         }
-        gridConfig['customizeColumns'] = (columns) => {
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'defectCode') {
-                    col.lookup = {
-                        dataSource: self.defectCodes,
-                        valueExpr: 'defectCode',
-                        displayExpr: 'defectCode'
+        gridConfig['customizeColumns'] = (columns) =>  {
+              $.each(columns, function (index, col) {
+                    if (col.dataField === 'defectCode') {
+                        col.lookup = {
+                            dataSource: self.defectCodes,
+                            valueExpr: 'defectCode',
+                            displayExpr: 'defectCode'
+                        }
                     }
-                }
-                // if (col.dataField === 'serialNumber') {
-                //     $log.info('grid.serialDisplayList' + grid.serialDisplayList);
-                //     col.lookup = {
-                //         dataSource: grid.serialDisplayList,
-                //         valueExpr: 'serialNum',
-                //         displayExpr: 'serialNum'
-                //     }
-                // }
-                if (col.dataField === 'attribute') {
+                    // if (col.dataField === 'serialNumber') {
+                    //     $log.info('grid.serialDisplayList' + grid.serialDisplayList);
+                    //     col.lookup = {
+                    //         dataSource: grid.serialDisplayList,
+                    //         valueExpr: 'serialNum',
+                    //         displayExpr: 'serialNum'
+                    //     }
+                    // }
+                    if (col.dataField === 'attribute') {
                     col.lookup = {
                         dataSource: [
                             { key: 'PASS', value: 'PASS' },
@@ -2234,27 +2225,27 @@ class SourceResultsController extends SourceInspectionController {
                         valueExpr: 'key',
                         displayExpr: 'value'
                     }
-                }
-                if (col.dataField === 'operationStatus') {
-                    col.lookup = {
-                        dataSource: self.operationStatus,
-                        valueExpr: 'statusCode',
-                        displayExpr: 'statusCode'
                     }
-                }
-                // // Find the column in the list of columns (state) returned from 
-                // // the most recent saved state (for this user).   
-                if (self.gridLayout && self.gridLayout.columns) {
-                    let matchingCol = self.gridLayout.columns.find(item => item.dataField == col.dataField);
-                    if (matchingCol) {
-                        //Override the visibleIndex and width to the user's settings
-                        col.visibleIndex = matchingCol.visibleIndex;
-                        col.width = matchingCol.width || col.width;
-                        col.sortIndex = matchingCol.sortIndex || col.sortIndex;
-                        col.sortOrder = matchingCol.sortOrder || col.sortOrder;
+                    if (col.dataField === 'operationStatus') {
+                        col.lookup = {
+                            dataSource: self.operationStatus,
+                            valueExpr: 'statusCode',
+                            displayExpr: 'statusCode'
+                        }
                     }
-                }
-            });
+                    // // Find the column in the list of columns (state) returned from 
+                    // // the most recent saved state (for this user).   
+                    if (self.gridLayout && self.gridLayout.columns) {
+                        let matchingCol = self.gridLayout.columns.find(item => item.dataField == col.dataField);
+                        if (matchingCol) {
+                            //Override the visibleIndex and width to the user's settings
+                            col.visibleIndex = matchingCol.visibleIndex;
+                            col.width = matchingCol.width || col.width;
+                            col.sortIndex = matchingCol.sortIndex || col.sortIndex;
+                            col.sortOrder = matchingCol.sortOrder || col.sortOrder;
+                        }
+                    }
+                });
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
@@ -2425,9 +2416,9 @@ class SourceResultsController extends SourceInspectionController {
 
     loadSICriteriaGrid() {
         this.siCritGridData = this.domain.getResultData().siCriteriaDTO;
-        this.defectCodes = this.domain.getResultData().defectCodeList;
+        this.defectCodes =  this.domain.getResultData().defectCodeList;
         this.operationStatus = this.domain.getResultData().gOperationStatusList;
-        this.employeeSkills = this.domain.getResultData().gSkillsToEmpList;
+        this.employeeSkills =  this.domain.getResultData().gSkillsToEmpList;
     }
 
     // rememberSelectedCritRow() {
@@ -2470,154 +2461,154 @@ class SourceResultsController extends SourceInspectionController {
         const params = angular.merge({}, this.$stateParams.data, { lockRecord: !this.readOnly });
         // return this.ipDetailService.getIpInspectionDetails(params)
         //     .then(data => {
-        let data = this.domain.getResultData();
-        this.recordIsLocked = false;
-        $log.info(`Message type received from server is : ${data.messageType}`);
-        if (data.message) {
-            if (data.messageType && data.messageType == "INFO") {
-                const errorMessage = "This Record has already been locked by";
-                if (data.message.substr(0, errorMessage.length) == errorMessage) {
-                    $log.info(`Record Locked : ${data.message}`);
-                    this.warningMessage = data.message;
-                    this.recordIsLocked = true;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    //JPC 3/8/16 ID#31948 If no criteria was loaded or any other server info/warning then display a message. 
-                    this.recordIsLocked = true;
-                    $log.info('Server INFO/Warning message:', data.message);
-                    this.warningMessage = data.message;
-                    angular.element('#warnAndGoToList').modal('show');
+                let data = this.domain.getResultData();
+                this.recordIsLocked = false;
+                $log.info(`Message type received from server is : ${data.messageType}`);
+                if (data.message) {
+                    if (data.messageType && data.messageType == "INFO") {
+                        const errorMessage = "This Record has already been locked by";
+                        if (data.message.substr(0, errorMessage.length) == errorMessage) {
+                            $log.info(`Record Locked : ${data.message}`);
+                            this.warningMessage = data.message;
+                            this.recordIsLocked = true;
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            //If no criteria was loaded or any other server info/warning then display a message. 
+                            this.recordIsLocked = true;
+                            $log.info('Server INFO/Warning message:', data.message);
+                            this.warningMessage = data.message;
+                            angular.element('#warnAndGoToList').modal('show');
+                        }
+                    } else if (data.messageType && data.messageType == "ERROR") {
+                        this.$state.go('error', { data: data.message });
+                    } else {
+                        //Do Nothing
+                    }
                 }
-            } else if (data.messageType && data.messageType == "ERROR") {
-                this.$state.go('error', { data: data.message });
-            } else {
-                //Do Nothing
-            }
-        }
-        this.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
-        this.saveInspectionRowRequestDTO.risn = data.risn;
-        this.saveInspectionRowRequestDTO.loginId = data.whoModified;
-        this.saveInspectionRowRequestDTO.whoModified = data.whoModified;
-        this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
-        this.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;
-        this.saveInspectionRowRequestDTO.qtyRejected = data.qtyRejected;
-        this.saveInspectionRowRequestDTO.hostOrderNumber = data.hostOrderNumber;
-        this.saveInspectionRowRequestDTO.inspBy = data.whoModified;
-        this.saveInspectionRowRequestDTO.supplier = data.supplier;
+                this.saveInspectionRowRequestDTO.inspStatus = data.inspStatus;
+                this.saveInspectionRowRequestDTO.risn = data.risn;
+                this.saveInspectionRowRequestDTO.loginId = data.whoModified;
+                this.saveInspectionRowRequestDTO.whoModified = data.whoModified;
+                this.saveInspectionRowRequestDTO.businessUnit = data.businessUnit;
+                this.saveInspectionRowRequestDTO.qtyAccepted = data.qtyAccepted;
+                this.saveInspectionRowRequestDTO.qtyRejected = data.qtyRejected;
+                this.saveInspectionRowRequestDTO.hostOrderNumber = data.hostOrderNumber;
+                this.saveInspectionRowRequestDTO.inspBy = data.whoModified;
+                this.saveInspectionRowRequestDTO.supplier = data.supplier;
 
-        this.data = data;
-        this.sourceinspectiondomain.addSiData(this.data);
-        $log.info("Received SI Record data:", data);
-        //               this.isSaveHide = (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F") ? true : false;
-        this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F"));
-        if (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F")) {
-            $log.info('You do not have the security authorization to edit closed inspections.');
+                this.data = data;
+                this.sourceinspectiondomain.addSiData(this.data);
+                $log.info("Received SI Record data:", data);
+ //               this.isSaveHide = (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F") ? true : false;
+                this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F"));
+                if (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F")) {
+                    $log.info('You do not have the security authorization to edit closed inspections.');
             //                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
             //                    angular.element('#warnAndGoToList').modal('show');
-        }
+                }
 
-        //Set the list of possible serial numbers on the inpsection.
-        this.serialList = data.serialList;
-        this.serialDisplayList = [];
-        data.serialList.forEach(row => {
-            this.serialDisplayList.push({ serialNum: row.serialNum });
-        });
-        this.serialDisplayList.push({ serialNum: "" });
-        $log.info('this.serialDisplayList ' + this.serialDisplayList);
-        //Set the Status dropdown items list
-        this.operationStatus = data.gOperationStatusList;
-        if (!this.operationStatus) {
-            this.operationStatus = [];
-        }
-        this.operationStatus.push({
-            statusCode: "",
-            statusCodeDesc: ""
-        });
+                //Set the list of possible serial numbers on the inpsection.
+                this.serialList = data.serialList;
+                this.serialDisplayList = [];
+                data.serialList.forEach(row => {
+                    this.serialDisplayList.push({ serialNum: row.serialNum });
+                });
+                this.serialDisplayList.push({ serialNum: "" });
+                $log.info('this.serialDisplayList ' + this.serialDisplayList);
+                //Set the Status dropdown items list
+                this.operationStatus = data.gOperationStatusList;
+                if (!this.operationStatus) {
+                    this.operationStatus = [];
+                }
+                this.operationStatus.push({
+                    statusCode: "",
+                    statusCodeDesc: ""
+                });
 
-        //Set the Defect Code dropdown items list
-        this.defectCode = data.defectCodeList;
+                //Set the Defect Code dropdown items list
+                this.defectCode = data.defectCodeList;
 
-        if (!this.defectCode) {
-            this.defectCode = []
-        }
-        this.defectCode.push({
-            businessUnit: "",
-            defectCode: ""
-        })
+                if (!this.defectCode) {
+                    this.defectCode = []
+                }
+                this.defectCode.push({
+                    businessUnit: "",
+                    defectCode: ""
+                })
 
-        //The grid tosses an error if sortOrder is added to a column, So lets sort the criteria here by rowOrder. 
-        data.siCriteriaDTO.sort((a, b) => {
-            if (a.rowOrder > b.rowOrder) {
-                return 1;
-            }
-            if (a.rowOrder < b.rowOrder) {
-                return -1;
-            }
-            return 0;
-        });
-        this.siCriteriaDTO = data.siCriteriaDTO;
+                //The grid tosses an error if sortOrder is added to a column, So lets sort the criteria here by rowOrder. 
+                data.siCriteriaDTO.sort((a, b) => {
+                    if (a.rowOrder > b.rowOrder) {
+                        return 1;
+                    }
+                    if (a.rowOrder < b.rowOrder) {
+                        return -1;
+                    }
+                    return 0;
+                });
+                this.siCriteriaDTO = data.siCriteriaDTO;
 
-        //If the inspection was created update the state data. 
-        //  this.entryStateParameters.risn = data.risn;
+                //If the inspection was created update the state data. 
+              //  this.entryStateParameters.risn = data.risn;
 
-        this.resultAttachSettings.isViewOnly = this.recordIsViewOnly;
+                this.resultAttachSettings.isViewOnly = this.recordIsViewOnly;
 
-        //Calculate measurement pass/fail qtys since they are not stored in the database.
-        this.siCriteriaDTO.forEach(row => {
-            if (row.numResultSn <= 0) {
-                alert('NumResult <= 0');
-                $log.error('Numresult error', row);
-            }
-            if (row.measurementType === 'V') {
-                if (!this.isSerialized && row.preloadQtyType === '1') {
-                    row.measurePassQty = row.passQty;
-                    row.measureFailQty = row.failQty;
-                } else {
-                    if (angular.isNumber(row.measure)) {
-                        const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
-                        row.measurePassQty = measurementPassed ? 1 : 0;
-                        row.measureFailQty = measurementPassed ? 0 : 1;
-                    } else {
-                        if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                            row.measurePassQty = 0;
-                            row.measureFailQty = 0;
+                //Calculate measurement pass/fail qtys since they are not stored in the database.
+                this.siCriteriaDTO.forEach(row => {
+                    if (row.numResultSn <= 0) {
+                        alert('NumResult <= 0');
+                        $log.error('Numresult error', row);
+                    }
+                    if (row.measurementType === 'V') {
+                        if (!this.isSerialized && row.preloadQtyType === '1') {
+                            row.measurePassQty = row.passQty;
+                            row.measureFailQty = row.failQty;
                         } else {
-                            row.measurePassQty = 1;
-                            row.measureFailQty = 0;
+                            if (angular.isNumber(row.measure)) {
+                                const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
+                                row.measurePassQty = measurementPassed ? 1 : 0;
+                                row.measureFailQty = measurementPassed ? 0 : 1;
+                            } else {
+                                if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                                    row.measurePassQty = 0;
+                                    row.measureFailQty = 0;
+                                } else {
+                                    row.measurePassQty = 1;
+                                    row.measureFailQty = 0;
+                                }
+                            }
                         }
                     }
-                }
-            }
-            if (row.measurementType === 'A') {
-                if (!this.isSerialized && row.preloadQtyType === '1') {
-                    row.measurePassQty = row.passQty;
-                    row.measureFailQty = row.failQty;
-                } else {
-                    if (row.attribute) {
-                        row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
-                        row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;
-                    } else {
-                        if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                            row.measurePassQty = 0;
-                            row.measureFailQty = 0;
+                    if (row.measurementType === 'A') {
+                        if (!this.isSerialized && row.preloadQtyType === '1') {
+                            row.measurePassQty = row.passQty;
+                            row.measureFailQty = row.failQty;
                         } else {
-                            row.measurePassQty = 1;
-                            row.measureFailQty = 0;
+                            if (row.attribute) {
+                                row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
+                                row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;
+                            } else {
+                                if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                                    row.measurePassQty = 0;
+                                    row.measureFailQty = 0;
+                                } else {
+                                    row.measurePassQty = 1;
+                                    row.measureFailQty = 0;
+                                }
+                            }
                         }
                     }
-                }
-            }
-            row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //Mark row to grey serial and piece cells.                    
-        });
+                    row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //Mark row to grey serial and piece cells.                    
+                });
 
-        //JPC 8/18/16 ID#31946 IP Record Tools
-        //this.ipToolUsageData = data.ipToolUsageData; //Todo update
+                //JPC 8/18/16 ID#31946 IP Record Tools
+                //this.ipToolUsageData = data.ipToolUsageData; //Todo update
 
-        //Update grid configuration now that the inspection is loaded. 		
-        this.gridCanEdit = !this.recordIsViewOnly;
+                //Update grid configuration now that the inspection is loaded. 		
+                this.gridCanEdit = !this.recordIsViewOnly;
 
-        this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
-        // });
+                this.setupRedborders();  //JPC 4/11/16 ID#31953 Setup red-border validations.
+            // });
 
     }
 
@@ -2644,15 +2635,15 @@ class SourceResultsController extends SourceInspectionController {
     //         }
     //     })
     // }
-    // //mwi 6/6/2016 #31965 - if there are existing open nonconformances associated to the inspection, prompt the user
-    // //to add the new failed criteria to an existing nonconformance.
-    // promptForNcCreation(saveMode) {
-    //     $log.info('IpInspectionDetailController::promptForNcCreation()');
+    //if there are existing open nonconformances associated to the inspection, prompt the user
+    //to add the new failed criteria to an existing nonconformance.
+    promptForNcCreation(saveMode) {
+        $log.info('IpInspectionDetailController::promptForNcCreation()');
 
-    //     this.saveMode = saveMode;
+        this.saveMode = saveMode;
 
-    //     angular.element('#CreateNcPrompt').modal('show');
-    // }
+        angular.element('#CreateNcPrompt').modal('show');
+    }
     // //mwi 6/6/2016 #31965 - if the user clicks the add to existing button on the promptForNcCreation popup, 
     // //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
     // addToExistingNc() {

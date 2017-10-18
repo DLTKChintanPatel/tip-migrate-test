@@ -4,8 +4,8 @@ import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class SupplierCommAdminController extends SupplierManagementController{
-    constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope) {
-        super('supplierCommAdmin', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope);
+    constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout) {
+        super('supplierCommAdmin', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.parent = SupplierManagementController;

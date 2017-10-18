@@ -23,19 +23,6 @@
                             </div>
                         </div> 
                     </div>               
-                <!--radio button filters-->
-                    <!-- <div class="col-sm-3">
-                        <form class="criteriaFilterRow padLeft">
-                            <div style="margin-top: 5px">Criteria Filter:&nbsp
-                                <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(true)" id="Incomplete" value="Incomplete"> Incomplete
-                    </label>
-                                <label class="radio-inline" style="margin-top: -5px">
-                        <input type="radio" name="inlineRadioOptions" ng-click="vm.setCriteriaFilterByIncomplete(false)" id="All" checked="checked" value="All"> All
-                    </label>
-                            </div>
-                        </form>
-                    </div> -->
                     <div class="col-sm-3">
                         <form class="criteriaFilterRow form-inline padLeft">
                             <div>
@@ -216,6 +203,57 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmCancel()">Cancel</button>
                     <button type="button" class="btn btn-primary" ng-click="vm.clickInspectionCompleteConfirmOk()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="modal fade" id="warnAndGoToList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" data-backdrop="static">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" ng-click="vm.WarnAndNavToList()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="modal fade" id="CreateNcQuestion" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    There are available defect criteria, would you like to create a Nonconformance?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" ng-click="vm.clickCreateNcQuestionCancel()">No</button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.clickCreateNcQuestionOk()">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Create NC Prompt -->
+<div class="modal fade" id="CreateNcPrompt" tabindex="-1" role="dialog" data-backdrop="static" >
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">Existing Nonconformances</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="CreateNcPromptGridContainer" dx-data-grid="vm.createNcPromptGridConfiguration"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.createNcPromptCancelClick()">Cancel</button>
+                    <button type="button" class="btn-sm" ng-click="vm.addToExistingNc()">Add to Existing</button>
+                    <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNewNC()">Create New NC</button> 
                 </div>
             </div>
         </div>
