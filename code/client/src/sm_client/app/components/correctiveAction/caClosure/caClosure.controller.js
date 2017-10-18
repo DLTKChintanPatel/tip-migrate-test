@@ -406,7 +406,7 @@ class CaClosureController extends CorrectiveActionController {
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
-            typeCode: this.caType.type,
+            typeCode: this.caType ? this.caType.type : null,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
