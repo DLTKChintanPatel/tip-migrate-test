@@ -44,7 +44,6 @@ import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
@@ -64,7 +63,6 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
@@ -86,6 +84,8 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
@@ -101,7 +101,6 @@ import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
-import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
@@ -350,6 +349,14 @@ public class SupplierMasterService {
         response.setSubtierSuppliers(temp);
            return response;
     }
+    
+    public List<SubtierSupplierListResponseDTO> getSupplierSubtiersList(SupplierListRequestDTO req){
+        
+        List<SubtierSupplierListResponseDTO> response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        
+        return response;
+    }
+    
     public List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList(BaseRequestDTO request){
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<SupplierRecoveryDocTypeResponseDTO> response = (List<SupplierRecoveryDocTypeResponseDTO>)(Object)gDllCodesDao.getGDllCodeList(businessUnitList, 57);
@@ -653,11 +660,13 @@ public class SupplierMasterService {
         businessUnits.add(req.getMasterBusinessUnit());
         
         //Insert record in SR_STAT_CHANGE
-        SrStatChange supplierStatus = req.getSupplierStatus();
+        SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
+        SrStatChange supplierStatus = new SrStatChange();
+        BeanUtils.copyProperties(supplierStatusDto, supplierStatus);
         supplierStatus.setVNumber(req.getSupplierNumber());
         supplierStatus.setCDatetime(dateUtils.getCurrentDBDate());
         supplierStatus.setLoginid(req.getLoginId());
-        supplierStatus.setSiteCode(req.getSiteCode());
+        supplierStatus.setSiteCode(req.isManageSupplierBySiteCode()? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode());
         Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus);
         
         //Update status in G_VENDOR
@@ -669,16 +678,14 @@ public class SupplierMasterService {
         
         //Create outbound record
         if(success){
-            this.updateGHostVendorStatus(supplierStatus, req, vendor, businessUnits);
+            this.updateGHostVendorStatus(supplierStatus, supplierStatusDto, req, vendor, businessUnits);
         }
         
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
-        response.setSupplierStatusList(status);
         return response;
     }
     
-    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
+    private void updateGHostVendorStatus(SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits) throws SQLException{                
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         BeanUtils.copyProperties(supplierStatus, gHostVendorStatus);
         gHostVendorStatus.setVStatus(supplierStatus.getNewStatus());
@@ -686,8 +693,7 @@ public class SupplierMasterService {
         gHostVendorStatus.setHostOrganization(gVendor.getHostOrganization());
         
         //Put status description
-        SrValidStatus statusCode = supplierStatusCodesDao.getSupplierStatusCode(supplierStatus.getSupplierStatus(), businessUnits);
-        gHostVendorStatus.setStatusDesc(statusCode.getStatusDesc());
+        gHostVendorStatus.setStatusDesc(supplierStatusDto.getStatusDescription());
         
         //Set the rating in outbound record
         BaseSupplierRequestDTO params = new BaseSupplierRequestDTO();
@@ -898,7 +904,7 @@ public class SupplierMasterService {
             qicRanksDAO.updateSrQICRanksRecord(srQicRanksUpdate);
             srQicListResponse.add(srQicRanksUpdate);
         }
-        response.setSrQicRanksList(srQicListResponse);
+        response.setSrQICRanksList(srQicListResponse);
        return response;
     }
 

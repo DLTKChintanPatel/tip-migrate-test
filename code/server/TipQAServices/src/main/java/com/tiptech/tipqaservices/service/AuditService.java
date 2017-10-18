@@ -216,18 +216,26 @@ public class AuditService {
         return response;
     }
     
-    public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit){
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AmType> auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
-        List<AmTypeDTO> amTypesResp = new ArrayList<>();
+    public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit) {
+        
         AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
-        for(AmType amType : auditTypes){
-            AmTypeDTO amTypeDto = new AmTypeDTO();
-            BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
-            amTypesResp.add(amTypeDto);
+        try {
+            List<AmTypeDTO> amTypesResp = new ArrayList<>();
+            List<AmType> auditTypes = new ArrayList<>();
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+            if (auditTypesToEdit != null && !auditTypesToEdit.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForEditing(businessUnit, auditTypesToEdit);
+            }
+            for (AmType amType : auditTypes) {
+                AmTypeDTO amTypeDto = new AmTypeDTO();
+                BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
+                amTypesResp.add(amTypeDto);
+            }
+            resposne.setAmTypes(amTypesResp);
+        } catch (Exception ex) {
+            resposne.setMessage(ex.getMessage());
         }
-        resposne.setAmTypes(amTypesResp);
         return resposne;
     }
     

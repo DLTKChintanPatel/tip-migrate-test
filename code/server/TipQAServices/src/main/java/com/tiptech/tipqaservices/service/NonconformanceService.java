@@ -1829,16 +1829,16 @@ public class NonconformanceService {
         List<GDefectCodes> ncDefectCodes = null;
  
         List<GProcessCodes> ncProcessCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
-        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseCcToTypeRel());
+        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseCcToTypeRel());
         if(ncResponse.getNcTypeObject().getUseDefToTypRel().equals("T")){
-            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDefToTypRel());
+            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDefToTypRel());
         }
         else if(!ncResponse.getNcTypeObject().getUseDefectLocRel().equals("T") && !ncResponse.getNcTypeObject().getUseProcessToDefect().equals("T")){
-             ncDefectCodes = defectCodesDAO.getDefectCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), "F");
+             ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), "F");
         }
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
-        List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(aRequest.getBusinessUnit());
-        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
+        List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnitList);
+        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
         List<String> subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnitList);
         ncResponse.setProcessCodes(ncProcessCodes);
@@ -1854,8 +1854,11 @@ public class NonconformanceService {
         if(!aRequest.isIsNcViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
             if (!lockResponse.isSuccess()) {
+                ncResponse.setRecordAlreadyLocked(true);
                 ncResponse.setMessage(lockResponse.getMessage());
                 ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }else{
+                ncResponse.setRecordAlreadyLocked(false);
             }
         }
 
@@ -1864,25 +1867,32 @@ public class NonconformanceService {
     
     public GDefectCodesListDTO getDefectCodesBasedOnProcCodeForNc(GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
         GDefectCodesListDTO response = new GDefectCodesListDTO();
-        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodesBasedOnProcCodeForNc(req.getBusinessUnit(), req.getProcessCode());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodesBasedOnProcCodeForNc(businessUnitList, req.getProcessCode());
         response.setDefectCodeList(ncDefectCodes);
         return response;
     }
     
     public GDefectCodesListDTO getDefectCodeBasedOnDefLocationForNc(GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
         GDefectCodesListDTO response = new GDefectCodesListDTO();
-        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodesBasedOnDefLocForNc(req.getBusinessUnit(), req.getDefectLocation());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDefectCodes> ncDefectCodes = defectCodesDAO.getDefectCodesBasedOnDefLocForNc(businessUnitList, req.getDefectLocation());
         response.setDefectCodeList(ncDefectCodes);
         return response;
     }
     
     public NcTypesResponseDTO getNcTypesToCreate(NcBaseDTO request)throws Exception {       
         NcTypesResponseDTO response = new NcTypesResponseDTO();
-        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-        List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList);
-        response.setNcTypeList(ncTypeList);
+        try {
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList);
+            response.setNcTypeList(ncTypeList);
+        } catch (Exception ex) {
+            logger.error("Exception occured while getting NC Types for Creation ", ex);
+            response.setMessage(ex.getMessage());
+        }
         return response;
     }
     
@@ -2391,7 +2401,8 @@ public class NonconformanceService {
     
     private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {   
         if(hastaskPlan(aNonconformance)){
-            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD")){
+            List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            if(nclineCList == null || nclineCList.isEmpty()){
                 List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
                 insertIntoNclineCFromNcline(nclineList);
             }
@@ -2406,7 +2417,11 @@ public class NonconformanceService {
                 aNonconformance.setNextEscDate(nextEscDate);
             }
             aNonconformance.setNcDateDis(dateUtils.getCurrentDBDate());
-            }
+        }
+        else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }   
         
         return aNonconformance;
     } 
@@ -2447,15 +2462,15 @@ public class NonconformanceService {
     }
     
     private Nonconform processNcToWCL(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws SQLException, IllegalAccessException, InvocationTargetException{
-        if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
-            if(hastaskPlan(aNonconformance)){
+        if(hastaskPlan(aNonconformance)){
+//            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
                 // insertIntoNclineDFromNcline();
                 insertDataInIntermediateStatses(aNonconformance);
-            }else{
-                response.setMessage("NO_TASKPLAN_ASSOCIATED");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                return aNonconformance;
-            }
+//            }
+        }else{
+            response.setMessage("NO_TASKPLAN_ASSOCIATED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return aNonconformance;
         }
          
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());

@@ -48,7 +48,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<String> subtierSuppliers;
     private List<GCaCode> ncCaCodes;
     private List<NcTaskCode> ncTaskCodeList;
-
+    private boolean recordAlreadyLocked;
 
     public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
@@ -204,6 +204,16 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setNcTaskCodeList(List<NcTaskCode> ncTaskCodeList) {
         this.ncTaskCodeList = ncTaskCodeList;
     }
+
+    public boolean isRecordAlreadyLocked() {
+        return recordAlreadyLocked;
+    }
+
+    public void setRecordAlreadyLocked(boolean recordAlreadyLocked) {
+        this.recordAlreadyLocked = recordAlreadyLocked;
+    }
+    
+    
 
     
     

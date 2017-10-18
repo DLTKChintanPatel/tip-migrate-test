@@ -14,15 +14,17 @@ import java.util.List;
  * @author Dhaivat
  */
 public class SrQICRanksSaveResponseDTO extends BaseDTO{
-    private List<SrQicRanks> srQicRanksList;
+    private List<SrQicRanks> srQICRanksList;
 
-    public List<SrQicRanks> getSrQicRanksList() {
-        return srQicRanksList;
+    public List<SrQicRanks> getSrQICRanksList() {
+        return srQICRanksList;
     }
 
-    public void setSrQicRanksList(List<SrQicRanks> srQicRanksList) {
-        this.srQicRanksList = srQicRanksList;
+    public void setSrQICRanksList(List<SrQicRanks> srQICRanksList) {
+        this.srQICRanksList = srQICRanksList;
     }
+
+
     
     
 }

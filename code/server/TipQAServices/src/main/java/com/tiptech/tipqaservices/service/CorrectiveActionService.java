@@ -539,9 +539,8 @@ public class CorrectiveActionService {
                     response.setCaRecord(originalCaRecord);
                 }
                 if(isSuccess && (request.isIsCaCreating())){ 
-                    Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-                    this.updateActionHistory(caRecords, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
-                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecords.getBusinessUnit(), caRecords.getCasn(), caRecords.getTypeRev(), caRecords.getCaType(), caRecords.getCaSupplier(), caRecords.getSiteCode(), false, request.getLoginId());
+                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
+                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
                     response.setCaCauseCodes(caData.getCaCauseCodes());
                     response.setRiskAssessmentLevels(caData.getRiskAssessmentLevels());

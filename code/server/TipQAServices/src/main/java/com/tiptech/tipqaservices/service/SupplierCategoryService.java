@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
@@ -67,6 +69,9 @@ public class SupplierCategoryService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
     
     @Autowired
     private GVendorDAO gVendorDao;
@@ -310,8 +315,19 @@ public class SupplierCategoryService {
                 if (!oldWeights.containsKey(qicCode)) { 
                     //Add new QIC in all supplier master record
                     List<GVendor> gVendorList = gVendorDao.getAllSupplierByCategory(request.getSrCategory(), request.getBusinessUnit());
+                    GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
                     for(GVendor gVendor : gVendorList){
-                        qicRanksDao.addQicOnCategoryUpdate(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode));
+                        if(buObj.getActivateSupplierBySiteCode().equals("T")){
+                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
+                            for(GVendorSites gVendorSites: gVendorSitesList){
+                                qicRanksDao.addQicOnCategoryUpdate(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), gVendorSites.getSiteCode());
+                            }
+                        }
+                        else{
+                            String siteCode = buObj.getDefaultSiteCode();
+                            qicRanksDao.addQicOnCategoryUpdate(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), siteCode);
+                        }
+                        
                     }
                 }
             }
