@@ -3,8 +3,8 @@ import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
 class IntroductionController extends SupplierCommAdminController{
-    constructor(introductionService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(introductionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(introductionService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(introductionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.introductionService = introductionService;   

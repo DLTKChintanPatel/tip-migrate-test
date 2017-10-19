@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 class OneMonthController extends ProcessMonthlyResultsController {
-    constructor(oneMonthService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope) {
-        super('processMonthlyResults', dataService, processmonthlyresultsdomain, oneMonthService, $state, $stateParams, $q, $scope);
+    constructor(oneMonthService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
+        super('processMonthlyResults', dataService, processmonthlyresultsdomain, oneMonthService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();  
         $scope.$on('UPDATE_LANG',function(event,arg){

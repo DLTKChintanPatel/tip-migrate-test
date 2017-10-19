@@ -4,8 +4,8 @@ import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class LetterDistributionController extends SupplierManagementController{
-    constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location) {
-        super('letterDistribution', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('letterDistribution', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.parent = SupplierManagementController;

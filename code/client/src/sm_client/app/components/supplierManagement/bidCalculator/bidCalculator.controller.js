@@ -4,19 +4,30 @@ import GridController from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 
 class BidCalculatorController extends ComponentController{
-    constructor(dataService, bidCalculatorService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
+    constructor(dataService, bidCalculatorService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
         super('bidCalculator', dataService, $state, $q, $scope);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.bidCalculatorService = bidCalculatorService;   
         this.vari = this.dataService.returnLanguage();  
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }  
         this.partNumber = "";
         this.partNumberDescription = "";
         this.commodityCode = "";
         this.supplierList = [];      
         this.supplierBidsAndData = [];
         this.gridContainer = 'gridContainer';
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = true;
         
         $scope.$on('UPDATE_LANG',function(event,arg){

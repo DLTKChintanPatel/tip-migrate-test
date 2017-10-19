@@ -10,6 +10,7 @@ class SourceIdentificationController extends SourceInspectionController {
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.recordIsViewOnly = false;
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
         this.sourceIdentificationGridContainer = 'sourceIdentificationGridContainer';
@@ -262,7 +263,8 @@ class SourceIdentificationController extends SourceInspectionController {
             if(this.siIdentificationData.siPartRecord.traceBySerialNumber == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
                 angular.element('#siSerial').modal('show'); 
             }
-        }                
+        }
+        this.applyMenuItemAccess();                
     }
 
     // Initiate Criteria on status of W 
@@ -278,6 +280,25 @@ class SourceIdentificationController extends SourceInspectionController {
                     
                 }
             }); 
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+      if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.recordIsViewOnly = true;
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);   
+        if(this.siIdentificationData.message){
+            this.warningMessage = this.siIdentificationData.message;
+            angular.element('#warningMess').modal('show');  
+        }
     }
 
     createSI(){

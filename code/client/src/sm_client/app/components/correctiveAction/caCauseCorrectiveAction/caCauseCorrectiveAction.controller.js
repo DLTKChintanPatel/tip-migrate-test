@@ -747,10 +747,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsCauseCorrect336){
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
             this.warningMessage = "You are not authorized to access Cause/Corrective Action";
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsCauseCorrect336.accessType == "V"){
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
             this.setScreenViewOnly();
         }
     }
@@ -814,7 +814,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord.caType
+        let caType = this.caRecord ? this.caRecord.caType : null
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,

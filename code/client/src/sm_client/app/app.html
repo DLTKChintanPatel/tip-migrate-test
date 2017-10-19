@@ -200,7 +200,7 @@
                         <span class="title">Dashboard</span>
                     </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmAMAudit384 && !vm.userData.menuAccessMap.AMfrmAmType472 }">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmAMAudit384 }">
                         <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
                         <i class="fa fa-search-plus"></i>
                         <span class="title">Audit Management</span>
@@ -214,19 +214,19 @@
                         <span class="title">Audit Management</span>
                     </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmCaProcess1 && !vm.userData.menuAccessMap.CAfrmCaType416}">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier}">
                         <a ui-sref="app.correctiveaction.calist">
                         <i class="glyphicon glyphicon-ok" aria-hidden="true"></i>
                         <span class="title">Corrective Action</span>
                     </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmNcProcess65 && !vm.userData.menuAccessMap.NCfrmNcType372 }">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier }">
                         <a ui-sref="app.nonconformance.nclist">
                         <i class="glyphicon glyphicon-remove-circle"></i>
                         <span class="title">Non-Conformance</span>
                     </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && !vm.userData.menuAccessMap.RIfrmRiSetup480 }">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}">
                         <a ui-sref="app.sourceinspection.sourcelist">
                         <i class="glyphicon glyphicon-check"></i>
                         <span class="title">Source Inspection</span>
