@@ -1040,7 +1040,7 @@ public class CorrectiveActionService {
             case "WCA":
                 List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
                 if(calineDList == null || calineDList.isEmpty()){
-                    response.setMessage("DISCREPANCY"+req.getCasn());
+                    response.setMessage("WARN_DISCREPANCY_LETTER");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                     return response;
                 }
