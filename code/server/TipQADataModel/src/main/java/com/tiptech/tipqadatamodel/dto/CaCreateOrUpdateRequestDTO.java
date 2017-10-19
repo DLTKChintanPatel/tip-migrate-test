@@ -31,7 +31,8 @@ public class CaCreateOrUpdateRequestDTO {
     private String caPo;
     private String caPnRev;
     //Part Description
-    private long caLn;
+    private Long caLn;
+    private Long releaseNum;
     private String mfgPartNumber;
     private String caCommodity;
     private String caSupPn;
@@ -186,12 +187,20 @@ public class CaCreateOrUpdateRequestDTO {
         this.caSupplier = caSupplier;
     }
 
-    public long getCaLn() {
+    public Long getCaLn() {
         return caLn;
     }
 
-    public void setCaLn(long caLn) {
+    public void setCaLn(Long caLn) {
         this.caLn = caLn;
+    }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
     }
 
     public BigDecimal getCaLotQty() {
