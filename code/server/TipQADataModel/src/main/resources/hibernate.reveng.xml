@@ -845,4 +845,5 @@
   <table-filter match-name="G_UI_LAYOUT"/>
   <table-filter match-name="SR_QIC_CODES"/>
   <table-filter match-name="G_SEC_TO_DIS_CD_REL"/>
+  <table-filter match-name="G_VENDOR_SUBTIERS"/>
 </hibernate-reverse-engineering>

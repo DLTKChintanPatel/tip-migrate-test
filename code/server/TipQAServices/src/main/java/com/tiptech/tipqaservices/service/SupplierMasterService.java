@@ -23,7 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorSubtierDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
@@ -38,7 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GVendorSubtier;
+import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
@@ -114,6 +114,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -149,7 +150,7 @@ public class SupplierMasterService {
     private GVendorSitesDAO gVendorSitesDAO;
     
     @Autowired
-    private GVendorSubtierDAO gVendorSubtierDAO;
+    private GVendorSubtiersDAO gVendorSubtierDAO;
 
     @Autowired 
     MemoService memoService;
@@ -370,8 +371,9 @@ public class SupplierMasterService {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         // check for valid new sub
         GVendor subvend = gVendorDAO.getGVendor(req.getNewSubtierNumber(), req.getBusinessUnit());
-        if ( subvend.getSubtierType() == "P" || subvend.getRStatus() != "A" ) {
+        if ( "P".equals(subvend.getSubtierType()) || ! "A".equals(subvend.getRStatus()) ) {
             // not a valid type
+            logger.log(Level.DEBUG, "addSubtierSupplier: " + subvend.getSubtierType() + ":" + subvend.getRStatus());
             response.setMessage("INVALID_SUBTIER_SUPPLIER");
             return response;
         }
@@ -379,7 +381,7 @@ public class SupplierMasterService {
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
         
         // insert site xref
-        GVendorSubtier link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
+        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
         
         if ( link == null) {
             response.setMessage("SUBTIER_CREATE_FAILED");
