@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSubtierDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GVendorSubtier;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
@@ -84,6 +86,8 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
@@ -117,6 +121,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+
 /**
  *
  * @author rs
@@ -142,6 +147,9 @@ public class SupplierMasterService {
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
+    
+    @Autowired
+    private GVendorSubtierDAO gVendorSubtierDAO;
 
     @Autowired 
     MemoService memoService;
@@ -333,7 +341,7 @@ public class SupplierMasterService {
             smRecord.setToolMfgOnly(req.getSupplierLimitedToToolManufacturing());
             smRecord.setBusinessUnit(req.getBusinessUnit());
             smRecord.setSrCategory(req.getSrCategory());
-            smRecord.getSubtierType(req.getSubtierType());
+            smRecord.setSubtierType(req.getSubtierType());
             smRecord.setDateLastLogin(req.getDateSupplierLastLoggedIn());
             smRecord.setPymntYrToDateAmt(req.getPaymentYearToDate());
             smRecord.setSupplierMtsn(req.getSupplierMtsn());
@@ -350,9 +358,54 @@ public class SupplierMasterService {
            return response;
     }
     
-    public List<SubtierSupplierListResponseDTO> getSupplierSubtiersList(SupplierListRequestDTO req){
+    public SubtierSupplierListResponseDTO getSupplierSubtiersList(SupplierListRequestDTO req){
         
-        List<SubtierSupplierListResponseDTO> response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        SubtierSupplierListResponseDTO response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        
+        return response;
+    }
+    
+    public SubtierSupplierListResponseDTO addSubtierSupplier(SubtierSupplierAddDTO req) {
+        
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        // check for valid new sub
+        GVendor subvend = gVendorDAO.getGVendor(req.getNewSubtierNumber(), req.getBusinessUnit());
+        if ( subvend.getSubtierType() == "P" || subvend.getRStatus() != "A" ) {
+            // not a valid type
+            response.setMessage("INVALID_SUBTIER_SUPPLIER");
+            return response;
+        }
+        // get site pk
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        
+        // insert site xref
+        GVendorSubtier link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
+        
+        if ( link == null) {
+            response.setMessage("SUBTIER_CREATE_FAILED");
+            return response;
+        }
+        //
+        response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        
+        return response;
+    }
+    
+    public SubtierSupplierListResponseDTO delSubtierSupplier(SubtierSupplierDeleteDTO req) {
+        
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        
+        GVendor subvend = gVendorDAO.getGVendor(req.getDelSubtierNumber(), req.getBusinessUnit());
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        
+        boolean success = gVendorSubtierDAO.DeleteSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
+        
+        if ( ! success ) {
+            response.setMessage("SUBTIER_DELETE_FAILED");
+            return response;
+        }
+        
+        response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
         
         return response;
     }

@@ -451,7 +451,7 @@ public class GVendor  implements java.io.Serializable {
         return this.subtierType;
     }
     
-    public void getSubtierType(String subtierType) {
+    public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
     }
     

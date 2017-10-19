@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
@@ -121,18 +123,43 @@ public class SupplierMasterController {
     }
     
     @RequestMapping(value = "/supplierMaster/getSubtierSuppliersList", method = RequestMethod.PUT)
-    public @ResponseBody List<SubtierSupplierListResponseDTO> getSupplierSubtiersList(@RequestBody SupplierListRequestDTO req){
-        List<SubtierSupplierListResponseDTO> response = new ArrayList();
+    public @ResponseBody SubtierSupplierListResponseDTO getSupplierSubtiersList(@RequestBody SupplierListRequestDTO req){
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         try {
-               response = supplierMasterService.getSupplierSubtiersList(req);
+            response = supplierMasterService.getSupplierSubtiersList(req);
         } catch (Exception e){
             System.out.println(req.toString());
             logger.error(e.getMessage(),e);
-            //response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/supplierMaster/addSubtierSupplier", method = RequestMethod.PUT)
+    public @ResponseBody SubtierSupplierListResponseDTO addSubtierSupplier(@RequestBody SubtierSupplierAddDTO req){
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        try {
+            response = supplierMasterService.addSubtierSupplier(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response.setMessage("Request failed: " + e.getMessage());
         }
         return response;
     }
 
+    @RequestMapping(value = "/supplierMaster/delSubtierSupplier", method = RequestMethod.PUT)
+    public @ResponseBody SubtierSupplierListResponseDTO delSubtierSupplier(@RequestBody SubtierSupplierDeleteDTO req){
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        try {
+            response = supplierMasterService.delSubtierSupplier(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response.setMessage("Request failed: " + e.getMessage());
+        }
+        return response;
+    }
     @RequestMapping(value = "/sm/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req){
         SmCreateOrUpdateResponseDTO response = null;

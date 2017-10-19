@@ -6,8 +6,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -81,18 +81,17 @@ public class GVendorDAO {
         return vendor;
     }
     
-    private List<SubtierSupplierListResponseDTO> getSubtiers(String vid, String site, String bu, int level) {
-        List<SubtierSupplierListResponseDTO> tlist = new ArrayList();
+    private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
+        List<SubtierSupplierListItemDTO> tlist = new ArrayList();
         
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("select v.v_number, v.v_name, v.v_type, v.supplier_status, v.v_status, v2.v_type as parent_type, v.sr_category, v.v_buss_code,\n" +
-                "    v.tool_mfg_only, v.subtier_type, v.business_unit, v.parent_v_number, v.issuing_agency_code, \n" +
+        sb.append("select v.v_number, v.v_name, v.v_type, v.v_status, v.supplier_status, v.parent_v_number, v.sr_category, v.v_buss_code,\n" +
+                "    v.tool_mfg_only, v.subtier_type, v.business_unit, v.issuing_agency_code, \n" +
                 "    v.enterprise_identifier, v.g_vendor_pk, vs2.site_code\n" +
                 "from g_vendor_sites vs\n" +
                 "inner join g_vendor_subtiers vst on vst.G_VENDOR_SITES_PK = vs.G_VENDOR_SITES_PK\n" +
                 "inner join g_vendor v on v.G_VENDOR_PK = vst.G_VENDOR_PK\n" +
                 "left outer join g_vendor_sites vs2 on vs2.V_NUMBER = v.V_NUMBER and vs2.BUSINESS_UNIT = v.BUSINESS_UNIT\n" +
-                "left outer join g_vendor v2 on v2.V_NUMBER = v.parent_v_number and v2.business_unit = v.business_unit\n" +
                 "where vs.v_number = :supplier and vs.business_unit = :bu and vs.site_code = :site" );
         
         Session session = sessionFactory.getCurrentSession();
@@ -104,15 +103,16 @@ public class GVendorDAO {
         List<Object[]> gVendorSites = query.list();  
         
         for (Object[] queryResult : gVendorSites) {
-            SubtierSupplierListResponseDTO dto = new SubtierSupplierListResponseDTO(queryResult, Integer.toString(level));
-            String site_code = (String)queryResult[15];
+            SubtierSupplierListItemDTO dto = new SubtierSupplierListItemDTO(queryResult, Integer.toString(level));
+            String site_code = (String)queryResult[14];
             int idx = tlist.indexOf(dto);
             if ( idx == -1 ) {
                 tlist.add(dto);
             } 
-            if ( site_code != null && site_code.length() > 0) {
-                // Recursively calling itself with the current level results
-                List<SubtierSupplierListResponseDTO> res = getSubtiers(dto.getSupplierNumber(), (String)queryResult[15], dto.getBusinessUnit(), level + 1);
+            //Recursively calling itself with the current level results, depth limited to 5
+            if ( site_code != null && site_code.length() > 0 && level < 5) {
+                // 
+                List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1);
                 if ( res.size() > 0 ) {
                     if ( idx > -1 && (idx + 1) < tlist.size() ) {
                         tlist.addAll(idx + 1, res);
@@ -125,10 +125,11 @@ public class GVendorDAO {
         return tlist;
     }
     
-    public List<SubtierSupplierListResponseDTO> getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
-        List<SubtierSupplierListResponseDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1);
-        
-        return subtierSuppliers;
+    public SubtierSupplierListResponseDTO getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
+        SubtierSupplierListResponseDTO subtierResponse = new SubtierSupplierListResponseDTO();
+        List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1);
+        subtierResponse.setSubtiers(subtierSuppliers);
+        return subtierResponse;
     }
     
     public List<String> getSubtierSuppliers(String primarySupplier, String siteCode, String businessUnit){
