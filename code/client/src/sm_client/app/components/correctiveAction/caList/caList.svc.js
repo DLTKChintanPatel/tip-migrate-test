@@ -86,6 +86,21 @@ class caListService {
                 alignment: 'center',
                 dataField: 'caSummary',
                 caption: lang.CA_SUMMARY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caPo',
+                caption: lang.PO_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caLn',
+                caption: lang.PO_LINE_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM
             }
         ];
         return columns;
