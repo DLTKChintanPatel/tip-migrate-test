@@ -14,23 +14,26 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.clickAdd()">
-                    <span class="glyphicon glyphicon-plus"></span>
-                </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.clickDelete()">
-                    <span class="glyphicon glyphicon-minus"></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmViewOnly"> 
-                    <span class="glyphicon glyphicon-remove"></span>
-                </button>
+                <div class="div-display-inline" ng-show="!vm.isSmViewOnly"> 
+                    <button class="btn btn-default" title="New" ng-disabled="vm.isSmViewOnly || !vm.subtAdd" ng-click="vm.clickAdd()">
+                        <i class="glyphicon glyphicon-plus"></i>
+                    </button>
+                    <button class="btn btn-default" title="Delete" ng-disabled="vm.isSmViewOnly || !vm.subtDel" ng-click="vm.clickDelete()">
+                        <i class="glyphicon glyphicon-minus"></i>
+                    </button>
+                    <button class="btn btn-default" title="Cancel" ng-disabled="vm.isSmViewOnly || !vm.subtCancel" ng-click="vm.clickCancel()">
+                        <i class="glyphicon glyphicon-remove"></i>
+                    </button>
+                </div>
+
             </div>
         </div>
-             <tipgrid gridcontainer="vm.smAssociatedSubtiersGridContainer" gridconfig="vm.smAssociatedSubtiersGridConfig" results="vm.smAssociatedSubtiersGridData" gridcanedit="vm.smAssociatedSubtiersgridCanEdit"></tipgrid>
-        <div class="fixed-footer-button" ng-show="vm.smPwadmin.allowDocumentCreation == 'T'">
+        <tipgrid gridcontainer="vm.smAssociatedSubtiersGridContainer" gridconfig="vm.smAssociatedSubtiersGridConfig" results="vm.smAssociatedSubtiersGridData" gridcanedit="vm.smAssociatedSubtiersgridCanEdit"></tipgrid>
+        <div class="fixed-footer-button" ng-show="!vm.isSmViewOnly">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()">{{vm.vari[0].CREATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()">{{vm.vari[0].CREATE}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 <!-- CA Type Select -->
