@@ -254,6 +254,7 @@ class SourceResultsController extends SourceInspectionController {
             //this.setupAttachBars(this.standardRemarkAttachSettings);
 
             this.getGridAndData();
+            this.applyMenuItemAccess(); 
             //this.getStandardRemarkGridAndData();
             // this.getCommonCriteriaLookup();
             // this.getIPRecordToolsGridSettings();
@@ -2869,6 +2870,25 @@ class SourceResultsController extends SourceInspectionController {
     // }
     allowCriteriaValidationFromOperationStatus(operationStatus) {
         return this.sourceResultsService.allowCriteriaValidationFromOperationStatus(operationStatus, this.operationStatus)
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+      if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {   
+        if(this.data.message){
+            this.warningMessage = this.data.message;
+            angular.element('#warningMess').modal('show');  
+        }else{
+            this.recordIsViewOnly = true;
+            this.sourceResultsgridCanEdit = false;
+        }
     }
 
     stripMetaTitleTag(textHTML) {

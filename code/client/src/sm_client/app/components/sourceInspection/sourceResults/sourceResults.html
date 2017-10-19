@@ -182,11 +182,11 @@
     </div>
     <div class="fixed-footer-button">
         <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveButtonClick()">{{vm.vari[0].SAVE}}</button>
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveButtonClick()" ng-hide="vm.recordIsViewOnly">{{vm.vari[0].SAVE}}</button>
         </div>
         <div class="div-display-inline">
                 <!-- ng-disabled="vm.siInspection.isIpClosed() || vm.recordIsViewOnly || vm.data.siPwadmin.allowCompleteInspection != 'T'" -->
-            <button class="btn btn-primary btn-md" type="submit" name="button" ng-click="vm.inspectionCompleteClick()">{{vm.vari[0].COMPLETE}}</button>
+            <button class="btn btn-primary btn-md" type="submit" name="button" ng-click="vm.inspectionCompleteClick()" ng-hide="vm.recordIsViewOnly">{{vm.vari[0].COMPLETE}}</button>
         </div>
         <div class="div-display-inline">
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>

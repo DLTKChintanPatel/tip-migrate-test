@@ -20,7 +20,7 @@ class AuditResultController extends AuditProcessController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate(self);;
+                self.activate(self);
             });
         }
         this.params = this.domain.getAuditIdentificationParams();
@@ -387,7 +387,8 @@ class AuditResultController extends AuditProcessController {
             }
             this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements);
             let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);            
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.applyMenuItemAccess();            
             if(this.isRecordViewOnly){
                 this.lookUpUIElementById[5].isReadOnly = true;
                 this.auditorsRemarksAttachSettings.isViewOnly = true;
@@ -463,6 +464,22 @@ class AuditResultController extends AuditProcessController {
     saveConfiguration() {
         let auditType = this.uiDataSource.auditType? this.uiDataSource.auditType : this.params.auditTypeCode;
         this.saveUILayout(auditType);
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+       if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V"){        
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {  
+            this.gridCanEdit = false;
+            this.isAuditReadOnly = true; 
+            let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements];
+            super.setScreenViewOnly(combinedArrayOfAllSection);
     }
         
     reassignAudit(){

@@ -31,7 +31,7 @@ class AuditIdentificationController extends AuditProcessController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate(self);;
+                self.activate(self);
             });
         }
 
@@ -178,6 +178,7 @@ class AuditIdentificationController extends AuditProcessController {
             let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
             this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
+            this.applyMenuItemAccess();
         });
     }
     assingViewDataSources(criticalView, standardView, adminDrawerView) {
@@ -625,6 +626,21 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(vari[0]);
         this.gridConfigForPartNumberList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartNumberList, this.partNumberListGenericName);                                                    
         this.gridConfigForPartNumberList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.gridConfigList, this.vari[0]);
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+       if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {  
+        this.isAuditReadOnly = true; 
+        let combinedArrayOfAllSection = [this.criticalView, this.standardView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     clickSave() {
