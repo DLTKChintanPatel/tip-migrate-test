@@ -1149,17 +1149,9 @@ class ncDispositionController extends NonconformanceController {
                 this.isFromNcUIConfig = true;
                 this.scope.highestLine = '';
             }
-            else if(this.ncRecord){
-                if(this.ncRecord.ncStatus){
-                    if(!this.userData.menuAccessMap.PStsDisposition349 && this.userData.isWebAdmin != true){
-                        this.$state.go('error', { data: "User do not have access to the screen: Disposition (WD)" }); 
-                    }
-                    else if((this.userData.menuAccessMap.PStsDisposition349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WD'){
-                        this.setScreenViewOnly();
-                    }
-                    else if(this.ncType.activateDispositionManager == 'T'){
-                        this.warningMessage = this.vari[0].DM_IS_ACTIVE
-                        angular.element('#warningMess').modal('show');
+            else if(!this.userData.restrictSupplier ){
+                if(this.ncRecord && this.ncRecord.ncStatus){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD'){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1167,8 +1159,33 @@ class ncDispositionController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
             }
-            
-            // this.enableDisableFields();
+            else if(this.userData.restrictSupplier){
+                if(this.ncRecord && this.ncRecord.ncStatus){
+                    //TODO: Need to remove after TUG
+                    // if(!this.userData.menuAccessMap.PStsDisposition349 && this.userData.isWebAdmin != true){
+                    //     this.$state.go('error', { data: "User do not have access to the screen: Disposition (WD)" }); 
+                    // }
+                    // else if((this.userData.menuAccessMap.PStsDisposition349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WD'){
+                    //     this.setScreenViewOnly();
+                    // }
+                    // else if(this.ncType.activateDispositionManager == 'T'){
+                    //     this.warningMessage = this.vari[0].DM_IS_ACTIVE
+                    //     angular.element('#warningMess').modal('show');
+                    //     this.setScreenViewOnly();
+                    // }
+
+
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD'){
+                        this.setScreenViewOnly();
+                    }
+                }
+                else{
+                    this.setScreenViewOnly();
+                }
+            }
+            if(this.isFromNcUIConfig != true){
+                this.enableDisableFields();
+            }
             // this.updateViews();
             this.drawAsterisks();
         });
@@ -1617,7 +1634,7 @@ class ncDispositionController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
+        if (eventType === "stateChange" && this.ncRecord) {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
@@ -1626,7 +1643,7 @@ class ncDispositionController extends NonconformanceController {
             }
             doLogout = false;
         }
-        if (eventType === "unloadHandler") {
+        if (eventType === "unloadHandler" && this.ncRecord) {
             if (this.dispositionAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
                 this.causeAttachSettings.viewingDoc = false;
                 this.standardDispoAttachSettings.viewingDoc = false;

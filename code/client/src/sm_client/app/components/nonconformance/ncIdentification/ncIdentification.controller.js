@@ -615,11 +615,23 @@ class NcIdentificationController extends NonconformanceController {
                 this.setScreenViewOnly();
                 this.isFromNcUIConfig = true;
             }
-            else if(this.ncRecord){
-                if(this.ncRecord.ncStatus){
-                    if(this.ncRecord.ncStatus != 'NEW'){
+            else if(!this.userData.restrictSupplier){
+                if(this.ncRecord && this.ncRecord.ncStatus){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
                         this.setScreenViewOnly();
                     }
+                }
+                else{
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(this.userData.restrictSupplier){
+                if(this.ncRecord && this.ncRecord.ncStatus){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
+                        this.setScreenViewOnly();
+                    }
+                }else {
+                    this.setScreenViewOnly();
                 }
             }
             this.drawAsterisks();
@@ -1288,7 +1300,7 @@ class NcIdentificationController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
+        if (eventType === "stateChange" && this.ncRecord) {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
@@ -1297,7 +1309,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             doLogout = false;
         }
-        if (eventType === "unloadHandler" && this.ncRecord.ncsn) {
+        if (eventType === "unloadHandler" && this.ncRecord ) {
             $log.info("unloadHandler");
             super.cleanup();
             this.saveNcDataToDb(true);

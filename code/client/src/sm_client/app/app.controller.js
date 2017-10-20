@@ -80,8 +80,14 @@ class AppController extends ComponentController {
                 //If userData does not returned from the server try again
                 setTimeout(this.waitForUserData, 1000);
             }
+
         }
         this.waitForUserData();
+        // this.waitForUserData = () =>{
+        //     if((!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))){
+
+        //     }
+        // }
         // this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);

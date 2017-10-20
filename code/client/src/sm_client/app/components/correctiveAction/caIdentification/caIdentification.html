@@ -36,6 +36,11 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-if="vm.caPwadmin.allowProcNew == 'T' && !vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
             </div-->
         </div>
+        <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig">
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
+            </div>
+        </div>
         <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
