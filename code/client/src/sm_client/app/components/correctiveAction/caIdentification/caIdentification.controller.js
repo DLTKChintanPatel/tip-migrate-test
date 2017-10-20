@@ -66,9 +66,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+        if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
@@ -531,11 +530,24 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
-            this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
-            this.setScreenViewOnly();
+        if(this.isFromCaUIConfig == false){
+            if(this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(!this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            
         }
     }
 

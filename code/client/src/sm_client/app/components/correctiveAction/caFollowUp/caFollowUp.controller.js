@@ -11,6 +11,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caFollowUpService = caFollowUpService;
+        this.isFromCaUIConfig = false;
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();
@@ -22,7 +23,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.lookUp = {};
         this.caRecord = {};
         this.caDomainData = this.domain.getDomainData();
-        this.caType = this.caDomainData.caTypes;
+        this.caType = this.caDomainData.caTypes? this.caDomainData.caTypes : this.domain.getCaType();
         this.caPwadmin = this.domain.getCaPwadmin(); 
     }
     
@@ -91,7 +92,7 @@ class CaFollowUpController extends CorrectiveActionController {
         }
         
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+        if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
@@ -371,8 +372,10 @@ class CaFollowUpController extends CorrectiveActionController {
     /**Show task plan button if one or more ca line item has task planning enabled*/
     showHideTaskPlanningButton(){
         this.hasTaskPlans = false
-        for(var i = 0; i<this.caDomainData.calineCaCo.length && !this.hasTaskPlans; i++){
-            this.hasTaskPlans = this.caDomainData.calineCaCo[i].detailTaskPlanReq === 'T'? true: false; 
+        if(this.isFromCaUIConfig == false){
+            for(var i = 0; i<this.caDomainData.calineCaCo.length && !this.hasTaskPlans; i++){
+                this.hasTaskPlans = this.caDomainData.calineCaCo[i].detailTaskPlanReq === 'T'? true: false; 
+            }
         }
     }
 
@@ -444,12 +447,25 @@ class CaFollowUpController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
-            this.warningMessage = "You are not authorized to access Followup Tab";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
-            this.setScreenViewOnly();
+        if(this.isFromCaUIConfig == false){
+            if(!this.restrictSupplier.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Followup Tab";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Followup Tab";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
         }
+        
     }
 
     /**Validate required fields */
@@ -500,7 +516,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord.caType
+        let caType = this.caType.type
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -545,7 +561,11 @@ class CaFollowUpController extends CorrectiveActionController {
             this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
@@ -553,6 +573,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.showHideFieldsBasedOnCaType();
             this.showHideTaskPlanningButton();
             this.updateViews();
+            this.applyMenuItemAccess();
         });
     }
 

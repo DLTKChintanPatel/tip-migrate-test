@@ -541,20 +541,22 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         this.isNcNonTraceable = false
-        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
-            this.lookUpUIElementById["lineQty"].isReadOnly = false
-            this.isNcNonTraceable = true;
+        if(this.isFromNcUIConfig == false){
+            if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
+                this.lookUpUIElementById["lineQty"].isReadOnly = false
+                this.isNcNonTraceable = true;
+            }
+            
+            if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
+                this.isProcessVisible = false;
+            } 
         }
-        
-        if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
-            this.isProcessVisible = false;
-        } 
 
     }
 
     drawAsterisks() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-        if(ncType){
+        if(ncType && this.ncRecord){
             this.lookUpUIElementById["ncDesc"].isRequired = false;
             if(ncType.mustEnterNonconformDesc == "P"){
                 this.lookUpUIElementById["ncDesc"].isRequired = true;
@@ -1381,23 +1383,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             }
-            else if(this.ncRecord){
-                if(this.ncRecord.ncStatus ){
-                    if(this.ncRecord.ncStatus == 'WA'){
-                        this.warningMessage = this.vari[0].NC_AT_WA
-                        angular.element('#warningMess').modal('show');
-                        this.setScreenViewOnly();
-                    }
-                    if(!this.userData.menuAccessMap.PStsCreatePreNew349 && this.userData.isWebAdmin != true){
-                        this.$state.go('error', { data:"User do not have access to the screen: Discrepancy(NEW)" }); 
-                    }
-                    else if(!this.userData.menuAccessMap.PStsCreatePreSupRvw349 && this.userData.isWebAdmin != true){
-                        this.$state.go('error', { data: "User do not have access to the screen: Supervisor Review(SPR)" }); 
-                    }
-                    else if( !this.userData.menuAccessMap.PStsCreatePrePredis349 && this.userData.isWebAdmin != true){
-                        this.$state.go('error', { data: "User do not have access to the screen: Waiting Predisposition(WPD)" }); 
-                    }
-                    else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'NEW' && this.userData.menuAccessMap.PStsCreatePreNew349.accessType == 'V' && this.userData.isWebAdmin != true)){
+            else if(!this.userData.restrictSupplier){
+                if(this.ncRecord && this.ncRecord.ncStatus ){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' ||  (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW')){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1405,11 +1393,38 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
             }
-            if(this.isFromNcUIConfig != true){
-                this.enableDisableFields();
-                // this.updateViews();
-                this.drawAsterisks();
+            else if(this.userData.restrictSupplier ){
+                if(this.ncRecord && this.ncRecord.ncStatus ){
+                    //TODO: Need to add after TUG
+                    // if(this.ncRecord.ncStatus == 'WA'){
+                    //     this.warningMessage = this.vari[0].NC_AT_WA
+                    //     angular.element('#warningMess').modal('show');
+                    //     this.setScreenViewOnly();
+                    // }
+                    // if(!this.userData.menuAccessMap.PStsCreatePreNew349 && this.userData.isWebAdmin != true){
+                    //     this.$state.go('error', { data:"User do not have access to the screen: Discrepancy(NEW)" }); 
+                    // }
+                    // else if(!this.userData.menuAccessMap.PStsCreatePreSupRvw349 && this.userData.isWebAdmin != true){
+                    //     this.$state.go('error', { data: "User do not have access to the screen: Supervisor Review(SPR)" }); 
+                    // }
+                    // else if( !this.userData.menuAccessMap.PStsCreatePrePredis349 && this.userData.isWebAdmin != true){
+                    //     this.$state.go('error', { data: "User do not have access to the screen: Waiting Predisposition(WPD)" }); 
+                    // }
+                    // else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'NEW' && this.userData.menuAccessMap.PStsCreatePreNew349.accessType == 'V' && this.userData.isWebAdmin != true)){
+                    //     this.setScreenViewOnly();
+                    // }
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW')){
+                        this.setScreenViewOnly();
+                    }
+
+                }
+                else{
+                    this.setScreenViewOnly();
+                }
             }
+            this.enableDisableFields();
+            // this.updateViews();
+            this.drawAsterisks();
         });
     }
 
@@ -1870,7 +1885,7 @@ class ncDiscrepancyController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
+        if (eventType === "stateChange" && this.ncRecord) {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
@@ -1879,7 +1894,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             doLogout = false;
         }
-        if (eventType === "unloadHandler") {
+        if (eventType === "unloadHandler" && this.ncRecord) {
             if (this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
                 this.discrepancyAttachSettings.viewingDoc = false;
                 this.standardDispoAttachSettings.viewingDoc = false;

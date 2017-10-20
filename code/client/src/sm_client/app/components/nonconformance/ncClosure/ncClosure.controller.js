@@ -31,12 +31,7 @@ class ncClosureController extends NonconformanceController {
         this.isProcessVisible = true;
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
-        // if(this.ncRecord.ncLotControlled == 'T'){
-        //     this
-        // }
-        if (this.ncRecord) {
-            this.activate();
-        }
+        this.activate()
     }
 
     activate() {
@@ -927,12 +922,26 @@ class ncClosureController extends NonconformanceController {
                 this.setScreenViewOnly();
                 this.isFromNcUIConfig = true;
             }
-            else if(this.ncRecord){
-                if(this.ncRecord.ncStatus){
-                    if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
-                        this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" }); 
+            else if(!this.userData.restrictSupplier){
+                if(this.ncRecord && this.ncRecord.ncStatus){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL'){
+                        this.setScreenViewOnly();
                     }
-                    else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
+                }
+                else{
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(this.userData.restrictSupplier){
+                if(this.ncRecord && this.ncRecord.ncStatus){
+                    //TODO: Need to remove after TUG
+                    // if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
+                    //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" }); 
+                    // }
+                    // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
+                    //     this.setScreenViewOnly();
+                    // }
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL'){
                         this.setScreenViewOnly();
                     }
 
@@ -1491,7 +1500,7 @@ class ncClosureController extends NonconformanceController {
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
+        if (eventType === "stateChange" && this.ncRecord) {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
@@ -1500,7 +1509,7 @@ class ncClosureController extends NonconformanceController {
             }
             doLogout = false;
         }
-        if (eventType === "unloadHandler") {
+        if (eventType === "unloadHandler" && this.ncRecord) {
             if (this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc) {
                 this.clsAttachSettings.viewingDoc = false;
                 this.standardClosureAttachSettings.viewingDoc = false;

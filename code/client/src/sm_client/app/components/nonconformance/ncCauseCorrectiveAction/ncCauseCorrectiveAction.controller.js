@@ -620,12 +620,26 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             }
-            else if(this.ncRecord){
-                if(this.ncRecord.ncStatus){
-                    if(!this.userData.menuAccessMap.PStsCauseCorrect349 && this.userData.isWebAdmin != true){
-                        this.$state.go('error', { data: "User do not have access to the screen : Cause/Corrective Action (WCA)" });
+            else if(!this.userData.restrictSupplier){
+                if(this.ncRecord  && this.ncRecord.ncStatus){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V" || this.ncRecord.ncStatus != 'WCA'){
+                        this.setScreenViewOnly();
                     }
-                    else if((this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCA'){
+                }
+                else{
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(this.userData.restrictSupplier){
+                if(this.ncRecord  && this.ncRecord.ncStatus){
+                    // TODO: Need to add after TUG
+                    // if(!this.userData.menuAccessMap.PStsCauseCorrect349 && this.userData.isWebAdmin != true){
+                    //     this.$state.go('error', { data: "User do not have access to the screen : Cause/Corrective Action (WCA)" });
+                    // }
+                    // else if((this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCA'){
+                    //     this.setScreenViewOnly();
+                    // }
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == "V" || this.ncRecord.ncStatus != 'WCA'){
                         this.setScreenViewOnly();
                     }
                 }
@@ -820,7 +834,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
+        if (eventType === "stateChange" && this.ncRecord) {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
@@ -829,7 +843,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             doLogout = false;
         }
-        if (eventType === "unloadHandler") {
+        if (eventType === "unloadHandler" && this.ncRecord) {
             if (this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc) {
                 this.causeAttachSettings.viewingDoc = false;
                 this.correctiveActionAttachSettings.viewingDoc = false;
