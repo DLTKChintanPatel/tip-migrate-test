@@ -236,7 +236,6 @@ class DataService {
             }
         });
     }
-
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
@@ -245,6 +244,64 @@ class DataService {
         $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
         return HTTP.get(this).put(url, queryJson).then(data => {
+            this.updateReponses(hideLoadPanel);
+            return data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if(response.status == 401 || response.statusText == 'Unauthorized'){
+                $('#loggedoutMessage').modal('show');  //Modal will redirect user to home.html
+            }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
+        });
+    }
+
+    doGet(api, queryData, hideLoadPanel) {
+        const url = this.API_BASE_URL + api;
+        const queryJson = angular.toJson(queryData);
+        //if (api === 'traceableConfiguration/configurationApplyChanges')
+        //    debugger;
+        $log.info('DataService::doGet Url and parameters: ', [url, queryData]);
+        this.updateRequests(hideLoadPanel);
+        return HTTP.get(this).get(url, queryJson).then(data => {
+            this.updateReponses(hideLoadPanel);
+            return data;
+        }, response => {
+            $log.error('Server Request Error: ', response);
+            $log.info('response: ', response.statusText);
+            if(response.status == 401 || response.statusText == 'Unauthorized'){
+                $('#loggedoutMessage').modal('show');  //Modal will redirect user to home.html
+            }
+            this.updateReponses(hideLoadPanel);
+            return Q.get(this).reject(response);
+        });
+    }
+        /*
+        var promise = HTTP.get(this).put(url, queryData).then( result => {
+
+
+            if(!angular.isObject(result) || !angular.isDefined(result.message)
+            || angular.equals(result.message,'Service failed due to unexpected exception.')){
+                throw 'Error executing put '+url+' with parameters '+angular.fromJson(queryData)+', ERROR: ',angular.fromJson(result);
+            }
+
+            //return the result that will get picked up in the callers "then"
+            return result;
+        });
+
+        //return the promise
+        return promise;
+    */
+    
+    doPost(api, queryData, hideLoadPanel) {
+        const url = this.API_BASE_URL + api;
+        const queryJson = angular.toJson(queryData);
+        //if (api === 'traceableConfiguration/configurationApplyChanges')
+        //    debugger;
+        $log.info('DataService::doPost Url and parameters: ', [url, queryData]);
+        this.updateRequests(hideLoadPanel);
+        return HTTP.get(this).post(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
         }, response => {
@@ -1586,6 +1643,42 @@ class DataService {
 
     getCommCodeList(params){
         return this.doPut('sm/getCommCodeList', params);
+    }
+    
+    getDmDocumentList(params){
+        return this.doPut('/sm/dmDocumentList', params);
+    }
+    
+    downloadDmDocument(params){
+        return this.doPut('/sm/downloadDMDocument', params);
+    }
+    
+    downloadDmDocumentGET(params){
+        return this.doGet('/sm/downloadDMDocumentGET', params);
+    }
+   
+    getMaxDmRepository(params){
+        return this.doPut('/sm/getMaxDmRepository', params);
+    }
+    
+    getDmRepository(params){
+        return this.doPut('/sm/getDmRepository', params);
+    }
+    
+    getMaxDmDocument(params){
+        return this.doPut('/sm/getMaxDmDocument', params);
+    }
+    
+    getDmDocument(params){
+        return this.doPut('/sm/getDmDocument', params);
+    }
+    
+    addDmDocument(params){
+        return this.doPut('/sm/addDmDocument', params);
+    }
+    
+    getZNextId(params){
+        return this.doPut('/sm/getZNextId', params);
     }
     
     static factory($q, $http, restService) {

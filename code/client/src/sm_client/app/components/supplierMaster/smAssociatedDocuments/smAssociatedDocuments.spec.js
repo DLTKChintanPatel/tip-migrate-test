@@ -4,9 +4,9 @@
 import angular from 'angular';
 import 'angular-mocks';
 import smAssociatedDocuments from './smAssociatedDocuments';
-import SmListController from './smAssociatedDocuments.controller';
+import SmAssociatedDocumentsController from './smAssociatedDocuments.controller';
 import smAssociatedDocumentsComponent from './smAssociatedDocuments.component';
-import SmListTemplate from './smAssociatedDocuments.html!text';
+import SmAssociatedDocumentsTemplate from './smAssociatedDocuments.html!text';
 
 describe('smAssociatedDocuments', ()=>{
 	let $rootScope,
@@ -16,7 +16,7 @@ describe('smAssociatedDocuments', ()=>{
 	beforeEach(angular.mock.inject((_$rootScope_)=>{
 		$rootScope = _$rootScope_;
 		makeController = ()=>{
-			return new SmListController();
+			return new SmAssociatedDocumentsController();
 		};
 	}));
 
@@ -42,17 +42,17 @@ describe('smAssociatedDocuments', ()=>{
 		// use Regexes to test that you are using the right bindings {{  }}
 
 		it('should have name in template [REMOVE]', ()=>{
-			expect(SmListTemplate).to.match(/{{\s?vm\.name\s?}}/g);
+			expect(SmAssociatedDocumentsTemplate).to.match(/{{\s?vm\.name\s?}}/g);
 		});
 	});
 
 
 	describe('Component', ()=>{
 			// test the component/directive itself
-			let component = SmListComponent();
+			let component = SmAssociatedDocumentsComponent();
 
 			it('should use the right template',()=>{
-				expect(component.template).to.equal(SmListTemplate);
+				expect(component.template).to.equal(SmAssociatedDocumentsTemplate);
 			});
 
 			it('should use controllerAs', ()=>{
@@ -60,7 +60,7 @@ describe('smAssociatedDocuments', ()=>{
 			});
 
 			it('should use the right controller', ()=>{
-				expect(component.controller).to.equal(SmListController);
+				expect(component.controller).to.equal(SmAssociatedDocumentsController);
 			});
 	});
 });

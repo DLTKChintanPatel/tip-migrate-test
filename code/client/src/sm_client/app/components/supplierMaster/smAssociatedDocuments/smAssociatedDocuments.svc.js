@@ -33,7 +33,7 @@ class smAssociatedDocumentsService {
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'documentIdentifier',
+                dataField: 'dmsn',
                 caption: lang.DM_NUMBER
             }, 
             {
@@ -48,7 +48,7 @@ class smAssociatedDocumentsService {
             }, 
             {
                 alignment: 'center',
-                dataField: 'documentRevision',
+                dataField: 'docRev',
                 caption: lang.DOC_REVISION
             }, 
             {
@@ -63,12 +63,12 @@ class smAssociatedDocumentsService {
             },
             {            
                 alignment: 'center',
-                dataField: 'dmTypeCode',
+                dataField: 'dmCategory',
                 caption: lang.CATEGORY
             },
             {            
                 alignment: 'center',
-                dataField: 'dmTypeCode',
+                dataField: 'deptNumber',
                 caption: lang.DEPARTMENT
             },
             {            
@@ -87,6 +87,7 @@ class smAssociatedDocumentsService {
                 dataType: 'date',
                 caption: lang.DATE_REVISED
             }
+            
         ];
         return columns;
     }

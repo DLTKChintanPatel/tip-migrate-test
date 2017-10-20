@@ -237,6 +237,11 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'subtierType',
+                caption: lang.SM_SUBTIER_TYPE
             }
         ];
         return columns;

@@ -24,7 +24,7 @@ class SupplierQueryController extends SupplierMasterController {
             this.vari = this.dataService.returnLanguage();
         });       
         //
-        this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
+        this.domain.query = " AND (G_VENDOR.V_NUMBER = '1001')";
 
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
@@ -57,9 +57,14 @@ class SupplierQueryController extends SupplierMasterController {
 
 
         //if (this.domain.getQuery()){
-            this.loadSupplierList(this.domain.getQuery());
+            this.loadSupplierList(this.domain.query);
         //} 
-    }
+
+    /*     this.smSupplierInformationLineItem.column1 = this.smFilterOperationsLineItem.filterOperationsList[0].namea;  
+        this.smSupplierInformationLineItem.operation1 = this.smFilterOperationsLineItem.filterOperationsTextList[0].name;  
+        this.smRecord.criteria1 = 'GE';  */
+    
+}
 
     getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -715,7 +720,7 @@ populateCodes() {
         }
     })
 
-       
+ 
 }
 
 onOperationChange(bindValue,id) {
