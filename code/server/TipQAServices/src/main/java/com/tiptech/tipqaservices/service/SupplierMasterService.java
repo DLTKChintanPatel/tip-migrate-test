@@ -371,6 +371,11 @@ public class SupplierMasterService {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         // check for valid new sub
         GVendor subvend = gVendorDAO.getGVendor(req.getNewSubtierNumber(), req.getBusinessUnit());
+        if ( subvend == null ) {
+            logger.log(Level.DEBUG, "addSubtierSupplier: subtier vendor not found");
+            response.setMessage("INVALID_SUBTIER_SUPPLIER");
+            return response;
+        }
         if ( "P".equals(subvend.getSubtierType()) || ! "A".equals(subvend.getRStatus()) ) {
             // not a valid type
             logger.log(Level.DEBUG, "addSubtierSupplier: " + subvend.getSubtierType() + ":" + subvend.getRStatus());
@@ -378,7 +383,7 @@ public class SupplierMasterService {
             return response;
         }
         // get site pk
-        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
         
         // insert site xref
         GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
@@ -398,7 +403,7 @@ public class SupplierMasterService {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         
         GVendor subvend = gVendorDAO.getGVendor(req.getDelSubtierNumber(), req.getBusinessUnit());
-        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
         
         boolean success = gVendorSubtierDAO.DeleteSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
         

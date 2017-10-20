@@ -1249,11 +1249,12 @@ TOTAL_WEIGHT = Total Weight
 TIER = Tier
 PARENT_TYPE = Parent Type
 INVALID_SUBTIER_SUPPLIER = The supplier provided is not a valid sub-tier supplier.
-SUPPLIER_NUMBER_REQUIRED = You must supply a supplier number.
+SUPPLIER_NUMBER_REQUIRED = You must provide a supplier number.
 SUBTIER_CREATE_FAILED = Failed to create the subtier relationship.
 SUBTIER_DELETE_FAILED = Failed to delete the subtier relationship.
 SUBTIER_LEVEL_FAILURE = Subtier must be Tier 1.
 SUBTIER_DELETE_WARN = Are you sure you wish to remove this subtier?
+SUBTIER_PRIMARY_SITE = Primary Supplier must have a valid Site.
 
 #Query Builder
 

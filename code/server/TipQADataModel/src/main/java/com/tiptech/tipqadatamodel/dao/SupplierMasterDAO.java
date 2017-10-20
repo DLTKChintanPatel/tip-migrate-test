@@ -12,8 +12,13 @@ import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
-import java.math.BigInteger;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -60,6 +65,7 @@ public class SupplierMasterDAO {
     
     public List<SupplierListResultDTO> getSupplierList(String businessUnit,String parentBU, String queryRequest){
         
+        String isoSQL = "YYYY-MM-DD HH24:MI:SS";
         StringBuilder sql = new StringBuilder(2048);
         sql.append( 
                 "SELECT G_VENDOR.*, \n" +
@@ -77,7 +83,7 @@ public class SupplierMasterDAO {
                     "G_VENDOR_SURVEY.APP_CLASS, \n" +
                     "G_VENDOR_SURVEY.SURVEY_REQ, \n" +
                     "G_VENDOR_SURVEY.SURVEY_BY, \n" +
-                    "G_VENDOR_SURVEY.S_FOLLOW_DUE, \n"+ 
+                    "to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '" + isoSQL + "'), \n"+ 
                     "G_VENDOR_SITES.SITE_CODE \n"+ 
                     "FROM G_VENDOR \n" +
                     "Left JOIN G_VENDOR_SITES ON \n" +
@@ -115,6 +121,7 @@ public class SupplierMasterDAO {
         }
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         for(Object item[] : queryResponse){
             SupplierListResultDTO supplier = new SupplierListResultDTO();
             
@@ -166,7 +173,18 @@ public class SupplierMasterDAO {
             supplier.setSurveyApprovedClass((String)item[60]);
             supplier.setSurveyRequired((String)item[61]);
             supplier.setSurveyType((String)item[62]);
-            supplier.setDateFollowupDue((Date)item[63]);
+            supplier.setSurveyBy((String)item[63]);
+            Date date = null;
+            try {               
+                if ( ! StringHelper.isNullorEmpty((String)item[64]) ) {
+                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[64],dtf)).atZone(ZoneId.of("Z"));
+                    date = Date.from(zdt.toInstant());
+                }
+            //Date date = format.parse(item[63], DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            } catch (DateTimeParseException e) {
+                date = null;
+            }
+            supplier.setDateFollowupDue(date); // from item[64]
             supplier.setSiteCode((String)item[65]);
             
            response.add(supplier);
