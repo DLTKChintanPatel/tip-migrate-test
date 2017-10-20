@@ -33,8 +33,26 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
                 self.loadSMAssociatedSubtiersGrid();    
                 //self.domain.currentSupplierNumber = self.smAssociatedSubtiersGridData[0].supplierNumber;           
            });  
+        
+        if (!this.userData.menuAccessMap.SRtsSubtierlist7) {
+            this.userCanEdit = false;
+            this.warningMessage = "You are not authorized to access Associated Subtiers";
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.userData.menuAccessMap.SRtsSubtierlist7.accessType == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        $log.info("SRtsSubtierlist7: " + this.userData.menuAccessMap.SRtsSubtierlist7.accessType);
+        
+        if ( ! this.domain.currentSiteCode ) {
+            this.userCanEdit = false;
+        }
 
-
+        this.subtAdd = true;
+        this.subtDel = false;
+        this.subtSave = false;
+        this.subtCancel = false;
         this.checkPrerequisites();
 
         if (this.vari) {
@@ -50,11 +68,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.loadSMAssociatedSubtiersGrid();
             
         this.smDomainData.smLine =  this.smAssociatedSubtiersGridData;
-
-        this.subtAdd = true;
-        this.subtDel = false;
-        this.subtSave = false;
-        this.subtCancel = false;
+        
 }
     
   getListGridConfig(vari){
@@ -89,7 +103,12 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             $log.info('onSelectionChanged', e);           
             if(e.selectedRowsData.length){
                 this.currentIndex = this.smAssociatedSubtiersGridData.indexOf(e.selectedRowsData[0]);
-                self.subtDel = true;
+                if ( e.selectedRowsData[0].tier == 1 ) {
+                    self.subtDel = true;
+                } else {
+                    self.subtDel = false;
+                }
+                
             }       
         }
         // gridConfig['onRowClick'] = (e) => {
@@ -202,7 +221,10 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtCancel = true;
     }
 
-    clickDelete() {
+    clickDelete(deleteConfirmed) {
+        if (deleteConfirmed) {
+            angular.element('#confirmMess').modal('hide');
+        }
         var self = this;
         var dataGrid = getGridInstance(this.smAssociatedSubtiersGridContainer);
         var rdata = dataGrid.getSelectedRowsData();
@@ -213,32 +235,45 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             if ( tier > 1 ) {
                 this.warningMessage = this.vari[0].SUBTIER_LEVEL_FAILURE;
                 angular.element('#warningMess').modal('show');
-            } else {
-                // Confirm the delete
-                //TODO
-                // build params
-                let delNum = rdata[0].supplierNumber;
-                let SubtierSupplierDeleteDTO = {
-                    supplierNumber: this.domain.currentSupplierNumber,
-                    businessUnit: this.userData.businessUnit,
-                    siteCode: this.domain.currentSiteCode,
-                    delSubtierNumber: delNum
-                };
-                // make call to delete the subtier relationship
-                this.smAssociatedSubtiersGridData = this.dataService.delSupplierSubtier(SubtierSupplierDeleteDTO)
-                .then(data => {
-                        $log.info('Received: ', data);
-                        if (data.message) {
-                            this.$state.go('error', { data: data.message });                    
-                        }else{
-                            this.smAssociatedSubtiersGridData = data.data.subtiers;
-                        }
-                    });   
-                this.subtAdd = true;
-                this.subtDel = false;
-                this.subtSave = false;
-                this.subtCancel = false;
+                return;
+            } 
+            // Confirm the delete
+            if(!deleteConfirmed){
+                this.confirmMessage =  this.vari[0].SUBTIER_DELETE_WARN;
+                angular.element('#confirmMess').modal('show');
+                $log.info("deleteConfirmed: " + this.confirmMessage);
+                return;
             }
+            // build params
+            let delNum = rdata[0].supplierNumber;
+            let SubtierSupplierDeleteDTO = {
+                supplierNumber: this.domain.currentSupplierNumber,
+                businessUnit: this.userData.businessUnit,
+                siteCode: this.domain.currentSiteCode,
+                delSubtierNumber: delNum
+            };
+            // make call to delete the subtier relationship
+            // this.smAssociatedSubtiersGridData = 
+            this.dataService.delSupplierSubtier(SubtierSupplierDeleteDTO)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.data.message) {
+                        let tmp = data.data.message;
+                        $log.info('message: ' + tmp);
+                        this.warningMessage = this.vari[0][tmp];
+                        if ( !this.warningMessage ) {
+                            this.warningMessage = tmp;
+                        } 
+                        angular.element('#warningMess').modal('show');
+                        return;           
+                    }else{
+                        this.smAssociatedSubtiersGridData = data.data.subtiers;
+                    }
+                });   
+            this.subtAdd = true;
+            this.subtDel = false;
+            this.subtSave = false;
+            this.subtCancel = false;
         }
 
     }
@@ -249,7 +284,24 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         // Validate that a supplier number was provided
         var newNum = dataGrid.cellValue(0, "supplierNumber");
         if ( ! newNum ) {
-            this.$state.go('error', { data: "SUPPLIER_NUMBER_REQUIRED" });
+            this.warningMessage = this.vari[0].SUPPLIER_NUMBER_REQUIRED;
+            angular.element('#warningMess').modal('show');
+            $log.info('warn: ', this.warningMessage);
+            this.subtAdd = false;
+            this.subtDel = false;
+            this.subtSave = true;
+            this.subtCancel = true;
+            return;
+        }
+        if ( ! this.domain.currentSiteCode ) {
+            this.warningMessage = this.vari[0].SUBTIER_PRIMARY_SITE;
+            angular.element('#warningMess').modal('show');
+            dataGrid.cancelEditData();
+            this.subtAdd = false;
+            this.subtDel = false;
+            this.subtSave = false;
+            this.subtCancel = false;
+            return;
         }
         // build dto for create request
         let SubtierSupplierAddDTO = {
@@ -259,15 +311,36 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             newSubtierNumber: newNum
         };
         // call to create
-        this.smAssociatedSubtiersGridData = this.dataService.addSupplierSubtier(SubtierSupplierAddDTO)
-        .then(data => {
+        //this.smAssociatedSubtiersGridData = 
+        this.dataService.addSupplierSubtier(SubtierSupplierAddDTO)
+            .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
+                if ( data.data.message ) {
+                    // this.$state.go('error', { data: data.message });
+                    let tmp = data.data.message;
+                    $log.info('message: ' + tmp);
+                    this.warningMessage = this.vari[0][tmp];
+                    if ( !this.warningMessage ) {
+                        this.warningMessage = tmp;
+                        dataGrid.cancelEditData();
+                        this.subtAdd = true;
+                        this.subtDel = false;
+                        this.subtSave = false;
+                        this.subtCancel = false;
+                    } else {
+                        this.subtAdd = false;
+                        this.subtDel = false;
+                        this.subtSave = true;
+                        this.subtCancel = true
+                    }
+                    angular.element('#warningMess').modal('show');
+                    ;
+                    return;                  
+                } else {
+                    dataGrid.cancelEditData();
                     this.smAssociatedSubtiersGridData = data.data.subtiers;
                 }
-            });    
+            });   
         this.subtAdd = true;
         this.subtDel = false;
         this.subtSave = false;
@@ -284,38 +357,38 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtCancel = false;
     }
     
-    // clickPrevious() {
-    //     $log.info('clickPrevious');
-    //     if (this.currentIndex <= 0) {
-    //         return;
-    //     }
-    //     this.gridInstance.selectRowsByIndexes(--this.currentIndex);
-    // }
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.currentIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
+    }
     
-    // clickNext() {
-    //     $log.info('clickNext');
-    //     if (this.currentIndex < 0 || this.currentIndex >= (this.smAssociatedSubtiersGridData.length-1)) {
-    //         return;
-    //     }
-    //     this.gridInstance.selectRowsByIndexes(++this.currentIndex);
+    clickNext() {
+        $log.info('clickNext');
+        if (this.currentIndex < 0 || this.currentIndex >= (this.smAssociatedSubtiersGridData.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
         
-    // }
+    }
     
-    // clickFirst() {
-    //     $log.info('clickFirst');
-    //     if (this.currentIndex <= 0) {
-    //         return;
-    //     }
-    //     this.gridInstance.selectRowsByIndexes(0);     
-    // }
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.currentIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(0);     
+    }
 
-    // clickLast() {
-    //     $log.info('clickLast');
-    //     if (this.currentIndex < 0 || this.currentIndex == (this.smAssociatedSubtiersGridData.length-1)) {
-    //         return;
-    //     }
-    //     this.gridInstance.selectRowsByIndexes(this.smAssociatedSubtiersGridData.length-1);     
-    // }
+    clickLast() {
+        $log.info('clickLast');
+        if (this.currentIndex < 0 || this.currentIndex == (this.smAssociatedSubtiersGridData.length-1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.smAssociatedSubtiersGridData.length-1);     
+    }
 
     setDomainData(result){
         this.smRecords = result;
@@ -370,6 +443,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
 
     checkPrerequisites() {
         if (angular.isObject(this.domain.currentSiteCode)) {
+            this.subtAdd = true;
             this.$state.go('error', { data: "SITE_CODE not set" });                    
             angular.element('#warnMess').modal('show');
         }
@@ -391,6 +465,11 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
     
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
+    }
+
+    clickDeleteConfirm() {
+        this.deleteConfirmed = true;
+        angular.element('#confirmMess').modal('hide');
     }
 
 }

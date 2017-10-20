@@ -14,30 +14,60 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <div class="div-display-inline" ng-show="!vm.isSmViewOnly"> 
-                    <button class="btn btn-default" title="New" ng-disabled="vm.isSmViewOnly || !vm.subtAdd" ng-click="vm.clickAdd()">
+                <div class="div-display-inline" ng-show="vm.userCanEdit"> 
+                    <button class="btn btn-default" title="New" ng-disabled="!vm.subtAdd" ng-click="vm.clickAdd()">
                         <i class="glyphicon glyphicon-plus"></i>
                     </button>
-                    <button class="btn btn-default" title="Delete" ng-disabled="vm.isSmViewOnly || !vm.subtDel" ng-click="vm.clickDelete()">
+                    <button class="btn btn-default" title="Delete" ng-disabled="!vm.subtDel" ng-click="vm.clickDelete(false)">
                         <i class="glyphicon glyphicon-minus"></i>
                     </button>
-                    <button class="btn btn-default" title="Cancel" ng-disabled="vm.isSmViewOnly || !vm.subtCancel" ng-click="vm.clickCancel()">
+                    <button class="btn btn-default" title="Cancel" ng-disabled="!vm.subtCancel" ng-click="vm.clickCancel()">
                         <i class="glyphicon glyphicon-remove"></i>
                     </button>
                 </div>
 
             </div>
         </div>
+
         <tipgrid gridcontainer="vm.smAssociatedSubtiersGridContainer" gridconfig="vm.smAssociatedSubtiersGridConfig" results="vm.smAssociatedSubtiersGridData" gridcanedit="vm.smAssociatedSubtiersgridCanEdit"></tipgrid>
-        <div class="fixed-footer-button" ng-show="!vm.isSmViewOnly">
+        
+        <div class="fixed-footer-button" ng-show="vm.userCanEdit">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()">{{vm.vari[0].CREATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()">{{vm.vari[0].SAVE}}</button>
             </div>
         </div> -->
     </div>
 </div>
+<!-- Subtier warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Subtier delete confirm model -->
+<div class="modal" id="confirmMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.confirmMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clickDelete(true)" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- CA Type Select -->
-<div class="modal" id="SmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="SmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -60,4 +90,4 @@
             </div>
         </div>
     </div>
-</div>    
+</div>     -->
