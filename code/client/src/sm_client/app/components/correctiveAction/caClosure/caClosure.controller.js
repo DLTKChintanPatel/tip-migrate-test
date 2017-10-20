@@ -451,7 +451,7 @@ class CaClosureController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.domain.getIsStateFromCaUIConfig() == true){
-                this.setScreenViewOnly();
+                // this.setScreenViewOnly();
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){

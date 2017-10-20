@@ -612,7 +612,7 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);            
             this.enableDisableField();
             if(this.domain.getIsStateFromNcUIConfig() == true){
-                this.setScreenViewOnly();
+                // this.setScreenViewOnly();
                 this.isFromNcUIConfig = true;
             }
             else if(!this.userData.restrictSupplier){

@@ -1379,7 +1379,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             super.setHeaderInfo(this.ncRecord);
             if(this.domain.getIsStateFromNcUIConfig() == true){
-                this.setScreenViewOnly();
+                // this.setScreenViewOnly();
                 this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             }

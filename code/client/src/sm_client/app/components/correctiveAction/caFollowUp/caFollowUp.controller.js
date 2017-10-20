@@ -562,7 +562,7 @@ class CaFollowUpController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.domain.getIsStateFromCaUIConfig() == true){
-                this.setScreenViewOnly();
+                // this.setScreenViewOnly();
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
