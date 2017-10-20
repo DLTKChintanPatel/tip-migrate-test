@@ -44,7 +44,12 @@ class ncListService {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
-            }, 
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncSupplier',
+                caption: lang.SUPPLIER
+            },  
             {
                 alignment: 'center',
                 dataField: 'ncNumber',

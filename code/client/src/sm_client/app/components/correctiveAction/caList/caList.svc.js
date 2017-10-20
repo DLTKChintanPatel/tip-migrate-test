@@ -47,6 +47,11 @@ class caListService {
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
             }, 
+            {            
+                alignment: 'center',
+                dataField: 'caSupplier',
+                caption: lang.SUPPLIER
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
