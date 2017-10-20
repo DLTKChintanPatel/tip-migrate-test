@@ -917,6 +917,7 @@ SEQUENCE_NUMBER = Sequence Number
 PLEASE_ENTER_CORRECT_INFO = Please enter correct PO Line Number, PO Number and Release Number.
 REFERENCE_DOC = Reference Document
 SAVE_IDENTIFICATION_FIRST = Please save the data on Identification screen.
+DISPOSITION_CODE = Disposition Code
 
 
 #SRProcessMonthlyResults
