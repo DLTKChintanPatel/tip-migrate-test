@@ -490,7 +490,7 @@ public class CorrectiveActionService {
     
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getSupplierNum(), request.getReleaseNum());
+        PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
         if(response == null){
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");
@@ -539,9 +539,8 @@ public class CorrectiveActionService {
                     response.setCaRecord(originalCaRecord);
                 }
                 if(isSuccess && (request.isIsCaCreating())){ 
-                    Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-                    this.updateActionHistory(caRecords, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
-                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecords.getBusinessUnit(), caRecords.getCasn(), caRecords.getTypeRev(), caRecords.getCaType(), caRecords.getCaSupplier(), caRecords.getSiteCode(), false, request.getLoginId());
+                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
+                    CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
                     response.setCaCauseCodes(caData.getCaCauseCodes());
                     response.setRiskAssessmentLevels(caData.getRiskAssessmentLevels());
@@ -550,6 +549,8 @@ public class CorrectiveActionService {
                     response.setCaProcessCodes(caData.getCaProcessCodes());
                     response.setCaCategories(caData.getCaCategories());
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
+                    response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
+                    response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
                 } 
             }
         }else{
@@ -591,7 +592,6 @@ public class CorrectiveActionService {
             caRecord.setIsEffectAttachmentRevised("F");
             caRecord.setPcaEffectivityVerified("F");
             caRecord.setCaRev("A");
-            caRecord.setCaLn(null);
             caRecord.setFollowupMtsn(new Long(0)); 
             caRecord.setApprovalMtsn(new Long(0)); 
             caRecord.setEffectMtsn(new Long(0));
@@ -1023,6 +1023,7 @@ public class CorrectiveActionService {
     
     public CaProcessResponseDTO processToNextCaState(CaProcessRequestDTO req) throws Exception{
 //        CaProcessRequestDTO response = new CaProcessRequestDTO();
+        //TODO Badri - Doesnt work when its new - CASN is null
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1040,7 +1041,7 @@ public class CorrectiveActionService {
             case "WCA":
                 List<CalineD> calineDList = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
                 if(calineDList == null || calineDList.isEmpty()){
-                    response.setMessage("DISCREPANCY"+req.getCasn());
+                    response.setMessage("WARN_DISCREPANCY_LETTER");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                     return response;
                 }

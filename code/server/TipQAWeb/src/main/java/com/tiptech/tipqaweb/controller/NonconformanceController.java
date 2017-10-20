@@ -681,17 +681,6 @@ public class NonconformanceController {
     @RequestMapping(value = "/nc/cleanup", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO ncCleanup(@RequestBody NonconformanceCleanupRequestDTO aRequest, HttpServletRequest request){
         BaseDTO response = null;
-        //Do logout
-        try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
         
         //Save Identification action
         try {
@@ -766,6 +755,19 @@ public class NonconformanceController {
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
+        
+                //Do logout
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
         
         

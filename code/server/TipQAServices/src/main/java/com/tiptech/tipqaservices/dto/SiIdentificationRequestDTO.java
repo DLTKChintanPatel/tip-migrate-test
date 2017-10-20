@@ -29,7 +29,16 @@ public class SiIdentificationRequestDTO {
     private String[] serials;
     private Integer lotQty;
     private String allowRiUseCriteriaStatus;
+    private List<String> securityGroups;
 
+    public List<String> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<String> securityGroups) {
+        this.securityGroups = securityGroups;
+    }
+    
     public String getAllowRiUseCriteriaStatus() {
         return allowRiUseCriteriaStatus;
     }

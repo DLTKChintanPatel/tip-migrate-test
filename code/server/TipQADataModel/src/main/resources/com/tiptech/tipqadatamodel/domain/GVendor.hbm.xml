@@ -272,7 +272,7 @@
     </property>
     <property name="subtierType" type="string">
       <column length="1" name="SUBTIER_TYPE" not-null="true">
-        <comment>Valid Values are S Subtier, P Primary and B Both</comment>
+        <comment>3 valid values, P (Primary) S (subtier) B (both).</comment>
       </column>
     </property>
   </class>

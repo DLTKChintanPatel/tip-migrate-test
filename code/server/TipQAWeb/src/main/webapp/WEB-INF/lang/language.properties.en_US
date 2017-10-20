@@ -101,6 +101,9 @@ PERCENT_OF_MAX_WEIGHTED_SCORE = % of Max Weighted Score
 TOTAL_PASSED = Total Passed
 TOTAL_FAILED = Total Failed
 REASSIGN_AUDIT = Reassign Audit
+AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned back to 
+ERROR_SAVING_UI_LAYOUT = Error saving.  The layout was not saved. Error:
+BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of IndexedDB.
 
 #SrCategorySetup
 #supplierCategory.html
@@ -612,7 +615,7 @@ TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
 
 #caIdentification.html
-PART_NOT_FOUND = PO number and PO line combination is invalid.
+PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
 
@@ -894,6 +897,7 @@ UNASSIGNED_SERIAL_NUMS = Serial Numbers available.
 NOT_ALLOCATED = not allocated.
 QTY_DO_NOT_MATCH = Sum of letter quantity does not match Nonconformance Quantity
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of quantity must be less than or equal to Nonconformance Quantity
+DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = Defect Qty must be greater than or equal to Line Qty for Letter
 ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code tacebility
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
@@ -908,6 +912,12 @@ TASK_PLAN_RESULT_REQ = Please enter in a Results Comment for Task Code
 QTY_NOT_VALID_FOR_DIS = Sum of line quantities for all lines does not match Nonconforming Qty.
 ENTER_REAS_COMMENT = Reassignment comment is required.
 ENTER_REASSIGNMENT_COMMENT = Enter Reassignment Comment
+MODULE_CODE = Module Code
+SEQUENCE_NUMBER = Sequence Number
+PLEASE_ENTER_CORRECT_INFO = Please enter correct PO Line Number, PO Number and Release Number.
+REFERENCE_DOC = Reference Document
+SAVE_IDENTIFICATION_FIRST = Please save the data on Identification screen.
+DISPOSITION_CODE = Disposition Code
 
 
 #SRProcessMonthlyResults
@@ -1206,7 +1216,8 @@ DATE_ADDED = Date added
 
 #smStatusUpdate.html
 REASON_STATUS_CHANGED = Reason Status Changed
-
+SUPPLIER_STATUS_BLANK_WARN = Supplier status can not be left blank.
+REASON_STATUS_CHANGED_BLANK_WARN = Reason Status Change can not be left blank.
 
 #smProcessCapability.html
 PROCESS_DESC = Process Desc
@@ -1233,9 +1244,20 @@ CATEGORY = Category
 DEPARTMENT = Department
 OWNER = Owner
 
+#smQualitativeAnalysis.html
+ENTER_RANK_IN_RANGE = Please enter Rank in between 0 and 100.
+TOTAL_WEIGHT = Total Weight
+ 
 #smAccociatedTiers.html
 TIER = Tier
 PARENT_TYPE = Parent Type
+INVALID_SUBTIER_SUPPLIER = The supplier provided is not a valid sub-tier supplier.
+SUPPLIER_NUMBER_REQUIRED = You must provide a supplier number.
+SUBTIER_CREATE_FAILED = Failed to create the subtier relationship.
+SUBTIER_DELETE_FAILED = Failed to delete the subtier relationship.
+SUBTIER_LEVEL_FAILURE = Subtier must be Tier 1.
+SUBTIER_DELETE_WARN = Are you sure you wish to remove this subtier?
+SUBTIER_PRIMARY_SITE = Primary Supplier must have a valid Site.
 
 #Query Builder
 
@@ -1249,7 +1271,7 @@ APPLY = Apply
 DROP_FILTER_HERE = Drop Filter Here
 
 #Letter Distribution
-
+LETTER_DISTRIBUTION = Letter Distribution
 END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
 QUALITY = Quality
 DELIVERY = Delivery

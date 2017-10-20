@@ -559,7 +559,7 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
 
     public void updatePoLineRecord(PurchasingDetailUpdatePo request, String loginId, String newRouteCode,
-            String newInspRequired, boolean updateInspRequired, boolean updateRouteCode) throws Exception {
+            String newInspRequired, boolean updateInspRequired, boolean updateRouteCode, long mtsn) throws Exception {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -579,6 +579,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             if (!StringHelper.isNullorEmpty(newInspRequired) && updateInspRequired) {
                 riPoLineItem.setInspRequired(newInspRequired);
+            }
+            if (mtsn > -1) {
+                riPoLineItem.setPurchNotesMtsn(mtsn);
             }
 
             session.update(riPoLineItem);

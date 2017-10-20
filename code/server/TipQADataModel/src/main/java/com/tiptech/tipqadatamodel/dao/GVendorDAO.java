@@ -6,6 +6,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -79,6 +81,57 @@ public class GVendorDAO {
         return vendor;
     }
     
+    private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
+        List<SubtierSupplierListItemDTO> tlist = new ArrayList();
+        
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("select v.v_number, v.v_name, v.v_type, v.v_status, v.supplier_status, v.parent_v_number, v.sr_category, v.v_buss_code,\n" +
+                "    v.tool_mfg_only, v.subtier_type, v.business_unit, v.issuing_agency_code, \n" +
+                "    v.enterprise_identifier, v.g_vendor_pk, vs2.site_code\n" +
+                "from g_vendor_sites vs\n" +
+                "inner join g_vendor_subtiers vst on vst.G_VENDOR_SITES_PK = vs.G_VENDOR_SITES_PK\n" +
+                "inner join g_vendor v on v.G_VENDOR_PK = vst.G_VENDOR_PK\n" +
+                "left outer join g_vendor_sites vs2 on vs2.V_NUMBER = v.V_NUMBER and vs2.BUSINESS_UNIT = v.BUSINESS_UNIT\n" +
+                "where vs.v_number = :supplier and vs.business_unit = :bu and vs.site_code = :site" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("supplier", vid);
+        query.setParameter("site", site);
+        query.setParameter("bu", bu);
+        
+        List<Object[]> gVendorSites = query.list();  
+        
+        for (Object[] queryResult : gVendorSites) {
+            SubtierSupplierListItemDTO dto = new SubtierSupplierListItemDTO(queryResult, Integer.toString(level));
+            String site_code = (String)queryResult[14];
+            int idx = tlist.indexOf(dto);
+            if ( idx == -1 ) {
+                tlist.add(dto);
+            } 
+            //Recursively calling itself with the current level results, depth limited to 5
+            if ( site_code != null && site_code.length() > 0 && level < 5) {
+                // 
+                List<SubtierSupplierListItemDTO> res = getSubtiers(dto.getSupplierNumber(), site_code, dto.getBusinessUnit(), level + 1);
+                if ( res.size() > 0 ) {
+                    if ( idx > -1 && (idx + 1) < tlist.size() ) {
+                        tlist.addAll(idx + 1, res);
+                    } else {
+                        tlist.addAll(res);
+                    }
+                }
+            }          
+        }
+        return tlist;
+    }
+    
+    public SubtierSupplierListResponseDTO getSubtierSuppliersList(String primarySupplier, String siteCode, String businessUnit){
+        SubtierSupplierListResponseDTO subtierResponse = new SubtierSupplierListResponseDTO();
+        List<SubtierSupplierListItemDTO> subtierSuppliers = getSubtiers(primarySupplier,siteCode,businessUnit,1);
+        subtierResponse.setSubtiers(subtierSuppliers);
+        return subtierResponse;
+    }
+    
     public List<String> getSubtierSuppliers(String primarySupplier, String siteCode, String businessUnit){
         List<String> subtierSuppliers = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
@@ -101,7 +154,7 @@ public class GVendorDAO {
         return subtierSuppliers;
     }
 
-        public Boolean updateSmRecord(GVendor smRecord) throws Exception{
+    public Boolean updateSmRecord(GVendor smRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
