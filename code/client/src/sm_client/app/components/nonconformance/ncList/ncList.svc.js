@@ -109,7 +109,7 @@ class ncListService {
         return columns;
     }
 
-     getNcTypeListGridColumns(lang){
+    getNcTypeListGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',

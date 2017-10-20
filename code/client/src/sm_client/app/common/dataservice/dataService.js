@@ -1444,7 +1444,15 @@ class DataService {
     }
 
     getSupplierSubtiersList(request) {
-        return this.doPut('/supplierMaster/getSubtierSuppliersList',request);
+        return this.doPut('/supplierMaster/getSubtierSuppliersList', request);
+    }
+
+    addSupplierSubtier(request) {
+        return this.doPut('/supplierMaster/addSubtierSupplier', request);
+    }
+
+    delSupplierSubtier(request) {
+        return this.doPut('/supplierMaster/delSubtierSupplier', request);
     }
 
     getSupplierListData(params){

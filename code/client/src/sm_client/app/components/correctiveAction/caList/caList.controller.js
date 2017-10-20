@@ -28,7 +28,7 @@ class CaListController extends CorrectiveActionController {
                 self.caListGridConfig = self.getListGridConfig(self.vari);
             });       
         }        
-        
+        this.domain.setIsStateFromCaUIConfig(false);
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
         }else{

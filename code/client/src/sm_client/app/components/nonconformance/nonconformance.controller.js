@@ -10,6 +10,7 @@ class NonconformanceController extends ComponentController {
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
+		this.userData = this.dataService.getUser().getUserData
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -22,14 +23,14 @@ class NonconformanceController extends ComponentController {
 
     //Set the header information using jQuery. 
     setHeaderInfo(ncRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-        if (ncRecord) {
+        if(ncRecord){
             $("#headerRevision").text(ncRecord.revision);
             $("#headerStatus").text(ncRecord.ncStatus);
             $("#headerRevisedBy").text(ncRecord.whoModified);
             $("#headerDateRevised").text(ncRecord.dateModified);
             $("#headerAssignedTo").text(ncRecord.ncWhoResp);
             $("#headerBusinessUnit").text(ncRecord.businessUnit);
-            $("#headerGeneratedFrom").text(ncRecord.modLinkFrom ? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
+            $("#headerGeneratedFrom").text(ncRecord.modLinkFrom? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
             $("#headerNcNumber").text(ncRecord.ncnumber);
             $("#seqNumber").text(ncRecord.modLinkSn)
             $("#module").text(ncRecord.modLinkFrom)

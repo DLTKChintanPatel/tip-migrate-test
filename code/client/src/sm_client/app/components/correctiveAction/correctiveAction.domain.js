@@ -8,6 +8,7 @@ class CorrectiveActionDomain {
          this.caResults = {};
          this.caRecords = {};
          this.caPwadmin = {};
+         this.isStateFromCaUIConfig = false;
     }
 
     clear() {
@@ -42,6 +43,18 @@ class CorrectiveActionDomain {
 
     setCaType(caType) {
         this.caRecords.caTypes = caType;
+    }
+
+    getCaType(){
+        return this.caRecords.caTypes
+    }
+
+    setIsStateFromCaUIConfig(value){
+        this.isStateFromNcUIConfig = value;
+    }
+
+    getIsStateFromCaUIConfig(){
+        return this.isStateFromNcUIConfig
     }
 
     getDomainData(){

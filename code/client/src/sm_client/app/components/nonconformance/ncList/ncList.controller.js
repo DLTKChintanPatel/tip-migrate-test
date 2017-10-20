@@ -25,9 +25,9 @@ class NcListController extends NonconformanceController {
         }
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
-
+        this.domain.setIsStateFromNcUIConfig(false);
         this.loadNcListGrid();
-        // $('#ncDisposition').show();
+        $('#ncDisposition').show();
 
     }
 
@@ -58,13 +58,12 @@ class NcListController extends NonconformanceController {
                 if (this.ncRowData) {
                     let defer = this.getNc(this.ncRowData);
                     defer.then(data => {
-                        if (!data.message) {
-                            this.domain.setNcData(data);
-                            super.setHeaderInfo(data.ncRecord);
-                            let rowData = data
-                            // super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
-
-                        }
+                        // if (!data.message) {
+                        //     let rowData = data
+                        //     // super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
+                        // }
+                        this.domain.setNcData(data);
+                        super.setHeaderInfo(data.ncRecord);
                     });
                 }
             }
@@ -170,9 +169,9 @@ class NcListController extends NonconformanceController {
         $log.info('Submit NC type');
         let dataGrid = getGridInstance(this.ncTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
-
-        if (selectedRows.length > 0) {
-            if (this.domain.getNcData().ncRecord.ncsn) {
+        
+        if(selectedRows.length > 0){
+            if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
                 super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
             }
             if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
@@ -187,7 +186,7 @@ class NcListController extends NonconformanceController {
     }
 
     navigateToIdentificationTab(rowData) {
-        if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
+        if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData)){
             $('#ncDisposition').hide();
         }
         let params = { ncDTO: rowData, fromState: this.fromState };
@@ -195,6 +194,14 @@ class NcListController extends NonconformanceController {
         super.setHeaderInfo(rowData.ncRecord);
         this.navigateToIdentification(params);
     }
+
+    isLowerThanWCL(rowData){
+        if(rowData.ncStatus != 'WCL' && rowData.ncStatus != 'CLS'){
+            return true
+        }
+        return false
+    }
+
 }
 
 export default NcListController;

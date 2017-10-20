@@ -15,7 +15,7 @@ import caClosure from './caClosure/caClosure';
 import caDiscrepancy from './caDiscrepancy/caDiscrepancy';
 import caFollowUp from './caFollowUp/caFollowUp';
 import caTaskPlan from './caTaskPlan/caTaskPlan';
-/// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
+import caTypeList from './caTypeList/caTypeList';
 /// import auditResult from './auditResult/auditResult';
 import correctiveActionDomain from './correctiveAction.domain';
 import 'angular-ui-sortable';
@@ -29,7 +29,8 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caClosure.name,
      caDiscrepancy.name,
      caFollowUp.name,
-     caTaskPlan.name
+     caTaskPlan.name,
+     caTypeList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

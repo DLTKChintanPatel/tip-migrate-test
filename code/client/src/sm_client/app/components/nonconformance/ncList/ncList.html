@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="" class="white-bk">
          <tipgrid gridcontainer="vm.ncListGridContainer" gridconfig="vm.ncListGridConfig" results="vm.ncListGridData" gridcanedit="vm.ncListgridCanEdit"></tipgrid> 
-        <div class="fixed-footer-button" style="z-index:1000">
+        <div class="fixed-footer-button" style="z-index:1000" ng-show="vm.ncPwAdmin.allowDocumentCreation == 'T'">
            <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createNc()">{{vm.vari[0].CREATE}}</button>
             </div>

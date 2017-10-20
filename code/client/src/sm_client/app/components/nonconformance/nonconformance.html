@@ -35,8 +35,15 @@
                     {{vm.vari[0].IDENTIFICATION}}
                 </a>
         </li>
-        <li id="ncDiscrepancy" role="presentation" ui-sref-active="active" style="max-width:11em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncdiscrepancy"
+        <li id="ncTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active">
+            <!--<li id="auditTypeList" role="presentation">-->
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.nonconformance.nctypelist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].UI_CONFIG}}
+                    </a>
+            </li>
+        <li id="ncDiscrepancy" role="presentation" ui-sref-active="active">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.nonconformance.ncdiscrepancy"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].DISCREPANCY}}
                 </a>

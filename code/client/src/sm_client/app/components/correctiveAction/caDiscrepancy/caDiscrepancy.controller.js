@@ -22,6 +22,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
+        this.isFromCaUIConfig = false;
         this.activate();
     }
     
@@ -454,7 +455,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
-        let caType = this.caIdentificationData.caTypes;
+        let caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes : this.domain.getCaType();
         if(caType.typeStyle === 'T'){
             this.lookUpUIElementById["d2ProblemDefined"].isVisible = true;
         }else{
@@ -968,7 +969,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord ? this.caRecord.caType : null;
+        let caType = this.caRecord? this.caRecord.caType: this.domain.getCaType().type
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -1009,7 +1010,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }

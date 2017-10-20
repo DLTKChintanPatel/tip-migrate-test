@@ -71,8 +71,8 @@ class smAssociatedSubtiersService {
             }, 
             {
                 alignment: 'center',
-                dataField: 'parentType',
-                caption: lang.PARENT_TYPE
+                dataField: 'parentNumber',
+                caption: lang.SM_PARENT_SUPPLIER
             },
             {            
                 alignment: 'center',
