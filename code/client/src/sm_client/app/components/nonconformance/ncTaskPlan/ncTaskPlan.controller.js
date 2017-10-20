@@ -51,7 +51,7 @@ class NcTaskPlanController extends NonconformanceController {
         // this.ncPwadmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
         this.ncRecord = this.ncDomainData.ncRecord;
-        if(!this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "T"){
+        if(!this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "F"){
             this.addDeleteDisable = true;
         }
         if(this.ncPwadmin.allowTaskPlanSequence == "F"){

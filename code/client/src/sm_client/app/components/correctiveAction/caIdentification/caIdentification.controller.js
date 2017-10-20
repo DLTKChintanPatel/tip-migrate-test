@@ -11,7 +11,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
-
+        this.isFromCaUIConfig = false;
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -21,6 +21,7 @@ class CaIdentificationController extends CorrectiveActionController {
      activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
+
         this.lookUp = {};
         this.caRecord = {};
         this.caIdentificationData = this.domain.getDomainData();
@@ -65,9 +66,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+        if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
@@ -530,11 +530,24 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
-            this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
-            this.setScreenViewOnly();
+        if(this.isFromCaUIConfig == false){
+            if(this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(!this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            
         }
     }
 
@@ -634,7 +647,11 @@ class CaIdentificationController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 

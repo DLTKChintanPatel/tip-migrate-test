@@ -44,7 +44,12 @@ class ncListService {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
-            }, 
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncSupplier',
+                caption: lang.SUPPLIER
+            },  
             {
                 alignment: 'center',
                 dataField: 'ncNumber',
@@ -109,7 +114,7 @@ class ncListService {
         return columns;
     }
 
-     getNcTypeListGridColumns(lang){
+    getNcTypeListGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',

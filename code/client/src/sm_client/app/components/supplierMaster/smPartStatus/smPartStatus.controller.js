@@ -40,13 +40,12 @@ class SmPartStatusController extends SupplierMasterController {
         this.loadHostOrganizationList();
 
         let self = this;
+        this.loadSMPartStatusGrid();
         $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
             self.loadSMPartStatusGrid();
 
         });
-
-        this.smDomainData.smLine = this.smPartStatusGridData;
     }
 
     getListGridConfig() {
@@ -282,6 +281,7 @@ class SmPartStatusController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });
                 } else {
                     this.smPartStatusGridData = data.data.partStatusResponseDTO;
+                    this.smDomainData.smLine = this.smPartStatusGridData;
                     if (this.isSmViewOnly) {
                         this.setScreenViewOnly();
                     }

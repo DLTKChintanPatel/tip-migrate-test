@@ -13,7 +13,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
-        this.caType = this.caIdentificationData.caTypes;
+        this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -21,6 +21,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
+        this.isFromCaUIConfig = false;
         this.activate();
     }
     
@@ -126,7 +127,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
         
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+        if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawerView = {
                 disabled : true
             }
@@ -747,12 +748,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
-            this.warningMessage = "You are not authorized to access Cause/Corrective Action";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
-            this.setScreenViewOnly();
-        }
+          if(this.isFromCaUIConfig == false){
+            if(!this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Cause/Corrective Action";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Cause/Corrective Action";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            
+          }
     }
 
     process() {
@@ -814,7 +828,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord ? this.caRecord.caType : null
+        let caType = this.caRecord ? this.caRecord.caType : this.domain.getCaType().type
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -864,7 +878,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
