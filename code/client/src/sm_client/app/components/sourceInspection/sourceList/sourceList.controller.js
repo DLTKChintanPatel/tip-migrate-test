@@ -5,14 +5,24 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SourceListController extends SourceInspectionController {
-    constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location) {
-        super('sourceList', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('sourceList', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.sourceListService = sourceListService;
         this.sourceListGridContainer = 'sourceListGridContainer';
-        this.sourceListGridConfig = this.listGridConfig();
+
+        if (this.vari) {
+            //    $log.info("this.vari", this.vari );
+            this.sourceListGridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.sourceListGridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.sourceListgridCanEdit = this.gridCanEdit;
         this.userData = this.dataService.getUser().getUserData();
         this.poNumber = null;

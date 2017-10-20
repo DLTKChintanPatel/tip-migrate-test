@@ -5,21 +5,24 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class SmListController extends SupplierMasterController {
-    constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smPartCertification', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smPartCertification', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.supplierMasterDomain = suppliermasterdomain;
         this.smPartCertificationService = smPartCertificationService;
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
-        this.smPartCertificationGridConfig = this.getPartCertGridConfig();
+        if (this.vari) {
+            this.smPartCertificationGridConfig = this.getPartCertGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smPartCertificationGridConfig = self.getPartCertGridConfig(self.vari);
+            });
+        }
 
-        // if (this.domain.getSMList().length > 0) {
-        //     this.smPartCertificationGridData = this.domain.getSMList();
-        // } else {
-        //     this.loadSMListGrid();
-        // }
         let self = this;
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events

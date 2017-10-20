@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -131,6 +131,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 dataSourceName: "caRecord",
                 bindValue: "caPo",
                 ngBlurEventName: "lookUpPart",
+                ngChangeEventName: "updateReleaseNum"
             },
             {
                 id: "caPnRev",
@@ -187,6 +188,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caDateCreat",
+            },
+            {
+                id: "releaseNum",
+                elementType: "number",
+                displayLabelID: "RELEASE_NUM",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "releaseNum",
+                ngBlurEventName: "lookUpPart"
             },
             {
                 id: "caSupPn",
@@ -392,6 +404,14 @@ class CaIdentificationController extends CorrectiveActionController {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
 
+    updateReleaseNum() {
+        if(this.caRecord && this.caRecord.caPo){
+            this.caRecord.releaseNum = 0;
+        }else if(this.caRecord){
+            this.caRecord.releaseNum = null;
+        }
+    }
+
     lookUpPart() {
         if(this.caIdentificationData.caTypes.poNumberValidate === "O"){
             return;    
@@ -401,9 +421,10 @@ class CaIdentificationController extends CorrectiveActionController {
             supplierNum: this.userData.restrictSupplier,
             businessUnit: this.userData.businessUnit,
             poNumber: this.caRecord.caPo,
-            poLine: this.caRecord.caLn
+            poLine: this.caRecord.caLn,
+            releaseNum: this.caRecord.releaseNum
         }
-        if(params.poNumber && params.poLine){
+        if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)){
             this.caIdentificationService.validatePO(params)
                 .then(data => {
                     let message = data.message;
@@ -510,10 +531,10 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsDiscrepancy336){
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
             this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
             this.setScreenViewOnly();
         }
     }
@@ -528,7 +549,10 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo){
             isValid = isValid ? false : isValid;
         }
-        if(this.lookUpUIElementById["caLn"].isRequired && !this.caRecord.caLn){
+        if(this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn)){
+            isValid = isValid ? false : isValid;
+        }
+        if(this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)){
             isValid = isValid ? false : isValid;
         }
         if(!isValid){
@@ -544,7 +568,8 @@ class CaIdentificationController extends CorrectiveActionController {
         let caType = this.caIdentificationData.caTypes;
         this.lookUpUIElementById["caSummary"].drawRedBorder = this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary ? true : false;
         this.lookUpUIElementById["caPo"].drawRedBorder = this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo ? true : false;
-        this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && !this.caRecord.caLn ? true : false;
+        this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn) ? true : false;
+        this.lookUpUIElementById["releaseNum"].drawRedBorder = (this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)) ? true : false;
     }
 
     /**Draw red borders around required fields. */
@@ -556,8 +581,9 @@ class CaIdentificationController extends CorrectiveActionController {
     drawAsterisks() {
         let caType = this.caIdentificationData.caTypes;
         this.lookUpUIElementById["caSummary"].isRequired = caType.forceCaSummary === 'T'? true : false;
-        this.lookUpUIElementById["caPo"].isRequired = caType.poNumberValidate === 'V'? true : false;
-        this.lookUpUIElementById["caLn"].isRequired = caType.poNumberValidate === 'V'? true : false;
+        this.lookUpUIElementById["caPo"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+        this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+        this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -633,9 +659,11 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caQtyNc"].isReadOnly = caType.lockCaQtyNc === 'T'? true : false;
             this.lookUpUIElementById["caPo"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caLn"].isReadOnly = caType.lockPoLineFld === 'T'? true : false;
+            this.lookUpUIElementById["releaseNum"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caSupPn"].isVisible = caType.supplierPartValidate === 'D'? false : true;
             this.lookUpUIElementById["caPo"].isVisible = caType.poNumberValidate === 'D'? false : true;
             this.lookUpUIElementById["caLn"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then PO line is not needed
+            this.lookUpUIElementById["releaseNum"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then release number is not needed
         }
     }
 
@@ -711,6 +739,16 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         return doLogout;
     }  
+
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
+    }
 
 }
 

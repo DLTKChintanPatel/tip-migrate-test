@@ -14,28 +14,29 @@ class ComponentController {
     constructor(name, dataService, $state, $q, $scope) {
         USER.set(this, dataService.getUser());
         MYSCOPE.set(this, $scope);
-        
-        this.result={};        
+        this.result = {};
         this.$q = $q;
         this.name = name;
         this.$state = $state;
-		this.dataService = dataService;
+        this.dataService = dataService;
+        this.vari;
+
         this.initialize();
         this.leavingState;
         this.goingToState;
-        this.stateTransitionList = ["app.ipinspection.ipinspectiondetail","app.nonconformance.nccreate","app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan","app.traceableconfiguration.tcdetail"];
-        this.stateToList = ["app.wolist", "app.auditprocessing", "app.nonconformance.nclist","app.auditprocess.auditlist","app.ipinspection.ipinspectionlist","app.wostatus","app.processmonthlyresults","app.suppliermaster.supplierquery"];
+        this.stateTransitionList = ["app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail"];
+        this.stateToList = ["app.wolist", "app.auditprocessing", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery"];
         this.selectBoxInstance = {};    //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
-        this.configListMap = {};  
-        this.securityGroups = {};   
-        this.enums = new Enums();      
-        
-        
+        this.configListMap = {};
+        this.securityGroups = {};
+        this.enums = new Enums();
+
+
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            console.log("STATECHANGE",fromState.name,toState.name);
+            console.log("STATECHANGE", fromState.name, toState.name);
             $log.info("CAPTURED StateChange.");
             this.leavingState = fromState.name;
             this.goingToState = toState.name;
@@ -44,13 +45,13 @@ class ComponentController {
         });
 
         this.messageHandler = (event) => {
-            if(event.data === 'iframe_close'){
+            if (event.data === 'iframe_close') {
                 $log.info("CAPTURED iframe_close.");
                 this.cleanup("messageHandler");
                 this.logout(false);
-            }            
+            }
         };
-        
+
         //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
@@ -65,27 +66,86 @@ class ComponentController {
                 this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             }
         }
-    
+
+    }
+
+    initLanguage($timeout) {
+        $log.info("$timeout component", $timeout );
+        if (!this.dataService.returnLanguage()) {
+            let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
+            if (!hasLangObj) {
+                let loginIdObj = { loginId: this.dataService.getUser().getUserData().loginId };
+                this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
+                    let tempLData = null;
+                    let langObj = {}
+                    let mruObj = {}
+                    if (tempLData == null) {
+                        mruObj = {
+                            workorder: [],
+                        }
+                        langObj = {
+                            language: 'en_US'
+                        }
+                        tempLData = { workorder: [], language: 'en_US' }
+                    } else {
+                        langObj = {
+                            language: tempLData.language
+                        }
+                    }
+                    this.dataService.getLanguage(langObj).then(resultLang => {
+                        this.language = resultLang.data;
+                        this.dataService.setLanguage(this.language);                            //alert("usersvc",this.language);
+                        this.dataService.getUser().getUserData().hasLangObj = true;
+                        this.setLanguage();
+                    });
+                    this.dataService.setMRUToDataService(tempLData);
+                });
+            } else {
+                this.setLanguage();
+            }
+            this.waitForLanguage($timeout, 1);
+        }
+    }
+   
+    waitForLanguage($timeout, loop){
+        $log.info("waitForLanguage", loop );
+        if (!this.dataService.returnLanguage() && loop < 20){
+            $timeout(() => { this.waitForLanguage($timeout, ++loop);}, 100);
+        } else{
+            this.languageReady(); 
+        }
+    }
+
+    setLanguage() {
+        this.vari = this.dataService.returnLanguage();
+        this.wostatus = [
+            { status: "", code: "", index: "0" },
+            { status: this.vari[0].REL, code: "REL", index: "1" },
+            { status: this.vari[0].WIP, code: "WIP", index: "2" },
+            { status: this.vari[0].CLS, code: "CLS", index: "3" },
+            { status: this.vari[0].REL_AND_WIP, code: "Both", index: "4" }
+        ];
     }
 
     changes(data) {
-            console.log("CHANGES");
-            this.result = data;
-            MYSCOPE.get(this).$broadcast('CHANGE',this.result);
+        console.log("CHANGES");
+        this.result = data;
+        MYSCOPE.get(this).$broadcast('CHANGE', this.result);
     }
 
+    updateUserData(BU) {
 
-    updateUserData(BU)
-    {
-        
         let userDatas = this.dataService.getUser().getUserData();
         userDatas.businessUnit = BU;
-        console.log("Updated User Data",this.dataService.getUser().getUserData());
+        console.log("Updated User Data", this.dataService.getUser().getUserData());
         MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
 
-    updateLang(){
+    updateLang() {
         MYSCOPE.get(this).$broadcast('UPDATE_LANG');
+    }
+    languageReady() {
+        MYSCOPE.get(this).$broadcast('LANGUAGE_READY');
     }
 
     /**
@@ -147,31 +207,29 @@ class ComponentController {
         };
     }
 
-    
-
     /**
      * This is the function that validates the grid information returns from the server and
      * returns true if there are more than 1 row returned and false otherwise
      */
-    hasMoreThanOneRow(data){
+    hasMoreThanOneRow(data) {
         let result = false;
-        $log.info('ComponentController::hasMoreThanOneRow() ',data);
+        $log.info('ComponentController::hasMoreThanOneRow() ', data);
 
         //angular.isArray(value)
 
-        if(angular.isObject(data)){
+        if (angular.isObject(data)) {
             //$log.info("isObject(true)!");
-            if(angular.isUndefined(data.message) || data.message == null || !~data.message.indexOf('error')){
+            if (angular.isUndefined(data.message) || data.message == null || !~data.message.indexOf('error')) {
                 $log.info('data.message is not defined or it does not contain the word error');
-                if(data.length > 1){
+                if (data.length > 1) {
                     $log.info('data.length > 1!!');
                     result = true;
-                }else{
+                } else {
                     $log.info('data.length is <= 1!!');
                 }
-            }else{
+            } else {
                 $log.info('data.message isDefined or message has the word error in it');
-                $log.info('MESSAGE> ',data.message);
+                $log.info('MESSAGE> ', data.message);
             }
         }
 
@@ -180,7 +238,7 @@ class ComponentController {
 
     //JPC 5/3/16 ID#32401 Disable the Up/Down Keys in text edit cells like IP Variable Criteria (measurement) entry.
     // https://www.devexpress.com/Support/Center/Question/Details/T275412 
-    disableUpDownKeysInGrid(e){
+    disableUpDownKeysInGrid(e) {
         if (e.parentType !== 'dataRow') {
             return;
         }
@@ -189,19 +247,19 @@ class ComponentController {
             var gridComponent = e.component;
             var event = arg.jQueryEvent;
             if (event.keyCode === 38) {
-                if (e.editorName == "dxNumberBox" ) {
+                if (e.editorName == "dxNumberBox") {
                     event.stopPropagation();
-                event.preventDefault();
+                    event.preventDefault();
                 }
             } else if (event.keyCode === 40) {
-                if (e.editorName == "dxNumberBox" ) {
+                if (e.editorName == "dxNumberBox") {
                     event.stopPropagation();
-                event.preventDefault();
+                    event.preventDefault();
                 }
             }
-        });               
+        });
     }
-    
+
     /**
      * This method is used to configure and setup attachment bars
      */
@@ -217,16 +275,16 @@ class ComponentController {
     /**
      * Simple getter method for the USER instance
      */
-    getUser(){
+    getUser() {
         return USER.get(this);
     }
-    
+
     removeOrAddListeners(add) {
-        
+
         removeEventListener("message", this.messageHandler);
         removeEventListener("beforeunload", this.beforeunloadHandler);
         //removeEventListener("unload", this.unloadHandler);
-        
+
         if (add) {
             if (window.addEventListener) {
                 window.addEventListener("message", this.messageHandler, false);
@@ -240,65 +298,64 @@ class ComponentController {
             }
         }
     }
-    getGoingToState(){
+    getGoingToState() {
         return this.goingToState;
     }
-    checkStates(){
+    checkStates() {
 
-        if(this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState))
-        {
+        if (this.stateTransitionList.includes(this.leavingState) && this.stateToList.includes(this.goingToState)) {
             console.log("CONTAINS TRUE");
             return true;
         }
         return false;
 
     }
-    
+
     logout(sync) {
         $log.info("Logout");
         let user = this.getUser();
         this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), sync);
         //this.dataService.springLogout(sync);
     }
-    
+
     cleanup(eventType) {
         $log.info("Component CleanUp");
-        this.removeOrAddListeners(false);   
-        return true;      
+        this.removeOrAddListeners(false);
+        return true;
     }
-    
+
     activate() {
         this.removeOrAddListeners(true);
     }
 
     /** Set the screen in view only mode */
-    setScreenViewOnly(allSections){
+    setScreenViewOnly(allSections) {
         let lookUpMap = {};
-        let tempLayoutArray  = allSections;
-        for(let j = 0 ; j < tempLayoutArray.length; j++){
-            for  (let  i  =  0, temp = tempLayoutArray[j], len  =  temp.length;  i  <  len;  i++) {
+        let tempLayoutArray = allSections;
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            for (let i = 0, temp = tempLayoutArray[j],  len = temp.length; i < len; i++) {
                 temp[i].isReadOnly = true;
-            } 
-		}
-	}
+            }
+        }
+    }
 
     /** createAndLoadLookUpMap allows lookup by "id" of UI Layout element so properties can be directly modified. For example the isReadOnly property. */
-    createAndLoadLookUpMap(allSections){
+    createAndLoadLookUpMap(allSections) {
         this.lookUpMap = {};
-        this.tempLayoutArray  = allSections;
-        for(let j = 0 ; j < this.tempLayoutArray.length; j++){
-            for  (let  i  =  0, temp = this.tempLayoutArray[j], len  =  temp.length;  i  <  len;  i++) {
-                this.lookUpMap[ temp[i].id] =  temp[i];
-            } 
-		}
+        this.tempLayoutArray = allSections;
+        for (let j = 0; j < this.tempLayoutArray.length; j++) {
+            for (let i = 0, temp = this.tempLayoutArray[j],  len = temp.length; i < len; i++) {
+                this.lookUpMap[ temp[i].id] = temp[i];
+            }
+        }
         return this.lookUpMap;
-	}
+    }
 
     /** Create ui layout string to store into database */
     generateUiLayoutString(allSections) {
         let uiLayout = {};
-        for(let j = 0 ; j < allSections.length; j++){
-            uiLayout[allSections[j]] =  this.getViewWithoutDataSources(allSections[j]);
+        for (let j = 0; j < allSections.length; j++) {
+            uiLayout[allSections[j]] = this.getViewWithoutDataSources(allSections[j]);
         }
         // let criticalView = this.getViewWithoutDataSources(this.criticalView);
         // let quantityView = this.getViewWithoutDataSources(this.quantityView);
@@ -328,15 +385,15 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
-    }   
+    }
 
     loadUILayout(params) {
         return this.dataService.loadUILayout(params).then(result => result.data);
-    } 
+    }
 
     saveUILayout(params) {
         return this.dataService.saveUILayout(params).then(result => result.data);
-    }    
+    }
 
     /** assignUILayoutDataSources takes the ui layout data stored from the server and re-attaches data source objects
      * by using the name properties.  
@@ -351,37 +408,37 @@ class ComponentController {
                     this.assignUILayoutAttachmentBarSettings(element);
                 }
                 if (element.attachmentSaveEventName) {
-                    element.attachmentSaveEvent = (attachmentGrp) => {this[element.attachmentSaveEventName](attachmentGrp)};
+                    element.attachmentSaveEvent = (attachmentGrp) => { this[element.attachmentSaveEventName](attachmentGrp) };
                 }
                 if (element.ngChangeEventName) {
-                    element.ngChangeEvent = (bindValue,id) => {this[element.ngChangeEventName](bindValue,id)};
+                    element.ngChangeEvent = (bindValue, id) => { this[element.ngChangeEventName](bindValue, id) };
                 }
                 if (element.ngBlurEventName) {
-                    element.ngBlurEvent = () => {this[element.ngBlurEventName]()};
+                    element.ngBlurEvent = () => { this[element.ngBlurEventName]() };
                 }
                 if (element.ngClickEventName) {
-                    element.ngClickEvent = (id) => {this[element.ngClickEventName](id)};
+                    element.ngClickEvent = (id) => { this[element.ngClickEventName](id) };
                 }
             });
         }
-    }   
+    }
     /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue. 
      * This allows the "data" of the field to be seen and edited (bound).
      */
     assignUILayoutDataBindSource(element) {
         let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
-        if(dataSource) {
+        if (dataSource) {
             element.dataSource = dataSource;
         } else {
-            $log.info('assignUILayoutDataBindSource has missing dataSource. ',element);
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }
     }
     assignUILayoutAttachmentBarSettings(element) {
         let attachmentSettings = this.getMultiPartObjectFromThis(element.attachmentSettingsName);
-        if(attachmentSettings) {
+        if (attachmentSettings) {
             element.attachmentSettings = attachmentSettings;
         } else {
-            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ',element);
+            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
         }
     }
     /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
@@ -393,30 +450,30 @@ class ComponentController {
                 obj = obj[name];
             });
         } else {
-            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "'+referenceString+'"');
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
     }
 
-     //Grid stuff
-     onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
-        angular.element('#'+gridContainer+'DeletePrompt').modal('hide');
-        if(!confirm){
+    //Grid stuff
+    onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
+        angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
+        if (!confirm) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
-            angular.element('#'+gridContainer+'DeletePrompt').modal('show');
+            angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        let self = pageScope;        
-        if(!self.selectedGridLayoutConfig[gridContainer].canEdit){
+        let self = pageScope;
+        if (!self.selectedGridLayoutConfig[gridContainer].canEdit) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
-            angular.element('#'+gridContainer+'Warn').modal('show');
+            angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
-        if(self.selectedGridLayoutConfig[gridContainer].configPk){
+        if (self.selectedGridLayoutConfig[gridContainer].configPk) {
             self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
-                if(!result.data.message){
-                    self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(el) {
+                if (!result.data.message) {
+                    self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
                         return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
                     })
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
@@ -425,53 +482,53 @@ class ComponentController {
         }
     }
 
-     onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
+    onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
         this.gridConfigList[gridContainer] = configList;
         this.configListMap[gridContainer] = {};
         this.dataService.getGridLayoutCofigList(this.getUser(), genericConfigName).then(data => {
-            if(data){
+            if (data) {
                 //Create a configuration list to display in dropdown list
-                for(var i = 0; i<data.length; i++){
-                    this.gridConfigList[gridContainer].push({value: data[i].gUserSettingsPk, text: data[i].configName});
-                }   
+                for (var i = 0; i < data.length; i++) {
+                    this.gridConfigList[gridContainer].push({ value: data[i].gUserSettingsPk, text: data[i].configName });
+                }
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
-                this.tempLayoutArray  = data;
-                for(let j = 0 ; j < this.tempLayoutArray.length; j++){
+                this.tempLayoutArray = data;
+                for (let j = 0; j < this.tempLayoutArray.length; j++) {
                     this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
                     let canEdit = true;
                     let secGroupCount = 0;
-                    for(var securityGroup in this.tempLayoutArray[j].securityGroups){
-                        for(let i = 0 ; i < this.userData.secGrpToGridConfig.length; i++ ){
-                            if(this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[i].securityGroup && this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
+                    for (var securityGroup in this.tempLayoutArray[j].securityGroups) {
+                        for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+                            if (this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[i].securityGroup && this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                                 secGroupCount++;
                             }
                         }
                     }
-                    if(this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length ){
+                    if (this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length) {
                         canEdit = false;
                     }
                     this.tempLayoutArray[j].canEdit = canEdit;
                     this.configListMap[gridContainer][this.tempLayoutArray[j].gUserSettingsPk] = this.tempLayoutArray[j];
-                }  
+                }
             }
         });
-         
+
         this.selectBoxInstance[gridContainer] = instance;
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
-        for(let i = 0 ; i < this.userData.secGrpToGridConfig.length; i++ ){
-            if(this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) :-1;
-                let isEnabled = (index<0)? false : true;
+        for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                let isEnabled = (index < 0) ? false : true;
                 let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
-                this.securityGroups[gridContainer][securityGroup] = isEnabled; 
+                this.securityGroups[gridContainer][securityGroup] = isEnabled;
 
                 //Allow user to select grid config as public if permitted  
                 this.selectedGridLayoutConfig[gridContainer].canEdit = true;
             }
         }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {}); 
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
     }
 
     onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
@@ -482,12 +539,12 @@ class ComponentController {
         this.selectedGridLayoutConfig[gridContainer].canEdit = this.configListMap[gridContainer][selectedValue].canEdit;
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
-        for(var i=0; i<this.userData.securityGroups.length; i++){
-            if(this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid){
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) :-1;
-                let isEnabled = (index<0)? false : true;
+        for (var i = 0; i < this.userData.securityGroups.length; i++) {
+            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                let isEnabled = (index < 0) ? false : true;
                 let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
-                this.securityGroups[gridContainer][securityGroup] = isEnabled;  
+                this.securityGroups[gridContainer][securityGroup] = isEnabled;
             }
         }
         this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
@@ -495,20 +552,20 @@ class ComponentController {
         gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
 
-    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope){
-        angular.element('#'+gridContainer+'Config').modal('hide');
-        angular.element('#'+gridContainer+'SavePrompt').modal('hide');
+    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
+        angular.element('#' + gridContainer + 'Config').modal('hide');
+        angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
         let self = pageScope
-        for(let config in self.configListMap[gridContainer]){
-            if(self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName){
-                if(!confirm){
+        for (let config in self.configListMap[gridContainer]) {
+            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
+                if (!confirm) {
                     this.warningMessage = this.lang.CONFIG_OVERRIDE_WARN;
-                    angular.element('#'+gridContainer+'SavePrompt').modal('show');
+                    angular.element('#' + gridContainer + 'SavePrompt').modal('show');
                     return;
-                }else{
-                    if(!self.configListMap[gridContainer][config].canEdit){
+                } else {
+                    if (!self.configListMap[gridContainer][config].canEdit) {
                         this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
-                        angular.element('#'+gridContainer+'Warn').modal('show');
+                        angular.element('#' + gridContainer + 'Warn').modal('show');
                         return;
                     }
                 }
@@ -519,19 +576,19 @@ class ComponentController {
         let gridSetting = getGridInstance(gridContainer).state();
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
-        for(var element in self.securityGroups[gridContainer]){
-            if(self.securityGroups[gridContainer][element]){
+        for (var element in self.securityGroups[gridContainer]) {
+            if (self.securityGroups[gridContainer][element]) {
                 securityGroups.push(element);
             }
         }
-        if(self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0){
+        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
             this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-            angular.element('#'+gridContainer+'Warn').modal('show');
+            angular.element('#' + gridContainer + 'Warn').modal('show');
             return;
         }
         //Save the settings in database
         self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
-            if(!result.data.message && result.data.success){
+            if (!result.data.message && result.data.success) {
                 let newConfig = {
                     configName: self.selectedGridLayoutConfig[gridContainer].configName,
                     gUserSettingsPk: result.data.gUserSettingsPk,
@@ -547,14 +604,14 @@ class ComponentController {
 
                 //If created config is new then add it in dropdown selection list
                 let found = false;
-                for(var element in self.gridConfigList[gridContainer]){
-                    if(self.gridConfigList[gridContainer][element].value === self.selectedGridLayoutConfig[gridContainer].configPk){
+                for (var element in self.gridConfigList[gridContainer]) {
+                    if (self.gridConfigList[gridContainer][element].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
                         found = true;
                     }
                 }
-                if(!found){
+                if (!found) {
                     self.gridConfigList[gridContainer].push({
-                        value: self.selectedGridLayoutConfig[gridContainer].configPk, 
+                        value: self.selectedGridLayoutConfig[gridContainer].configPk,
                         text: self.selectedGridLayoutConfig[gridContainer].configName
                     });
                     //Update the selectbox datasource 
@@ -565,7 +622,7 @@ class ComponentController {
             }
         });
     }
-    
-}
 
+}
+//ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

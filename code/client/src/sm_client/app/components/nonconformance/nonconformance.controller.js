@@ -2,20 +2,23 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
-class NonconformanceController extends ComponentController{
-    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope){
+class NonconformanceController extends ComponentController {
+    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
-        this.domain = nonconformancedomain;        
+        this.domain = nonconformancedomain;
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
-        this.dataService = dataService;   
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();        
-        
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        this.dataService = dataService;
+        this.vari = this.dataService.returnLanguage();
+		this.userData = this.dataService.getUser().getUserData
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
-        });          
-                          
+        });
+
     }
 
     //Set the header information using jQuery. 
@@ -50,15 +53,15 @@ class NonconformanceController extends ComponentController{
     }
 
     getPaddedSn(ncsn) {
-        if(ncsn != null){
+        if (ncsn != null) {
             let padding = "00000000";
             let paddedNcsn = padding.substring(ncsn.toString().length) + ncsn;
             return paddedNcsn;
-        }else{
+        } else {
             return "";
         }
     }
-    
+
     navigateToIdentification(params) {
         this.$state.go('app.nonconformance.ncidentification', params);
     }
@@ -71,11 +74,11 @@ class NonconformanceController extends ComponentController{
 
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
-        if(dateObj){
+        if (dateObj) {
             let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
             return frmtDate;
-        }else{
+        } else {
             return null;
         }
     }
@@ -88,7 +91,7 @@ class NonconformanceController extends ComponentController{
         return Object.keys(obj).length <= 0;
     }
 
-    getNCLine(lines , currentLetter) {
+    getNCLine(lines, currentLetter) {
         if (currentLetter != '') {
             if (lines && lines.length > 0) {
                 for (let i = 0; i < lines.length; i++) {
@@ -157,10 +160,10 @@ class NonconformanceController extends ComponentController{
             }
         } else {
             return null;
-        }    
+        }
     }
 
-    unlockNc(ncsn, cleanup){
+    unlockNc(ncsn, cleanup) {
         let params = {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId,

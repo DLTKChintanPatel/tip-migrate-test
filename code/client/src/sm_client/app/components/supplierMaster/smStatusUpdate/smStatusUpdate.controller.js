@@ -6,8 +6,8 @@ import { gridAddRow, gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexBy
 
 
 class SmStatusUpdateController extends SupplierMasterController {
-    constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smStatusUpdate', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smStatusUpdate', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.fromState = $stateParams.fromState;
         this.supplierMasterDomain = suppliermasterdomain;
@@ -15,7 +15,15 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.smSupplierStatusGridContainer = this.enums.SUPPLIER_STATUS_GRID_CONTAINER;
         this.smSupplierStatusGridGenericName = this.enums.SUPPLIER_STATUS_GRID_GENERIC_NAME;
         this.statusCodes = [];
-        this.smSupplierStatusGridConfig = this.getListGridConfig();
+        if (this.vari) {
+            this.smSupplierStatusGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smSupplierStatusGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
         this.gridCanEdit = true;
         this.loadStatusCodeList();
 

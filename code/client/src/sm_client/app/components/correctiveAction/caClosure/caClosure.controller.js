@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.caClosureService = caClosureService;
         this.lookUp = {};
@@ -342,10 +342,10 @@ class CaClosureController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsClosure336){
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
             this.warningMessage = "You are not authorized to access Corrective Action at status of 'WCL'";
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsClosure336.accessType == "V"){
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
             this.setScreenViewOnly();
         }
     }
@@ -406,7 +406,7 @@ class CaClosureController extends CorrectiveActionController {
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
-            typeCode: this.caType.type,
+            typeCode: this.caType ? this.caType.type : null,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{

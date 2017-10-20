@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
-    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
@@ -900,10 +900,10 @@ class caDiscrepancyController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsDiscrepancy336){
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
             this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
             this.setScreenViewOnly();
         }
     }
@@ -954,7 +954,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        //this.warningMessage = this.vari[0][message];
+                        this.warningMessage = ((this.vari[0][message]) ? this.vari[0][message] : message);
                     }
                     angular.element('#warningMess').modal('show');
                 } else {

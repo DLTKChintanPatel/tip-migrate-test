@@ -61,14 +61,16 @@ class sourceResultsService {
     //         }
     //     ];
     // }
-    // //mwi 6/6/2016 #31965 - get the nc list information for any open NCs associated to the inspection
-    // getOpenNcData(orderNum, serialNumber, businessUnit){
-    //     var deferred = this.$q.defer();
-    //     this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
-    //         deferred.resolve(response.data);
-    //     });
-    //     return deferred.promise;
-    // }
+
+    //get the nc list information for any open NCs associated to the inspection
+    getOpenNcData(orderNum, serialNumber, businessUnit){
+        var deferred = this.$q.defer();
+        this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
+            deferred.resolve(response.data);
+        });
+        return deferred.promise;
+    }
+    
     // //mwi 6/6/2016 #31965 - setup the columns for the CreateNcPrompt popup grid
     // getCreateNcPromptColumns(){
     //     return [
@@ -307,7 +309,7 @@ class sourceResultsService {
     //     return updatedValue;
     // }
 
-    getListGridColumns(lang){
+    getResultGridColumns(lang, siCriteriaDTO, operationStatusList){
          let columns = [
             {   
                 id: 'critCode',
@@ -331,6 +333,12 @@ class sourceResultsService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'serialNumber',
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        container.addClass('readonly'); 
+                    }                       
+                    container[0].innerText = options.data.serialNumber;
+                },    
                 caption: lang.SERIAL_NUMBERS
             }, 
             {   
@@ -355,11 +363,9 @@ class sourceResultsService {
                 caption: lang.PASS_FAIL,
                   cellTemplate: function (container, options) {
                     if (options.data.measurementType === 'A') {
-                        //container.css('background-color', '#3693F8');
                         container.addClass('ge-blue-background');  //Gets overridden every even row.
                     } else {
-                        container.addClass('readonly'); 
-                        //container.css('background-color', '#D3D3D3');                        
+                        container.addClass('readonly');                       
                     }
                     container[0].innerText = options.data.attribute;
                 } 
@@ -412,18 +418,40 @@ class sourceResultsService {
                 id: 'operationStatus',          
                 alignment: 'center',
                 dataField: 'operationStatus',
+                cellTemplate: (container, options) => {  //Hide for non complete row  
+                    let o = options.data;
+                    //Only allow display of operation status for a set of conditions with sing/multi row and measurements suppression. 
+                    let measurementRows = 0;
+                    siCriteriaDTO.forEach(c => {
+                        if ((c.critCode === o.critCode) && (c.critSN === o.critSN) && (c.critType === o.critType)) {
+                            measurementRows++;
+                        }
+                    });
+                    let isMultiRow = measurementRows > 1;
+                    let measurementSuppressed = !this.allowCriteriaValidationFromOperationStatus(o.operationStatus, operationStatusList);
+                    let measurementTaken = ((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure)));
+                    let canDisplayCriteriaStatus = 
+                            (!isMultiRow || //Single row always display operationstatus (criteria status) 
+                            (isMultiRow &&  //ON a criteria code with multiple rows (multi serial number and/or multiple measurements per piece required...
+                                (measurementSuppressed             //Display on multi row if criteria suppressed no matter if measurements are taken.
+                                || measurementTaken                //else if a measurement is taken then display operation status on this row.
+                                || o.userSelectedOperationStatusOnMultiRow)));  //else if the user has entered the first status with no measurements, show that unique row. 
+                    if (canDisplayCriteriaStatus) {
+                        container[0].innerText = options.data.operationStatus;
+                    }
+                },
                 caption: lang.STATUS,
             },
             {   
                 id: 'defectCode',           
                 alignment: 'center',
                 dataField: 'defectCode',
-                // cellTemplate: (container, options) => {  //Hide for non complete row
-                //     let o = options.data;
-                //     if (!this.allowCriteriaValidationFromOperationStatus(options.data.operationStatus) || (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0))) {
-                //         container[0].innerText = options.data.defectCode;
-                //     }
-                // },  
+                cellTemplate: (container, options) => {  //Hide for non complete row
+                    let o = options.data;
+                    if (!this.allowCriteriaValidationFromOperationStatus(o.operationStatus, operationStatusList) || (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && angular.isNumber(o.measure))) && (o.measureFailQty > 0))) {
+                        container[0].innerText = options.data.defectCode;
+                    }
+                },  
                 caption: lang.DEFECT_CODE
             },
             {   
@@ -440,7 +468,20 @@ class sourceResultsService {
                 cssClass: 'readonly',            
                 alignment: 'center',
                 dataField: 'piece',
+                cellTemplate: function (container, options) {
+                    if (options.data.serialAutoPop) {
+                        container.addClass('readonly'); 
+                    }
+                    container[0].innerText = options.data.piece;
+                } ,
                 caption: lang.PIECES
+            },
+            {
+                allowEditing: false,
+                caption: 'Failed Row',
+                cssClass: 'readonly',                
+                dataField: 'failed',                
+                visible: false
             }
         ];
         return columns;

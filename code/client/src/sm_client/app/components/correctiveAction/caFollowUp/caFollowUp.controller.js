@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
-    constructor(caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caFollowUp', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caFollowUp', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -444,10 +444,10 @@ class CaFollowUpController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsFollowup336){
+        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
             this.warningMessage = "You are not authorized to access Followup Tab";
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsFollowup336.accessType == "V"){
+        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
             this.setScreenViewOnly();
         }
     }

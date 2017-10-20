@@ -3,14 +3,17 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class SupplierMasterController extends ComponentController{
-    constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element){
+    constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout){
         super(name, dataService, $state, $q, $scope);
         this.domain = suppliermasterdomain; 
     //    this.domain.smRecords.smResults = {};       
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;   
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.dataService.returnLanguage(); 
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }  
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
