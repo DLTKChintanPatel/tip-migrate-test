@@ -12,6 +12,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.location =  $location;
         this.caFollowUpService = caFollowUpService;
         this.isFromCaUIConfig = false;
+        this.isCaViewOnly = false;
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();
@@ -563,6 +564,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.domain.getIsStateFromCaUIConfig() == true){
                 // this.setScreenViewOnly();
+                this.isCaViewOnly = true;
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){

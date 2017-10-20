@@ -12,6 +12,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
         this.isFromCaUIConfig = false;
+        this.isCaViewOnly = false;
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -649,6 +650,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.enableDisableField();
             if(this.domain.getIsStateFromCaUIConfig() == true){
                 // this.setScreenViewOnly();
+                this.isCaViewOnly = true;
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){

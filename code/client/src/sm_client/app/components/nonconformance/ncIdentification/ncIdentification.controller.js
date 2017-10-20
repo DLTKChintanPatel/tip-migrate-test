@@ -17,6 +17,7 @@ class NcIdentificationController extends NonconformanceController {
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
+        this.isNcViewOnly = false;
         this.activate();
         this.initUISortingOptions();
         this.loadNcIdentificationData();
@@ -613,6 +614,7 @@ class NcIdentificationController extends NonconformanceController {
             this.enableDisableField();
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
+                this.isNcViewOnly = true;
                 this.isFromNcUIConfig = true;
             }
             else if(!this.userData.restrictSupplier){

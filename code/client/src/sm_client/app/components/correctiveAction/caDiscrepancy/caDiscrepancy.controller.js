@@ -1023,6 +1023,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.domain.getIsStateFromCaUIConfig() == true){
                 // this.setScreenViewOnly();
+                this.isCaViewOnly = true
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
