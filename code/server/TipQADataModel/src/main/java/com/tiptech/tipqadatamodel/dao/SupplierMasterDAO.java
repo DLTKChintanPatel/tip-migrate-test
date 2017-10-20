@@ -67,41 +67,103 @@ public class SupplierMasterDAO {
         
         String isoSQL = "YYYY-MM-DD HH24:MI:SS";
         StringBuilder sql = new StringBuilder(2048);
-        sql.append( 
-                "SELECT G_VENDOR.*, \n" +
-                    "G_VENDOR_SITES.CONTACT1, \n" +
-                    "G_VENDOR_SITES.CONTACT1_PHONE, \n" +
-                    "G_VENDOR_SITES.CONTACT1_EMAIL, \n" +
-                    "G_VENDOR_REPORT_SETUP.V_QUAL_EMAIL, \n" +
-                    "G_VENDOR_REPORT_SETUP.V_QUAL_FIRST, \n" +
-                    "G_VENDOR_REPORT_SETUP.V_QUAL_LAST, \n" +
-                    "G_VENDOR_REPORT_SETUP.LETTER_GROUP, \n" +
-                    "SR_STAT_CHANGE.NEW_STATUS, \n" +
-                    "G_VENDOR_SURVEY.SURVEY_LAST, \n" +
-                    "G_VENDOR_SURVEY.SURVEY_NEXT, \n" +
-                    "G_VENDOR_SURVEY.SURVEY_TYPE, \n" +
-                    "G_VENDOR_SURVEY.APP_CLASS, \n" +
-                    "G_VENDOR_SURVEY.SURVEY_REQ, \n" +
-                    "G_VENDOR_SURVEY.SURVEY_BY, \n" +
-                    "to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '" + isoSQL + "'), \n"+ 
-                    "G_VENDOR_SITES.SITE_CODE \n"+ 
-                    "FROM G_VENDOR \n" +
-                    "Left JOIN G_VENDOR_SITES ON \n" +
-                    "    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
-                    "    AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
-                    "LEFT JOIN G_VENDOR_REPORT_SETUP ON \n" +
-                    "    (G_VENDOR.BUSINESS_UNIT = G_VENDOR_REPORT_SETUP.BUSINESS_UNIT) \n" +
-                    "    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n" +
-                    "LEFT JOIN SR_STAT_CHANGE ON \n" +
-                    "     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n"+
-                    "     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.SUPPLIER_STATUS \n" +
-                    "LEFT JOIN G_VENDOR_SURVEY ON \n" +
-                    "   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
-                    "   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
-                    "WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n" +
-                        "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n"); 
-                       
+        sql.append("SELECT G_VENDOR.V_NUMBER, \n");     //  0              
+        sql.append("G_VENDOR.V_NAME, \n");              //  1
+        sql.append("G_VENDOR.V_STATUS, \n");            //  2
+        sql.append("to_char(G_VENDOR.V_LAST_REC, '");   //  3
+        sql.append(isoSQL); // 3
+        sql.append("'), \n"); //3
+        sql.append("G_VENDOR.V_BUSS_CODE, \n");         //  4
+        sql.append("G_VENDOR.V_LABOR_TYPE, \n");        //  5
+        sql.append("G_VENDOR.V_QUALITY_RATE, \n");      //  6
+        sql.append("G_VENDOR.V_DELIVER_RATE, \n");      //  7
+        sql.append("G_VENDOR.V_PRICE_RATE, \n");        //  8
+        sql.append("G_VENDOR.V_OTHER_RATE, \n");        //  9
+        sql.append("G_VENDOR.V_OVERALL, \n");           // 10
+        sql.append("G_VENDOR.V_OVERALL3, \n");          // 11
+        sql.append("G_VENDOR.V_OVERALL12, \n");         // 12
+        sql.append("G_VENDOR.V_QUALITY, \n");           // 13
+        sql.append("G_VENDOR.V_QUALITY3, \n");          // 14
+        sql.append("G_VENDOR.V_QUALITY12, \n");         // 15
+        sql.append("G_VENDOR.V_PERCENT_GOAL, \n");      // 16
+        sql.append("G_VENDOR.V_NUMBER_GOAL, \n");       // 17
+        sql.append("G_VENDOR.V_TYPE, \n");              // 18
+        sql.append("G_VENDOR.SUPPLIER_MTSN, \n");       // 19
+        sql.append("to_char(G_VENDOR.DOCK_DATE, '");    // 20
+        sql.append(isoSQL); // 20
+        sql.append("'), \n"); // 20
+        sql.append("G_VENDOR.R_STATUS, \n");            // 21
+        sql.append("G_VENDOR.RATEMONTH, \n");           // 22
+        sql.append("G_VENDOR.RATEYEAR, \n");            // 23
+        sql.append("G_VENDOR.V_BUSS_TYPE, \n");         // 24
+        sql.append("G_VENDOR.ACTIVITY, \n");            // 25
+        sql.append("G_VENDOR.V_OVERALL6, \n");          // 26
+        sql.append("G_VENDOR.V_QUALITY6, \n");          // 27
+        sql.append("G_VENDOR.BUSINESS_UNIT, \n");       // 28
+        sql.append("G_VENDOR.ATTACHMENT_GRP, \n");      // 29
+        sql.append("G_VENDOR.SR_CATEGORY, \n");         // 30
+        sql.append("G_VENDOR.PO_YR_TO_DATE_AMT, \n");   // 31
+        sql.append("G_VENDOR.PYMNT_YR_TO_DATE_AMT, \n");// 32
+        sql.append("G_VENDOR.PREVS_YR_PO_TOTAL_AMT, \n");// 33
+        sql.append("G_VENDOR.SUPPLIER_STATUS, \n");     //34
+        sql.append("G_VENDOR.APPLIES_TO_FRACAS, \n");   //35
+        sql.append("G_VENDOR.PARENT_V_NUMBER, \n");     //36
+        sql.append("G_VENDOR.ISSUING_AGENCY_CODE, \n"); //37
+        sql.append("G_VENDOR.ENTERPRISE_IDENTIFIER, \n");//38
+        sql.append("G_VENDOR.FROM_HOST, \n");           //39
+        sql.append("G_VENDOR.HOST_MRP_TYPE, \n");       //40
+        sql.append("G_VENDOR.HOST_ORGANIZATION, \n");   // 41
+        sql.append("to_char(G_VENDOR.HOST_LAST_IMPORT_DATE, '");//42
+        sql.append(isoSQL); // 42
+        sql.append("'), \n"); //42
+        sql.append("to_char(G_VENDOR.DATE_LAST_LOGIN, '");// 43
+        sql.append(isoSQL); // 43
+        sql.append("'), \n"); //43
+        sql.append("G_VENDOR.TOOL_MFG_ONLY, \n");       // 44
+        sql.append("G_VENDOR.G_VENDOR_PK, \n");         // 45
+        sql.append("G_VENDOR.SUBTIER_TYPE, \n");        // 46
+        sql.append("G_VENDOR.RI_ACTIVITY, \n");         // 47
+        sql.append("G_VENDOR.PO_ACTIVITY, \n");         // 48
+        sql.append("G_VENDOR.NC_ACTIVITY, \n");         // 49
+        sql.append("G_VENDOR_SITES.CONTACT1, \n");      // 50
+        sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 51
+        sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 52
+        sql.append("G_VENDOR_REPORT_SETUP.V_QUAL_EMAIL, \n");//53
+        sql.append("G_VENDOR_REPORT_SETUP.V_QUAL_FIRST, \n");//54
+        sql.append("G_VENDOR_REPORT_SETUP.V_QUAL_LAST, \n");//55
+        sql.append("G_VENDOR_REPORT_SETUP.LETTER_GROUP, \n");//56
+        sql.append("SR_STAT_CHANGE.NEW_STATUS, \n");    // 57
+        sql.append("to_char(G_VENDOR_SURVEY.SURVEY_LAST, '");  // 58
+        sql.append(isoSQL); // 58
+        sql.append("'), \n"); // 58
+        sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, \n");  // 59
+        sql.append(isoSQL); // 59
+        sql.append("'), \n"); // 59
+        sql.append("G_VENDOR_SURVEY.SURVEY_TYPE, \n");  // 60
+        sql.append("G_VENDOR_SURVEY.APP_CLASS, \n");    // 61
+        sql.append("G_VENDOR_SURVEY.SURVEY_REQ, \n");   // 62
+        sql.append("G_VENDOR_SURVEY.SURVEY_BY, \n");    // 63
+        sql.append("to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '"); //64
+        sql.append(isoSQL); // 64
+        sql.append("'), \n"); //64
+        sql.append("G_VENDOR_SITES.SITE_CODE \n");      // 65
+        sql.append("FROM G_VENDOR \n");
+        sql.append("Left JOIN G_VENDOR_SITES ON \n");
+        sql.append("    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n");
+        sql.append("    AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_VENDOR_REPORT_SETUP ON \n");
+        sql.append("    (G_VENDOR.BUSINESS_UNIT = G_VENDOR_REPORT_SETUP.BUSINESS_UNIT) \n");
+        sql.append("    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n");
+        sql.append("LEFT JOIN SR_STAT_CHANGE ON \n");
+        sql.append("     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n");
+        sql.append("     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.SUPPLIER_STATUS \n");
+        sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
+        sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
+        sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
+        sql.append("WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
+        sql.append("    AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
+
         if(parentBU != null){
             sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
         } else {
@@ -122,13 +184,23 @@ public class SupplierMasterDAO {
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        Date date;
         for(Object item[] : queryResponse){
             SupplierListResultDTO supplier = new SupplierListResultDTO();
             
             supplier.setSupplier((String)item[0]);
             supplier.setSupplierName((String)item[1]);
             supplier.setMRP_Status((String)item[2]);
-            supplier.setLastReceipt((Date)item[3]);
+            date = null;
+            try {               
+                if ( ! StringHelper.isNullorEmpty((String)item[3]) ) {
+                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[3],dtf)).atZone(ZoneId.of("Z"));
+                    date = Date.from(zdt.toInstant());
+                }
+            } catch (DateTimeParseException e) {
+                date = null;
+            }
+            supplier.setLastReceipt(date);
             supplier.setBusinessCode((String)item[4]);
             supplier.setLaborType((String)item[5]);
             supplier.setQualityRating((String)item[6]);
@@ -142,10 +214,19 @@ public class SupplierMasterDAO {
             supplier.setQuality3Month((item[14] != null)?((BigDecimal)item[14]) : null);
             supplier.setQuality12Month((item[15] != null)?((BigDecimal)item[15]) : null);
             supplier.setPerGoal((item[16] != null)?((BigDecimal)item[16]) : null);
-            supplier.setNumericGoal((item[7] != null)?((BigDecimal)item[17]) : null);
+            supplier.setNumericGoal((item[17] != null)?((BigDecimal)item[17]) : null);
             supplier.setSupplierType((String)item[18]);
             supplier.setSupplierMtsn((item[19] != null )?((BigDecimal)item[19]).longValueExact():0L);
-            supplier.setDateReceivedOnDock((Date)item[20]);
+            date = null;
+            try {               
+                if ( ! StringHelper.isNullorEmpty((String)item[20]) ) {
+                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[20],dtf)).atZone(ZoneId.of("Z"));
+                    date = Date.from(zdt.toInstant());
+                }
+            } catch (DateTimeParseException e) {
+                date = null;
+            }
+            supplier.setDateReceivedOnDock(date);
             supplier.setRStatus((String)item[21]);
             supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
             supplier.setLastYearRated((item[24] != null)?((BigDecimal)item[24]) : null);
@@ -159,22 +240,49 @@ public class SupplierMasterDAO {
             supplier.setSupplierStatus((String)item[34]);
             supplier.setAppliesToFRACAS((String)item[35]);
             supplier.setParentSupplierID((String)item[36]);
-            supplier.setDateSupplierLastLoggedIn((Date)item[43]);
+            date = null;
+            try {               
+                if ( ! StringHelper.isNullorEmpty((String)item[43]) ) {
+                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[43],dtf)).atZone(ZoneId.of("Z"));
+                    date = Date.from(zdt.toInstant());
+                }
+            } catch (DateTimeParseException e) {
+                date = null;
+            }
+            supplier.setDateSupplierLastLoggedIn(date);
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
             supplier.setQualityContact((String)item[50]);
             supplier.setQualityContactPhone((String)item[51]);
             supplier.setQualityContactEmail((String)item[52]);
-            supplier.setRatingLetterContactFirstName((String)item[53]);
-            supplier.setRatingLetterContactLastName((String)item[54]);
-            supplier.setPrintGroup((String)item[55]);
-            supplier.setDateLastSurveyed((Date)item[57]);
-            supplier.setDateSurveyDue((Date)item[58]);
-            supplier.setSurveyApprovedClass((String)item[60]);
-            supplier.setSurveyRequired((String)item[61]);
-            supplier.setSurveyType((String)item[62]);
+            supplier.setRatingLetterContactFirstName((String)item[54]);
+            supplier.setRatingLetterContactLastName((String)item[55]);
+            supplier.setPrintGroup((String)item[56]);
+            date = null;
+            try {               
+                if ( ! StringHelper.isNullorEmpty((String)item[58]) ) {
+                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[58],dtf)).atZone(ZoneId.of("Z"));
+                    date = Date.from(zdt.toInstant());
+                }
+            } catch (DateTimeParseException e) {
+                date = null;
+            }
+            supplier.setDateLastSurveyed(date);
+            date = null;
+            try {               
+                if ( ! StringHelper.isNullorEmpty((String)item[59]) ) {
+                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[59],dtf)).atZone(ZoneId.of("Z"));
+                    date = Date.from(zdt.toInstant());
+                }
+            } catch (DateTimeParseException e) {
+                date = null;
+            }
+            supplier.setDateSurveyDue(date);
+            supplier.setSurveyType((String)item[60]);
+            supplier.setSurveyApprovedClass((String)item[61]);
+            supplier.setSurveyRequired((String)item[62]);
             supplier.setSurveyBy((String)item[63]);
-            Date date = null;
+            date = null;
             try {               
                 if ( ! StringHelper.isNullorEmpty((String)item[64]) ) {
                     ZonedDateTime zdt = (LocalDateTime.parse((String)item[64],dtf)).atZone(ZoneId.of("Z"));
