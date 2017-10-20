@@ -164,7 +164,7 @@ public class CorrectiveActionDAO extends BaseDAO {
  
         StringBuilder sql = new StringBuilder(512);
 
-        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP \n" +                
+        sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, CORRECT.CA_SUPPLIER \n" +                
                 " FROM  CORRECT CORRECT \n" +
                 " WHERE (CORRECT.CA_TYPE IN (:caTypes))\n" +
                 " AND (CORRECT.CA_STATUS <> 'VD') \n" +
@@ -205,6 +205,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             ca.setWhoModified((String)item[16]);
             ca.setDateModified((Date)item[17]);
             ca.setCaWhoResp((String)item[18]);
+            ca.setCaSupplier((String)item[19]);
             response.add(ca);
         }
         return  response; 

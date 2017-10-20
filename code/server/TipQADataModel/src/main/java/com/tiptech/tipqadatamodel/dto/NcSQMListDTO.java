@@ -35,7 +35,15 @@ public class NcSQMListDTO {
     private Boolean isNcViewOnly;
     private String ncWhoResp;
     private Long releaseNum;
-    
+    private String ncSupplier;
+
+    public String getNcSupplier() {
+        return ncSupplier;
+    }
+
+    public void setNcSupplier(String ncSupplier) {
+        this.ncSupplier = ncSupplier;
+    }
 
     public String getSiteCode() {
         return siteCode;
