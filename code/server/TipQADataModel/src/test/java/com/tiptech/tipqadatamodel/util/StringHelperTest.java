@@ -74,4 +74,17 @@ public class StringHelperTest {
         assertEquals(false, StringHelper.isNullorEmpty("A String"));
     }
     
+    @Test
+    public void testAreEqual() {
+        System.out.println("areEqual");
+        String one = new String("one");
+        String two = new String("one");
+        assertTrue(StringHelper.areEqual(one, two));
+        assertFalse(StringHelper.areEqual(null, two));
+        assertFalse(StringHelper.areEqual(one, null));
+        assertFalse(StringHelper.areEqual("", two));
+        assertFalse(StringHelper.areEqual(one, ""));
+        assertFalse(StringHelper.areEqual("one", "two"));
+    }
+    
 }

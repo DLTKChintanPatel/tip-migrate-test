@@ -615,7 +615,7 @@ TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
 
 #caIdentification.html
-PART_NOT_FOUND = PO number and PO line combination is invalid.
+PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
 
@@ -1249,6 +1249,12 @@ TOTAL_WEIGHT = Total Weight
 #smAccociatedTiers.html
 TIER = Tier
 PARENT_TYPE = Parent Type
+INVALID_SUBTIER_SUPPLIER = The supplier provided is not a valid sub-tier supplier.
+SUPPLIER_NUMBER_REQUIRED = You must supply a supplier number.
+SUBTIER_CREATE_FAILED = Failed to create the subtier relationship.
+SUBTIER_DELETE_FAILED = Failed to delete the subtier relationship.
+SUBTIER_LEVEL_FAILURE = Subtier must be Tier 1.
+SUBTIER_DELETE_WARN = Are you sure you wish to remove this subtier?
 
 #Query Builder
 

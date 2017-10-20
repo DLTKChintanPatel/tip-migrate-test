@@ -270,5 +270,10 @@
         <comment>When set (T)rue, the Vendors are limited to Manufacturers only.</comment>
       </column>
     </property>
+    <property name="subtierType" type="string">
+      <column length="1" name="SUBTIER_TYPE" not-null="true">
+        <comment>3 valid values, P (Primary) S (subtier) B (both).</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

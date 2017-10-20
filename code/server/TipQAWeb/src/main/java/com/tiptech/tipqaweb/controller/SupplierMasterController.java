@@ -6,9 +6,6 @@
 package com.tiptech.tipqaweb.controller;
 
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
@@ -36,6 +33,9 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
@@ -50,9 +50,6 @@ import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
-import com.tiptech.tipqaservices.dto.SiteDetailsResponseDTO;
-import com.tiptech.tipqaservices.dto.SupplierBySiteCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.SupplierBySiteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
@@ -124,7 +121,45 @@ public class SupplierMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/supplierMaster/getSubtierSuppliersList", method = RequestMethod.PUT)
+    public @ResponseBody SubtierSupplierListResponseDTO getSupplierSubtiersList(@RequestBody SupplierListRequestDTO req){
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        try {
+            response = supplierMasterService.getSupplierSubtiersList(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/supplierMaster/addSubtierSupplier", method = RequestMethod.PUT)
+    public @ResponseBody SubtierSupplierListResponseDTO addSubtierSupplier(@RequestBody SubtierSupplierAddDTO req){
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        try {
+            response = supplierMasterService.addSubtierSupplier(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response.setMessage("Request failed: " + e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "/supplierMaster/delSubtierSupplier", method = RequestMethod.PUT)
+    public @ResponseBody SubtierSupplierListResponseDTO delSubtierSupplier(@RequestBody SubtierSupplierDeleteDTO req){
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        try {
+            response = supplierMasterService.delSubtierSupplier(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response.setMessage("Request failed: " + e.getMessage());
+        }
+        return response;
+    }
     @RequestMapping(value = "/sm/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req){
         SmCreateOrUpdateResponseDTO response = null;

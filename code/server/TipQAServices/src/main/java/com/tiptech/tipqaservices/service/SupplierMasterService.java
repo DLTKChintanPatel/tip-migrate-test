@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
@@ -44,7 +46,6 @@ import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
@@ -64,7 +65,6 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SmCreateOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
@@ -86,6 +86,10 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
@@ -101,7 +105,6 @@ import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
-import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
@@ -111,12 +114,14 @@ import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
 
 /**
  *
@@ -143,6 +148,9 @@ public class SupplierMasterService {
 
     @Autowired
     private GVendorSitesDAO gVendorSitesDAO;
+    
+    @Autowired
+    private GVendorSubtiersDAO gVendorSubtierDAO;
 
     @Autowired 
     MemoService memoService;
@@ -334,7 +342,7 @@ public class SupplierMasterService {
             smRecord.setToolMfgOnly(req.getSupplierLimitedToToolManufacturing());
             smRecord.setBusinessUnit(req.getBusinessUnit());
             smRecord.setSrCategory(req.getSrCategory());
-            smRecord.getSubtierType(req.getSubtierType());
+            smRecord.setSubtierType(req.getSubtierType());
             smRecord.setDateLastLogin(req.getDateSupplierLastLoggedIn());
             smRecord.setPymntYrToDateAmt(req.getPaymentYearToDate());
             smRecord.setSupplierMtsn(req.getSupplierMtsn());
@@ -350,6 +358,60 @@ public class SupplierMasterService {
         response.setSubtierSuppliers(temp);
            return response;
     }
+    
+    public SubtierSupplierListResponseDTO getSupplierSubtiersList(SupplierListRequestDTO req){
+        
+        SubtierSupplierListResponseDTO response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        
+        return response;
+    }
+    
+    public SubtierSupplierListResponseDTO addSubtierSupplier(SubtierSupplierAddDTO req) {
+        
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        // check for valid new sub
+        GVendor subvend = gVendorDAO.getGVendor(req.getNewSubtierNumber(), req.getBusinessUnit());
+        if ( "P".equals(subvend.getSubtierType()) || ! "A".equals(subvend.getRStatus()) ) {
+            // not a valid type
+            logger.log(Level.DEBUG, "addSubtierSupplier: " + subvend.getSubtierType() + ":" + subvend.getRStatus());
+            response.setMessage("INVALID_SUBTIER_SUPPLIER");
+            return response;
+        }
+        // get site pk
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        
+        // insert site xref
+        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
+        
+        if ( link == null) {
+            response.setMessage("SUBTIER_CREATE_FAILED");
+            return response;
+        }
+        //
+        response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        
+        return response;
+    }
+    
+    public SubtierSupplierListResponseDTO delSubtierSupplier(SubtierSupplierDeleteDTO req) {
+        
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        
+        GVendor subvend = gVendorDAO.getGVendor(req.getDelSubtierNumber(), req.getBusinessUnit());
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        
+        boolean success = gVendorSubtierDAO.DeleteSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
+        
+        if ( ! success ) {
+            response.setMessage("SUBTIER_DELETE_FAILED");
+            return response;
+        }
+        
+        response = gVendorDAO.getSubtierSuppliersList(req.getSupplierNumber(),req.getSiteCode(), req.getBusinessUnit());
+        
+        return response;
+    }
+    
     public List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList(BaseRequestDTO request){
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<SupplierRecoveryDocTypeResponseDTO> response = (List<SupplierRecoveryDocTypeResponseDTO>)(Object)gDllCodesDao.getGDllCodeList(businessUnitList, 57);

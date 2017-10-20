@@ -33,6 +33,9 @@ public class CAListResultDTO {
      private Date caDateReq;
      private Long typeRev;
      private String caPn;
+     private String caPo;
+     private Long caLn;
+     private Long releaseNum;
      private long revision;
      private String whoModified;
      private Date dateModified;
@@ -172,4 +175,29 @@ public class CAListResultDTO {
     public void setCaWhoResp(String caWhoResp) {
         this.caWhoResp = caWhoResp;
     }
+
+    public String getCaPo() {
+        return caPo;
+    }
+
+    public void setCaPo(String caPo) {
+        this.caPo = caPo;
+    }
+
+    public Long getCaLn() {
+        return caLn;
+    }
+
+    public void setCaLn(Long caLn) {
+        this.caLn = caLn;
+    }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
 }
