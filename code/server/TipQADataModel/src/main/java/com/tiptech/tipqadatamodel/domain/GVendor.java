@@ -58,7 +58,7 @@ public class GVendor  implements java.io.Serializable {
      private Date dateLastLogin;
      private String toolMfgOnly;
      private String subtierType;
-
+ 
     public GVendor() {
     }
 
@@ -448,17 +448,16 @@ public class GVendor  implements java.io.Serializable {
     public void setToolMfgOnly(String toolMfgOnly) {
         this.toolMfgOnly = toolMfgOnly;
     }
+
     public String getSubtierType() {
         return this.subtierType;
     }
-    
     public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
     }
+  
     
-
-
-
+    
 }
 
 

@@ -1232,12 +1232,14 @@ SELECT_PROCESS_CODES = Please select process codes
 PROCESS_CODE_NOT_FOUND = Process code does not found in database.
 
 #smAssociatedDocuments.html
+FILE_UPLOAD = File Upload
 DM_NUMBER = DM Number
 DOC_REVISION = Doc Revision
 DOCUMENT = Document
 TITLE = Title
-DOC_REVISION
-DM_STATUS DM Type
+DOC_REVISION = Doc Revision
+DM_STATUS = DM Status
+DM_TYPE = DM Type
 CATEGORY = Category
 DEPARTMENT = Department
 OWNER = Owner

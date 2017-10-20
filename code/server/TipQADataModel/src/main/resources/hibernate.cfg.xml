@@ -229,6 +229,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrStatChange.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorLetterQm.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmDocument.hbm.xml"/>    
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDmVendorRel.hbm.xml"/> 
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmReleased.hbm.xml"/> 
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSubtiers.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
