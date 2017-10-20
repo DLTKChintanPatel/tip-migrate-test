@@ -13,7 +13,7 @@ class ncClosureController extends NonconformanceController {
         this.domain = nonconformancedomain;
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject;
+        this.ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject:this.domain.getNcType();
         this.userData = this.dataService.getUser().getUserData();
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
@@ -30,7 +30,7 @@ class ncClosureController extends NonconformanceController {
         this.isFirstLoad = false;
         this.isProcessVisible = true; 
         this.isTaskPlanEnable = false;
-        this.ncLine
+        this.isFromNcUIConfig = false;
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -80,6 +80,18 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             disabled : true
         }
+
+        if(this.userData.isWebAdmin == false){
+            this.sortableOptionsNCDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsGeneralView = {
+                disabled : true
+            }
+            this.sortableOptionsStandardView = {
+                disabled : true
+            }
+        }
     }
 
     initAttachmentBars() {
@@ -112,23 +124,25 @@ class ncClosureController extends NonconformanceController {
     }
 
     checkIfTaskPlanExist(){
-        if(this.ncType.activateDispositionManager == 'T'){
-            this.isTaskPlanEnable = false
-        }
-        else{
-            if(this.ncType.activateDis == 'F'){
-                for(let i=0;i<this.ncData.nclines.length;i++){
-                    if(this.ncData.nclines[i].detailTaskPlanReq == 'T'){
-                        this.isTaskPlanEnable = true;
-                        break;
-                    }
-                }
+        if(this.domain.getIsStateFromNcUIConfig() == false && this.ncData && ((this.ncType.activateDis == 'F' && this.ncData.nclines) || (this.ncType.activateDis == 'T' && this.ncData.nclinesD))){
+            if(this.ncType.activateDispositionManager == 'T'){
+                this.isTaskPlanEnable = false
             }
             else{
-                for(let i=0;i<this.ncData.nclinesD.length;i++){
-                    if(this.ncData.nclinesD[i].detailTaskPlanReq == 'T'){
-                        this.isTaskPlanEnable = true;
-                        break;
+                if(this.ncType.activateDis == 'F'){
+                    for(let i=0;i<this.ncData.nclines.length;i++){
+                        if(this.ncData.nclines[i].detailTaskPlanReq == 'T'){
+                            this.isTaskPlanEnable = true;
+                            break;
+                        }
+                    }
+                }
+                else{
+                    for(let i=0;i<this.ncData.nclinesD.length;i++){
+                        if(this.ncData.nclinesD[i].detailTaskPlanReq == 'T'){
+                            this.isTaskPlanEnable = true;
+                            break;
+                        }
                     }
                 }
             }
@@ -276,20 +290,22 @@ class ncClosureController extends NonconformanceController {
 
      /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen() {
-        if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
-            this.loadSerialAssignGridWithData();
-        }
-        if(this.ncData.nclinesCls && this.ncData.nclinesCls.length >0 ){
-            this.ncLineItem = this.getNCLine(this.ncData.nclinesCls[0].letterAndLine);
-            this.scope.currentNumber = 0;
-            this.scope.highestLine = this.getHighestLine();
-            this.scope.lineNumber = this.getHighestNCLine().lineNumber;
-            this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-            this.getAllocatedBasedOnLetter();
-            this.updateViews();
-        }
-        else{
-            this.ncLineItem ={}
+        if(this.domain.getIsStateFromNcUIConfig() == false){
+            if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
+                this.loadSerialAssignGridWithData();
+            }
+            if(this.ncData.nclinesCls && this.ncData.nclinesCls.length >0 ){
+                this.ncLineItem = this.getNCLine(this.ncData.nclinesCls[0].letterAndLine);
+                this.scope.currentNumber = 0;
+                this.scope.highestLine = this.getHighestLine();
+                this.scope.lineNumber = this.getHighestNCLine().lineNumber;
+                this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+                this.getAllocatedBasedOnLetter();
+                this.updateViews();
+            }
+            else{
+                this.ncLineItem ={}
+            }
         }
         // this.formatDate();
         this.loadUILayout();
@@ -866,7 +882,7 @@ class ncClosureController extends NonconformanceController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let ncType = this.ncRecord.ncType
+        let ncType = this.ncType.typeCode
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -906,12 +922,16 @@ class ncClosureController extends NonconformanceController {
                 this.isFirstLoad = true;
             }
             super.setHeaderInfo(this.ncRecord);
-            if(this.ncRecord){
+            if(this.domain.getIsStateFromNcUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromNcUIConfig = true;
+            }
+            else if(this.ncRecord){
                 if(this.ncRecord.ncStatus){
-                    if(!this.userData.menuAccessMap.PStsClosure349){
+                    if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
                         this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" }); 
                     }
-                    else if(this.userData.menuAccessMap.PStsClosure349.accessType == 'V' || this.ncRecord.ncStatus != 'WCL'){
+                    else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
                         this.setScreenViewOnly();
                     }
 
@@ -923,8 +943,10 @@ class ncClosureController extends NonconformanceController {
             else{
                 this.setScreenViewOnly();
             }
-            
-            this.enableDisableFields();
+            if(this.isFromNcUIConfig != true){
+                this.enableDisableFields();
+            }
+
             // this.updateViews();
             this.drawAsterisks();
         });
@@ -1472,7 +1494,7 @@ class ncClosureController extends NonconformanceController {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
-            if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+            if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn);
             }
             doLogout = false;

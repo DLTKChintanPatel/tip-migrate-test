@@ -13,7 +13,7 @@ class ncDispositionController extends NonconformanceController {
         this.domain = nonconformancedomain;
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject;
+        this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
         this.userData = this.dataService.getUser().getUserData();
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
@@ -30,6 +30,7 @@ class ncDispositionController extends NonconformanceController {
         this.isFirstLoad = false;
         this.isProcessVisible = true; 
         this.taskPlanEnable = true;
+        this.isFromNcUIConfig = false;
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -78,6 +79,18 @@ class ncDispositionController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             disabled : true
         }
+
+        if(this.userData.isWebAdmin == false){
+            this.sortableOptionsNCDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsGeneralView = {
+                disabled : true
+            }
+            this.sortableOptionsStandardView = {
+                disabled : true
+            }
+        }
     }
 
     initAttachmentBars() {
@@ -109,15 +122,17 @@ class ncDispositionController extends NonconformanceController {
     }
 
     generateLetterList(){
-        this.letterList = [];
-        let i=0;
-        let letter;
-        let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
-        do{
-            letter = this.getLetterFromNumber(i);
-            this.letterList.push(letter);
-            i++;
-        }while(letter != highestLetter)
+        if(this.domain.getIsStateFromNcUIConfig() == false){
+            this.letterList = [];
+            let i=0;
+            let letter;
+            let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
+            do{
+                letter = this.getLetterFromNumber(i);
+                this.letterList.push(letter);
+                i++;
+            }while(letter != highestLetter)
+        }
     }
 
     makeScreenReadOnly(){
@@ -341,20 +356,22 @@ class ncDispositionController extends NonconformanceController {
 
      /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen() {
-        if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
-            this.loadSerialAssignGridWithData();
-        }
-        if(this.ncData.nclinesD && this.ncData.nclinesD.length >0 ){
-            this.ncLineItem = this.getNCLine(this.ncData.nclinesD[0].letterAndLine);
-            this.scope.currentNumber = 0;
-            this.scope.highestLine = this.getHighestLine();
-            this.scope.lineNumber = this.getHighestNCLine().lineNumber;
-            this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-            this.getAllocatedBasedOnLetter();
-            // this.updateViews();
-        }
-        else{
-            this.ncLineItem ={}
+        if(this.domain.getIsStateFromNcUIConfig() == false){
+            if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
+                this.loadSerialAssignGridWithData();
+            }
+            if(this.ncData.nclinesD && this.ncData.nclinesD.length >0 ){
+                this.ncLineItem = this.getNCLine(this.ncData.nclinesD[0].letterAndLine);
+                this.scope.currentNumber = 0;
+                this.scope.highestLine = this.getHighestLine();
+                this.scope.lineNumber = this.getHighestNCLine().lineNumber;
+                this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+                this.getAllocatedBasedOnLetter();
+                // this.updateViews();
+            }
+            else{
+                this.ncLineItem ={}
+            }
         }
         // this.formatDate();
         this.loadUILayout();
@@ -1087,7 +1104,7 @@ class ncDispositionController extends NonconformanceController {
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let ncType = this.ncRecord.ncType
+        let ncType = this.ncType.typeCode
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -1127,12 +1144,17 @@ class ncDispositionController extends NonconformanceController {
                 this.isFirstLoad = true;
             }
             super.setHeaderInfo(this.ncRecord);
-            if(this.ncRecord){
+            if(this.domain.getIsStateFromNcUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromNcUIConfig = true;
+                this.scope.highestLine = '';
+            }
+            else if(this.ncRecord){
                 if(this.ncRecord.ncStatus){
-                    if(!this.userData.menuAccessMap.PStsDisposition349){
+                    if(!this.userData.menuAccessMap.PStsDisposition349 && this.userData.isWebAdmin != true){
                         this.$state.go('error', { data: "User do not have access to the screen: Disposition (WD)" }); 
                     }
-                    else if(this.userData.menuAccessMap.PStsDisposition349.accessType == 'V' || this.ncRecord.ncStatus != 'WD'){
+                    else if((this.userData.menuAccessMap.PStsDisposition349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WD'){
                         this.setScreenViewOnly();
                     }
                     else if(this.ncType.activateDispositionManager == 'T'){
@@ -1599,7 +1621,7 @@ class ncDispositionController extends NonconformanceController {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
-            if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+            if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn);
             }
             doLogout = false;

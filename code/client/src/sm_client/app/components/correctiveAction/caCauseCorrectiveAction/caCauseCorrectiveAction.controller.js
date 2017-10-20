@@ -21,6 +21,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
+        this.isFromCaUIConfig = false;
         this.activate();
     }
     

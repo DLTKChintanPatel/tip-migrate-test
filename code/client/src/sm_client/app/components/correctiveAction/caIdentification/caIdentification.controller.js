@@ -11,7 +11,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
-
+        this.isFromCaUIConfig = false;
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -21,6 +21,7 @@ class CaIdentificationController extends CorrectiveActionController {
      activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
+
         this.lookUp = {};
         this.caRecord = {};
         this.caIdentificationData = this.domain.getDomainData();
@@ -608,7 +609,11 @@ class CaIdentificationController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                this.setScreenViewOnly();
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 
