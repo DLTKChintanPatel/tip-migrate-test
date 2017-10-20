@@ -166,7 +166,6 @@ public class SupplierMasterDAO {
             supplier.setSurveyApprovedClass((String)item[60]);
             supplier.setSurveyRequired((String)item[61]);
             supplier.setSurveyType((String)item[62]);
-            supplier.setDateFollowupDue((Date)item[63]);
             supplier.setSiteCode((String)item[65]);
             
            response.add(supplier);

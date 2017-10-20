@@ -709,7 +709,26 @@ public class DmDocument  implements java.io.Serializable {
         this.statusChkoutinundo = statusChkoutinundo;
     }
 
+public void setDefaults() {
 
+    this.setParentDocument("F");
+    this.setAlwEditPeriodicReviewC("F");
+    this.setDmrsnSecondary(0L);
+    this.setAlwReleaseSecdOnly("F");
+    this.setStatusSecondary("F");
+    this.setIsFillInTemplate("F");
+    this.setAllowViewFromPortal("F");
+    this.setDocLinkActive("F");
+    this.setIsApprovalTextRevised("F");
+    this.setIsApprovalAttachmentRevised("F");
+    this.setDateReleased(new Date());
+    this.setDocSuperseded("F");
+    this.setAttachGrpAppr(0L);
+    this.setIsVerified("F");
+    this.setRevSupersedesPreRev("F");
+    this.setAttachGrpEval(0L);
+    this.setAttachGrpRel(0L);
+}
 
 
 }
