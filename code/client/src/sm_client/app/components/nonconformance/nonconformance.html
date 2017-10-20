@@ -29,19 +29,25 @@
 </h4>
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
+        <li id="ncTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:12em">
+            <!--<li id="auditTypeList" role="presentation">-->
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nctypelist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].UI_CONFIG}}
+                </a>
+        </li>
+        <li id="ncList" role="presentation" ui-sref-active="active" style="max-width:6em">
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nclist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+        </li>
         <li id="ncIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
             <a id="tab_1" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncidentification"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].IDENTIFICATION}}
                 </a>
         </li>
-        <li id="ncTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:12em">
-            <!--<li id="auditTypeList" role="presentation">-->
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nctypelist"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].UI_CONFIG}}
-                    </a>
-            </li>
         <li id="ncDiscrepancy" role="presentation" ui-sref-active="active" style="max-width:12em">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncdiscrepancy"
                 aria-controls="tab_disposition" role="tab">
@@ -64,12 +70,6 @@
             <a id="tab_5" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncclosure"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CLOSURE}}
-                </a>
-        </li>
-        <li id="ncList" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nclist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
                 </a>
         </li>
     </ul>
