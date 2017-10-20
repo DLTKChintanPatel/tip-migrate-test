@@ -34,7 +34,10 @@ class ncDispositionController extends NonconformanceController {
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
-        
+        if(this.ncRecord && this.ncRecord.ncStatus=='WA'){
+            this.warningMessage = this.vari[0].NC_AT_WA
+            angular.element('#warningMess').modal('show');
+        }
         this.activate();
     }
     
@@ -416,7 +419,7 @@ class ncDispositionController extends NonconformanceController {
     enableDisableFields(){
         this.isNcNonTraceable = false
         this.lookUpUIElementById["lineQty"].isReadOnly = true
-        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
+        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
             this.lookUpUIElementById["lineQty"].isReadOnly = false
             this.isNcNonTraceable = true;
         }
@@ -742,6 +745,9 @@ class ncDispositionController extends NonconformanceController {
     changeState(){
         if(this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'){
             this.$state.go('app.nonconformance.ncclosure');
+        }
+        else if(this.ncRecord.ncStatus == 'WA'){
+            this.$state.go('app.nonconformance.ncdisposition', {}, {reload: true});
         }
     }
 

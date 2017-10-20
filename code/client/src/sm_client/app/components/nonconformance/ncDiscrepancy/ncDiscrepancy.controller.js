@@ -510,7 +510,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     enableDisableTaskPlanButton(){
         this.taskPlanEnable = true;
-        if(this.ncType.activateDis == 'T'){
+        if(this.ncType.activateDis == 'F'){
             if((this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F')){
                 this.taskPlanEnable = false;
             }else if(this.ncLineItem.detailTaskPlanReq == 'T'){

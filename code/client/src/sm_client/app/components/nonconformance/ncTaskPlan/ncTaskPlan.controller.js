@@ -17,7 +17,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.canCompleteReopen = true;
         this.userData = this.dataService.getUser().getUserData();
         this.recordIsViewOnly = $stateParams.recordIsViewOnly != null ? $stateParams.recordIsViewOnly: true;//fromState Params
-        this.gridCanEdit = this.recordIsViewOnly;
+        this.gridCanEdit = !this.recordIsViewOnly;
         this.isRowUpdated = false
         this.currentRowIsReadOnly = false;
         this.selectTask = false;
