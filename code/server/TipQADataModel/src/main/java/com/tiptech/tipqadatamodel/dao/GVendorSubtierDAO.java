@@ -11,11 +11,15 @@ import com.tiptech.tipqadatamodel.domain.GVendorSubtier;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
  * @author pkk
  */
+@Repository(value = "GVendorSubtierDAO")
+@Transactional
 public class GVendorSubtierDAO {
 
     @Autowired

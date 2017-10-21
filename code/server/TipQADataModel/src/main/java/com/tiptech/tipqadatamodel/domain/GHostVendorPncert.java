@@ -21,8 +21,10 @@ public class GHostVendorPncert  implements java.io.Serializable {
      private Date changeDate;
      private String certificationFlag;
      private String errorMsg;
+     private String hostOrganization;
 
     public GHostVendorPncert() {
+        super();
     }
 
 	
@@ -127,9 +129,13 @@ public class GHostVendorPncert  implements java.io.Serializable {
         this.errorMsg = errorMsg;
     }
 
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
 
-
-
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
 
 

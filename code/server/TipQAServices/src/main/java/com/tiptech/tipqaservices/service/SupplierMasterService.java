@@ -152,19 +152,19 @@ public class SupplierMasterService {
     private GVendorSubtierDAO gVendorSubtierDAO;
 
     @Autowired 
-    MemoService memoService;
+    private MemoService memoService;
     
     @Autowired
-    DateUtils dateUtils;
+    private DateUtils dateUtils;
     
     @Autowired
-    SrConfigurationDAO srConfigurationDAO;
+    private SrConfigurationDAO srConfigurationDAO;
     
     @Autowired
-    GVendorSurveyDAO gVendorSurveyDAO;
+    private GVendorSurveyDAO gVendorSurveyDAO;
     
     @Autowired
-    GVendorReportSetupDAO gVendorReportSetupDAO;
+    private GVendorReportSetupDAO gVendorReportSetupDAO;
     
     @Autowired    
     private SupplierRecoveryDAO supplierRecoveryDAO;
@@ -176,25 +176,25 @@ public class SupplierMasterService {
     private GProcessCodesDAO gProcessCodesDAO;
     
     @Autowired
-    SupplierProcessCapabilityDAO supplierProcessCapabilityDAO;
+    private SupplierProcessCapabilityDAO supplierProcessCapabilityDAO;
     
     @Autowired
     private GDllCodesDAO gDllCodesDao;
     
     @Autowired
-    BusinessUnitDAO businessUnitDao;
+    private BusinessUnitDAO businessUnitDao;
     
     @Autowired
-    SupplierStatusCodesDAO supplierStatusCodesDao;
+    private SupplierStatusCodesDAO supplierStatusCodesDao;
     
     @Autowired
-    SrPartNumberStatusDAO srPartNumberStatusDAO;
+    private SrPartNumberStatusDAO srPartNumberStatusDAO;
     
     @Autowired
-    SrCommodityStatusDAO srCommodityStatusDAO; 
+    private SrCommodityStatusDAO srCommodityStatusDAO; 
    
     @Autowired
-    GCommCodeDAO gCommCodeDAO; 
+    private GCommCodeDAO gCommCodeDAO; 
    
     
 
@@ -575,7 +575,6 @@ public class SupplierMasterService {
                 BeanUtils.copyProperties(srPCodeDtoOriginal, originalSrPCode);
                 BeanUtils.copyProperties(srPCodeDtoOriginal, srPCode);
                 BeanUtils.copyProperties(supplierCapability, srPCode);
-                this.updateSrPCode(srPCode, req);
                 String[] excludedProperties = {"srPCodesPk", "addDate", "loginId"};
                 canSave = (PropertyHelper.isModified(originalSrPCode, srPCode, false, excludedProperties) || 
                         (supplierCapability.isCommentsRevised()));

@@ -1,0 +1,25 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
+import java.util.List;
+
+
+public class SupplierPartCertificationListDTO extends BaseSupplierRequestDTO{
+    
+   private List<SupplierPartCertificationDTO> partCertifications;
+
+    public List<SupplierPartCertificationDTO> getPartCertifications() {
+        return partCertifications;
+    }
+
+    public void setPartCertifications(List<SupplierPartCertificationDTO> partCertifications) {
+        this.partCertifications = partCertifications;
+    }
+   
+}

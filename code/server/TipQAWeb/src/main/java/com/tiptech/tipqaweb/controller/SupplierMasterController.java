@@ -54,6 +54,7 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -68,6 +69,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
+import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -91,6 +93,9 @@ public class SupplierMasterController {
     
     @Autowired
     private SupplierMasterService supplierMasterService;
+    
+    @Autowired
+    private SupplierPartCertificationsService partCertificationsService;
     
     public SupplierMasterController(){
     }
@@ -578,6 +583,19 @@ public class SupplierMasterController {
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;
+    }
+    
+        
+    @RequestMapping(value = "/sm/supplierPartCertifications/list", method = RequestMethod.PUT)
+    public @ResponseBody SrPnCertListDTO getSupplierPartCertificationList(@RequestBody BaseSupplierRequestDTO req){
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        try {
+            return partCertificationsService.getSupplierPartCertifications(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
     }
     
 }
