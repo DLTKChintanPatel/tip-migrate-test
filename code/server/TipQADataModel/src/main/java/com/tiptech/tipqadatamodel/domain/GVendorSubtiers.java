@@ -5,17 +5,19 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import java.io.Serializable;
+
 /**
  *
  * @author pkk
  */
-public class GVendorSubtier {
+public class GVendorSubtiers implements Serializable {
     private long GVendorSitesPk;
     private long GVendorPk;
     
-    public GVendorSubtier() {}
+    public GVendorSubtiers() {}
     
-    public GVendorSubtier(long GVendorSitesPk, long GVendorPk) {
+    public GVendorSubtiers(long GVendorSitesPk, long GVendorPk) {
         this.GVendorPk = GVendorPk;
         this.GVendorSitesPk = GVendorSitesPk;
     }
@@ -36,5 +38,10 @@ public class GVendorSubtier {
         this.GVendorPk = GVendorPk;
     }
     
+    @Override
+    public boolean equals(Object obj) {
+        GVendorSubtiers noob = (GVendorSubtiers)obj;
+        return (GVendorPk == noob.getGVendorPk() && GVendorSitesPk == noob.getGVendorSitesPk());
+    }
     
 }

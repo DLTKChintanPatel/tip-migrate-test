@@ -19,7 +19,7 @@ public class NextDateInRange {
         if(offset<0){
             offset = Math.abs(offset);
         }
-        if (workDays != null && workDays.size() > 0 && offset <= workDays.size()) {
+        if (workDays != null && workDays.size() > 0 && offset <= workDays.size() && offset != 0) {
             nextDate = workDays.get(offset-1).getCalendarDate();
         }
         

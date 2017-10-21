@@ -6,8 +6,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
+import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
@@ -23,7 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
-import com.tiptech.tipqadatamodel.dao.GVendorSubtierDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
@@ -33,12 +37,17 @@ import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmReleased;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GVendorSubtier;
+import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
@@ -49,6 +58,11 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
@@ -91,6 +105,9 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -111,9 +128,12 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
+import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -149,7 +169,7 @@ public class SupplierMasterService {
     private GVendorSitesDAO gVendorSitesDAO;
     
     @Autowired
-    private GVendorSubtierDAO gVendorSubtierDAO;
+    private GVendorSubtiersDAO gVendorSubtierDAO;
 
     @Autowired 
     private MemoService memoService;
@@ -196,8 +216,23 @@ public class SupplierMasterService {
     @Autowired
     private GCommCodeDAO gCommCodeDAO; 
    
-    
+    @Autowired
+    DMDocumentDAO dmDocumentDAO; 
+   
+    @Autowired
+    DMRepositoryDAO dmRepositoryDAO; 
+   
+    @Autowired
+    GDmVendorRelDAO gDmVendorRelDAO; 
+   
+    @Autowired
+    DmReleasedDAO dmReleasedDAO; 
+   
+    @Autowired
+    ZNextIdDAO zNextIdDAO; 
 
+    
+ 
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
         
         SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
@@ -370,16 +405,22 @@ public class SupplierMasterService {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         // check for valid new sub
         GVendor subvend = gVendorDAO.getGVendor(req.getNewSubtierNumber(), req.getBusinessUnit());
-        if ( subvend.getSubtierType() == "P" || subvend.getRStatus() != "A" ) {
+        if ( subvend == null ) {
+            logger.log(Level.DEBUG, "addSubtierSupplier: subtier vendor not found");
+            response.setMessage("INVALID_SUBTIER_SUPPLIER");
+            return response;
+        }
+        if ( "P".equals(subvend.getSubtierType()) || ! "A".equals(subvend.getRStatus()) ) {
             // not a valid type
+            logger.log(Level.DEBUG, "addSubtierSupplier: " + subvend.getSubtierType() + ":" + subvend.getRStatus());
             response.setMessage("INVALID_SUBTIER_SUPPLIER");
             return response;
         }
         // get site pk
-        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
         
         // insert site xref
-        GVendorSubtier link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
+        GVendorSubtiers link = gVendorSubtierDAO.CreateSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
         
         if ( link == null) {
             response.setMessage("SUBTIER_CREATE_FAILED");
@@ -396,7 +437,7 @@ public class SupplierMasterService {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
         
         GVendor subvend = gVendorDAO.getGVendor(req.getDelSubtierNumber(), req.getBusinessUnit());
-        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode());
+        GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails(req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber());
         
         boolean success = gVendorSubtierDAO.DeleteSubtierLink(siteInfo.getGVendorSitesPk(), subvend.getGVendorPk());
         
@@ -985,5 +1026,133 @@ public class SupplierMasterService {
     }
     
 
+    public List<DmDocumentResultDTO> getDmDocumentList(DmDocumentRequestDTO req){
+        //DmDocumentListResponseDTO response = new DmDocumentListResponseDTO();
+        List<DmDocumentResultDTO> responseList = null;
+        responseList = dmDocumentDAO.getDmDocumentList(req.getBusinessUnit(), 
+                                                       req.getSupplierNumber(),
+                                                       req.getSiteCode());
+        
+        //response.setPartStatusResponseDTO(responseList);
+        //response.setBusinessUnit(req.getBusinessUnit());
+        return responseList;
+    }
+    
+    public DmDocumentResultDTO getMaxDmDocument(DmDocumentRequestDTO req){
+        
+        DmDocumentResultDTO response = null;
+        response = dmDocumentDAO.getMaxDmDocument(req.getBusinessUnit());
+        return response;
+    }
+    
+    public DmDocumentResultDTO getDmDocument(DmDocumentRequestDTO req){
+        
+        DmDocumentResultDTO response = null;
+        response = dmDocumentDAO.getDmDocument(req.getDmsn(),
+                                               req.getBusinessUnit());
+        return response;
+    }
   
+    public DmDocumentResultDTO isDmsnUnique(DmDocumentRequestDTO req){
+        
+        DmDocumentResultDTO response = null;
+        response = dmDocumentDAO.getDmDocument(req.getDmsn(),
+                                               req.getBusinessUnit());
+        if (response.getFilename().length()>0){
+            response.setSuccess(true);
+        } else {
+            response.setSuccess(false);
+        }
+        
+        return response;
+    }
+  
+    public DMRepositoryResultDTO getMaxDmRepository(DMRepositoryRequestDTO req){
+        
+        DMRepositoryResultDTO response = null;
+        response = dmRepositoryDAO.getMaxDmRepository(req.getBusinessUnit());
+        return response;
+    }
+    
+    public DMRepositoryResultDTO getDmRepository(DMRepositoryRequestDTO req){
+        
+        DMRepositoryResultDTO response = null;
+        response = dmRepositoryDAO.getDmRepository(req.getDmrsn(),
+                                                   req.getBusinessUnit());
+        return response;
+    }
+    
+    public DMRepositoryResultDTO addDmDocument(DmDocumentSaveRequestDTO req) throws Exception {
+        
+        DmRepository repository = new DmRepository();
+        
+        repository.setDocumentStoredAs("P");
+        repository.setFilename(req.getFilename());
+        repository.setBusinessUnit(req.getBusinessUnit());
+        repository.setDateModified(new Date());
+        repository.setDocumentStoredAs("P");
+        
+        byte [] bytes = req.getDocument();
+        Blob blob = new javax.sql.rowset.serial.SerialBlob(bytes);
+        
+        repository.setDocument(blob);
+      
+        Boolean success = dmRepositoryDAO.saveDmRepository(repository);
+    
+        DmDocument document = new DmDocument();
+        document.setDefaults();
+        document.setRevision(1L);
+        document.setBusinessUnit(req.getBusinessUnit());
+        document.setDocRev("1A");
+        document.setDocAuthor(req.getDocAuthor());
+        document.setOwner(req.getOwner());
+        document.setDmStatus(req.getDmStatus());
+        document.setDocTitle(req.getFilename().toUpperCase());
+        document.setDmCategory(req.getDmCategory());
+        document.setDeptNumber(req.getDeptNumber());
+        document.setDmTypeCode("DM");
+        document.setDateModified(new Date());
+        document.setDateReleased(new Date());
+        document.setFilename(req.getFilename());
+        
+        success = dmDocumentDAO.saveDmDocument(document);
+  
+        GDmVendorRel gDmVendorRel = new GDmVendorRel();
+        gDmVendorRel.setDmsn(document.getDmsn());
+        
+        gDmVendorRel.setBusinessUnit(req.getBusinessUnit());
+        gDmVendorRel.setSiteCode(req.getSiteCode());
+        gDmVendorRel.setSupplier(req.getSupplier());
+        gDmVendorRel.setWhoModified(req.getOwner());
+        gDmVendorRel.setDateModified(new Date());
+        
+        success = gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRel);
+        
+        DmReleased dmReleased = new DmReleased();
+        dmReleased.setDmsn(document.getDmsn());
+        dmReleased.setDmrsn(repository.getDmrsn());
+        dmReleased.setDocRev(document.getDocRev());
+        dmReleased.setFilename(document.getFilename());
+        dmReleased.setDateReleased(new Date());
+        dmReleased.setDocSuperseded("F");
+        dmReleased.setRevSupersedesPreRev("F");
+        dmReleased.setBusinessUnit(req.getBusinessUnit());
+        dmReleased.setNcsn(0L);
+        dmReleased.setDocumentStoredAs(repository.getDocumentStoredAs());
+        
+        success = dmReleasedDAO.saveDmReleased(dmReleased);
+        
+        return new DMRepositoryResultDTO();
+    }
+
+    public ZNextIdResultDTO getZNextId(ZNextIdRequestDTO req){
+        
+        ZNextIdResultDTO response = null;
+        response = zNextIdDAO.getZNextId(req.getTableName(),
+                                         req.getFieldName(),
+                                         req.getBusinessUnit());
+        return response;
+    }
+    
 }
+

@@ -7,6 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
@@ -18,6 +19,13 @@ import com.tiptech.tipqadatamodel.dto.PartStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentDownloadRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
@@ -46,6 +54,8 @@ import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -68,16 +78,24 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
+import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
+import static com.tiptech.tipqaweb.controller.AttachmentController.logger;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -96,6 +114,9 @@ public class SupplierMasterController {
     
     @Autowired
     private SupplierPartCertificationsService partCertificationsService;
+    
+    @Autowired
+    private AttachmentsService attachmentsService;
     
     public SupplierMasterController(){
     }
@@ -598,4 +619,137 @@ public class SupplierMasterController {
         }
     }
     
+    @RequestMapping(value = "/sm/dmDocumentList", method = RequestMethod.PUT)
+    public @ResponseBody DmDocumentListResultDTO getDmDocumentList(@RequestBody DmDocumentRequestDTO req){
+        DmDocumentListResultDTO response = new DmDocumentListResultDTO();
+        List<DmDocumentResultDTO> resultList = null;
+        try {
+            resultList = supplierMasterService.getDmDocumentList(req);
+            response.setResultList(resultList);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    //@RequestMapping(value="/sm/downloadDMDocument", consumes=MediaType.APPLICATION_JSON_VALUE, method=RequestMethod.POST)
+    @RequestMapping(value="/sm/downloadDMDocument", method=RequestMethod.PUT)
+    //public ResponseEntity<byte[]> downloadDMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam DMDocumentDownloadRequestDTO req) {
+        try {
+
+            AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit());
+            
+            byte[] contents = attachment.getAttachment();
+            
+            HttpHeaders headers = new HttpHeaders();
+            //MediaType.
+            //headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+            headers.setContentType(MediaType.MULTIPART_FORM_DATA); //lgh: need a good way to detect type based on file extension or stream
+            String filename = attachment.getFilename();
+
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+            return response;
+        } catch (Exception e) {
+            System.out.println(" dmsm : "+req.getDmsn()+", docRev : "+req.getDocRev()+", fileName : "+req.getFileName()+", businessUnit : "+req.getBusinessUnit());
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+
+    @RequestMapping(value = "/sm/getMaxDmRepository", method = RequestMethod.PUT)
+    public @ResponseBody DMRepositoryResultDTO getMaxDmRepository(@RequestBody DMRepositoryRequestDTO req){
+        DMRepositoryResultDTO result = null;
+        try {
+            result = supplierMasterService.getMaxDmRepository(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/sm/getDmRepository", method = RequestMethod.PUT)
+    public @ResponseBody DMRepositoryResultDTO getDmRepository(@RequestBody DMRepositoryRequestDTO req){
+        DMRepositoryResultDTO result = null;
+        try {
+            result = supplierMasterService.getDmRepository(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/sm/getMaxDmDocument", method = RequestMethod.PUT)
+    public @ResponseBody DmDocumentResultDTO getMaxDmDocument(@RequestBody DmDocumentRequestDTO req){
+        DmDocumentResultDTO result = null;
+        try {
+            result = supplierMasterService.getMaxDmDocument(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/sm/getDmDocument", method = RequestMethod.PUT)
+    public @ResponseBody DmDocumentResultDTO getDmDocument(@RequestBody DmDocumentRequestDTO req){
+        DmDocumentResultDTO result = null;
+        try {
+            result = supplierMasterService.getDmDocument(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result.setSuccess(Boolean.FALSE);
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/smDmDocumentResultDTO/isDmsnUnique", method = RequestMethod.PUT)
+    public @ResponseBody DmDocumentResultDTO isDmsnUnique(@RequestBody DmDocumentRequestDTO req){
+        DmDocumentResultDTO result = null;
+        try {
+            result = supplierMasterService.isDmsnUnique(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result.setSuccess(Boolean.FALSE);
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/sm/addDmDocument", method = RequestMethod.PUT)
+    public @ResponseBody DMRepositoryResultDTO addDmDocument(@RequestBody DmDocumentSaveRequestDTO req){
+        DMRepositoryResultDTO result = null;
+        try {
+            result = supplierMasterService.addDmDocument(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "   ", method = RequestMethod.PUT)
+    public @ResponseBody ZNextIdResultDTO getZNextId(@RequestBody ZNextIdRequestDTO req){
+        ZNextIdResultDTO result = null;
+        try {
+            result = supplierMasterService.getZNextId(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+
 }

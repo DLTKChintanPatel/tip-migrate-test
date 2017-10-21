@@ -40,7 +40,16 @@ public class CAListResultDTO {
      private String whoModified;
      private Date dateModified;
      private String caWhoResp;
-     
+     private String caSupplier;
+
+    public String getCaSupplier() {
+        return caSupplier;
+    }
+
+    public void setCaSupplier(String caSupplier) {
+        this.caSupplier = caSupplier;
+    }
+
     public long getRevision() {
         return revision;
     }

@@ -7,7 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import com.tiptech.tipqadatamodel.domain.GVendorSubtier;
+import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -18,19 +18,19 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author pkk
  */
-@Repository(value = "GVendorSubtierDAO")
+@Repository(value = "GVendorSubtiersDAO")
 @Transactional
-public class GVendorSubtierDAO {
+public class GVendorSubtiersDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
 
-    public GVendorSubtier CreateSubtierLink(long GVendorSitePK, long GVendorPK) {
+    public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
-        GVendorSubtier newSubtier = new GVendorSubtier(GVendorSitePK, GVendorPK);
+        GVendorSubtiers newSubtier = new GVendorSubtiers(GVendorSitePK, GVendorPK);
 
         session.save(newSubtier);
 
@@ -41,7 +41,7 @@ public class GVendorSubtierDAO {
     
     public boolean DeleteSubtierLink(long GVendorSitePK, long GVendorPK) {
         StringBuilder sb = new StringBuilder(200);
-        sb.append("DELETE FROM G_VENDOR_SUBTIER WHERE G_VENDOR_SITES_PK = :VSPK AND G_VENDOR_PK = :VPK");
+        sb.append("DELETE FROM G_VENDOR_SUBTIERS WHERE G_VENDOR_SITES_PK = :VSPK AND G_VENDOR_PK = :VPK");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("VSPK", GVendorSitePK);

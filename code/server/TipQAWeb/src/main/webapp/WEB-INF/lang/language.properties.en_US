@@ -917,6 +917,7 @@ SEQUENCE_NUMBER = Sequence Number
 PLEASE_ENTER_CORRECT_INFO = Please enter correct PO Line Number, PO Number and Release Number.
 REFERENCE_DOC = Reference Document
 SAVE_IDENTIFICATION_FIRST = Please save the data on Identification screen.
+DISPOSITION_CODE = Disposition Code
 
 
 #SRProcessMonthlyResults
@@ -1231,12 +1232,14 @@ SELECT_PROCESS_CODES = Please select process codes
 PROCESS_CODE_NOT_FOUND = Process code does not found in database.
 
 #smAssociatedDocuments.html
+FILE_UPLOAD = File Upload
 DM_NUMBER = DM Number
 DOC_REVISION = Doc Revision
 DOCUMENT = Document
 TITLE = Title
-DOC_REVISION
-DM_STATUS DM Type
+DOC_REVISION = Doc Revision
+DM_STATUS = DM Status
+DM_TYPE = DM Type
 CATEGORY = Category
 DEPARTMENT = Department
 OWNER = Owner
@@ -1249,11 +1252,12 @@ TOTAL_WEIGHT = Total Weight
 TIER = Tier
 PARENT_TYPE = Parent Type
 INVALID_SUBTIER_SUPPLIER = The supplier provided is not a valid sub-tier supplier.
-SUPPLIER_NUMBER_REQUIRED = You must supply a supplier number.
+SUPPLIER_NUMBER_REQUIRED = You must provide a supplier number.
 SUBTIER_CREATE_FAILED = Failed to create the subtier relationship.
 SUBTIER_DELETE_FAILED = Failed to delete the subtier relationship.
 SUBTIER_LEVEL_FAILURE = Subtier must be Tier 1.
 SUBTIER_DELETE_WARN = Are you sure you wish to remove this subtier?
+SUBTIER_PRIMARY_SITE = Primary Supplier must have a valid Site.
 
 #Query Builder
 

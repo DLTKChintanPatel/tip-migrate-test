@@ -20,7 +20,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String vendorName;
     private boolean activateSupplierBySiteCode;
     private String loginId;
-    private Boolean isAdmin;
+    private boolean isWebAdmin;
     private Boolean canEnableLanguages;
     private Boolean isSupplier;
     private String lastName;
@@ -265,12 +265,12 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.isSupplier = isSupplier;
     }
 
-    public Boolean getIsAdmin() {
-        return isAdmin;
+    public boolean isIsWebAdmin() {
+        return isWebAdmin;
     }
 
-    public void setIsAdmin(Boolean isAdmin) {
-        this.isAdmin = isAdmin;
+    public void setIsWebAdmin(boolean isWebAdmin) {
+        this.isWebAdmin = isWebAdmin;
     }
 
     public Boolean getCanEnableLanguages() {
