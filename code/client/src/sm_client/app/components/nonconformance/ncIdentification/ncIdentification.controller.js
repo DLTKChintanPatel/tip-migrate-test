@@ -623,17 +623,13 @@ class NcIdentificationController extends NonconformanceController {
                         this.setScreenViewOnly();
                     }
                 }
-                else{
-                    this.setScreenViewOnly();
-                }
+                
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
                     if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
                         this.setScreenViewOnly();
                     }
-                }else {
-                    this.setScreenViewOnly();
                 }
             }
             this.drawAsterisks();
