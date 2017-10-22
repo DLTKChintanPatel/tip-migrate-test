@@ -418,7 +418,7 @@ class ncClosureController extends NonconformanceController {
     processToNextNcStatus() {
         if (this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase()) {
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else if (this.ncType.dfltApprGrpWcl) {
             let params = {

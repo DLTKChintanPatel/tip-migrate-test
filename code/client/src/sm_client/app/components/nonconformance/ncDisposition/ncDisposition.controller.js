@@ -659,7 +659,7 @@ class ncDispositionController extends NonconformanceController {
     processToNextNcStatus(){
         if(this.ncType.dfltApprGrpWd && this.ncType.dfltApprGrpWd === this.ncType.dfltApprGrpWd.toLowerCase()){
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWd;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else if(this.ncType.dfltApprGrpWd){
             let params ={

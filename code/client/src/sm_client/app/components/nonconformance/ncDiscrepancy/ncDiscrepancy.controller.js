@@ -910,11 +910,11 @@ class ncDiscrepancyController extends NonconformanceController {
     processToNextNcStatus(){
         if(this.ncRecord.ncStatus == 'SPR' && this.ncType.dfltSupvr && this.ncType.dfltSupvr === this.ncType.dfltSupvr.toLowerCase()){
             this.ncRecord.ncWhoResp = this.ncType.dfltSupvr;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else if(this.ncRecord.ncStatus == 'WPD' && this.ncType.dfltApprGrpWpd && this.ncType.dfltApprGrpWpd === this.ncType.dfltApprGrpWpd.toLowerCase()){
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWpd;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else{
             let params ={};
