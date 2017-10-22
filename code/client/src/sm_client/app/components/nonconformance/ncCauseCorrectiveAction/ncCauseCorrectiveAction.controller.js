@@ -617,7 +617,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             super.setHeaderInfo(this.ncRecord);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
-                this.isCaViewOnly = true;
+                this.isNcViewOnly = true;
                 this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             }

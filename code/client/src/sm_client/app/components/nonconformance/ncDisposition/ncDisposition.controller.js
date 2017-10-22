@@ -1219,31 +1219,31 @@ class ncDispositionController extends NonconformanceController {
         
     // }
 
-    // /** Save UI layout configuration into the database */
-    // saveConfiguration() {
-    //     let ncType = this.ncIdentificationData.ncTypeObject.typeCode;
-    //     let generalView = this.getViewWithoutDataSources(this.generalView);
-    //     let standardView = this.getViewWithoutDataSources(this.standardView);
-    //     let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        let ncType = this.ncType.typeCode;
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
 
-    //     let uiLayout = {generalView: generalView, standardView: standardView, CADrawerView: CADrawerView};
-    //     let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        let uiLayout = {generalView: generalView, standardView: standardView, NCDrawerView: NCDrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         
-    //     let params = {
-    //         loginId : this.userData.loginId,
-    //         screenName : this.name,
-    //         typeCode: ncType,
-    //         businessUnit: this.userData.businessUnit,
-    //         layoutObject: uiLayoutString
-    //     }
-    //     $log.info("UI Layout save obj:", params);
-    //     super.saveUILayout(params).then(result =>{
-    //         if(result.message){
-    //             this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-    //             angular.element('#warningMess').modal('show');
-    //         }
-    //     });
-    // }
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: ncType,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
 
     allocatedDeallocate(){
         angular.element("#allocateDeallocate").modal('show');

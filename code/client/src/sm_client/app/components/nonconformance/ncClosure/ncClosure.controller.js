@@ -920,6 +920,7 @@ class ncClosureController extends NonconformanceController {
             super.setHeaderInfo(this.ncRecord);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
+                this.isNcViewOnly = true;
                 this.isFromNcUIConfig = true;
             }
             else if(!this.userData.restrictSupplier){
