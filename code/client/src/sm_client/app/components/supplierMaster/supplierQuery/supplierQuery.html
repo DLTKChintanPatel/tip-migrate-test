@@ -59,6 +59,9 @@
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].APPLY}}</button>
             </div>
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveQuery()" ng-disabled="vm.isCaViewOnly">{{ 'TBD-Save Query' || vm.vari[0].SAVE}}</button>
+            </div>
             <!-- <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>

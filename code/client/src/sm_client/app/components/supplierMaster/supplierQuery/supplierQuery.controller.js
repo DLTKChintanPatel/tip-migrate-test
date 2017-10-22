@@ -67,6 +67,24 @@ class SupplierQueryController extends SupplierMasterController {
         //if (this.domain.getQuery()){
             this.loadSupplierList(this.domain.getQuery());
         //} 
+        this.isSavedQueryLoaded = true;
+        this.savedQuery = [
+            {
+              "columnValue": 4,
+              "operationValue": 3,
+              "criteriaValue": "some"
+            },
+            {
+              "columnValue": 2,
+              "operationValue": 4,
+              "criteriaValue": ""
+            },
+            {
+              "columnValue": 3,
+              "operationValue": 1,
+              "criteriaValue": "goose"
+            }
+        ];
     }
 
     getListGridConfig(){
@@ -292,11 +310,19 @@ class SupplierQueryController extends SupplierMasterController {
                         this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
-                    this.defaultUiFields();                
+                    this.defaultUiFields();   
+                    
+                    if(this.isSavedQueryLoaded) {
+                        this.prepareQuantityViewUiFields();
+                    }
                 }
             }
             else{
                 this.defaultUiFields();
+
+                if(this.isSavedQueryLoaded) {
+                    this.prepareQuantityViewUiFields();
+                }
                 //$log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
@@ -312,9 +338,22 @@ class SupplierQueryController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
+
+            if(this.isSavedQueryLoaded) {
+                this.triggerDependencyChangesForQuantityViewUiFields();
+            }
         });
       
     }  
+
+    triggerDependencyChangesForQuantityViewUiFields() {
+        this.quantityView.forEach(element => {
+            if (element.ngChangeEvent) {
+                element.ngChangeEvent.call(this, element.bindValue, element.id);
+            }
+        });
+    }
+    
     activate() {
         super.activate();
         this.loadSMListGrid();
@@ -328,6 +367,19 @@ class SupplierQueryController extends SupplierMasterController {
         }
             
      }
+
+    saveQuery() {
+        if(this.validateQueryBuilderRequiredFields()){
+            // let query = this.queryBuilder();
+            // let requestData = {
+            //     "query": query
+            // }
+            // this.supplierQueryService.saveUserQuery(query)
+        } else {
+            this.warningMessage = 'TBD - error message to let user know that the query isn\'t valid.' || this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+        }
+    }
 
    getSRCategoryList(){
         let userData = this.dataService.getUser().getUserData();
@@ -612,6 +664,73 @@ class SupplierQueryController extends SupplierMasterController {
         
     }
 
+    prepareQuantityViewUiFields() {
+        let column = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "smSupplierInformationLineItem",
+            dropdownselection: "supplierInformationList",
+            // bindValue: "column" + this.bindCounter,
+            ngChangeEventName: "onColumnChange"
+        },
+        operation = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "smFilterOperationsLineItem",
+            dropdownselection: "filterOperationsList",
+            // bindValue: "operation" + this.bindCounter,
+            ngChangeEventName: "onOperationChange",
+        },
+        criteria = {
+            // id: this.counter++,
+            elementType: "QBinput",
+            displayLabelID: "CRITERIA",
+            isVisible: true,
+            isReadOnly: false,
+            isRequired: false,
+            drawRedBorder: false,
+            dataSourceName: "smRecord",
+            // bindValue: "criteria" + this.bindCounter,
+            ngClickEventName: "deleteRow"
+        };
+
+        this.quantityView = [];
+        this.counter = 1;
+        this.bindCounter = 0;
+        var self = this;
+        this.savedQuery.forEach(function (item, index) {
+            self.bindCounter++;
+
+            self.tracker[self.counter] = 1;
+            let columnField = angular.copy(column);
+            columnField.id = self.counter++;
+            columnField.bindValue = "column" + self.bindCounter;
+            columnField.defaultValue = item.columnValue;
+
+            self.tracker[self.counter] = 1;
+            let operationField = angular.copy(operation);
+            operationField.id = self.counter++;
+            operationField.bindValue = "operation" + self.bindCounter;
+            operationField.defaultValue = item.operationValue;
+
+            self.tracker[self.counter] = 1;
+            let criteriaField = angular.copy(criteria);
+            criteriaField.id = self.counter++;
+            criteriaField.bindValue = "criteria" + self.bindCounter;
+            criteriaField.defaultValue = item.criteriaValue;
+
+            self.quantityView.push.apply(self.quantityView, [ columnField, operationField, criteriaField ]);
+        });
+    }
+
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
         this.populateCodes();
@@ -715,6 +834,7 @@ populateCodes() {
     this.smFilterOperationsLineItem.srList = [];
     this.idMaker = 1001;
     this.getSRCategoryList().then(data => {
+        debugger;
         this.smFilterOperationsLineItem.srList = data.srCategoryList;
         this.smFilterOperationsLineItem.src = [];
         for(var i=0; i < this.smFilterOperationsLineItem.srList.length; i++){
@@ -727,7 +847,7 @@ populateCodes() {
 }
 
 onOperationChange(bindValue,id) {
-        
+        debugger;
         let menu = this.lookUpUIElementById[id];
        
         if (( menu.dataSource[menu.bindValue] == 3 ) ||
@@ -748,7 +868,7 @@ onOperationChange(bindValue,id) {
 
 
 onColumnChange(bindValue,id) {
-        
+        debugger;
         var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18];
         var numeric = [];
         var dates = [];

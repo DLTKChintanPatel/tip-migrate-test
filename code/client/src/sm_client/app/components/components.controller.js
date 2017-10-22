@@ -429,6 +429,9 @@ class ComponentController {
         let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
         if (dataSource) {
             element.dataSource = dataSource;
+            if (element.defaultValue) {
+                element.dataSource[element.bindValue] = element.defaultValue;
+            }
         } else {
             $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }
