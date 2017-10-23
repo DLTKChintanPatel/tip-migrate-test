@@ -1,0 +1,83 @@
+<div class="row">
+    <div class="col-md-3">
+       <div class="widget widget-chart white-bg padding-0 blue-border-top">
+           <div class="widget-title">
+            <i class="icon-settings pull-right"></i>
+               <h2 class="margin-b-0 text-primary">Non-Conformance</h2>
+           </div>
+           <div class="widget-content">               
+               <div class="font-500 text-primary pull-right">5 </div>
+               <p class="text-primary margin-b-10">Total open</p>
+               <div class="font-500 text-primary pull-right">2 </div>
+               <p class="text-primary margin-b-10">Waiting cause analysis</p>
+               <div class="font-500 text-primary pull-right">2 </div>
+               <p class="text-primary margin-b-10">Under review</p>                             
+           </div>
+       </div>
+   </div>
+   <div class="col-md-3">
+       <div class="widget widget-chart white-bg padding-0 green-border-top">
+           <div class="widget-title">
+            <i class="icon-settings pull-right"></i>
+               <h2 class="margin-b-0 text-success">Corrective Action</h2>
+           </div>
+           <div class="widget-content">
+            <div class="font-500 text-primary pull-right">5 </div>
+            <p class="text-primary margin-b-10">Total open</p>
+            <div class="font-500 text-primary pull-right">2 </div>
+            <p class="text-primary margin-b-10">Waiting cause analysis</p>
+            <div class="font-500 text-primary pull-right">2 </div>
+            <p class="text-primary margin-b-10">Waiting Approval</p>          
+            <div class="font-500 text-primary pull-right">2 </div>
+            <p class="text-primary margin-b-10">Waiting Follow Up</p>                      
+           </div>
+       </div>
+   </div>
+    <div class="col-md-3">
+       <div class="widget widget-chart white-bg padding-0 violet-border-top">
+           <div class="widget-title">
+            <i class="icon-settings pull-right"></i>
+               <h2 class="margin-b-0 text-violet">Audit</h2>
+           </div>
+           <div class="widget-content">
+            <div class="font-500 text-primary pull-right">5 </div>
+            <p class="text-primary margin-b-10">Total Open</p>  
+            <div class="font-500 text-primary pull-right">2</div>
+            <p class="text-primary margin-b-10">S</p> 
+            <div class="font-500 text-primary pull-right">2 </div>
+            <p class="text-primary margin-b-10">W</p>                       
+           </div>
+       </div>
+   </div>
+  <div class="col-md-3">
+       <div class="widget widget-chart white-bg padding-0 orange-border-top">
+           <div class="widget-title">
+            <i class="icon-settings pull-right"></i>
+               <h2 class="margin-b-0 text-orange">Current Status</h2>
+           </div>
+           <div class="widget-content">
+            <div class="font-500 text-primary pull-right">A </div>
+            <p class="text-primary margin-b-10">Supllier Status</p>   
+            <div class="font-500 text-primary pull-right">S </div>
+            <p class="text-primary margin-b-10">MBR Status</p>
+            <div class="font-500 text-primary pull-right">Approved</div>
+            <p class="text-primary margin-b-10">Description</p>                          
+           </div>
+       </div>
+   </div>
+</div>
+<div class="row">
+        
+        <div class="col-md-6">
+                <div class="widget widget-chart white-bg padding-0 orange-border-top">        
+                        <div id="bar" dx-chart="{{vm.barChartOptions}}"></div>        
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                    <div class="widget widget-chart white-bg padding-0 orange-border-top">        
+                            <div id="pie" dx-pie-chart="{{vm.chartOptions}}"></div>        
+                    </div>
+                </div>
+    
+</div>

@@ -21,6 +21,133 @@ class WoListController extends ComponentController {
         this.queryData = {};
         this.workordermru;
         this.vari;
+        var chartDataSource = [{
+            country: "USA",
+            medals: 110
+        }, {
+            country: "China",
+            medals: 100
+        }, {
+            country: "Russia",
+            medals: 72
+        }, {
+            country: "Britain",
+            medals: 47
+        }, {
+            country: "Australia",
+            medals: 46
+        }, {
+            country: "Germany",
+            medals: 41
+        }, {
+            country: "France",
+            medals: 40
+        }, {
+            country: "South Korea",
+            medals: 31
+        }, {
+            country: "Japan",
+            medals: 25
+        }, {
+            country: "Italy",
+            medals: 27
+        }, {
+            country: "Ukraine",
+            medals: 27
+        }, {
+            country: "Japan ",
+            medals: 25
+        }, {
+            country: "Cuba ",
+            medals: 24
+        }];
+        this.chartOptions = { palette: "bright",
+        dataSource: chartDataSource,
+        title: "NON-CONFORMANCE BY COMMODITY CODE",
+        margin: {
+            bottom: 20
+        },
+        legend: {
+            visible: true
+        },
+        animation: {
+            enabled: true
+        },
+        "export": {
+            enabled: false
+        },
+        series: [{
+            argumentField: "country",
+            valueField: "medals",
+            label: {
+                visible: true,
+                customizeText: function(arg) {
+                    $log.info(arg);
+                    return arg.argumentField + " ( " + arg.valueField + ")";
+                }
+            }
+        }]
+        };
+
+        var barDataSource = [{
+            state: "Illinois",
+            year1998: 423.721,
+            year2001: 476.851,
+            year2004: 528.904
+        }, {
+            state: "Indiana",
+            year1998: 178.719,
+            year2001: 195.769,
+            year2004: 227.271
+        }, {
+            state: "Michigan",
+            year1998: 308.845,
+            year2001: 335.793,
+            year2004: 372.576
+        }, {
+            state: "Ohio",
+            year1998: 348.555,
+            year2001: 374.771,
+            year2004: 418.258
+        }, {
+            state: "Wisconsin",
+            year1998: 160.274,
+            year2001: 182.373,
+            year2004: 211.727
+        }];
+
+        this.barChartOptions = {dataSource: barDataSource,
+            commonSeriesSettings: {
+                argumentField: "state",
+                type: "bar",
+                hoverMode: "allArgumentPoints",
+                selectionMode: "allArgumentPoints",
+                label: {
+                    visible: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: 0
+                    }
+                }
+            },
+            series: [
+                { valueField: "year2004", name: "2004" },
+                { valueField: "year2001", name: "2001" },
+                { valueField: "year1998", name: "1998" }
+            ],
+            title: "DELIVERY PERFORMANCE",
+            legend: {
+                verticalAlignment: "bottom",
+                horizontalAlignment: "center"
+            },
+            "export": {
+                enabled: false
+            },
+            onPointClick: function (e) {
+                e.target.select();
+            }
+        };       
+
         this.flag = false;
         this.noWOWithSorW = false;
         this.childRowIndex=0;
