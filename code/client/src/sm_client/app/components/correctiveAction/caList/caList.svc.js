@@ -11,6 +11,7 @@ class caListService {
         let request = {
             loginId: userData.loginId,
             supplier: userData.restrictSupplier,
+            suppliers: userData.suppliers,
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups
         }

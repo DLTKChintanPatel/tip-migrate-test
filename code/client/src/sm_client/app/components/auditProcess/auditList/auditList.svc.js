@@ -10,6 +10,7 @@ class AuditListService {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "supplier": userData.restrictSupplier,
+            "suppliers": userData.suppliers,
             "businessUnit": userData.businessUnit
         }
         return this.dataService.getAuditList(request).then(result => result.data);
