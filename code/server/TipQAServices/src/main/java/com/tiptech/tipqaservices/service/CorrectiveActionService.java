@@ -208,7 +208,7 @@ public class CorrectiveActionService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSupplier(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), caTypesToView);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         

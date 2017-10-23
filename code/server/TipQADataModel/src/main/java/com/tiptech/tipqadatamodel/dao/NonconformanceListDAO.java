@@ -190,7 +190,7 @@ public class NonconformanceListDAO extends BaseDAO{
         return response;
     }
     
-    public List<NcSQMListDTO> getListNc(String supplier, String businessUnit, List<String> ncTypes){
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes){
         
         StringBuilder sql = new StringBuilder(512);
 
@@ -200,14 +200,14 @@ public class NonconformanceListDAO extends BaseDAO{
                     " LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) \n" +
                     " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) \n" +
                     " WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )\n" +
-                    " and  (NONCONFORM.NC_TYPE in (:ncTypes))\n" +
-                    " and  (NONCONFORM.NC_SUPPLIER =  :supplier )\n" +
+                    " and  (NONCONFORM.NC_TYPE IN (:ncTypes))\n" +
+                    " and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))\n" +
                     " order by NONCONFORM.ncsn\n" +
                     ") Where ROWNUM <=  9999");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("supplier", supplier);
+        query.setParameterList("supplier", suppliers);
         query.setParameterList("ncTypes", ncTypes);
         query.setParameter("businessUnit", businessUnit);
         //query.setParameterList("caTypes", caTypes);// need to update 

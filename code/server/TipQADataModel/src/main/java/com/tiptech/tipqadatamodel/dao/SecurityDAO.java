@@ -140,13 +140,12 @@ public class SecurityDAO extends BaseDAO {
         return menuAccessDataDTO;
     }
 
-    public AcIdSupplierRel getAcidSupplierRel(String loginId, String businessUnit) {
+    public List<AcIdSupplierRel>  getAcidSupplierRel(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIdSupplierRel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("isDefault", "T"));
-        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) cr.uniqueResult();
+        List acIdSupplierRel =  cr.list();
         return acIdSupplierRel;
     }
 

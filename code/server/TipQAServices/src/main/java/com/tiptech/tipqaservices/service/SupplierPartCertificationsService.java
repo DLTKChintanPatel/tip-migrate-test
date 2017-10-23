@@ -6,11 +6,26 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPncert;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationsResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
+import com.tiptech.tipqaservices.dto.SupplierPartCertificationListDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -29,8 +44,17 @@ public class SupplierPartCertificationsService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private MemoService memoService;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
-        List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest);       
+        List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest.getSupplier(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), aRequest.getActivateSupplierBySiteCode());       
 
         List<SupplierPartCertificationsResponseDTO> partCertifications = new ArrayList(results.size());
         for (SrPnCert pnCert: results){
@@ -45,11 +69,120 @@ public class SupplierPartCertificationsService {
                 partCertifications.add(responseDTO);
             }
         }
-        
         return partCertifications;
-
-        
-//        return partCertificationsDAO.getPartCertifications(aRequest);        
     }
     
+    public SrPnCertListDTO getSupplierPartCertifications(BaseSupplierRequestDTO aRequest) {
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(aRequest.getBusinessUnit());
+        businessUnitList.add(aRequest.getMasterBusinessUnit());
+        List<SupplierPartCertificationDTO> results = partCertificationsDAO.getSupplierPartCertifications(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), businessUnitList, aRequest.isManageSupplierBySiteCode());       
+        List<SupplierPartCertificationDTO> partCertifications = new ArrayList();
+        for(SupplierPartCertificationDTO pnCert: results){
+            if (!exportLicenseSvc.exportRestricted(pnCert.getPartNumber(), "", true)) {            
+                partCertifications.add(pnCert);
+            }
+        }
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        response.setPnCertifications(partCertifications);
+        return response;
+    }
+    
+     public SrPnCertListDTO updateSupplierPartCertifications(SupplierPartCertificationListDTO req) throws Exception {
+         		
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        List<SupplierPartCertificationDTO> responseList = new ArrayList<>();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
+        List<SupplierPartCertificationDTO> pnCertDto = req.getPartCertifications();
+        
+        /** Delete part certification **/
+        for(int j=0; j< pnCertificationFromDb.size(); j++){
+            boolean found = false;
+            for(int i=0; i< pnCertDto.size(); i++){
+                if(pnCertificationFromDb.get(i).getPartNumber().equals(pnCertificationFromDb.get(j).getPartNumber())){
+                    found = true;
+                    pnCertificationFromDb.get(i).setIsExistInDb(true);
+                    pnCertificationFromDb.get(i).setListIndex(j);
+                }
+            }
+            if (!found) {
+                SrPnCert srPnCerts = new SrPnCert();
+                BeanUtils.copyProperties(pnCertificationFromDb.get(j), srPnCerts);
+                partCertificationsDAO.deletePnCert(srPnCerts);
+            }
+        }
+        
+        /** Create/Update part certifications **/
+        for(SupplierPartCertificationDTO partCertification: pnCertDto){
+            boolean isNew = !partCertification.isIsExistInDb();
+            boolean canSave = false;
+            SrPnCert srPnCert = new SrPnCert();
+            
+            this.updatePnCertComments(partCertification);
+            if(isNew){
+                srPnCert = new SrPnCert();
+                BeanUtils.copyProperties(partCertification, srPnCert);
+               //Validate part number and manufacture part(pnly if it is exist)
+//                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
+//                for (int i = 0; i < processCodes.size(); i++) {
+//                    if (processCodes.get(i).getProcessCode().equalsIgnoreCase(supplierCapability.getProcessCode())) {
+//                        canSave = true;
+//                    }
+//                }
+//                if(!canSave){
+//                    response.setMessage("PROCESS_CODE_NOT_FOUND");
+//                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//                }
+            }else{
+                SupplierPartCertificationDTO pnCertDtoOriginal = pnCertificationFromDb.get(partCertification.getListIndex());
+                SrPnCert originalSrPnCert = new SrPnCert();
+                BeanUtils.copyProperties(pnCertDtoOriginal, originalSrPnCert);
+                BeanUtils.copyProperties(pnCertDtoOriginal, srPnCert);
+                BeanUtils.copyProperties(partCertification, srPnCert);
+                String[] excludedProperties = {"srPnCertPk", "changeDate", "loginId"};
+                canSave = (PropertyHelper.isModified(originalSrPnCert, srPnCert, false, excludedProperties) || 
+                        (partCertification.isCommentTextChanged()));
+            }
+            
+            if (canSave) {
+                this.updateSrPnCert(srPnCert, req);
+                boolean success = partCertificationsDAO.updatePartCertification(srPnCert);
+                if(success){
+                    this.updateGHostVendorProcess(partCertification, req);
+                }
+            }
+        }
+//        responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
+        response.setPnCertifications(responseList);
+        return response;
+    }
+     
+    private void updateGHostVendorProcess(SupplierPartCertificationDTO srPnCert, SupplierPartCertificationListDTO request) throws SQLException{                        
+        //get record from G_HOST_VENDOR_PNCERT for associated supplier, siteCode, part Number, BU and Host organization
+            //create new record in G_HOST_VENDOR_PNCERT if doesn't exist
+	    //If record already exist than update TRANSTAT = 'R', R_STATUS = 'A', CHANGE_DATE and CERTIFICATION_FLAG.  
+            
+        GHostVendorPncert gHostVendorPnCert = partCertificationsDAO.getGHostVendorPnCert(srPnCert.getSupplierNumber(), srPnCert.getPartNumber(), srPnCert.getBusinessUnit(), srPnCert.getSiteCode(), srPnCert.getHostOrganization());
+        if(gHostVendorPnCert == null){
+            gHostVendorPnCert = new GHostVendorPncert();
+            gHostVendorPnCert.setVNumber(srPnCert.getSupplierNumber());
+        }
+        BeanUtils.copyProperties(srPnCert, gHostVendorPnCert);
+        gHostVendorPnCert.setRStatus("A"); 
+        gHostVendorPnCert.setTranstat("R");
+        partCertificationsDAO.updateGHostVendorPnCert(gHostVendorPnCert);
+    }
+     
+    private void updateSrPnCert(SrPnCert srPnCert, SupplierPartCertificationListDTO request) throws SQLException{
+        srPnCert.setChangeDate(dateUtils.getCurrentDBDate());
+        srPnCert.setBusinessUnit(StringHelper.isNullorEmpty(srPnCert.getBusinessUnit())? request.getBusinessUnit() : srPnCert.getBusinessUnit());
+        srPnCert.setLoginId(request.getLoginId());
+    }
+     
+    private void updatePnCertComments(SupplierPartCertificationDTO pnCert) {
+        if(pnCert.isCommentTextChanged()){
+            pnCert.setPnCertMtsn(memoService.saveMemo("G", pnCert.getBusinessUnit(), pnCert.getCommentText(), pnCert.getPnCertMtsn()));  
+        }
+    }
 }

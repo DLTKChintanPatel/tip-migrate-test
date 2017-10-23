@@ -62,5 +62,8 @@
     <property name="mfgPartNumber" type="string">
       <column length="50" name="MFG_PART_NUMBER"/>
     </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION"/>
+    </property>
   </class>
 </hibernate-mapping>
