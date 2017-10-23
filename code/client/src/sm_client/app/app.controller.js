@@ -51,7 +51,7 @@ class AppController extends ComponentController {
         this.vari=[{}];
         this.languageArray = [];
         this.languageCodeArray =[];
-        this.companyName = this.dataService.getCompanyDisplayName();
+        this.companyName;
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
         this.vari[0].ORDER_QTY = "LOADING...";
@@ -113,6 +113,7 @@ class AppController extends ComponentController {
             this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
             this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
+            this.companyName = this.dataService.getUser().getUserData().businessUnitObj.businessName;
         }
                 
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done

@@ -31,8 +31,10 @@ class SupplierQueryController extends SupplierMasterController {
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });       
-        //
-        this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
+        
+       // this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
+
+       this.domain.query = this.getDefaultQuery();
 
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
@@ -1162,6 +1164,15 @@ builderQuery() {
             
     }
     return whereClause;
+}
+
+getDefaultQuery(){
+    let userData = this.dataService.getUser().getUserData();
+    var  defQyery= '';
+    var suppliers =  userData.suppliers;
+    var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
+    defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+    return defQyery;
 }
 
 clearFilters() {

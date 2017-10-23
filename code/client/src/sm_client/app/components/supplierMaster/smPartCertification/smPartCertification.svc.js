@@ -10,6 +10,14 @@ class smPartCertificationService {
         return this.dataService.getSMPartCertification(params).then(result => result.data);
     }
 
+    savePartCertification(params) {
+        return this.dataService.updatePartCertification(params).then(result => result.data);
+    }
+
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
     getListGridColumns(lang) {
         let columns = [
             {
@@ -30,8 +38,17 @@ class smPartCertificationService {
             },
             {
                 alignment: 'center',
-                dataField: 'certified',
-                caption: lang.CERTIFIED
+                dataField: 'certificationFlag',
+                caption: lang.CERTIFIED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.certificationFlag == 'T' || data.certificationFlag == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : "F") ;
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
                 alignment: 'center',

@@ -52,8 +52,8 @@ class SupplierStatusService
                 caption: 'Applies To Supplier',
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                        let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true)? true: false;
-                        return cellvalue;
+                    let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true)? true: false;
+                    return cellvalue;
                 }
             }, 
             {
