@@ -2800,3 +2800,18 @@ attachmentbar .noMargin {
 
 #tracebility .modal-dialog {
   width: 275px; }
+
+.query-builder-action-controls {
+  margin-left: 100px; }
+  .query-builder-action-controls a.link-with-no-after-text {
+    margin: 0px 2px; }
+    .query-builder-action-controls a.link-with-no-after-text:after {
+      content: "" !important;
+      display: none; }
+    .query-builder-action-controls a.link-with-no-after-text:hover {
+      text-decoration: none !important; }
+    .query-builder-action-controls a.link-with-no-after-text icon {
+      color: grey; }
+  .query-builder-action-controls select.current-query {
+    width: 300px;
+    display: inline-block; }

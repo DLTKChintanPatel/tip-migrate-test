@@ -418,7 +418,7 @@ class ncClosureController extends NonconformanceController {
     processToNextNcStatus() {
         if (this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase()) {
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else if (this.ncType.dfltApprGrpWcl) {
             let params = {
@@ -920,6 +920,7 @@ class ncClosureController extends NonconformanceController {
             super.setHeaderInfo(this.ncRecord);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
+                this.isNcViewOnly = true;
                 this.isFromNcUIConfig = true;
             }
             else if(!this.userData.restrictSupplier){

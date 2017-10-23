@@ -9,9 +9,11 @@ class ncListService {
     getNcListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
+            loginId: userData.loginId,
             supplier: userData.restrictSupplier,
+            suppliers: userData.suppliers,
             businessUnit: userData.businessUnit,
-            securityGroups: userData.securityGroups
+            securityGroups: userData.securityGroups,
         }
         return this.dataService.getNcList(request).then(result => result.data);
     }

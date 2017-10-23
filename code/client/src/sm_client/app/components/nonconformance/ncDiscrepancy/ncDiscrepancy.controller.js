@@ -510,7 +510,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     enableDisableTaskPlanButton(){
         this.taskPlanEnable = true;
-        if(this.ncType.activateDis == 'T'){
+        if(this.ncType.activateDis == 'F'){
             if((this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F')){
                 this.taskPlanEnable = false;
             }else if(this.ncLineItem.detailTaskPlanReq == 'T'){
@@ -910,11 +910,11 @@ class ncDiscrepancyController extends NonconformanceController {
     processToNextNcStatus(){
         if(this.ncRecord.ncStatus == 'SPR' && this.ncType.dfltSupvr && this.ncType.dfltSupvr === this.ncType.dfltSupvr.toLowerCase()){
             this.ncRecord.ncWhoResp = this.ncType.dfltSupvr;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else if(this.ncRecord.ncStatus == 'WPD' && this.ncType.dfltApprGrpWpd && this.ncType.dfltApprGrpWpd === this.ncType.dfltApprGrpWpd.toLowerCase()){
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWpd;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else{
             let params ={};
@@ -1452,7 +1452,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let ncType = this.ncIdentificationData.ncTypeObject.typeCode;
+        let ncType = this.ncType.typeCode;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
         let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);

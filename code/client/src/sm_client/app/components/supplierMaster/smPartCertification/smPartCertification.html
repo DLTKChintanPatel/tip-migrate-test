@@ -16,7 +16,18 @@
                 </button>
             </div>
         </div>
-        <tipgrid gridcontainer="vm.smPartCertificationGridContainer" gridconfig="vm.smPartCertificationGridConfig" results="vm.smPartCertificationGridData"></tipgrid>
+        <tipgrid gridcontainer="vm.smPartCertificationGridContainer" gridconfig="vm.smPartCertificationGridConfig" results="vm.smPartCertificationGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
         <div style="clear: both;"></div>
+        <div class="row">
+            <div class="col-sm-12">
+                    {{vm.vari[0].COMMENTS}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentText"></textarea>
+                <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>                    
+            </div>
+        </div>
     </div>
 </div>

@@ -436,6 +436,10 @@ class supplierQueryService {
         return this.dataService.getSupplierBySiteCode(request).then(result => result.data);
     }
 
+    saveUserSavedQuery(request) {
+        return this.dataService.saveUserSavedQuery(request).then(result => result.data);
+    }
+
       static factory(dataService) {
         return new supplierQueryService(dataService);
     }

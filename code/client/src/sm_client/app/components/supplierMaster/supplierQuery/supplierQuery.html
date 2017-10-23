@@ -16,8 +16,25 @@
                     <div class="panel panel-default panel-border" id="panel1">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vm.vari[0].QUERY_BUILDER}}</a>
+                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;">{{vm.vari[0].QUERY_BUILDER}}</a>
+
+                                <span class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
+                                    <a ng-click="vm.saveQuery();" class="link-with-no-after-text">
+                                        <!-- <icon class="fa fa-save"></icon> -->
+                                        <icon class="glyphicon glyphicon-ok"></icon>
+                                    </a>
+                                    <a ng-click="vm.deleteQuery();" class="link-with-no-after-text">
+                                        <!-- <icon class="fa fa-trash-o"></icon> -->
+                                        <icon class="glyphicon glyphicon-remove-circle"></icon>
+                                    </a>
+                                    <a ng-click="vm.openModalToEditQuery();" class="link-with-no-after-text">
+                                        <!-- <icon class="fa fa-edit"></icon> -->
+                                        <icon class="glyphicon glyphicon-edit"></icon>
+                                    </a>
+                                    <select ng-model="vm.currentQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.queryId as query.queryName for query in vm.savedQueries"></select>
+                                </span>
                             </h4>
+                            
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse">
                             <!--<div class="panel-body">
