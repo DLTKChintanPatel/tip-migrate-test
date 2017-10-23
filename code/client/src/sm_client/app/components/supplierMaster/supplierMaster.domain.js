@@ -73,6 +73,9 @@ class SupplierMasterDomain {
     }
 
     getSmRecord(){
+        if(!this.smRecords){
+            this.smRecords = {};
+        }
         return this.smRecords.smResults;
     }
 

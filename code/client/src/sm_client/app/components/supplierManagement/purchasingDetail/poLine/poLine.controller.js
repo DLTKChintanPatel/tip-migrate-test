@@ -6,8 +6,8 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 
 
 class PoLineController extends PurchasingDetailController{
-    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(poLineService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(poLineService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.poLineService = poLineService;   
@@ -59,14 +59,15 @@ class PoLineController extends PurchasingDetailController{
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "PURCHASE_ORDER_LINE_NOTES",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: !poLineService.userCanEdit,
                 dataSourceName: "poLineService.currentPOLine",
                 bindValue: "poLineNotes",
                 attachmentSettingsName: "poLineNoteAttachSettings",
                 attachmentSaveEventName: "savePOLineNoteAttachments",
-                ngChangeEventName: "", 
+                ngChangeEventName: "needUpdate", 
             }
-        ];
+        ]; 
+
         this.clauseNotes = [
             {
                 id: "clauseNotes",
@@ -84,7 +85,7 @@ class PoLineController extends PurchasingDetailController{
 
         this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
         this.assignUILayoutDataSources(this.clauseNotes);
-
+ 
         this.poLineService.activeNew = true;
         this.poLineService.activeDelete = false;
         this.poLineService.activeSave = false;
@@ -150,7 +151,7 @@ class PoLineController extends PurchasingDetailController{
             $log.info('onContentReady', e);     
         }
 
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['onSelectionChanged'] = (e) => {
             this.getClauseNote(e.selectedRowsData[0]);
             $log.info('onSelectionChanged', e);
         }
@@ -333,21 +334,6 @@ class PoLineController extends PurchasingDetailController{
         this.poLineService.activeCancel = false;
     }
 
-    Update(){
-        var self = this;
-        var updateRecord = 
-        {
-            "poNumber": self.poLineService.currentPOLine.poNumber, 
-            "poLine": self.poLineService.currentPOLine.poLine,
-            "releaseNumber": self.poLineService.currentPOLine.releaseNumber,
-            "businessUnit": self.poLineService.currentPOLine.businessUnit,
-            "routeCode": self.poLineService.currentPOLine.routeCode,
-            "inspRequired": self.poLineService.currentPOLine.inspRequired,
-            "poLineStatus": self.poLineService.currentPOLine.poLineStatus,
-            "hostOrganization": self.poLineService.currentPOLine.hostOrganization,
-            "revision": self.poLineService.currentPOLine.revision
-        }
-    }
 }
 
 export default PoLineController;

@@ -39,52 +39,62 @@ class smAssociatedDocumentsService {
             {
                 alignment: 'center',
                 dataField: 'filename',
+                allowEditing: false,
                 caption: lang.DOCUMENT
             }, 
             {
                 alignment: 'center',
                 dataField: 'docTitle',
+                allowEditing: false,
                 caption: lang.TITLE
             }, 
             {
                 alignment: 'center',
                 dataField: 'docRev',
+                allowEditing: false,
                 caption: lang.DOC_REVISION
             }, 
             {
                 alignment: 'center',
                 dataField: 'dmStatus',
+                allowEditing: false,
                 caption: lang.DM_STATUS
             },
             {            
                 alignment: 'center',
                 dataField: 'dmTypeCode',
+                allowEditing: false,
                 caption: lang.DM_TYPE
             },
             {            
                 alignment: 'center',
                 dataField: 'dmCategory',
+                allowEditing: false,
                 caption: lang.CATEGORY
             },
             {            
                 alignment: 'center',
                 dataField: 'deptNumber',
+                allowEditing: false,
                 caption: lang.DEPARTMENT
             },
             {            
                 alignment: 'center',
                 dataField: 'docAuthor',
+                allowEditing: false,
                 caption: lang.AUTHOR
             }, 
             {
                 alignment: 'center',
                 dataField: 'owner',
+                allowEditing: false,
                 caption: lang.OWNER
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: 'date',
+                allowEditing: false,
                 caption: lang.DATE_REVISED
             }
             

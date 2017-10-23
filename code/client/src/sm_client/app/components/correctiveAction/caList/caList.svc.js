@@ -47,6 +47,11 @@ class caListService {
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
             }, 
+            {            
+                alignment: 'center',
+                dataField: 'caSupplier',
+                caption: lang.SUPPLIER
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -86,6 +91,21 @@ class caListService {
                 alignment: 'center',
                 dataField: 'caSummary',
                 caption: lang.CA_SUMMARY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caPo',
+                caption: lang.PO_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caLn',
+                caption: lang.PO_LINE_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM
             }
         ];
         return columns;

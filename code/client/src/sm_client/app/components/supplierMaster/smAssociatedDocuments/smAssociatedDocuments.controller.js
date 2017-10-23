@@ -23,15 +23,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smLineItem = {};
         this.currentIndex = 0;
         this.smDomainData =  {};
-        this.smLineItem = {};
         this.smRecord = {};
-        this.smDomainData.smLine =  {};
-        this.gridCanEdit = true;
         var thisScope = $scope;
         this.$uibModal = $uibModal;
-        
-        
-    
+            
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });   
@@ -40,127 +35,13 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
                 self.loadSMAssociatedDocumentsGrid();    
-                //self.domain.currentSupplierNumber = self.smAssociatedDocumentsGridData[0].supplierNumber;
-                //self.setupAttachBars(this.resultAttachSettings);           
            });  
 
-
-        this.checkPrerequisites();
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
-
         this.loadSMAssociatedDocumentsGrid();
-            
-        this.smDomainData.smLine =  this.smAssociatedDocumentsGridData;
-        this.loadUILayout();
-        this.initAttachmentBars();
-
-        this.resultAttachSettings = {
-            isViewOnly: false,
-            moduleType: "DM",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            siteCode: "",
-            supplierNumber: "",
-            viewingDoc: false
-        };
-
-        this.setupAttachBars(this.resultAttachSettings);  
-        
-        
-        //this.loadGetMaxDmRepository();
-        //this.loadGetMaxDmDocument();
-        //this.addDmDocument();
-        
+        this.gridCanEdit = this.userData.allowDenyMap['DMTypesCreate'].includes('DM'); //.contains('DM')?true:false;          
 }
 
-loadGetMaxDmRepository() {
-    let associatedDocumentsRequestDTO = {
-        businessUnit: this.userData.businessUnit
-    };
-    this.jeff = this.dataService.getMaxDmRepository(associatedDocumentsRequestDTO)
-    .then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
-            }else{
-                this.jeff = data.data;
-            if (this.isSmViewOnly)
-            {
-                this.setScreenViewOnly();
-            }
-        }
-        });    
-
-}
-
-loadGetMaxDmDocument() {
-    let associatedDocumentsRequestDTO = {
-        businessUnit: this.userData.businessUnit
-    };
-    this.crump = this.dataService.getMaxDmDocument(associatedDocumentsRequestDTO)
-    .then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
-            }else{
-                this.crump = data.data;
-            if (this.isSmViewOnly)
-            {
-                this.setScreenViewOnly();
-            }
-        }
-        });    
-
-}
-
-addDmDocument() {
-    let associatedDocumentsRequestDTO = {
-        businessUnit: this.userData.businessUnit,
-        filename: 'JeffCrumpDataFile.txt',
-        document: null,
-        supplier: '1001',
-        siteCode: 'DANBURY',
-        docRev: '1A',
-        dmStatus: 'REL',
-        docAuthor: 'jmc',
-        owner: 'jmc',
-        dmCategory: 'Dev Stuff',
-        deptNumber: '1001'
-    };
-    this.crump = this.dataService.addDmDocument(associatedDocumentsRequestDTO)
-    .then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
-            }else{
-                this.crump = data.data;
-            if (this.isSmViewOnly)
-            {
-                this.setScreenViewOnly();
-            }
-        }
-        });    
-
-}
-
-setupAttachBars(settings) {
-    let user = this.getUser();
-    let userData = user.getUserData();
-    settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert == "T");
-    settings.maxAttachmentSize = userData.setupObj.maxAttachmentSize;
-    settings.allowProprietary = (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
-    settings.canShowProprietary = (userData.businessUnitObj.proprietaryAttachments == "T");
-    settings.businessUnit = userData.businessUnit;
-    settings.siteCode = this.domain.currentSiteCode;
-    settings.supplierNumber = this.domain.currentSupplierNumber;
-    
-}
-
-    
   getListGridConfig(){
     let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -169,8 +50,8 @@ setupAttachBars(settings) {
         gridConfig['editing'] =  { mode: 'row', editEnabled: true};
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': false, 
             'editing.allowAdding': 'vm.gridcanedit'
         }
         gridConfig['onContentReady'] = (e) => {    
@@ -207,41 +88,9 @@ setupAttachBars(settings) {
 
         }
         gridConfig['customizeColumns'] = (columns) =>  {
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'supplierStatus') {
-                    col.lookup = {
-                        dataSource: self.supplierStatusList.supplierStatusCodes,
-                        valueExpr: 'supplierStatus',
-                        displayExpr: 'supplierStatus'
-                    }
-                }
-                if (col.dataField === 'commRefNum') {
-                    col.lookup = {
-                        dataSource: self.commCodeList,
-                        valueExpr: 'commRefNum',
-                        displayExpr: 'commRefNum'
-                    }
-                }
-            });
     } 
     gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
-            this.rowToDelete = e.data;
-            let associatedDocumentsDeleteRequestDTO = {
-                businessUnit: this.userData.businessUnit,
-                commRefNum: this.rowToDelete.commRefNum,
-                siteCode: this.rowToDelete.siteCode,
-                supplierNumber: this.rowToDelete.supplierNumber
-            }
-            this.dataService.deleteAssociatedDocumentsStatus(associatedDocumentsDeleteRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }
-                $log.info('row deleted');
-            });    
-    
         }
     gridConfig['onInitNewRow'] = (e) => {
         
@@ -270,52 +119,14 @@ setupAttachBars(settings) {
             this.newRow.dateModified = this.newRow.dateModified? this.dateToFrmtDate(this.newRow.dateModified) : null;
             this.gridInstance.saveEditData();
             
-            this.setupAttachBars(this.resultAttachSettings);
+           // this.setupAttachBars(this.resultAttachSettings);
                 
     }
 
     gridConfig['onRowInserting'] = (e) => {
         $log.info('onRowInserting', e);
  
-        let associatedDocumentsRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            fieldName: 'DMSN',
-            tableName: 'DM_DOCUMENT',
-        };
-        this.crump = this.dataService.getZNextId(associatedDocumentsRequestDTO)
-        .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
-                    e.data.dmsn = data.data.nextId;
-                    //this.resultAttachSettings.dmsn = data.data.dmsn;
-                    this.resultAttachSettings.supplier = e.data.supplierNumber;
-                    this.resultAttachSettings.siteCode = e.data.siteCode;
-                    this.resultAttachSettings.docRev = e.data.docRev;
-                    this.resultAttachSettings.dmStatus = e.data.dmStatus;
-                    this.resultAttachSettings.dmTypeCode = e.data.dmTypeCode;
-                    this.resultAttachSettings.docAuthor = e.data.docAuthor;
-                    this.resultAttachSettings.owner = e.data.owner;
-                    this.resultAttachSettings.dmCategory = e.data.dmCategory;
-                    this.resultAttachSettings.deptNumber = e.data.deptNumber;
-                if (this.isSmViewOnly)
-                {
-                    this.setScreenViewOnly();
-                }
-            }
-            });    
-           //this.setupAttachBars(this.resultAttachSettings); 
-        this.resultAttachSettings.dmsn = e.data.dmsn;
-        this.resultAttachSettings.supplier = e.data.supplierNumber;
-        this.resultAttachSettings.siteCode = e.data.siteCode;
-        this.resultAttachSettings.docRev = e.data.docRev;
-        this.resultAttachSettings.dmStatus = e.data.dmStatus;
-        this.resultAttachSettings.dmTypeCode = e.data.dmTypeCode;
-        this.resultAttachSettings.docAuthor = e.data.docAuthor;
-        this.resultAttachSettings.owner = e.data.owner;
-        this.resultAttachSettings.dmCategory = e.data.dmCategory;
-        this.resultAttachSettings.deptNumber = e.data.deptNumber;
+        this.validateDmsn(e.data.dmsn);
     }
 
     gridConfig['rowUpdating'] = (e) => {
@@ -338,7 +149,6 @@ setupAttachBars(settings) {
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
-        //this.smAssociatedDocumentsGridData = this.dataService.getAssociatedDocumentsStatusList(associatedDocumentsRequestDTO)
         this.smAssociatedDocumentsGridData = this.dataService.getDmDocumentList(associatedDocumentsRequestDTO)
         .then(data => {
                 $log.info('Received: ', data);
@@ -354,11 +164,55 @@ setupAttachBars(settings) {
             });    
 
 }
-    
+
+validateDmsn(dmsn){
+
+let associatedDocumentsRequestDTO = {
+    businessUnit: this.userData.businessUnit,
+    dmsn: dmsn
+};
+this.document = this.dataService.getDmDocument(associatedDocumentsRequestDTO)
+.then(data => {
+        $log.info('Received: ', data);
+        if (data.data.message) {
+            this.$state.go('error', { data: data.message });                    
+        }else{
+          $log.info("validated dmsn:" + dmsn +  ' -- ' + data.data);
+          if (!data.data.success) {
+             this.warningMessage = "Invalid DMSN";   
+             angular.element('#warningMess').modal('show');
+             this.loadSMAssociatedDocumentsGrid();
+          } else {
+             this.addVendorRel(dmsn);
+          }
+        }
+    });
+}   
+
+addVendorRel(dmsn) {
+let associatedDocumentsRequestDTO = {
+    businessUnit: this.userData.businessUnit,
+    dmsn: dmsn,
+    siteCode: this.domain.currentSiteCode,
+    supplier: this.domain.currentSupplierNumber,
+    whoModified: this.document.whoModified,
+    dateModified: this.document.dateModified
+};
+this.vendorRel = this.dataService.addGDmVendorRel(associatedDocumentsRequestDTO)
+.then(data => {
+        $log.info('Received: ', data);
+        if (data.data.message) {
+            this.$state.go('error', { data: data.message });                    
+        }else{
+            $log.info("created associated document for dmsn:" + dmsn);
+        }
+        this.loadSMAssociatedDocumentsGrid();
+        });
+}
     clickAdd() {
         $log.info('clickAdd');
-        this.setupAttachBars(this.resultAttachSettings);
-        this.shadowGrid = this.smAssociatedDocumentsGridData;
+        //this.setupAttachBars(this.resultAttachSettings);
+        //this.shadowGrid = this.smAssociatedDocumentsGridData;
         this.gridInstance.addRow(this.smAssociatedDocumentsGridContainer);
     }
     
@@ -417,35 +271,7 @@ setupAttachBars(settings) {
         return true;
     }
 
-    saveData(){
-        this.gridInstance.saveEditData();
-
-        let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
-     
-        if (!this.newRow.commRefNum){
-            this.warningMessage = this.vari[0].ENTER_COMM_CODE;
-            angular.element('#warningMess').modal('show');
-        } else if (obj) {
-            this.warningMessage = this.vari[0].DUPLICATE;
-            angular.element('#warningMess').modal('show');
-        } else if (!this.newRow.supplierStatus){
-            this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
-            angular.element('#warningMess').modal('show');
-        } else {
-            this.smAssociatedDocumentsGridData = this.dataService.saveAssociatedDocumentsStatus(this.newRow)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                    angular.element('#warnMess').modal('show');
-                }   
-            this.loadSMAssociatedDocumentsGrid();
-            }); 
-            
-        }   
-                
-    }
-
+    
     checkPrerequisites() {
         if (angular.isObject(this.domain.currentSiteCode)) {
             this.$state.go('error', { data: "SITE_CODE not set" });                    
@@ -537,6 +363,7 @@ setupAttachBars(settings) {
 
       downloadFile(data) {
         //let service = this.getService();
+        
         var url = "http://localhost:8080/TipQAWeb/" + "downloadDMDocument";
                     
         var form = document.createElement("form");
@@ -580,26 +407,10 @@ setupAttachBars(settings) {
         return form.data;
       }; 
 
-      getDocData(){
-        $log.info('SupplierAssociatedDocumentsController.getData()');
-        let dmDocumentDownloadRequestDTO = {
-            dmsn: 2,
-            docRev: '1A',
-            fileName:'Supplier Rating Calculations.doc',
-            businessUnit: 'ORA'
-        };
-        
-        return this.dataService.getDMDocumentGET(dmDocumentDownloadRequestDTO);
-      }
-
-      getData(){
-        $log.info('SupplierAssociatedDocumentsController.getData()');
-        return this.getService().getSupplierAssociatedDocuments(this.getUser());
-      }
-
+    
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
-            this.loadUILayout();
+            //this.loadUILayout();
         }
 
     assingViewDataSources(quantityView) {
@@ -621,19 +432,19 @@ setupAttachBars(settings) {
                         this.quantityView = uiLayoutObj.quantityView;
                     }
                 } else {
-                    this.defaultUiFields();                
+                    //this.defaultUiFields();                
                 }
             }
             else{
-                this.defaultUiFields();
+                //this.defaultUiFields();
                 //$log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.quantityView);
-            let combinedArrayOfAllSection = [this.quantityView];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            //this.assingViewDataSources(this.quantityView);
+            //let combinedArrayOfAllSection = [this.quantityView];
+            //this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             });  
     }
 
@@ -682,8 +493,8 @@ setupAttachBars(settings) {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        this.setupAttachBars(this.commentsAttachSettings);
-        this.setupAttachBars(this.standardTextAttachSettings);
+        //this.setupAttachBars(this.commentsAttachSettings);
+        //this.setupAttachBars(this.standardTextAttachSettings);
     }
 
     saveCommentsAttachments(attachmentGrp) {

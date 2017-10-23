@@ -4,15 +4,23 @@ import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
 
 class BySupplierController extends ViewMonthlyResultsController{
-    constructor(bySupplierService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(bySupplierService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(bySupplierService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(bySupplierService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.bySupplierService = bySupplierService;   
         this.vari = this.dataService.returnLanguage(); 
  
         this.gridContainer = "bySupplierGridView";
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = false;   
  
 

@@ -5,11 +5,12 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SourceIdentificationController extends SourceInspectionController {
-    constructor(sourceIdentificationService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location) {
-        super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(sourceIdentificationService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.recordIsViewOnly = false;
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
         this.sourceIdentificationGridContainer = 'sourceIdentificationGridContainer';
@@ -30,8 +31,7 @@ class SourceIdentificationController extends SourceInspectionController {
 
     assingViewDataSources(criticalView, quantityView) {
         this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(quantityView);
-        
+        this.assignUILayoutDataSources(quantityView);  
     }
 
     initUISortingOptions() {
@@ -263,7 +263,8 @@ class SourceIdentificationController extends SourceInspectionController {
             if(this.siIdentificationData.siPartRecord.traceBySerialNumber == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
                 angular.element('#siSerial').modal('show'); 
             }
-        }                
+        }
+        this.applyMenuItemAccess();                
     }
 
     // Initiate Criteria on status of W 
@@ -279,6 +280,25 @@ class SourceIdentificationController extends SourceInspectionController {
                     
                 }
             }); 
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+      if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.recordIsViewOnly = true;
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);   
+        if(this.siIdentificationData.message){
+            this.warningMessage = this.siIdentificationData.message;
+            angular.element('#warningMess').modal('show');  
+        }
     }
 
     createSI(){

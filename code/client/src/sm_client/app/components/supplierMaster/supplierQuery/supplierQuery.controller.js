@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
-    constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('supplierQuery', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('supplierQuery', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;
@@ -14,12 +14,20 @@ class SupplierQueryController extends SupplierMasterController {
         this.supplierQueryService = supplierQueryService;
         this.smListGridContainer = 'smListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
-        this.smListGridConfig = this.getListGridConfig();
+       // this.smListGridConfig = this.getListGridConfig();
         this.caListgridCanEdit = this.gridCanEdit;
 
         //
         this.vari = this.dataService.returnLanguage();        
-        //this.userData = this.dataService.getUser().getUserData();
+        if (this.vari) {
+            this.smListGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smListGridConfig = this.getListGridConfig(self.vari);
+            });
+        }
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });       

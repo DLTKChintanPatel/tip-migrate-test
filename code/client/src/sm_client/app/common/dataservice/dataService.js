@@ -256,13 +256,47 @@ class DataService {
             return Q.get(this).reject(response);
         });
     }
-
     doGet(api, queryData, hideLoadPanel) {
+        const url = this.API_BASE_URL + api;
+        const queryJson = angular.toJson(queryData);
+        $log.info('DataService::doGet and parameters: ', [url, queryData]);
+        this.updateRequests(hideLoadPanel);
+
+        $.ajax({
+            type: 'GET',
+            async: false,
+            url: url,
+            dataType: 'json',
+             params:  {dmsn: queryData.dmsn, 
+                      docRev: queryData.docRev, 
+                      filename: queryData.filename, 
+                      businessUnit: queryData.businessUnit}, 
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            xhrFields: {
+                withCredentials: true
+            },
+            //data: queryJson,
+            success: () => {
+                this.updateReponses(hideLoadPanel);
+                return data;                                        
+            },
+            error: (xhr, status, error) => {
+                $log.error('Server Request Error: ', error);
+                this.updateReponses(hideLoadPanel);
+                return error;
+            }
+        });
+    }
+    
+    doGet2(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
-        $log.info('DataService::doGet Url and parameters: ', [url, queryData]);
+        $log.info('DataService::doGet2 Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
         return HTTP.get(this).get(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
@@ -1448,8 +1482,8 @@ class DataService {
         return this.doPut('supplierMaster/supplierStatus/list', request);
     }
 
-    updateSupplierStatus(request){
-        return this.doPut('supplierMaster/supplierStatus/update', request);
+    saveSupplierStatus(request, hideLoadPanel){
+        return this.doPut('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
     getSupplierSites(request){
@@ -1499,6 +1533,19 @@ class DataService {
     getSupplierSubtiers(request){
         return this.doPut('/supplierMaster/getSubtierSuppliers',request);
     }
+
+    getSupplierSubtiersList(request) {
+        return this.doPut('/supplierMaster/getSubtierSuppliersList', request);
+    }
+
+    addSupplierSubtier(request) {
+        return this.doPut('/supplierMaster/addSubtierSupplier', request);
+    }
+
+    delSupplierSubtier(request) {
+        return this.doPut('/supplierMaster/delSubtierSupplier', request);
+    }
+
     getSupplierListData(params){
         return this.doPut('/supplierMaster/getSupplierList',params);
     }
@@ -1606,6 +1653,10 @@ class DataService {
         return this.doPut('sm/deletePartStatus', params);
     }
 
+    saveQualitativeAnanlysisData(params){
+        return this.doPut('sm/updateSrQICRanks', params);
+    }
+
     getLetterSetupList(params){
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
@@ -1644,7 +1695,19 @@ class DataService {
     getCommCodeList(params){
         return this.doPut('sm/getCommCodeList', params);
     }
-    
+
+    getQualitativeAnanlysisData(params){
+        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    }
+
+    saveQualitativeAnanlysisData(params){
+        return this.doPut('sm/updateSrQICRanks', params);
+    }
+    getCompanyDisplayName(){
+        //TODO call server to get client companies name
+        //return this.doPut('/getClientCompanyName');
+        return 'MK Aeroplanes';
+    }
     getDmDocumentList(params){
         return this.doPut('/sm/dmDocumentList', params);
     }
@@ -1654,7 +1717,7 @@ class DataService {
     }
     
     downloadDmDocumentGET(params){
-        return this.doGet('/sm/downloadDMDocumentGET', params);
+        return this.doGet('sm/DMDocumentGET', params);
     }
    
     getMaxDmRepository(params){
@@ -1679,6 +1742,10 @@ class DataService {
     
     getZNextId(params){
         return this.doPut('/sm/getZNextId', params);
+    }
+    
+    addGDmVendorRel(params){
+        return this.doPut('/sm/addGDmVendorRel', params);
     }
     
     static factory($q, $http, restService) {

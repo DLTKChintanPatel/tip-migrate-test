@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
-    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};

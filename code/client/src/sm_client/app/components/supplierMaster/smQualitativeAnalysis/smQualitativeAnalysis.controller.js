@@ -1,0 +1,196 @@
+'use strict';
+import $log from 'hlog';
+import SupplierMasterController from '../supplierMaster.controller';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+
+class SmQualitativeAnalysisController extends SupplierMasterController {
+    constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
+        
+        this.stateParams = $stateParams;
+        this.location =  $location;
+        this.userData = this.dataService.getUser().getUserData();   
+        this.smQAService = smQAService;
+        this.smQAContainer = 'smQAContainer';
+        if (this.vari) {
+            this.smQAGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smQAGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
+        this.smPwadmin = this.domain.getSmPwadmin();
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();    
+        this.gridCanEdit = true;
+        this.screenViewOnly = true;
+        this.totalScore = 0; 
+        this.smQAGridData=[];
+        if(!this.userData.menuAccessMap.SRtsCurrentRatings7){
+            this.$state.go('error', { data:"User do not have access to the screen: Qualitative Analysis" }); 
+        }
+        else if(this.userData.menuAccessMap.SRtsCurrentRatings7.accessType == 'V'){
+            this.screenViewOnly = true
+        }
+        let self = this;                
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if(self.suppliermasterSelectedRow){
+                    self.loadQAData(); 
+            }
+        }); 
+        this.activate();
+        
+        
+    //     let userData = this.dataService.getUser().getUserData();
+    }
+    
+     activate() {
+        super.activate(); 
+        this.loadQAData(); 
+    }
+
+    loadQAData(){
+        if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'T'){
+            if(this.domain.getCurrentSiteCode()){
+                this.siteCode = this.domain.getCurrentSiteCode();
+            }
+            else{
+                this.siteCode = null;
+            }
+        }
+        else{
+            this.siteCode = this.userData.businessUnitObj.defaultSiteCode
+        }
+        let params = {
+            supplierNumber : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.supplier : null,
+            siteCode : this.siteCode,            
+            businessUnit : this.userData.businessUnit,
+            srCategory : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.srCategory : null
+        }
+        this.smQAService.getQualitativeAnanlysisData(params).then(data => {
+            $log.info('getQualitativeAnanlysisData', data);
+            if(data.message){
+
+            }
+            else{
+                let result = this.calculateIndividualScore(data)
+                this.smQAGridData = result.srQICRanksList
+                this.calculateTotalScore();
+                this.calculateTotalWeight();
+            }
+        })
+    }
+
+    getListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], this.screenViewOnly);
+        gridConfig['editing'] =  {
+            mode: 'cell'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.smQAContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);  
+            }      
+        }
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            e.component.selectRows(e.key, false);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            e.component.selectRows(e.key, true);
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',  
+            'editing.allowAdding': false, 
+        }
+        gridConfig['onRowUpdated'] = (e) =>{
+            $log.info('onRowUpdated', e);
+            // this.saveTaskPlans(true);
+            // this.isRowUpdated = true;  
+        }
+        gridConfig['onRowUpdating'] = (e) =>{
+            $log.info('onRowUpdating', e);
+            e.cancel = true;
+            if(e.newData.rank != null && e.newData.rank >= 0 && e.newData.rank <= 100){
+                e.cancel = false;
+                e.key.rank = e.newData.rank;
+                e.key.score = (e.key.qicWeight/100)*e.key.rank;
+                this.calculateTotalScore();
+                this.saveData();
+            }
+            else{
+                this.warningMessage = this.vari[0].ENTER_RANK_IN_RANGE;
+                angular.element('#warningMess').modal('show');
+                e.component.cancelEditData();
+                // e.cancel = false;
+            }
+            
+        }
+
+        return gridConfig;
+        
+    }
+
+    saveData(){
+        let params = {
+            srQicRanksList: this.smQAGridData,
+            businessUnit: this.userData.businessUnit,
+            srCategory: this.suppliermasterSelectedRow.srCategory,
+            supplierNumber:  this.suppliermasterSelectedRow.supplier,
+            siteCode: this.siteCode
+        }
+
+        this.smQAService.saveSmQICRanks(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                let result = this.calculateIndividualScore(data)
+                this.smQAGridData = result.srQICRanksList
+                this.calculateTotalScore();
+            }
+        })
+    }
+
+    calculateTotalScore(){
+        let totalScore = 0
+        if(this.smQAGridData){
+            for(let i=0;i<this.smQAGridData.length;i++){
+                // this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
+                totalScore = totalScore + this.smQAGridData[i].score;
+            }
+        }
+        this.totalScore = totalScore;
+    }
+
+    calculateIndividualScore(data){
+        if(data.srQICRanksList){
+            for(let i=0;i<data.srQICRanksList.length;i++){
+                data.srQICRanksList[i].score =  (data.srQICRanksList[i].qicWeight/100)*data.srQICRanksList[i].rank
+            }
+        }
+        return data;
+    }    
+
+    calculateTotalWeight(){
+        let totalWeight = 0
+        if(this.smQAGridData){
+            for(let i=0;i<this.smQAGridData.length;i++){
+                // this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
+                totalWeight = totalWeight + this.smQAGridData[i].qicWeight;
+            }
+        }
+        this.totalWeight = totalWeight;
+    }
+}
+
+export default SmQualitativeAnalysisController;

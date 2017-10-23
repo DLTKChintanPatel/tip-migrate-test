@@ -51,38 +51,48 @@ class smAssociatedSubtiersService {
             }, 
             {            
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
+                dataField: 'tier',
                 caption: lang.TIER
             },
             {
                 alignment: 'center',
-                dataField: 'smType',
+                dataField: 'subTierType',
+                caption: lang.SM_SUBTIER_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierStatus',
                 caption: lang.SM_SUPPLIER_STATUS
             }, 
             {
                 alignment: 'center',
-                dataField: 'smnumber',
+                dataField: 'MRPStatus',
                 caption: lang.SM_MRP_STATUS
             }, 
             {
                 alignment: 'center',
-                dataField: 'smStatus',
-                caption: lang.PARENT_TYPE
+                dataField: 'parentNumber',
+                caption: lang.SM_PARENT_SUPPLIER
             },
             {            
                 alignment: 'center',
-                dataField: 'mfgPartNumber',
+                dataField: 'srCategory',
                 caption: lang.SR_CATEGORY
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateCreat',
+                dataField: 'busCode',
                 caption: lang.SM_BUSINESS_CODE
             },
             {            
                 alignment: 'center',
-                dataField: 'smDateReq',
+                dataField: 'businessUnit',
                 caption: lang.BU
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolMfgOnly',
+                caption: lang.SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY
             }
         ];
         return columns;

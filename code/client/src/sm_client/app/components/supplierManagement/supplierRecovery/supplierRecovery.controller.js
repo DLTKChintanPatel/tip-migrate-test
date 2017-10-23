@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SupplierRecoveryController extends SupplierManagementController{
-    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.domain = suppliermanagementdomain;        
         this.supplierMasterDomain = suppliermasterdomain;     
         this.currentState = $state.current.name;   
@@ -23,7 +23,16 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.availableDocTypes = [];
         this.gridContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
         this.supplierRecoveryListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
-        this.gridConfig = this.listGridConfig();
+        
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = false;   
         this.delimiter = this.supplierRecoveryService.getDelimiter(); 
         this.specificRemarksAttachSettings = {};

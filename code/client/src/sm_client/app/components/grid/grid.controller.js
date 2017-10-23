@@ -10,6 +10,7 @@ class GridController{
     getGridDefaultConfig(){
         this.gridDefaultConfig = {
             allowColumnReordering: true,
+            columnResizingMode :'widget',
             allowColumnResizing: true,
             columnChooser: {
                 visible: true,
