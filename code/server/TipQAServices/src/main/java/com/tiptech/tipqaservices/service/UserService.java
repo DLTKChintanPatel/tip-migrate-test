@@ -300,7 +300,7 @@ public class UserService {
             userLoginResponseDTO.setIsSupplier(false);
         }
         userLoginResponseDTO.setLoginId(loginId);
-        userLoginResponseDTO.setIsWebAdmin(this.isWebAdmin(loginId)); 
+        userLoginResponseDTO.setIsWebAdmin(this.isWebAdmin(acIdsBum)); 
         userLoginResponseDTO.setCanEnableLanguages(this.canEnableLanguages(loginId)); 
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
@@ -724,8 +724,12 @@ public class UserService {
     }
 
     //ToDo: Who is considered as an admin
-    private boolean isWebAdmin(String loginId){
-        return true;
+    private boolean isWebAdmin(AcIdsBum acIdsBum){
+        boolean isWebAdmin = false;
+        if(acIdsBum.getWebAdministrator().equals("T")){
+            isWebAdmin = true;
+        }
+        return isWebAdmin;
     }
     //ToDo: Who can enable Languages?  
     private Boolean canEnableLanguages(String loginId){
