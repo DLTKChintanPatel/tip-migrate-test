@@ -115,7 +115,7 @@ public class NonconformanceListService {
        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
        List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
-       List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(request.getSupplier(), request.getBusinessUnit(), ncTypesToView);
+       List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(request.getSuppliers(), request.getBusinessUnit(), ncTypesToView);
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
        List<NcSQMListDTO> ncRecords = new ArrayList<>();
 

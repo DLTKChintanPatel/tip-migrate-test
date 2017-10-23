@@ -48,6 +48,8 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
@@ -65,10 +67,12 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierPartCertificationListDTO;
 /*import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -81,6 +85,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import static com.tiptech.tipqaweb.controller.AttachmentController.logger;
+import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -110,6 +115,9 @@ public class SupplierMasterController {
     
     @Autowired
     private SupplierMasterService supplierMasterService;
+    
+    @Autowired
+    private SupplierPartCertificationsService partCertificationsService;
     
     @Autowired
     private AttachmentsService attachmentsService;
@@ -602,6 +610,32 @@ public class SupplierMasterController {
         return response;
     }
     
+        
+    @RequestMapping(value = "/sm/supplierPartCertifications/list", method = RequestMethod.PUT)
+    public @ResponseBody SrPnCertListDTO getSupplierPartCertificationList(@RequestBody BaseSupplierRequestDTO req){
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        try {
+            return partCertificationsService.getSupplierPartCertifications(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/sm/supplierPartCertifications/update", method = RequestMethod.PUT)
+    public @ResponseBody SrPnCertListDTO updateSupplierPartCertificationList(@RequestBody SupplierPartCertificationListDTO req){
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        try {
+            response = partCertificationsService.updateSupplierPartCertifications(req);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
     @RequestMapping(value = "/sm/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentListResultDTO getDmDocumentList(@RequestBody DmDocumentRequestDTO req){
         DmDocumentListResultDTO response = new DmDocumentListResultDTO();
@@ -734,6 +768,20 @@ public class SupplierMasterController {
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return result;
+    }
+    
+    @RequestMapping(value = "/sm/saveUserSavedQuery", method = RequestMethod.PUT)
+    public @ResponseBody UserSavedQueryResponseDTO saveUserSavedQuery(@RequestBody UserSavedQueryDTO req){
+        UserSavedQueryResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdateUserSavedQuery(req);
+        } catch (Exception e) {
+            response = new UserSavedQueryResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 
     @RequestMapping(value = "/sm/addGDmVendorRel", method = RequestMethod.PUT)

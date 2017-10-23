@@ -6,14 +6,17 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -22,9 +25,14 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +45,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierMasterDAO")
 @Transactional
 public class SupplierMasterDAO {
+    
+    final static Logger logger = LogManager.getLogger(SupplierMasterDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -66,13 +76,17 @@ public class SupplierMasterDAO {
     public List<SupplierListResultDTO> getSupplierList(String businessUnit,String parentBU, String queryRequest){
         
         String isoSQL = "YYYY-MM-DD HH24:MI:SS";
-        StringBuilder sql = new StringBuilder(2048);
+        StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT G_VENDOR.V_NUMBER, \n");     //  0              
         sql.append("G_VENDOR.V_NAME, \n");              //  1
         sql.append("G_VENDOR.V_STATUS, \n");            //  2
-        sql.append("to_char(G_VENDOR.V_LAST_REC, '");   //  3
-        sql.append(isoSQL); // 3
-        sql.append("'), \n"); //3
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR.V_LAST_REC, '");   //  3
+            sql.append(isoSQL); // 3
+            sql.append("'), \n"); //3
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.V_LAST_REC, 20), \n"); //  3
+        }      
         sql.append("G_VENDOR.V_BUSS_CODE, \n");         //  4
         sql.append("G_VENDOR.V_LABOR_TYPE, \n");        //  5
         sql.append("G_VENDOR.V_QUALITY_RATE, \n");      //  6
@@ -89,9 +103,13 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.V_NUMBER_GOAL, \n");       // 17
         sql.append("G_VENDOR.V_TYPE, \n");              // 18
         sql.append("G_VENDOR.SUPPLIER_MTSN, \n");       // 19
-        sql.append("to_char(G_VENDOR.DOCK_DATE, '");    // 20
-        sql.append(isoSQL); // 20
-        sql.append("'), \n"); // 20
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR.DOCK_DATE, '");    // 20
+            sql.append(isoSQL); // 20
+            sql.append("'), \n"); // 20
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.DOCK_DATE, 20), \n"); // 20
+        }
         sql.append("G_VENDOR.R_STATUS, \n");            // 21
         sql.append("G_VENDOR.RATEMONTH, \n");           // 22
         sql.append("G_VENDOR.RATEYEAR, \n");            // 23
@@ -113,12 +131,20 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.FROM_HOST, \n");           //39
         sql.append("G_VENDOR.HOST_MRP_TYPE, \n");       //40
         sql.append("G_VENDOR.HOST_ORGANIZATION, \n");   // 41
-        sql.append("to_char(G_VENDOR.HOST_LAST_IMPORT_DATE, '");//42
-        sql.append(isoSQL); // 42
-        sql.append("'), \n"); //42
-        sql.append("to_char(G_VENDOR.DATE_LAST_LOGIN, '");// 43
-        sql.append(isoSQL); // 43
-        sql.append("'), \n"); //43
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR.HOST_LAST_IMPORT_DATE, '");//42
+            sql.append(isoSQL); // 42
+            sql.append("'), \n"); //42
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.HOST_LAST_IMPORT_DATE, 20), \n");
+        }
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR.DATE_LAST_LOGIN, '");// 43
+            sql.append(isoSQL); // 43
+            sql.append("'), \n"); //43
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.DATE_LAST_LOGIN, 20), \n");
+        }
         sql.append("G_VENDOR.TOOL_MFG_ONLY, \n");       // 44
         sql.append("G_VENDOR.G_VENDOR_PK, \n");         // 45
         sql.append("G_VENDOR.SUBTIER_TYPE, \n");        // 46
@@ -133,19 +159,31 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR_REPORT_SETUP.V_QUAL_LAST, \n");//55
         sql.append("G_VENDOR_REPORT_SETUP.LETTER_GROUP, \n");//56
         sql.append("SR_STAT_CHANGE.NEW_STATUS, \n");    // 57
-        sql.append("to_char(G_VENDOR_SURVEY.SURVEY_LAST, '");  // 58
-        sql.append(isoSQL); // 58
-        sql.append("'), \n"); // 58
-        sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, '");  // 59
-        sql.append(isoSQL); // 59
-        sql.append("'), \n"); // 59
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR_SURVEY.SURVEY_LAST, '");  // 58
+            sql.append(isoSQL); // 58
+            sql.append("'), \n"); // 58
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_LAST, 20), \n");
+        }
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, '");  // 59
+            sql.append(isoSQL); // 59
+            sql.append("'), \n"); // 59
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_NEXT, 20), \n");
+        }
         sql.append("G_VENDOR_SURVEY.SURVEY_TYPE, \n");  // 60
         sql.append("G_VENDOR_SURVEY.APP_CLASS, \n");    // 61
         sql.append("G_VENDOR_SURVEY.SURVEY_REQ, \n");   // 62
         sql.append("G_VENDOR_SURVEY.SURVEY_BY, \n");    // 63
-        sql.append("to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '"); //64
-        sql.append(isoSQL); // 64
-        sql.append("'), \n"); //64
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '"); //64
+            sql.append(isoSQL); // 64
+            sql.append("'), \n"); //64
+        } else {
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.S_FOLLOW_DUE, 20), \n");
+        }
         sql.append("G_VENDOR_SITES.SITE_CODE \n");      // 65
         sql.append("FROM G_VENDOR \n");
         sql.append("Left JOIN G_VENDOR_SITES ON \n");
@@ -174,7 +212,7 @@ public class SupplierMasterDAO {
         if(queryRequest != null){
            sql.append(queryRequest);
         }
-        
+        logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -494,4 +532,68 @@ public class SupplierMasterDAO {
         query.executeUpdate();
         return true;
     }
+    
+    public GUserSettings updateGUserSettings(String loginId, String queryName, String queryDetails){
+        
+        String MODULE = "WEB";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String GENERIC_NAME = "suppliermaster";
+        String SETTING_TYPE = "4";
+        Long VERSION = 2L;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("version", VERSION));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+//        if(!StringHelper.isNullorEmpty(queryName)){
+            cr.add(Restrictions.eq("SData", queryName));
+//        }else{
+//            cr.add(Restrictions.isNull("SData"));
+//        }
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+//        try {
+            if (gUserSettings == null) {
+                gUserSettings = new GUserSettings();
+                gUserSettings.setLoginid(loginId);
+                gUserSettings.setModule(MODULE);
+                gUserSettings.setSettingType(SETTING_TYPE);
+                gUserSettings.setGenericName(GENERIC_NAME);
+                gUserSettings.setSpecificName(SPECIFIC_NAME);
+                gUserSettings.setSData(queryName);
+                gUserSettings.setVersion(VERSION);
+                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(queryDetails);
+                
+                gUserSettings.setLData(clob);
+                session.save(gUserSettings);
+                return gUserSettings;
+            } else {
+                // rjw: not sure why, but during update the version is being updated from 3 to 4, 
+                // so used executeUpdate instead to just update the 1 field
+                //   gUserSettings.setLData(lData);
+                //   session.update(gUserSettings);
+        
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append("UPDATE G_USER_SETTINGS ");
+                sql.append("SET L_DATA = :ldata ");
+//                sql.append(",SETTING_TYPE = :settingType ");
+                sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
+//                query.setParameter("settingType", !isPublic? SETTING_TYPE : GLOBAL_SETTING_TYPE);
+                // rjw: doing update via execute, needed to treat as string or 
+                //  the L_DATA was getting corrupted.
+                query.setParameter("ldata", queryDetails);
+                query.executeUpdate();
+                return gUserSettings;
+            }            
+//        } catch (Exception e) {
+//            return false;
+//        }
+    }
+    
+    
 }

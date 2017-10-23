@@ -32,6 +32,7 @@ public class SupplierPartCertificationsController {
     @Autowired
     private SupplierPartCertificationsService partCertificationsService;
     
+    /**For read only portal*/
     @RequestMapping(value = "/SupplierPartCertifications", method = RequestMethod.PUT)
     public @ResponseBody List<SupplierPartCertificationsResponseDTO> getSupplierApprovals(@RequestBody PortalRequestDTO req){
         try {

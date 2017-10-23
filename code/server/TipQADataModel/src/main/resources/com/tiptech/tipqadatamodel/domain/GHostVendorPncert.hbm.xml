@@ -55,5 +55,8 @@
     <property name="errorMsg" type="string">
       <column length="100" name="ERROR_MSG"/>
     </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION"/>
+    </property>
   </class>
 </hibernate-mapping>

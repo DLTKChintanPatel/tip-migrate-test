@@ -16,6 +16,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String masterBusinessUnit;
     private String restrictCustomer;
     private String restrictSupplier;
+    private List<String> suppliers;
     private String restrictSupplierSite;
     private String vendorName;
     private boolean activateSupplierBySiteCode;
@@ -45,6 +46,14 @@ public class UserLoginResponseDTO extends BaseDTO {
         overageDelayInSeconds = 0;
     }
 
+    public List<String> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List<String> suppliers) {
+        this.suppliers = suppliers;
+    }
+   
     public String getVendorName() {
         return vendorName;
     }

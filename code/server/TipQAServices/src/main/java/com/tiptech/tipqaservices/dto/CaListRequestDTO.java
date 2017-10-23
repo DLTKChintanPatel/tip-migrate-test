@@ -14,10 +14,19 @@ import java.util.List;
 public class CaListRequestDTO {
     
     private String supplier;
+    private List<String> suppliers;
     private String loginId;
     private String businessUnit;
     private List<String> caTypes;
     private List<String> securityGroups;
+
+    public List<String> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List<String> suppliers) {
+        this.suppliers = suppliers;
+    }
 
     public List<String> getCaTypes() {
         return caTypes;
