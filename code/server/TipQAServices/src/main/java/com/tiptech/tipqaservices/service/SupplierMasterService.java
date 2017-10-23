@@ -1146,6 +1146,24 @@ public class SupplierMasterService {
         return new DMRepositoryResultDTO();
     }
 
+    public DMRepositoryResultDTO addGDmVendorRel(DmDocumentSaveRequestDTO req) throws Exception {
+        
+        Boolean success = false;
+    
+        GDmVendorRel gDmVendorRel = new GDmVendorRel();
+        gDmVendorRel.setDmsn(req.getDmsn());
+        
+        gDmVendorRel.setBusinessUnit(req.getBusinessUnit());
+        gDmVendorRel.setSiteCode(req.getSiteCode());
+        gDmVendorRel.setSupplier(req.getSupplier());
+        gDmVendorRel.setWhoModified(req.getOwner());
+        gDmVendorRel.setDateModified(req.getDateModified());
+        
+        success = gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRel);
+        
+        return new DMRepositoryResultDTO();
+    }
+
     public ZNextIdResultDTO getZNextId(ZNextIdRequestDTO req){
         
         ZNextIdResultDTO response = null;

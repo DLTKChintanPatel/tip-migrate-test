@@ -131,6 +131,38 @@ public class AttachmentController {
             return response;
         }
     }
+    
+        @RequestMapping(value="sm/DMDocumentGET", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.GET)
+    public ResponseEntity<byte[]> DMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+        try {
+
+            AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
+            
+            byte[] contents = attachment.getAttachment();
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+            //MediaType myMediaType = new MediaType("application","msword");
+            //headers.setContentType(myMediaType);
+            String filename = attachment.getFilename();
+
+            headers.setContentDispositionFormData("attachment", filename);
+            //headers.setContentDispositionFormData("inline", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+            return response;
+        } catch (Exception e) {
+            System.out.println(" dmsm : "+dmsn+", docRev : "+docRev+", fileName : "+fileName+", businessUnit : "+businessUnit);
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
     @RequestMapping(value = "/updateAttachment", method = RequestMethod.PUT)
     public @ResponseBody AttachmentResponseDTO updateAttachment(@RequestBody AttachmentUpdateRequestDTO req){
         try {
@@ -155,7 +187,7 @@ public class AttachmentController {
         }
     }
 
-    @RequestMapping(value="/downloadDMDocumentGET", method=RequestMethod.GET)
+    @RequestMapping(value="/downloadDMDocumentGET", method=RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
         try {
 

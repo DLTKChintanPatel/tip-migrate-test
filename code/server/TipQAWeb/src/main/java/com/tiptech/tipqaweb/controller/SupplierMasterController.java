@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
@@ -686,11 +687,12 @@ public class SupplierMasterController {
     
     @RequestMapping(value = "/sm/getDmDocument", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentResultDTO getDmDocument(@RequestBody DmDocumentRequestDTO req){
-        DmDocumentResultDTO result = null;
+        DmDocumentResultDTO result = new DmDocumentResultDTO();
         try {
             result = supplierMasterService.getDmDocument(req);
         } catch (Exception e){
             logger.error(e.getMessage(),e);
+            //DmDocumentResultDTO result = new DmDocumentResultDTO();
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
             result.setSuccess(Boolean.FALSE);
         }
@@ -734,4 +736,16 @@ public class SupplierMasterController {
         return result;
     }
 
+    @RequestMapping(value = "/sm/addGDmVendorRel", method = RequestMethod.PUT)
+    public @ResponseBody DMRepositoryResultDTO addGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req){
+        DMRepositoryResultDTO result = null;
+        try {
+            result = supplierMasterService.addGDmVendorRel(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+    
 }

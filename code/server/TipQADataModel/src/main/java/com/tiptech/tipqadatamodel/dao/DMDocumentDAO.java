@@ -94,9 +94,13 @@ public class DMDocumentDAO extends BaseDAO {
         DmDocument vendor = (DmDocument) cr.uniqueResult();
         
         DmDocumentResultDTO result = new DmDocumentResultDTO();
+        
+        if((DmDocument)vendor==null){
+            vendor = new DmDocument();
+        }
         BeanUtils.copyProperties(vendor, result);
         
-        if ( vendor.getFilename().length()>0){
+        if (vendor.getFilename()!=null){
             result.setSuccess(Boolean.TRUE);
         } else {
             result.setSuccess(Boolean.FALSE);

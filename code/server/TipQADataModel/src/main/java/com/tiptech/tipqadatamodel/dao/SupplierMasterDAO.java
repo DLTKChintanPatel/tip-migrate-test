@@ -136,7 +136,7 @@ public class SupplierMasterDAO {
         sql.append("to_char(G_VENDOR_SURVEY.SURVEY_LAST, '");  // 58
         sql.append(isoSQL); // 58
         sql.append("'), \n"); // 58
-        sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, \n");  // 59
+        sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, '");  // 59
         sql.append(isoSQL); // 59
         sql.append("'), \n"); // 59
         sql.append("G_VENDOR_SURVEY.SURVEY_TYPE, \n");  // 60
