@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -119,42 +119,8 @@ class CaListController extends CorrectiveActionController {
             $log.info('onSelectionChanged', e);           
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            var component = e.component;
-            var idx = e.dataIndex;
-            
-            if (!component.clickCount) {
-                component.clickCount = 1;
-                component.clickIdx = idx;
-            } else if ( component.clickIdx == idx ) {
-                component.clickCount = component.clickCount + 1;
-            } else {
-                component.clickCount = 1;
-                component.clickIdx = idx;
-            }
-            /* Would be nice to check if you are double clicking the same row */
-
-            if (component.clickCount == 1) {
-                // Capture clicktime on first click
-                component.clickTime = new Date();
-
-                /* Set a timer to clear the click info if no second click occurs within the interval... 
-                    should be just longer than your double click interval test */
-                setTimeout(function () { component.clickTime = 0; component.clickCount = 0; }, 350);
-            }
-            else if (component.clickCount == 2)
-            {
-                // Check your click interval.
-                if (((new Date()) - component.clickTime) < 300)
-                {
-                    //Double click code
-                    $log.info('doubleClick', e);
-                    this.caTypeSelectOKClick();
-                }
-
-                // Reset your click info
-                component.clickCount = 0;
-                component.clickTime = 0;
+            if ( gridDoubleClick(e) ) {
+                this.caTypeSelectOKClick();
             }
         }
         gridConfig['onKeyDown'] = (e) => {
