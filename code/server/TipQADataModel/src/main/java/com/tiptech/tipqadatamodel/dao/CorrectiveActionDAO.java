@@ -160,7 +160,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
     }
     
-     public List<CAListResultDTO> getCAList(String supplier,  String businessUnit, List<String> caTypes) {
+     public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> caTypes) {
  
         StringBuilder sql = new StringBuilder(512);
 
@@ -169,12 +169,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 " WHERE (CORRECT.CA_TYPE IN (:caTypes))\n" +
                 " AND (CORRECT.CA_STATUS <> 'VD') \n" +
                 " AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n" +
-                " AND (CORRECT.CA_SUPPLIER = :caSupplier) \n" +
+                " AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n" +
                 " ORDER BY CORRECT.CASN \n");
        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("caSupplier", supplier);
+        query.setParameterList("caSupplier", suppliers);
         query.setParameterList("caTypes", caTypes);
         query.setParameter("businessUnit", businessUnit);
         //query.setParameterList("caTypes", caTypes);// need to update 

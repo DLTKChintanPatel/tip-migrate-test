@@ -235,7 +235,7 @@ public class AuditDAO {
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(String supplier, String businessUnit, List<String> auditTypes) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes) {
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n" +
@@ -275,14 +275,14 @@ public class AuditDAO {
                 "              OR (AM_RECORD.AUDIT_STATUS = 'S')\n" +
                 "              OR (AM_RECORD.AUDIT_STATUS = 'C'))\n" +
                 "         AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n" +
-                "         AND AM_RECORD.SUPPLIER = :supplier \n" +
+                "         AND (AM_RECORD.SUPPLIER IN (:supplier)) \n" +
                 "         AND AM_RECORD.R_STATUS = 'A'\n" +
                 "         AND (AUDIT_TYPE IN (:auditTypes))\n" +
                 "ORDER BY AM_RECORD.AUDIT_TYPE");
         Session session = sessionFactory.getCurrentSession();
         System.out.println(sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("supplier", supplier);
+        query.setParameterList("supplier", suppliers);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("auditTypes", auditTypes);
         List<Object[]> queryResponse = query.list();

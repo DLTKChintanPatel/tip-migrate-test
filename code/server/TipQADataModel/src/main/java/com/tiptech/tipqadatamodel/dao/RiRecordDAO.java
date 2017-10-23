@@ -30,11 +30,11 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public  List<RiRecord> getSiRecords(String businessUnit,String supplier){
+    public  List<RiRecord> getSiRecords(String businessUnit,List<String> suppliers){
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiRecord.class);
       cr.add(Restrictions.eq("businessUnit", businessUnit));
-      cr.add(Restrictions.eq("supplier", supplier));
+      cr.add(Restrictions.in("supplier", suppliers));
       cr.add(Restrictions.eq("inspOrigin", "S"));
       cr.add(Restrictions.eq("RStatus", "A"));
       List<RiRecord> siRecords = (List<RiRecord>)cr.list();

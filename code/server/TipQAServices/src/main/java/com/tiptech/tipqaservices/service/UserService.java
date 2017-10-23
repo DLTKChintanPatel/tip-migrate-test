@@ -116,7 +116,7 @@ public class UserService {
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
         String defaultBU;
-        AcIdSupplierRel acIdSupplierRel = null ;//new AcIdSupplierRel();
+        AcIdSupplierRel defaultAcIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -146,7 +146,20 @@ public class UserService {
         }
 
         GSetup gSetup = gSetupDAO.getGSetup();
-        acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+        List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+        
+        for(AcIdSupplierRel defaultSupplier : acIdSupplierRel) {
+            if(defaultSupplier.getIsDefault().equals("T")) {
+                defaultAcIdSupplierRel = defaultSupplier;
+            }
+        }
+        
+        List<String> supplierList =  new ArrayList<>();
+        for (int i = 0; i < acIdSupplierRel.size(); i++) {
+            supplierList.add((acIdSupplierRel.get(i).getSupplierNumber()));
+        }
+        userLoginResponseDTO.setSuppliers(supplierList);
+ 
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
             //ToDo: validate for password when we implement in web
 //            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
@@ -157,8 +170,8 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             //In Supplier Management user would be supplier/internal user
-            if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString()) && ((acIdSupplierRel == null)
-                    || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(acIdSupplierRel.getSupplierNumber())))) {
+            if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString()) && ((defaultAcIdSupplierRel == null)
+                    || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(defaultAcIdSupplierRel.getSupplierNumber())))) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
@@ -278,11 +291,11 @@ public class UserService {
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         //Add the projectAccess parameter to the responseDTO
         userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
-        if(acIdSupplierRel != null) {
+        if(defaultAcIdSupplierRel != null) {
             userLoginResponseDTO.setIsSupplier(true); 
-            userLoginResponseDTO.setRestrictSupplier(acIdSupplierRel.getSupplierNumber());
-            userLoginResponseDTO.setRestrictSupplierSite(acIdSupplierRel.getSiteCode());
-            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(acIdSupplierRel.getSupplierNumber(), gBusinessUnit.getBusinessUnit()).getVName());
+            userLoginResponseDTO.setRestrictSupplier(defaultAcIdSupplierRel.getSupplierNumber());
+            userLoginResponseDTO.setRestrictSupplierSite(defaultAcIdSupplierRel.getSiteCode());
+            userLoginResponseDTO.setVendorName(gVendorDAO.getGVendor(defaultAcIdSupplierRel.getSupplierNumber(), gBusinessUnit.getBusinessUnit()).getVName());
         }else{
             userLoginResponseDTO.setIsSupplier(false);
         }

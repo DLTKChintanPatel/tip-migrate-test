@@ -14,10 +14,19 @@ import java.util.List;
 public class SiListRequestDTO {
     
     private String supplier;
+    private List<String> suppliers;
     private String businessUnit;
     private String siteCode;
     private String inspOrigin;
     private List<String> securityGroups;
+
+    public List<String> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List<String> suppliers) {
+        this.suppliers = suppliers;
+    }
 
     public List<String> getSecurityGroups() {
         return securityGroups;
