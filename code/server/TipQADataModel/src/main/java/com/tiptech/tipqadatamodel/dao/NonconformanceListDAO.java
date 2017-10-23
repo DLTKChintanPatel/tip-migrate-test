@@ -190,55 +190,58 @@ public class NonconformanceListDAO extends BaseDAO{
         return response;
     }
     
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes){
-        
-        StringBuilder sql = new StringBuilder(512);
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes) {
 
-        sql.append("Select SITE_CODE, NCNUMBER, NC_TYPE, NC_STATUS, NC_PN, NC_DATE_CREAT, NC_DATE_CLS, NC_SUMMARY, NC_PO, NC_LN, NCSN, NC_TYPE_REV, NC_WHO_RESP, RELEASE_NUM, NC_SUPPLIER From (SELECT DISTINCT NONCONFORM.* \n" +
-                    " FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON  (NONCONFORM.NCSN=NCLINE_D.NCSN) \n" +
-                    " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT) \n" +
-                    " LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) \n" +
-                    " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) \n" +
-                    " WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )\n" +
-                    " and  (NONCONFORM.NC_TYPE IN (:ncTypes))\n" +
-                    " and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))\n" +
-                    " order by NONCONFORM.ncsn\n" +
-                    ") Where ROWNUM <=  9999");
-        
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameterList("supplier", suppliers);
-        query.setParameterList("ncTypes", ncTypes);
-        query.setParameter("businessUnit", businessUnit);
-        //query.setParameterList("caTypes", caTypes);// need to update 
-       
-        List<Object[]> queryResponse = query.list();
         List<NcSQMListDTO> response = new ArrayList<>();
-        
-         for(Object item[] : queryResponse){
-            NcSQMListDTO ncRecord = new NcSQMListDTO();
-            ncRecord.setSiteCode((String)item[0]);
-            ncRecord.setNcNumber((String)item[1]);
-            ncRecord.setNcType((String)item[2]);
-            ncRecord.setNcStatus((String)item[3]);
-            ncRecord.setNcPartNumber((String)item[4]);
-            ncRecord.setNcDateCreated((Date)item[5]);
-            ncRecord.setNcDateClosed((Date)item[6]);
-            ncRecord.setNcSummary((String)item[7]);
-            ncRecord.setNcPo((String)item[8]);
-            Long ncLn = (item[9]!=null? ((BigDecimal)item[9]).longValue() : null);
-            ncRecord.setNcLn(ncLn);
-            long ncsn = ((BigDecimal)item[10]).longValue();
-            long typeRev = ((BigDecimal)item[11]).longValue();
-            ncRecord.setNcWhoResp((String)item[12]);
-            Long relNum = ((item[13] != null)?((BigDecimal)item[13]).longValue(): null);
-            ncRecord.setReleaseNum(relNum);
-            ncRecord.setNcsn(ncsn);
-            ncRecord.setNcTypeRev(typeRev);
-            ncRecord.setNcSupplier((String)item[14]);
-            response.add(ncRecord);
+        if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && ncTypes != null) {
+            
+            StringBuilder sql = new StringBuilder(512);
+
+            sql.append("Select SITE_CODE, NCNUMBER, NC_TYPE, NC_STATUS, NC_PN, NC_DATE_CREAT, NC_DATE_CLS, NC_SUMMARY, NC_PO, NC_LN, NCSN, NC_TYPE_REV, NC_WHO_RESP, RELEASE_NUM, NC_SUPPLIER From (SELECT DISTINCT NONCONFORM.* \n"
+                    + " FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON  (NONCONFORM.NCSN=NCLINE_D.NCSN) \n"
+                    + " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT) \n"
+                    + " LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) \n"
+                    + " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) \n"
+                    + " WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )\n"
+                    + " and  (NONCONFORM.NC_TYPE IN (:ncTypes))\n"
+                    + " and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))\n"
+                    + " order by NONCONFORM.ncsn\n"
+                    + ") Where ROWNUM <=  9999");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("supplier", suppliers);
+            query.setParameterList("ncTypes", ncTypes);
+            query.setParameter("businessUnit", businessUnit);
+            //query.setParameterList("caTypes", caTypes);// need to update 
+
+            List<Object[]> queryResponse = query.list();
+
+            for (Object item[] : queryResponse) {
+                NcSQMListDTO ncRecord = new NcSQMListDTO();
+                ncRecord.setSiteCode((String) item[0]);
+                ncRecord.setNcNumber((String) item[1]);
+                ncRecord.setNcType((String) item[2]);
+                ncRecord.setNcStatus((String) item[3]);
+                ncRecord.setNcPartNumber((String) item[4]);
+                ncRecord.setNcDateCreated((Date) item[5]);
+                ncRecord.setNcDateClosed((Date) item[6]);
+                ncRecord.setNcSummary((String) item[7]);
+                ncRecord.setNcPo((String) item[8]);
+                Long ncLn = (item[9] != null ? ((BigDecimal) item[9]).longValue() : null);
+                ncRecord.setNcLn(ncLn);
+                long ncsn = ((BigDecimal) item[10]).longValue();
+                long typeRev = ((BigDecimal) item[11]).longValue();
+                ncRecord.setNcWhoResp((String) item[12]);
+                Long relNum = ((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
+                ncRecord.setReleaseNum(relNum);
+                ncRecord.setNcsn(ncsn);
+                ncRecord.setNcTypeRev(typeRev);
+                ncRecord.setNcSupplier((String) item[14]);
+                response.add(ncRecord);
+            }
         }
-        return  response; 
+        return response;
 
     }
 }
