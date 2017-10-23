@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -12,8 +14,17 @@ package com.tiptech.tipqaservices.dto;
 public class AuditListRequestDTO {
     
     private String supplier;
+    private List<String> suppliers;
     private String businessUnit;
 
+    public List<String> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List<String> suppliers) {
+        this.suppliers = suppliers;
+    }
+    
     public String getSupplier() {
         return supplier;
     }

@@ -199,7 +199,7 @@ public class SourceInspectionService {
       
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception{
         SiListResponseDTO response = new SiListResponseDTO();
-        List<RiRecord> siResults = riRecordDAO.getSiRecords(request.getBusinessUnit(),request.getSupplier());
+        List<RiRecord> siResults = riRecordDAO.getSiRecords(request.getBusinessUnit(),request.getSuppliers());
         //Set Pwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), RiPwadmin.class);
         response.setRiPwadmin(riPwadmin);

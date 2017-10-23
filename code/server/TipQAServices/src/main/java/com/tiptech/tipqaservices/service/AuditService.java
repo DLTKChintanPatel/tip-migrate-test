@@ -177,7 +177,7 @@ public class AuditService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(request.getSupplier(), request.getBusinessUnit(), auditTypesToView);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(request.getSuppliers(), request.getBusinessUnit(), auditTypesToView);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
