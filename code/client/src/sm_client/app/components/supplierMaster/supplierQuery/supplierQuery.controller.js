@@ -462,7 +462,6 @@ class SupplierQueryController extends SupplierMasterController {
                     tempCondition = {};
                 }
             });
-            debugger;
             this
                 .supplierQueryService
                 .saveUserSavedQuery({
@@ -472,7 +471,7 @@ class SupplierQueryController extends SupplierMasterController {
                     // sortOrder: query.sortOrder
                 })
                 .then(data => {
-                    debugger;
+                    // debugger;
                     $log.info('Received: ', data);
                 });
         } else {
@@ -482,14 +481,11 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     onChangeOfSavedQueryDropdown() {
-        debugger;
         this.currentQuery = this.findSavedQueryById(this.currentQueryId);
         this.prepareQuantityViewUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-        debugger;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        debugger;
         this.triggerDependencyChangesForQuantityViewUiFields();
     }
 
@@ -951,7 +947,6 @@ populateCodes() {
     this.smFilterOperationsLineItem.srList = [];
     this.idMaker = 1001;
     this.getSRCategoryList().then(data => {
-        debugger;
         this.smFilterOperationsLineItem.srList = data.srCategoryList;
         this.smFilterOperationsLineItem.src = [];
         for(var i=0; i < this.smFilterOperationsLineItem.srList.length; i++){
@@ -964,7 +959,6 @@ populateCodes() {
 }
 
 onOperationChange(bindValue,id) {
-        debugger;
         let menu = this.lookUpUIElementById[id];
        
         if (( menu.dataSource[menu.bindValue] == 3 ) ||
@@ -985,7 +979,6 @@ onOperationChange(bindValue,id) {
 
 
 onColumnChange(bindValue,id) {
-        debugger;
         var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18];
         var numeric = [];
         var dates = [];
