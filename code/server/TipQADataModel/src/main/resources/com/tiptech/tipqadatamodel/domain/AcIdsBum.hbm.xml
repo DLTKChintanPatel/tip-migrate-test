@@ -181,5 +181,8 @@
     <property name="sfeTrace" type="string">
       <column length="1" name="SFE_TRACE" not-null="true"/>
     </property>
+    <property name="webAdministrator" type="string">
+      <column length="1" name="WEB_ADMINISTRATOR" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>
