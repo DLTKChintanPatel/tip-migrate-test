@@ -69,6 +69,7 @@ import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierPartCertificationListDTO;
 /*import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -612,6 +613,19 @@ public class SupplierMasterController {
         SrPnCertListDTO response = new SrPnCertListDTO();
         try {
             return partCertificationsService.getSupplierPartCertifications(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
+    @RequestMapping(value = "/sm/supplierPartCertifications/update", method = RequestMethod.PUT)
+    public @ResponseBody SrPnCertListDTO updateSupplierPartCertificationList(@RequestBody SupplierPartCertificationListDTO req){
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        try {
+            response = partCertificationsService.updateSupplierPartCertifications(req);
+            return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
