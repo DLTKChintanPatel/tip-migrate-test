@@ -2994,3 +2994,33 @@ attachmentbar .noMargin {
 #tracebility .modal-dialog{
   width: 275px;
 }
+
+//-------------Supplier Management - Query Builder--------------
+.query-builder-action-controls {
+  margin-left: 100px;
+
+  a.link-with-no-after-text {
+    margin: 0px 2px;
+    
+    &:after {
+      content: "" !important;
+      display: none;
+    }
+
+    &:hover {
+      text-decoration: none !important;
+    }
+    
+    icon {
+      color: grey;
+      font-size: 20px;
+    }
+  }
+
+  select.current-query {
+    width: 300px;
+    display: inline-block;
+    margin-left: 4px;
+  }
+
+}
