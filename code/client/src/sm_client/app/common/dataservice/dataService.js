@@ -1475,9 +1475,16 @@ class DataService {
         return this.doPut('SupplierPerformance/getRatingHistory', params);
     }
 
+    /**Part Certification---Start */
     getSMPartCertification(params){
-        return this.doPut('/sm/getPartCertification', params);
+        return this.doPut('sm/supplierPartCertifications/list', params);
     }
+
+    updatePartCertification(params, hideLoadPanel){
+        return this.doPut('sm/supplierPartCertifications/update', params, hideLoadPanel);
+    }
+
+    /**Part Certification---End */
 
     getPurchasingDetailList(params){
         return this.doPut('SupplierManagement/getPurchasingDetailList', params);
