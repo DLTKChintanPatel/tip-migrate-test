@@ -23,8 +23,9 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].SUPPLIER}}</label>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled>
+                                <div class="col-sm-8">
+                                    <select ng-value="vm.userData.restrictSupplier" class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers">  </select>  
+                                    <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                     <br/>
                                 </div>
                             </div>

@@ -28,6 +28,7 @@ class SourceListController extends SourceInspectionController {
         this.poNumber = null;
         this.poLineNumber = null;
         this.siPoPartNumber = null;
+        this.supplier =  null;
         this.siPoPartRevision = null;
         this.inspQty = null;
         this.internalContact = null;
@@ -181,6 +182,7 @@ class SourceListController extends SourceInspectionController {
             this.siConfigData = this.domain.getSiConfig();
             this.poLineReq = this.siConfigData.reqPoLineNumSi;
             let requestData = {
+            supplier: this.supplier,    
             poNumber: angular.uppercase(this.poNumber),
             poLineNumber: this.poLineNumber,
             reqPoLineNumSi: this.poLineReq
@@ -257,6 +259,7 @@ class SourceListController extends SourceInspectionController {
             this.requiredInspQty = true;
         } else{
          let params = {
+            supplier: this.supplier,
             poNumber: angular.uppercase(this.poNumber),
             lineNumber: this.poLineNumber,
             partNumber: this.siPoPartNumber,
