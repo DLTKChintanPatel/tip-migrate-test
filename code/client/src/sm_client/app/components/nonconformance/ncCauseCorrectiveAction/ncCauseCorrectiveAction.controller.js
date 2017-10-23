@@ -482,7 +482,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     processToNextNcStatus(){
         if(this.ncType.dfltApprGrpWca && this.ncType.dfltApprGrpWca === this.ncType.dfltApprGrpWca.toLowerCase()){
             this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWca;
-            processToNextStatus();
+            this.processToNextStatus();
         }
         else if(this.ncType.dfltApprGrpWca){
             let params ={
@@ -617,7 +617,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             super.setHeaderInfo(this.ncRecord);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
-                this.isCaViewOnly = true;
+                this.isNcViewOnly = true;
                 this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             }

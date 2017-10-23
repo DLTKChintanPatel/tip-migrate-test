@@ -624,6 +624,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
                 
+                
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
@@ -1075,7 +1076,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let ncType = this.ncRecord.ncType
+        let ncType = this.ncType.typeCode
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let quantityView = this.getViewWithoutDataSources(this.quantityView);
