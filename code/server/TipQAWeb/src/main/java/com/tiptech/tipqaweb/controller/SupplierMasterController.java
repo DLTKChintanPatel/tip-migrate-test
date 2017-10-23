@@ -47,6 +47,8 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupSaveRequestDTO;
@@ -732,6 +734,20 @@ public class SupplierMasterController {
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return result;
+    }
+    
+    @RequestMapping(value = "/sm/saveUserSavedQuery", method = RequestMethod.PUT)
+    public @ResponseBody UserSavedQueryResponseDTO saveUserSavedQuery(@RequestBody UserSavedQueryDTO req){
+        UserSavedQueryResponseDTO response = null;
+        try {
+            response = supplierMasterService.createOrUpdateUserSavedQuery(req);
+        } catch (Exception e) {
+            response = new UserSavedQueryResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 
 }

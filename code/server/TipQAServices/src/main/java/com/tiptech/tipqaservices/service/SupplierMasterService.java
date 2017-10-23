@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
@@ -105,6 +106,8 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1152,6 +1155,14 @@ public class SupplierMasterService {
         response = zNextIdDAO.getZNextId(req.getTableName(),
                                          req.getFieldName(),
                                          req.getBusinessUnit());
+        return response;
+    }
+    
+    public UserSavedQueryResponseDTO createOrUpdateUserSavedQuery (UserSavedQueryDTO request)throws Exception {
+        
+        GUserSettings userSettings = supplierMasterDAO.updateGUserSettings(request.getLoginId(), request.getQueryName(), request.getQueryDetails());
+        UserSavedQueryResponseDTO response = new UserSavedQueryResponseDTO();
+        response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
         return response;
     }
     

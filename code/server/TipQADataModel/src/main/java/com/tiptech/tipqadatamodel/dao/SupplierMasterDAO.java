@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -26,9 +28,11 @@ import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -528,4 +532,68 @@ public class SupplierMasterDAO {
         query.executeUpdate();
         return true;
     }
+    
+    public GUserSettings updateGUserSettings(String loginId, String queryName, String queryDetails){
+        
+        String MODULE = "WEB";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String GENERIC_NAME = "suppliermaster";
+        String SETTING_TYPE = "4";
+        Long VERSION = 2L;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("version", VERSION));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+//        if(!StringHelper.isNullorEmpty(queryName)){
+            cr.add(Restrictions.eq("SData", queryName));
+//        }else{
+//            cr.add(Restrictions.isNull("SData"));
+//        }
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+//        try {
+            if (gUserSettings == null) {
+                gUserSettings = new GUserSettings();
+                gUserSettings.setLoginid(loginId);
+                gUserSettings.setModule(MODULE);
+                gUserSettings.setSettingType(SETTING_TYPE);
+                gUserSettings.setGenericName(GENERIC_NAME);
+                gUserSettings.setSpecificName(SPECIFIC_NAME);
+                gUserSettings.setSData(queryName);
+                gUserSettings.setVersion(VERSION);
+                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(queryDetails);
+                
+                gUserSettings.setLData(clob);
+                session.save(gUserSettings);
+                return gUserSettings;
+            } else {
+                // rjw: not sure why, but during update the version is being updated from 3 to 4, 
+                // so used executeUpdate instead to just update the 1 field
+                //   gUserSettings.setLData(lData);
+                //   session.update(gUserSettings);
+        
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append("UPDATE G_USER_SETTINGS ");
+                sql.append("SET L_DATA = :ldata ");
+//                sql.append(",SETTING_TYPE = :settingType ");
+                sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
+//                query.setParameter("settingType", !isPublic? SETTING_TYPE : GLOBAL_SETTING_TYPE);
+                // rjw: doing update via execute, needed to treat as string or 
+                //  the L_DATA was getting corrupted.
+                query.setParameter("ldata", queryDetails);
+                query.executeUpdate();
+                return gUserSettings;
+            }            
+//        } catch (Exception e) {
+//            return false;
+//        }
+    }
+    
+    
 }
