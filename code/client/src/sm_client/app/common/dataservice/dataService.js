@@ -1579,6 +1579,10 @@ class DataService {
         return this.doPut('sm/supplierPartCertifications/update', params, hideLoadPanel);
     }
 
+    validatePartAndMfgPart(params, hideLoadPanel) {
+        return this.doPut('sm/validatePart', params, hideLoadPanel);
+    }
+
     /**Part Certification---End */
 
     getPurchasingDetailList(params){
@@ -1649,7 +1653,7 @@ class DataService {
     }
 
     getHostOrganizationList(params){
-        return this.doPut('/sm/getHostOrganization', params);
+        return this.doPut('sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){

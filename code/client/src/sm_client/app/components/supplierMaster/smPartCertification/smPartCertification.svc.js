@@ -10,12 +10,16 @@ class smPartCertificationService {
         return this.dataService.getSMPartCertification(params).then(result => result.data);
     }
 
-    savePartCertification(params) {
-        return this.dataService.updatePartCertification(params).then(result => result.data);
+    savePartCertification(params, hideLoadPanel) {
+        return this.dataService.updatePartCertification(params, hideLoadPanel).then(result => result.data);
     }
 
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    validatePartNumber(request, hideLoadPanel){
+        return this.dataService.validatePartAndMfgPart(request, hideLoadPanel).then(result => result.data);
     }
 
     getListGridColumns(lang) {
@@ -23,18 +27,27 @@ class smPartCertificationService {
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                caption: lang.PART_NUMBER,
+                setCellValue: function (rowData, value) {
+                    var newValue = value? angular.uppercase(value): "";
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
+                allowEditing: false,
+                cssClass: 'readonly',        
                 alignment: 'center',
                 dataField: 'partDescription',
                 caption: lang.PART_NUMBER_DESCRIPTION
-
             },
             {
                 alignment: 'center',
                 dataField: 'mfgPartNumber',
-                caption: lang.MFG_PART_NUMBER
+                caption: lang.MFG_PART_NUMBER,
+                setCellValue: function (rowData, value) {
+                    var newValue = value? angular.uppercase(value): "";
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
                 alignment: 'center',
@@ -53,14 +66,22 @@ class smPartCertificationService {
             {
                 alignment: 'center',
                 dataField: 'pnCertRevCode',
-                caption: lang.CERT_REV_CODE
+                caption: lang.CERT_REV_CODE,
+                setCellValue: function (rowData, value) {
+                    var newValue = value? angular.uppercase(value): "";
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
+                allowEditing: false,
+                cssClass: 'readonly',        
                 alignment: 'center',
                 dataField: 'loginId',
                 caption: lang.REVISED_BY
             },
             {
+                allowEditing: false,
+                cssClass: 'readonly',        
                 alignment: 'center',
                 dataField: 'changeDate',
                 caption: lang.DATE_REVISED
@@ -71,6 +92,8 @@ class smPartCertificationService {
                 caption: lang.HOST_ORGANIZATION
             },
             {
+                allowEditing: false,
+                cssClass: 'readonly',        
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
