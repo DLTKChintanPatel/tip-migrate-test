@@ -41,21 +41,21 @@
                     <div class="col-sm-12">
                         <div class="col-sm-6">
                             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-                            <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier">
+                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier">
                         </div>
                         <div class="col-sm-6">
                             <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
-                            <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" ng-model="vm.canumber">
+                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber">
                         </div>
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-6">
                             <label for="">{{vm.vari[0].REFERENCE_NUMBER}}</label>
-                            <input type="text" size="40" class="form-control input-sm" id="" placeholder="" ng-model="vm.refNumber">
+                            <input type="text" size="40" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="" placeholder="" ng-model="vm.refNumber">
                         </div>
                         <div class="col-sm-6 ">
                             <label for="">{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                            <select ng-model="vm.docTypes" class="form-control" id="docType" ng-options="codeId for codeId in vm.availableDocTypes"></select>
+                            <select ng-model="vm.docTypes" class="form-control" ng-disabled="!vm.userCanEdit" id="docType" ng-options="codeId for codeId in vm.availableDocTypes"></select>
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -63,7 +63,7 @@
                             <button class="btn btn-sm" ng-click="vm.clearFilters()">{{vm.vari[0].CLEAR_FILTERS}}</button>
                         </div>
                         <div class="col-sm-2" style="padding: 5px 15px 5px 0px;">
-                            <button class="btn btn-primary btn-sm pull-right" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-sm pull-right" ng-disabled="!vm.userCanEdit" ng-click="vm.applyFilters()">{{vm.vari[0].APPLY}}</button>
                         </div>
                     </div>
                 </div>

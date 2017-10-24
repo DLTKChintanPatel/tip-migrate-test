@@ -38,6 +38,21 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.specificRemarksAttachSettings = {};
         this.initAttachmentBar();
 
+        if (!this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
+            this.userCanEdit = false;
+            this.warningMessage = "You are not authorized to access View Monthly Results";
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        $log.info("SRfrmSrSupplierRecovery3: " + this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType);
+        
+        if (this.userData.restrictSupplier) {
+            this.userCanEdit = false;
+        }
+
         //If user open screen from supplier master then hide header and query fields
         if(this.currentState === "app.suppliermaster.smsupplierrecovery"){
             this.isFromSupplierMaster = true;
