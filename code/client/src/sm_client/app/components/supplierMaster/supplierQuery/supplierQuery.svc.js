@@ -440,6 +440,10 @@ class supplierQueryService {
         return this.dataService.saveUserSavedQuery(request).then(result => result.data);
     }
 
+    getUserSavedQueries(params) {
+        return this.dataService.getUserSavedQueries(params).then(result => result.data);
+    }
+
       static factory(dataService) {
         return new supplierQueryService(dataService);
     }

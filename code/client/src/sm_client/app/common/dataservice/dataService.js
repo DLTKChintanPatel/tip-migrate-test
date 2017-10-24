@@ -1566,6 +1566,10 @@ class DataService {
         return this.doPut('/sm/saveUserSavedQuery', params);
     }
 
+    getUserSavedQueries(params) {
+        return this.doPut('/sm/getUserSavedQueries/', params);
+    }
+
     getSMRatingHistory(params){
         return this.doPut('SupplierPerformance/getRatingHistory', params);
     }

@@ -20,7 +20,7 @@ License: You must have a valid license purchased only from themeforest(the above
     <!-- BEGIN HEAD -->
 
     <head>
-        <title>Login</title>
+        <title>TIPSQM Login</title>
         <meta charset="utf-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta content="width=device-width, initial-scale=1" name="viewport" />
@@ -93,7 +93,7 @@ License: You must have a valid license purchased only from themeforest(the above
 				</div>
 				<div class="mt-checkbox-list text-left">
 					<label class="mt-checkbox mt-checkbox-outline">
-						<input type="checkbox" id="rememberMe"> Remember Me
+						<input type="checkbox"> Remember Me
 						<span></span>
 					</label>
 				</div>
@@ -173,7 +173,7 @@ License: You must have a valid license purchased only from themeforest(the above
 					  username = $("#name").val().toLowerCase();
 					  password = $("#word").val();
 				   var request;
-				   request = $.ajax('http://localhost:8080/TipQAWeb/sqm/login', {
+				   request = $.ajax('/TipQAWeb/sm/login', {
 						method: 'PUT',
 						contentType: 'application/json',
 						xhrFields: {

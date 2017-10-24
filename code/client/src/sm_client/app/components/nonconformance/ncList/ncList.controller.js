@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getQueryConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -125,7 +125,16 @@ class NcListController extends NonconformanceController {
             $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            if ( gridDoubleClick(e) ) {
+                this.ncTypeSelectOkClick();
+        }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            if ( e.jQueryEvent.key === "Enter" ) {
+                e.handled = true;
+                this.ncTypeSelectOkClick();
+            }
         }
         return gridConfig;
     }
