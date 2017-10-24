@@ -19,6 +19,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -598,6 +599,17 @@ public class ItemDAO extends BaseDAO {
             result.setCommodityCode((String)queryResult[1]);            
         }
         return result;
+    }
+    
+    public List<GItemMaster> findPartNumberList(List<String> buList, String partNumber){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.like("partNumber", partNumber+"%"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        List<GItemMaster> gItemMasters = cr.list();
+        return gItemMasters;
     }
     
 }
