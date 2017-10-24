@@ -1484,6 +1484,10 @@ class DataService {
         return this.doPut('sm/supplierPartCertifications/update', params, hideLoadPanel);
     }
 
+    getPartNumberList(params){
+        return this.doPut('find/partNumberList', params, true);
+    }
+
     /**Part Certification---End */
 
     getPurchasingDetailList(params){

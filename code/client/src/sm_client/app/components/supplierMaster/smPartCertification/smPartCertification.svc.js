@@ -18,12 +18,29 @@ class smPartCertificationService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    getPartNumberList(request){
+        return this.dataService.getPartNumberList(request).then(result => result.data);
+    }
+
     getListGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                caption: lang.PART_NUMBER,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.partNumber? options.data.partNumber : "";
+                },
+                // setCellValue: function(rowData, value){
+                //     $log.info('setCellValue');
+                // }
+                // lookup : {
+                //     dataSource: function(options){
+
+                //     },
+                //     valueExpr: 'statusCode',
+                //     displayExpr: 'statusCode'
+                // }
             },
             {
                 alignment: 'center',
