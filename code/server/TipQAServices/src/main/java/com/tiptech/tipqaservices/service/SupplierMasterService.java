@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
@@ -106,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
@@ -132,10 +134,12 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -218,6 +222,9 @@ public class SupplierMasterService {
    
     @Autowired
     private GCommCodeDAO gCommCodeDAO; 
+    
+    @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
    
     @Autowired
     DMDocumentDAO dmDocumentDAO; 
@@ -1180,6 +1187,24 @@ public class SupplierMasterService {
         GUserSettings userSettings = supplierMasterDAO.updateGUserSettings(request.getLoginId(), request.getQueryName(), request.getQueryDetails());
         UserSavedQueryResponseDTO response = new UserSavedQueryResponseDTO();
         response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
+        return response;
+    }
+
+    public List<UserSavedQueryDTO> getUserSavedQueries(String loginId) throws SQLException {
+        List<GUserSettings> userSavedQueriesList = supplierMasterDAO.getUserSavedQueries(loginId);
+        
+        List<UserSavedQueryDTO> response = new ArrayList<>();
+        response = userSavedQueriesList.stream().map(query -> {
+            UserSavedQueryDTO res = new UserSavedQueryDTO();
+            try {
+                Clob clob = query.getLData();
+                res.setQueryDetails(clob.getSubString(1, (int) clob.length()));
+                res.setQueryName(query.getSData());
+                
+                return res;
+            } catch (SQLException ex) {}
+            return res;
+        }).collect(Collectors.toList());
         return response;
     }
     
