@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getQueryConfig } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -96,7 +96,8 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }
+        } 
+        gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         return gridConfig;
     }
 

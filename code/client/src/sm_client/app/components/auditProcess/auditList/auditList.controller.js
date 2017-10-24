@@ -14,6 +14,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig = null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
+        this.qyeryButton = true;
         var self = this;
         this.parent = AuditProcessController;
         if (this.vari) {
@@ -86,7 +87,7 @@ class AuditListController extends AuditProcessController {
             self.domain.setAuditListState(e.component.state());
         }   
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);                                                    
-        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0]);
+        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
   
     }
 
