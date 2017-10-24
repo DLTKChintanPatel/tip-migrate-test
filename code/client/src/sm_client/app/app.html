@@ -239,7 +239,7 @@
                         <span class="arrow "></span>
                     </a>
                         <ul class="sub-menu">
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}">
                                 <a ui-sref="app.suppliermaster.supplierquery">
                         <i class="fa fa-search"></i>
                         <span class="title">Supplier Master</span>
@@ -257,15 +257,13 @@
                         <span class="title">Letter Distribution</span>
                     </a>
                             </li>
-                            <!-- BADRI Need secondary Review -->
-                            <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}">
+                            <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmCalcRating3}">
                                 <a ui-sref="app.processmonthlyresults.receivingdelivery">
                         <i class="icon-wrench"></i>
                         <span class="title">Process Monthly Results</span>
                     </a>
                             </li>
-                            <!-- BADRI Need secondary Review -->
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}">
                                 <a ui-sref="app.suppliermanagement.purchasingdetail.querybuild">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">Purchasing Detail</span>
