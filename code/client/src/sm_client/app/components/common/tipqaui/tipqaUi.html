@@ -152,3 +152,24 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'documentbar'" ng-show="vm.element.isVisible">
+	<div class="row form-inline">
+		<div class="col-sm-12" style="height:58px;">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<documentbar id="{{vm.element.id}}" class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></documentbar>
+		</div>
+	</div>
+</div>
+<div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-sm-12" style="height:24px;">
+			<documentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></documentbar>
+		</div>
+	</div>
+</div>

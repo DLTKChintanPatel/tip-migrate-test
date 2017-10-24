@@ -5,7 +5,7 @@ class GridController{
 	constructor($stateParams, $state, $q,$scope){
 		this.name = 'grid';
         this.gridDefaultConfig = null;
-	}
+    }
 
     getGridDefaultConfig(){
         this.gridDefaultConfig = {
@@ -66,18 +66,18 @@ export function initGridStateStoring(pageScope, gridContainer, genericConfigName
     return config;              
 }
 
-export function getToolBarConfig(thisGrid, pageScope, gridContainer,genericConfigName, globalConfigList, lang) {
+export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton) {
     var dataGrid = thisGrid.component; 
     let configList = globalConfigList[gridContainer] = [];
-    thisGrid.toolbarOptions.items.unshift( 
+    var toolbar = [
         {
             location: "after",
             widget: "dxButton",
             options: {
                 hint: lang.SAVE_GRID_CONFIG,
                 icon: "save",
-                onClick: function(e) {
-                    angular.element('#'+gridContainer+'Config').modal('show');
+                onClick: function (e) {
+                    angular.element('#' + gridContainer + 'Config').modal('show');
                 }
             }
         }, {
@@ -86,7 +86,7 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer,genericConfi
             options: {
                 hint: lang.DELETE_GRID_CONFIG,
                 icon: "trash",
-                onClick: function(e) {
+                onClick: function (e) {
                     pageScope.onGridConfigDeleteClick(gridContainer);
                 }
             }
@@ -99,85 +99,123 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer,genericConfi
                 displayExpr: "text",
                 valueExpr: "value",
                 // value: "config1",
-                onInitialized: function(e) {
-                    pageScope.onInitializedGridConfigList(gridContainer, genericConfigName, configList, e.component);                         
+                onInitialized: function (e) {
+                    pageScope.onInitializedGridConfigList(gridContainer, genericConfigName, configList, e.component);
                 },
-                onValueChanged: function(e) {
+                onValueChanged: function (e) {
                     pageScope.onValueChangedGridConfig(gridContainer, dataGrid, e.value);
+                }
+            }
+        }
+    ]
+    if (qyeryButton) {
+        toolbar.push(
+            {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: lang.QUERY_GRID_CONFIG,
+                    icon: "preferences",
+                    onClick: function (e) {
+                        pageScope.$state.go('app.suppliermaster.supplierquery');
+                    }
+                }
+            }
+        );
+        for (var i = 0; i < toolbar.length; i++) {
+            thisGrid.toolbarOptions.items.unshift(toolbar[i]);
+        }
+
+    } else {
+        for (var i = 0; i < toolbar.length; i++) {
+            thisGrid.toolbarOptions.items.unshift(toolbar[i]);
+        }
+
+    }
+}
+
+export function getQueryConfig(thisGrid, pageScope, lang) {
+    thisGrid.toolbarOptions.items.unshift(
+        {
+            location: "after",
+            widget: "dxButton",
+            options: {
+                hint: lang.QUERY_GRID_CONFIG,
+                icon: "preferences",
+                onClick: function (e) {
+                    pageScope.$state.go('app.suppliermaster.supplierquery');
                 }
             }
         }
     );
 }
 
-
-
 export function gridOption(containerName, gridProperty, gridPropertyValue) {
-    getGridInstance(containerName).option(gridProperty, gridPropertyValue);    
+    getGridInstance(containerName).option(gridProperty, gridPropertyValue);
 };
 
 export function gridSaveEditData(containerName) {
     $log.info('gridSaveEditData');
-    return getGridInstance(containerName).saveEditData();    
+    return getGridInstance(containerName).saveEditData();
 };
 
 export function gridGetRow(containerName) {
-    return getGridInstance(containerName).saveEditData();    
+    return getGridInstance(containerName).saveEditData();
 };
 
 export function gridGetSelectedRowsData(containerName) {
     $log.info('gridGetSelectedRowsData');
-    return getGridInstance(containerName).getSelectedRowsData()[0];    
+    return getGridInstance(containerName).getSelectedRowsData()[0];
 };
 
 export function gridGetSelectedRowsDataAll(containerName) {
-    $log.info('gridGetSelectedRowsDataAll :'+getGridInstance(containerName).getSelectedRowsData());
-    return getGridInstance(containerName).getSelectedRowsData();    
+    $log.info('gridGetSelectedRowsDataAll :' + getGridInstance(containerName).getSelectedRowsData());
+    return getGridInstance(containerName).getSelectedRowsData();
 };
 
 export function gridAddRow(containerName) {
     $log.info('gridAddRow');
-    getGridInstance(containerName).addRow();    
+    getGridInstance(containerName).addRow();
 };
 
 export function getGridInstance(containerName) {
     $log.info('getGridInstance');
-    return $('#'+containerName).dxDataGrid('instance');    
+    return $('#' + containerName).dxDataGrid('instance');
 };
 
 export function gridFilter(containerName, filterCriteria) {
     $log.info('gridFilter');
-    getGridInstance(containerName).filter(filterCriteria);    
+    getGridInstance(containerName).filter(filterCriteria);
 };
 
 export function gridClearFilter(containerName) {
     $log.info('gridClearFilter');
-    getGridInstance(containerName).clearFilter();    
+    getGridInstance(containerName).clearFilter();
 };
 
 export function gridSelectRows(containerName, keys, preserve) {
     $log.info('gridSelectRows');
-    getGridInstance(containerName).selectRows(keys, preserve);  
+    getGridInstance(containerName).selectRows(keys, preserve);
 };
 
 export function gridSelectRowsNoPreserve(containerName, keys) {
     $log.info('gridSelectRowsNoPreserve');
-    getGridInstance(containerName).selectRows(keys);  
+    getGridInstance(containerName).selectRows(keys);
 };
 
 export function gridDeselectRows(containerName, property, propertyValue) {
     $log.info('gridDeselectRows');
-    getGridInstance(containerName).deselectRows(property, propertyValue);  
+    getGridInstance(containerName).deselectRows(property, propertyValue);
 };
 
 export function gridGetSelectedRowKeys(containerName) {
     $log.info('gridGetSelectedRowKeys');
-    return getGridInstance(containerName).getSelectedRowKeys();  
+    return getGridInstance(containerName).getSelectedRowKeys();
 };
 
 export function gridByKey(containerName, property) {
     $log.info('gridByKey');
-    return getGridInstance(containerName).byKey(property);  
+    return getGridInstance(containerName).byKey(property);
 };
 
 export function gridEditCell(containerName, property, propertyValue) {
@@ -190,7 +228,7 @@ export function gridSelectAll(containerName) {
 };
 export function gridSelectFirstRow(containerName) {
     $log.info('gridSelectFirstRow');
-    gridSelectRowsByIndexes(containerName, [0]) ;   
+    gridSelectRowsByIndexes(containerName, [0]);
 }
 export function gridSelectRowsByIndexes(containerName, arrayOfIndexes) {
     $log.info('gridSelectRowsByIndexes');
@@ -211,7 +249,7 @@ export function gridRefresh(containerName) {
 };
 
 export function hideGridHeader(containerName) {
-    $('#'+containerName).find(".dx-datagrid-header-panel").hide();
+    $('#' + containerName).find(".dx-datagrid-header-panel").hide();
 }
 
 export function gridDeleteRow(containerName, rowIndex) {
@@ -220,6 +258,48 @@ export function gridDeleteRow(containerName, rowIndex) {
 
 export function gridCloseEditCell(containerName) {
     $log.info('gridSaveEditData');
-    return getGridInstance(containerName).closeEditCell();    
+    return getGridInstance(containerName).closeEditCell();
 };
+
+export function gridDoubleClick(e) {
+    $log.info('gridDoubleClick');
+    var component = e.component;
+    var idx = e.dataIndex;
+    
+    if (!component.clickCount) {
+        component.clickCount = 1;
+        component.clickIdx = idx;
+    } else if ( component.clickIdx == idx ) {
+        component.clickCount = component.clickCount + 1;
+    } else {
+        component.clickCount = 1;
+        component.clickIdx = idx;
+    }
+    
+    if (component.clickCount == 1) {
+        // Capture clicktime on first click
+        component.clickTime = new Date();
+
+        /* Set a timer to clear the click info if no second click occurs within the interval... 
+            should be just longer than your double click interval test */
+        setTimeout(function () { component.clickTime = 0; component.clickCount = 0; }, 350);
+    }
+    else if (component.clickCount == 2)
+    {
+        // Check your click interval.
+        if (((new Date()) - component.clickTime) < 300)
+        {
+            //Double click code
+            $log.info('doubleClick', e);
+            component.clickCount = 0;
+            component.clickTime = 0;
+            return true;
+        }
+
+        // Reset your click info
+        component.clickCount = 0;
+        component.clickTime = 0;
+    }
+    return false;
+}
 export default GridController;

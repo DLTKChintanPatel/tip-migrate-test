@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -14,6 +14,7 @@ class CaListController extends CorrectiveActionController {
         this.caListGridContainer = 'caListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListgridCanEdit = false;
+        this.qyeryButton = true;
         this.gridConfigName = "";
         this.caListConfigGenericName = 'calist';
         this.caTypeListConfigGenericName = 'catypelist';
@@ -92,8 +93,7 @@ class CaListController extends CorrectiveActionController {
             });
         }        
         gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0]);
-        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
     }
 
@@ -119,7 +119,22 @@ class CaListController extends CorrectiveActionController {
             $log.info('onSelectionChanged', e);           
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            if ( gridDoubleClick(e) ) {
+                this.caTypeSelectOKClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.caTypeSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#CaTypeSelect').modal('hide');
+                    break;
+            }
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);

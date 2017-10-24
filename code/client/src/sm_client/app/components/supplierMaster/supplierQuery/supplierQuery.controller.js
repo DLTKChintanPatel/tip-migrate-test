@@ -49,7 +49,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.counter = 1;
         this.bindCounter = 1;
         this.isSmViewOnly = false; 
-        this.tracker = [ 0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+        this.originalTracker = [ 0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -59,9 +59,10 @@ class SupplierQueryController extends SupplierMasterController {
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-
+        this.tracker = angular.copy(this.originalTracker);
         this.activate();
         this.initUISortingOptions();
+        this.isQueryBuilderExpanded = false;
         // this.populateCodes();
         this.bindDataToScreen();        
 
@@ -69,6 +70,72 @@ class SupplierQueryController extends SupplierMasterController {
         //if (this.domain.getQuery()){
             this.loadSupplierList(this.domain.getQuery());
         //} 
+
+        this.getUserSavedQueries();
+    }
+
+    getUserSavedQueries() {
+        this
+            .supplierQueryService
+            .getUserSavedQueries({
+                loginId: this.userData.loginId
+            })
+            .then(this.configureSavedQueryData.bind(this));
+    }
+
+    configureSavedQueryData(data) {
+        let savedQueries = data.savedQueries;
+        let self = this;
+
+        self.savedQueries = [];
+        if (savedQueries && savedQueries.length) {
+
+            for (let i = 0; i < savedQueries.length; i++) {
+                let thizQuery = savedQueries[i];
+                try {
+                    self.savedQueries.push(JSON.parse(thizQuery.queryDetails));
+                } catch (e) {
+                    // do nothing. this catch block is added so that the app doesnt break.
+                }
+            }
+        }
+
+        self.isSavedQueryLoaded = false;
+
+        self.savedQueryCounter = 1;
+        self.savedQueries.forEach(function (query, index) {
+            // generate a queryId for each query, which can be used for the select box
+            query.queryId = self.savedQueryCounter++;
+            
+            // if there is a default query, set that to currentQuery
+            if (index === 0) {
+                self.currentQueryId = query.queryId;
+                self.currentQuery = query;
+                self.isSavedQueryLoaded = true;
+            }
+
+            // if sortOrder for the query is defined, use that. Otherwise define custom sortOrder
+            // this will be used to display the queries in the correct order in the dropdown
+            // if (!query.sortOrder) {
+            //     query.sortOrder = index + 1;
+            // }
+        });
+        
+        if (self.currentQueryId) {
+            self.onChangeOfSavedQueryDropdown();
+        }
+    }
+
+    findSavedQueryById(id) {
+        return this.savedQueries.find(function (query) {
+            return query.queryId === id;
+        });
+    }
+
+    findSavedQueryByName(name) {
+        return this.savedQueries.find(function (query) {
+            return query.queryName === name;
+        });
     }
 
     getListGridConfig(){
@@ -294,7 +361,7 @@ class SupplierQueryController extends SupplierMasterController {
                         this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
-                    this.defaultUiFields();                
+                    this.defaultUiFields();
                 }
             }
             else{
@@ -317,6 +384,15 @@ class SupplierQueryController extends SupplierMasterController {
         });
       
     }  
+
+    triggerDependencyChangesForQuantityViewUiFields() {
+        this.quantityView.forEach(element => {
+            if (element.ngChangeEvent) {
+                element.ngChangeEvent.call(this, element.bindValue, element.id);
+            }
+        });
+    }
+
     activate() {
         super.activate();
         this.loadSMListGrid();
@@ -330,6 +406,70 @@ class SupplierQueryController extends SupplierMasterController {
         }
             
      }
+
+    saveQuery() {
+        // this.currentQueryId = 2;
+        // this.currentQuery = this.findSavedQueryById(2);
+        if(this.validateQueryBuilderRequiredFields()){
+            // let query = this.queryBuilder();
+            // let requestData = {
+            //     "query": query
+            // }
+            // this.supplierQueryService.saveUserQuery(query)
+
+            let thizQueryData = {};
+            
+            thizQueryData.queryName = this.currentQuery ? this.currentQuery.queryName : 'first query';
+            /*if (!this.savedQueries.length) {
+                thizQueryData.isDefault = true;
+            }*/
+            
+            // thizQueryData.sortOrder = this.savedQueries.length + 1;
+            thizQueryData.queryCondition = [];
+            let tempCondition = {};
+            this.quantityView.forEach(function (element, index) {
+                let key = "columnValue";
+                let indexModulo3 = index%3;
+                if (indexModulo3 === 1) {
+                    key = "operationValue";
+                } else if (indexModulo3  === 2) {
+                    key = "criteriaValue";
+                }
+
+                if (element.dataSource && element.dataSource[element.bindValue]) {
+                    tempCondition[key] = element.dataSource[element.bindValue];
+                }
+
+                if (indexModulo3 === 2) {
+                    thizQueryData.queryCondition.push(tempCondition);
+                    tempCondition = {};
+                }
+            });
+            this
+                .supplierQueryService
+                .saveUserSavedQuery({
+                    loginId: this.userData.loginId,
+                    queryName: thizQueryData.queryName,
+                    queryDetails: JSON.stringify(thizQueryData)
+                    // sortOrder: query.sortOrder
+                })
+                .then(data => {
+                    $log.info('Received: ', data);
+                });
+        } else {
+            this.warningMessage = 'TBD - error message to let user know that the query isn\'t valid.' || this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    onChangeOfSavedQueryDropdown() {
+        this.currentQuery = this.findSavedQueryById(this.currentQueryId);
+        this.prepareQuantityViewUiFields();
+        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.triggerDependencyChangesForQuantityViewUiFields();
+    }
 
    getSRCategoryList(){
         let userData = this.dataService.getUser().getUserData();
@@ -614,6 +754,78 @@ class SupplierQueryController extends SupplierMasterController {
         
     }
 
+    prepareQuantityViewUiFields() {
+        let column = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "smSupplierInformationLineItem",
+            dropdownselection: "supplierInformationList",
+            // bindValue: "column" + this.bindCounter,
+            ngChangeEventName: "onColumnChange"
+        },
+        operation = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "smFilterOperationsLineItem",
+            dropdownselection: "filterOperationsList",
+            // bindValue: "operation" + this.bindCounter,
+            ngChangeEventName: "onOperationChange",
+        },
+        criteria = {
+            // id: this.counter++,
+            elementType: "QBinput",
+            displayLabelID: "CRITERIA",
+            isVisible: true,
+            isReadOnly: false,
+            isRequired: false,
+            drawRedBorder: false,
+            dataSourceName: "smRecord",
+            // bindValue: "criteria" + this.bindCounter,
+            ngClickEventName: "deleteRow"
+        };
+
+        this.quantityView = [];
+        this.counter = 1;
+        this.bindCounter = 0;
+        this.tracker = angular.copy(this.originalTracker);
+        var self = this;
+
+        if (this.currentQuery && this.currentQuery.queryCondition) {
+            this.currentQuery.queryCondition.forEach(function (item, index) {
+                self.bindCounter++;
+    
+                self.tracker[self.counter] = 1;
+                let columnField = angular.copy(column);
+                columnField.id = self.counter++;
+                columnField.bindValue = "column" + self.bindCounter;
+                columnField.defaultValue = item.columnValue;
+    
+                self.tracker[self.counter] = 1;
+                let operationField = angular.copy(operation);
+                operationField.id = self.counter++;
+                operationField.bindValue = "operation" + self.bindCounter;
+                operationField.defaultValue = item.operationValue;
+    
+                self.tracker[self.counter] = 1;
+                let criteriaField = angular.copy(criteria);
+                criteriaField.id = self.counter++;
+                criteriaField.bindValue = "criteria" + self.bindCounter;
+                criteriaField.defaultValue = item.criteriaValue;
+    
+                self.quantityView.push.apply(self.quantityView, [ columnField, operationField, criteriaField ]);
+            });
+        }
+        
+    }
+
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
         this.populateCodes();
@@ -664,6 +876,8 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name:'SITE Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.SITE_CODE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name:'Host Id', group: "- Supplier Information -",column: 'G_VENDOR_SITES.HOST_SITE_ID'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name:'Capability Code', group: "- Relation Information -",column: 'SR_P_CODES.STATUS'});
+    
 
     this.smDataLabels.smSupplierName = "Supplier Name";
     this.smDataLabels.smSupplierType = "Supplier Type";
@@ -686,6 +900,7 @@ populateCodes() {
     this.smDataLabels.smBusinessUnit = "Business Unit";
     this.smDataLabels.smSiteCode = "Site Code";
     this.smDataLabels.smHostId = "Host Id";
+    this.smDataLabels.smCapabilityCode = "Capability Code";
 
     this.smFilterOperationsLineItem.filterOperationsTextList = [];
     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col not like 'snip%'"});
@@ -729,7 +944,6 @@ populateCodes() {
 }
 
 onOperationChange(bindValue,id) {
-        
         let menu = this.lookUpUIElementById[id];
        
         if (( menu.dataSource[menu.bindValue] == 3 ) ||
@@ -750,12 +964,12 @@ onOperationChange(bindValue,id) {
 
 
 onColumnChange(bindValue,id) {
-        
-        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18];
+        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19];
         var numeric = [];
         var dates = [];
         var mrpStatus = [7];
         let columnname = this.lookUpUIElementById[id];
+        $log.info("columnname: " + columnname);
 
         if ( columnname.dataSource[columnname.bindValue] == 3 ){
            this.lookUpUIElementById[id+2].elementType = "QBinput";

@@ -239,44 +239,43 @@
                         <span class="arrow "></span>
                     </a>
                         <ul class="sub-menu">
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}">
                                 <a ui-sref="app.suppliermaster.supplierquery">
                         <i class="fa fa-search"></i>
                         <span class="title">Supplier Master</span>
                     </a>
                             </li>
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
                                 <a ui-sref="app.suppliermanagement.bidcalculator">
                         <i class="glyphicon glyphicon-th"></i>
                         <span class="title">Bid Calculator</span>
                     </a>
                             </li>
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}">
                                 <a ui-sref="app.suppliermanagement.letterdistribution">
                         <i class="glyphicon glyphicon-envelope"></i>
                         <span class="title">Letter Distribution</span>
                     </a>
                             </li>
-                            <li class="start nav-item">
+                            <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmCalcRating3}">
                                 <a ui-sref="app.processmonthlyresults.receivingdelivery">
                         <i class="icon-wrench"></i>
                         <span class="title">Process Monthly Results</span>
                     </a>
                             </li>
-
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}">
                                 <a ui-sref="app.suppliermanagement.purchasingdetail.querybuild">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">Purchasing Detail</span>
                         </a>
                             </li>
-                            <li class="nav-item">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}">
                                 <a ui-sref="app.suppliermanagement.supplierrecovery">
                         <i class="glyphicon glyphicon-qrcode"></i>
                         <span class="title">Supplier Recovery</span>
                     </a>
                             </li>
-                            <li class="start nav-item">
+                            <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}">
                                 <a ui-sref="app.suppliermanagement.viewmonthlyresults.vmrquerybuild">
                         <i class="icon-wrench"></i>
                         <span class="title">View Monthly Results</span>

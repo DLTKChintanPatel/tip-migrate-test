@@ -237,6 +237,11 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'subtierType',
+                caption: lang.SM_SUBTIER_TYPE
             }
         ];
         return columns;
@@ -429,6 +434,14 @@ class supplierQueryService {
 
     getSupplierBySiteCode(request){
         return this.dataService.getSupplierBySiteCode(request).then(result => result.data);
+    }
+
+    saveUserSavedQuery(request) {
+        return this.dataService.saveUserSavedQuery(request).then(result => result.data);
+    }
+
+    getUserSavedQueries(params) {
+        return this.dataService.getUserSavedQueries(params).then(result => result.data);
     }
 
       static factory(dataService) {
