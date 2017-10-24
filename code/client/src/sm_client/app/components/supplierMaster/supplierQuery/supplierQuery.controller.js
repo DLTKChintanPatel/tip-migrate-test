@@ -63,7 +63,6 @@ class SupplierQueryController extends SupplierMasterController {
         this.activate();
         this.initUISortingOptions();
         this.isQueryBuilderExpanded = false;
-        this.configureSavedQueryData();
         // this.populateCodes();
         this.bindDataToScreen();        
 
@@ -71,59 +70,48 @@ class SupplierQueryController extends SupplierMasterController {
         //if (this.domain.getQuery()){
             this.loadSupplierList(this.domain.getQuery());
         //} 
+
+        this.getUserSavedQueries();
     }
 
-    configureSavedQueryData() {
-        var self = this;
-        this.isSavedQueryLoaded = true;
-        this.savedQueries = [
-            {
-                queryName: "my first query",
-                queryCondition: [
-                    {
-                        "columnValue": 4,
-                        "operationValue": 2,
-                        "criteriaValue": "some"
-                    },
-                    {
-                        "columnValue": 7,
-                        "operationValue": 21,
-                        "criteriaValue": "some"
-                    },
-                    {
-                        "columnValue": 3,
-                        "operationValue": 1002
-                    }
-                ],
-                isDefault: true,
-                // sortOrder: 2
-            },
-            {
-                queryName: "my second query",
-                queryCondition: [
-                    {
-                        "columnValue": 1,
-                        "operationValue": 1,
-                        "criteriaValue": "none"
-                    },
-                    {
-                        "columnValue": 3,
-                        "operationValue": 1004
-                    }
-                ],
-                isDefault: false,
-                // sortOrder: 1
+    getUserSavedQueries() {
+        this
+            .supplierQueryService
+            .getUserSavedQueries({
+                loginId: this.userData.loginId
+            })
+            .then(this.configureSavedQueryData.bind(this));
+    }
+
+    configureSavedQueryData(data) {
+        let savedQueries = data.savedQueries;
+        let self = this;
+
+        self.savedQueries = [];
+        if (savedQueries && savedQueries.length) {
+
+            for (let i = 0; i < savedQueries.length; i++) {
+                let thizQuery = savedQueries[i];
+                try {
+                    self.savedQueries.push(JSON.parse(thizQuery.queryDetails));
+                } catch (e) {
+                    // do nothing. this catch block is added so that the app doesnt break.
+                }
             }
-        ];
-        this.savedQueryCounter = 1;
-        this.savedQueries.forEach(function (query, index) {
+        }
+
+        self.isSavedQueryLoaded = false;
+
+        self.savedQueryCounter = 1;
+        self.savedQueries.forEach(function (query, index) {
             // generate a queryId for each query, which can be used for the select box
             query.queryId = self.savedQueryCounter++;
             
             // if there is a default query, set that to currentQuery
-            if (query.isDefault) {
+            if (index === 0) {
                 self.currentQueryId = query.queryId;
                 self.currentQuery = query;
+                self.isSavedQueryLoaded = true;
             }
 
             // if sortOrder for the query is defined, use that. Otherwise define custom sortOrder
@@ -132,11 +120,21 @@ class SupplierQueryController extends SupplierMasterController {
             //     query.sortOrder = index + 1;
             // }
         });
+        
+        if (self.currentQueryId) {
+            self.onChangeOfSavedQueryDropdown();
+        }
     }
 
     findSavedQueryById(id) {
         return this.savedQueries.find(function (query) {
             return query.queryId === id;
+        });
+    }
+
+    findSavedQueryByName(name) {
+        return this.savedQueries.find(function (query) {
+            return query.queryName === name;
         });
     }
 
@@ -363,19 +361,11 @@ class SupplierQueryController extends SupplierMasterController {
                         this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
-                    this.defaultUiFields();   
-                    
-                    if(this.isSavedQueryLoaded) {
-                        this.prepareQuantityViewUiFields();
-                    }
+                    this.defaultUiFields();
                 }
             }
             else{
                 this.defaultUiFields();
-
-                if(this.isSavedQueryLoaded) {
-                    this.prepareQuantityViewUiFields();
-                }
                 //$log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
@@ -391,10 +381,6 @@ class SupplierQueryController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
-
-            if(this.isSavedQueryLoaded) {
-                this.triggerDependencyChangesForQuantityViewUiFields();
-            }
         });
       
     }  
@@ -431,15 +417,12 @@ class SupplierQueryController extends SupplierMasterController {
             // }
             // this.supplierQueryService.saveUserQuery(query)
 
-            // this.normalizeExistingSavedQueryData();
-
             let thizQueryData = {};
             
-            if (!this.savedQueries.length) {
+            thizQueryData.queryName = this.currentQuery ? this.currentQuery.queryName : 'first query';
+            /*if (!this.savedQueries.length) {
                 thizQueryData.isDefault = true;
-            } else {
-                thizQueryData.isDefault = false;
-            }
+            }*/
             
             // thizQueryData.sortOrder = this.savedQueries.length + 1;
             thizQueryData.queryCondition = [];
@@ -466,12 +449,11 @@ class SupplierQueryController extends SupplierMasterController {
                 .supplierQueryService
                 .saveUserSavedQuery({
                     loginId: this.userData.loginId,
-                    queryName: query.queryName,
+                    queryName: thizQueryData.queryName,
                     queryDetails: JSON.stringify(thizQueryData)
                     // sortOrder: query.sortOrder
                 })
                 .then(data => {
-                    // debugger;
                     $log.info('Received: ', data);
                 });
         } else {
