@@ -75,6 +75,12 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);
+
+          //  let filter =  dataGrid.getCombinedFilter();
+         //   $log.info('filter', filter);
+         //   filter = ['auditStatus', '<>', 'C'];
+          //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
+
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
@@ -88,6 +94,10 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);                                                    
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0]);
   
+       // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
+
+       // var dataGrid = getGridInstance(this.gridContainer);
+       
     }
 
     loadAuditList() {
