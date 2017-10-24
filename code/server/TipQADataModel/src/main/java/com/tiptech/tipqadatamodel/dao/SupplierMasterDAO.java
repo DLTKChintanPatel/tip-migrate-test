@@ -594,6 +594,29 @@ public class SupplierMasterDAO {
 //            return false;
 //        }
     }
+
+    public List<GUserSettings> getUserSavedQueries(String loginId) {
+        String MODULE = "WEB";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String GENERIC_NAME = "suppliermaster";
+        String SETTING_TYPE = "4";
+        Long VERSION = 2L;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("version", VERSION));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        
+        List l = cr.list();
+//        GUserSettings gUserSettings = (GUserSettings)cr.list();
+        List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
+        
+        return gUserSettings;
+    }
     
     
 }
