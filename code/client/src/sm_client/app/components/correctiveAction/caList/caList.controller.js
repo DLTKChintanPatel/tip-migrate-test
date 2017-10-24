@@ -125,11 +125,16 @@ class CaListController extends CorrectiveActionController {
         }
         gridConfig['onKeyDown'] = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
-            if ( e.jQueryEvent.key === "Enter" ) {
-                e.handled = true;
-                this.caTypeSelectOKClick();
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.caTypeSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#CaTypeSelect').modal('hide');
+                    break;
             }
-            
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);

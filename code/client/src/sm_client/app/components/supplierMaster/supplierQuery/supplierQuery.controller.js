@@ -876,6 +876,8 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name:'SITE Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.SITE_CODE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name:'Host Id', group: "- Supplier Information -",column: 'G_VENDOR_SITES.HOST_SITE_ID'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name:'Capability Code', group: "- Relation Information -",column: 'SR_P_CODES.STATUS'});
+    
 
     this.smDataLabels.smSupplierName = "Supplier Name";
     this.smDataLabels.smSupplierType = "Supplier Type";
@@ -898,6 +900,7 @@ populateCodes() {
     this.smDataLabels.smBusinessUnit = "Business Unit";
     this.smDataLabels.smSiteCode = "Site Code";
     this.smDataLabels.smHostId = "Host Id";
+    this.smDataLabels.smCapabilityCode = "Capability Code";
 
     this.smFilterOperationsLineItem.filterOperationsTextList = [];
     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col not like 'snip%'"});
@@ -961,11 +964,12 @@ onOperationChange(bindValue,id) {
 
 
 onColumnChange(bindValue,id) {
-        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18];
+        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19];
         var numeric = [];
         var dates = [];
         var mrpStatus = [7];
         let columnname = this.lookUpUIElementById[id];
+        $log.info("columnname: " + columnname);
 
         if ( columnname.dataSource[columnname.bindValue] == 3 ){
            this.lookUpUIElementById[id+2].elementType = "QBinput";

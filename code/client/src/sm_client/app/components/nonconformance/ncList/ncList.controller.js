@@ -130,9 +130,15 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onKeyDown'] = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
-            if ( e.jQueryEvent.key === "Enter" ) {
-                e.handled = true;
-                this.ncTypeSelectOkClick();
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.ncTypeSelectOkClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#NcTypeSelect').modal('hide');
+                    break;
             }
         }
         return gridConfig;
