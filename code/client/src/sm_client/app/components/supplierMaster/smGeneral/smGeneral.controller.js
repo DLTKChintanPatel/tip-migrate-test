@@ -27,6 +27,7 @@ class SmGeneralController extends SupplierMasterController {
         this.subtierTypeTransform();
         this.onSupplierTypeChange(null,null);
         this.onSrCategoryChange(null,null);
+        this.loadGVendor();
     }
     
     populateCodes() {
@@ -167,8 +168,7 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "supplier",
-                ngBlurEventName: "lookUpPart",
+                bindValue: "supplier"
             },
             {
                 id: "parentSupplierID",
@@ -190,9 +190,8 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "poYearToDate",
-                ngBlurEventName: "lookUpPart",
-            },
+                bindValue: "poYearToDate"
+           },
             {
                 id: "supplierName",
                 elementType: "input",
@@ -202,8 +201,7 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "supplierName",
-                ngBlurEventName: "lookUpPart",
+                bindValue: "supplierName"
             },
             {
                 id: "subtierType",
@@ -273,7 +271,7 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smLineItem",
-                bindValue: "supplierType",
+                bindValue: "vtype",
                 dropdownselection: "smSupplierType",
                 ngChangeEventName: "onSupplierTypeChange"
             },
@@ -321,10 +319,10 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smLineItem",
-                bindValue: "lastReceipt",
+                bindValue: "VLastRec",
             },
             {
-                id: "dateSupplierLastLoggedIn",
+                id: "dateLastLogin",
                 elementType: "date",
                 displayLabelID: "SM_DATE_SUPPLIER_LAST_LOGGED_IN",
                 isVisible: true,
@@ -332,7 +330,7 @@ class SmGeneralController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smLineItem",
-                bindValue: "dateSupplierLastLoggedIn",
+                bindValue: "dateLastLogin",
             },
             {
                 id: "comments",
@@ -392,7 +390,9 @@ class SmGeneralController extends SupplierMasterController {
         
             if ( this.smRecord.isCommentsRevised == 'T')
                 this.smRecord.comments = this.smLineItem.comments;
-            
+        
+            this.generalTransform();
+                    
     
             this.smGeneralService.saveSmGeneral(this.smRecord)
                 .then(data => {
@@ -407,11 +407,14 @@ class SmGeneralController extends SupplierMasterController {
                         angular.element('#warningMess').modal('show');
                     } else {
                        // this.smRecord = this.smGeneralData.smResults = angular.copy(data.smRecord);
+
+                        this.loadGVendor();
                         this.formatDate();
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         // this.domain.setSMList(this.caListGridData);
                     }
+
                 });
         }else{
             this.drawRedBorders();
@@ -467,8 +470,8 @@ class SmGeneralController extends SupplierMasterController {
     formatDate(){
         this.smLineItem.supplierType = this.smRecord.supplierType;
         this.smLineItem.srCategory = this.smRecord.srCategory;
-        this.smLineItem.dateSupplierLastLoggedIn = this.smRecord.dateSupplierLastLoggedIn? this.frmtDateToDate(this.smRecord.dateSupplierLastLoggedIn) : null;
-        this.smLineItem.lastReceipt = this.smRecord.lastReceipt ? this.frmtDateToDate(this.smRecord.lastReceipt) : null;
+        this.smLineItem.dateLastLogin = this.smRecord.dateLastLogin? this.dateToFrmtDate(this.smRecord.dateLastLogin) : null;
+        this.smLineItem.lastReceipt = this.smRecord.lastReceipt ? this.dateToFrmtDate(this.smRecord.lastReceipt) : null;
         if ( this.smLineItem.subtierType == 'Primary') {
             this.smRecord.subtierType = 'P';
         } else if ( this.smLineItem.subtierType == 'Both') {
@@ -481,7 +484,23 @@ class SmGeneralController extends SupplierMasterController {
     
         
     }   
-
+    
+    dateToFrmtDate(dateObj) {
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
+        }
+    }
+    
+            
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
+    }
+    
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
@@ -620,7 +639,7 @@ getSupplierSubtiers(){
 
     
     onSupplierTypeChange(bindValue,id) {
-        this.smLineItem.supplierType = this.smRecord.supplierType;        
+        this.smRecord.vtype = this.smLineItem.vtype;        
     }
         
     onSrCategoryChange(bindValue,id) {
@@ -628,10 +647,6 @@ getSupplierSubtiers(){
     }
         
     onSubtierTypeChange(bindValue,id) {
-
-        let columnname = this.lookUpUIElementById[id];
-        
-        let value = columnname.dataSource[columnname.bindValue];
             
         if (this.smLineItem.subtierType == 'Primary'){
             this.smRecord.subtierType = 'P';        
@@ -642,7 +657,7 @@ getSupplierSubtiers(){
         } else {
             this.smRecord.subtierType = '';                    
         }
-}
+    }
 
     updateViews(){
         $log.info('updateViews');
@@ -712,19 +727,65 @@ getSupplierSubtiers(){
     }
 
     
-    subtierTypeTransform() {
+    subtierTypeTransform(subtierType) {
         
-        if (this.smRecord.subtierType == 'P'){
+        if (subtierType == 'P'){
             this.smLineItem.subtierType = 'Primary';        
-        } else if (this.smRecord.subtierType == 'S') {
+        } else if (subtierType == 'S') {
             this.smLineItem.subtierType = 'Sub-tier';          
-        } else if (this.smRecord.subtierType == 'B') {
+        } else if (subtierType == 'B') {
             this.smLineItem.subtierType = 'Both';        
         } else {
             this.smLineItem.subtierType = '';                    
         }
       
     }
+
+    generalTransform(){
+        this.smRecord.vnumber = this.smRecord.supplier;
+        this.smRecord.vname = this.smRecord.supplierName;
+        this.smRecord.vstatus = this.smRecord.mrp_Status;
+        this.smRecord.mrp_Status = this.smRecord.mrp_Status;
+        this.smRecord.parentVNumber = this.smRecord.parentSupplierID;
+        this.smRecord.vlastRec = this.smLineItem.lastReceipt;
+        this.smRecord.poYrToDateAmt = this.smRecord.poYearToDate;
+        this.smRecord.prevsYrPoTotalAmt = this.smRecord.previousYearPOTotal;
+        //this.smrecord.SrCategory = ;
+        //this.smrecord.subtierType = ;
+        //this.smrecord.appliesToFRACAS = ;
+        this.smRecord.toolMfgOnly = this.smRecord.supplierLimitedToToolManufacturing;
+        //this.smLineItem.vtype = this.smRecord.vtype;
+        //this.smrecord.businessUnit = ;
+        this.smRecord.dateLastLogin = this.smLineItem.dateLastLogin;
+        //this.smrecord.paymentYearToDate = ;
+    
+
+    }
+
+   
+
+    loadGVendor(){
+        let gVendorRequestDto = {
+            vnumber: this.domain.currentSupplierNumber,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getGVendor(gVendorRequestDto)
+                .then(data => {
+                    this.smRecord.supplier = data.data.vnumber;
+                    this.smRecord.supplierName = data.data.vname;
+                    this.smRecord.mrp_Status = data.data.vstatus;
+                    this.smRecord.parentSupplierID = data.data.parentVNumber;
+                    this.smLineItem.lastReceipt = data.data.vLastRec;
+                    this.smRecord.poYearToDate = data.data.poYrToDateAmt;
+                    this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
+                    this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
+                    this.smLineItem.vtype = data.data.vtype;
+                    this.smLineItem.dateLastLogin = data.data.dateLastLogin;
+                    this.subtierTypeTransform(data.data.subtierType);
+                    this.smLineItem.dateLastLogin = this.smRecord.dateLastLogin? this.frmtDateToDate(this.smRecord.dateLastLogin) : null;
+                    this.smLineItem.lastReceipt = this.smRecord.lastReceipt ? this.frmtDateToDate(this.smRecord.lastReceipt) : null;         
+            });
+      }
         
     onNotificationRatingChange(bindValue,id) {
 

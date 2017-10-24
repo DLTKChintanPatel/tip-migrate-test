@@ -1755,6 +1755,10 @@ class DataService {
         return this.doPut('/sm/getZNextId', params);
     }
     
+    getGVendor(params){
+        return this.doPut('/sm/getGVendor', params);
+    }
+    
     addGDmVendorRel(params){
         return this.doPut('/sm/addGDmVendorRel', params);
     }

@@ -2811,7 +2811,9 @@ attachmentbar .noMargin {
     .query-builder-action-controls a.link-with-no-after-text:hover {
       text-decoration: none !important; }
     .query-builder-action-controls a.link-with-no-after-text icon {
-      color: grey; }
+      color: grey;
+      font-size: 20px; }
   .query-builder-action-controls select.current-query {
     width: 300px;
-    display: inline-block; }
+    display: inline-block;
+    margin-left: 4px; }
