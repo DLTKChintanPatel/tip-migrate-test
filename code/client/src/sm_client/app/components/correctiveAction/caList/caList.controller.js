@@ -14,6 +14,7 @@ class CaListController extends CorrectiveActionController {
         this.caListGridContainer = 'caListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListgridCanEdit = false;
+        this.qyeryButton = true;
         this.gridConfigName = "";
         this.caListConfigGenericName = 'calist';
         this.caTypeListConfigGenericName = 'catypelist';
@@ -92,8 +93,7 @@ class CaListController extends CorrectiveActionController {
             });
         }        
         gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0]);
-        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
     }
 
