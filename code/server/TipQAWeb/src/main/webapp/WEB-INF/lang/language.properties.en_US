@@ -13,6 +13,7 @@ SAVE_GRID_CONFIG_AS = Save grid config as
 PUBLIC = Public
 SECURITY_GROUPS = Security Groups
 SAVE_GRID_CONFIG = Save Grid Config
+QUERY_GRID_CONFIG = Query Grid Config
 DELETE_GRID_CONFIG = Delete Grid Config
 CONFIG_OVERRIDE_WARN = Do you want to override?
 CAN_NOT_CHANGE_WARN = You can not modify this public grid configuration.
