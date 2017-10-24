@@ -221,7 +221,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caCommodity",
-            }
+            },
+            {
+                id: "caSupplier",
+                elementType: "dropdown",
+                displayLabelID: "SUPPLIER",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caSupplier",
+                dropdownselection: "supplierList"
+            },   
         ];
         this.quantityView = [
             {
@@ -394,6 +404,7 @@ class CaIdentificationController extends CorrectiveActionController {
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
         this.caRecord = this.caIdentificationData.caResults? this.caIdentificationData.caResults : this.caRecord;
+        this.populateCodes();
         if(!this.caIdentificationData.caResults){
             this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
         } 
@@ -402,6 +413,15 @@ class CaIdentificationController extends CorrectiveActionController {
 
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
+    }
+
+    populateCodes(){
+        this.caRecord.supplierList = [];
+        if(this.userData.suppliers){
+            for(var i=0; i < this.userData.suppliers.length; i++){
+                this.caRecord.supplierList.push(this.userData.suppliers[i]);
+            }
+        }
     }
 
     updateReleaseNum() {
@@ -418,7 +438,7 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         console.log('ngblur');
         let params = {
-            supplierNum: this.userData.restrictSupplier,
+            supplierNum: this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier,
             businessUnit: this.userData.businessUnit,
             poNumber: this.caRecord.caPo,
             poLine: this.caRecord.caLn,
@@ -452,6 +472,7 @@ class CaIdentificationController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.formatDate();
+        this.populateCodes();
         this.caRecordOrig = angular.copy(this.caRecord);
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }

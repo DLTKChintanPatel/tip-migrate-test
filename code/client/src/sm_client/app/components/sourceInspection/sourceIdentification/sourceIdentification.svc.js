@@ -10,7 +10,7 @@ class sourceIdentificationService {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "risn": params.risn,
-            "supplier": userData.restrictSupplier,
+            "supplier": params.supplier,
             "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
             "whoModified":userData.loginId,
