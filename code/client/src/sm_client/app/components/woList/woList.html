@@ -69,15 +69,31 @@
 <div class="row">
         
         <div class="col-md-6">
-                <div class="widget widget-chart white-bg padding-0 orange-border-top">        
+                <div class="widget widget-chart white-bg padding-0 red-border-top">        
                         <div id="bar" dx-chart="{{vm.barChartOptions}}"></div>        
                 </div>
             </div>
 
             <div class="col-md-6">
-                    <div class="widget widget-chart white-bg padding-0 orange-border-top">        
+                    <div class="widget widget-chart white-bg padding-0 red-border-top">        
                             <div id="pie" dx-pie-chart="{{vm.chartOptions}}"></div>        
                     </div>
                 </div>
+    
+</div>
+<div class="row">
+        
+        <div class="col-md-6">
+                <div class="widget widget-chart white-bg padding-0 red-border-top">        
+                        <div id="zoomedChart" dx-chart="{{vm.zoomChartOptions}}"></div>
+                        <div dx-range-selector="{{vm.rangeOptions}}"></div>        
+                </div>
+            </div>
+
+        <div class="col-md-6">
+                <div class="widget widget-chart white-bg padding-0 red-border-top">        
+                        <div id="bubbleChart" dx-chart="{{vm.bubbleChartOptions}}"></div>                          
+                </div>
+        </div>
     
 </div>
