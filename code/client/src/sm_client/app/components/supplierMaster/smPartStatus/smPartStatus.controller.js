@@ -46,6 +46,7 @@ class SmPartStatusController extends SupplierMasterController {
             self.loadSMPartStatusGrid();
 
         });
+        this.applyMenuItemAccess();
     }
 
     getListGridConfig() {
@@ -282,9 +283,6 @@ class SmPartStatusController extends SupplierMasterController {
                 } else {
                     this.smPartStatusGridData = data.data.partStatusResponseDTO;
                     this.smDomainData.smLine = this.smPartStatusGridData;
-                    if (this.isSmViewOnly) {
-                        this.setScreenViewOnly();
-                    }
                 }
             });
 
@@ -412,6 +410,20 @@ class SmPartStatusController extends SupplierMasterController {
         } else {
             return null;
         }
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmPartStatusViewOnly = true;
+        this.gridCanEdit = false;
     }
 
     processMassUpdate() {

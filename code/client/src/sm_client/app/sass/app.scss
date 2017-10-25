@@ -2995,6 +2995,49 @@ attachmentbar .noMargin {
   width: 275px;
 }
 
+/** Custom Icon CSS*/
+
+.tip-custom-icon {
+  position: relative;
+  top: 1px;
+  display: inline-block;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  float: left;
+  display: block; /* This is required */
+}
+
+.tip-custom-icon.corrective-action {
+  background: url('../images/icon_corrective_action.png');
+  background-size: cover;
+}
+
+.tip-custom-icon.supplier-master {
+  background: url('../images/icon_supplier_master.png');
+  background-size: cover;
+}
+
+.tip-custom-icon.normal {
+  width: 32px;
+  height: 32px;
+}
+
+.tip-custom-icon.small {
+  width: 20px;
+  height: 16px;
+}
+
+.tip-custom-icon.medium {
+  width: 64px;
+  height: 64px;
+}
+
+.tip-custom-icon.large {
+  width: 128px;
+  height: 128px;
+}
+
 //-------------Supplier Management - Query Builder--------------
 .query-builder-action-controls {
   margin-left: 100px;

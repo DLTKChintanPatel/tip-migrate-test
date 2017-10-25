@@ -2,19 +2,19 @@
     <div id="SMListParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-disabled="vm.isSmProcessViewOnly">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-disabled="vm.isSmProcessViewOnly">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-disabled="vm.isSmProcessViewOnly">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-disabled="vm.isSmProcessViewOnly">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.consolidatedSecurityGroup.itarAllowFindProcessForm == 'F'" ng-click="vm.openProcessCodeSelectGrid()">
+                <button class="btn btn-default" ng-disabled="vm.consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || vm.isSmProcessViewOnly" ng-click="vm.openProcessCodeSelectGrid()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
             </div>
@@ -40,8 +40,8 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentsText"></textarea>
-                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>                    
+                    <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentsText" ng-disabled="vm.isSmProcessViewOnly"></textarea>
+                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmProcessViewOnly"></attachmentbar>                    
                 </div>
             </div>
         </div>
