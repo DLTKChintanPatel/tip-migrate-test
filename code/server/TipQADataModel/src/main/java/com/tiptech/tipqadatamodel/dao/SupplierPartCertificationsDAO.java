@@ -67,7 +67,8 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
                     "  PNC.PN_CERT_REV_CODE,\n" +
                     "  PNC.SKIP_LOT_APPROVED,\n" +
                     "  PNC.MFG_PART_NUMBER,\n" +
-                    "  PNC.HOST_ORGANIZATION\n" +
+                    "  PNC.HOST_ORGANIZATION,\n" +
+                    "  PNC.SR_PN_CERT_PK\n" +
                     "FROM SR_PN_CERT PNC\n" +
                     "LEFT JOIN G_ITEM_MASTER IM\n" +
                     "ON IM.PART_NUMBER = PNC.PART_NUMBER\n" +
@@ -105,6 +106,7 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
             pnCert.setSkipLotApproved((String)qyeryResp[11]);
             pnCert.setMfgPartNumber((String)qyeryResp[12]);
             pnCert.setHostOrganization((String)qyeryResp[13]);
+            pnCert.setSrPnCertPk(((BigDecimal)qyeryResp[14]).longValue());
             partCertification.add(pnCert);
         }
         
@@ -174,7 +176,9 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        if(hostOrganization != null){
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
         GHostVendorPncert result = (GHostVendorPncert) cr.uniqueResult();
         return result;
     }

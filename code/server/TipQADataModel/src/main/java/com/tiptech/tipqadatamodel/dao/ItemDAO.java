@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -255,6 +256,23 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+    
+    public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(masterBusinessUnit);
+
+        Criteria cr = session.createCriteria(GAltItem.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        List<GAltItem> gAtlItem = cr.list();
+        return gAtlItem;
     }
 
     public BigDecimal getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {

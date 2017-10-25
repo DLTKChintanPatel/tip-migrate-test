@@ -67,6 +67,7 @@ import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.PartValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
@@ -82,10 +83,13 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import static com.tiptech.tipqaweb.controller.AttachmentController.logger;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
+import com.tiptech.tipqaservices.service.ValidationService;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -121,6 +125,9 @@ public class SupplierMasterController {
     
     @Autowired
     private AttachmentsService attachmentsService;
+    
+    @Autowired
+    private ValidationService validationService;
     
     public SupplierMasterController(){
     }
@@ -794,6 +801,19 @@ public class SupplierMasterController {
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return result;
+    }
+    
+    @RequestMapping(value = "/sm/validatePart", method = RequestMethod.PUT)
+    public @ResponseBody ResultAndMessage validatePartAndMfgPart(@RequestBody PartValidateRequestDTO req){
+        ResultAndMessage response = null;
+        try {
+            response = validationService.validatePartAndMfgPart(req.getPartNumber(), req.getMfgPartNumber(), req.getBusinessUnit());
+        } catch (Exception e) {
+            response = new ResultAndMessage();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
     
 }

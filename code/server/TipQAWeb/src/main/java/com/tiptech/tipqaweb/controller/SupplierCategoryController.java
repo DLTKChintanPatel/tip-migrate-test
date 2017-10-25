@@ -6,6 +6,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -60,7 +61,21 @@ public class SupplierCategoryController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
-    }    
+    }
+
+    @RequestMapping(value = "/configuration/suppliercategory/byName", method = RequestMethod.PUT)
+    public SrCategoryResponseDTO getSupplierCategory(@RequestBody SrCategoryRequestDTO request){
+        SrCategoryResponseDTO response;
+        try {
+            response = supplierCategoryService.getCategoryByName(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrCategoryResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/configuration/suppliercategory/getduplicatecategory", method = RequestMethod.PUT)
     public DuplicateSrCategoryResponseDTO checkForDuplicateSrCategory(@RequestBody SrCategoryRequestDTO request){

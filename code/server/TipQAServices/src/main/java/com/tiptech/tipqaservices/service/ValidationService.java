@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
@@ -844,6 +846,27 @@ public class ValidationService {
             }
         }
 
+        return resultPair;
+    }
+    
+    public ResultAndMessage validatePartAndMfgPart(String aPartNumber, String mfgPartNumber, String aBusinessUnit) {
+        ResultAndMessage resultPair = new ResultAndMessage();  
+
+        //Validate part number
+        GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+        resultPair.isSuccessful = (!StringHelper.isNullorEmpty(aPartNumber) && aPartNumber.equals(aPartRecord.getPartNumber()));
+        if (!resultPair.isSuccessful) {
+            resultPair.message = "PART_NOT_FOUND_IN_DATABASE";
+        }
+        
+        //Validate MFG part number
+        if(resultPair.isSuccessful && !StringHelper.isNullorEmpty(mfgPartNumber)){
+            List<GAltItem> aMfgPartRecord = itemDAO.getAtlItem(aPartNumber, mfgPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = !aMfgPartRecord.isEmpty();
+            if (!resultPair.isSuccessful) {
+                resultPair.message = "MFG_PART_NOT_FOUND_IN_DATABASE";
+            }
+        }
         return resultPair;
     }
 

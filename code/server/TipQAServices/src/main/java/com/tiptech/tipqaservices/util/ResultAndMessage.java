@@ -18,4 +18,20 @@ public class ResultAndMessage {
         isSuccessful = true;
         message = "";
     }
+
+    public boolean isIsSuccessful() {
+        return isSuccessful;
+    }
+
+    public void setIsSuccessful(boolean isSuccessful) {
+        this.isSuccessful = isSuccessful;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
 }

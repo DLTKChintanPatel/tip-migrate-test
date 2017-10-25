@@ -15,6 +15,7 @@ import java.util.Date;
 
 public class SupplierPartCertificationDTO {
     
+    private long srPnCertPk;
     private String supplierNumber;
     private String partNumber;
     private String partDescription;
@@ -38,6 +39,14 @@ public class SupplierPartCertificationDTO {
     //For performance purpose only
     private boolean isExistInDb;
     private int listIndex;
+
+    public long getSrPnCertPk() {
+        return srPnCertPk;
+    }
+
+    public void setSrPnCertPk(long srPnCertPk) {
+        this.srPnCertPk = srPnCertPk;
+    }
 
     public String getSupplierNumber() {
         return supplierNumber;
