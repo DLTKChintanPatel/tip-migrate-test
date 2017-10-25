@@ -71,7 +71,12 @@ class SupplierRecoveryController extends SupplierManagementController{
                 for (var i=0; i < data.length; i++) {
                     this.availableDocTypes.push(data[i]);
                 }
-            })
+            });
+            //
+            if ( !this.userCanEdit ) {
+                this.createDefaultDataLoad();
+            }
+            
         }
     }
 
@@ -162,6 +167,15 @@ class SupplierRecoveryController extends SupplierManagementController{
         if(smRecord && smRecord.supplier){
             params.supplierList = [smRecord.supplier];   
             this.loadData(params);            
+        }
+    }
+
+    createDefaultDataLoad() {
+        let userData = this.dataService.getUser().getUserData();
+        if ( userData.suppliers ) {
+            let params = this.getParamBase();
+            params.supplierList =  userData.suppliers;
+            this.loadData(params);
         }
     }
 

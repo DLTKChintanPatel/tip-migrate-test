@@ -64,7 +64,7 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
                 this.supplierGridViewService.resultsFilters.supplierHeader = e.selectedRowsData[0].supplier; 
                 this.supplierGridViewService.resultsFilters.supplierNameHeader = e.selectedRowsData[0].supplierName;  
               //  this.supplierGridViewService.resultsFilters.businessUnitHeader = e.selectedRowsData[0].businessUnit;  
-                this.supplierGridViewService.getSelectedSupplierMonthlyResutls(e.selectedRowsData[0].supplier);
+                this.supplierGridViewService.getSelectedSupplierMonthlyResults(e.selectedRowsData[0].supplier);
                 angular.element('#tabBySupplier').trigger('click');
                 
             }
@@ -74,7 +74,7 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
 
 
     getQueryData(){
-        this.supplierGridViewService.getMontnlyResultsData(); 
+        this.supplierGridViewService.getMonthlyResultsData(); 
     }
 
     clearFields(){

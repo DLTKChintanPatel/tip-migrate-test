@@ -55,7 +55,7 @@ class ByPartNumberController extends ViewMonthlyResultsController{
     }
 
     getQueryData(){
-        this.byPartNumberService.getMontnlyResultsData(); 
+        this.byPartNumberService.getMonthlyResultsData(); 
     }
 
     clearFields(){
