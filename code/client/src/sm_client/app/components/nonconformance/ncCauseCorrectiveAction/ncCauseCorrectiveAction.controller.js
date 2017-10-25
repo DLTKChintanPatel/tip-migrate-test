@@ -357,6 +357,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         // this.formatDate();
         this.populateCodes();
+        this.updateCauseCodeDescription();
+        this.updateCorrectCodeDescription();
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();
