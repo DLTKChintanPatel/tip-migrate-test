@@ -86,7 +86,11 @@ class PoLineController extends PurchasingDetailController{
         this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
         this.assignUILayoutDataSources(this.clauseNotes);
  
-        this.poLineService.activeNew = true;
+        if ( this.poLineService.userCanEdit ) {
+            this.poLineService.activeNew = true;
+        } else {
+            this.poLineService.activeNew = false;
+        }
         this.poLineService.activeDelete = false;
         this.poLineService.activeSave = false;
         this.poLineService.activeCancel = false;

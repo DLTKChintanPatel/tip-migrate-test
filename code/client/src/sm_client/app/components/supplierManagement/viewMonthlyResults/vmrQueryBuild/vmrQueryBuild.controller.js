@@ -4,7 +4,8 @@ import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
 
 class VmrQueryBuildController extends ViewMonthlyResultsController{
-    constructor(vmrQueryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+
+    constructor(vmrQueryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
         super(vmrQueryBuildService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
@@ -13,8 +14,8 @@ class VmrQueryBuildController extends ViewMonthlyResultsController{
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });          
-                          
+        });      
+                            
     }
 
     getQueryData(){
