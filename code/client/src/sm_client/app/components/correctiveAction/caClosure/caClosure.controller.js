@@ -96,7 +96,8 @@ class CaClosureController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "scope",
                 bindValue: "letterHighest",
-                width: "col-xs-6 col-sm-3 col-md-2"
+                width: "col-xs-6 col-sm-3 col-md-2",
+                cssClass: "uppercase"
             },
             {
                 id: "closureComment",

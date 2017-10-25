@@ -145,6 +145,7 @@ class ncDispositionController extends NonconformanceController {
         for(let i =0;i<this.NCDrawerView.length;i++){
             this.NCDrawerView[i].isReadOnly = true;
         }
+        this.lookUpUIElementById['lineQty'].isReadOnly = true
         this.standardView[0].isReadOnly = true;
         // this.dispositionAttachSettings.isViewOnly = true;
         // this.dispositionAttachSettings.isViewOnly = true;
@@ -310,6 +311,7 @@ class ncDispositionController extends NonconformanceController {
                 isReadOnly: false,
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
+                cssClass: 'uppercase',
                 bindValue: "referenceDesignator",
             },    
             {
@@ -419,10 +421,15 @@ class ncDispositionController extends NonconformanceController {
     enableDisableFields(){
         this.isNcNonTraceable = false
         this.lookUpUIElementById["lineQty"].isReadOnly = true
-        if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
-            this.lookUpUIElementById["lineQty"].isReadOnly = false
-            this.isNcNonTraceable = true;
+        if(this.ncRecord){
+            if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
+                this.lookUpUIElementById["lineQty"].isReadOnly = false
+            }
+            if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
+                this.isNcNonTraceable = true;
+            }
         }
+
         this.isProcessVisible = true;
         if(this.ncData.ncPwadminObject.allowProcDis == 'F' && this.ncRecord.ncStatus == 'WD'){
             this.isProcessVisible = false;
@@ -442,7 +449,7 @@ class ncDispositionController extends NonconformanceController {
         // if(ncType.mustEnterNonconformDesc == "P"){
         //     this.lookUpUIElementById["ncDesc"].isRequired = true;
         // }
-        
+        this.lookUpUIElementById["dispDescription"].isRequired = true
         this.lookUpUIElementById["causeCode"].isRequired = false;
         if(this.ncType.fillCcWd == 'T'){
             this.lookUpUIElementById["causeCode"].isRequired = true;
@@ -778,6 +785,27 @@ class ncDispositionController extends NonconformanceController {
         return {};
     }
 
+    getCauseCodeForInsertingLine(letter){
+        let causeCode =null;
+        if(this.ncData.nclinesCaCo){
+            for(let i = 0; i<this.ncData.nclinesCaCo.length;i++){
+                if(this.ncData.nclinesCaCo[i].ncLetter == letter){
+                    causeCode = this.ncData.nclinesCaCo[i].caCode
+                    break;
+                }
+            }
+        }
+        if(causeCode == null && causeCode == ""){
+            for(let i = 0; i<this.ncData.nclines.length;i++){
+                if(this.ncData.nclines[i].ncLetter == letter){
+                    causeCode = this.ncData.nclines[i].causeCode
+                    break;
+                }
+            }
+        }
+        
+        return causeCode;
+    }
 
 
     getNextLineNumber(letter){
@@ -899,16 +927,17 @@ class ncDispositionController extends NonconformanceController {
             // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
             let lineNum = this.getNextLineNumber(this.selectedLetter);
             let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
+            let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
             this.ncLineItem =
                 {
                     "attachmentGrp":0,
                     "attachmentGrpInvestigation":0,
                     "businessUnit":this.userData.businessUnit,
-                    "causeCode":null,
+                    "causeCode":causeCode,
                     "childDocNcsn":0,
                     "costOfQuality":0,
                     "detailTaskPlanReq":this.ncType.activateTaskPlanningDis,
-                    "disposition":null,
+                    "disposition":this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                     "dispMtsn":0,
                     "dispPn":this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
                     "dispPnSn":this.getNcLineForInsertingLine(this.selectedLetter).dispPnSn,
@@ -1051,6 +1080,8 @@ class ncDispositionController extends NonconformanceController {
         this.enableDisableTaskPlanButton();
         // this.formatDate();
         this.populateCodes();
+        this.updateDispCodeDescription();
+        this.updateCauseCodeDescription();
         this.dispositionAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.loadMemoTextForLetter();
         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
@@ -1190,9 +1221,9 @@ class ncDispositionController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
             }
-            if(this.isFromNcUIConfig != true){
+            
                 this.enableDisableFields();
-            }
+            
             // this.updateViews();
             this.drawAsterisks();
         });
@@ -1434,7 +1465,10 @@ class ncDispositionController extends NonconformanceController {
                     }
                 });
         }
-        this.updateViews();
+        else{
+            this.updateViews();
+        }
+
     }
 
     insertNcSerialDisp(moveData){

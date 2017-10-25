@@ -36,7 +36,6 @@ class ncClosureController extends NonconformanceController {
 
     activate() {
         super.activate();
-        // this.generateLetterList();
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadNCClosureData();
@@ -144,48 +143,6 @@ class ncClosureController extends NonconformanceController {
             }
         }
     }
-
-    // generateLetterList(){
-    //     this.letterList = [];
-    //     let i=0;
-    //     let letter;
-    //     let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
-    //     do{
-    //         letter = this.getLetterFromNumber(i);
-    //         this.letterList.push(letter);
-    //         i++;
-    //     }while(letter != highestLetter)
-    // }
-
-    // makeScreenReadOnly(){
-    //     for(let i=0;i<this.generalView.length;i++){
-    //         this.generalView[i].isReadOnly = true;
-    //     }
-    //     for(let i =0;i<this.NCDrawerView.length;i++){
-    //         this.NCDrawerView[i].isReadOnly = true;
-    //     }
-    //     this.standardView[0].isReadOnly = true;
-    //     // this.dispositionAttachSettings.isViewOnly = true;
-    // }
-
-    // makeScreenEditable(){
-    //     if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials == 'T'){
-    //         this.lookUpUIElementById['lineQty'].isReadOnly = true
-    //     }
-    //     else{
-    //         this.lookUpUIElementById['lineQty'].isReadOnly = false
-    //     }
-    //     this.lookUpUIElementById['costOfQuality'].isReadOnly = false; 
-    //     this.lookUpUIElementById['disposition'].isReadOnly = false;
-    //     this.lookUpUIElementById['causeCode'].isReadOnly = false;
-    //     this.lookUpUIElementById['dispPn'].isReadOnly = false;
-    //     this.lookUpUIElementById['dispPnSn'].isReadOnly = false;
-    //     this.lookUpUIElementById['referenceDesignator'].isReadOnly = false;
-    //     this.lookUpUIElementById['closureDescription'].isReadOnly = false;
-    //     if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T'){
-    //         this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
-    //     }
-    // }
 
     assingViewDataSources(generalView, standardView, NCDrawerView) {
         this.assignUILayoutDataSources(generalView);
@@ -306,22 +263,6 @@ class ncClosureController extends NonconformanceController {
         // this.formatDate();
         this.loadUILayout();
     }
-
-    // populateCodes() {
-    //     this.ncLineItem.ncCauseCodes = [];
-    //     if(this.ncData.ncCauseCodes){
-    //         for(var i=0; i < this.ncData.ncCauseCodes.length; i++){
-    //             this.ncLineItem.ncCauseCodes.push(this.ncData.ncCauseCodes[i].causeCode);
-    //         }
-    //     }
-
-    //     this.ncLineItem.dispositions = [];
-    //     if(this.ncData.ncPreDispCodes){
-    //         for(var i=0; i < this.ncData.ncPreDispCodes.length; i++){
-    //             this.ncLineItem.dispositions.push(this.ncData.ncPreDispCodes[i].disCode);
-    //         }
-    //     }
-    // }
 
     enableDisableFields() {
         this.isNcNonTraceable = false
@@ -509,65 +450,6 @@ class ncClosureController extends NonconformanceController {
         }
     }
 
-    // getLineQtyForInsertingLine(letter){
-    //     let lineQtyTemp = 0
-    //     let nclineQty = 0;
-    //     for(let i = 0; i< this.ncData.nclinesD.length;i++){
-    //         if(this.ncData.nclinesD[i].ncLetter == letter){
-    //             lineQtyTemp = lineQtyTemp + this.ncData.nclinesD[i].lineQty
-    //         }
-    //     }
-    //     for(let i = 0; i<this.ncData.nclines.length;i++){
-    //         if(this.ncData.nclines[i].ncLetter == letter){
-    //             nclineQty = this.ncData.nclines[i].lineQty;
-    //             break;
-    //         }
-    //     }
-    //     let lineQty = nclineQty - lineQtyTemp;
-    //     return lineQty;
-    // }
-
-    // getNcLineForInsertingLine(letter){
-    //     for(let i = 0; i<this.ncData.nclines.length;i++){
-    //         if(this.ncData.nclines[i].ncLetter == letter){
-    //             return this.ncData.nclines[i]
-    //         }
-    //     }
-    //     return {};
-    // }
-
-
-
-    // getNextLineNumber(letter){
-    //     if(this.isNullOrEmpty(this.ncData.nclinesD)){
-    //         return 1;
-    //     }else{
-    //         let lineNumber = 0
-    //         for(let i = 0; i< this.ncData.nclinesD.length;i++){
-    //             if(this.ncData.nclinesD[i].ncLetter == letter){
-    //                 if(lineNumber < this.ncData.nclinesD[i].lineNumber){
-    //                     lineNumber =  this.ncData.nclinesD[i].lineNumber
-    //                 }
-    //             }
-    //         }
-    //         return ++lineNumber;
-    //     }
-    // }
-
-    // getInsertIndex(){
-    //     if(this.isNullOrEmpty(this.ncData.nclinesD)){
-    //         return 0;
-    //     }else{
-    //         let index = this.ncData.nclinesD.length-1;
-    //         for(let i = 0; i< this.ncData.nclinesD.length;i++){
-    //             if(this.ncData.nclinesD[i].ncLetter == this.selectedLetter){
-    //                 index = i
-    //             }
-    //         }
-    //         return ++index;
-    //     }
-    // }
-
     getLineQtyFromNclineD(letterAndLine) {
         let lineQty = 0;
         for (let i = 0; i < this.ncData.nclinesD.length; i++) {
@@ -655,108 +537,12 @@ class ncClosureController extends NonconformanceController {
         });
     }
 
-    // clickAdd() {
-    //     $log.info('clickAdd');
-    //     angular.element('#letterSelect').modal('show');    
-    // }
-
-    // clickAddLetter(){
-    //     $log.info('clickAddLeter');
-    //     angular.element('#letterSelect').modal('hide');
-    //     if(this.isFirstLoad){
-    //         this.makeScreenEditable();
-    //         this.isFirstLoad = false;
-    //     }   
-    //     this.saveData().then(data => {
-    //         // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
-    //         let lineNum = this.getNextLineNumber(this.selectedLetter);
-    //         let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
-    //         this.ncLineItem =
-    //             {
-    //                 "attachmentGrp":0,
-    //                 "attachmentGrpInvestigation":0,
-    //                 "businessUnit":this.userData.businessUnit,
-    //                 "causeCode":null,
-    //                 "childDocNcsn":0,
-    //                 "costOfQuality":0,
-    //                 "detailTaskPlanReq":this.ncType.activateTaskPlanningDis,
-    //                 "disposition":null,
-    //                 "dispMtsn":0,
-    //                 "dispPn":this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
-    //                 "dispPnSn":this.getNcLineForInsertingLine(this.selectedLetter).dispPnSn,
-    //                 "dresp":null,
-    //                 "investigationMtsn":0,
-    //                 "isAttachmentRevised":'F',
-    //                 "isInvestAttachmentRevised":'F',
-    //                 "isInvestTextRevised":'F',
-    //                 "isLetterDeleted":'F',
-    //                 "isPopupRevised":'F',
-    //                 "isTextRevised":'F',
-    //                 "lineNumber": lineNum,
-    //                 "lineQty": (this.ncRecord.ncSerials != 'T' && this.ncRecord.ncLotControlled != 'T')? lineQty:0,
-    //                 "loginid":null,
-    //                 "ncsn": this.ncRecord.ncsn,
-    //                 "ncLetter": this.selectedLetter,
-    //                 "ncLetterOrd":0,
-    //                 "ndate":null,
-    //                 "popupComplete":'F',
-    //                 "referenceDesignator":this.getNcLineForInsertingLine(this.selectedLetter).referenceDesignator,
-    //                 "revision":1,
-    //                 "routeCode":null,
-    //                 "splitToNumber":null,
-    //                 "subtierSupplier": this.getNcLineForInsertingLine(this.selectedLetter).subtierSupplier,
-    //                 "letterAndLine":this.selectedLetter+lineNum.toString()
-    //             };
-    //         this.getAllocatedBasedOnLetter(); 
-    //         this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
-    //         this.sortLines();
-    //         // this.ncData.nclinesD.push(this.ncLineItem);
-    //         this.scope.letterHighest = this.ncLineItem.ncLetter;
-    //         this.scope.highestLine = this.getHighestLine();
-    //         // this.updateViews();
-    //     });
-    // }
-
-    // clickDelete() {
-    //     $log.info('clickDelete');
-    //     if (this.isNullOrEmpty(this.ncData.nclinesD)) {
-    //         //display warning
-    //         return;
-    //     }
-    //     let index = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
-    //     this.ncData.nclinesD.splice(index, 1);
-    //     if(index == 0){
-    //         index = 1
-    //     }
-    //     index = index - 1;
-    //     if(this.ncData.nclinesD[index]){
-    //         this.ncLineItem = this.getNCLine(this.ncData.nclinesD[index].letterAndLine);
-    //         this.scope.highestLine = this.getHighestLine();
-    //     }else{
-    //         this.ncLineItem ={};
-    //         this.scope.highestLine = '';
-    //     }
-    //     this.getAllocatedBasedOnLetter();
-    //     this.updateViews();
-    //     this.saveData();
-    // }
-
     clickCancel() {
         $log.info('clickCancel');
         let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
         this.ncLineItem = this.ncData.nclinesCls[currentIndex] = jQuery.extend(true, {}, this.ncLineItemOrig);
         this.updateViews();
     }
-
-    // sortLines(){
-    //     this.ncData.nclinesD.sort(function(a, b){
-    //         if (a.letterAndLine < b.letterAndLine)
-    //             return -1;
-    //         if (a.letterAndLine > b.letterAndLine)
-    //             return 1;
-    //         return 0;
-    //     });
-    // }
 
     getNCLine(letterAndLine) {
         this.resetMemoTextFlags();
@@ -772,50 +558,12 @@ class ncClosureController extends NonconformanceController {
         return {};
     }
 
-    // // getNCLineIndex(currentLetter) {
-    // //     if (this.ncDiscrepancyData.nclines && this.ncDiscrepancyData.nclines.length > 0) {
-    // //         for (let i = 0; i < this.ncDiscrepancyData.nclines.length; i++) {
-    // //             if (this.ncDiscrepancyData.nclines[i].ncLetter === currentLetter) {
-    // //                 return i;
-    // //             }
-    // //         }
-    // //     }
-    // //     return -1; //Line doesn't exist
-    // // }
-
-    // getLetterFromNumber(currentNumber) {
-    //     if (currentNumber < 0) {
-    //         return '';
-    //     }
-    //     let firstLetter = '';
-    //     let secondLetter = '';
-    //     if (currentNumber / 26 < 1) {
-    //         firstLetter = '';
-    //     } else {
-    //         firstLetter = String.fromCharCode((currentNumber / 26) + 64);
-    //     }
-    //     secondLetter = String.fromCharCode((currentNumber % 26) + 65);
-    //     return firstLetter + secondLetter;
-    // }
-
-    // // getNumberFromLetter(letter) {
-    // //     if (letter.length > 1) {
-    // //         return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
-    // //     } else {
-    // //         return letter.charCodeAt(0) - 65;
-    // //     }
-    // // }
-
     getHighestNCLine() {
         if (this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0) {
             return this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1];
         }
         return {};
     }
-
-    // objectIsEmpty(obj) {
-    //     return Object.keys(obj).length <= 0;
-    // }
 
     updateViews() {
         $log.info('updateViews');
@@ -842,12 +590,6 @@ class ncClosureController extends NonconformanceController {
             this.ncLineItem.clsCommentsText = '';
         }
     }
-
-    // dateToFrmtDate(dateObj) {
-    //     let date = new Date(dateObj);
-    //     let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-    //     return frmtDate;
-    // }
 
     saveClsCommentsAttachments(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
@@ -1049,27 +791,6 @@ class ncClosureController extends NonconformanceController {
             this.ncRecord.nonconformPk = ncRecord.nonconformPk
         super.setHeaderInfo(this.ncRecord);
     }
-
-    // // validatePartNum(){
-    // //     console.log('ngblur');
-    // //     let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-    // //     if(ncType.pnValidate == "V"){
-    // //         let params ={
-    // //             businessUnit: this.userData.businessUnit,
-    // //             masterBusinessUnit: this.userData.masterBusinessUnit,
-    // //             partNumber: this.ncLineItem.dispPn
-    // //         }
-    // //         this.ncDiscrepancyService.validatePn(params)
-    // //             .then(data =>{
-    // //                 if(data.message){
-    // //                     this.warningMessage = this.vari[0][message];
-    // //                     this.lookUpUIElementById["dispPn"].drawRedBorder = true;
-    // //                     angular.element('#warningMess').modal('show');
-    // //                 }
-    // //             })
-    // //     }
-
-    // // }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
@@ -1486,17 +1207,6 @@ class ncClosureController extends NonconformanceController {
             this.assignToTemp = data.loginid;
         }
     }
-
-
-    // // /** Convert all string date into javascript object to display in UI*/
-    // // // formatDate(){
-    // // //     this.ncLineItem.ndate = this.ncLineItem.ndate? this.frmtDateToDate(this.ncLineItem.ndate) : null;
-    // // // }
-
-    // // frmtDateToDate(strDate) {
-    // //     let date = new Date(strDate);
-    // //     return date;
-    // // }
 
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
