@@ -226,7 +226,6 @@ public class SourceInspectionService {
         siRecord.setFromHost("F");
         siRecord.setInspStatus("W");
         siRecord.setInspOrigin("S");
-        siRecord.setSerializedFrmHst("F");
         siRecord.setAttachmentGrp(0);
         siRecord.setReinspect("F");
         siRecord.setUsedInZ14Samp("F");
@@ -236,11 +235,11 @@ public class SourceInspectionService {
         siRecord.setIsKeyDataModified("F");
         siRecord.setHasInspectorAttach("F");
         siRecord.setIsLotControlled("F");
-        siRecord.setLotControlledFromHost("F");
         siRecord.setPurchDetailViewed("F");
         siRecord.setPurchAttachmentGrp(0);
         siRecord.setSerializedDateCd("F");
         siRecord.setIsLotSerial("F");
+        siRecord.setUsedIn1916Samp("F");
         siRecord.setInspRequired("T");
         siRecord.setQtyOpen(request.getLotQty());
         siRecord.setQtyAccepted(BigDecimal.ZERO);

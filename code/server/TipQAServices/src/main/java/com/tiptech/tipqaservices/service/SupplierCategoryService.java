@@ -320,7 +320,9 @@ public class SupplierCategoryService {
                         if(buObj.getActivateSupplierBySiteCode().equals("T")){
                             List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
                             for(GVendorSites gVendorSites: gVendorSitesList){
-                                qicRanksDao.addQicOnCategoryUpdate(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), gVendorSites.getSiteCode());
+                                if(!gVendorSites.getSiteCode().equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
+                                    qicRanksDao.addQicOnCategoryUpdate(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), gVendorSites.getSiteCode());
+                                }
                             }
                         }
                         else{

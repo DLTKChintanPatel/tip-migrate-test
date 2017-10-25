@@ -45,6 +45,7 @@ public class AcIdsBum  implements java.io.Serializable {
      private Long commentsMtsn;
      private String workShift;
      private String sfeTrace;
+     private String webAdministrator;
 
     public AcIdsBum() {
     }
@@ -359,6 +360,14 @@ public class AcIdsBum  implements java.io.Serializable {
     
     public void setSfeTrace(String sfeTrace) {
         this.sfeTrace = sfeTrace;
+    }
+
+    public String getWebAdministrator() {
+        return webAdministrator;
+    }
+
+    public void setWebAdministrator(String webAdministrator) {
+        this.webAdministrator = webAdministrator;
     }
 
 

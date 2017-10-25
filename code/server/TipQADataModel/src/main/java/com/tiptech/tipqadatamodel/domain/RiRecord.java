@@ -78,7 +78,6 @@ public class RiRecord  implements java.io.Serializable {
      private String inspStatus;
      private String inspOrigin;
      private String isSerialized;
-     private String serializedFrmHst;
      private BigDecimal srcTotalQtyRcvd;
      private BigDecimal srcRmainQtyAcpt;
      private String srcFullyReceived;
@@ -115,7 +114,6 @@ public class RiRecord  implements java.io.Serializable {
      private Long hostPoKey;
      private String isLotControlled;
      private String useInvtAbbrv;
-     private String lotControlledFromHost;
      private String isLotSerial;
      private String purchDetailViewed;
      private Long purchNotesMtsn;
@@ -150,12 +148,15 @@ public class RiRecord  implements java.io.Serializable {
      private String ptiInvUomConvRounding;
      private String contract;
      private Long receiptLine;
+     private String mfgCageCode;
+     private String usedIn1916Samp;
+     private String traceFromHost;
 
     public RiRecord() {
     }
 
 	
-    public RiRecord(long riRecordPk, long risn, String receiverNum, String RStatus, String fromHost, String inspStatus, String inspOrigin, String isSerialized, String serializedFrmHst, long attachmentGrp, String businessUnit, String serializedDateCd, String reinspect, String usedInZ14Samp, String usedInAutoSamp, String autoReceiver, long revision, String isKeyDataModified, String hasInspectorAttach, String isLotControlled, String lotControlledFromHost, String isLotSerial, String purchDetailViewed, long purchAttachmentGrp) {
+    public RiRecord(long riRecordPk, long risn, String receiverNum, String RStatus, String fromHost, String inspStatus, String inspOrigin, String isSerialized, long attachmentGrp, String businessUnit, String serializedDateCd, String reinspect, String usedInZ14Samp, String usedInAutoSamp, String autoReceiver, long revision, String isKeyDataModified, String hasInspectorAttach, String isLotControlled, String isLotSerial, String purchDetailViewed, long purchAttachmentGrp) {
         this.riRecordPk = riRecordPk;
         this.risn = risn;
         this.receiverNum = receiverNum;
@@ -164,7 +165,6 @@ public class RiRecord  implements java.io.Serializable {
         this.inspStatus = inspStatus;
         this.inspOrigin = inspOrigin;
         this.isSerialized = isSerialized;
-        this.serializedFrmHst = serializedFrmHst;
         this.attachmentGrp = attachmentGrp;
         this.businessUnit = businessUnit;
         this.serializedDateCd = serializedDateCd;
@@ -176,12 +176,11 @@ public class RiRecord  implements java.io.Serializable {
         this.isKeyDataModified = isKeyDataModified;
         this.hasInspectorAttach = hasInspectorAttach;
         this.isLotControlled = isLotControlled;
-        this.lotControlledFromHost = lotControlledFromHost;
         this.isLotSerial = isLotSerial;
         this.purchDetailViewed = purchDetailViewed;
         this.purchAttachmentGrp = purchAttachmentGrp;
     }
-    public RiRecord(long riRecordPk, long risn, String receiverNum, String partNumber, String partRevision, String supplier, String manufacturer, String poNumber, Long lineNumber, String RStatus, String commRefNum, String inspRequired, BigDecimal lotQty, BigDecimal qtyOpen, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, String inspBy, Date dateRec, Date dateInsp, Date dateCompleted, Date dueDate, String drawingRev, String lotNumber, String country, BigDecimal sampleSize, String workOrder, String location, String warehouse, String iitype, String wdsProject, BigDecimal purchPrice, String inspPriority, Date shelfLifeExpire, Long timeSpent, String partGroup, String snPattern, BigDecimal qtyStocked, Long lotResultMtsn, String currentOperation, String currentOperDesc, String factoryCode, String hostOrderNumber, String fromHost, BigDecimal origLotQty, Long srcsn, Date srcDateInserted, String inspStatus, String inspOrigin, String isSerialized, String serializedFrmHst, BigDecimal srcTotalQtyRcvd, BigDecimal srcRmainQtyAcpt, String srcFullyReceived, long attachmentGrp, String businessUnit, String serializedDateCd, String startedBy, String whoModified, Date dateModified, String reinspect, String usedInZ14Samp, String usedInAutoSamp, Long releaseNum, String autoReceiver, long revision, String isTextRevised, String isAttachmentRevised, String hasDateCodes, Long auditCommentsMtsn, String programCode, String partBuyer, String isKeyDataModified, String issuingAgencyCode, String enterpriseIdentifier, String siteCode, String hasInspectorAttach, String drawingNumber, String additionalChanges, Long riFirstArticleId, String mfgProcessRef, String hostOrganization, Long hostPoKey, String isLotControlled, String useInvtAbbrv, String lotControlledFromHost, String isLotSerial, String purchDetailViewed, Long purchNotesMtsn, long purchAttachmentGrp, BigDecimal qtyDestroyed, String ardNumber, String mfgPartNumber, Long hostInspId, String whoResp, String countryOfMelt, Date dateCreated, String supplierPartNumber, String partFamily, String unitOfMeasure, String autoReceivedMethod, String partCriticalityCode, Long stepOrder, String stepOrderDesc, String salesOrderNumber, String salesOrderLineNumber, String hostMrpType, Date hostLastImportDate, String customerNumber, String purchasingUom, String inventoryUom, BigDecimal ptiUomConvFactor, String ptiUomConvMethod, String ptiInvUomConvRounding, String contract, Long receiptLine) {
+    public RiRecord(long riRecordPk, long risn, String receiverNum, String partNumber, String partRevision, String supplier, String manufacturer, String poNumber, Long lineNumber, String RStatus, String commRefNum, String inspRequired, BigDecimal lotQty, BigDecimal qtyOpen, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, String inspBy, Date dateRec, Date dateInsp, Date dateCompleted, Date dueDate, String drawingRev, String lotNumber, String country, BigDecimal sampleSize, String workOrder, String location, String warehouse, String iitype, String wdsProject, BigDecimal purchPrice, String inspPriority, Date shelfLifeExpire, Long timeSpent, String partGroup, String snPattern, BigDecimal qtyStocked, Long lotResultMtsn, String currentOperation, String currentOperDesc, String factoryCode, String hostOrderNumber, String fromHost, BigDecimal origLotQty, Long srcsn, Date srcDateInserted, String inspStatus, String inspOrigin, String isSerialized, BigDecimal srcTotalQtyRcvd, BigDecimal srcRmainQtyAcpt, String srcFullyReceived, long attachmentGrp, String businessUnit, String serializedDateCd, String startedBy, String whoModified, Date dateModified, String reinspect, String usedInZ14Samp, String usedInAutoSamp, Long releaseNum, String autoReceiver, long revision, String isTextRevised, String isAttachmentRevised, String hasDateCodes, Long auditCommentsMtsn, String programCode, String partBuyer, String isKeyDataModified, String issuingAgencyCode, String enterpriseIdentifier, String siteCode, String hasInspectorAttach, String drawingNumber, String additionalChanges, Long riFirstArticleId, String mfgProcessRef, String hostOrganization, Long hostPoKey, String isLotControlled, String useInvtAbbrv, String isLotSerial, String purchDetailViewed, Long purchNotesMtsn, long purchAttachmentGrp, BigDecimal qtyDestroyed, String ardNumber, String mfgPartNumber, Long hostInspId, String whoResp, String countryOfMelt, Date dateCreated, String supplierPartNumber, String partFamily, String unitOfMeasure, String autoReceivedMethod, String partCriticalityCode, Long stepOrder, String stepOrderDesc, String salesOrderNumber, String salesOrderLineNumber, String hostMrpType, Date hostLastImportDate, String customerNumber, String purchasingUom, String inventoryUom, BigDecimal ptiUomConvFactor, String ptiUomConvMethod, String ptiInvUomConvRounding, String contract, Long receiptLine, String mfgCageCode, String usedIn1916Samp, String traceFromHost) {
        this.riRecordPk = riRecordPk;
        this.risn = risn;
        this.receiverNum = receiverNum;
@@ -233,7 +232,6 @@ public class RiRecord  implements java.io.Serializable {
        this.inspStatus = inspStatus;
        this.inspOrigin = inspOrigin;
        this.isSerialized = isSerialized;
-       this.serializedFrmHst = serializedFrmHst;
        this.srcTotalQtyRcvd = srcTotalQtyRcvd;
        this.srcRmainQtyAcpt = srcRmainQtyAcpt;
        this.srcFullyReceived = srcFullyReceived;
@@ -268,7 +266,6 @@ public class RiRecord  implements java.io.Serializable {
        this.hostPoKey = hostPoKey;
        this.isLotControlled = isLotControlled;
        this.useInvtAbbrv = useInvtAbbrv;
-       this.lotControlledFromHost = lotControlledFromHost;
        this.isLotSerial = isLotSerial;
        this.purchDetailViewed = purchDetailViewed;
        this.purchNotesMtsn = purchNotesMtsn;
@@ -299,6 +296,9 @@ public class RiRecord  implements java.io.Serializable {
        this.ptiInvUomConvRounding = ptiInvUomConvRounding;
        this.contract = contract;
        this.receiptLine = receiptLine;
+       this.mfgCageCode = mfgCageCode;
+       this.usedIn1916Samp = usedIn1916Samp;
+       this.traceFromHost = traceFromHost;
     }
     
     public long getRiRecordPk() {
@@ -658,13 +658,7 @@ public class RiRecord  implements java.io.Serializable {
     public void setIsSerialized(String isSerialized) {
         this.isSerialized = isSerialized;
     }
-    public String getSerializedFrmHst() {
-        return this.serializedFrmHst;
-    }
     
-    public void setSerializedFrmHst(String serializedFrmHst) {
-        this.serializedFrmHst = serializedFrmHst;
-    }
     public BigDecimal getSrcTotalQtyRcvd() {
         return this.srcTotalQtyRcvd;
     }
@@ -903,13 +897,7 @@ public class RiRecord  implements java.io.Serializable {
     public void setUseInvtAbbrv(String useInvtAbbrv) {
         this.useInvtAbbrv = useInvtAbbrv;
     }
-    public String getLotControlledFromHost() {
-        return this.lotControlledFromHost;
-    }
-    
-    public void setLotControlledFromHost(String lotControlledFromHost) {
-        this.lotControlledFromHost = lotControlledFromHost;
-    }
+
     public String getIsLotSerial() {
         return this.isLotSerial;
     }
@@ -1121,8 +1109,29 @@ public class RiRecord  implements java.io.Serializable {
         this.receiptLine = receiptLine;
     }
 
+    public String getMfgCageCode() {
+        return mfgCageCode;
+    }
 
+    public void setMfgCageCode(String mfgCageCode) {
+        this.mfgCageCode = mfgCageCode;
+    }
 
+    public String getUsedIn1916Samp() {
+        return usedIn1916Samp;
+    }
+
+    public void setUsedIn1916Samp(String usedIn1916Samp) {
+        this.usedIn1916Samp = usedIn1916Samp;
+    }
+
+    public String getTraceFromHost() {
+        return traceFromHost;
+    }
+
+    public void setTraceFromHost(String traceFromHost) {
+        this.traceFromHost = traceFromHost;
+    }
 
 }
 

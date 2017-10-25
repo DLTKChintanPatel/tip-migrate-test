@@ -2178,6 +2178,9 @@ public class NonconformanceService {
             if (isNew) {
                 nclineUpdate.setRevision(1);
                 nclineUpdate.setBusinessUnit(req.getBusinessUnit());
+                if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
+                    nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
+                }
                 nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), "");
             } else {
 //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
@@ -2186,7 +2189,10 @@ public class NonconformanceService {
 //                updatesNcline.setLoginid(req.getLoginId());
 //                updatesNcline.setNclinePk(nclineUpdate.getNclinePk());
                 BeanUtils.copyProperties(updatesNcline, nclineUpdate, excludedProperties);
-                nclineUpdate.setRevision(nclineUpdate.getRevision() + 1);    
+                nclineUpdate.setRevision(nclineUpdate.getRevision() + 1);  
+                if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
+                    nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
+                }
                 nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), "");
             }
             nclineListResponse.add(nclineUpdate);
@@ -2796,11 +2802,17 @@ public class NonconformanceService {
                 nclineDUpdate.setRevision(1);
                 nclineDUpdate.setBusinessUnit(req.getBusinessUnit());
                 updateNclineDMemoText(nclineDUpdate);
+                if(!isNullorEmpty(nclineDUpdate.getReferenceDesignator())){
+                    nclineDUpdate.setReferenceDesignator(nclineDUpdate.getReferenceDesignator().toUpperCase());
+                }
                 nonconformanceDAO.saveNcLineD(nclineDUpdate);
             } else {
                 String[] excludedProperties = {"ndate", "nclineDPk"};
                 BeanUtils.copyProperties(updatesNclineD, nclineDUpdate, excludedProperties);
-                nclineDUpdate.setRevision(nclineDUpdate.getRevision() + 1);  
+                nclineDUpdate.setRevision(nclineDUpdate.getRevision() + 1);
+                if(!isNullorEmpty(nclineDUpdate.getReferenceDesignator())){
+                    nclineDUpdate.setReferenceDesignator(nclineDUpdate.getReferenceDesignator().toUpperCase());
+                }
                 updateNclineDMemoText(nclineDUpdate);
                 nonconformanceDAO.updateNcLineD(nclineDUpdate);
             }

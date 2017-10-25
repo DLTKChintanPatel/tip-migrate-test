@@ -198,6 +198,11 @@ public class SupplierMasterDAO {
         sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
         sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
+        if ( queryRequest.contains("SR_P_CODES") ) {
+            sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
+            sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
+            sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+        }
         sql.append("WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
         sql.append("    AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
@@ -593,6 +598,54 @@ public class SupplierMasterDAO {
 //        } catch (Exception e) {
 //            return false;
 //        }
+    }
+
+    public List<GUserSettings> getUserSavedQueries(String loginId) {
+        String MODULE = "WEB";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String GENERIC_NAME = "suppliermaster";
+        String SETTING_TYPE = "4";
+        Long VERSION = 2L;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("version", VERSION));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        
+        List l = cr.list();
+//        GUserSettings gUserSettings = (GUserSettings)cr.list();
+        List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
+        
+        return gUserSettings;
+    }
+
+    public void deleteUserSavedQuery(String loginId, String queryName) {
+        String MODULE = "WEB";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String GENERIC_NAME = "suppliermaster";
+        String SETTING_TYPE = "4";
+        Long VERSION = 2L;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("version", VERSION));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        cr.add(Restrictions.eq("SData", queryName));
+    
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        
+        if (gUserSettings != null) {
+            session.delete(gUserSettings);
+        }
+        
     }
     
     

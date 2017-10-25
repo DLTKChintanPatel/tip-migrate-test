@@ -10,8 +10,10 @@ import com.tiptech.tipqadatamodel.dao.GVendorRequestDTO;
 import com.tiptech.tipqadatamodel.dao.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
@@ -30,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
@@ -51,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
@@ -786,6 +790,34 @@ public class SupplierMasterController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/sm/getUserSavedQueries", method = RequestMethod.PUT)
+    public @ResponseBody UserSavedQueriesResponseDTO getUserSavedQueries(@RequestBody UserSavedQueriesRequestDTO req){
+        UserSavedQueriesResponseDTO response = new UserSavedQueriesResponseDTO();
+        
+        try {
+            List<UserSavedQueryDTO> savedQueries = supplierMasterService.getUserSavedQueries(req.getLoginId());
+            response.setSavedQueries(savedQueries);
+        } catch (Exception e) {
+            response = new UserSavedQueriesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/sm/deleteUserSavedQuery", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteUserSavedQuery(@RequestBody UserSavedQueryDTO req) {
+        BaseDTO result = new BaseDTO();
+        try {
+            supplierMasterService.deleteUserSavedQuery(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
     }
 
     @RequestMapping(value = "/sm/addGDmVendorRel", method = RequestMethod.PUT)
