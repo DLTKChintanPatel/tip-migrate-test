@@ -19,6 +19,9 @@ class smPartCertificationService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    getPartNumberList(request){
+        return this.dataService.getPartNumberList(request).then(result => result.data);
+    }
     validatePartNumber(request, hideLoadPanel){
         return this.dataService.validatePartAndMfgPart(request, hideLoadPanel).then(result => result.data);
     }
@@ -38,10 +41,23 @@ class smPartCertificationService {
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER,
-                setCellValue: function (rowData, value) {
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.partNumber? options.data.partNumber : "";
+                },
+				setCellValue: function (rowData, value) {
                     var newValue = value? angular.uppercase(value): "";
                     this.defaultSetCellValue(rowData, newValue);
                 }
+                // setCellValue: function(rowData, value){
+                //     $log.info('setCellValue');
+                // }
+                // lookup : {
+                //     dataSource: function(options){
+
+                //     },
+                //     valueExpr: 'statusCode',
+                //     displayExpr: 'statusCode'
+                // }
             },
             {
                 allowEditing: false,

@@ -117,6 +117,7 @@ class NcIdentificationController extends NonconformanceController {
     updateViews(){
         $log.info('updateViews');
         this.formatDate();
+        this.populateCodes();
         this.ncRecordOrig = angular.copy(this.ncRecord);
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
@@ -802,13 +803,13 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncSupplier",
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "SUPPLIER",
                 isVisible: true,
-                drawRedBorder: false,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupplier",
+                dropdownselection: "supplierList"
             },
             {
                 id: "releaseNum",
@@ -985,6 +986,7 @@ class NcIdentificationController extends NonconformanceController {
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen() {
         this.ncRecord = this.ncIdentificationData.ncRecord? this.ncIdentificationData.ncRecord : this.ncRecord;
+        this.populateCodes();
         if(this.isNcCreating){
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
@@ -1002,6 +1004,15 @@ class NcIdentificationController extends NonconformanceController {
        /** Convert all string date into javascript object to display in UI*/
     formatDate(){
         this.ncRecord.ncDateCreat = this.ncRecord.ncDateCreat? this.frmtDateToDate(this.ncRecord.ncDateCreat) : null;
+    }
+
+    populateCodes(){
+        this.ncRecord.supplierList = [];
+        if(this.userData.suppliers){
+            for(var i=0; i < this.userData.suppliers.length; i++){
+                this.ncRecord.supplierList.push(this.userData.suppliers[i]);
+            }
+        }
     }
 
     /** Convert string date into javascript object */

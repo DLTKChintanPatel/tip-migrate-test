@@ -103,7 +103,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 if((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)){
                     let dataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
                     let hasEditData = dataGrid.hasEditData();
-                    console.log('hasEditDataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ', dataGrid.hasEditData());
+                    console.log('hasEditData ', dataGrid.hasEditData());
                     let deferred = gridSaveEditData(this.smProcessCapabilityGridContainer);
                     deferred.done(function (result) {
                         self.saveProcessCapability(true);

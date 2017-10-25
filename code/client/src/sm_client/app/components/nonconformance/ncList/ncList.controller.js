@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -96,7 +96,8 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }
+        } 
+        gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         return gridConfig;
     }
 
@@ -124,7 +125,22 @@ class NcListController extends NonconformanceController {
             $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            if ( gridDoubleClick(e) ) {
+                this.ncTypeSelectOkClick();
+        }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.ncTypeSelectOkClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#NcTypeSelect').modal('hide');
+                    break;
+            }
         }
         return gridConfig;
     }

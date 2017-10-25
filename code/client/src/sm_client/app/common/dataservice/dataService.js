@@ -1566,6 +1566,14 @@ class DataService {
         return this.doPut('/sm/saveUserSavedQuery', params);
     }
 
+    getUserSavedQueries(params) {
+        return this.doPut('/sm/getUserSavedQueries', params);
+    }
+
+    deleteUserSavedQuery(params) {
+        return this.doPut('/sm/deleteUserSavedQuery', params);
+    }
+
     getSMRatingHistory(params){
         return this.doPut('SupplierPerformance/getRatingHistory', params);
     }
@@ -1585,6 +1593,10 @@ class DataService {
 
     getSrSetupByName(params, hideLoadPanel){
         return this.doPut('configuration/suppliercategory/byName', params, hideLoadPanel);
+    }
+
+    getPartNumberList(params){
+        return this.doPut('find/partNumberList', params, true);
     }
 
     /**Part Certification---End */
@@ -1761,6 +1773,10 @@ class DataService {
     
     getZNextId(params){
         return this.doPut('/sm/getZNextId', params);
+    }
+    
+    getGVendor(params){
+        return this.doPut('/sm/getGVendor', params);
     }
     
     addGDmVendorRel(params){

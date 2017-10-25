@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getQueryConfig } from '../../grid/grid.controller';
 
 class SourceListController extends SourceInspectionController {
     constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -28,6 +28,7 @@ class SourceListController extends SourceInspectionController {
         this.poNumber = null;
         this.poLineNumber = null;
         this.siPoPartNumber = null;
+        this.supplier =  null;
         this.siPoPartRevision = null;
         this.inspQty = null;
         this.internalContact = null;
@@ -103,6 +104,7 @@ class SourceListController extends SourceInspectionController {
                 e.component.selectRowsByIndexes(0);
             }         
         }
+        gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         return gridConfig;   
     }
 
@@ -181,6 +183,7 @@ class SourceListController extends SourceInspectionController {
             this.siConfigData = this.domain.getSiConfig();
             this.poLineReq = this.siConfigData.reqPoLineNumSi;
             let requestData = {
+            supplier: this.supplier,    
             poNumber: angular.uppercase(this.poNumber),
             poLineNumber: this.poLineNumber,
             reqPoLineNumSi: this.poLineReq
@@ -257,6 +260,7 @@ class SourceListController extends SourceInspectionController {
             this.requiredInspQty = true;
         } else{
          let params = {
+            supplier: this.supplier,
             poNumber: angular.uppercase(this.poNumber),
             lineNumber: this.poLineNumber,
             partNumber: this.siPoPartNumber,

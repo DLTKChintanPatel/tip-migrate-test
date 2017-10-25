@@ -2811,7 +2811,21 @@ attachmentbar .noMargin {
     .query-builder-action-controls a.link-with-no-after-text:hover {
       text-decoration: none !important; }
     .query-builder-action-controls a.link-with-no-after-text icon {
-      color: grey; }
+      color: grey;
+      font-size: 20px; }
   .query-builder-action-controls select.current-query {
     width: 300px;
-    display: inline-block; }
+    display: inline-block;
+    margin-left: 4px; }
+  .query-builder-action-controls .fa-trash-o:before {
+    content: "\f014"; }
+  .query-builder-action-controls .fa-edit:before, .query-builder-action-controls .fa-pencil-square-o:before {
+    content: "\f044"; }
+  .query-builder-action-controls .fa-save:before, .query-builder-action-controls .fa-floppy-o:before {
+    content: "\f0c7"; }
+
+#SaveQueryModal .padding-sevenpx {
+  padding: 7px; }
+
+#SaveQueryModal button[disabled] {
+  cursor: not-allowed; }
