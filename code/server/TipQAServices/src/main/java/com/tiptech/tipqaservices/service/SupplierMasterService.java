@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -1206,6 +1207,10 @@ public class SupplierMasterService {
             return res;
         }).collect(Collectors.toList());
         return response;
+    }
+
+    public void deleteUserSavedQuery(UserSavedQueryDTO req) {
+        supplierMasterDAO.deleteUserSavedQuery(req.getLoginId(), req.getQueryName());
     }
     
 }

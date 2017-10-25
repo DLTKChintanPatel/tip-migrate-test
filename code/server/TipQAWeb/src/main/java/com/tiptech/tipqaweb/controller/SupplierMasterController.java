@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
@@ -801,6 +802,18 @@ public class SupplierMasterController {
             response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/sm/deleteUserSavedQuery", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO deleteUserSavedQuery(@RequestBody UserSavedQueryDTO req) {
+        BaseDTO result = new BaseDTO();
+        try {
+            supplierMasterService.deleteUserSavedQuery(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
     }
 
     @RequestMapping(value = "/sm/addGDmVendorRel", method = RequestMethod.PUT)
