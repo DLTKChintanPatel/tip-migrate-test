@@ -51,4 +51,10 @@ public class MenuItemDTO implements java.io.Serializable {
         this.parentMenuId = parentMenuId;
     }
 
+    @Override
+    public String toString() {
+        return "MenuItemDTO{" + "accessType=" + accessType + ", menuItem=" + menuItem + ", moduleType=" + moduleType + ", parentMenuId=" + parentMenuId + '}';
+    }
+
+
 }

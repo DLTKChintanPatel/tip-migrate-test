@@ -239,6 +239,7 @@ public class SourceInspectionService {
         siRecord.setPurchAttachmentGrp(0);
         siRecord.setSerializedDateCd("F");
         siRecord.setIsLotSerial("F");
+        siRecord.setUsedIn1916Samp("F");
         siRecord.setInspRequired("T");
         siRecord.setQtyOpen(request.getLotQty());
         siRecord.setQtyAccepted(BigDecimal.ZERO);
