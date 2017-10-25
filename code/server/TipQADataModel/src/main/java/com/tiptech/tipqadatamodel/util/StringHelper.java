@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 
@@ -84,5 +85,23 @@ public final class StringHelper {
             return false;
         }
         return true;
+    }
+    
+    public static String stringListToSQLString(List<String> inList) {
+        StringBuilder build = new StringBuilder(2000);
+        if ( inList != null ) {
+            for ( String item : inList ) {
+                // escape single quotes
+                String ins = item.replace("'", "''");
+                if (build.length() == 0) {
+                    build.append("'");
+                } else {
+                    build.append(", '");
+                }
+                build.append(ins);
+                build.append("'");
+            }
+        }
+        return build.toString();
     }
 }

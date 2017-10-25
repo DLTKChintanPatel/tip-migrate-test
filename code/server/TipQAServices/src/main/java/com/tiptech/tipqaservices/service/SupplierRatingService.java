@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
@@ -35,8 +36,12 @@ public class SupplierRatingService {
     public SupplierRatingDTO getCurrentRating(BaseSupplierRequestDTO request){
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
         SupplierRatingDTO response = new SupplierRatingDTO();
-
-        monthlyResultRequest.setSupplier(request.getSupplierNumber());
+        
+        List<String> supList = new ArrayList();
+        if ( !StringHelper.isNullorEmpty(request.getSupplierNumber()) ) {
+            supList.add(request.getSupplierNumber());
+        }
+        monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
         monthlyResultRequest.setSiteCode(request.getSiteCode());
 
@@ -56,8 +61,12 @@ public class SupplierRatingService {
     public SupplierRatingListDTO getRatingHistory(SupplierRatingHistoryRequestDTO request){
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
         List<SupplierRatingDTO> historyList = new ArrayList<>();
-
-        monthlyResultRequest.setSupplier(request.getSupplier());
+        
+        List<String> supList = new ArrayList();
+        if ( !StringHelper.isNullorEmpty(request.getSupplier()) ) {
+            supList.add(request.getSupplier());
+        }
+        monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
 
         List<SupplierRating> ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest);
