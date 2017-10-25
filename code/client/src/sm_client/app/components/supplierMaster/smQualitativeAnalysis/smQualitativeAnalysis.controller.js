@@ -50,6 +50,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
      activate() {
         super.activate(); 
         this.loadQAData(); 
+        this.applyMenuItemAccess()
     }
 
     loadQAData(){
@@ -179,7 +180,22 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             }
         }
         return data;
-    }    
+    }
+    
+    
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmQualitativeViewOnly = true;
+        this.gridCanEdit = false;
+    }
 
     calculateTotalWeight(){
         let totalWeight = 0

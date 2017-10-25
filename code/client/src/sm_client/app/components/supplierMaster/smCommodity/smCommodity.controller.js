@@ -22,6 +22,7 @@ class SmCommodityController extends SupplierMasterController {
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
         this.gridCanEdit = true;
+        this.isSmCommodityViewOnly = false;
     
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -46,10 +47,16 @@ class SmCommodityController extends SupplierMasterController {
         }
 
         this.loadSupplierStatusList();
-        this.loadCommCodeList();           
-        this.loadSMCommodityGrid();
+        this.loadCommCodeList();
+        this.activate(); 
             
         this.smDomainData.smLine =  this.smCommodityGridData;
+}
+
+activate() {
+    super.activate();   
+    this.loadSMCommodityGrid();
+    this.applyMenuItemAccess();
 }
     
   getListGridConfig(vari){
@@ -212,10 +219,6 @@ class SmCommodityController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }else{
                     this.smCommodityGridData = data.data.commodityStatusResponseDTO;
-                if (this.isSmViewOnly)
-                {
-                    this.setScreenViewOnly();
-                }
             }
             });    
 
@@ -402,6 +405,20 @@ class SmCommodityController extends SupplierMasterController {
                 })
                 }
         angular.element('#massUpdate').modal('hide');
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmCommodityViewOnly = true;
+        this.gridCanEdit = false;
     }
     
     clickHideWarning() {

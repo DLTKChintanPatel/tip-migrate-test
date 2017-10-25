@@ -284,6 +284,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [this.criticalView, this.ratingSummary, this.adminDrawerView];
         this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.applyMenuItemAccess();
     }
 
     loadSMCurrentRatingData() {   
@@ -313,6 +314,21 @@ class SmCurrentRatingController extends SupplierMasterController {
                     this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView); 
                 }
             });
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmCommodityViewOnly = true;
+        let combinedArrayOfAllSection = [this.criticalView, this.ratingSummary, this.adminDrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection); 
     }
 
 }

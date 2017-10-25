@@ -1587,6 +1587,14 @@ class DataService {
         return this.doPut('sm/supplierPartCertifications/update', params, hideLoadPanel);
     }
 
+    validatePartAndMfgPart(params, hideLoadPanel) {
+        return this.doPut('sm/validatePart', params, hideLoadPanel);
+    }
+
+    getSrSetupByName(params, hideLoadPanel){
+        return this.doPut('configuration/suppliercategory/byName', params, hideLoadPanel);
+    }
+
     getPartNumberList(params){
         return this.doPut('find/partNumberList', params, true);
     }
@@ -1661,7 +1669,7 @@ class DataService {
     }
 
     getHostOrganizationList(params){
-        return this.doPut('/sm/getHostOrganization', params);
+        return this.doPut('sm/getHostOrganization', params);
     }
 
     processPartStatusMassUpdate(params){
@@ -1765,6 +1773,10 @@ class DataService {
     
     getZNextId(params){
         return this.doPut('/sm/getZNextId', params);
+    }
+    
+    getGVendor(params){
+        return this.doPut('/sm/getGVendor', params);
     }
     
     addGDmVendorRel(params){

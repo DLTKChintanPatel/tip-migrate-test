@@ -8,11 +8,13 @@ class BidCalculatorController extends ComponentController{
         super('bidCalculator', dataService, $state, $q, $scope);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
-        this.bidCalculatorService = bidCalculatorService;   
+        this.bidCalculatorService = bidCalculatorService;
+        this.activate();   
         this.vari = this.dataService.returnLanguage();  
         if (!this.vari){
             this.initLanguage($timeout);
-        }  
+        }
+        this.isBidCalcViewOnly = false;  
         this.partNumber = "";
         this.partNumberDescription = "";
         this.commodityCode = "";
@@ -32,8 +34,15 @@ class BidCalculatorController extends ComponentController{
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });          
+        });
+        this.applyMenuItemAccess();
                           
+    }
+
+        
+    activate() {
+        super.activate();
+        this.userData = this.dataService.getUser().getUserData();
     }
 
     listGridConfig(){
@@ -136,15 +145,29 @@ class BidCalculatorController extends ComponentController{
         })*/;
     }
 
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSRBidCalc3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set scrren in view only mode */
+    setScreenViewOnly() {
+        this.isBidCalcViewOnly = true;
+        this.gridcanedit = false;
+    }
+            
+
     clearGrid(){
         this.supplierBidsAndData = {};
     }
 
     getParamBase(){
-        let userData = this.dataService.getUser().getUserData();
         return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
+                "loginId" : this.userData.loginId,
+                "businessUnit" : this.userData.businessUnit,
                 "partNumber" : this.partNumber
         } 
     }

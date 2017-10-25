@@ -55,7 +55,7 @@ class ByCommodityCodeController extends ViewMonthlyResultsController{
     }
 
     getQueryData(){
-        this.byCommodityCodeService.getMontnlyResultsData(); 
+        this.byCommodityCodeService.getMonthlyResultsData(); 
     }
 
     clearFields(){

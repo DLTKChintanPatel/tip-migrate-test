@@ -9,6 +9,7 @@ class ViewMonthlyResultsService {
         this.dataService = dataService;
         this.viewMonthlyResults = {};
         this.resultsFilters = {};
+        this.supplier = "";
         this.monthlyResultList = [];
         this.monthlyResultBySupplier = [];
         this.monthlyResultByPart = [];
@@ -20,14 +21,16 @@ class ViewMonthlyResultsService {
 
         this.multipleSelection = false;
         this.resetMonthlyResultsDataFilters();
+
+        this.vari = this.dataService.returnLanguage();
     }
 
-    getSelectedSupplierMonthlyResutls(supplierId) {
-        this.resultsFilters.supplier = supplierId;
+    getSelectedSupplierMonthlyResults(supplierId) {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
-
+        params.supplier = [supplierId];
+        
         this.dataService.getMonthlyResultsByCalcTypeLists(params).then(data => {
-            let message = data.message;
+            let message = data.data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -44,11 +47,12 @@ class ViewMonthlyResultsService {
             }
         });
     }
-    getMontnlyResultsData() {
+    getMonthlyResultsData() {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
+        params.supplier = [this.supplier];
 
         this.dataService.getMonthlyResultsLists(params).then(data => {
-            let message = data.message;
+            let message = data.data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -66,6 +70,31 @@ class ViewMonthlyResultsService {
             }
         });
     }
+    getDefaultMonthlyResultsData(suppliers) {
+        if ( suppliers ) {
+            let params = angular.merge(this.getParamBase(), this.resultsFilters);
+            params.supplier =suppliers;
+            this.dataService.getMonthlyResultsLists(params).then(data => {
+                let message = data.data.message;
+                $log.info('message', message);
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.monthlyResultList = data.data.monthlyResultList;
+                    this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
+                    this.monthlyResultByPart = data.data.monthlyResultByPart;
+                    this.monthlyResultByCommodity = data.data.monthlyResultByCommodity;
+                    angular.element('#tabSupplierGridView').trigger('click');
+                }
+            });
+        }
+        
+    }
 
     resetMonthlyResultsDataFilters() {
         //Main Page Variables
@@ -74,7 +103,7 @@ class ViewMonthlyResultsService {
         this.resultsFilters.businessUnitHeader = "";
 
         // Search Parameters
-        this.resultsFilters.supplier = "";
+        this.supplier = "";
         this.resultsFilters.supplierName = "";
         this.resultsFilters.supplierType = "";
         this.resultsFilters.supplierCategory = "";

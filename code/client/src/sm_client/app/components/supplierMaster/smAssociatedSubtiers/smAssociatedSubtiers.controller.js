@@ -66,6 +66,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         }
 
         this.loadSMAssociatedSubtiersGrid();
+        this.applyMenuItemAccess(); 
             
         this.smDomainData.smLine =  this.smAssociatedSubtiersGridData;
         
@@ -462,6 +463,20 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
     //         return null;
     //     }
     // }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmAssocSubViewOnly = true;
+        this.smAssociatedSubtiersgridCanEdit = false;
+    }
     
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');

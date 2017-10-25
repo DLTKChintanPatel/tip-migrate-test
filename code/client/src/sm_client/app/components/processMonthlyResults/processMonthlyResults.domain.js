@@ -40,8 +40,8 @@ class ProcessMonthlyResultsDomain {
         this.monthlyResultsData = result;
     }
 
-    getMonthlyResultsData(){
-        return this.monthyResultsData;
+    getMonthlyResultsData() {
+        return this.monthlyResultsData;
     }
 
     static factory () {
