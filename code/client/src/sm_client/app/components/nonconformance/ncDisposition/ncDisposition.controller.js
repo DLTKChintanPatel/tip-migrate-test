@@ -449,7 +449,7 @@ class ncDispositionController extends NonconformanceController {
         // if(ncType.mustEnterNonconformDesc == "P"){
         //     this.lookUpUIElementById["ncDesc"].isRequired = true;
         // }
-        
+        this.lookUpUIElementById["dispDescription"].isRequired = true
         this.lookUpUIElementById["causeCode"].isRequired = false;
         if(this.ncType.fillCcWd == 'T'){
             this.lookUpUIElementById["causeCode"].isRequired = true;
