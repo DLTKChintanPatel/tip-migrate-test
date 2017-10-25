@@ -1,19 +1,12 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMListParentId" class="white-bk">
         <div class="row">
-            <div class="col-sm-7">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
-                    <span class="glyphicon glyphicon-step-backward "></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
-                    <span class="glyphicon glyphicon-backward "></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
-                    <span class="glyphicon glyphicon-forward "></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
-                    <span class="glyphicon glyphicon-step-forward "></span>
-                </button>
+            <div class="col-sm-12">
+                <button class="btn" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
+                <label>
+                    <input type="checkbox" id="multipleSelection" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection">
+                    {{vm.vari[0].MULTIPLE_SELECTIONS}}
+                </label>
             </div>
         </div>
         <tipgrid gridcontainer="vm.smPartCertificationGridContainer" gridconfig="vm.smPartCertificationGridConfig" results="vm.smPartCertificationGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
@@ -27,6 +20,56 @@
             <div class="col-sm-12">
                 <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentText"></textarea>
                 <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>                    
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Part Certification Mass Update box modal -->
+<div class="modal" id="massUpdate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="routeCode">{{vm.vari[0].CERTIFIED}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions"></select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="routeCode">{{vm.vari[0].CERT_REV_CODE}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" class="input-sm" ng-model="vm.certRevCode"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="routeCode">{{vm.vari[0].CLEAR_EXISTING_CERT_CODE}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="checkbox" class="input-sm" ng-model="vm.clearExistingCertRev"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button class="btn btn-default " type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
             </div>
         </div>
     </div>
