@@ -12,6 +12,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridInstance = null;
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.smListGridContainer = 'smListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
        // this.smListGridConfig = this.getListGridConfig();

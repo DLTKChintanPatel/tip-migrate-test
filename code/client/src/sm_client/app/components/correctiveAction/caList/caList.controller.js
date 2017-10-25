@@ -14,7 +14,12 @@ class CaListController extends CorrectiveActionController {
         this.caListGridContainer = 'caListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListgridCanEdit = false;
-        this.qyeryButton = true;
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        if(this.internalUser){
+            this.qyeryButton = true;
+        }else{
+            this.qyeryButton = false;
+        }
         this.gridConfigName = "";
         this.caListConfigGenericName = 'calist';
         this.caTypeListConfigGenericName = 'catypelist';
