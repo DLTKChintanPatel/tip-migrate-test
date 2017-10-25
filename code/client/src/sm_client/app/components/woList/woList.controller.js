@@ -384,7 +384,6 @@ class WoListController extends ComponentController {
         this.rowKey;
         this.rowKeyToCollapse = -1;
         this.pageIndex=0;
-		this.dataService.returnLanguage();
         super.activate();
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -393,14 +392,7 @@ class WoListController extends ComponentController {
         let frcPasswordChg = 0;
         frcPasswordChg = this.dataService.getUser().getUserData().setupObj.frcPasswordChg;
         this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
-        //  $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', (e) => {
-        //         console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
-        //         self.setLanguage();
-        // });
-        /** $timeout(function(){
-            $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
-            self.setLanguage();
-        },1500); */
+
         console.log("LogedIn UserId",this.dataService.getUser().getUserData().loginId);
         let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
         if(!hasLangObj){

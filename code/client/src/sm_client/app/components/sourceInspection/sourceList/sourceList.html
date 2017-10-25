@@ -3,7 +3,7 @@
         <tipgrid gridcontainer="vm.sourceListGridContainer" gridconfig="vm.sourceListGridConfig" results="vm.siListGridData" gridcanedit="vm.sourceListgridCanEdit"></tipgrid>
         <div class="fixed-footer-button">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T'">{{vm.vari[0].CREATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T'">{{vm.vari[0].CREATE}}</button>
             </div>
         </div>
     </div>
@@ -23,8 +23,9 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].SUPPLIER}}</label>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled>
+                                <div class="col-sm-8">
+                                    <select ng-value="vm.userData.restrictSupplier" class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers">  </select>  
+                                    <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                     <br/>
                                 </div>
                             </div>

@@ -16,8 +16,25 @@
                     <div class="panel panel-default panel-border" id="panel1">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vm.vari[0].QUERY_BUILDER}}</a>
+                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;">{{vm.vari[0].QUERY_BUILDER}}</a>
+
+                                <span class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
+                                    <a ng-click="vm.openSaveQueryModal();" class="link-with-no-after-text">
+                                        <icon class="fa fa-save"></icon><!-- 
+                                        <icon class="glyphicon glyphicon-ok"></icon> -->
+                                    </a>
+                                    <a ng-click="vm.openDeleteQueryModal();" class="link-with-no-after-text">
+                                        <icon class="fa fa-trash-o"></icon><!-- 
+                                        <icon class="glyphicon glyphicon-remove-circle"></icon> -->
+                                    </a>
+                                    <a ng-click="vm.openModalToEditQuery();" class="link-with-no-after-text">
+                                        <icon class="fa fa-edit"></icon><!-- 
+                                        <icon class="glyphicon glyphicon-edit"></icon> -->
+                                    </a>
+                                    <select ng-model="vm.currentQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.queryId as query.queryName for query in vm.savedQueries"></select>
+                                </span>
                             </h4>
+                            
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse">
                             <!--<div class="panel-body">
@@ -35,49 +52,49 @@
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div> -->
-                        </div>
+                            </div>
                             <div class="form-group col-xs-12 col-sm-6 col-md-4 col-sm-2" ng-repeat="element in vm.quantityView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-              <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-                <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-        </div>     
-        <div class="fixed-footer-button">
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].APPLY}}</button>
-            </div>
-            <!-- <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CANCEL}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
-            </div>   
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-show="vm.smPwadmin.allowProcNew == 'T'" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
-            </div> -->
         </div>
-        <div>  
-            <tipgrid gridcontainer="vm.smListGridContainer" gridconfig="vm.smListGridConfig" results="vm.smListGridData"></tipgrid>  
+        <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+            <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
         </div>
+    </div>     
+    <div class="fixed-footer-button">
+        <div class="div-display-inline"> 
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
+        </div>
+        <div class="div-display-inline"> 
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].APPLY}}</button>
+        </div>
+        <!-- <div class="div-display-inline"> 
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
+        </div>
+        <div class="div-display-inline"> 
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CANCEL}}</button>
+        </div>
+        <div class="div-display-inline"> 
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+        </div>
+        <div class="div-display-inline"> 
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
+        </div>   
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-show="vm.smPwadmin.allowProcNew == 'T'" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
+        </div> -->
+    </div>
+    <div>  
+        <tipgrid gridcontainer="vm.smListGridContainer" gridconfig="vm.smListGridConfig" results="vm.smListGridData"></tipgrid>  
+    </div>
     </div>
 </div>
 <!-- SurveyResults warning model -->
@@ -89,6 +106,45 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="SaveQueryModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{'TBD - Save Query' || vm.vari[0].SAVE_QUERY_MODAL_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ 'TBD - Name this query and save it for quick access from the top dropdown' || vm.vari[0].SAVE_QUERY_MODAL_DESC }}
+                </div>
+                <div class="padding-sevenpx">
+                        <input type="text" ng-model="vm.newQueryName" class="form-control"/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="!vm.newQueryName">{{ 'TBD - Save' || vm.vari[0].SAVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="DeleteQueryModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{'TBD - Delete Query' || vm.vari[0].DELETE_QUERY_MODAL_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ 'TBD - Are you sure you want to delete the selected query?' || vm.vari[0].DELETE_QUERY_MODAL_DESC }}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteQuery();">{{ 'TBD - Delete Query' || vm.vari[0].DELETE_QUERY_MODAL_TITLE}}</button>
             </div>
         </div>
     </div>

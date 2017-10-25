@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class SmProcessCapabilityController extends SupplierMasterController {
-    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smProcessCapability', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor(smProcessCapabilityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('smProcessCapability', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -16,13 +16,25 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.smProcessCapabilityGridGenericName = this.enums.PROCESS_CAPABILITY_GRID_GENERIC_NAME;
         this.processCodesSelectGridContainer = this.enums.PROCESS_CODES_SELECT_GRID_CONTAINER;
         this.processCodesSelectGridGenericName = this.enums.PROCESS_CODES_SELECT_GRID_GENERIC_NAME;
-        this.smProcessCapabilityGridConfig = this.getListGridConfig();
+        
+        if (this.vari) {
+            this.smProcessCapabilityGridConfig = this.getListGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.smProcessCapabilityGridConfig = self.getListGridConfig(self.vari);
+            });
+        }
+        
         this.gridCanEdit = true;
         this.initAttachmentBars();
         this.loadCapabilityList();
 
-        this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();        
-        this.loadProcessCapabilities(this.suppliermasterSelectedRow);
+        this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord(); 
+        if (this.suppliermasterSelectedRow){
+            this.loadProcessCapabilities(this.suppliermasterSelectedRow);
+        }       
     }
 
     initAttachmentBars() {
@@ -91,7 +103,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 if((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)){
                     let dataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
                     let hasEditData = dataGrid.hasEditData();
-                    console.log('hasEditDataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ', dataGrid.hasEditData());
+                    console.log('hasEditData ', dataGrid.hasEditData());
                     let deferred = gridSaveEditData(this.smProcessCapabilityGridContainer);
                     deferred.done(function (result) {
                         self.saveProcessCapability(true);

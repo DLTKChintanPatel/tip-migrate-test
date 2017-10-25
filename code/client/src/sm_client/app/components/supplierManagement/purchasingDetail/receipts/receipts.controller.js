@@ -4,8 +4,8 @@ import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
 
 class ReceiptsController extends PurchasingDetailController{
-    constructor(receiptsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope){
-        super(receiptsService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope);
+    constructor(receiptsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+        super(receiptsService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.receiptsService = receiptsService;   
@@ -14,7 +14,15 @@ class ReceiptsController extends PurchasingDetailController{
         this.receiptsList = this.receiptsService.currentPOLine.receipts;
 
         this.gridContainer = 'gridContainer';
-        this.gridConfig = this.listGridConfig();
+        if (this.vari) {
+            this.gridConfig = this.listGridConfig(this.vari);
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.gridConfig = self.listGridConfig(self.vari);
+            });
+        }
         this.gridcanedit = false;
 
         $scope.$on('UPDATE_LANG',function(event,arg){

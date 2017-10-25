@@ -23,28 +23,26 @@
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active">
-            <!--<li id="auditList" role="presentation">-->
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.auditprocess.auditlist"
+        <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active" style="max-width:7em">
+            <a id="audits" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.auditlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].AUDITS}}
                 </a>
         </li>
-        <li id="auditTypeList" role="presentation" ng-if="!vm.userData.restrictSupplier && vm.userData.menuAccessMap.AMfrmAmType472" ui-sref-active="active">
-        <!--<li id="auditTypeList" role="presentation">-->
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.auditprocess.audittypelist"
+        <li id="auditTypeList" role="presentation" ng-if="!vm.userData.restrictSupplier && vm.userData.menuAccessMap.AMfrmAmType472" ui-sref-active="active" style="max-width:14em">
+            <a id="uiConfig" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.audittypelist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].UI_CONFIG}}
                 </a>
         </li>
-        <li id="auditIdentification" role="presentation" ui-sref-active="active">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" style="width:180px;" ui-sref="app.auditprocess.auditidentification"
+        <li id="auditIdentification" role="presentation" ui-sref-active="active" style="max-width:16em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.auditidentification"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].AUDIT_IDENTIFICATION}}
                 </a>
         </li>
-        <li id="auditResults" role="presentation" ui-sref-active="active">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" style="width:150px;" ui-sref="app.auditprocess.auditresult"
+        <li id="auditResults" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.auditresult"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].AUDIT_RESULTS}}
                 </a>

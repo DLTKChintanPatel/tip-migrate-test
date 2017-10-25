@@ -22,31 +22,35 @@ class smQAService {
         return this.dataService.saveQualitativeAnanlysisData(request).then(result => result.data);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, viewonly){
         let columns = [
             {            
                 alignment: 'center',
                 dataField: 'qicCode',
                 caption: lang.QIC_CODE,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             }, 
             {
                 alignment: 'center',
                 dataField: 'qicWeight',
                 caption: lang.QIC_WEIGHT,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             }, 
             {
                 alignment: 'center',
                 dataField: 'rank',
                 caption: lang.QIC_RANK,
-                dataType: 'number'
+                dataType: 'number',
+                allowEditing: !viewonly
             },
             {
                 alignment: 'center',
                 dataField: 'score',
                 caption: lang.SCORE,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             } 
             
         ];

@@ -13,6 +13,7 @@ class NonconformanceDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
+        this.isStateFromNcUIConfig = false;
     }
 
     dumpToLog(){
@@ -58,6 +59,14 @@ class NonconformanceDomain {
 
     getNcType(){
         return this.ncType;
+    }
+
+    setIsStateFromNcUIConfig(value){
+        this.isStateFromNcUIConfig = value;
+    }
+
+    getIsStateFromNcUIConfig(){
+        return this.isStateFromNcUIConfig
     }
 
     getNcSerialMasterList(){

@@ -95,6 +95,12 @@
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
+                                                            <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row audit-result-accordian-internal-margin">
+                                                        <div class="col-md-12 col-sm-12" style="">
                                                             <label>{{vm.vari[0].PERCENT_OF_MAX_WEIGHTED_SCORE}}</label>
                                                             <input type="text" ng-model="vm.uiDataSource.pcntMaxWeighted" ng-readonly="true" class="form-control"/>
                                                         </div>
@@ -122,7 +128,7 @@
             </div>
             <div class="fixed-footer-button">
                 <div class="div-display-inline"> 
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.userData.restrictSupplier" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>

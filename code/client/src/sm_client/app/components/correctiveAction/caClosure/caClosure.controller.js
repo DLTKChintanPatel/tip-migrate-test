@@ -5,13 +5,13 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.caClosureService = caClosureService;
         this.lookUp = {};
         this.caDomainData = this.domain.getDomainData();
-        this.caType = this.caDomainData.caTypes;
+        this.caType = this.caDomainData.caTypes? this.caDomainData.caTypes : this.domain.getCaType();
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caDomainData.caResults;
         this.scope = {};
@@ -19,6 +19,7 @@ class CaClosureController extends CorrectiveActionController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
+        this.isFromCaUIConfig = false;
         this.activate();
     }
     
@@ -58,11 +59,11 @@ class CaClosureController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-        this.teamRecognitionView = {
+        this.sortableOptionsTeamRecognitionView = {
             disabled : true
         }
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+        if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
@@ -342,12 +343,24 @@ class CaClosureController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsClosure336){
-            this.warningMessage = "You are not authorized to access Corrective Action at status of 'WCL'";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsClosure336.accessType == "V"){
-            this.setScreenViewOnly();
-        }
+         if(this.isFromCaUIConfig == false){
+            if(!this.restrictSupplier.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Closure Tab";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Closure Tab";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+         }
     }
 
     process() {
@@ -406,7 +419,7 @@ class CaClosureController extends CorrectiveActionController {
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
-            typeCode: this.caType.type,
+            typeCode: this.caType ? this.caType.type : null,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -437,7 +450,12 @@ class CaClosureController extends CorrectiveActionController {
             this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                // this.setScreenViewOnly();
+                this.isCaViewOnly = true
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }

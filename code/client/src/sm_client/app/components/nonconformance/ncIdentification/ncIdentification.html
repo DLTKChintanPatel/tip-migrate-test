@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="NCIdentificationParentId" class="white-bk">
-        <tipadminuidrawer  sortable-obptions="vm.sortableOptionsNcDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNcDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-repeat="element in vm.criticalView">
@@ -30,11 +30,13 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelData()" >{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-            <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>
             </div>   
+        </div>
+        <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig">
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+            </div>
         </div>
     </div>
 </div>
@@ -95,7 +97,7 @@
                 {{vm.warningMessForLot}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForLotClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                    
+                <!-- <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForLotClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                     -->
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForLotClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
@@ -219,7 +221,7 @@
                                 <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  ng-model="vm.startSerialNum"> 
+                                <input type="number" class="form-control input-width"  ng-model="vm.startSerialNum"> 
                             </div>
                         </div>
                         <div class="row">
@@ -227,7 +229,7 @@
                                 <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  ng-model="vm.endSerialNum"> 
+                                <input type="number" class="form-control input-width"  ng-model="vm.endSerialNum"> 
                             </div>
                         </div>
                         <div class="row">

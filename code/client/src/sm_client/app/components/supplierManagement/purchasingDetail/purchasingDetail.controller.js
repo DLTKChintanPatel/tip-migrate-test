@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys,gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
-    constructor(purchasingDetailService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope) {
-        super('purchasingDetail', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope);
+    constructor(purchasingDetailService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout) {
+        super('purchasingDetail', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.parent = SupplierManagementController;
@@ -39,13 +39,16 @@ class PurchasingDetailController extends SupplierManagementController{
             this.pdService.userCanEdit = false;
         }
         $log.info("SRfrmRiPoLineItem3: " + this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType);
-       
+        if (this.userData.restrictSupplier) {
+            this.pdService.userCanEdit = false;
+        }
+
         if ( this.pdService.currentPOLine.shipments ) {
             $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
             if (this.pdService.currentPOLine.shipments.length > 0) {
                 this.moveToFirstShipment();
             }
-        }
+        }       
     }
 
     moveToFirstShipment(){

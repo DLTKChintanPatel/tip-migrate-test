@@ -17,7 +17,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.canCompleteReopen = true;
         this.userData = this.dataService.getUser().getUserData();
         this.recordIsViewOnly = $stateParams.recordIsViewOnly != null ? $stateParams.recordIsViewOnly: true;//fromState Params
-        this.gridCanEdit = this.recordIsViewOnly;
+        this.gridCanEdit = !this.recordIsViewOnly;
         this.isRowUpdated = false
         this.currentRowIsReadOnly = false;
         this.selectTask = false;
@@ -26,10 +26,19 @@ class NcTaskPlanController extends NonconformanceController {
         // this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
         this.lineNumber = $stateParams.lineNumber;
-        this.activate();
+        
+        let self = this;
+        if (this.vari) {
+            this.activate(self);
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.activate(self);;
+            });
+        }
     }
     
-    activate() {
+    activate(self) {
         super.activate();
         this.ncDomainData = this.domain.getNcData();
         this.ncPwadmin = this.ncDomainData.ncPwadminObject;
@@ -42,7 +51,7 @@ class NcTaskPlanController extends NonconformanceController {
         // this.ncPwadmin.allowTaskEditOutOfSeq = 'F'
         //TEST DATA
         this.ncRecord = this.ncDomainData.ncRecord;
-        if(!this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "T"){
+        if(!this.gridCanEdit || this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' || this.ncPwadmin.allowTaskPlanSequence == "F"){
             this.addDeleteDisable = true;
         }
         if(this.ncPwadmin.allowTaskPlanSequence == "F"){

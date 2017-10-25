@@ -51,8 +51,7 @@ class AppController extends ComponentController {
         this.vari=[{}];
         this.languageArray = [];
         this.languageCodeArray =[];
-        //TODO This needs to be set from a system setting
-        this.companyName = "MK Aerospace";
+        this.companyName;
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
         this.vari[0].ORDER_QTY = "LOADING...";
@@ -81,8 +80,14 @@ class AppController extends ComponentController {
                 //If userData does not returned from the server try again
                 setTimeout(this.waitForUserData, 1000);
             }
+
         }
         this.waitForUserData();
+        // this.waitForUserData = () =>{
+        //     if((!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))){
+
+        //     }
+        // }
         // this.isSFS = false;
         var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
@@ -108,6 +113,7 @@ class AppController extends ComponentController {
             this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
             this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
+            this.companyName = this.dataService.getUser().getUserData().businessUnitObj.businessName;
         }
                 
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done

@@ -14,7 +14,7 @@ import ncClosure from './ncClosure/ncClosure';
 import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 import ncDisposition from './ncDisposition/ncDisposition';
-// import caFollowUp from './caFollowUp/caFollowUp';
+import ncTypeList from './ncTypeList/ncTypeList';
 /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 /// import auditResult from './auditResult/auditResult';
 import nonconformanceDomain from './nonconformance.domain';
@@ -30,6 +30,7 @@ let nonconformance = angular.module('app.nonconformance', [
      ncTaskPlan.name,
      ncDisposition.name,
      ncClosure.name,
+     ncTypeList.name
     //  caDiscrepancy.name,
     //  caFollowUp.name
 ])

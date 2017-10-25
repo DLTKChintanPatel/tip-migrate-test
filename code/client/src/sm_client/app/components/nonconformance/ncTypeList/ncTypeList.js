@@ -6,22 +6,22 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import smListComponent from './smList.component';
-import smListService from './smList.svc';
+import ncTypeListComponent from './ncTypeList.component';
+import ncTypeListService from './ncTypeList.svc';
 
-let smList = angular.module('smList', [
+let ncTypeList = angular.module('ncTypeList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.suppliermaster.smlist', {
-                url: '/smlist',
-                template: '<smlist></smlist>'
+            .state('app.nonconformance.nctypelist', {
+                url: '/nctypelist',
+                template: '<nctypelist></nctypelist>'
             });
     })
-.directive('smlist', smListComponent)
-.factory('smListService', smListService.factory);
+.directive('nctypelist', ncTypeListComponent)
+.factory('ncTypeListService', ncTypeListService.factory);
 
-export default smList;
+export default ncTypeList;

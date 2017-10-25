@@ -9,9 +9,10 @@ class ncListService {
     getNcListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            supplier: userData.restrictSupplier,
+            loginId: userData.loginId,
+            suppliers: userData.suppliers,
             businessUnit: userData.businessUnit,
-            securityGroups: userData.securityGroups
+            securityGroups: userData.securityGroups,
         }
         return this.dataService.getNcList(request).then(result => result.data);
     }
@@ -44,7 +45,12 @@ class ncListService {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
-            }, 
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncSupplier',
+                caption: lang.SUPPLIER
+            },  
             {
                 alignment: 'center',
                 dataField: 'ncNumber',
@@ -109,7 +115,7 @@ class ncListService {
         return columns;
     }
 
-     getNcTypeListGridColumns(lang){
+    getNcTypeListGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',

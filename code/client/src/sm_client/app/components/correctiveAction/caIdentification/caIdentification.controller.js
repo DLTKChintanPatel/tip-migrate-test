@@ -5,13 +5,14 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location) {
-        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $location);
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
-
+        this.isFromCaUIConfig = false;
+        this.isCaViewOnly = false;
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -21,6 +22,7 @@ class CaIdentificationController extends CorrectiveActionController {
      activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
+
         this.lookUp = {};
         this.caRecord = {};
         this.caIdentificationData = this.domain.getDomainData();
@@ -65,9 +67,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }).join(', ');
             }
         }
-
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(/*this.userData.restrictSupplier || */ !this.userData.isAdmin){
+        if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }
@@ -130,6 +131,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 dataSourceName: "caRecord",
                 bindValue: "caPo",
                 ngBlurEventName: "lookUpPart",
+                ngChangeEventName: "updateReleaseNum"
             },
             {
                 id: "caPnRev",
@@ -188,6 +190,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 bindValue: "caDateCreat",
             },
             {
+                id: "releaseNum",
+                elementType: "number",
+                displayLabelID: "RELEASE_NUM",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "releaseNum",
+                ngBlurEventName: "lookUpPart"
+            },
+            {
                 id: "caSupPn",
                 elementType: "input",
                 displayLabelID: "SUPPLIER_PART_NUMBER",
@@ -208,7 +221,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caCommodity",
-            }
+            },
+            {
+                id: "caSupplier",
+                elementType: "dropdown",
+                displayLabelID: "SUPPLIER",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caSupplier",
+                dropdownselection: "supplierList"
+            },   
         ];
         this.quantityView = [
             {
@@ -381,6 +404,7 @@ class CaIdentificationController extends CorrectiveActionController {
      /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
     bindDataToScreen() {
         this.caRecord = this.caIdentificationData.caResults? this.caIdentificationData.caResults : this.caRecord;
+        this.populateCodes();
         if(!this.caIdentificationData.caResults){
             this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
         } 
@@ -391,18 +415,36 @@ class CaIdentificationController extends CorrectiveActionController {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
 
+    populateCodes(){
+        this.caRecord.supplierList = [];
+        if(this.userData.suppliers){
+            for(var i=0; i < this.userData.suppliers.length; i++){
+                this.caRecord.supplierList.push(this.userData.suppliers[i]);
+            }
+        }
+    }
+
+    updateReleaseNum() {
+        if(this.caRecord && this.caRecord.caPo){
+            this.caRecord.releaseNum = 0;
+        }else if(this.caRecord){
+            this.caRecord.releaseNum = null;
+        }
+    }
+
     lookUpPart() {
         if(this.caIdentificationData.caTypes.poNumberValidate === "O"){
             return;    
         }
         console.log('ngblur');
         let params = {
-            supplierNum: this.userData.restrictSupplier,
+            supplierNum: this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier,
             businessUnit: this.userData.businessUnit,
             poNumber: this.caRecord.caPo,
-            poLine: this.caRecord.caLn
+            poLine: this.caRecord.caLn,
+            releaseNum: this.caRecord.releaseNum
         }
-        if(params.poNumber && params.poLine){
+        if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)){
             this.caIdentificationService.validatePO(params)
                 .then(data => {
                     let message = data.message;
@@ -430,6 +472,7 @@ class CaIdentificationController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.formatDate();
+        this.populateCodes();
         this.caRecordOrig = angular.copy(this.caRecord);
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
@@ -509,11 +552,24 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PStsDiscrepancy336){
-            this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
-            this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
-            this.setScreenViewOnly();
+        if(this.isFromCaUIConfig == false){
+            if(this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            else if(!this.userData.restrictSupplier){
+                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                    this.setScreenViewOnly();
+                }
+            }
+            
         }
     }
 
@@ -527,7 +583,10 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo){
             isValid = isValid ? false : isValid;
         }
-        if(this.lookUpUIElementById["caLn"].isRequired && !this.caRecord.caLn){
+        if(this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn)){
+            isValid = isValid ? false : isValid;
+        }
+        if(this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)){
             isValid = isValid ? false : isValid;
         }
         if(!isValid){
@@ -543,7 +602,8 @@ class CaIdentificationController extends CorrectiveActionController {
         let caType = this.caIdentificationData.caTypes;
         this.lookUpUIElementById["caSummary"].drawRedBorder = this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary ? true : false;
         this.lookUpUIElementById["caPo"].drawRedBorder = this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo ? true : false;
-        this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && !this.caRecord.caLn ? true : false;
+        this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn) ? true : false;
+        this.lookUpUIElementById["releaseNum"].drawRedBorder = (this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)) ? true : false;
     }
 
     /**Draw red borders around required fields. */
@@ -555,8 +615,9 @@ class CaIdentificationController extends CorrectiveActionController {
     drawAsterisks() {
         let caType = this.caIdentificationData.caTypes;
         this.lookUpUIElementById["caSummary"].isRequired = caType.forceCaSummary === 'T'? true : false;
-        this.lookUpUIElementById["caPo"].isRequired = caType.poNumberValidate === 'V'? true : false;
-        this.lookUpUIElementById["caLn"].isRequired = caType.poNumberValidate === 'V'? true : false;
+        this.lookUpUIElementById["caPo"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+        this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+        this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -608,7 +669,12 @@ class CaIdentificationController extends CorrectiveActionController {
             let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
-            if(this.caRecord){
+            if(this.domain.getIsStateFromCaUIConfig() == true){
+                // this.setScreenViewOnly();
+                this.isCaViewOnly = true;
+                this.isFromCaUIConfig = true;
+            }
+            else if(this.caRecord){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 
@@ -628,9 +694,11 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caQtyNc"].isReadOnly = caType.lockCaQtyNc === 'T'? true : false;
             this.lookUpUIElementById["caPo"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caLn"].isReadOnly = caType.lockPoLineFld === 'T'? true : false;
+            this.lookUpUIElementById["releaseNum"].isReadOnly = caType.lockPoFld === 'T'? true : false;
             this.lookUpUIElementById["caSupPn"].isVisible = caType.supplierPartValidate === 'D'? false : true;
             this.lookUpUIElementById["caPo"].isVisible = caType.poNumberValidate === 'D'? false : true;
             this.lookUpUIElementById["caLn"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then PO line is not needed
+            this.lookUpUIElementById["releaseNum"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then release number is not needed
         }
     }
 
@@ -706,6 +774,16 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         return doLogout;
     }  
+
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
+    }
 
 }
 
