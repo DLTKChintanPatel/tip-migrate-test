@@ -104,7 +104,7 @@ class AuditListController extends AuditProcessController {
     loadAuditList() {
         this.auditListGridData = this.auditListService.getAuditListData()
             .then(data => {
-                $log.info('Received: ', data);
+                $log.info('loadAuditList Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }
