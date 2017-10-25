@@ -2884,6 +2884,9 @@ attachmentbar .noMargin {
 .violet-border-top {
   border-top: 5px solid #7B0099; }
 
+.red-border-top {
+  border-top: 5px solid red; }
+
 .font-500 {
   font-weight: 500 !important; }
 
