@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 import supplierMasterComponent from './supplierMaster.component';
 import supplierQuery from './supplierQuery/supplierQuery';
 import supplierMasterDomain from './supplierMaster.domain';
-import smList from './smList/smList';
+//import smList from './smList/smList';
 import smGeneral from './smGeneral/smGeneral';
 import smAddress from './smAddress/smAddress';
 import smCurrentRating from './smCurrentRating/smCurrentRating';
@@ -41,7 +41,6 @@ let supplierMaster = angular.module('app.suppliermaster', [
     'ui.router',
     'ui.bootstrap',
    supplierQuery.name,
-    smList.name,
     smGeneral.name,
     smAddress.name,
     smCurrentRating.name,
