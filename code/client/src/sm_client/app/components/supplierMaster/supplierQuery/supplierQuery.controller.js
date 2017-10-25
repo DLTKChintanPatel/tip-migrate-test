@@ -70,7 +70,6 @@ class SupplierQueryController extends SupplierMasterController {
         //if (this.domain.getQuery()){
             this.loadSupplierList(this.domain.getQuery());
         //} 
-
         this.getUserSavedQueries();
     }
 
@@ -102,12 +101,12 @@ class SupplierQueryController extends SupplierMasterController {
 
         self.isSavedQueryLoaded = false;
 
-        self.savedQueryCounter = 1;
+        let savedQueryCounter = 1;
         self.savedQueries.forEach(function (query, index) {
             // generate a queryId for each query, which can be used for the select box
-            query.queryId = self.savedQueryCounter++;
+            query.queryId = savedQueryCounter++;
             
-            // if there is a default query, set that to currentQuery
+            // load the 1st query by default
             if (index === 0) {
                 self.currentQueryId = query.queryId;
                 self.currentQuery = query;
@@ -120,9 +119,21 @@ class SupplierQueryController extends SupplierMasterController {
             //     query.sortOrder = index + 1;
             // }
         });
+
+        // if save query action was completed, find the newly saved query and load it.
+        if (self.querySaveComplete && self.savedQueries.length) {
+            self.querySaveComplete = false;
+            let savedQuery = self.findSavedQueryByName(self.newQueryName);
+            self.currentQueryId = savedQuery.queryId;
+            self.currentQuery = savedQuery;
+            self.isSavedQueryLoaded = true;
+        }
+
         
         if (self.currentQueryId) {
             self.onChangeOfSavedQueryDropdown();
+        } else {
+            self.clearFilters();
         }
     }
 
@@ -136,6 +147,28 @@ class SupplierQueryController extends SupplierMasterController {
         return this.savedQueries.find(function (query) {
             return query.queryName === name;
         });
+    }
+
+    openDeleteQueryModal() {
+        if (!this.currentQueryId) {
+            return;
+        }
+        angular.element('#DeleteQueryModal').modal('show');
+    }
+
+    deleteQuery() {
+        var self = this;
+        this
+            .supplierQueryService
+            .deleteUserSavedQuery({
+                loginId: this.userData.loginId,
+                queryName: this.currentQuery.queryName,
+                queryDetails: 'na'
+            }).then(data => {
+                console.log('query deleted successfully');
+                self.newQueryName = "";
+                self.getUserSavedQueries();
+            });
     }
 
     getListGridConfig(){
@@ -407,62 +440,71 @@ class SupplierQueryController extends SupplierMasterController {
             
      }
 
-    saveQuery() {
-        // this.currentQueryId = 2;
-        // this.currentQuery = this.findSavedQueryById(2);
-        if(this.validateQueryBuilderRequiredFields()){
-            // let query = this.queryBuilder();
-            // let requestData = {
-            //     "query": query
-            // }
-            // this.supplierQueryService.saveUserQuery(query)
-
-            let thizQueryData = {};
-            
-            thizQueryData.queryName = this.currentQuery ? this.currentQuery.queryName : 'first query';
-            /*if (!this.savedQueries.length) {
-                thizQueryData.isDefault = true;
-            }*/
-            
-            // thizQueryData.sortOrder = this.savedQueries.length + 1;
-            thizQueryData.queryCondition = [];
-            let tempCondition = {};
-            this.quantityView.forEach(function (element, index) {
-                let key = "columnValue";
-                let indexModulo3 = index%3;
-                if (indexModulo3 === 1) {
-                    key = "operationValue";
-                } else if (indexModulo3  === 2) {
-                    key = "criteriaValue";
-                }
-
-                if (element.dataSource && element.dataSource[element.bindValue]) {
-                    tempCondition[key] = element.dataSource[element.bindValue];
-                }
-
-                if (indexModulo3 === 2) {
-                    thizQueryData.queryCondition.push(tempCondition);
-                    tempCondition = {};
-                }
-            });
-            this
-                .supplierQueryService
-                .saveUserSavedQuery({
-                    loginId: this.userData.loginId,
-                    queryName: thizQueryData.queryName,
-                    queryDetails: JSON.stringify(thizQueryData)
-                    // sortOrder: query.sortOrder
-                })
-                .then(data => {
-                    $log.info('Received: ', data);
-                });
-        } else {
+     openSaveQueryModal() {
+         let isValid = false;
+         try {
+            isValid = this.validateQueryBuilderRequiredFields();
+         } catch (e) {
+            console.log('some error while validating query builder');
+         }
+         if(!isValid) {
             this.warningMessage = 'TBD - error message to let user know that the query isn\'t valid.' || this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
-        }
+            return;
+         }
+         if (this.currentQuery) {
+             this.newQueryName = this.currentQuery.queryName;
+         }
+        angular.element('#SaveQueryModal').modal('show');
+     }
+
+    saveQuery() {
+        let thizQueryData = {};
+        var self = this;
+        
+        thizQueryData.queryName = this.newQueryName;
+        /*if (!this.savedQueries.length) {
+            thizQueryData.isDefault = true;
+        }*/
+        
+        // thizQueryData.sortOrder = this.savedQueries.length + 1;
+        thizQueryData.queryCondition = [];
+        let tempCondition = {};
+        this.quantityView.forEach(function (element, index) {
+            let key = "columnValue";
+            let indexModulo3 = index%3;
+            if (indexModulo3 === 1) {
+                key = "operationValue";
+            } else if (indexModulo3  === 2) {
+                key = "criteriaValue";
+            }
+
+            if (element.dataSource && element.dataSource[element.bindValue]) {
+                tempCondition[key] = element.dataSource[element.bindValue];
+            }
+
+            if (indexModulo3 === 2) {
+                thizQueryData.queryCondition.push(tempCondition);
+                tempCondition = {};
+            }
+        });
+        this
+            .supplierQueryService
+            .saveUserSavedQuery({
+                loginId: this.userData.loginId,
+                queryName: thizQueryData.queryName,
+                queryDetails: JSON.stringify(thizQueryData)
+                // sortOrder: query.sortOrder
+            })
+            .then(data => {
+                $log.info('Received: ', data);
+                self.querySaveComplete = true;
+                self.getUserSavedQueries();
+            });
     }
 
     onChangeOfSavedQueryDropdown() {
+        this.clearFilters();
         this.currentQuery = this.findSavedQueryById(this.currentQueryId);
         this.prepareQuantityViewUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);

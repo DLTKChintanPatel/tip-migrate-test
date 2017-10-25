@@ -2823,3 +2823,9 @@ attachmentbar .noMargin {
     content: "\f044"; }
   .query-builder-action-controls .fa-save:before, .query-builder-action-controls .fa-floppy-o:before {
     content: "\f0c7"; }
+
+#SaveQueryModal .padding-sevenpx {
+  padding: 7px; }
+
+#SaveQueryModal button[disabled] {
+  cursor: not-allowed; }

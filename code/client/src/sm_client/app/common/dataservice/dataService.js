@@ -1567,7 +1567,11 @@ class DataService {
     }
 
     getUserSavedQueries(params) {
-        return this.doPut('/sm/getUserSavedQueries/', params);
+        return this.doPut('/sm/getUserSavedQueries', params);
+    }
+
+    deleteUserSavedQuery(params) {
+        return this.doPut('/sm/deleteUserSavedQuery', params);
     }
 
     getSMRatingHistory(params){
