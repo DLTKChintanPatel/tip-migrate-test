@@ -2,25 +2,25 @@
     <div id="SMListParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-disabled="vm.isSmCommodityViewOnly">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-disabled="vm.isSmCommodityViewOnly">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-disabled="vm.isSmCommodityViewOnly">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-disabled="vm.isSmCommodityViewOnly">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.clickAdd()">
+                <button class="btn btn-default" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmViewOnly"> 
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmCommodityViewOnly"> 
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -28,9 +28,9 @@
         <tipgrid gridcontainer="vm.smCommodityGridContainer" gridconfig="vm.smCommodityGridConfig" results="vm.smCommodityGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
         <div class="fixed-footer-button">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processMassUpdate()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processMassUpdate()">{{vm.vari[0].MASS_UPDATE}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.processMassUpdate()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.processMassUpdate()">{{vm.vari[0].MASS_UPDATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.createSM()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

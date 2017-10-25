@@ -20,7 +20,8 @@ class smCauseCorrectiveActionController extends supplierMasterController {
         this.smLineItem = {};
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
-        this.isCaViewOnly = false; 
+        this.isCaViewOnly = false;
+        this.isSmCauseViewOnly = false; 
         this.activate();
     }
     
@@ -760,6 +761,7 @@ class smCauseCorrectiveActionController extends supplierMasterController {
             }
             this.showHideFieldsBasedOnCaType();
             this.updateViews();
+            this.applyMenuItemAccess();
         });
     }
 
@@ -791,6 +793,21 @@ class smCauseCorrectiveActionController extends supplierMasterController {
                 angular.element('#warningMess').modal('show');
             }
         });
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmCauseViewOnly = true;
+        let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
     
     /** Convert all string date into javascript object to display in UI*/

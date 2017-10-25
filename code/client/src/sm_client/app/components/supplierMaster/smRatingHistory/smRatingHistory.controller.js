@@ -16,7 +16,9 @@ class SmRatingHistoryController extends SupplierMasterController {
 //        this.smTypeListGridContainer = 'smTypeListGridContainer';
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
-
+        this.userData = this.dataService.getUser().getUserData();
+        this.isSmRatingViewOnly = false;
+        this.gridCanEdit = true;
         if(this.domain.getSmRatingHistory().length > 0){
             this.smRatingHistoryGridData = this.domain.getSmRatingHistory();
         }else{
@@ -32,6 +34,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         super.activate();
         this.lookUp = {};
         this.currentRating = {};
+        this.applyMenuItemAccess();
     }
 
   getRatingHistoryGridConfig(){
@@ -1016,6 +1019,20 @@ class SmRatingHistoryController extends SupplierMasterController {
                 bindValue: "poDelivery",
             }
         ];
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmRatingViewOnly = true;
+        this.gridCanEdit = false;
     }
 
 }

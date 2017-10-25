@@ -11,7 +11,7 @@ class LetterDistributionController extends SupplierManagementController{
         this.parent = SupplierManagementController;
         this.letterDistributionService = letterDistributionService;   
         this.vari = this.dataService.returnLanguage();  
-
+        this.activate();
         this.letterSetupTypeList = [];
         this.supplierTypeList = [];
         this.srCategoryList = [];
@@ -23,8 +23,15 @@ class LetterDistributionController extends SupplierManagementController{
             this.vari = this.dataService.returnLanguage();
         });          
          
-        this.getSetupData();
+        this.getSetupData();    
+        this.applyMenuItemAccess();
     }
+
+    activate() {
+        super.activate();
+        this.userData = this.dataService.getUser().getUserData();
+    }
+
 
     getSetupData(){
         let params = this.getParamBase();
@@ -158,13 +165,23 @@ class LetterDistributionController extends SupplierManagementController{
         return params;
     }
 
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
 
-
+    /**Set scrren in view only mode */
+    setScreenViewOnly() {
+        this.isLetterDisViewOnly = true;
+    }
+          
     getParamBase(){
-        let userData = this.dataService.getUser().getUserData();
         return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
+                "loginId" : this.userData.loginId,
+                "businessUnit" : this.userData.businessUnit,
                 "moduleType" : "SR"
         } 
     }
