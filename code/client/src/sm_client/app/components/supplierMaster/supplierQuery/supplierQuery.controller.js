@@ -33,7 +33,8 @@ class SupplierQueryController extends SupplierMasterController {
         
        // this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
 
-       this.domain.query = this.getDefaultQuery();
+        this.domain.query = this.getDefaultQuery();
+        this.domain.setQuery(this.domain.query);
 
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
@@ -258,7 +259,7 @@ class SupplierQueryController extends SupplierMasterController {
                     if (data.message) {
                         this.$state.go('error', { data: data.message });                    
                     }else{
-                        this.smListGridData = data.slResultDTO;
+                        this.smListGridData = data.supplierListResponseDTO;
                     // this.caPwadmin = data.caPwadmin;
                     // this.domain.setCaPwadmin(this.caPwadmin);
                         // this.domain.setCAList(this.smListGridData);
@@ -1194,7 +1195,7 @@ getDefaultQuery(){
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
     if(result == ""){
-        defQyery = null;
+        defQyery = "AND (G_VENDOR.V_NUMBER is null)";
     }else{
         defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
     }
