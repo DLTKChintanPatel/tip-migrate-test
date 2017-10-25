@@ -2,26 +2,26 @@
     <div id="SMListParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-disabled="vm.isSmAssocSubViewOnly">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-disabled="vm.isSmAssocSubViewOnly">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-disabled="vm.isSmAssocSubViewOnly">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-disabled="vm.isSmAssocSubViewOnly">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <div class="div-display-inline" ng-show="vm.userCanEdit"> 
-                    <button class="btn btn-default" title="New" ng-disabled="!vm.subtAdd" ng-click="vm.clickAdd()">
+                    <button class="btn btn-default" title="New" ng-disabled="!vm.subtAdd || vm.isSmAssocSubViewOnly" ng-click="vm.clickAdd()">
                         <i class="glyphicon glyphicon-plus"></i>
                     </button>
-                    <button class="btn btn-default" title="Delete" ng-disabled="!vm.subtDel" ng-click="vm.clickDelete(false)">
+                    <button class="btn btn-default" title="Delete" ng-disabled="!vm.subtDel || vm.isSmAssocSubViewOnly" ng-click="vm.clickDelete(false)">
                         <i class="glyphicon glyphicon-minus"></i>
                     </button>
-                    <button class="btn btn-default" title="Cancel" ng-disabled="!vm.subtCancel" ng-click="vm.clickCancel()">
+                    <button class="btn btn-default" title="Cancel" ng-disabled="!vm.subtCancel || vm.isSmAssocSubViewOnly" ng-click="vm.clickCancel()">
                         <i class="glyphicon glyphicon-remove"></i>
                     </button>
                 </div>
@@ -33,9 +33,9 @@
         
         <div class="fixed-footer-button" ng-show="vm.userCanEdit">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()"  ng-disabled="vm.isSmAssocSubViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>
-        </div> -->
+        </div>
     </div>
 </div>
 <!-- Subtier warning model -->

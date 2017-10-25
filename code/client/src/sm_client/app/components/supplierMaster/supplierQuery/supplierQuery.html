@@ -16,7 +16,7 @@
                     <div class="panel panel-default panel-border" id="panel1">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;">{{vm.vari[0].QUERY_BUILDER}}</a>
+                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].QUERY_BUILDER}}</a>
 
                                 <span class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
                                     <a ng-click="vm.saveQuery();" class="link-with-no-after-text">
@@ -42,7 +42,7 @@
                             </div>-->
                             <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
                                 <b>{{vm.vari[0].NEW_QUERY}}</b>
-                                <button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.newQuery()">
+                                <button class="btn btn-default" ng-disabled="vm.isSmSupplierQueryViewOnly" ng-click="vm.newQuery()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                                 <br/><br/>
@@ -71,10 +71,10 @@
     </div>     
     <div class="fixed-footer-button">
         <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
         </div>
         <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].APPLY}}</button>
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].APPLY}}</button>
         </div>
         <!-- <div class="div-display-inline"> 
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
@@ -93,7 +93,7 @@
         </div> -->
     </div>
     <div>  
-        <tipgrid gridcontainer="vm.smListGridContainer" gridconfig="vm.smListGridConfig" results="vm.smListGridData"></tipgrid>  
+        <tipgrid gridcontainer="vm.smListGridContainer" gridconfig="vm.smListGridConfig" results="vm.smListGridData" gridcanedit="vm.gridCanEdit"></tipgrid>  
     </div>
     </div>
 </div>

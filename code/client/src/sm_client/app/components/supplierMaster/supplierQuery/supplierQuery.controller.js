@@ -15,8 +15,6 @@ class SupplierQueryController extends SupplierMasterController {
         this.smListGridContainer = 'smListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
        // this.smListGridConfig = this.getListGridConfig();
-        this.caListgridCanEdit = this.gridCanEdit;
-
         //
         this.vari = this.dataService.returnLanguage();        
         if (this.vari) {
@@ -48,7 +46,8 @@ class SupplierQueryController extends SupplierMasterController {
         this.smDataLabels = {};
         this.counter = 1;
         this.bindCounter = 1;
-        this.isSmViewOnly = false; 
+        this.isSmSupplierQueryViewOnly = false; 
+        this.gridCanEdit = true;
         this.originalTracker = [ 0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -381,6 +380,7 @@ class SupplierQueryController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
+            this.applyMenuItemAccess();
         });
       
     }  
@@ -1150,8 +1150,14 @@ getDefaultQuery(){
     var  defQyery= '';
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
-    defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+    if(result == ""){
+        defQyery = null;
+    }else{
+        defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+    }
+
     return defQyery;
+    
 }
 
 clearFilters() {
@@ -1244,6 +1250,22 @@ validateQueryBuilderRequiredFields() {
         }
         return isValid;    
 }
+
+
+applyMenuItemAccess() {
+    /*Based on menu item access set following flag
+      For accessType == "E" default permissions will apply*/
+    if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        this.setScreenViewOnly();
+    }
+}
+
+setScreenViewOnly() {
+    this.isSmSupplierQueryViewOnly = true;
+    this.gridCanEdit = false;
+    let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+    super.setScreenViewOnly(combinedArrayOfAllSection);   
+}    
 
 parametizeString(str0,str1,str2){
     //$log.info(string_parameterize("tableName.columnName","(col is null or col = '')"));

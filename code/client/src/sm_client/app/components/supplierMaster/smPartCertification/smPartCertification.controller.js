@@ -49,6 +49,7 @@ class SmListController extends SupplierMasterController {
                 self.loadSupplierCertification();
             }
         });
+        this.applyMenuItemAccess();
 
     }
 
@@ -293,6 +294,20 @@ class SmListController extends SupplierMasterController {
         } else {
             this.commentText = '';
         }
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmPartCertiViewOnly = true;
+        this.gridCanEdit = false;
     }
 
 

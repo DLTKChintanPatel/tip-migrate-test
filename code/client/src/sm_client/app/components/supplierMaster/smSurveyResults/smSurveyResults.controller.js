@@ -17,6 +17,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.isSmViewOnly = !this.internalUser;
+        this.isSmSurveyViewOnly = false;
 
         if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
             
@@ -413,6 +414,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             {
                 this.setScreenViewOnly();
             }
+            this.applyMenuItemAccess();
         });
         this.formatDateForDB();
         if (this.isSmViewOnly)
@@ -611,8 +613,17 @@ emptySiteInfo(){
             this.lookUpUIElementById["certificationFlag"].isReadOnly = true;
         }
     }
-     
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
     setScreenViewOnly() {
+        this.isSmSurveyViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }    

@@ -23,13 +23,20 @@ class SmListController extends SupplierMasterController {
                 self.smSupplierRecoveryGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        this.smSupplierRecoverygridCanEdit = this.gridCanEdit;
+        this.smSupplierRecoverygridCanEdit = true;
+        this.isSmSuppRecoveryViewOnly = false;
 
         if (this.domain.getSMList().length > 0) {
             this.smSupplierRecoveryGridData = this.domain.getSMList();
         } else {
             this.loadSMListGrid();
         }
+        this.activate();
+    }
+
+    activate() {
+        super.activate();
+        this.applyMenuItemAccess();
     }
 
     getListGridConfig() {
@@ -161,6 +168,20 @@ class SmListController extends SupplierMasterController {
         $log.info('navigateToCaIdentification', params);
         super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
         this.navigateToIdentification(params);
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmSuppRecoveryViewOnly = true;
+        this.smSupplierRecoverygridCanEdit = false;
     }
 
     smTypeSelectOKClick() {
