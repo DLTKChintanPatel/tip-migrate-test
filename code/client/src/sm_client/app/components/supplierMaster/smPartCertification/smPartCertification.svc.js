@@ -138,6 +138,57 @@ class smPartCertificationService {
         return columns;
     }
 
+    getPartListGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'partDesc',
+                caption: lang.DESCRIPTION
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'commRefNum',
+                caption: lang.COMMODITY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'partBuyer',
+                caption: lang.BUYER
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeCodeSn',
+                caption: lang.ROUTE_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'partGroup',
+                caption: lang.PART_GROUP
+            },
+            {
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'partGroup',
+                caption: lang.PART_GROUP
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }   
+       ];
+       return columns;
+   }
+
     static factory(dataService) {
         return new smPartCertificationService(dataService);
     }

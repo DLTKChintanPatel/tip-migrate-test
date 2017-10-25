@@ -332,7 +332,7 @@ class SmListController extends SupplierMasterController {
                         this.smPartCertificationGridData = data.pnCertifications;
                     }
                 }else{
-                    // this.smPartCertificationGridData = data.pnCertifications;
+                    this.smPartCertificationGridData = data.pnCertifications;
                 }
         });
     }
@@ -515,6 +515,60 @@ class SmListController extends SupplierMasterController {
             getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'single');            
         }
     }
+
+    findPartNumberForm() {
+        angular.element('#partNumberFindForm').modal('show');
+    }
+
+    getPartListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.smPartCertificationService.getPartListGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = e.component;
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+            }       
+        }
+        gridConfig['height'] = 300;
+        // gridConfig['paging'] = {
+        //     pageSize: 5
+        // }
+        gridConfig['scrolling'] = {
+            mode: 'infinite'
+        },
+        gridConfig['onRowClick'] = (e) => {
+            // if ( gridDoubleClick(e) ) {
+                // this.caTypeSelectOKClick();
+            // }
+        }
+        return gridConfig;
+    }
+
+    findPartNumber(){
+        openTab(event, 'findPartQueryResult')
+        let request = {
+            partNumber: this.partNumberToFind,
+            partGroup: this.partGroupToFind,
+            commodityCode: this.commodityCodeToFind,
+            routeCode: this.routeCodeToFind,
+            altMfgPart: this.altMfgPartToFind,
+            businessUnit: this.userData.businessUnit
+        }
+        this.partListGridContainer = 'partListGridContainer';
+        this.partListGridConfig = this.getPartListGridConfig();
+        this.partListGridData = [];
+        this.smPartCertificationService.getPartNumberList(request).then(data =>{
+            if(data.message){
+                $log.info('error retriving partnumberList', e); 
+            }
+            else{
+                this.partListGridData = data.gItemMasterList;
+            }
+        })
+    }
+    
 
 }
 
