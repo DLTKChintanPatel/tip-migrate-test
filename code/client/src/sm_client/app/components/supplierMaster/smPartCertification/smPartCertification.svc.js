@@ -4,6 +4,7 @@ import $log from 'hlog';
 class smPartCertificationService {
     constructor(dataService) {
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
     }
 
     getSMPartCertificationData(params) {
@@ -22,7 +23,16 @@ class smPartCertificationService {
         return this.dataService.validatePartAndMfgPart(request, hideLoadPanel).then(result => result.data);
     }
 
-    getListGridColumns(lang) {
+    getSrSetupByName(srCategory, hideLoadPanel){
+        let request = {
+            loginId: this.userData.srCategory,
+            businessUnit: this.userData.businessUnit,
+            supplierCategory: srCategory
+        }
+        return this.dataService.getSrSetupByName(request, hideLoadPanel).then(result => result.data);
+    }
+
+    getListGridColumns(lang, srSetup) {
         let columns = [
             {
                 alignment: 'center',
@@ -67,6 +77,16 @@ class smPartCertificationService {
                 alignment: 'center',
                 dataField: 'pnCertRevCode',
                 caption: lang.CERT_REV_CODE,
+                setCellValue: function (rowData, value) {
+                    var newValue = value? angular.uppercase(value): "";
+                    this.defaultSetCellValue(rowData, newValue);
+                }
+            },{
+                alignment: 'center',
+                dataField: 'skipLotApproved',
+                caption: lang.SKIP_LOT_APPROVED,
+                dataType: 'boolean',
+                visible: srSetup.useInSkipLot == 'T'? true : false,
                 setCellValue: function (rowData, value) {
                     var newValue = value? angular.uppercase(value): "";
                     this.defaultSetCellValue(rowData, newValue);
