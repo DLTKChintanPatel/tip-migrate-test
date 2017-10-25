@@ -22,6 +22,7 @@ import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SupplierPartCertificationListDTO;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +50,9 @@ public class SupplierPartCertificationsService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private ValidationService validationService;
     
     @Autowired
     private DateUtils dateUtils;
@@ -100,10 +104,10 @@ public class SupplierPartCertificationsService {
         for(int j=0; j< pnCertificationFromDb.size(); j++){
             boolean found = false;
             for(int i=0; i< pnCertDto.size(); i++){
-                if(pnCertificationFromDb.get(i).getPartNumber().equals(pnCertificationFromDb.get(j).getPartNumber())){
+                if(pnCertDto.get(i).getPartNumber().equals(pnCertificationFromDb.get(j).getPartNumber())){
                     found = true;
-                    pnCertificationFromDb.get(i).setIsExistInDb(true);
-                    pnCertificationFromDb.get(i).setListIndex(j);
+                    pnCertDto.get(i).setIsExistInDb(true);
+                    pnCertDto.get(i).setListIndex(j);
                 }
             }
             if (!found) {
@@ -123,17 +127,7 @@ public class SupplierPartCertificationsService {
             if(isNew){
                 srPnCert = new SrPnCert();
                 BeanUtils.copyProperties(partCertification, srPnCert);
-               //Validate part number and manufacture part(pnly if it is exist)
-//                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
-//                for (int i = 0; i < processCodes.size(); i++) {
-//                    if (processCodes.get(i).getProcessCode().equalsIgnoreCase(supplierCapability.getProcessCode())) {
-//                        canSave = true;
-//                    }
-//                }
-//                if(!canSave){
-//                    response.setMessage("PROCESS_CODE_NOT_FOUND");
-//                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-//                }
+                canSave = true;
             }else{
                 SupplierPartCertificationDTO pnCertDtoOriginal = pnCertificationFromDb.get(partCertification.getListIndex());
                 SrPnCert originalSrPnCert = new SrPnCert();
@@ -142,7 +136,14 @@ public class SupplierPartCertificationsService {
                 BeanUtils.copyProperties(partCertification, srPnCert);
                 String[] excludedProperties = {"srPnCertPk", "changeDate", "loginId"};
                 canSave = (PropertyHelper.isModified(originalSrPnCert, srPnCert, false, excludedProperties) || 
-                        (partCertification.isCommentTextChanged()));
+                        (partCertification.isCommentTextChanged())); 
+            }
+            //Validate part number and manufacture part(pnly if it is exist)
+            ResultAndMessage validation = validationService.validatePartAndMfgPart(srPnCert.getPartNumber(), srPnCert.getMfgPartNumber(), srPnCert.getBusinessUnit());
+            if(!validation.isSuccessful && validation.message != null){
+                response.setMessage(validation.message); 
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                canSave = false;
             }
             
             if (canSave) {
@@ -153,7 +154,7 @@ public class SupplierPartCertificationsService {
                 }
             }
         }
-//        responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
+        responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
         response.setPnCertifications(responseList);
         return response;
     }
@@ -169,6 +170,7 @@ public class SupplierPartCertificationsService {
             gHostVendorPnCert.setVNumber(srPnCert.getSupplierNumber());
         }
         BeanUtils.copyProperties(srPnCert, gHostVendorPnCert);
+        gHostVendorPnCert.setChangeDate(dateUtils.getCurrentDBDate());
         gHostVendorPnCert.setRStatus("A"); 
         gHostVendorPnCert.setTranstat("R");
         partCertificationsDAO.updateGHostVendorPnCert(gHostVendorPnCert);
