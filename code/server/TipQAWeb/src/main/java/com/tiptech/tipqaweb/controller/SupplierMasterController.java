@@ -6,7 +6,10 @@
 package com.tiptech.tipqaweb.controller;
 
 
+import com.tiptech.tipqadatamodel.dao.GVendorRequestDTO;
+import com.tiptech.tipqadatamodel.dao.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
@@ -90,6 +93,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -789,6 +793,18 @@ public class SupplierMasterController {
         DMRepositoryResultDTO result = null;
         try {
             result = supplierMasterService.addGDmVendorRel(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+
+    @RequestMapping(value = "/sm/getGVendor", method = RequestMethod.PUT)
+    public @ResponseBody GVendorResultDTO getGVendor(@RequestBody GVendorRequestDTO req){
+        GVendorResultDTO result = null;
+        try {
+            result = supplierMasterService.getGVendor(req);
         } catch (Exception e){
             logger.error(e.getMessage(),e);
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());

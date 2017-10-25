@@ -26,6 +26,8 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorRequestDTO;
+import com.tiptech.tipqadatamodel.dao.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
@@ -283,7 +285,7 @@ public class SupplierMasterService {
         GVendor originalSmRecord = new GVendor();
         
         if("T".equalsIgnoreCase(request.getIsSmUpdating())){
-            smRecord = gVendorDAO.getGVendor(request.getSupplier(), request.getBusinessUnit());
+            smRecord = gVendorDAO.getGVendor(request.getVNumber(), request.getBusinessUnit());
             BeanUtils.copyProperties(smRecord, originalSmRecord);
             this.updateSmMemoText(request);
             if(smRecord == null){
@@ -296,8 +298,7 @@ public class SupplierMasterService {
         }
         
         if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
-            //BeanUtils.copyProperties(request, smRecord);
-            this.mapRequestToGVendor(request, smRecord);
+            BeanUtils.copyProperties(request, smRecord);
             //this.initializeOrUpdateSM(request, smRecord);
                 if("T".equalsIgnoreCase(request.getIsSmUpdating())){
                     String[] excludedProperties = {"isCommentsRevised"};
@@ -367,23 +368,24 @@ public class SupplierMasterService {
     }
     
     private void mapRequestToGVendor( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {
-            smRecord.setVNumber(req.getSupplier());
-            smRecord.setVName(req.getSupplierName());
-            smRecord.setVStatus(req.getMRP_Status());
-            smRecord.setParentVNumber(req.getParentSupplierID());
-            smRecord.setVLastRec(req.getLastReceipt());
-            smRecord.setVType(req.getSupplierType());
-            smRecord.setPoYrToDateAmt(req.getPoYearToDate());
-            smRecord.setPrevsYrPoTotalAmt(req.getPreviousYearPOTotal());
-            smRecord.setAppliesToFracas(req.getAppliesToFRACAS());
-            smRecord.setToolMfgOnly(req.getSupplierLimitedToToolManufacturing());
+            smRecord.setVNumber(req.getVNumber());
+            smRecord.setVName(req.getVName());
+            smRecord.setVStatus(req.getVStatus());
+            smRecord.setParentVNumber(req.getParentVNumber());
+            smRecord.setVLastRec(req.getVLastRec());
+            smRecord.setVType(req.getVType());
+            smRecord.setPoYrToDateAmt(req.getPoYrToDateAmt());
+            smRecord.setPrevsYrPoTotalAmt(req.getPrevsYrPoTotalAmt());
+            smRecord.setAppliesToFracas(req.getAppliesToFracas());
+            smRecord.setToolMfgOnly(req.getToolMfgOnly());
             smRecord.setBusinessUnit(req.getBusinessUnit());
             smRecord.setSrCategory(req.getSrCategory());
             smRecord.setSubtierType(req.getSubtierType());
-            smRecord.setDateLastLogin(req.getDateSupplierLastLoggedIn());
-            smRecord.setPymntYrToDateAmt(req.getPaymentYearToDate());
+            smRecord.setDateLastLogin(req.getDateLastLogin());
+            smRecord.setPymntYrToDateAmt(req.getPymntYrToDateAmt());
             smRecord.setSupplierMtsn(req.getSupplierMtsn());
-            smRecord.setSupplierStatus(req.getSupplierStatus());
+            smRecord.setSupplierStatus(req.getVStatus());
+            smRecord.setAttachmentGrp(req.getAttachmentGrp());
     }
     
     public SubtierSupplierResponseDTO getSupplierSubtiers(SupplierListRequestDTO req){
@@ -1174,6 +1176,21 @@ public class SupplierMasterService {
                                          req.getBusinessUnit());
         return response;
     }
+    
+    public GVendorResultDTO getGVendor(GVendorRequestDTO req){
+        
+        GVendorResultDTO response = new GVendorResultDTO();
+        GVendor gVendor= null;
+        gVendor  = gVendorDAO.getGVendor(req.getVnumber(),
+                                         req.getBusinessUnit());
+        String[] excludedProperties_ = {};
+        BeanUtils.copyProperties(gVendor, response, excludedProperties_);
+        
+        return response;
+    }
+    
+        
+    
     
     public UserSavedQueryResponseDTO createOrUpdateUserSavedQuery (UserSavedQueryDTO request)throws Exception {
         
