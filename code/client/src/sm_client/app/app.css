@@ -2817,3 +2817,15 @@ attachmentbar .noMargin {
     width: 300px;
     display: inline-block;
     margin-left: 4px; }
+  .query-builder-action-controls .fa-trash-o:before {
+    content: "\f014"; }
+  .query-builder-action-controls .fa-edit:before, .query-builder-action-controls .fa-pencil-square-o:before {
+    content: "\f044"; }
+  .query-builder-action-controls .fa-save:before, .query-builder-action-controls .fa-floppy-o:before {
+    content: "\f0c7"; }
+
+#SaveQueryModal .padding-sevenpx {
+  padding: 7px; }
+
+#SaveQueryModal button[disabled] {
+  cursor: not-allowed; }

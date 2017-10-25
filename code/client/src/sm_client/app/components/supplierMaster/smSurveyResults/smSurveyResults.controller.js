@@ -16,8 +16,9 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.loadSMSurveyResultsData();
         this.userData = this.dataService.getUser().getUserData();
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
-        this.isSmViewOnly = !this.internalUser;
-
+        //this.isSmViewOnly = !this.internalUser;
+        this.isSmViewOnly = this.internalUser;
+        
         if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
             
             let vendorSurveyRequestDTO = {

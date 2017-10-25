@@ -1566,6 +1566,14 @@ class DataService {
         return this.doPut('/sm/saveUserSavedQuery', params);
     }
 
+    getUserSavedQueries(params) {
+        return this.doPut('/sm/getUserSavedQueries', params);
+    }
+
+    deleteUserSavedQuery(params) {
+        return this.doPut('/sm/deleteUserSavedQuery', params);
+    }
+
     getSMRatingHistory(params){
         return this.doPut('SupplierPerformance/getRatingHistory', params);
     }
@@ -1577,6 +1585,10 @@ class DataService {
 
     updatePartCertification(params, hideLoadPanel){
         return this.doPut('sm/supplierPartCertifications/update', params, hideLoadPanel);
+    }
+
+    getPartNumberList(params){
+        return this.doPut('find/partNumberList', params, true);
     }
 
     /**Part Certification---End */

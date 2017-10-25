@@ -3023,4 +3023,31 @@ attachmentbar .noMargin {
     margin-left: 4px;
   }
 
+  .fa-trash-o{
+    &:before {
+      content: "\f014";
+    }
+  }
+
+  .fa-edit, .fa-pencil-square-o{
+    &:before {
+      content:"\f044"
+    }
+  }
+
+  .fa-save, .fa-floppy-o {
+    &:before {
+      content:"\f0c7"
+    }
+  }
+
+}
+
+#SaveQueryModal {
+  .padding-sevenpx {
+    padding: 7px;
+  }
+  button[disabled] {
+    cursor: not-allowed;
+  }
 }

@@ -39,13 +39,16 @@ class PurchasingDetailController extends SupplierManagementController{
             this.pdService.userCanEdit = false;
         }
         $log.info("SRfrmRiPoLineItem3: " + this.userData.menuAccessMap.SRfrmRiPoLineItem3.accessType);
-       
+        if (this.userData.restrictSupplier) {
+            this.pdService.userCanEdit = false;
+        }
+
         if ( this.pdService.currentPOLine.shipments ) {
             $log.info("shipments: " + this.pdService.currentPOLine.shipments.length);
             if (this.pdService.currentPOLine.shipments.length > 0) {
                 this.moveToFirstShipment();
             }
-        }
+        }       
     }
 
     moveToFirstShipment(){

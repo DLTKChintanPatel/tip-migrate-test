@@ -28,6 +28,21 @@ class SmListController extends SupplierMasterController {
         this.initAttachmentBars();
         this.loadSupplierCertification();
 
+        this.partNumberList = [
+            {
+                partNumber:"DDD001"
+            },
+            {
+                partNumber:"NJP001"
+            },
+            {
+                partNumber:"ANDY001"
+            },
+            {
+                partNumber:"BADRI001"
+            }
+        ]
+
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             if(self.suppliermasterSelectedRow){
@@ -53,6 +68,7 @@ class SmListController extends SupplierMasterController {
     }
 
     getPartCertGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartCertificationService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
@@ -90,6 +106,46 @@ class SmListController extends SupplierMasterController {
         //         }
         //     }
         // }
+        gridConfig['customizeColumns'] = (columns) =>  {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'partNumber') {
+                    col.lookup = {
+                        dataSource: [],
+                        valueExpr: 'partNumber',
+                        displayExpr: 'partNumber'
+                    }
+                }
+            });
+        }
+        gridConfig["onEditorPreparing"] = (e) => {
+            if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
+                $log.info('editorPrepared partNumber'); 
+                e.editorName = "dxLookup" ;
+                let eObj = e;
+                e.editorOptions.onOpened = function(e){
+                    $(".dx-lookup-search-wrapper .dx-texteditor-input").on('input',function(args){
+                        let partNumber = $(".dx-lookup-search-wrapper .dx-texteditor-input").val();
+                        let params = {
+                            partNumber: partNumber,
+                            businessUnit: self.userData.businessUnit
+                        }
+                        self.smPartCertificationService.getPartNumberList(params).then(data =>{
+                            if(data.message){
+                                $log.info('error retriving partnumberList', e); 
+                            }
+                            else{
+                                eObj.editorOptions.dataSource.store._array = []
+                                for(let i =0 ;i<data.gItemMasterList.length;i++){
+                                    eObj.editorOptions.dataSource.store.insert(data.gItemMasterList[i])
+                                }
+                                eObj.editorOptions.displayExpr = 'partNumber',
+                                eObj.editorOptions.valueExpr = 'partNumber'
+                            }
+                        })
+                    });
+                }
+            }
+        }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);  
             let currentRow = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.key);
@@ -204,7 +260,7 @@ class SmListController extends SupplierMasterController {
                         this.smPartCertificationGridData = data.pnCertifications;
                     }
                 }else{
-                    this.smPartCertificationGridData = data.pnCertifications;
+                    // this.smPartCertificationGridData = data.pnCertifications;
                 }
         });
     }

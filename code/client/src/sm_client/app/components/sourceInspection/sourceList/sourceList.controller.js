@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getQueryConfig } from '../../grid/grid.controller';
 
 class SourceListController extends SourceInspectionController {
     constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -104,6 +104,7 @@ class SourceListController extends SourceInspectionController {
                 e.component.selectRowsByIndexes(0);
             }         
         }
+        gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         return gridConfig;   
     }
 

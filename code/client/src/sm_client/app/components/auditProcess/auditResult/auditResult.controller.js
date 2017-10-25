@@ -286,14 +286,6 @@ class AuditResultController extends AuditProcessController {
                 dataSourceName: "uiDataSource",
                 bindValue: "passFail",
             }, {
-                id: 7,
-                elementType: "input",
-                displayLabelID: "PERCENT_QUANTITY_PASSED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "qtyPassedPercent",
-            }, {
                 id: 8,
                 elementType: "input",
                 displayLabelID: "DATE_COMPLETED",
@@ -309,6 +301,14 @@ class AuditResultController extends AuditProcessController {
                 isReadOnly: true,
                 dataSourceName: "uiDataSource",
                 bindValue: "revisedBy",
+            }, {
+                id: 10,
+                elementType: "input",
+                displayLabelID: "COMPLETED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "uiDataSource",
+                bindValue: "completedByName",
             }
         ];
 
@@ -546,6 +546,7 @@ class AuditResultController extends AuditProcessController {
     }
 
     updateResultSection(auditRecord){
+        $log.info('auditRecord: ', auditRecord);
         let auditorRemarksMemoReqDto = {
                 mtsn: auditRecord.inspMtsn,
                 businessUnit: auditRecord.businessUnit
@@ -566,6 +567,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.auditType = auditRecord.auditType;
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
+        this.uiDataSource.completedByName = auditRecord.completedByName;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;

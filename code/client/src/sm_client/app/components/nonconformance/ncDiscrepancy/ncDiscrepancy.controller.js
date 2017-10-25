@@ -30,6 +30,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.taskPlanHide = false;
         this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
+        this.userClikedOkayForNcDescWarning =[]
         this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
 
 
@@ -260,6 +261,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
+                cssClass: 'uppercase',
                 bindValue: "referenceDesignator",
             },
             {
@@ -542,11 +544,14 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.isNcNonTraceable = false
         if(this.isFromNcUIConfig == false){
-            if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
-                this.lookUpUIElementById["lineQty"].isReadOnly = false
-                this.isNcNonTraceable = true;
+            if(this.ncRecord){
+                if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
+                    this.lookUpUIElementById["lineQty"].isReadOnly = false
+                }
+                if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
+                    this.isNcNonTraceable = true;
+                }
             }
-            
             if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
                 this.isProcessVisible = false;
             } 
@@ -661,20 +666,25 @@ class ncDiscrepancyController extends NonconformanceController {
 
             if(ncType.defLocValidate != 'D'){
                 this.lookUpUIElementById["defectLocation"].isRequired = false;
-                if(this.ncRecord.ncStatus == "NEW"){
-                    if(ncType.fillDefLocNew == 'T'){
-                        this.lookUpUIElementById["defectLocation"].isRequired = true;
+                if(ncType.defLocValidate != 'V'){
+                    if(this.ncRecord.ncStatus == "NEW"){
+                        if(ncType.fillDefLocNew == 'T'){
+                            this.lookUpUIElementById["defectLocation"].isRequired = true;
+                        }
+                    }
+                    else if(this.ncRecord.ncStatus == "SPR"){
+                        if(ncType.fillDefLocSpr == 'T'){
+                            this.lookUpUIElementById["defectLocation"].isRequired = true;
+                        }
+                    }
+                    else if(this.ncRecord.ncStatus == "WPD"){
+                        if(ncType.fillDefLocWpd == 'T'){
+                            this.lookUpUIElementById["defectLocation"].isRequired = true;
+                        }
                     }
                 }
-                else if(this.ncRecord.ncStatus == "SPR"){
-                    if(ncType.fillDefLocSpr == 'T'){
-                        this.lookUpUIElementById["defectLocation"].isRequired = true;
-                    }
-                }
-                else if(this.ncRecord.ncStatus == "WPD"){
-                    if(ncType.fillDefLocWpd == 'T'){
-                        this.lookUpUIElementById["defectLocation"].isRequired = true;
-                    }
+                else if(ncType.defLocValidate == 'V'){
+                    this.lookUpUIElementById["defectLocation"].isRequired = true;
                 }
             }
 
@@ -776,6 +786,20 @@ class ncDiscrepancyController extends NonconformanceController {
         super.setHeaderInfo(this.ncRecord);
     }
 
+    clickOkNcDescWarnModal(){
+        this.userClikedOkayForNcDescWarning.push(this.currentLineIndex);
+        angular.element('#warningMessForNcDesc').modal('hide');
+    }
+
+    clickCancelNcDescWarnModal(){
+        let index = this.userClikedOkayForNcDescWarning.indexOf(this.currentLineIndex)
+        if(index > -1){
+            this.userClikedOkayForNcDescWarning.splice(index,1)
+        }
+        angular.element('#warningMessForNcDesc').modal('hide');
+    }
+
+
     process(){
         this.saveData().then(data =>{
             // this.loadMemoTextForLetter().then(data =>{
@@ -792,6 +816,15 @@ class ncDiscrepancyController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return false;
             }
+            else if( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn)){
+                if(!this.userClikedOkayForNcDescWarning.includes(i)){
+                    this.lookUpUIElementById["ncDesc"].drawRedBorder = true;
+                    this.warningMessForNcDesc = this.vari[0].NC_DESC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                    this.currentLineIndex = i;
+                    angular.element('#warningMessForNcDesc').modal('show');
+                    return false;
+                }
+            } 
             if(this.lookUpUIElementById["causeCode"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].causeCode)){
                 this.lookUpUIElementById["causeCode"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
@@ -833,7 +866,16 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.warningMessage = this.vari[0].DEFECT_LOC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
-            }          
+            }   
+            if( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn)){
+                if(!this.userClikedOkayForNcDescWarning.includes(i)){
+                    this.lookUpUIElementById["ncDesc"].drawRedBorder = true;
+                    this.warningMessForNcDesc = this.vari[0].NC_DESC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                    this.currentLineIndex = i;
+                    angular.element('#warningMessForNcDesc').modal('show');
+                    return false;
+                }
+            }       
         }
         let nclinesQtyTotal = 0;
         if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials != 'T'){
@@ -1131,15 +1173,14 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
                 this.ncLineItem.isTextRevised = 'T'
             }
-            let ncPwdAdmin = this.ncIdentificationData.ncPwadminObject
-            if(ncPwdAdmin.forceCcPre){
-                this.ncLineItem.causeCode = ncPwdAdmin.forceCcPre
+            if(this.ncType.forceCcPre){
+                this.ncLineItem.causeCode = this.ncType.forceCcPre
             }
-            if(ncPwdAdmin.forceDisPre){
-                this.ncLineItem.disposition = ncPwdAdmin.forceDisPre
+            if(this.ncType.forceDisPre){
+                this.ncLineItem.disposition = this.ncType.forceDisPre
             }
-            if(ncPwdAdmin.forceProcessPre){
-                this.ncLineItem.processCode = ncPwdAdmin.forceProcessPre
+            if(this.ncType.forceProcessPre){
+                this.ncLineItem.processCode = this.ncType.forceProcessPre
             }
             this.getAllocatedBasedOnLetter(); 
             this.ncDiscrepancyData.nclines.push(this.ncLineItem);
