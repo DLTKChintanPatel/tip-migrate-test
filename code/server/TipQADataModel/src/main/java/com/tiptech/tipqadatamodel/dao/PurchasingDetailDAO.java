@@ -105,14 +105,15 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append("and RI.SUPPLIER_PART_NUMBER = :supplierPartNumber ");
             }
         }
-
-        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-            if (request.getSupplier().contains("%") || request.getSupplier().contains("_")) {
+        
+        List<String> supList = request.getSupplier();
+        if ( supList != null && supList.size() > 0 ) {
+            if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
                 sql.append("and RI.SUPPLIER like :supplier ");
             } else {
-                sql.append("and RI.SUPPLIER = :supplier ");
+                sql.append("and RI.SUPPLIER IN (:supplier) ");
             }
-        }
+        } 
 
         if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
             if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
@@ -260,8 +261,12 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
         }
 
-        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-            query.setParameter("supplier", request.getSupplier());
+        if ( supList != null && supList.size() > 0 ) {
+            if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
+                query.setParameter("supplier", supList.get(0)); 
+            } else {
+                query.setParameterList("supplier", supList);
+            }
         }
 
         if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
