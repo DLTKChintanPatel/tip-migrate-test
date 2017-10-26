@@ -38,6 +38,18 @@ class smPartCertificationService {
     getListGridColumns(lang, srSetup) {
         let columns = [
             {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'supplierNumber',
+                caption: lang.SUPPLIER
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER,
@@ -140,6 +152,16 @@ class smPartCertificationService {
 
     getPartListGridColumns(lang){
         let columns = [
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
             {            
                 alignment: 'center',
                 dataField: 'partNumber',
