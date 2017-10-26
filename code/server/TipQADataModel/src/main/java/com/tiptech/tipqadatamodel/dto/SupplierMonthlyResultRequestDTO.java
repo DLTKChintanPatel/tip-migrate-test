@@ -5,12 +5,15 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author mob
  */
-public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO {
-    private String supplier;
+public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO implements Cloneable {
+    private List<String> supplier;
     private String siteCode;
     private String supplierName;
     private String supplierType;
@@ -25,11 +28,11 @@ public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO {
     private String surveyApprovalClass;
     private String orderBy;
 
-    public String getSupplier() {
+    public List<String> getSupplier() {
         return supplier;
     }
 
-    public void setSupplier(String supplier) {
+    public void setSupplier(List<String> supplier) {
         this.supplier = supplier;
     }
 
@@ -137,5 +140,17 @@ public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO {
         this.orderBy = orderBy;
     }
 
-
+    // This is a 'special' cloning method that returns a copy with at most one supplier in the List
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        SupplierMonthlyResultRequestDTO mc = (SupplierMonthlyResultRequestDTO) super.clone();
+        List<String> supList;
+        if ( this.supplier != null && this.supplier.size() > 0 ) {
+            supList = this.supplier.subList(0, 1);     
+        } else {
+            supList = new ArrayList();
+        }
+        mc.setSupplier(supList);
+        return mc;
+    }
 }

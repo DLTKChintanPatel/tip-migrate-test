@@ -9,6 +9,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -24,6 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierRatingDAO")
 @Transactional
 public class SupplierRatingDAO {
+    final static Logger logger = LogManager.getLogger(SupplierRatingDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -161,7 +166,7 @@ public class SupplierRatingDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
-        query.setParameter("SUPPLIER", request.getSupplier());
+        query.setParameter("SUPPLIER", request.getSupplier().get(0));
         if (request.getSiteCode()!=null) { // Only exclude site_code from select if null, empty means it's a rollup value
             query.setParameter("SITE_CODE", request.getSiteCode());
         }
@@ -191,8 +196,9 @@ public class SupplierRatingDAO {
         sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
         sql.append("  AND (V.BUSINESS_UNIT IN (:BU_LIST)) ");
         sql.append("  AND (V.R_STATUS = 'A') ");
-        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-            sql.append("  AND (V.V_NUMBER = :SUPPLIER) ");
+        List<String> supList = request.getSupplier();
+        if ( supList != null && supList.size() > 0 ) {
+            sql.append("  AND (V.V_NUMBER IN (:SUPPLIER)) ");
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierName())) {
             sql.append("  AND (V.V_NAME = :SUPPLIER_NAME) ");
@@ -257,12 +263,14 @@ public class SupplierRatingDAO {
             sql.append("  ) ");
         }
 
+        logger.log(Level.DEBUG, sql.toString());
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameterList("BU_LIST", businessUnitMBUList);
-        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
-            query.setParameter("SUPPLIER", request.getSupplier());
+        if ( supList != null && supList.size() > 0 ) {
+            logger.log(Level.DEBUG, supList);
+            query.setParameterList("SUPPLIER", supList);
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierName())) {
             query.setParameter("SUPPLIER_NAME", request.getSupplierName());
@@ -306,6 +314,7 @@ public class SupplierRatingDAO {
         }
 
         List<Object[]> qryResponseList = query.list();
+        logger.log(Level.DEBUG, "qryResponseList size: " + qryResponseList.size());
         List<SupplierMonthlyResult> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SupplierMonthlyResult(qryResponse)); 

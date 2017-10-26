@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -34,7 +35,7 @@ public class SupplierMonthlyResultService {
     BusinessUnitService businessUnitService;
     
     
-    public SupplierMonthlyResultResponseDTO getMonthlyResults(SupplierMonthlyResultRequestDTO request) {
+    public SupplierMonthlyResultResponseDTO getMonthlyResults(SupplierMonthlyResultRequestDTO request) throws CloneNotSupportedException {
         SupplierMonthlyResultResponseDTO response = new SupplierMonthlyResultResponseDTO();
         
         List<String> businessUnitMBUList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -53,22 +54,29 @@ public class SupplierMonthlyResultService {
         response.setMonthlyResultList(monthlyResultList);
         
         if (!isNull(monthlyResultList) && !monthlyResultList.isEmpty()) {
-            request.setSupplier(monthlyResultList.get(0).getSupplier());
+            List<String> supList = new ArrayList();
+            supList.add(monthlyResultList.get(0).getSupplier());
+            request.setSupplier(supList);
             populateMonthlyResponseByCalcType(request, response);
         }
 
         return response;
     }
     
-    public SupplierMonthlyResultResponseDTO getMonthlyResultsByCalcType(SupplierMonthlyResultRequestDTO request) {
+    public SupplierMonthlyResultResponseDTO getMonthlyResultsByCalcType(SupplierMonthlyResultRequestDTO request) throws CloneNotSupportedException {
         SupplierMonthlyResultResponseDTO response = new SupplierMonthlyResultResponseDTO();
         populateMonthlyResponseByCalcType(request, response);
         return response;
     }
     
-    public void populateMonthlyResponseByCalcType(SupplierMonthlyResultRequestDTO request, SupplierMonthlyResultResponseDTO response) {
-        
-        if (!StringHelper.isNullorEmpty(request.getSupplier()) && !StringHelper.isNullorEmpty(request.getBusinessUnit())) {
+    public void populateMonthlyResponseByCalcType(SupplierMonthlyResultRequestDTO request, SupplierMonthlyResultResponseDTO response) throws CloneNotSupportedException {
+        SupplierMonthlyResultRequestDTO mc = (SupplierMonthlyResultRequestDTO)request.clone();
+        List<String> supList = mc.getSupplier();
+        String supplier = null;
+        if ( supList.size() > 0 ) {
+            supplier = supList.get(0);
+        }
+        if (!StringHelper.isNullorEmpty(supplier) && !StringHelper.isNullorEmpty(request.getBusinessUnit())) {
             List<SupplierRating> monthlyResultBySupplier = 
                     supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, request);
             response.setMonthlyResultBySupplier(monthlyResultBySupplier);

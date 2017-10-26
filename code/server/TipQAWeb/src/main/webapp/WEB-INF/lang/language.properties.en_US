@@ -105,6 +105,8 @@ REASSIGN_AUDIT = Reassign Audit
 AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned back to 
 ERROR_SAVING_UI_LAYOUT = Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of IndexedDB.
+PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
+PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
 
 #SrCategorySetup
 #supplierCategory.html
@@ -1277,6 +1279,11 @@ NEW_QUERY = New Query
 CLEAR_FILTERS = Clear Filters
 APPLY = Apply
 DROP_FILTER_HERE = Drop Filter Here
+SAVE_QUERY_MODAL_TITLE = Save Query
+SAVE_QUERY_MODAL_DESC = Name this query and save it for quick access from the top dropdown
+DELETE_QUERY_MODAL_TITLE = Delete Query
+DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
+
 
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution
