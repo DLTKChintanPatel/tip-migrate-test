@@ -2801,27 +2801,66 @@ attachmentbar .noMargin {
 #tracebility .modal-dialog {
   width: 275px; }
 
-.query-builder-action-controls {
+/** Custom Icon CSS*/
+.tip-custom-icon {
+  position: relative;
+  top: 1px;
+  display: inline-block;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  float: left;
+  display: block;
+  /* This is required */ }
+
+.tip-custom-icon.corrective-action {
+  background: url("../images/icon_corrective_action.png");
+  background-size: cover; }
+
+.tip-custom-icon.supplier-master {
+  background: url("../images/icon_supplier_master.png");
+  background-size: cover; }
+
+.tip-custom-icon.normal {
+  width: 32px;
+  height: 32px; }
+
+.tip-custom-icon.small {
+  width: 20px;
+  height: 16px; }
+
+.tip-custom-icon.medium {
+  width: 64px;
+  height: 64px; }
+
+.tip-custom-icon.large {
+  width: 128px;
+  height: 128px; }
+
+#SMSurveyResultsParentId .margin-top-left-twentypx {
+  margin: 20px 0px 0px 20px; }
+
+#SMSurveyResultsParentId .query-builder-action-controls {
   margin-left: 100px; }
-  .query-builder-action-controls a.link-with-no-after-text {
+  #SMSurveyResultsParentId .query-builder-action-controls a.link-with-no-after-text {
     margin: 0px 2px; }
-    .query-builder-action-controls a.link-with-no-after-text:after {
+    #SMSurveyResultsParentId .query-builder-action-controls a.link-with-no-after-text:after {
       content: "" !important;
       display: none; }
-    .query-builder-action-controls a.link-with-no-after-text:hover {
+    #SMSurveyResultsParentId .query-builder-action-controls a.link-with-no-after-text:hover {
       text-decoration: none !important; }
-    .query-builder-action-controls a.link-with-no-after-text icon {
+    #SMSurveyResultsParentId .query-builder-action-controls a.link-with-no-after-text icon {
       color: grey;
       font-size: 20px; }
-  .query-builder-action-controls select.current-query {
+  #SMSurveyResultsParentId .query-builder-action-controls select.current-query {
     width: 300px;
     display: inline-block;
     margin-left: 4px; }
-  .query-builder-action-controls .fa-trash-o:before {
+  #SMSurveyResultsParentId .query-builder-action-controls .fa-trash-o:before {
     content: "\f014"; }
-  .query-builder-action-controls .fa-edit:before, .query-builder-action-controls .fa-pencil-square-o:before {
+  #SMSurveyResultsParentId .query-builder-action-controls .fa-edit:before, #SMSurveyResultsParentId .query-builder-action-controls .fa-pencil-square-o:before {
     content: "\f044"; }
-  .query-builder-action-controls .fa-save:before, .query-builder-action-controls .fa-floppy-o:before {
+  #SMSurveyResultsParentId .query-builder-action-controls .fa-save:before, #SMSurveyResultsParentId .query-builder-action-controls .fa-floppy-o:before {
     content: "\f0c7"; }
 
 #SaveQueryModal .padding-sevenpx {
@@ -2829,3 +2868,98 @@ attachmentbar .noMargin {
 
 #SaveQueryModal button[disabled] {
   cursor: not-allowed; }
+
+.widget {
+  background-color: white;
+  margin-bottom: 30px;
+  padding: 15px;
+  border: 0;
+  margin-bottom: 30px;
+  -webkit-box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.05); }
+
+.widget h1 {
+  margin-bottom: 0px;
+  font-size: 22px; }
+
+.widget h2 {
+  margin-bottom: 0px;
+  font-size: 18px; }
+
+.widget h3 {
+  margin-bottom: 0px;
+  font-size: 16px; }
+
+.widget .thumb-over {
+  position: relative;
+  margin-top: -50px;
+  width: 100px;
+  margin-left: auto;
+  margin-right: auto; }
+
+.widget .thumb-over img {
+  border: 3px solid #fff; }
+
+.widget .flot-chart {
+  height: 100px; }
+
+.widget ul li a {
+  color: #fff;
+  opacity: 0.8; }
+
+.widget ul li a:hover {
+  opacity: 1; }
+
+.widget-r-m {
+  margin-top: -45px;
+  font-size: 24px;
+  font-weight: 500; }
+
+.widget-chart .widget-title {
+  border-bottom: 1px solid #e7eaec;
+  border-image: none;
+  color: inherit;
+  margin-bottom: 0;
+  padding: 15px; }
+
+.widget-chart .widget-content {
+  color: inherit;
+  padding: 15px 20px 20px 20px;
+  border-top: 2px solid #efefef;
+  position: relative; }
+
+.widget-chart .sparkline-chart {
+  padding: 5px; }
+
+.margin-b-0 {
+  margin-bottom: 0px !important; }
+
+.margin-b-10 {
+  margin-bottom: 10px !important; }
+
+.padding-0 {
+  padding: 0px !important; }
+
+.blue-border-top {
+  border-top: 5px solid #337ab7; }
+
+.green-border-top {
+  border-top: 5px solid #3c763d; }
+
+.orange-border-top {
+  border-top: 5px solid #f0ad4e; }
+
+.violet-border-top {
+  border-top: 5px solid #7B0099; }
+
+.red-border-top {
+  border-top: 5px solid red; }
+
+.font-500 {
+  font-weight: 500 !important; }
+
+.text-orange {
+  color: orange; }
+
+.text-violet {
+  color: #7B0099; }
