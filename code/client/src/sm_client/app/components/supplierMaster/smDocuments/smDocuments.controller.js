@@ -410,7 +410,6 @@ class SmDocumentsController extends SupplierMasterController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isCaViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
@@ -510,6 +509,7 @@ class SmDocumentsController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
+            this.applyMenuItemAccess();
         });
     }
     
@@ -553,6 +553,14 @@ class SmDocumentsController extends SupplierMasterController {
                 angular.element('#warningMess').modal('show');
             }
         });
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
     }
 
     processToWCA(){

@@ -19,6 +19,17 @@ class AuditListService {
         let columns = [
             {
                 alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+                visible: false,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
                 dataField: 'auditType',
                 caption: lang.AUDIT_TYPE //'Audit Type'
             }, 
@@ -49,19 +60,8 @@ class AuditListService {
             },
             {
                 alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER,
-            },
-            {
-                alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME,
-            },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE,
-                visible: false,
             },
             {
                 alignment: 'center',

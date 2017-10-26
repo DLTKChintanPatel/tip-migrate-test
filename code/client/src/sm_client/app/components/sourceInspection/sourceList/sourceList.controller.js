@@ -23,6 +23,7 @@ class SourceListController extends SourceInspectionController {
                 self.sourceListGridConfig = self.listGridConfig(self.vari);
             });
         }
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.sourceListgridCanEdit = this.gridCanEdit;
         this.userData = this.dataService.getUser().getUserData();
         this.poNumber = null;
@@ -104,7 +105,9 @@ class SourceListController extends SourceInspectionController {
                 e.component.selectRowsByIndexes(0);
             }         
         }
-        gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
+        if(this.internalUser){
+            gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
+        }
         return gridConfig;   
     }
 

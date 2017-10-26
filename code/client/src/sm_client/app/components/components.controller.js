@@ -432,6 +432,15 @@ class ComponentController {
             if (element.defaultValue) {
                 element.dataSource[element.bindValue] = element.defaultValue;
             }
+        } else if (element.elementType === 'QBinput') {
+            if (element.defaultValue) {
+                if (!element.dataSource) {
+                    element.dataSource = {};
+                }
+                if (!element.dataSource[element.bindValue]) {
+                    element.dataSource[element.bindValue] = element.defaultValue;
+                }
+            }
         } else {
             $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }

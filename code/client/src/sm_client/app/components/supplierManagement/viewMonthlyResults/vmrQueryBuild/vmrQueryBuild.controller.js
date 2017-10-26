@@ -19,7 +19,7 @@ class VmrQueryBuildController extends ViewMonthlyResultsController{
     }
 
     getQueryData(){
-        this.vmrQueryBuildService.getMontnlyResultsData(); 
+        this.vmrQueryBuildService.getMonthlyResultsData(); 
     }
 
     clearFields(){

@@ -39,7 +39,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
         this.loadSMAssociatedDocumentsGrid();
-        this.gridCanEdit = this.userData.allowDenyMap['DMTypesCreate'].includes('DM'); //.contains('DM')?true:false;          
+        this.gridCanEdit = this.userData.allowDenyMap['DMTypesCreate'].includes('DM'); //.contains('DM')?true:false;  
+        this.applyMenuItemAccess();         
 }
 
   getListGridConfig(){
@@ -156,10 +157,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }else{
                     this.smAssociatedDocumentsGridData = data.data.resultList;
-                if (this.isSmViewOnly)
-                {
-                    this.setScreenViewOnly();
-                }
             }
             });    
 
@@ -495,6 +492,20 @@ this.vendorRel = this.dataService.addGDmVendorRel(associatedDocumentsRequestDTO)
         };
         //this.setupAttachBars(this.commentsAttachSettings);
         //this.setupAttachBars(this.standardTextAttachSettings);
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmAssocViewOnly = true;
+        this.gridCanEdit = false;
     }
 
     saveCommentsAttachments(attachmentGrp) {

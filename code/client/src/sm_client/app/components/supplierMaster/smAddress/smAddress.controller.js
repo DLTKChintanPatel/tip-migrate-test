@@ -15,29 +15,28 @@ class SmAddressController extends SupplierMasterController {
         this.activate();
         this.initUISortingOptions();
         this.loadSMAddressData();
+
+        let self = this;                
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            self.getSiteDetails();    
+        });  
+           
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            self.getSiteDetails();    
+        });  
+           
+   
         
         let userData = this.dataService.getUser().getUserData();
 
-
-    if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
-
-        let siteDetailsRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            siteCode: this.domain.smRecords.smResults.siteCode,
-            supplierNumber: this.domain.smRecords.smResults.supplier
-        };
-        this.dataService.getSiteDetails(siteDetailsRequestDTO)
-                .then(data => {
-                    this.smRecord = data.data; 
-                    this.smRecord.isSmUpdating = "T";
-                    this.smRecord.isSmCreating = "F";
-                    this.loadUILayout();    
-                });      
+        if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
+            this.getSiteDetails();
         } else {
             this.smRecord.isSmUpdating = "F";
             this.smRecord.isSmCreating = "T";
             this.emptySiteInfo();
-            }
+        }
     }
     
      activate() {
@@ -432,7 +431,7 @@ class SmAddressController extends SupplierMasterController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isCaViewOnly = true;
+        this.isSmAddressViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
@@ -533,6 +532,7 @@ class SmAddressController extends SupplierMasterController {
                 } 
             } */
             this.drawAsterisks();
+            this.applyMenuItemAccess();
         });
     }
     
@@ -637,6 +637,15 @@ class SmAddressController extends SupplierMasterController {
         this.setHeaderInfo(this.smRecord);    
     }
 
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+
     clearFields(){
         this.emptySiteInfo();
         this.setDefaultValues();
@@ -653,6 +662,21 @@ class SmAddressController extends SupplierMasterController {
         $("#headerSupplierName").text(smRecord.supplierName);
     }
     
+    getSiteDetails(){
+    
+        let siteDetailsRequestDTO = {
+        businessUnit: this.userData.businessUnit,
+        siteCode: this.domain.currentSiteCode,
+        supplierNumber: this.domain.currentSupplierNumber
+        };
+        this.dataService.getSiteDetails(siteDetailsRequestDTO)
+            .then(data => {
+                this.smRecord = data.data; 
+                this.smRecord.isSmUpdating = "T";
+                this.smRecord.isSmCreating = "F";
+                this.loadUILayout();    
+        });
+    }      
 }
 
 export default SmAddressController;

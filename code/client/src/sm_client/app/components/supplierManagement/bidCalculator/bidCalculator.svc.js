@@ -99,6 +99,11 @@ class BidCalculatorService {
 
     getGridColumns(lang){
          let columns = [
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
             {            
                 alignment: 'center',
                 dataField: 'supplierId',
@@ -110,11 +115,6 @@ class BidCalculatorService {
                 caption: lang.SUPPLIER_NAME,
                 allowEditing: false
             }, 
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
             {
                 alignment: 'center',
                 dataField: 'certified',
