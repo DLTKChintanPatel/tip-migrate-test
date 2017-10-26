@@ -554,7 +554,7 @@ class CaIdentificationController extends CorrectiveActionController {
           For accessType == "E" default permissions will apply*/
         if(this.isFromCaUIConfig == false){
             if(this.userData.restrictSupplier){
-                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                if( !this.userData.menuAccessMap.PSfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
                     this.$state.go('error', { data: this.warningMessage });
                 } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
@@ -562,7 +562,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
             else if(!this.userData.restrictSupplier){
-                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                if( !this.userData.menuAccessMap.CAfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
                     this.$state.go('error', { data: this.warningMessage });
                 } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){

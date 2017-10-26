@@ -346,18 +346,18 @@ class CaClosureController extends CorrectiveActionController {
           For accessType == "E" default permissions will apply*/
          if(this.isFromCaUIConfig == false){
             if(!this.restrictSupplier.restrictSupplier){
-                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.PSfrmCaProcess1){
+                if(!this.userData.menuAccessMap.CAfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Closure Tab";
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(this.userData.restrictSupplier){
-                if(this.userData.restrictSupplier && !this.userData.menuAccessMap.CAfrmCaProcess1){
+                if(!this.userData.menuAccessMap.PSfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Closure Tab";
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
