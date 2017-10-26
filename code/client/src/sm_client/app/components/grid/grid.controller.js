@@ -114,10 +114,9 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
             {
                 location: "after",
                 widget: "dxButton",
-                displayExpr: "text",
-                valueExpr: "Query",
                 options: {
                     hint: lang.QUERY_GRID_CONFIG,
+                    icon: "preferences",
                     onClick: function (e) {
                         pageScope.$state.go('app.suppliermaster.supplierquery');
                     }
