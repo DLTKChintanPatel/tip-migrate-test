@@ -86,15 +86,15 @@ class sourceListService {
 
      getListGridColumns(lang){
          let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER_NUMBER
-            }, 
             {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
+            }, 
+            {            
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER_NUMBER
             }, 
             {
                 alignment: 'center',
