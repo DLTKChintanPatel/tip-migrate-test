@@ -14,6 +14,20 @@ class ncTaskPlanService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
+    getNcData(data) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            loginId: userData.loginId,
+            businessUnit: userData.businessUnit,
+            ncsn: data.ncsn,
+            ncnumber: data.ncNumber,
+            securityGroups: userData.securityGroups,
+            siteCode: userData.restrictSupplierSite,
+            supplierNumber: userData.restrictSupplier
+        }
+        return this.dataService.getNcRecord(request).then(result => result.data);
+    }
+
     saveNcTaskPlans(request, hideLoadPanel) {
         return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => {
             for (let i = 0; i < result.data.ncTaskPlans.length; i++) {
@@ -112,7 +126,9 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'taskSequence',
                 caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc'
+                allowEditing: false,
+                cssClass: 'readonly',
+                sortOrder: 'asc',
             }, 
             {
                 alignment: 'center',
@@ -148,7 +164,8 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'skillLevel',
                 caption: lang.SKILL_LEVEL,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
 
             },
             {            
@@ -162,14 +179,16 @@ class ncTaskPlanService {
                 dataField: 'dateCompleted',
                 caption: lang.DATE_COMPLETED,
                 dataType: "date",
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
                 dataField: 'dateInspected',
                 caption: lang.DATE_INSPECTED,
                 dataType: "date",
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
@@ -189,32 +208,37 @@ class ncTaskPlanService {
                 alignment: 'center',
                 dataField: 'completedBy',
                 caption: lang.COMPLETED_BY,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
                 dataField: 'inspectedBy',
                 caption: lang.INSPECTED_BY,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_MODIFIED,
                 dataType: "date",
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.MODIFIED_BY,
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
                 dataField: 'taskPlanType',
                 caption: "Task Plan Type",
-                allowEditing: false
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             // {            
             //     alignment: 'center',

@@ -80,15 +80,15 @@ class NcListController extends NonconformanceController {
             let defer = this.getNc(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                } else {
-                    if (data) {
-                        this.domain.setNcType({});
-                        this.domain.setNcData(data);
-                        this.navigateToIdentificationTab(data);
-                    }
+                // if (data.message) {
+                //     this.$state.go('error', { data: data.message });
+                // } else {
+                if (data) {
+                    this.domain.setNcType({});
+                    this.domain.setNcData(data);
+                    this.navigateToIdentificationTab(data);
                 }
+                // }
             });
         }
         gridConfig['onRowRemoving'] = (e) => {
