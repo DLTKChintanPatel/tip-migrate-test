@@ -49,7 +49,9 @@ class ViewMonthlyResultsService {
     }
     getMonthlyResultsData() {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
-        params.supplier = [this.supplier];
+        if ( this.supplier.length > 0 ) {
+            params.supplier = [this.supplier];
+        }
 
         this.dataService.getMonthlyResultsLists(params).then(data => {
             let message = data.data.message;

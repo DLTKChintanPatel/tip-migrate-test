@@ -231,7 +231,9 @@ class PurchasingDetailService {
         params.altPartNumber = this.purchaseData.altPartNumSearch;
         params.mfgPartNumber = this.purchaseData.mfgPartNumSearch;
         params.supplierPartNumber = this.purchaseData.supplierPartNumSearch;
-        params.supplier = [this.purchaseData.supplierSearch];
+        if ( this.purchaseData.supplierSearch.length > 0 ) {
+            params.supplier = [this.purchaseData.supplierSearch];
+        } 
         params.siteCode = this.purchaseData.siteCodeSearch;
         params.partFamily = this.purchaseData.partFamily;
         params.partCriticalityCode = this.purchaseData.partCriticalityCode;
