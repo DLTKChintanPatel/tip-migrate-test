@@ -513,6 +513,7 @@ class SupplierQueryController extends SupplierMasterController {
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.triggerDependencyChangesForQuantityViewUiFields();
+        this.applyQuery();
     }
 
    getSRCategoryList(){

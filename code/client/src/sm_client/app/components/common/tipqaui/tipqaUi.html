@@ -12,11 +12,13 @@
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<input type="text" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/>
 		</div>
-		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4">	
-			<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
-                <span class="glyphicon glyphicon-remove"></span>
-            </button>
+		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="height: 59px; display: table;">	
+			<div style="display: table-cell; vertical-align: middle;">
+					<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+					<button class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+						<span class="glyphicon glyphicon-remove"></span>
+					</button>
+			</div>
 	</div>
 </div>
 </div>
