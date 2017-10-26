@@ -35,7 +35,11 @@ class ViewMonthlyResultsController extends SupplierManagementController{
        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });          
+        });      
+        
+        if ( !this.userCanEdit ) {
+            this.service.getDefaultMonthlyResultsData(this.userData.suppliers);
+        }
     }
 
     selectPOLine(rowData){
@@ -43,7 +47,7 @@ class ViewMonthlyResultsController extends SupplierManagementController{
         this.service.resultsFilters.supplierNameHeader = rowData.supplierName;  
         //this.service.resultsFilters.businessUnitHeader = rowData.businessUnit;  
         $log.info('rowData', rowData); 
-        this.service.getSelectedSupplierMonthlyResutls(rowData.supplier);
+        this.service.getSelectedSupplierMonthlyResults(rowData.supplier);
     }
     moveToFirst(){
         this.service.supplierIndex = 0;

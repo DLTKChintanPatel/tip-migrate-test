@@ -37,7 +37,8 @@ class SmStatusUpdateController extends SupplierMasterController {
             if(self.suppliermasterSelectedRow){
                 self.loadSupplierStatus();                
             }
-        });     
+        });
+        this.applyMenuItemAccess();     
     }
     
     getListGridConfig(){
@@ -281,6 +282,20 @@ class SmStatusUpdateController extends SupplierMasterController {
             dataGrid.cellValue(0, "statusDescription", statusCodeDetails.statusDesc); 
             break;
         }
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmStatusUpdateViewOnly = true;
+        this.gridCanEdit = false;
     }
 
     validateNewStatus(rowData, defer){

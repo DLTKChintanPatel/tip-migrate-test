@@ -2,19 +2,19 @@
     <div id="CACauseParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <button class="btn btn-default" ng-click="vm.clickFirst()"  ng-disabled="vm.isSmCauseViewOnly">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default" ng-click="vm.clickPrevious()" ng-disabled="vm.isSmCauseViewOnly">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()">
+                <button class="btn btn-default" ng-click="vm.clickNext()" ng-disabled="vm.isSmCauseViewOnly">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()">
+                <button class="btn btn-default" ng-click="vm.clickLast()" ng-disabled="vm.isSmCauseViewOnly">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly"> 
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly || vm.isSmCauseViewOnly"> 
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -67,19 +67,19 @@
         </div>
           <div class="fixed-footer-button" ng-show="!vm.isCaViewOnly">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isSmCauseViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" ng-disabled="vm.isSmCauseViewOnly">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="vm.isSmCauseViewOnly">{{vm.vari[0].REASSIGN}}</button>
             </div>   
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-show="vm.caType.disableTaskPlan == 'F'" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-show="vm.caType.disableTaskPlan == 'F'" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F' || vm.isSmCauseViewOnly">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWA()" ng-show="vm.caPwadmin.allowProcWca == 'T'">{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWA()" ng-show="vm.caPwadmin.allowProcWca == 'T'" ng-disabled="vm.isSmCauseViewOnly">{{vm.vari[0].PROCESS}}</button>
             </div>
         </div>
     </div>

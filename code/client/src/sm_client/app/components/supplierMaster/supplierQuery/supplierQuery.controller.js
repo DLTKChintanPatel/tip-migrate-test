@@ -12,11 +12,10 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridInstance = null;
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.smListGridContainer = 'smListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
        // this.smListGridConfig = this.getListGridConfig();
-        this.caListgridCanEdit = this.gridCanEdit;
-
         //
         this.vari = this.dataService.returnLanguage();        
         if (this.vari) {
@@ -34,7 +33,8 @@ class SupplierQueryController extends SupplierMasterController {
         
        // this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
 
-       this.domain.query = this.getDefaultQuery();
+        this.domain.query = this.getDefaultQuery();
+        this.domain.setQuery(this.domain.query);
 
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
@@ -48,7 +48,8 @@ class SupplierQueryController extends SupplierMasterController {
         this.smDataLabels = {};
         this.counter = 1;
         this.bindCounter = 1;
-        this.isSmViewOnly = false; 
+        this.isSmSupplierQueryViewOnly = false; 
+        this.gridCanEdit = true;
         this.originalTracker = [ 0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -129,7 +130,7 @@ class SupplierQueryController extends SupplierMasterController {
             self.isSavedQueryLoaded = true;
         }
 
-        
+
         if (self.currentQueryId) {
             self.onChangeOfSavedQueryDropdown();
         } else {
@@ -258,7 +259,7 @@ class SupplierQueryController extends SupplierMasterController {
                     if (data.message) {
                         this.$state.go('error', { data: data.message });                    
                     }else{
-                        this.smListGridData = data.slResultDTO;
+                        this.smListGridData = data.supplierListResponseDTO;
                     // this.caPwadmin = data.caPwadmin;
                     // this.domain.setCaPwadmin(this.caPwadmin);
                         // this.domain.setCAList(this.smListGridData);
@@ -414,6 +415,7 @@ class SupplierQueryController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
+            this.applyMenuItemAccess();
         });
       
     }  
@@ -448,7 +450,7 @@ class SupplierQueryController extends SupplierMasterController {
             console.log('some error while validating query builder');
          }
          if(!isValid) {
-            this.warningMessage = 'TBD - error message to let user know that the query isn\'t valid.' || this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
             return;
          }
@@ -511,6 +513,7 @@ class SupplierQueryController extends SupplierMasterController {
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.triggerDependencyChangesForQuantityViewUiFields();
+        this.applyQuery();
     }
 
    getSRCategoryList(){
@@ -1067,6 +1070,11 @@ deleteRow(id) {
       this.tracker[id] = 0;
         
         if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.quantityView[j].dataSource && this.quantityView[j].bindValue && this.quantityView[j].dataSource[this.quantityView[j].bindValue]) {
+                    delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+                }
+            }
             this.quantityView.splice(index-2, 3);
         }
     }
@@ -1118,6 +1126,7 @@ newQuery() {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "criteria" + this.bindCounter,
+                displayLabelID: "BLANK",
                 ngClickEventName: "deleteRow"                
             });
        
@@ -1192,8 +1201,14 @@ getDefaultQuery(){
     var  defQyery= '';
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
-    defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+    if(result == ""){
+        defQyery = "AND (G_VENDOR.V_NUMBER is null)";
+    }else{
+        defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+    }
+
     return defQyery;
+    
 }
 
 clearFilters() {
@@ -1286,6 +1301,22 @@ validateQueryBuilderRequiredFields() {
         }
         return isValid;    
 }
+
+
+applyMenuItemAccess() {
+    /*Based on menu item access set following flag
+      For accessType == "E" default permissions will apply*/
+    if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        this.setScreenViewOnly();
+    }
+}
+
+setScreenViewOnly() {
+    this.isSmSupplierQueryViewOnly = true;
+    this.gridCanEdit = false;
+    let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+    super.setScreenViewOnly(combinedArrayOfAllSection);   
+}    
 
 parametizeString(str0,str1,str2){
     //$log.info(string_parameterize("tableName.columnName","(col is null or col = '')"));

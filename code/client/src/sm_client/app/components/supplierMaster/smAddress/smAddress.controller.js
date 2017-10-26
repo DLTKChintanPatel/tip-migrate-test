@@ -431,7 +431,7 @@ class SmAddressController extends SupplierMasterController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isCaViewOnly = true;
+        this.isSmAddressViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
@@ -532,6 +532,7 @@ class SmAddressController extends SupplierMasterController {
                 } 
             } */
             this.drawAsterisks();
+            this.applyMenuItemAccess();
         });
     }
     
@@ -635,6 +636,15 @@ class SmAddressController extends SupplierMasterController {
                 });      
         this.setHeaderInfo(this.smRecord);    
     }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
 
     clearFields(){
         this.emptySiteInfo();

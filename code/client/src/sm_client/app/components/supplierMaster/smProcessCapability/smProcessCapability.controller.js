@@ -26,15 +26,21 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 self.smProcessCapabilityGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        
         this.gridCanEdit = true;
         this.initAttachmentBars();
         this.loadCapabilityList();
-
+        this. activate();
+        
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord(); 
         if (this.suppliermasterSelectedRow){
             this.loadProcessCapabilities(this.suppliermasterSelectedRow);
-        }       
+        }
+               
+    }
+
+    activate() {
+        super.activate();
+        this.applyMenuItemAccess();
     }
 
     initAttachmentBars() {
@@ -290,6 +296,20 @@ class SmProcessCapabilityController extends SupplierMasterController {
         rowData.push(processCapabilityObject);
         this.insertProcessCodes(rowData, true);
    }
+
+applyMenuItemAccess() {
+    /*Based on menu item access set following flag
+      For accessType == "E" default permissions will apply*/
+    if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        this.setScreenViewOnly();
+    }
+}
+
+/**Set screen in view only mode */
+setScreenViewOnly() {
+    this.isSmProcessViewOnly = true;
+    this.gridCanEdit = false;
+}
 
    insertProcessCodes(rowData, insertingSingle) {
         $log.info('insertTask');

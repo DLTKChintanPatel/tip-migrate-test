@@ -53,7 +53,7 @@ class BySupplierController extends ViewMonthlyResultsController{
     }
 
     getQueryData(){
-        this.bySupplierService.getMontnlyResultsData(); 
+        this.bySupplierService.getMonthlyResultsData(); 
     }
 
     clearFields(){
