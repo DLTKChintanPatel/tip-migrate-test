@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  * author: mwi
@@ -23,7 +24,7 @@ public class PurchasingDetailListRequestDTO {
     private String altPartNumber;
     private String mfgPartNumber;
     private String supplierPartNumber;
-    private String supplier;
+    private List<String> supplier;
     private String siteCode;
     private String partFamily;
     private String partCriticalityCode;
@@ -105,11 +106,11 @@ public class PurchasingDetailListRequestDTO {
         this.supplierPartNumber = supplierPartNumber;
     }
 
-    public String getSupplier() {
+    public List<String> getSupplier() {
         return supplier;
     }
 
-    public void setSupplier(String supplier) {
+    public void setSupplier(List<String> supplier) {
         this.supplier = supplier;
     }
 
