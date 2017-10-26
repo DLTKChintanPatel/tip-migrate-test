@@ -1218,10 +1218,11 @@ public class NonconformanceDAO extends BaseDAO {
         return (String)query.uniqueResult();    
     }
     
-    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList){
+    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("ncType", ncType));
         cr.addOrder(Order.asc("asmntOrder"));
         List<NcApprovals> ncApprovals = cr.list();
         return ncApprovals;
