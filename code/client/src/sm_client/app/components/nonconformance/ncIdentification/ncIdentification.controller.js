@@ -145,20 +145,32 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.isNcCreating = this.isNcCreating;
             ncRecordParams.isNcUpdating = this.isNcUpdating;
             ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
-            if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'T'){
-                ncRecordParams.isSerialized = true
-            }else if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'F'){
+            if(this.isNcCreating){
                 ncRecordParams.isSerialized = false
-            }else{
-                ncRecordParams.isSerialized = this.isTraceBySerial
+                if(this.isTraceBySerial == true || this.isTraceBySerial == 'T'){
+                    ncRecordParams.isSerialized = true;
+                }
+                ncRecordParams.isLotControlled = false
+                if(this.isTraceByLotDateHeat == true || this.isTraceByLotDateHeat == 'T'){
+                    ncRecordParams.isLotControlled = true
+                }
             }
-            if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'T'){
-                ncRecordParams.isSerialized = true
-            }else if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'F'){
-                ncRecordParams.isSerialized = false
-            }else{
-                ncRecordParams.isSerialized = this.isTraceByLotDateHeat
-            }
+            
+
+            // if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'T'){
+            //     ncRecordParams.isSerialized = true
+            // }else if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'F'){
+            //     ncRecordParams.isSerialized = false
+            // }else{
+            //     ncRecordParams.isSerialized = this.isTraceBySerial
+            // }
+            // if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'T'){
+            //     ncRecordParams.isSerialized = true
+            // }else if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'F'){
+            //     ncRecordParams.isSerialized = false
+            // }else{
+            //     ncRecordParams.isSerialized = this.isTraceByLotDateHeat
+            // }
             ncRecordParams.serialMaster = this.serialMasterList;
             if(cleanup){
                 if(!ncRecordParams.isNcCreating){
@@ -415,6 +427,7 @@ class NcIdentificationController extends NonconformanceController {
         if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == false){
             //Modal for Serail Number generation
             angular.element('#traceBySerial').modal('show');
+            this.ncPn = this.ncRecord.ncPn
             this.setDonaminTracebility();
             this.loadTraceBySerialGrid()
         }
@@ -428,6 +441,7 @@ class NcIdentificationController extends NonconformanceController {
             //Modal for both
             angular.element('#traceBySerial').modal('show');
             this.setDonaminTracebility();
+            this.ncPn = this.ncRecord.ncPn
             this.loadTraceBySerialGrid()
         }
         else  if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == false){

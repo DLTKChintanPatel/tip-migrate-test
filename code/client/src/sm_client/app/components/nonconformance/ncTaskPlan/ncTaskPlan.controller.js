@@ -196,6 +196,12 @@ class NcTaskPlanController extends NonconformanceController {
             gridConfig['onSelectionChanged'] = (e) => {    
                 $log.info('onSelectionChanged', e);
 
+                if(e.currentDeselectedRowKeys[0]){
+                    if(e.currentDeselectedRowKeys[0].isResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T"){
+                        this.saveTaskPlans(true);
+                    }
+                }
+
                 this.updateViews();
                 let clickedRow = e.selectedRowsData[0];
                 let hasSkillz = clickedRow && !clickedRow.skillLevel;
@@ -629,9 +635,11 @@ class NcTaskPlanController extends NonconformanceController {
             this.ncTaskPlanService.getMemoText(taskPlanTextReqDto)
                 .then(data => {
                     this.taskPlanText = data.text;
+                    
                 });
         } else {
             this.taskPlanText = '';
+            
         }
 
         let resultTextReqDto = {
@@ -644,18 +652,20 @@ class NcTaskPlanController extends NonconformanceController {
             this.ncTaskPlanService.getMemoText(resultTextReqDto)
                 .then(data => {
                     this.resultsText = data.text;
+                    
                 });
         } else {
             this.resultsText = '';
+            
         }
         
-        let row = this.getSelectedRow();
-        if(row != null){
-            row.isTaskPlanTextRevised = 'F';
-            row.isResultTextRevised = 'F';
-            // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
-            // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
-        }
+        // let row = this.getSelectedRow();
+        // if(row != null){
+        //     row.isTaskPlanTextRevised = 'F';
+        //     row.isResultTextRevised = 'F';
+        //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+        //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+        // }
     }
 
     saveTaskPlans(hideLoadPanel, cleanup) {
@@ -673,7 +683,7 @@ class NcTaskPlanController extends NonconformanceController {
                 this.ncTaskPlanGridData[i].inspectComplete = 'F'
                 this.ncTaskPlanGridData[i].dateInspected = null;
             }
-            if(this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultMtsn) && this.ncType.mustEnterTaskResults != "N"){
+            if((this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultMtsn) && this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultsText)) && this.ncType.mustEnterTaskResults != "N"){
                 if((this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T') || (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')){
                     this.warningMessage =this.vari[0].ENTER_TASK_CODE + " " +this.ncTaskPlanGridData[i].taskCode + " " +this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
                     angular.element('#warningMess').modal('show');
@@ -861,7 +871,9 @@ class NcTaskPlanController extends NonconformanceController {
         if(row != null){
             row.isResultTextRevised = 'T';
             row.resultsText = this.resultsText;
+            
         }
+
     }
 
     fillMemoText() {
@@ -1047,14 +1059,17 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     openNcTaskCodeGrid() {
-        this.ncTaskCodesGridConfig = this.getNcTaskCodesGridConfig();
         this.ncTaskCodesGridData = this.ncDomainData.ncTaskCodeList;
+        this.ncTaskCodesGridConfig = this.getNcTaskCodesGridConfig();
         angular.element('#NcTaskCodeSelect').modal('show');
     }
 
     getNcTaskCodesGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncTaskPlanService.getNcTaskCodesGridColumns(this.vari[0]);
+        gridConfig['paging'] = {
+            pageSize: 5
+        }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady getNcTaskCodesGridConfig', e);    
             let dataGrid = getGridInstance(this.ncTaskCodesGridContainer);
