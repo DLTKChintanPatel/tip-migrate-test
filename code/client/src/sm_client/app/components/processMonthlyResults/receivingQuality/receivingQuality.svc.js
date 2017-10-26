@@ -13,6 +13,19 @@ class ReceivingQualityService
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
+                    dataField: 'supplier',
+                    caption: lang.SUPPLIER
+                }, {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'siteCode',
+                    caption: lang.SITE_CODE
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
                     dataField: 'receiverNum',
                     caption: lang.RECEIVER_NUMBER
                 }, {
@@ -39,19 +52,8 @@ class ReceivingQualityService
                     alignment: 'center',
                     dataField: 'qtyScrap',
                     caption: lang.QUANTITY_SCRAPPED
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'supplier',
-                    caption: lang.SUPPLIER
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'siteCode',
-                    caption: lang.SITE_CODE
-                }, {
+                },
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',

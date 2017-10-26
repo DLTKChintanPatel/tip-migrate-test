@@ -43,13 +43,13 @@ class ncListService {
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
+                dataField: 'ncSupplier',
+                caption: lang.SUPPLIER
             },
             {            
                 alignment: 'center',
-                dataField: 'ncSupplier',
-                caption: lang.SUPPLIER
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             },  
             {
                 alignment: 'center',
