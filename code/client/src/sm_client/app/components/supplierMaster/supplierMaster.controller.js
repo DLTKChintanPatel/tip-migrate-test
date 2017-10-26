@@ -57,17 +57,115 @@ class SupplierMasterController extends ComponentController{
             }else{
                 this.selectSiteCodeByIndex(this.siteCodes.length - 1, $element);
             }
+        }  
+        
+        this.getSuppliers();
+        this.moveToFirstSupplier = () => {
+            $log.info('clickFirstSupplier');
+            let index = this.getSupplierCurrentIndex();
+            if(index <= 0){
+                return;
+            }else{
+                this.selectSupplierByIndex(0, $element);
+            }
+        }
+    
+        this.moveToPrevSupplier = () => {
+            $log.info('clickPrevSupplier');
+            let index = this.getSupplierCurrentIndex();
+            if(index <= 0){
+                return;
+            }else{
+                this.selectSupplierByIndex(index-1, $element);
+            }
+        }
+        
+        this.moveToNextSupplier = () => {
+            $log.info('clickNextSupplier');
+            let index = this.getSupplierCurrentIndex();
+            if(index >= this.domain.supplierList.length-1){
+                return;
+            }else{
+                this.selectSupplierByIndex(index+1, $element);
+            }
+        }
+    
+        this.moveToLastSupplier = () => {
+            $log.info('clickLastSupplier');
+            let index = this.getSupplierCurrentIndex();
+            if(index >= this.domain.supplierList.length-1){
+                return;
+            }else{
+                this.selectSupplierByIndex(this.domain.supplierList.length - 1, $element);
+            }
         }                      
+   
     }
 
+    getSupplierCurrentIndex() {
+        this.currentSupplier = this.domain.getCurrentSupplier();
+        if ( this.currentSupplier === undefined)
+            return 0;
+
+        this.suppliers = this.domain.getSupplierList();
+        return this.domain.supplierList.indexOf(this.currentSupplier);
+    }
+
+    selectSupplierByIndex(index, element) {
+
+        this.deep = this.deepCopy(this.domain.supplierList);
+        this.domain.setCurrentSupplier(this.deep[index]);  
+        this.scope.$broadcast('SUPPLIER_CHANGED');
+        this.domain.setSupplierList(this.deep);
+            
+        this.getCurrentSupplierSites(this.deep[index].supplier)
+        this.selectSiteCodeByIndex(0, element);
+    
+    }
+
+    deepCopy (arr) {
+        var out = [];
+        for (var i = 0, len = arr.length; i < len; i++) {
+            var item = arr[i];
+            var obj = {};
+            for (var k in item) {
+                obj[k] = item[k];
+            }
+            out.push(obj);
+        }
+        return out;
+    }
+    
+
+    getSuppliers(){
+        if(this.domain.smRecords){
+            let selectedRows = this.domain.getSmRecord();
+            if(selectedRows && !this.domain.suppliers){
+                /* let params = {
+                    supplierNumber: selectedRows.supplier,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                }
+                this.dataService.getSuppliers(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        this.domain.setSupplierList(data.data.supplierList);
+                        if(data.data.supplierList.length > 0){
+                            this.domain.setCurrentSupplier(data.data.supplierList[0]);                        
+                        }
+                    }); */
+            }
+        }
+    }
 
             //Set the header information using jQuery. 
-     setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+    setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
                 $("#headerRevision").text(smRecord.supplier);
                 $("#headerStatus").text(smRecord.supplierStatus);
                 //$("#headerRevisedBy").text(smRecord.whoModified);
                 $("#headerBusinessUnit").text(smRecord.businessUnit);
                 $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
+                $("#headerSupplierCode").text(this.vari[0].SITE_CODE + '       ' + smRecord.siteCode );
                 $("#headerSupplierName").text(smRecord.supplierName);
             }
         
@@ -108,11 +206,30 @@ class SupplierMasterController extends ComponentController{
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
+    getCurrentSupplierSites(supplier){
+            let selectedRows = this.domain.getSmRecord();
+                    let params = {
+                    supplierNumber: supplier,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                }
+                this.dataService.getSupplierSites(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        this.domain.setSiteCodeList(data.data.siteCodeList);
+                        if(data.data.siteCodeList.length > 0){
+                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);                        
+                        }
+                    });
+    }
+
+
     getSupplierSites(){
         if(this.domain.smRecords){
             let selectedRows = this.domain.getSmRecord();
-            if(selectedRows && !this.domain.siteCodes){
-                let params = {
+            //if(selectedRows && !this.domain.siteCodes){
+                if(selectedRows){
+                    let params = {
                     supplierNumber: selectedRows.supplier,
                     businessUnit: this.userData.businessUnit,
                     loginId: this.userData.loginId,

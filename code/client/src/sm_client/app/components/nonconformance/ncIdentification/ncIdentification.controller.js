@@ -306,6 +306,10 @@ class NcIdentificationController extends NonconformanceController {
         this.isNcViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
+        if(this.ncIdentificationData.message){
+            this.warningMessage = this.ncIdentificationData.message;
+            angular.element('#warningMess').modal('show');  
+        }
     }
     
     /** Validate Qty info */
@@ -620,7 +624,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true){
                         this.setScreenViewOnly();
                     }
                 }
@@ -629,7 +633,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true){
                         this.setScreenViewOnly();
                     }
                 }
