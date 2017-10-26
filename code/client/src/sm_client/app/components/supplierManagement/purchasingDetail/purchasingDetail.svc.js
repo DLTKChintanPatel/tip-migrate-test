@@ -64,6 +64,29 @@ class PurchasingDetailService {
         });
     }
 
+    getDefaultPurchaseData(suppliers) {
+        let params = this.getParamBase();
+        params.supplier = suppliers;
+        this.poLineList = [];
+        this.dataService.getPurchasingDetailList(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.poLineList = data.data;
+                $log.info('poLineList-' + this.poLineList.length);
+
+               // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
+                angular.element('#tabGridView').trigger('click');                    
+            }
+        });
+    }
+
     getPurchaseLineClauseList() {
         let params = this.getParamBase();
 
@@ -208,7 +231,7 @@ class PurchasingDetailService {
         params.altPartNumber = this.purchaseData.altPartNumSearch;
         params.mfgPartNumber = this.purchaseData.mfgPartNumSearch;
         params.supplierPartNumber = this.purchaseData.supplierPartNumSearch;
-        params.supplier = this.purchaseData.supplierSearch;
+        params.supplier = [this.purchaseData.supplierSearch];
         params.siteCode = this.purchaseData.siteCodeSearch;
         params.partFamily = this.purchaseData.partFamily;
         params.partCriticalityCode = this.purchaseData.partCriticalityCode;

@@ -19,7 +19,13 @@ class QueryBuildController extends PurchasingDetailController{
         this.queryBuildService.shipFirst = false;
         this.queryBuildService.shipPrev = false;
         this.queryBuildService.shipNext = false;
-        this.queryBuildService.shipLast = false;                  
+        this.queryBuildService.shipLast = false;    
+        
+        if ( !this.queryBuildService.userCanEdit ) {
+            if ( this.userData.suppliers ) {
+                this.queryBuildService.getDefaultPurchaseData(this.userData.suppliers);
+            }
+        }
     }
 
     getQueryData(){

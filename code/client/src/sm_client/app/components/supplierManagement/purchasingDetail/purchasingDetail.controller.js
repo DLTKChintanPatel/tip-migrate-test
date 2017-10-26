@@ -49,6 +49,12 @@ class PurchasingDetailController extends SupplierManagementController{
                 this.moveToFirstShipment();
             }
         }       
+
+        // if ( !this.pdService.userCanEdit ) {
+        //     if ( this.userData.suppliers ) {
+        //         this.pdService.getDefaultPurchseData(this.userData.suppliers);
+        //     }
+        // }
     }
 
     moveToFirstShipment(){
