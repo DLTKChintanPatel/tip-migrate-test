@@ -45,14 +45,14 @@ class caListService {
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            }, 
-            {            
-                alignment: 'center',
                 dataField: 'caSupplier',
                 caption: lang.SUPPLIER
             },
+            {            
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
