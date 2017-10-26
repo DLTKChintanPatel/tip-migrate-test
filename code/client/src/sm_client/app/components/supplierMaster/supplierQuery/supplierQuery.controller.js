@@ -130,7 +130,7 @@ class SupplierQueryController extends SupplierMasterController {
             self.isSavedQueryLoaded = true;
         }
 
-        
+
         if (self.currentQueryId) {
             self.onChangeOfSavedQueryDropdown();
         } else {
@@ -1126,6 +1126,7 @@ newQuery() {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "criteria" + this.bindCounter,
+                displayLabelID: "BLANK",
                 ngClickEventName: "deleteRow"                
             });
        
