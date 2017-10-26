@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.PortalCaSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalChartSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalNcSummaryDTO;
@@ -76,7 +77,11 @@ public class PortalService {
 
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
 
-        monthlyResultRequest.setSupplier(request.getSupplier());
+        List<String> supList = new ArrayList();
+        if ( !StringHelper.isNullorEmpty(request.getSupplier()) ) {
+            supList.add(request.getSupplier());
+        }
+        monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
         monthlyResultRequest.setSiteCode(request.getSiteCode());
 
@@ -116,7 +121,11 @@ public class PortalService {
         long numberOfYears = (chartMonths / 12);
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
 
-        monthlyResultRequest.setSupplier(request.getSupplier());
+        List<String> supList = new ArrayList();
+        if ( !StringHelper.isNullorEmpty(request.getSupplier()) ) {
+            supList.add(request.getSupplier());
+        }
+        monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
         monthlyResultRequest.setSiteCode(request.getSiteCode());
 

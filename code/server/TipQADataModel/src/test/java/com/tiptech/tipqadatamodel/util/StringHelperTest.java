@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -85,6 +87,26 @@ public class StringHelperTest {
         assertFalse(StringHelper.areEqual("", two));
         assertFalse(StringHelper.areEqual(one, ""));
         assertFalse(StringHelper.areEqual("one", "two"));
+    }
+    
+    @Test
+    public void testStringListToSQLString() {
+        System.out.println("stringListToSQLString");
+        List<String> tlist = null;
+        assertEquals("", StringHelper.stringListToSQLString(tlist));
+        tlist = new ArrayList();
+        assertEquals("", StringHelper.stringListToSQLString(tlist));
+        tlist.add("wit's");
+        assertEquals( "'wit''s'", StringHelper.stringListToSQLString(tlist));
+        tlist.add(0, "Some");
+        assertEquals("'Some', 'wit''s'", StringHelper.stringListToSQLString(tlist) );
+        tlist.add("cat.");
+        assertEquals("'Some', 'wit''s', 'cat.'", StringHelper.stringListToSQLString(tlist) );
+        tlist.add("\"Quoted\"");
+        assertEquals("'Some', 'wit''s', 'cat.', '\"Quoted\"'", StringHelper.stringListToSQLString(tlist) );
+        tlist = new ArrayList();
+        tlist.add("What's just won't");
+        assertEquals("Double apostrophe", "'What''s just won''t'", StringHelper.stringListToSQLString(tlist));
     }
     
 }

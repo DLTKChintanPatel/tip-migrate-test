@@ -20,6 +20,7 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
     private List<GOperationStatusDTO> gOperationStatusList;
     private List<GSkillsToEmpDTO> employeeSkills;
     private AmRecordAndDescriptionDTO auditRecord;
+    private AmTypeDTO auditSettings;
     
     public List<CriteriaDetailsResponseDTO> getCriteriaDetailsResponseListDTO() {
         return criteriaDetailsResponseListDTO;
@@ -59,5 +60,12 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
 
     public void setAuditRecord(AmRecordAndDescriptionDTO auditRecord) {
         this.auditRecord = auditRecord;
+    }
+      
+    public AmTypeDTO getAuditSettings() {
+        return auditSettings;
+    }
+    public void setAuditSettings(AmTypeDTO auditSettings) {
+        this.auditSettings = auditSettings;
     }
 }

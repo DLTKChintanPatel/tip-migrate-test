@@ -172,8 +172,6 @@ public class SupplierPerformanceController {
         SupplierMonthlyResultResponseDTO response;
         try {
             response = supplierMonthlyResultService.getMonthlyResults(request);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Monthly Results");
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -188,8 +186,6 @@ public class SupplierPerformanceController {
         SupplierMonthlyResultResponseDTO response;
         try {
             response = supplierMonthlyResultService.getMonthlyResultsByCalcType(request);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Monthly Results By Calculation Type");
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

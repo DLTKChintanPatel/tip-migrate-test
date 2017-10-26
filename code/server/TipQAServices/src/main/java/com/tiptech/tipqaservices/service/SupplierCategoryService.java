@@ -98,6 +98,13 @@ public class SupplierCategoryService {
         return response;
     }
     
+    public SrCategoryResponseDTO getCategoryByName(SrCategoryRequestDTO request){
+        SrCategoryResponseDTO response = new SrCategoryResponseDTO();
+        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
+        response.setSupplierCategory(srSetup);
+        return response;
+    }
+    
    /** 
     * Get active category
     * Get receiving delivery scale

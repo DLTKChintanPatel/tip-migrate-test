@@ -105,6 +105,8 @@ REASSIGN_AUDIT = Reassign Audit
 AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned back to 
 ERROR_SAVING_UI_LAYOUT = Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of IndexedDB.
+PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
+PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
 
 #SrCategorySetup
 #supplierCategory.html
@@ -1193,7 +1195,13 @@ RATING_YEAR = Rating Year
 PART_CERTIFICATION = Part Certification
 CERTIFIED = Certified
 CERT_REV_CODE = Cert Rev Code
+SKIP_LOT_APPROVED = Use In Skiplot
 HOST_ORGANIZATION = Host Organization
+PART_CERTIFICATION_BLANK_WARN = Part Number can not be left blank
+HOST_ORGANIZATION_BLANK_WARN = Host Organization can not be left blank
+PART_NOT_FOUND_IN_DATABASE = Entered part number does not exist in database.
+MFG_PART_NOT_FOUND_IN_DATABASE = Entered Part Number and Mfg Part Number combination is not valid.
+CLEAR_EXISTING_CERT_CODE = Clear Existing Cert Rev Code
 
 #smPartStatus.html
 PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
@@ -1270,6 +1278,11 @@ NEW_QUERY = New Query
 CLEAR_FILTERS = Clear Filters
 APPLY = Apply
 DROP_FILTER_HERE = Drop Filter Here
+SAVE_QUERY_MODAL_TITLE = Save Query
+SAVE_QUERY_MODAL_DESC = Name this query and save it for quick access from the top dropdown
+DELETE_QUERY_MODAL_TITLE = Delete Query
+DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
+
 
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution

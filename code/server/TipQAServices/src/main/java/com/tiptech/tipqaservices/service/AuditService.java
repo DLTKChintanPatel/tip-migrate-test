@@ -496,6 +496,7 @@ public class AuditService {
 
         Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
+        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), request.getBusinessUnit());
 
         List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());
         List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
@@ -509,7 +510,14 @@ public class AuditService {
         response.setPassFailCodesListDTO(pfCodes);
         response.setgOperationStatusList(operationStatus);
         response.setEmployeeSkills(empSkillList); 
-        response.setAuditRecord(amRecord); 
+        response.setAuditRecord(amRecord);
+        
+        AmTypeDTO amTypeDto = new AmTypeDTO();
+        amTypeDto.setRequestPassFail(amTypeRecord.getReqPassFail());
+        amTypeDto.setAuditTypeCode(amTypeRecord.getAuditTypeCode());
+        amTypeDto.setTypeDesc(amTypeRecord.getTypeDesc());
+        amTypeDto.setTypeRev(amTypeRecord.getTypeRev());
+        response.setAuditSettings(amTypeDto);
         
          //Do not lock if audit is readonly
         if(request.isLockRecord()){
