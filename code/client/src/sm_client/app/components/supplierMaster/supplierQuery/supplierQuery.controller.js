@@ -1202,7 +1202,7 @@ getDefaultQuery(){
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
     if(result == ""){
-        defQyery = "AND (G_VENDOR.V_NUMBER is null)";
+        defQyery = "AND (G_VENDOR.V_NUMBER IS NOT NULL)";
     }else{
         defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
     }

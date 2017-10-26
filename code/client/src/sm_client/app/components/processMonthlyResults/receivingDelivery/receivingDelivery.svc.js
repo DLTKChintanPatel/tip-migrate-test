@@ -28,13 +28,7 @@ class ReceivingDeliveryService {
     }
     getReceivingDeliveryGridColumns(lang) {
         let columns = [
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'receiverNum',
-                caption: lang.RECEIVER_NUMBER
-            }, {
+             {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
@@ -46,7 +40,15 @@ class ReceivingDeliveryService {
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
-            }, {
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'receiverNum',
+                caption: lang.RECEIVER_NUMBER
+            },
+            {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',

@@ -27,17 +27,16 @@ class GridViewController extends PurchasingDetailController{
         }
         this.gridcanedit = false;
 
-        this.poDataList = this.gridViewService.poLineList;
-
         this.massUpdateRecords = [];
         this.routeCodeList = this.gridViewService.routeCodeList;
         this.gridViewService.multipleSelection = false;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });   
+        });  
+        $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length); 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.poDataList,
+            store: this.gridViewService.poLineList,
             paginate: false
         });           
         this.gridViewService.shipFirst = false;
@@ -150,7 +149,6 @@ class GridViewController extends PurchasingDetailController{
                     "queryBuilderRequest": queryBuilderParams
                 }
                 this.gridViewService.processMassUpdate(params).then(data => {
-                    this.poDataList = this.gridViewService.poLineList;
                     dataGrid.refresh();
                 })
              }

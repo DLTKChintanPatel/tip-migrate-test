@@ -12,7 +12,7 @@ class SourceListController extends SourceInspectionController {
         this.fromState = $stateParams.fromState;
         this.sourceListService = sourceListService;
         this.sourceListGridContainer = 'sourceListGridContainer';
-
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
             this.sourceListGridConfig = this.listGridConfig(this.vari);
@@ -23,7 +23,6 @@ class SourceListController extends SourceInspectionController {
                 self.sourceListGridConfig = self.listGridConfig(self.vari);
             });
         }
-        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.sourceListgridCanEdit = this.gridCanEdit;
         this.userData = this.dataService.getUser().getUserData();
         this.poNumber = null;

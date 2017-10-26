@@ -12,6 +12,11 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'supplier',
                 caption: lang.SUPPLIER 
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             }, 
             {
                 alignment: 'center',
@@ -235,11 +240,6 @@ class supplierQueryService {
             },
             {
                 alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
-            {
-                alignment: 'center',
                 dataField: 'subtierType',
                 caption: lang.SM_SUBTIER_TYPE
             }
@@ -252,7 +252,12 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'supplier',
                 caption: lang.SUPPLIER 
-            }, 
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.PO_YEAR_TO_DATE
+            },
             {
                 alignment: 'center',
                 dataField: 'supplierName',
@@ -398,12 +403,6 @@ class supplierQueryService {
                 dataField: 'poYearToDate',
                 caption: lang.PO_YEAR_TO_DATE
             },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.PO_YEAR_TO_DATE
-            }
-
         ];
         return columns;
     }
