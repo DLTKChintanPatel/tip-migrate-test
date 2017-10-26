@@ -1070,6 +1070,11 @@ deleteRow(id) {
       this.tracker[id] = 0;
         
         if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.quantityView[j].dataSource && this.quantityView[j].bindValue && this.quantityView[j].dataSource[this.quantityView[j].bindValue]) {
+                    delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+                }
+            }
             this.quantityView.splice(index-2, 3);
         }
     }
