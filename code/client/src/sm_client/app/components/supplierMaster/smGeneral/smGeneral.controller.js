@@ -33,6 +33,12 @@ class SmGeneralController extends SupplierMasterController {
         //this.smRecord.isSmUpdating = "T";
         //this.smRecord.isSmCreating = "F";
 
+        let self = this;                
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+                self.loadGVendor();    
+           });  
+        
 
     }
     

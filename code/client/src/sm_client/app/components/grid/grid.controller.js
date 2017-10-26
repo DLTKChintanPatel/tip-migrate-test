@@ -12,6 +12,7 @@ class GridController{
             allowColumnReordering: true,
             columnResizingMode :'widget',
             allowColumnResizing: true,
+            columnAutoWidth: true,
             columnChooser: {
                 visible: true,
                 enabled: true,

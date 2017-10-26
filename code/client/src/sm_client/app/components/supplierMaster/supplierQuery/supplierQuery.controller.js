@@ -130,7 +130,7 @@ class SupplierQueryController extends SupplierMasterController {
             self.isSavedQueryLoaded = true;
         }
 
-        
+
         if (self.currentQueryId) {
             self.onChangeOfSavedQueryDropdown();
         } else {
@@ -450,7 +450,7 @@ class SupplierQueryController extends SupplierMasterController {
             console.log('some error while validating query builder');
          }
          if(!isValid) {
-            this.warningMessage = 'TBD - error message to let user know that the query isn\'t valid.' || this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
             return;
          }
@@ -513,6 +513,7 @@ class SupplierQueryController extends SupplierMasterController {
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.triggerDependencyChangesForQuantityViewUiFields();
+        this.applyQuery();
     }
 
    getSRCategoryList(){
@@ -1069,6 +1070,11 @@ deleteRow(id) {
       this.tracker[id] = 0;
         
         if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.quantityView[j].dataSource && this.quantityView[j].bindValue && this.quantityView[j].dataSource[this.quantityView[j].bindValue]) {
+                    delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+                }
+            }
             this.quantityView.splice(index-2, 3);
         }
     }
@@ -1120,6 +1126,7 @@ newQuery() {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "criteria" + this.bindCounter,
+                displayLabelID: "BLANK",
                 ngClickEventName: "deleteRow"                
             });
        
