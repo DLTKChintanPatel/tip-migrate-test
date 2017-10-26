@@ -854,7 +854,7 @@ public class ValidationService {
 
         //Validate part number
         GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
-        resultPair.isSuccessful = (!StringHelper.isNullorEmpty(aPartNumber) && aPartNumber.equals(aPartRecord.getPartNumber()));
+        resultPair.isSuccessful = (aPartRecord != null && aPartNumber.equals(aPartRecord.getPartNumber()));
         if (!resultPair.isSuccessful) {
             resultPair.message = "PART_NOT_FOUND_IN_DATABASE";
         }

@@ -126,10 +126,6 @@ import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
-/**import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;

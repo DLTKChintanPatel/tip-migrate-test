@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
@@ -31,13 +32,17 @@ public class RiRecordDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public  List<RiRecord> getSiRecords(String businessUnit,List<String> suppliers){
+      
+      List<RiRecord> siRecords = new ArrayList<>();
+      if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiRecord.class);
       cr.add(Restrictions.eq("businessUnit", businessUnit));
       cr.add(Restrictions.in("supplier", suppliers));
       cr.add(Restrictions.eq("inspOrigin", "S"));
       cr.add(Restrictions.eq("RStatus", "A"));
-      List<RiRecord> siRecords = (List<RiRecord>)cr.list();
+      siRecords = (List<RiRecord>)cr.list();
+     } 
       return siRecords;
     }
      

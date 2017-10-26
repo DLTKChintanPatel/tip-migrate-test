@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaservices.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.service.LookupService;
 import org.apache.logging.log4j.LogManager;
