@@ -2511,9 +2511,11 @@ class SourceResultsController extends SourceInspectionController {
                 //Set the list of possible serial numbers on the inpsection.
                 this.serialList = data.serialList;
                 this.serialDisplayList = [];
+                if(this.serialList){
                 data.serialList.forEach(row => {
                     this.serialDisplayList.push({ serialNum: row.serialNum });
                 });
+                }
                 this.serialDisplayList.push({ serialNum: "" });
                 $log.info('this.serialDisplayList ' + this.serialDisplayList);
                 //Set the Status dropdown items list
@@ -2538,15 +2540,17 @@ class SourceResultsController extends SourceInspectionController {
                 })
 
                 //The grid tosses an error if sortOrder is added to a column, So lets sort the criteria here by rowOrder. 
-                data.siCriteriaDTO.sort((a, b) => {
-                    if (a.rowOrder > b.rowOrder) {
-                        return 1;
-                    }
-                    if (a.rowOrder < b.rowOrder) {
-                        return -1;
-                    }
-                    return 0;
-                });
+                if(data.siCriteriaDTO){
+                    data.siCriteriaDTO.sort((a, b) => {
+                        if (a.rowOrder > b.rowOrder) {
+                            return 1;
+                        }
+                        if (a.rowOrder < b.rowOrder) {
+                            return -1;
+                        }
+                        return 0;
+                    });
+                }
                 this.siCriteriaDTO = data.siCriteriaDTO;
 
                 //If the inspection was created update the state data. 
@@ -2555,52 +2559,54 @@ class SourceResultsController extends SourceInspectionController {
                 this.resultAttachSettings.isViewOnly = this.recordIsViewOnly;
 
                 //Calculate measurement pass/fail qtys since they are not stored in the database.
-                this.siCriteriaDTO.forEach(row => {
-                    if (row.numResultSn <= 0) {
-                        alert('NumResult <= 0');
-                        $log.error('Numresult error', row);
-                    }
-                    if (row.measurementType === 'V') {
-                        if (!this.isSerialized && row.preloadQtyType === '1') {
-                            row.measurePassQty = row.passQty;
-                            row.measureFailQty = row.failQty;
-                        } else {
-                            if (angular.isNumber(row.measure)) {
-                                const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
-                                row.measurePassQty = measurementPassed ? 1 : 0;
-                                row.measureFailQty = measurementPassed ? 0 : 1;
+                if(this.siCriteriaDTO){
+                    this.siCriteriaDTO.forEach(row => {
+                        if (row.numResultSn <= 0) {
+                            alert('NumResult <= 0');
+                            $log.error('Numresult error', row);
+                        }
+                        if (row.measurementType === 'V') {
+                            if (!this.isSerialized && row.preloadQtyType === '1') {
+                                row.measurePassQty = row.passQty;
+                                row.measureFailQty = row.failQty;
                             } else {
-                                if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                                    row.measurePassQty = 0;
-                                    row.measureFailQty = 0;
+                                if (angular.isNumber(row.measure)) {
+                                    const measurementPassed = this.isMeasurementPass(row.measure, row.specMin, row.specMax, row.toleranceType);
+                                    row.measurePassQty = measurementPassed ? 1 : 0;
+                                    row.measureFailQty = measurementPassed ? 0 : 1;
                                 } else {
-                                    row.measurePassQty = 1;
-                                    row.measureFailQty = 0;
+                                    if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                                        row.measurePassQty = 0;
+                                        row.measureFailQty = 0;
+                                    } else {
+                                        row.measurePassQty = 1;
+                                        row.measureFailQty = 0;
+                                    }
                                 }
                             }
                         }
-                    }
-                    if (row.measurementType === 'A') {
-                        if (!this.isSerialized && row.preloadQtyType === '1') {
-                            row.measurePassQty = row.passQty;
-                            row.measureFailQty = row.failQty;
-                        } else {
-                            if (row.attribute) {
-                                row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
-                                row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;
+                        if (row.measurementType === 'A') {
+                            if (!this.isSerialized && row.preloadQtyType === '1') {
+                                row.measurePassQty = row.passQty;
+                                row.measureFailQty = row.failQty;
                             } else {
-                                if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                                    row.measurePassQty = 0;
-                                    row.measureFailQty = 0;
+                                if (row.attribute) {
+                                    row.measurePassQty = row.attribute.toUpperCase() === 'PASS' ? 1 : 0;
+                                    row.measureFailQty = row.attribute.toUpperCase() === 'FAIL' ? 1 : 0;
                                 } else {
-                                    row.measurePassQty = 1;
-                                    row.measureFailQty = 0;
+                                    if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                                        row.measurePassQty = 0;
+                                        row.measureFailQty = 0;
+                                    } else {
+                                        row.measurePassQty = 1;
+                                        row.measureFailQty = 0;
+                                    }
                                 }
                             }
                         }
-                    }
-                    row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //Mark row to grey serial and piece cells.                    
-                });
+                        row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //Mark row to grey serial and piece cells.                    
+                    });
+                }
 
                 //JPC 8/18/16 ID#31946 IP Record Tools
                 //this.ipToolUsageData = data.ipToolUsageData; //Todo update
