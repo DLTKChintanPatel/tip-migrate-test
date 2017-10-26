@@ -110,6 +110,15 @@ class SupplierMasterDomain {
     getSmRatingHistory() {
         return this.smRatingHistory;
     }
+    
+    getCurrentSupplier(){
+        return this.currentSupplier;
+    }
+
+    setCurrentSupplier(currentSupplier){
+        this.currentSupplier = currentSupplier;
+        this.currentSupplierNumber = this.currentSupplier.supplier;
+    }
 
     static factory () {
         return new SupplierMasterDomain();
