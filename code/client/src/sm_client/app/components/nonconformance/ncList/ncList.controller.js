@@ -13,7 +13,7 @@ class NcListController extends NonconformanceController {
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
-        
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         let self = this;
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
@@ -96,8 +96,11 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        } 
-        gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
+        }    
+        if(this.internalUser){
+            gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
+        }
+       
         return gridConfig;
     }
 

@@ -16,8 +16,7 @@ class SmReportSetupController extends SupplierMasterController {
         this.loadSMReportSetupData();
         this.userData = this.dataService.getUser().getUserData();
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        this.isSmViewOnly = false;
-        //this.isSmViewOnly = !this.internalUser;
+        this.setReportViewOnly = false;
         this.lookupCodes = {};
 
         if (this.vari) {
@@ -47,9 +46,6 @@ class SmReportSetupController extends SupplierMasterController {
                     this.smRecord.isCommentsRevised = "F";
                     this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
                     this.loadUILayout();
-                    if (this.isSmViewOnly) {
-                        this.setScreenViewOnly();
-                    }
                 });
         } else {
             this.smRecord.isSmUpdating = "F";
@@ -370,9 +366,7 @@ class SmReportSetupController extends SupplierMasterController {
                 }
             }
             this.drawAsterisks();
-            if (this.isSmViewOnly) {
-                this.setScreenViewOnly();
-            }
+            this.applyMenuItemAccess();
         });
     }
 
@@ -479,8 +473,17 @@ class SmReportSetupController extends SupplierMasterController {
     }
 
     setScreenViewOnly() {
+        this.setReportViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
     }
 
     onNotificationRatingChange(bindValue, id) {

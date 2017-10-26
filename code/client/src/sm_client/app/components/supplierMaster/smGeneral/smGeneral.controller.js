@@ -15,6 +15,7 @@ class SmGeneralController extends SupplierMasterController {
         this.location =  $location;
         this.smGeneralService = smGeneralService;
         this.smFilterOperationsLineItem = {};
+        this.isSmGeneralViewOnly = false;
         
        // this.smGeneralData = this.domain.getDomainData();
        // this.smRecord = this.smGeneralData.smResults;
@@ -464,10 +465,18 @@ class SmGeneralController extends SupplierMasterController {
             this.drawRedBorders();
         }
     }
+    
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isCaViewOnly = true;
+        this.isSmGeneralViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
@@ -593,8 +602,10 @@ class SmGeneralController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
+            this.applyMenuItemAccess();
         });
         this.updateViews();
+       
         
     }
     
