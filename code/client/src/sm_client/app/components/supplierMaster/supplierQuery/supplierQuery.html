@@ -56,6 +56,10 @@
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div>
+                            <div class="query-builder-buttons-bottom">
+                                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
+                                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].APPLY}}</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -68,14 +72,14 @@
             <div style="clear: both;"></div>
         </div>
     </div>     
-    <div class="fixed-footer-button">
+    <!--<div class="fixed-footer-button">
         <div class="div-display-inline"> 
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
         </div>
         <div class="div-display-inline"> 
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].APPLY}}</button>
         </div>
-        <!-- <div class="div-display-inline"> 
+        <div class="div-display-inline"> 
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
         </div>
         <div class="div-display-inline"> 
@@ -89,8 +93,8 @@
         </div>   
         <div class="div-display-inline">
             <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-show="vm.smPwadmin.allowProcNew == 'T'" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
-        </div> -->
-    </div>
+        </div> 
+    </div> -->
     <div>  
         <tipgrid gridcontainer="vm.smListGridContainer" gridconfig="vm.smListGridConfig" results="vm.smListGridData" gridcanedit="vm.gridCanEdit"></tipgrid>  
     </div>

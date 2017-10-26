@@ -2840,6 +2840,10 @@ attachmentbar .noMargin {
 #SMSurveyResultsParentId .margin-top-left-twentypx {
   margin: 20px 0px 0px 20px; }
 
+#SMSurveyResultsParentId .query-builder-buttons-bottom {
+  text-align: right;
+  margin: 0px 40px 10px 0px; }
+
 #SMSurveyResultsParentId .query-builder-action-controls {
   margin-left: 100px; }
   #SMSurveyResultsParentId .query-builder-action-controls a.link-with-no-after-text {
