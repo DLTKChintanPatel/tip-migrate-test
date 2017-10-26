@@ -1913,6 +1913,9 @@ public class NonconformanceService {
             serialRecord.setModLinkFrom(element.getModLinkFrom());
             serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
             serialRecord.setSn(element.getSerialNumber());
+            serialRecord.setDateCode(element.getDateCode());
+            serialRecord.setLotCode(element.getLotCode());
+            serialRecord.setHeatCode(element.getHeatCode());
             serialRecord.setQuantity(element.getQuantity());
             
             if (isNew) {
