@@ -113,11 +113,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{'TBD - Save Query' || vm.vari[0].SAVE_QUERY_MODAL_TITLE}}</h5>
+                <h5 class="modal-title">{{ vm.vari[0].SAVE_QUERY_MODAL_TITLE }}</h5>
             </div>
             <div class="modal-body">
                 <div class="padding-sevenpx">
-                        {{ 'TBD - Name this query and save it for quick access from the top dropdown' || vm.vari[0].SAVE_QUERY_MODAL_DESC }}
+                        {{ vm.vari[0].SAVE_QUERY_MODAL_DESC }}
                 </div>
                 <div class="padding-sevenpx">
                         <input type="text" ng-model="vm.newQueryName" class="form-control"/>
@@ -125,7 +125,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="!vm.newQueryName">{{ 'TBD - Save' || vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="!vm.newQueryName">{{ vm.vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -134,16 +134,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{'TBD - Delete Query' || vm.vari[0].DELETE_QUERY_MODAL_TITLE}}</h5>
+                <h5 class="modal-title">{{ vm.vari[0].DELETE_QUERY_MODAL_TITLE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="padding-sevenpx">
-                        {{ 'TBD - Are you sure you want to delete the selected query?' || vm.vari[0].DELETE_QUERY_MODAL_DESC }}
+                        {{ vm.vari[0].DELETE_QUERY_MODAL_DESC }}
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteQuery();">{{ 'TBD - Delete Query' || vm.vari[0].DELETE_QUERY_MODAL_TITLE}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteQuery();">{{ vm.vari[0].DELETE_QUERY_MODAL_TITLE}}</button>
             </div>
         </div>
     </div>

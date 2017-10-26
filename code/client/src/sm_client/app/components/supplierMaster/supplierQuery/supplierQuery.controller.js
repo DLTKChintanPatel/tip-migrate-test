@@ -450,7 +450,7 @@ class SupplierQueryController extends SupplierMasterController {
             console.log('some error while validating query builder');
          }
          if(!isValid) {
-            this.warningMessage = 'TBD - error message to let user know that the query isn\'t valid.' || this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
             return;
          }
