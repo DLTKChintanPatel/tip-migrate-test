@@ -26,7 +26,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String contact2;
      private String contact2Phone;
      private String contact2Email;
-     private String RStatus;
+     private String rStatus;
      private String add4;
      private String add5;
      private String add6;
@@ -234,13 +234,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
     public void setContact2Email(String contact2Email) {
         this.contact2Email = contact2Email;
     }
-    public String getRStatus() {
-        return this.RStatus;
-    }
-    
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
-    }
+   
     public String getAdd4() {
         return this.add4;
     }
@@ -529,4 +523,14 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
     public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
         this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
     }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    
 }
