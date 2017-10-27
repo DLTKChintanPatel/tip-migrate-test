@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 
 class SupplierGridViewController extends ViewMonthlyResultsController{
@@ -14,6 +14,7 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         this.vari = this.dataService.returnLanguage(); 
  
         this.gridContainer = "supplierGridViewGridView";
+        this.supplierViewMonthListGenericName = this.enums.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -23,7 +24,8 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
-        this.gridcanedit = false;   
+        this.gridcanedit = false;  
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false); 
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -69,6 +71,8 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
                 
             }
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierViewMonthListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierViewMonthListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
     }
 
