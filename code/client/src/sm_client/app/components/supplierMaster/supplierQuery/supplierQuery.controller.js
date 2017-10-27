@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
     constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,7 +13,9 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
+        this.qyeryButton = this.internalUser;
         this.smListGridContainer = 'smListGridContainer';
+        this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
        // this.smListGridConfig = this.getListGridConfig();
         //
@@ -93,25 +95,34 @@ class SupplierQueryController extends SupplierMasterController {
             for (let i = 0; i < savedQueries.length; i++) {
                 let thizQuery = savedQueries[i];
                 try {
-                    self.savedQueries.push(JSON.parse(thizQuery.queryDetails));
+                    let queryDetails = JSON.parse(thizQuery.queryDetails);
+                    queryDetails.isDefault = thizQuery.isDefault;
+                    self.savedQueries.push(queryDetails);
                 } catch (e) {
                     // do nothing. this catch block is added so that the app doesnt break.
                 }
             }
         }
 
-        self.isSavedQueryLoaded = false;
+        // self.isSavedQueryLoaded = false;
 
         let savedQueryCounter = 1;
+        self.isDefaultQueryLoaded = false;
+        self.markAsDefault = false;
+
         self.savedQueries.forEach(function (query, index) {
             // generate a queryId for each query, which can be used for the select box
             query.queryId = savedQueryCounter++;
             
             // load the 1st query by default
-            if (index === 0) {
+            // if (index === 0) {
+            if (query.isDefault) {
                 self.currentQueryId = query.queryId;
                 self.currentQuery = query;
-                self.isSavedQueryLoaded = true;
+
+                self.updateDefaultQueryVars(true);
+                
+                // self.isSavedQueryLoaded = true;
             }
 
             // if sortOrder for the query is defined, use that. Otherwise define custom sortOrder
@@ -120,16 +131,20 @@ class SupplierQueryController extends SupplierMasterController {
             //     query.sortOrder = index + 1;
             // }
         });
-
         // if save query action was completed, find the newly saved query and load it.
         if (self.querySaveComplete && self.savedQueries.length) {
             self.querySaveComplete = false;
             let savedQuery = self.findSavedQueryByName(self.newQueryName);
             self.currentQueryId = savedQuery.queryId;
             self.currentQuery = savedQuery;
-            self.isSavedQueryLoaded = true;
-        }
 
+            if (savedQuery.isDefault) {
+                self.updateDefaultQueryVars(true);
+            } else {
+                self.updateDefaultQueryVars(false);
+            }
+            // self.isSavedQueryLoaded = true;
+        }
 
         if (self.currentQueryId) {
             self.onChangeOfSavedQueryDropdown();
@@ -151,7 +166,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     openDeleteQueryModal() {
-        if (!this.currentQueryId) {
+        if (!this.currentQueryId || this.isDefaultQueryLoaded) {
             return;
         }
         angular.element('#DeleteQueryModal').modal('show');
@@ -220,6 +235,8 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);            
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
         return gridConfig;   
     }
 
@@ -490,12 +507,19 @@ class SupplierQueryController extends SupplierMasterController {
                 tempCondition = {};
             }
         });
+
+        let markAsDefault = this.markAsDefault ? 1 : 0;
+        if (!this.savedQueries.length) {
+            markAsDefault = 1;
+        }
+
         this
             .supplierQueryService
             .saveUserSavedQuery({
                 loginId: this.userData.loginId,
                 queryName: thizQueryData.queryName,
-                queryDetails: JSON.stringify(thizQueryData)
+                queryDetails: JSON.stringify(thizQueryData),
+                isDefault: markAsDefault
                 // sortOrder: query.sortOrder
             })
             .then(data => {
@@ -513,7 +537,13 @@ class SupplierQueryController extends SupplierMasterController {
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.triggerDependencyChangesForQuantityViewUiFields();
+        let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
         this.applyQuery();
+    }
+
+    updateDefaultQueryVars(bool) {
+        this.isDefaultQueryLoaded = bool;
+        this.markAsDefault = bool;
     }
 
    getSRCategoryList(){
@@ -1202,7 +1232,7 @@ getDefaultQuery(){
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
     if(result == ""){
-        defQyery = "AND (G_VENDOR.V_NUMBER is null)";
+        defQyery = "AND (G_VENDOR.V_NUMBER IS NOT NULL)";
     }else{
         defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
     }

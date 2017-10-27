@@ -3094,6 +3094,19 @@ attachmentbar .noMargin {
         content:"\f0c7"
       }
     }
+
+    label.mark-as-default-label {
+      font-size: 14px;
+      font-weight: normal;
+    }
+    input[type=checkbox].mark-as-default-checkbox {
+      vertical-align: middle;
+      margin: 0px 0px 0px 15px;
+    }
+  }
+
+  .disable-cursor {
+    cursor: not-allowed !important;
   }
 }
 

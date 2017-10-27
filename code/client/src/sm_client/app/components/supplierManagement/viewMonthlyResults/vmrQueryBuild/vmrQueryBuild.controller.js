@@ -14,7 +14,11 @@ class VmrQueryBuildController extends ViewMonthlyResultsController{
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });      
+        });  
+        
+        if ( !this.userCanEdit ) {
+            this.vmrQueryBuildService.getDefaultMonthlyResultsData(this.userData.suppliers);
+        }
                             
     }
 

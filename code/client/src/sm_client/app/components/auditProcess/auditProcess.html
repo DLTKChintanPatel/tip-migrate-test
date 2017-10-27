@@ -23,16 +23,16 @@
 </h4>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="auditList" role="presentation" ng-if="vm.userData.restrictSupplier" ui-sref-active="active" style="max-width:7em">
+        <li id="auditTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:14em">
+                <a id="uiConfig" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.audittypelist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].UI_CONFIG}}
+                    </a>
+        </li>
+        <li id="auditList" role="presentation" ui-sref-active="active" style="max-width:7em">
             <a id="audits" ng-attr-title="{{vm.vari[0].AUDITS}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.auditlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].AUDITS}}
-                </a>
-        </li>
-        <li id="auditTypeList" role="presentation" ng-if="!vm.userData.restrictSupplier && vm.userData.menuAccessMap.AMfrmAmType472" ui-sref-active="active" style="max-width:14em">
-            <a id="uiConfig" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.audittypelist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].UI_CONFIG}}
                 </a>
         </li>
         <li id="auditIdentification" role="presentation" ui-sref-active="active" style="max-width:16em">

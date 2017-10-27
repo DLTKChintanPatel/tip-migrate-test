@@ -145,20 +145,32 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.isNcCreating = this.isNcCreating;
             ncRecordParams.isNcUpdating = this.isNcUpdating;
             ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
-            if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'T'){
-                ncRecordParams.isSerialized = true
-            }else if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'F'){
+            if(this.isNcCreating){
                 ncRecordParams.isSerialized = false
-            }else{
-                ncRecordParams.isSerialized = this.isTraceBySerial
+                if(this.isTraceBySerial == true || this.isTraceBySerial == 'T'){
+                    ncRecordParams.isSerialized = true;
+                }
+                ncRecordParams.isLotControlled = false
+                if(this.isTraceByLotDateHeat == true || this.isTraceByLotDateHeat == 'T'){
+                    ncRecordParams.isLotControlled = true
+                }
             }
-            if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'T'){
-                ncRecordParams.isSerialized = true
-            }else if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'F'){
-                ncRecordParams.isSerialized = false
-            }else{
-                ncRecordParams.isSerialized = this.isTraceByLotDateHeat
-            }
+            
+
+            // if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'T'){
+            //     ncRecordParams.isSerialized = true
+            // }else if(this.ncRecord.ncSerials && this.ncRecord.ncSerials == 'F'){
+            //     ncRecordParams.isSerialized = false
+            // }else{
+            //     ncRecordParams.isSerialized = this.isTraceBySerial
+            // }
+            // if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'T'){
+            //     ncRecordParams.isSerialized = true
+            // }else if(this.ncRecord.ncSerials && this.ncRecord.ncLotControlled == 'F'){
+            //     ncRecordParams.isSerialized = false
+            // }else{
+            //     ncRecordParams.isSerialized = this.isTraceByLotDateHeat
+            // }
             ncRecordParams.serialMaster = this.serialMasterList;
             if(cleanup){
                 if(!ncRecordParams.isNcCreating){
@@ -306,6 +318,10 @@ class NcIdentificationController extends NonconformanceController {
         this.isNcViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
+        if(this.ncIdentificationData.message){
+            this.warningMessage = this.ncIdentificationData.message;
+            angular.element('#warningMess').modal('show');  
+        }
     }
     
     /** Validate Qty info */
@@ -411,6 +427,7 @@ class NcIdentificationController extends NonconformanceController {
         if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == false){
             //Modal for Serail Number generation
             angular.element('#traceBySerial').modal('show');
+            this.ncPn = this.ncRecord.ncPn
             this.setDonaminTracebility();
             this.loadTraceBySerialGrid()
         }
@@ -424,6 +441,7 @@ class NcIdentificationController extends NonconformanceController {
             //Modal for both
             angular.element('#traceBySerial').modal('show');
             this.setDonaminTracebility();
+            this.ncPn = this.ncRecord.ncPn
             this.loadTraceBySerialGrid()
         }
         else  if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == false){
@@ -620,7 +638,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
                 }
@@ -629,7 +647,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW'){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1288,7 +1306,7 @@ class NcIdentificationController extends NonconformanceController {
                 dateCode: gridData[i].dateCode ? gridData[i].dateCode : null,
                 heatCode: gridData[i].heatCode ? gridData[i].heatCode : null,
                 lotCode: gridData[i].lotCode ? gridData[i].lotCode : null,
-                quantity: gridData[i].quantity,
+                quantity: gridData[i].quantity?gridData[i].quantity:1,
                 modLinkTransactSn: null,
                 modLinkFrom: null
             }

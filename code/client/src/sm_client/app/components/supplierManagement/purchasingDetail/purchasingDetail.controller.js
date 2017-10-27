@@ -49,6 +49,7 @@ class PurchasingDetailController extends SupplierManagementController{
                 this.moveToFirstShipment();
             }
         }       
+
     }
 
     moveToFirstShipment(){

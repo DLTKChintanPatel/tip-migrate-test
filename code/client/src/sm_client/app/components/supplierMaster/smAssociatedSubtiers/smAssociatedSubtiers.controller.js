@@ -2,8 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 
 class SmAssociatedSubtiersController extends SupplierMasterController {
@@ -14,7 +13,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.fromState = $stateParams.fromState;
         this.smAssociatedSubtiersService = smAssociatedSubtiersService;
         this.smAssociatedSubtiersGridContainer = 'smAssociatedSubtiersGridContainer';
-
+        this.smAssociatedSubtiersGenericName = this.enums.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
@@ -22,6 +21,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
         this.gridCanEdit = false;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
     
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -112,82 +112,10 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
                 
             }       
         }
-        // gridConfig['onRowClick'] = (e) => {
-        //     $log.info('onRowClick', e);
-        //     self.domain.setDomainData(e.data);
-        // }
-        // gridConfig['customizeColumns'] = (columns) =>  {
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'supplierStatus') {
-        //             col.lookup = {
-        //                 dataSource: self.supplierStatusList.supplierStatusCodes,
-        //                 valueExpr: 'supplierStatus',
-        //                 displayExpr: 'supplierStatus'
-        //             }
-        //         }
-        //         if (col.dataField === 'commRefNum') {
-        //             col.lookup = {
-        //                 dataSource: self.commCodeList,
-        //                 valueExpr: 'commRefNum',
-        //                 displayExpr: 'commRefNum'
-        //             }
-        //         }
-        //     });
-        // }
-        // gridConfig['onRowRemoving'] = (e) => {
-        //     $log.info('onRowRemoving', e);            
-        //     this.rowToDelete = e.data;
-        //     let associatedSubtiersDeleteRequestDTO = {
-        //         businessUnit: this.userData.businessUnit,
-        //         commRefNum: this.rowToDelete.commRefNum,
-        //         siteCode: this.rowToDelete.siteCode,
-        //         supplierNumber: this.rowToDelete.supplierNumber
-        //     }
-        //     this.dataService.deleteAssociatedSubtiersStatus(associatedSubtiersDeleteRequestDTO)
-        //     .then(data => {
-        //         $log.info('Received: ', data);
-        //         if (data.message) {
-        //             this.$state.go('error', { data: data.message });                    
-        //         }
-        //         $log.info('row deleted');
-        //     });    
-    
-        // }
-        // gridConfig['onInitNewRow'] = (e) => {
-
-        //     let newRow = {};
-        //     $log.info('onInitNewRow', e);     
-        //     e.data.businessUnit = this.userData.businessUnit;
-        //     e.component.columnOption("businessUnit", "allowEditing", false);
-        //     e.data.whoModified = this.userData.loginId;
-        //     e.component.columnOption("owner", "allowEditing", false);
-        //     e.data.dateModified = new Date();
-        //     e.component.columnOption("dateModified", "allowEditing", false);
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         
-        //     this.newRow = e.data;
-        //     this.newRow.supplierNumber = this.domain.currentSupplierNumber;
-        //     this.newRow.siteCode = this.domain.currentSiteCode;
-        //     this.newRow.isSmCreating = 'T';
-        //     this.newRow.isSmUpdating = 'F';
-        //     this.newRow.srAssociatedSubtiersStatusPk = null;
-
-        //     this.newRow.dateModified = this.newRow.dateModified? this.dateToFrmtDate(this.newRow.dateModified) : null;
-            
-        // }
-
-        // gridConfig['rowUpdating'] = (e) => {
-        //         $.each(e, function (index, col) {
-        //             if (col.dataField === 'hostOrganization') {
-        //                 col.lookup = {
-        //                     dataSource: this.hostOrganizationList,
-        //                     valueExpr: 'pfCode',
-        //                     displayExpr: 'pfCode'
-        //                 }
-        //             }
-        //         }
-        //     )
-        // }
-        return gridConfig;   
+       return gridConfig;   
     }
 
      loadSMAssociatedSubtiersGrid() {
