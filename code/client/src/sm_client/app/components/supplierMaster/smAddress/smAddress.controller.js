@@ -105,7 +105,7 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "dfltIntQualContactLoginId",
             },
             {
-                id: "iacDCageCode",
+                id: "entidDCageCode",
                 elementType: "input",
                 displayLabelID: "IAC_D_CAGE_CODE",
                 isVisible: true,
@@ -113,7 +113,7 @@ class SmAddressController extends SupplierMasterController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "iacDCageCode",
+                bindValue: "entidDCageCode",
             },
             {
                 id: "hostSiteId",
@@ -138,7 +138,7 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "phone",
             },
             {
-                id: "iacLdDoDaac",
+                id: "entidLdDoDaac",
                 elementType: "input",
                 displayLabelID: "IAC_LD_DO_DAAC",
                 isVisible: true,
@@ -146,7 +146,7 @@ class SmAddressController extends SupplierMasterController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "iacLdDoDaac",
+                bindValue: "entidLdDoDaac",
             },
             {
                 id: "add1",
@@ -171,7 +171,7 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "fax",
             },
             {
-                id: "duns",
+                id: "entidUnDuns",
                 elementType: "input",
                 displayLabelID: "IAC_UN_DUNS",
                 isVisible: true,
@@ -179,7 +179,7 @@ class SmAddressController extends SupplierMasterController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "iacUnDuns",
+                bindValue: "entidUnDuns",
             },
             {
                 id: "add2",
@@ -423,6 +423,7 @@ class SmAddressController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
+                this.setHeaderInfo(this.smRecord);                        
                 });
         }else{
             this.drawRedBorders();
@@ -439,13 +440,13 @@ class SmAddressController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
-        if(this.lookUpUIElementById["iacLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
+        if(this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.entidLdDoDaac){
             isValid = isValid ? false : isValid;
         }
-        if(this.lookUpUIElementById["iacDCageCode"].isRequired && !this.smRecord.iacDCageCode){
+        if(this.lookUpUIElementById["entidDCageCode"].isRequired && !this.smRecord.entidDCageCode){
             isValid = isValid ? false : isValid;
         }
-        if(this.lookUpUIElementById["duns"].isRequired && !this.smRecord.iacUnDuns){
+        if(this.lookUpUIElementById["entidUnDuns"].isRequired && !this.smRecord.entidUnDuns){
             isValid = isValid ? false : isValid;
         }
         if(!isValid){
@@ -457,28 +458,28 @@ class SmAddressController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
-        if(this.lookUpUIElementById["iacLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
-            this.lookUpUIElementById["iacLdDoDaac"].drawRedBorder = true;
+        if(this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
+            this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = true;
         }else{
-            this.lookUpUIElementById["iacLdDoDaac"].drawRedBorder = false;
+            this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["iacDCageCode"].isRequired && !this.smRecord.iacDCageCode){
-            this.lookUpUIElementById["iacDCageCode"].drawRedBorder = true;
+        if(this.lookUpUIElementById["entidDCageCode"].isRequired && !this.smRecord.iacDCageCode){
+            this.lookUpUIElementById["entidDCageCode"].drawRedBorder = true;
         }else{
-            this.lookUpUIElementById["iacDCageCode"].drawRedBorder = false;
+            this.lookUpUIElementById["entidDCageCode"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["duns"].isRequired && !this.smRecord.iacUnDuns){
-            this.lookUpUIElementById["duns"].drawRedBorder = true;
+        if(this.lookUpUIElementById["entidUnDuns"].isRequired && !this.smRecord.iacUnDuns){
+            this.lookUpUIElementById["entidUnDuns"].drawRedBorder = true;
         }else{
-            this.lookUpUIElementById["duns"].drawRedBorder = false;
+            this.lookUpUIElementById["entidUnDuns"].drawRedBorder = false;
         }
     }
 
     /**Draw red borders around required fields. */
     eraseRedBorders() {
-        this.lookUpUIElementById["iacLdDoDaac"].drawRedBorder = false;
-        this.lookUpUIElementById["iacDCageCode"].drawRedBorder = false;
-        this.lookUpUIElementById["duns"].drawRedBorder = false;
+        this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = false;
+        this.lookUpUIElementById["entidDCageCode"].drawRedBorder = false;
+        this.lookUpUIElementById["entidUnDuns"].drawRedBorder = false;
     }
     /**Draw red asterisk after field label */
     drawAsterisks() {
@@ -595,17 +596,17 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.add5 = '';
         this.smRecord.add6 = '';
         this.smRecord.hostSiteId = '';
-        this.smRecord.iacDCageCode = '';
-        this.smRecord.iacLdDoDaac = '';
-        this.smRecord.iacUnDuns = '';
+        this.smRecord.entidDCageCode = '';
+        this.smRecord.entidLdDoDaac = '';
+        this.smRecord.entidUnDuns = '';
     }
 
     setDefaultValues(){
-        this.smRecord.vnumber = 'Supplier';
+        this.smRecord.vnumber = this.domain.currentSupplierNumber;
         this.smRecord.siteCode = 'N/A';
         this.smRecord.businessUnit = this.userData.businessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.RStatus = 'I';
+        this.smRecord.rStatus = 'I';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
@@ -627,7 +628,7 @@ class SmAddressController extends SupplierMasterController {
 
         let srConfigurationReRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            srCategory: 'DEFAULT'
+            srCategory: this.domain.smRecords.smResults.srCategory
             };
         this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
                 .then(data => {
@@ -651,6 +652,8 @@ class SmAddressController extends SupplierMasterController {
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
+        this.lookUpUIElementById["siteCode"].isReadOnly = false;
+        
     }  
 
     setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
