@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,7 +13,13 @@ class NcListController extends NonconformanceController {
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.ncListGenericName = 'nclist';
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        if(this.internalUser){
+            this.qyeryButton = true;
+        }else{
+            this.qyeryButton = false;
+        }
         let self = this;
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
@@ -96,10 +102,10 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }    
-        if(this.internalUser){
-            gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
-        }
+        }  
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.ncListGridContainer, this.ncListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.ncListGridContainer, this.ncListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);  
+        // gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
        
         return gridConfig;
     }
