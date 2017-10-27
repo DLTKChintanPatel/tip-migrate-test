@@ -20,18 +20,17 @@
 
                                 <span class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
                                     <a ng-click="vm.openSaveQueryModal();" class="link-with-no-after-text">
-                                        <icon class="fa fa-save"></icon><!-- 
-                                        <icon class="glyphicon glyphicon-ok"></icon> -->
+                                        <icon class="fa fa-save"></icon>
                                     </a>
-                                    <a ng-click="vm.openDeleteQueryModal();" class="link-with-no-after-text">
-                                        <icon class="fa fa-trash-o"></icon><!-- 
-                                        <icon class="glyphicon glyphicon-remove-circle"></icon> -->
+                                    <a ng-click="vm.openDeleteQueryModal();" class="link-with-no-after-text" ng-disabled="vm.isDefaultQueryLoaded" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }">
+                                        <icon class="fa fa-trash-o"></icon>
                                     </a>
-                                    <a ng-click="vm.openModalToEditQuery();" class="link-with-no-after-text">
-                                        <icon class="fa fa-edit"></icon><!-- 
-                                        <icon class="glyphicon glyphicon-edit"></icon> -->
-                                    </a>
+                                    <!-- <a ng-click="vm.openModalToEditQuery();" class="link-with-no-after-text">
+                                        <icon class="fa fa-edit"></icon>
+                                    </a> -->
                                     <select ng-model="vm.currentQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.queryId as query.queryName for query in vm.savedQueries"></select>
+                                    <input type="checkbox" class="mark-as-default-checkbox" ng-disabled="vm.isDefaultQueryLoaded" ng-model="vm.markAsDefault" id="defaultQueryInQueryBuilder" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }"/>
+                                    <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ 'TBD-Mark as default' || vm.vari[0].MARK_AS_DEFAULT }} </label>
                                 </span>
                             </h4>
                             
