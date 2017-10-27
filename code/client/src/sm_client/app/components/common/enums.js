@@ -50,6 +50,11 @@ class Enums {
         this.SUPPLIER_PURCHASE_GRID_GENERIC_NAME = 'suppurchasegrid';
         this.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME = 'suppurchaseclause';
         this.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME = 'suppurchasereceipts';
+
+        this.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME = 'supviewmonthlist';
+        this.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME = 'supviewmonthbysupplier';
+        this.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart';
+        this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
     }
 }
 
