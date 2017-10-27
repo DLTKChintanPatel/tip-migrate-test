@@ -9,6 +9,15 @@ public class UserSavedQueryDTO {
     private String loginId;
     private String queryName;
     private String queryDetails;
+    private boolean isDefault;
+
+    public boolean isIsDefault() {
+        return isDefault;
+    }
+
+    public void setIsDefault(boolean isDefault) {
+        this.isDefault = isDefault;
+    }
 
     public UserSavedQueryDTO() {
     }
