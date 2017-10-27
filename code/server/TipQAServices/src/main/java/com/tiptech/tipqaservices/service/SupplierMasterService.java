@@ -126,10 +126,6 @@ import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
-/**import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;*/
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
@@ -1202,7 +1198,7 @@ public class SupplierMasterService {
     
     public UserSavedQueryResponseDTO createOrUpdateUserSavedQuery (UserSavedQueryDTO request)throws Exception {
         
-        GUserSettings userSettings = supplierMasterDAO.updateGUserSettings(request.getLoginId(), request.getQueryName(), request.getQueryDetails());
+        GUserSettings userSettings = supplierMasterDAO.updateGUserSettings(request.getLoginId(), request.getQueryName(), request.getQueryDetails(), request.isIsDefault());
         UserSavedQueryResponseDTO response = new UserSavedQueryResponseDTO();
         response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
         return response;
@@ -1218,6 +1214,11 @@ public class SupplierMasterService {
                 Clob clob = query.getLData();
                 res.setQueryDetails(clob.getSubString(1, (int) clob.length()));
                 res.setQueryName(query.getSData());
+                if (((Long) 1L).equals(query.getVersion())) {
+                    res.setIsDefault(true);
+                } else {
+                    res.setIsDefault(false);
+                }
                 
                 return res;
             } catch (SQLException ex) {}

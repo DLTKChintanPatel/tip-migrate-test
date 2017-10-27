@@ -1861,6 +1861,9 @@ public class NonconformanceService {
                 ncResponse.setRecordAlreadyLocked(false);
             }
         }
+        else if(aRequest.isIsNcViewOnly()){
+            ncResponse.setRecordAlreadyLocked(true);
+        }
 
         return ncResponse;
     }
@@ -1910,6 +1913,9 @@ public class NonconformanceService {
             serialRecord.setModLinkFrom(element.getModLinkFrom());
             serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
             serialRecord.setSn(element.getSerialNumber());
+            serialRecord.setDateCode(element.getDateCode());
+            serialRecord.setLotCode(element.getLotCode());
+            serialRecord.setHeatCode(element.getHeatCode());
             serialRecord.setQuantity(element.getQuantity());
             
             if (isNew) {
@@ -2440,8 +2446,9 @@ public class NonconformanceService {
 //            if(aNonconformance.getDateResponseReceived() == null){
 //                correctObj.setDateResponseReceived(dateUtils.getCurrentDBDate());
 //            }
+//            List 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
-            List<NcApprovals> approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList);
+            List<NcApprovals> approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList,aNonconformance.getNcType());
             for(int i=0; i<approvalGroups.size(); i++){
                 //Reassign to fist approval group in list
                 if(i == 0){
@@ -2457,7 +2464,15 @@ public class NonconformanceService {
             }
             if(approvalGroups.isEmpty()){
                 //If no approval group exist, reassign to internal contact
-                reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, null);
+                GVendor gVendor = gVendorDAO.getGVendor(aNonconformance.getNcSupplier(), aNonconformance.getBusinessUnit());
+                NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
+                SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), aNonconformance.getBusinessUnit());
+                if(!isNull(srConfiguration)){
+                    reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, srConfiguration.getDfltIntQualContactLoginId());
+                }
+                else{
+                    reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, null);
+                }
             }
         }else{
             response.setMessage("NO_TASKPLAN_ASSOCIATED");

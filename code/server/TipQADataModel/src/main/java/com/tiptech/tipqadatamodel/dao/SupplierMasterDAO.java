@@ -559,19 +559,55 @@ public class SupplierMasterDAO {
         return true;
     }
     
-    public GUserSettings updateGUserSettings(String loginId, String queryName, String queryDetails){
+    public GUserSettings updateGUserSettings(String loginId, String queryName, String queryDetails, boolean isDefault){
         
         String MODULE = "WEB";
         String SPECIFIC_NAME = "SAVED_QUERIES";
         String GENERIC_NAME = "suppliermaster";
         String SETTING_TYPE = "4";
-        Long VERSION = 2L;
+        Long VERSION = isDefault ? 1L : 0L;
         
+        
+        
+        // If this record is default query, update the version for all the other queries to 0
+        if (isDefault) {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(GUserSettings.class);
+            cr.add(Restrictions.eq("loginid", loginId));
+            cr.add(Restrictions.eq("module", MODULE));
+            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+            cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+            cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+            List l = cr.list();
+            if (l.size() > 0) {
+                List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
+                
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append(" UPDATE G_USER_SETTINGS ");
+                sql.append(" SET VERSION = :version ");
+                sql.append(" WHERE LOGINID = :loginid ");
+                sql.append(" AND MODULE = :module ");
+                sql.append(" AND SETTING_TYPE = :settingType ");
+                sql.append(" AND GENERIC_NAME = :genericName ");
+                sql.append(" AND SPECIFIC_NAME = :specificName ");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                query.setParameter("version", 0);
+                query.setParameter("loginid", loginId);
+                query.setParameter("module", MODULE);
+                query.setParameter("settingType", SETTING_TYPE);
+                query.setParameter("genericName", GENERIC_NAME);
+                query.setParameter("specificName", SPECIFIC_NAME);
+                query.executeUpdate();
+                session.close();
+            } else {
+                session.close();
+            }
+        }
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("version", VERSION));
         cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
         cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", GENERIC_NAME));
@@ -605,11 +641,11 @@ public class SupplierMasterDAO {
                 StringBuilder sql = new StringBuilder(2048);
                 sql.append("UPDATE G_USER_SETTINGS ");
                 sql.append("SET L_DATA = :ldata ");
-//                sql.append(",SETTING_TYPE = :settingType ");
+                sql.append(",VERSION = :version ");
                 sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
                 SQLQuery query = session.createSQLQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
-//                query.setParameter("settingType", !isPublic? SETTING_TYPE : GLOBAL_SETTING_TYPE);
+                query.setParameter("version", VERSION);
                 // rjw: doing update via execute, needed to treat as string or 
                 //  the L_DATA was getting corrupted.
                 query.setParameter("ldata", queryDetails);
@@ -626,13 +662,11 @@ public class SupplierMasterDAO {
         String SPECIFIC_NAME = "SAVED_QUERIES";
         String GENERIC_NAME = "suppliermaster";
         String SETTING_TYPE = "4";
-        Long VERSION = 2L;
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("version", VERSION));
         cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
         cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", GENERIC_NAME));
@@ -649,13 +683,11 @@ public class SupplierMasterDAO {
         String SPECIFIC_NAME = "SAVED_QUERIES";
         String GENERIC_NAME = "suppliermaster";
         String SETTING_TYPE = "4";
-        Long VERSION = 2L;
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("version", VERSION));
         cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
         cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", GENERIC_NAME));

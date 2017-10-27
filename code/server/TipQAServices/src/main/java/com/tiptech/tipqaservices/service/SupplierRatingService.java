@@ -16,6 +16,7 @@ import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -89,7 +90,7 @@ public class SupplierRatingService {
         BigDecimal pct = new BigDecimal(100);
 
         if (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0) {
-          percentage = value.divide(total);
+          percentage = value.divide(total, 2, RoundingMode.HALF_UP);
           percentage = percentage.multiply(pct);
           percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
         }

@@ -7,9 +7,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqaservices.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,7 +36,7 @@ public class LookupService {
     public FindPartNumberResponseDTO findPartNumberList(FindPartNumberRequestDTO request) {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request.getPartNumber());
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request);
         response.setgItemMasterList(gItemMasterList);
         return response;
     }

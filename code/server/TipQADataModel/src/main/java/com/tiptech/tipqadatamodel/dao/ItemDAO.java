@@ -7,11 +7,13 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,8 +23,11 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
+import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -619,11 +624,60 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
-    public List<GItemMaster> findPartNumberList(List<String> buList, String partNumber){
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request){
+        String partNumber = request.getPartNumber();
+        if(request.isIsTypeAhead()){
+            partNumber = partNumber + "%";  //When using with auto complete text box
+        }
+        String commodityCode = request.getCommodityCode();
+        String partGroup = request.getPartGroup();
+        String routeCode = request.getRouteCode();
+        String altMfgPart = request.getAltMfgPart();
+        
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.like("partNumber", partNumber+"%"));
+        if(!StringHelper.isNullorEmpty(partNumber)){
+            if(partNumber.contains("%") || partNumber.contains("_")){
+                cr.add(Restrictions.like("partNumber", partNumber));
+            }else{
+                cr.add(Restrictions.eq("partNumber", partNumber));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(commodityCode)){
+            if(commodityCode.contains("%") || commodityCode.contains("_")){
+                cr.add(Restrictions.like("commRefNum", commodityCode));
+            }else{
+                cr.add(Restrictions.eq("commRefNum", commodityCode));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(partGroup)){
+            if(partGroup.contains("%") || partGroup.contains("_")){
+                cr.add(Restrictions.like("partGroup", partGroup));
+            }else{
+                cr.add(Restrictions.eq("partGroup", partGroup));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(routeCode) ){
+            if(routeCode.contains("%") || routeCode.contains("_")){
+                cr.add(Restrictions.like("routeCodeSn", routeCode));
+            }else{
+                cr.add(Restrictions.eq("routeCodeSn", routeCode));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(altMfgPart)){
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
+            detachedCr.add(Restrictions.in("businessUnit", buList));
+            detachedCr.add(Restrictions.eq("RStatus", "A"));
+            if(altMfgPart.contains("%") || altMfgPart.contains("_")){
+                detachedCr.add(Restrictions.like("mfgPartNumber", altMfgPart));
+            }else{
+                detachedCr.add(Restrictions.eq("mfgPartNumber", altMfgPart));
+            }
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partNumber")));
+            cr.add(Subqueries.propertyIn("partNumber", detachedCr));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
 
         List<GItemMaster> gItemMasters = cr.list();
