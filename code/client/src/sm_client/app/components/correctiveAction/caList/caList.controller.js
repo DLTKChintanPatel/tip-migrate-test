@@ -21,7 +21,7 @@ class CaListController extends CorrectiveActionController {
             this.qyeryButton = false;
         }
         this.gridConfigName = "";
-        this.caListConfigGenericName = 'calist';
+        this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.caTypeListConfigGenericName = 'catypelist';
 
         if (this.vari){

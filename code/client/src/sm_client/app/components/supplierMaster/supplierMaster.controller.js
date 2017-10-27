@@ -202,13 +202,12 @@ class SupplierMasterController extends ComponentController{
     }
 
     selectSiteCodeByIndex(index, element) {
-        this.domain.setCurrentSiteCode(this.siteCodes[index]);
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index]);
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
     getCurrentSupplierSites(supplier){
-            let selectedRows = this.domain.getSmRecord();
-                    let params = {
+                let params = {
                     supplierNumber: supplier,
                     businessUnit: this.userData.businessUnit,
                     loginId: this.userData.loginId,

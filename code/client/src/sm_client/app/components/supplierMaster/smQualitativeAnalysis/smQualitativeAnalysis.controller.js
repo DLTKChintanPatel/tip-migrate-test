@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SmQualitativeAnalysisController extends SupplierMasterController {
     constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,6 +13,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.userData = this.dataService.getUser().getUserData();   
         this.smQAService = smQAService;
         this.smQAContainer = 'smQAContainer';
+        this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -135,6 +137,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             }
             
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);    
 
         return gridConfig;
         
