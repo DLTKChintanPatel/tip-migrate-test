@@ -670,7 +670,7 @@ class ncClosureController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
                 }
@@ -687,7 +687,7 @@ class ncClosureController extends NonconformanceController {
                     // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
                     //     this.setScreenViewOnly();
                     // }
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
 

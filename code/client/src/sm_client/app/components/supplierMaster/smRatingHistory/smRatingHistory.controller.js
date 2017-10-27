@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SmRatingHistoryController extends SupplierMasterController {
     constructor(smRatingHistoryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
@@ -13,7 +13,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.supplierMasterDomain = suppliermasterdomain;
         this.smRatingHistoryService = smRatingHistoryService;
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
-//        this.smTypeListGridContainer = 'smTypeListGridContainer';
+        this.smRatingHistGenericName = this.enums.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
         this.userData = this.dataService.getUser().getUserData();
@@ -28,6 +28,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.showRatingHistoryDetailView = false;
         this.activate();
         this.initUISortingOptions();
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
     }
 
     activate() {
@@ -94,6 +95,10 @@ class SmRatingHistoryController extends SupplierMasterController {
             //     }
             // });
         }
+
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        
         return gridConfig;
     }
 

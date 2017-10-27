@@ -3,8 +3,7 @@ import $log from 'hlog';
 import 'angular-ui';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
@@ -17,7 +16,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
-        
+        this.smAssociatedDocumentsGenericName = this.enums.SUPPLIER_MASTER_DOCUMENTS_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
@@ -26,6 +25,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smRecord = {};
         var thisScope = $scope;
         this.$uibModal = $uibModal;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
             
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -43,90 +43,90 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.applyMenuItemAccess();         
 }
 
-  getListGridConfig(){
+getListGridConfig(){
     let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
-        gridConfig['selection'] =  { mode: 'single'};
-        gridConfig['editing'] =  { mode: 'row', editEnabled: true};
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': false, 
-            'editing.allowAdding': 'vm.gridcanedit'
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.smAssociatedDocumentsGridContainer);
-            this.gridInstance = e.component;
+    let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    gridConfig['columns'] = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
+    gridConfig['selection'] =  { mode: 'single'};
+    gridConfig['editing'] =  { mode: 'row', editEnabled: true};
+    gridConfig['bindingOptions'] =  {
+        dataSource: 'vm.results',
+        'editing.allowUpdating': false,  
+        'editing.allowDeleting': false, 
+        'editing.allowAdding': 'vm.gridcanedit'
+    }
+    gridConfig['onContentReady'] = (e) => {    
+        $log.info('onContentReady', e);
+        var dataGrid = getGridInstance(this.smAssociatedDocumentsGridContainer);
+        this.gridInstance = e.component;
+        e.component.selectRowsByIndexes(0);
+        var keys = this.gridInstance.getSelectedRowKeys();
+        if(keys.length == 0){
             e.component.selectRowsByIndexes(0);
-            var keys = this.gridInstance.getSelectedRowKeys();
-            if(keys.length == 0){
-                e.component.selectRowsByIndexes(0);
-                this.smRowData = e.component.getSelectedRowsData(0)[0];
-                if(this.smRowData){
-                    let rowData = this.smRowData;
-                    super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-                } 
-            }        
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
-            if(e.selectedRowsData.length){
-                this.currentIndex = this.smAssociatedDocumentsGridData.indexOf(e.selectedRowsData[0]);
-            }       
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            self.domain.setDomainData(e.data);
-            let dmDocumentDownloadRequestDTO = {
-                dmsn: e.data.dmsn,
-                docRev: e.data.docRev,
-                fileName:e.data.documentIdentifier,
-                businessUnit: this.userData.businessUnit
-            };
-            this.showDocument(dmDocumentDownloadRequestDTO);
+            this.smRowData = e.component.getSelectedRowsData(0)[0];
+            if(this.smRowData){
+                let rowData = this.smRowData;
+                super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
+            } 
+        }        
+    }
+    gridConfig['onSelectionChanged'] = (e) => {    
+        $log.info('onSelectionChanged', e);           
+        if(e.selectedRowsData.length){
+            this.currentIndex = this.smAssociatedDocumentsGridData.indexOf(e.selectedRowsData[0]);
+        }       
+    }
+    gridConfig['onRowClick'] = (e) => {
+        $log.info('onRowClick', e);
+        self.domain.setDomainData(e.data);
+        let dmDocumentDownloadRequestDTO = {
+            dmsn: e.data.dmsn,
+            docRev: e.data.docRev,
+            fileName:e.data.documentIdentifier,
+            businessUnit: this.userData.businessUnit
+        };
+        this.showDocument(dmDocumentDownloadRequestDTO);
 
-        }
-        gridConfig['customizeColumns'] = (columns) =>  {
+    }
+    gridConfig['customizeColumns'] = (columns) =>  {
     } 
     gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);            
-        }
+        $log.info('onRowRemoving', e);            
+    }
     gridConfig['onInitNewRow'] = (e) => {
+    
+        let newRow = {};
+        $log.info('onInitNewRow', e);     
+        e.data.businessUnit = this.userData.businessUnit;
+        e.component.columnOption("businessUnit", "allowEditing", false);
+        e.data.docAuthor = this.userData.loginId;
+        e.component.columnOption("docAuthor", "allowEditing", false);
+        e.data.owner = this.userData.loginId;
+        e.component.columnOption("owner", "allowEditing", false);
+        e.data.dateModified = new Date();
+        e.component.columnOption("dateModified", "allowEditing", false);
+        e.data.dmStatus = 'REL';
+        e.component.columnOption("dmStatus", "allowEditing", false);
+        e.data.dmTypeCode = 'DM';
+        e.component.columnOption("dmTypeCode", "allowEditing", false);
         
-            let newRow = {};
-            $log.info('onInitNewRow', e);     
-            e.data.businessUnit = this.userData.businessUnit;
-            e.component.columnOption("businessUnit", "allowEditing", false);
-            e.data.docAuthor = this.userData.loginId;
-            e.component.columnOption("docAuthor", "allowEditing", false);
-            e.data.owner = this.userData.loginId;
-            e.component.columnOption("owner", "allowEditing", false);
-            e.data.dateModified = new Date();
-            e.component.columnOption("dateModified", "allowEditing", false);
-            e.data.dmStatus = 'REL';
-            e.component.columnOption("dmStatus", "allowEditing", false);
-            e.data.dmTypeCode = 'DM';
-            e.component.columnOption("dmTypeCode", "allowEditing", false);
-            
-            this.newRow = e.data;
-            this.newRow.supplierNumber = this.domain.currentSupplierNumber;
-            this.newRow.siteCode = this.domain.currentSiteCode;
-            this.newRow.isSmCreating = 'T';
-            this.newRow.isSmUpdating = 'F';
-            this.newRow.srAssociatedDocumentsStatusPk = null;
+        this.newRow = e.data;
+        this.newRow.supplierNumber = this.domain.currentSupplierNumber;
+        this.newRow.siteCode = this.domain.currentSiteCode;
+        this.newRow.isSmCreating = 'T';
+        this.newRow.isSmUpdating = 'F';
+        this.newRow.srAssociatedDocumentsStatusPk = null;
 
-            this.newRow.dateModified = this.newRow.dateModified? this.dateToFrmtDate(this.newRow.dateModified) : null;
-            this.gridInstance.saveEditData();
+        this.newRow.dateModified = this.newRow.dateModified? this.dateToFrmtDate(this.newRow.dateModified) : null;
+        this.gridInstance.saveEditData();
+        
+        // this.setupAttachBars(this.resultAttachSettings);
             
-           // this.setupAttachBars(this.resultAttachSettings);
-                
     }
 
     gridConfig['onRowInserting'] = (e) => {
         $log.info('onRowInserting', e);
- 
+
         this.validateDmsn(e.data.dmsn);
     }
 
@@ -140,9 +140,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                         }
                     }
                 }
-            )}
-        return gridConfig;   
+            )
     }
+    gridConfig['stateStoring'] = initGridStateStoring(this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName);
+    gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);    
+    return gridConfig;   
+}
 
      loadSMAssociatedDocumentsGrid() {
         let associatedDocumentsRequestDTO = {

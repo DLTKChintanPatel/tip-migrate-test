@@ -2,8 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 
 class SmPartStatusController extends SupplierMasterController {
@@ -14,6 +13,7 @@ class SmPartStatusController extends SupplierMasterController {
         this.fromState = $stateParams.fromState;
         this.smPartStatusService = smPartStatusService;
         this.smPartStatusGridContainer = 'smPartStatusGridContainer';
+        this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
         this.loadEffectiveDateFlags().then(data => {
             if (this.vari) {
                 this.smPartStatusGridConfig = this.getListGridConfig(this.vari);
@@ -33,6 +33,7 @@ class SmPartStatusController extends SupplierMasterController {
         this.smDomainData = {};
         this.smDomainData.smLine = {};
         this.gridCanEdit = true;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
 
         this.checkPrerequisites();
 
@@ -194,6 +195,8 @@ class SmPartStatusController extends SupplierMasterController {
             }
             )
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
         return gridConfig;
     }
 

@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getQueryConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig } from '../../grid/grid.controller';
 
 class SourceListController extends SourceInspectionController {
     constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,6 +13,8 @@ class SourceListController extends SourceInspectionController {
         this.sourceListService = sourceListService;
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.qyeryButton = this.internalUser;
+        this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
             this.sourceListGridConfig = this.listGridConfig(this.vari);
@@ -104,9 +106,11 @@ class SourceListController extends SourceInspectionController {
                 e.component.selectRowsByIndexes(0);
             }         
         }
-        if(this.internalUser){
-            gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
-        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
+        // if(this.internalUser){
+        //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
+        // }
         return gridConfig;   
     }
 
