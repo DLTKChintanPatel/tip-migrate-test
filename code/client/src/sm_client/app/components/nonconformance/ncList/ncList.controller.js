@@ -48,6 +48,7 @@ class NcListController extends NonconformanceController {
         gridConfig['paging'] = {
             pageSize: 10
         }
+        gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,
