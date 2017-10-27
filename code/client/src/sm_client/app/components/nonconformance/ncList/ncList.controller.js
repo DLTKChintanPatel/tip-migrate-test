@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,7 +13,13 @@ class NcListController extends NonconformanceController {
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        if(this.internalUser){
+            this.qyeryButton = true;
+        }else{
+            this.qyeryButton = false;
+        }
         let self = this;
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
@@ -42,6 +48,7 @@ class NcListController extends NonconformanceController {
         gridConfig['paging'] = {
             pageSize: 10
         }
+        gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,
@@ -80,15 +87,15 @@ class NcListController extends NonconformanceController {
             let defer = this.getNc(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                } else {
-                    if (data) {
-                        this.domain.setNcType({});
-                        this.domain.setNcData(data);
-                        this.navigateToIdentificationTab(data);
-                    }
+                // if (data.message) {
+                //     this.$state.go('error', { data: data.message });
+                // } else {
+                if (data) {
+                    this.domain.setNcType({});
+                    this.domain.setNcData(data);
+                    this.navigateToIdentificationTab(data);
                 }
+                // }
             });
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -96,10 +103,10 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }    
-        if(this.internalUser){
-            gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
-        }
+        }  
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.ncListGridContainer, this.ncListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.ncListGridContainer, this.ncListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);  
+        // gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
        
         return gridConfig;
     }

@@ -32,6 +32,13 @@ class PODeliveryService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
                 dataField: 'poNumber',
                 caption: lang.PO_NUMBER
             }, {
@@ -52,12 +59,6 @@ class PODeliveryService {
                 alignment: 'center',
                 dataField: 'shipmentNum',
                 caption: lang.SHIPMENT_NUMBER
-            }, {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',

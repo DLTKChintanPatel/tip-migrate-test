@@ -13,6 +13,9 @@ class SmListController extends SupplierMasterController {
         this.supplierMasterDomain = suppliermasterdomain;
         this.smPartCertificationService = smPartCertificationService;
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
+        this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
+        this.userData = this.dataService.getUser().getUserData();
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
         this.gridCanEdit = true;
@@ -303,8 +306,8 @@ class SmListController extends SupplierMasterController {
             */
             this.savePartCertification(true);        
         }
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smProcessCapabilityGridGenericName);                                                    
-        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smProcessCapabilityGridGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
 
         return gridConfig;
     }

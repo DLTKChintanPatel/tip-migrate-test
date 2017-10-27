@@ -1427,7 +1427,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus ){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' ||  (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW')){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' ||  this.ncIdentificationData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1455,7 +1455,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     // else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'NEW' && this.userData.menuAccessMap.PStsCreatePreNew349.accessType == 'V' && this.userData.isWebAdmin != true)){
                     //     this.setScreenViewOnly();
                     // }
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW')){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncIdentificationData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
 
@@ -1537,16 +1537,13 @@ class ncDiscrepancyController extends NonconformanceController {
             e.component.selectRowsByIndexes(0);
         }
         gridConfig['paging'] = { 
-            pageSize: 10 
+            pageSize: 5
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);    
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }       
-        }
-        gridConfig['export'] = {
-            enabled: false
         }
         return gridConfig;
     }
@@ -1560,13 +1557,10 @@ class ncDiscrepancyController extends NonconformanceController {
     getTraceGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-        }
         gridConfig['scrolling'] = { 
             mode: 'infinte' 
         }
+        gridConfig['height'] = 100
         gridConfig['selection'] = {
             mode: 'multiple'
         }
@@ -1580,9 +1574,6 @@ class ncDiscrepancyController extends NonconformanceController {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }       
         }
-        gridConfig['export'] = {
-            enabled: false
-        }
         return gridConfig;
     }
 
@@ -1595,13 +1586,10 @@ class ncDiscrepancyController extends NonconformanceController {
     getAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-        }
         gridConfig['scrolling'] = { 
             mode: 'infinte' 
         }
+        gridConfig['height'] = 100
         gridConfig['selection'] = {
             mode: 'multiple'
         }
@@ -1614,9 +1602,6 @@ class ncDiscrepancyController extends NonconformanceController {
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }       
-        }
-        gridConfig['export'] = {
-            enabled: false
         }
         return gridConfig;
     }

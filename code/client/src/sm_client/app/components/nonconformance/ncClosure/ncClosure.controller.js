@@ -249,6 +249,7 @@ class ncClosureController extends NonconformanceController {
             }
             if(this.ncData.nclinesCls && this.ncData.nclinesCls.length >0 ){
                 this.ncLineItem = this.getNCLine(this.ncData.nclinesCls[0].letterAndLine);
+                this.ncLineItem.lineQty = this.getLineQtyFromNclineD(this.ncLineItem.letterAndLine)
                 this.scope.currentNumber = 0;
                 this.scope.highestLine = this.getHighestLine();
                 this.scope.lineNumber = this.getHighestNCLine().lineNumber;
@@ -269,6 +270,9 @@ class ncClosureController extends NonconformanceController {
         this.lookUpUIElementById["physicalQty"].isReadOnly = true
         if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false) {
             this.lookUpUIElementById["physicalQty"].isReadOnly = false
+            this.isNcNonTraceable = true;
+        }
+        if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
             this.isNcNonTraceable = true;
         }
 
@@ -452,12 +456,23 @@ class ncClosureController extends NonconformanceController {
 
     getLineQtyFromNclineD(letterAndLine) {
         let lineQty = 0;
-        for (let i = 0; i < this.ncData.nclinesD.length; i++) {
-            if (this.ncData.nclinesD[i].letterAndLine == letterAndLine) {
-                lineQty = this.ncData.nclinesD[i].lineQty
-                break;
+        if(this.ncData.nclinesD){
+            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+                if (this.ncData.nclinesD[i].letterAndLine == letterAndLine) {
+                    lineQty = this.ncData.nclinesD[i].lineQty
+                    break;
+                }
             }
         }
+        else{
+            for (let i = 0; i < this.ncData.nclines.length; i++) {
+                if ((this.ncData.nclines[i].ncletter+"1") == letterAndLine) {
+                    lineQty = this.ncData.nclines[i].lineQty
+                    break;
+                }
+            }
+        }
+        
         return lineQty;
     }
 
@@ -667,7 +682,7 @@ class ncClosureController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL'){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
                 }
@@ -684,7 +699,7 @@ class ncClosureController extends NonconformanceController {
                     // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
                     //     this.setScreenViewOnly();
                     // }
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL'){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
                         this.setScreenViewOnly();
                     }
 
@@ -1090,7 +1105,7 @@ class ncClosureController extends NonconformanceController {
                 if (data.message) {
                     this.$state.go('error', { data: data.message });
                 } else {
-                    this.standardClosureGridData = data.gStandardClosure;
+                    this.standardClosureGridData = data.standardClosure;
 
                     // this.domain.setCAList(this.caListGridData);
                 }

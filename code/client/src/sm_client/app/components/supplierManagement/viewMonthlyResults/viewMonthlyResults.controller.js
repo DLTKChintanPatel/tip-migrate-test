@@ -37,9 +37,7 @@ class ViewMonthlyResultsController extends SupplierManagementController{
             this.vari = this.dataService.returnLanguage();
         });      
         
-        if ( !this.userCanEdit ) {
-            this.service.getDefaultMonthlyResultsData(this.userData.suppliers);
-        }
+        
     }
 
     selectPOLine(rowData){

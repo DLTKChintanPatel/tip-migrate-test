@@ -106,15 +106,15 @@ class BidCalculatorService {
             }, 
             {
                 alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {
+                alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME,
                 allowEditing: false
             }, 
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
             {
                 alignment: 'center',
                 dataField: 'certified',

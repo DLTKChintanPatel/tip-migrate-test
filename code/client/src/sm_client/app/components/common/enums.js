@@ -26,6 +26,30 @@ class Enums {
         this.PROCESS_CODES_SELECT_GRID_GENERIC_NAME = 'processcodeselect';
         this.SUPPLIER_STATUS_GRID_CONTAINER = 'smSupplierStatusGridContainer';
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
+        this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
+        this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
+        this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
+        this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME = 'smquery';
+        this.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME = 'smratehist';
+        this.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smqualanalysis';
+        this.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME = 'smpartstatus';
+        this.SUPPLIER_MASTER_COMMODITY_GENERIC_NAME = 'smcommodity';
+        this.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME = 'smpartcert';
+        this.SUPPLIER_MASTER_DOCUMENTS_GENERIC_NAME = 'smdocuments';
+        this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
+
+        this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+        // PMR ProcessMonthlyResults
+        this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
+        this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
+        this.SUPPLIER_PMR_PODELIVERY_GENERIC_NAME = 'suppmrpodelivery';
+        this.SUPPLIER_PMR_CORRECTIVE_GENERIC_NAME = 'suppmrcorrect';
+        this.SUPPLIER_PMR_NONCOMFORMANCE_GENERIC_NAME = 'suppmnnc';
+
+        this.SUPPLIER_PURCHASE_GRID_GENERIC_NAME = 'suppurchasegrid';
+        this.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME = 'suppurchaseclause';
+        this.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME = 'suppurchasereceipts';
     }
 }
 

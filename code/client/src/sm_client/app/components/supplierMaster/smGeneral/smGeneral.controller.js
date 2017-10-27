@@ -465,7 +465,7 @@ class SmGeneralController extends SupplierMasterController {
                     this.formatDate();
                     this.eraseRedBorders();
                     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-
+                    this.setHeaderInfo(this.smRecord);                                            
                 });
         }else{
             this.drawRedBorders();
@@ -896,7 +896,8 @@ getSupplierSubtiers(){
                 this.smRecord.comments = ''; 
                 this.smRecord.lastReceipt = null;      
                 this.smRecord.dateLastLogin = null;   
-                this.smRecord.supplierStatus = '';   
+                this.smRecord.supplierStatus = '';  
+                this.smRecord.siteCode = ''; 
                 
             }
         
