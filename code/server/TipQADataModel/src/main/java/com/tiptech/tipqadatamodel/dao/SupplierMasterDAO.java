@@ -194,7 +194,7 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n");
         sql.append("LEFT JOIN SR_STAT_CHANGE ON \n");
         sql.append("     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n");
-        sql.append("     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.SUPPLIER_STATUS \n");
+        sql.append("     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
         sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
@@ -358,7 +358,7 @@ public class SupplierMasterDAO {
                     "    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n" +
                     "LEFT JOIN SR_STAT_CHANGE ON \n" +
                     "     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n"+
-                    "     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.SUPPLIER_STATUS \n" +
+                    "     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.BUSINESS_UNIT \n" +
                     "LEFT JOIN G_VENDOR_SURVEY ON \n" +
                     "   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
                     "   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
@@ -378,6 +378,10 @@ public class SupplierMasterDAO {
         Object[]  item = (Object[]) query.uniqueResult();
         
         SiteDetailsResultDTO siteDetails = new SiteDetailsResultDTO();
+        
+        if ( item == null) {
+            return siteDetails;
+        } else {
          
             siteDetails.setVNumber((String)item[0]);
             siteDetails.setSiteCode((String)item[1]);
@@ -404,15 +408,32 @@ public class SupplierMasterDAO {
             siteDetails.setAdd5((String)item[24]);
             siteDetails.setAdd6((String)item[25]);
             siteDetails.setHostSiteId((String)item[27]);
-            siteDetails.setIacDCageCode((String)item[28]);
-            siteDetails.setIacLdDoDaac((String)item[30]);
-            siteDetails.setIacUnDuns((String)item[32]);
-            
+            siteDetails.setEntidDCageCode((String)item[43]);
+            siteDetails.setEntidLdDoDaac((String)item[45]);
+            siteDetails.setEntidUnDuns((String)item[47]);
             siteDetails.setGVendorSitesPk(((BigDecimal)item[59]).longValueExact());
             siteDetails.setDfltIntQualContactApprvlGroup((String)item[60]);
             siteDetails.setDfltIntQualContactLoginId((String)item[61]);
-        
+            siteDetails.setIacDCageCode((String)item[28]);
+            siteDetails.setIacLdDoDaac((String)item[30]);
+            siteDetails.setIacUnDuns((String)item[32]);
+            siteDetails.setUseForReports((String)item[21]);
+            siteDetails.setIacLbAnsiTi220((String)item[29]);
+            siteDetails.setIacLhEhibcc((String)item[31]);
+            siteDetails.setIacEanUcc0((String)item[33]);
+            siteDetails.setIacEanUcc1((String)item[34]);
+            siteDetails.setIacEanUcc2((String)item[35]);
+            siteDetails.setIacEanUcc3((String)item[36]);
+            siteDetails.setIacEanUcc4((String)item[37]);
+            siteDetails.setIacEanUcc5((String)item[38]);
+            siteDetails.setIacEanUcc6((String)item[39]);
+            siteDetails.setIacEanUcc7((String)item[40]);
+            siteDetails.setIacEanUcc8((String)item[41]);
+            siteDetails.setIacEanUcc9((String)item[42]);
+            siteDetails.setCodeUsedForUid((String)item[58]);
+   
         return siteDetails;
+        }
     }
     
     public List<PartStatusResponseDTO> getPartStatusList(String businessUnit, String supplierNumber, String siteCode){
