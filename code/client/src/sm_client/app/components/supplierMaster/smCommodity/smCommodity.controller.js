@@ -2,8 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
@@ -14,7 +13,7 @@ class SmCommodityController extends SupplierMasterController {
         this.fromState = $stateParams.fromState;
         this.smCommodityService = smCommodityService;
         this.smCommodityGridContainer = 'smCommodityGridContainer';
-        
+        this.smCommodityGenericName = this.enums.SUPPLIER_MASTER_COMMODITY_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
@@ -23,6 +22,7 @@ class SmCommodityController extends SupplierMasterController {
         this.smDomainData.smLine =  {};
         this.gridCanEdit = true;
         this.isSmCommodityViewOnly = false;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
     
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -114,8 +114,8 @@ activate() {
                     }
                 }
             });
-    } 
-    gridConfig['onRowRemoving'] = (e) => {
+        } 
+        gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
             this.rowToDelete = e.data;
             let commodityDeleteRequestDTO = {
@@ -134,7 +134,7 @@ activate() {
             });    
     
         }
-    gridConfig['onInitNewRow'] = (e) => {
+        gridConfig['onInitNewRow'] = (e) => {
 
             let newRow = {};
             $log.info('onInitNewRow', e);     
@@ -154,9 +154,9 @@ activate() {
 
             this.newRow.dateModified = this.newRow.dateModified? this.dateToFrmtDate(this.newRow.dateModified) : null;
             
-    }
+        }
 
-    gridConfig['rowUpdating'] = (e) => {
+        gridConfig['rowUpdating'] = (e) => {
                 $.each(e, function (index, col) {
                     if (col.dataField === 'hostOrganization') {
                         col.lookup = {
@@ -166,7 +166,10 @@ activate() {
                         }
                     }
                 }
-            )}
+            )
+        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smCommodityGridContainer, this.smCommodityGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
         return gridConfig;   
     }
 

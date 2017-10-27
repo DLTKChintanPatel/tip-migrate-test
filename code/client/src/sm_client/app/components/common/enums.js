@@ -30,6 +30,14 @@ class Enums {
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
+        this.SUPPLIER_MASTER_QUERY_GENERIC_NAME = 'smquery';
+        this.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME = 'smratehist';
+        this.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smqualanalysis';
+        this.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME = 'smpartstatus';
+        this.SUPPLIER_MASTER_COMMODITY_GENERIC_NAME = 'smcommodity';
+        this.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME = 'smpartcert';
+        this.SUPPLIER_MASTER_DOCUMENTS_GENERIC_NAME = 'smdocuments';
+        this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
     }
 }
 

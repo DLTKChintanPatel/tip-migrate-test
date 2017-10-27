@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
     constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,7 +13,9 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
+        this.qyeryButton = this.internalUser;
         this.smListGridContainer = 'smListGridContainer';
+        this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
        // this.smListGridConfig = this.getListGridConfig();
         //
@@ -233,6 +235,8 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);            
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
         return gridConfig;   
     }
 
