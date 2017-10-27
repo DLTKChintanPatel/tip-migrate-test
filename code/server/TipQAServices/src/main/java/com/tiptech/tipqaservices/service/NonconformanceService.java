@@ -2567,11 +2567,18 @@ public class NonconformanceService {
     
     public boolean isCaClosed(Nonconform ncRecord){
         boolean isClosed = true;
-        if(!isNull(ncRecord.getModLinkFrom()) && !isNull(ncRecord.getModLinkSn())){
-            isClosed = false;
-            Correct caRecord = correctiveActionDAO.getCaRecords(ncRecord.getBusinessUnit(), ncRecord.getModLinkSn());
-            if(caRecord.getCaStatus().equals("CLS")){
-                isClosed = true;
+        
+        List<Ncline> ncLineList = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        for(Ncline ncline: ncLineList){
+            if(!isNull(ncline.getCanumber())){
+                isClosed = false;
+                Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(ncRecord.getBusinessUnit(), ncline.getCanumber());
+                if(caRecord.getCaStatus().equals("CLS")){
+                    isClosed = true;
+                }
+                else{
+                    return isClosed;
+                } 
             }
         }
         return isClosed;

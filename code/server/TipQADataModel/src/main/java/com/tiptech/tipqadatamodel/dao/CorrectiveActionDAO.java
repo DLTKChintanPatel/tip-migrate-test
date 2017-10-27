@@ -221,6 +221,15 @@ public class CorrectiveActionDAO extends BaseDAO {
        Correct caRecords = (Correct) ca.uniqueResult();
        return caRecords;
     }
+    
+    public Correct getCaRecordByCaNumber(String businessUnit,String canumber){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(Correct.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("canumber", canumber));
+       Correct caRecords = (Correct) ca.uniqueResult();
+       return caRecords;
+    }
       
     public Boolean updateCaRecord(Correct caRecord) throws Exception{
         Transaction tx = null;
