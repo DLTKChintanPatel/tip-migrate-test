@@ -206,7 +206,7 @@ class ncClosureService {
         let columns = [
             {            
                 alignment: 'center',
-                dataField: 'factoryCode',
+                dataField: 'shortDesc',
                 caption: lang.SHORT_DESC
             },  
             {
