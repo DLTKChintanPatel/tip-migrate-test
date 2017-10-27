@@ -26,6 +26,10 @@ class Enums {
         this.PROCESS_CODES_SELECT_GRID_GENERIC_NAME = 'processcodeselect';
         this.SUPPLIER_STATUS_GRID_CONTAINER = 'smSupplierStatusGridContainer';
         this.SUPPLIER_STATUS_GRID_GENERIC_NAME = 'supplierstatus';
+        this.CORRECTIVE_ACTION_LIST_GENERIC_NAME = 'calist';
+        this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
+        this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
+        this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
     }
 }
 
