@@ -16,6 +16,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -27,6 +30,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "SupplierMonthlyResultService")
 @Scope("singleton")
 public class SupplierMonthlyResultService {
+    
+    final static Logger logger = LogManager.getLogger(SupplierMonthlyResultService.class);
     
     @Autowired
     SupplierRatingDAO supplierRatingDAO;
@@ -79,14 +84,17 @@ public class SupplierMonthlyResultService {
         if (!StringHelper.isNullorEmpty(supplier) && !StringHelper.isNullorEmpty(request.getBusinessUnit())) {
             List<SupplierRating> monthlyResultBySupplier = 
                     supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, request);
+            logger.log(Level.DEBUG, "monthlyResultBySupplier size: " + monthlyResultBySupplier.size());
             response.setMonthlyResultBySupplier(monthlyResultBySupplier);
 
             List<SupplierRating> monthlyResultByPart = 
                     supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER, request);
+            logger.log(Level.DEBUG, "monthlyResultByPart size: " + monthlyResultByPart.size());
             response.setMonthlyResultByPart(monthlyResultByPart);
         
             List<SupplierRating> monthlyResultByCommodity = 
                     supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY, request);
+            logger.log(Level.DEBUG, "monthlyResultByCommodity size: " + monthlyResultByCommodity.size());
             response.setMonthlyResultByCommodity(monthlyResultByCommodity);
         }
     }
