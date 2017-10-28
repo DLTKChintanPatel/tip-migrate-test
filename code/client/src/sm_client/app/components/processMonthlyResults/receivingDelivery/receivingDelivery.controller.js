@@ -3,7 +3,7 @@ import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 class ReceivingDeliveryController extends ProcessMonthlyResultsController {
     constructor(receivingDeliveryService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingDeliveryService, $state, $stateParams, $q, $scope, $timeout);
@@ -16,6 +16,7 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         this.receivingDeliveryService = receivingDeliveryService;
         this.domain = processmonthlyresultsdomain;
         this.gridContainer = 'gridContainer';
+        this.receivingDeliveryGenericName = this.enums.SUPPLIER_PMR_DELIVERY_GENERIC_NAME;
         this.gridInstance = null;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
@@ -38,6 +39,7 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         this.activate(self);
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;
@@ -62,6 +64,8 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);         
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.receivingDeliveryGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.receivingDeliveryGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
         return gridConfig;   
     }
     listGridConfigEarlyLate(){

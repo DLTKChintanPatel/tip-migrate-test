@@ -36,14 +36,18 @@ class smPartCertificationService {
     }
 
     getListGridColumns(lang, srSetup) {
+        let self = this;
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER,
-                cellTemplate: function (container, options) {
-                    container[0].innerText = options.data.partNumber? options.data.partNumber : "";
-                },
+                // cellTemplate: function (container, options) {
+                //     container[0].innerText = options.data.partNumber? options.data.partNumber : "";
+                //     $("<div>")
+                //     .append($("<button>", { "name": 'find' }))
+                //     .appendTo(container);
+                // },
 				setCellValue: function (rowData, value) {
                     var newValue = value? angular.uppercase(value): "";
                     this.defaultSetCellValue(rowData, newValue);
@@ -103,8 +107,12 @@ class smPartCertificationService {
                 caption: lang.SKIP_LOT_APPROVED,
                 dataType: 'boolean',
                 visible: srSetup.useInSkipLot == 'T'? true : false,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.skipLotApproved == 'T' || data.skipLotApproved == true)? true: false;
+                    return cellvalue;
+                },
                 setCellValue: function (rowData, value) {
-                    var newValue = value? angular.uppercase(value): "";
+                    var newValue = (value == true ? 'T' : "F") ;
                     this.defaultSetCellValue(rowData, newValue);
                 }
             },
@@ -137,7 +145,7 @@ class smPartCertificationService {
         ];
         return columns;
     }
-
+   
     getPartListGridColumns(lang){
         let columns = [
             {            

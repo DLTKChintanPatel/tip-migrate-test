@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys,gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class PurchasingDetailController extends SupplierManagementController{
     constructor(purchasingDetailService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout) {

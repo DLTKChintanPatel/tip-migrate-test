@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ReceiptsController extends PurchasingDetailController{
     constructor(receiptsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
@@ -14,6 +15,7 @@ class ReceiptsController extends PurchasingDetailController{
         this.receiptsList = this.receiptsService.currentPOLine.receipts;
 
         this.gridContainer = 'gridContainer';
+        this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -24,6 +26,7 @@ class ReceiptsController extends PurchasingDetailController{
             });
         }
         this.gridcanedit = false;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -39,6 +42,8 @@ class ReceiptsController extends PurchasingDetailController{
             $log.info('onContentReady', e);         
         }
         
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseReceiptsGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseReceiptsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
     }
 
