@@ -40,6 +40,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private long loginSessionID;
     private String deptResp;
     private List<GridConfigAccessDTO> secGrpToGridConfig;
+    private Map supplierSiteCodeMap;
     
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
@@ -305,5 +306,12 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setSecGrpToGridConfig(List<GridConfigAccessDTO> secGrpToGridConfig) {
         this.secGrpToGridConfig = secGrpToGridConfig;
     }
-    
+
+    public Map getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
 }
