@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.SiteCodeDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -41,11 +42,18 @@ import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERS
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.Scanner;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -147,18 +155,30 @@ public class UserService {
 
         GSetup gSetup = gSetupDAO.getGSetup();
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+                
+        List<String> supplierList =  new ArrayList<>();
+        for (int i = 0; i < acIdSupplierRel.size(); i++) {
+            supplierList.add((acIdSupplierRel.get(i).getSupplierNumber()));
+        }   
+            Set<String> suppList = new HashSet(supplierList);
+            List<String> suppliers = new ArrayList<String>();
+            suppliers.addAll(suppList);
+            Map<String, List<String>> suppSite = new HashMap<>();
+        for(int i=0; i< suppliers.size(); i++){
+            List<String> siteCode = new ArrayList<String>();
+            for(int j=0; j< acIdSupplierRel.size(); j++){
+                if(acIdSupplierRel.get(j).getSupplierNumber() == suppliers.get(i)){
+                    siteCode.add(acIdSupplierRel.get(j).getSiteCode());
+                }  
+            }
+            suppSite.put(suppliers.get(i), siteCode);    
+        }
         
         for(AcIdSupplierRel defaultSupplier : acIdSupplierRel) {
             if(defaultSupplier.getIsDefault().equals("T")) {
                 defaultAcIdSupplierRel = defaultSupplier;
             }
         }
-        
-        List<String> supplierList =  new ArrayList<>();
-        for (int i = 0; i < acIdSupplierRel.size(); i++) {
-            supplierList.add((acIdSupplierRel.get(i).getSupplierNumber()));
-        }
-        userLoginResponseDTO.setSuppliers(supplierList);
  
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
             //ToDo: validate for password when we implement in web
@@ -202,7 +222,8 @@ public class UserService {
                 }   
             }
         }
-      
+        userLoginResponseDTO.setSuppliers(suppliers);
+        userLoginResponseDTO.setSupplierSiteCodeMap(suppSite);
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
