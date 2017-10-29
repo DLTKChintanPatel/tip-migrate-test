@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class SmListController extends SupplierMasterController {
     constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -13,6 +13,9 @@ class SmListController extends SupplierMasterController {
         this.supplierMasterDomain = suppliermasterdomain;
         this.smPartCertificationService = smPartCertificationService;
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
+        this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
+        this.userData = this.dataService.getUser().getUserData();
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
         this.gridCanEdit = true;
@@ -27,9 +30,13 @@ class SmListController extends SupplierMasterController {
                 // self.smPartCertificationGridConfig = self.getPartCertGridConfig(self.vari, this.srSetup);
             });
         }
+        
         this.initAttachmentBars();
         this.loadHostOrganizationList();
         this.loadSupplierCertification();
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            self.loadSupplierCertification();                
+        });
 
         this.partNumberList = [
             {
@@ -82,20 +89,33 @@ class SmListController extends SupplierMasterController {
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit'
+            'editing.allowDeleting': 'vm.gridcanedit'
         }
 
         gridConfig['customizeColumns'] = (columns) => {
             $.each(columns, function (index, col) {
 				if (col.dataField === 'partNumber') {
-                    col.lookup = {
-                        dataSource: [],
-                        valueExpr: 'partNumber',
-                        displayExpr: 'partNumber'
-                    }
+                    // col.lookup = {
+                    //     dataSource: [],
+                    //     valueExpr: 'partNumber',
+                    //     displayExpr: 'partNumber'
+                    // }
+                    /** Uncomment this code to display find button on cell
+                        col.editCellTemplate = function(container, options) {
+                            $('<div />').dxButton(
+                                    { icon: 'find',
+                                    text: '', 
+                                    type: 'default', 
+                                    class: 'pull-right',
+                                    onClick: function(args) {
+                                                self.setPartNumber(args, options);
+                                            } 
+                                    }
+                                ).appendTo(container[0]);  
+                        }
+                    */
                 }
-
+                
                 if (col.dataField === 'hostOrganization') {
                     col.lookup = {
                         dataSource: self.hostOrganizationList,
@@ -131,33 +151,33 @@ class SmListController extends SupplierMasterController {
                     e.editorElement.addClass("uppercase"); 
                 }
             }
-			if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
-                $log.info('editorPrepared partNumber'); 
-                e.editorName = "dxLookup" ;
-                let eObj = e;
-                e.editorOptions.onOpened = function(e){
-                    $(".dx-lookup-search-wrapper .dx-texteditor-input").on('input',function(args){
-                        let partNumber = $(".dx-lookup-search-wrapper .dx-texteditor-input").val();
-                        let params = {
-                            partNumber: partNumber,
-                            businessUnit: self.userData.businessUnit
-                        }
-                        self.smPartCertificationService.getPartNumberList(params).then(data =>{
-                            if(data.message){
-                                $log.info('error retriving partnumberList', e); 
-                            }
-                            else{
-                                eObj.editorOptions.dataSource.store._array = []
-                                for(let i =0 ;i<data.gItemMasterList.length;i++){
-                                    eObj.editorOptions.dataSource.store.insert(data.gItemMasterList[i])
-                                }
-                                eObj.editorOptions.displayExpr = 'partNumber',
-                                eObj.editorOptions.valueExpr = 'partNumber'
-                            }
-                        })
-                    });
-                }
-            }
+			// if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
+            //     $log.info('editorPrepared partNumber'); 
+            //     e.editorName = "dxLookup" ;
+            //     let eObj = e;
+            //     e.editorOptions.onOpened = function(e){
+            //         $(".dx-lookup-search-wrapper .dx-texteditor-input").on('input',function(args){
+            //             let partNumber = $(".dx-lookup-search-wrapper .dx-texteditor-input").val();
+            //             let params = {
+            //                 partNumber: partNumber,
+            //                 businessUnit: self.userData.businessUnit
+            //             }
+            //             self.smPartCertificationService.getPartNumberList(params).then(data =>{
+            //                 if(data.message){
+            //                     $log.info('error retriving partnumberList', e); 
+            //                 }
+            //                 else{
+            //                     eObj.editorOptions.dataSource.store._array = []
+            //                     for(let i =0 ;i<data.gItemMasterList.length;i++){
+            //                         eObj.editorOptions.dataSource.store.insert(data.gItemMasterList[i])
+            //                     }
+            //                     eObj.editorOptions.displayExpr = 'partNumber',
+            //                     eObj.editorOptions.valueExpr = 'partNumber'
+            //                 }
+            //             })
+            //         });
+            //     }
+            // }
             // if (e.dataField == "partNumber") {
             //     e.editorOptions.onValueChanged = function (args) {
             //         $log.info('onValueChanged', args);
@@ -227,7 +247,17 @@ class SmListController extends SupplierMasterController {
         
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            let defer = $.Deferred();            
+             /** Uncomment this code to display find button on cell
+                if(!this.allowInsert){
+                    //Triggered when part number is selected on find form. N
+                    e.cancel = true;
+                    if(!this.isPartFindForm){
+                        this.allowInsert = true;
+                    }
+                    return;
+                }    
+             */
+            let defer = $.Deferred();                
             this.validateNewRow(e, defer);
             e.cancel = defer.promise();
         }
@@ -270,15 +300,39 @@ class SmListController extends SupplierMasterController {
         }
         gridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);    
-            // gridSaveEditData(this.smPartCertificationGridContainer);
-            // this.savePartCertification(true);        
+            /** Uncomment this code to display find button on cell
+                this.allowInsert = true;
+                this.isPartFindForm = false;
+            */
+            this.savePartCertification(true);        
         }
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smProcessCapabilityGridGenericName);                                                    
-        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smProcessCapabilityGridGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
 
         return gridConfig;
     }
 
+    insertRow(){
+        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
+            this.findPartNumberForm()            
+        }else{
+            gridAddRow(this.smPartCertificationGridContainer);
+        }
+    }
+
+    /** Uncomment this code to display find button on cell
+    setPartNumber(event, newRow) {
+        console.log('dataaaaaa ', newRow.data);
+        this.selectedPart = newRow.data;
+        this.isPartFindForm = true;
+        this.gridSelectionMode = 'single';
+        if(getGridInstance(this.partListGridContainer)){
+            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);                 
+        }
+        this.allowInsert = false;
+        angular.element('#partNumberFindForm').modal('show');
+    }
+    */
     loadSupplierCertification() {
         if(!this.suppliermasterSelectedRow){
             // return;
@@ -308,7 +362,6 @@ class SmListController extends SupplierMasterController {
 
     savePartCertification(hideLoadPanel){
         $log.info('savePartCertification');
-        // this.fillMemoText();
         let request = {
             loginId : this.userData.loginId,
             businessUnit: this.userData.businessUnit,
@@ -338,12 +391,6 @@ class SmListController extends SupplierMasterController {
         });
     }
 
-    // fillMemoText() {
-    //     let row = this.getSelectedRow();
-    //     if(row != null){ 
-    //         row.commentText = this.commentText;
-    //     }
-    // }
     updateViews() {
         let row = this.getSelectedRow();
         this.updateMemoText(row);
@@ -477,6 +524,7 @@ class SmListController extends SupplierMasterController {
                 }else{
                     e.cancel = false;
                     defer.resolve();
+                    this.savePartCertification(true);
                 }
             })
         }
@@ -486,6 +534,17 @@ class SmListController extends SupplierMasterController {
     }
 
     massUpdatePopup(isMassInsert) {
+        if(this.isPartFindForm){
+            var dataGrid = getGridInstance(this.partListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length > 0){
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
+                    this.selectedPart.partNumber = keys[dataIndex].partNumber;
+                }
+            }
+            this.isPartFindForm = false;
+            return;            
+        }
         this.isMassInsert = isMassInsert? isMassInsert: false; //False = Mass update, True = Mass Insert
         this.certificationFlagOptions = [
             {key: 'T', value: 'T'},
@@ -495,9 +554,6 @@ class SmListController extends SupplierMasterController {
         this.clearExistingCertRev = false;
         this.certRevCode = null;
         this.selectedHostOrganization = null;
-        if(this.isMassInsert){
-            // angular.element('#partNumberFindForm').modal('hide');
-        }
         angular.element('#massUpdate').modal('show');
     }
 
@@ -513,7 +569,7 @@ class SmListController extends SupplierMasterController {
             if (keys.length > 0){
                 for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
                     keys[dataIndex].certificationFlag = this.selectedCertFlag.value? this.selectedCertFlag.value : keys[dataIndex].certificationFlag;
-                    keys[dataIndex].pnCertRevCode = this.clearExistingCertRev? "" : (this.certRevCode ? this.certRevCode : keys[dataIndex].certRevCode);
+                    keys[dataIndex].pnCertRevCode = this.clearExistingCertRev? "" : (this.certRevCode ? this.certRevCode : keys[dataIndex].pnCertRevCode);
                 }
             }
             this.savePartCertification(true);
@@ -541,10 +597,11 @@ class SmListController extends SupplierMasterController {
     }
 
     findPartNumberForm() {
+        this.gridSelectionMode = 'multiple'
         angular.element('#partNumberFindForm').modal('show');
     }
 
-    getPartListGridConfig(selectionMode){
+    getPartListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartCertificationService.getPartListGridColumns(this.vari[0]);
         gridConfig['height'] = 300;
@@ -560,8 +617,9 @@ class SmListController extends SupplierMasterController {
             // }
         }
         gridConfig['selection'] = { 
-            mode: selectionMode
+            mode: 'single'
         }
+
         return gridConfig;
     }
 
@@ -576,28 +634,28 @@ class SmListController extends SupplierMasterController {
             businessUnit: this.userData.businessUnit
         }
         this.partListGridContainer = 'partListGridContainer';
-        this.partListGridConfig = this.getPartListGridConfig('multiple');
+        this.partListGridConfig = this.getPartListGridConfig();
         this.partListGridData = [];
+        if(getGridInstance(this.partListGridContainer)){
+            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);                 
+        }
         this.smPartCertificationService.getPartNumberList(request).then(data =>{
             if(data.message){
                 $log.info('error retriving partnumberList', e); 
             }
             else{
                 this.partListGridData = data.gItemMasterList;
+                getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);                 
             }
         })
     }
 
-    massInsert(hasSelectedHostOrganization) {
-        if(this.hostOrganizationList.length > 1 && !hasSelectedHostOrganization && !this.selectedHostOrganization){
-            angular.element('#selectHostOrganization').modal('show'); 
-            return;
-        }
+    massInsert() {
         var dataGrid = getGridInstance(this.partListGridContainer);
         var keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0){
             for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
-                this.initNewRow(keys[dataIndex]);
+                this.initNewRow(keys[dataIndex]);  
             }
             this.savePartCertification(true);            
         }
@@ -619,10 +677,20 @@ class SmListController extends SupplierMasterController {
             pnCertRevCode: this.clearExistingCertRev? null : (this.certRevCode ? this.certRevCode : null),
             hostOrganization: this.hostOrganizationList.length == 1? this.hostOrganizationList[0].name : this.selectedHostOrganization.name
         }
-        this.smPartCertificationGridData.push(newRow);
+        let isAlreadyExist = false;
+        //check for duplicate partNumber/MfgPartNumber/BU/Host organization combination
+        for(var i = 0; i < this.smPartCertificationGridData.length; i++){
+            let existingRow = this.smPartCertificationGridData[i];
+            if(newRow.partNumber == existingRow.partNumber && newRow.mfgPartNumber == existingRow.mfgPartNumber && newRow.businessUnit == existingRow.businessUnit && newRow.hostOrganization == existingRow.hostOrganization){
+                this.warningMessage = this.vari[0].DUPLICATE_PART_CERTIFICATION;
+                isAlreadyExist = true;                
+                angular.element('#warningMess').modal('show');
+            }
+        }
+        if(!isAlreadyExist){
+            this.smPartCertificationGridData.push(newRow);            
+        }
     }
-    
-
 }
 
 export default SmListController;

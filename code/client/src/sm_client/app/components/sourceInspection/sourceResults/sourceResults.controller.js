@@ -4,7 +4,7 @@ import moment from 'moment';
 import lodash from 'lodash';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridCloseEditCell, gridSaveEditData, gridGetSelectedRowsDataAll, gridSelectRows, gridFilter, gridSelectRowsByIndexes, gridClearFilter } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridCloseEditCell, gridSaveEditData, gridGetSelectedRowsDataAll, gridSelectRows, gridFilter, gridSelectRowsByIndexes, gridClearFilter, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -12,8 +12,11 @@ class SourceResultsController extends SourceInspectionController {
     constructor(sourceResultsService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sourceResults', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
 
+        this.userData = super.getUser().getUserData();
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
+        this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
+        this.qyeryButton = (this.userData.restrictSupplier == null? true:false);
 
     //    CKEDITOR.inline( 'instructionsMemo' );
 
@@ -2411,6 +2414,8 @@ class SourceResultsController extends SourceInspectionController {
             $log.info('onInitNewRow', e);
         }
         gridConfig['paging'] = { pageSize: 5 }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceResultsGridContainer, this.sourceResultsGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceResultsGridContainer, this.sourceResultsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
 
         return gridConfig;
     }

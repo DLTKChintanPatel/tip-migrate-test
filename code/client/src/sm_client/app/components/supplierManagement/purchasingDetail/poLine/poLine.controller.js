@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 
 class PoLineController extends PurchasingDetailController{
@@ -27,6 +27,8 @@ class PoLineController extends PurchasingDetailController{
         $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList);
 
         this.gridContainer = 'gridContainer';
+        this.purchasePOLineGenericName = this.enums.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         this.poLineService.getPurchaseLineClauseList().then(data => {
             $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList.length);
             this.gridConfig = this.listGridConfig();
@@ -178,6 +180,8 @@ class PoLineController extends PurchasingDetailController{
             self.selectClauseRow();
         }
 
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchasePOLineGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
     }
 

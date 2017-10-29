@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class GridViewController extends PurchasingDetailController{
     constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
@@ -16,6 +16,7 @@ class GridViewController extends PurchasingDetailController{
         this.inspectionRequired = null;
         
         this.gridContainer = 'gridViewContainer';
+        this.purchaseGridGenericName = this.enums.SUPPLIER_PURCHASE_GRID_GENERIC_NAME;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -26,6 +27,7 @@ class GridViewController extends PurchasingDetailController{
             });
         }
         this.gridcanedit = false;
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
 
         this.massUpdateRecords = [];
         this.routeCodeList = this.gridViewService.routeCodeList;
@@ -84,6 +86,9 @@ class GridViewController extends PurchasingDetailController{
             }
         }
 
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseGridGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseGridGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        
         return gridConfig;   
     }
 

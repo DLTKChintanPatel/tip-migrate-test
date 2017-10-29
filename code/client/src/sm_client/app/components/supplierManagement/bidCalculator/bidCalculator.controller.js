@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class BidCalculatorController extends ComponentController{
     constructor(dataService, bidCalculatorService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
@@ -10,7 +11,9 @@ class BidCalculatorController extends ComponentController{
         this.dataService = dataService;   
         this.bidCalculatorService = bidCalculatorService;
         this.activate();   
+        this.userData = this.dataService.getUser().getUserData();    
         this.vari = this.dataService.returnLanguage();  
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         if (!this.vari){
             this.initLanguage($timeout);
         }
@@ -21,6 +24,7 @@ class BidCalculatorController extends ComponentController{
         this.supplierList = [];      
         this.supplierBidsAndData = [];
         this.gridContainer = 'gridContainer';
+        this.supplierBidsGenericName = this.enums.SUPPLIER_BID_CALCULATOR_GENERIC_NAME;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -42,7 +46,6 @@ class BidCalculatorController extends ComponentController{
         
     activate() {
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
     }
 
     listGridConfig(){
@@ -100,6 +103,8 @@ class BidCalculatorController extends ComponentController{
             }
             e.cancel;
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierBidsGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierBidsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
 
         return gridConfig;   
     }

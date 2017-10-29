@@ -627,6 +627,37 @@ class ncDispositionController extends NonconformanceController {
         super.setHeaderInfo(this.ncRecord);
     }
 
+    saveDataWhenNavigatingLetter(){
+        let ncLineList = angular.copy(this.ncData.nclinesD);
+        for(var i=0; i < ncLineList.length; i++){
+            ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+        }
+        let params = {
+            ncLineDList: ncLineList,
+            ncsn:   this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId
+        }
+        return this.ncDispositionService.saveNcDisposition(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.ncData.nclinesD = data.ncLineDList;
+                this.ncLineItem = this.getNCLine(this.ncLineItem.letterAndLine);
+                this.domain.setNcData(this.ncData);
+                // this.updateViews();
+            }
+        });
+    }
+
     saveData(cleanup) {
         let ncLineList = angular.copy(this.ncData.nclinesD);
         for(var i=0; i < ncLineList.length; i++){
@@ -863,7 +894,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.ncData.nclinesD[0].letterAndLine) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigatingLetter().then(data => {
             let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
             currentIndex = currentIndex - 1;
             this.ncLineItem = this.getNCLine(this.ncData.nclinesD[currentIndex].letterAndLine);
@@ -877,7 +908,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.scope.highestLine) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigatingLetter().then(data => {
             let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
             currentIndex = currentIndex + 1;
             this.ncLineItem = this.getNCLine(this.ncData.nclinesD[currentIndex].letterAndLine);
@@ -892,7 +923,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.ncData.nclinesD[0].letterAndLine) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigatingLetter().then(data => {
             this.ncLineItem = this.getNCLine(this.ncData.nclinesD[0].letterAndLine);
             this.getAllocatedBasedOnLetter();
             // this.updateViews();  
@@ -904,7 +935,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.scope.highestLine) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigatingLetter().then(data => {
             this.ncLineItem = this.getNCLine(this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine);
             this.getAllocatedBasedOnLetter();
             // this.updateViews();
@@ -923,7 +954,7 @@ class ncDispositionController extends NonconformanceController {
             this.makeScreenEditable();
             this.isFirstLoad = false;
         }   
-        this.saveData().then(data => {
+        this.saveDataWhenNavigatingLetter().then(data => {
             // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
             let lineNum = this.getNextLineNumber(this.selectedLetter);
             let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);

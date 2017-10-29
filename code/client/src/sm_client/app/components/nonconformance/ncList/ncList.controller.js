@@ -13,7 +13,7 @@ class NcListController extends NonconformanceController {
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
-        this.ncListGenericName = 'nclist';
+        this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         if(this.internalUser){
             this.qyeryButton = true;
@@ -48,6 +48,7 @@ class NcListController extends NonconformanceController {
         gridConfig['paging'] = {
             pageSize: 10
         }
+        gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,

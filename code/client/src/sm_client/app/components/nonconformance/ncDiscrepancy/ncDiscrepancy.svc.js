@@ -88,24 +88,6 @@ class ncDiscrepancyService {
                 alignment: 'center',
                 dataField: 'dateCode',
                 caption: lang.DATE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncTransactSn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: '',
-                visible: false
             }
         ];
         return columns;
@@ -116,45 +98,32 @@ class ncDiscrepancyService {
             {            
                 alignment: 'center',
                 dataField: 'quantity',
-                caption: lang.QUANTITY
+                caption: lang.QUANTITY,
+                width: 125
             }, 
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                caption: lang.SERIAL_NUMBER,
+                width: 125
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                caption: lang.LOT_CODE,
+                width: 125
             },
             {
                 alignment: 'center',
                 dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                caption: lang.HEAT_CODE,
+                width: 125
             },
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncTransactSn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: '',
-                visible: false
+                caption: lang.DATE_CODE,
+                width: 125
             }
              
         ];
@@ -166,45 +135,32 @@ class ncDiscrepancyService {
             {            
                 alignment: 'center',
                 dataField: 'quantity',
-                caption: lang.QUANTITY
+                caption: lang.QUANTITY,
+                width: 125
             }, 
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                caption: lang.SERIAL_NUMBER,
+                width: 125
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                caption: lang.LOT_CODE,
+                width: 125
             },
             {
                 alignment: 'center',
                 dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                caption: lang.HEAT_CODE,
+                width: 125
             },
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncTransactSn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: '',
-                visible: false
+                caption: lang.DATE_CODE,
+                width: 125
             }
         ];
         return columns;
