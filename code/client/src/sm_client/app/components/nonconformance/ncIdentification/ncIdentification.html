@@ -48,7 +48,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -111,13 +111,13 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12 "> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial"  ng-change="vm.traceBySerialClick()"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial" ng-disabled="vm.isTraceBySerialDisabled" ng-change="vm.traceBySerialClick()"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label> 
                     </div>
                     <div class="col-sm-12 "> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-change="vm.traceByLotClick()"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-disabled="vm.isTraceByLotDateHeatDisabled" ng-change="vm.traceByLotClick()"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label> 
                     </div>
                     <div class="col-sm-12 "> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone"  ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label> 
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone" ng-disabled="vm.isTraceByNoneDisabled" ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label> 
                     </div>
                 </div>
             </div>
