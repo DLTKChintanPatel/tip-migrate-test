@@ -2439,42 +2439,67 @@ public class NonconformanceService {
     } 
     
     private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception { 
-        
         if(hastaskPlan(aNonconformance)){
-            aNonconformance.setNcStatus("WA");
-////            updateCaRecordObjFields(correctObj, req.getNextState());
-//            if(aNonconformance.getDateResponseReceived() == null){
-//                correctObj.setDateResponseReceived(dateUtils.getCurrentDBDate());
-//            }
-//            List 
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
-            List<NcApprovals> approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList,aNonconformance.getNcType());
-            for(int i=0; i<approvalGroups.size(); i++){
-                //Reassign to fist approval group in list
-                if(i == 0){
-                    reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup());
+            List<String> dispositionList = new ArrayList<>();
+            if(aNonconformance.getNcStatus().equals("WD")){
+                List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+                if(!isNull(nclineDList) && !nclineDList.isEmpty()){
+                    for(NclineD nclineD: nclineDList){
+                        if(!isNullorEmpty(nclineD.getDisposition())){
+                            dispositionList.add(nclineD.getDisposition());
+                        }
+                    }
                 }
-                NcAppr ncAppr = new NcAppr();
-                ncAppr.setNcsn(aNonconformance.getNcsn());
-                ncAppr.setPresp(approvalGroups.get(i).getApprovalGroup());
-                ncAppr.setRevision(aNonconformance.getNcRev());
-                ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
-                nonconformanceDAO.saveNcAppr(ncAppr);
             }
-            if(approvalGroups.isEmpty()){
-                //If no approval group exist, reassign to internal contact
-                GVendor gVendor = gVendorDAO.getGVendor(aNonconformance.getNcSupplier(), aNonconformance.getBusinessUnit());
-                NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
-                SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), aNonconformance.getBusinessUnit());
-                if(!isNull(srConfiguration)){
-                    reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, srConfiguration.getDfltIntQualContactLoginId());
+            else{
+                List<Ncline> nclinesList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+                if(!isNull(nclinesList) && !nclinesList.isEmpty()){
+                    for(Ncline ncline: nclinesList){
+                        if(!isNullorEmpty(ncline.getDisposition())){
+                            dispositionList.add(ncline.getDisposition());
+                        }
+                    }
+                }
+            }
+            List<NcApprovals> approvalGroups = null;
+            if(!isNull(dispositionList) && !dispositionList.isEmpty()){
+                approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList);
+            }
+            if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups)|| approvalGroups.isEmpty())){
+                processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
+            }
+            else{
+                aNonconformance.setNcStatus("WA");
+                if(!isNull(approvalGroups) && !approvalGroups.isEmpty()){
+                    for(int i=0; i<approvalGroups.size(); i++){
+                        //Reassign to fist approval group in list
+                        if(i == 0){
+                            reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup());
+                        }
+                        NcAppr ncAppr = new NcAppr();
+                        ncAppr.setNcsn(aNonconformance.getNcsn());
+                        ncAppr.setPresp(approvalGroups.get(i).getApprovalGroup());
+                        ncAppr.setRevision(aNonconformance.getNcRev());
+                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                        ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
+                        nonconformanceDAO.saveNcAppr(ncAppr);
+                    }
                 }
                 else{
-                    reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, null);
+                    //If no approval group exist, reassign to internal contact
+                    GVendor gVendor = gVendorDAO.getGVendor(aNonconformance.getNcSupplier(), aNonconformance.getBusinessUnit());
+                    SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), aNonconformance.getBusinessUnit());
+                    if(!isNull(srConfiguration)){
+                        reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, srConfiguration.getDfltIntQualContactLoginId());
+                    }
+                    else{
+                        reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, null);
+                    }
                 }
             }
-        }else{
+        }
+        else{
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }    
@@ -2567,11 +2592,18 @@ public class NonconformanceService {
     
     public boolean isCaClosed(Nonconform ncRecord){
         boolean isClosed = true;
-        if(!isNull(ncRecord.getModLinkFrom()) && !isNull(ncRecord.getModLinkSn())){
-            isClosed = false;
-            Correct caRecord = correctiveActionDAO.getCaRecords(ncRecord.getBusinessUnit(), ncRecord.getModLinkSn());
-            if(caRecord.getCaStatus().equals("CLS")){
-                isClosed = true;
+        
+        List<Ncline> ncLineList = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        for(Ncline ncline: ncLineList){
+            if(!isNull(ncline.getCanumber())){
+                isClosed = false;
+                Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(ncRecord.getBusinessUnit(), ncline.getCanumber());
+                if(caRecord.getCaStatus().equals("CLS")){
+                    isClosed = true;
+                }
+                else{
+                    return isClosed;
+                } 
             }
         }
         return isClosed;

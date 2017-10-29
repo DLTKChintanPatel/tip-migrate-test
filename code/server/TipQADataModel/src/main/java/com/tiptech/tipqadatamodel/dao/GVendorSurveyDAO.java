@@ -52,7 +52,11 @@ public class GVendorSurveyDAO {
        cr.add(Restrictions.eq("siteCode", siteCode));
        
        List<GVendorSurvey> surveyList = cr.list();
-       return (GVendorSurvey)surveyList.get(0);
+       
+       if ( surveyList.size() == 0 )
+           return new GVendorSurvey();
+       else
+           return (GVendorSurvey)surveyList.get(0);
     }
     
     public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
