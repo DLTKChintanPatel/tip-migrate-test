@@ -692,6 +692,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById["releaseNum"].isReadOnly = true 
             }
             this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == "T"? true: false
+            this.lookUpUIElementById["siteCode"].isReadOnly = this.lookUpUIElementById["ncSupplier"].isReadOnly == true ? true: false
         }
     }
 
@@ -727,7 +728,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById["ncQtyInsp"].isRequired = ncType.forceInspectQty == 'T'? true: false;
         this.lookUpUIElementById["ncQtyNc"].isRequired = true;
         this.lookUpUIElementById["siteCode"].isRequired = false;
-        if(this.lookUpUIElementById["siteCode"].isVisible){
+        if(this.lookUpUIElementById["siteCode"].isVisible && this.lookUpUIElementById["siteCode"].isReadOnly == false){
             this.lookUpUIElementById["siteCode"].isRequired = true;
         }
         
