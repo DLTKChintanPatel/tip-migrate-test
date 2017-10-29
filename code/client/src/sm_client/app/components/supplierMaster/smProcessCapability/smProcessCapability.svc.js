@@ -35,6 +35,20 @@ class smProcessCapabilityService {
 
     getListGridColumns(lang){
          let columns = [
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
             {            
                 allowEditing: false,
                 cssClass: 'readonly',            
@@ -126,17 +140,27 @@ class smProcessCapabilityService {
 
     getProcessCodesSelectGridColumns(lang){
         let columns = [
-           {                        
-               alignment: 'center',
-               dataField: 'processCode',
-               caption: lang.PROCESS_CODE
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'processDesc',
-               caption: lang.PROCESS_DESC
-           }, 
-           {
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {                        
+                alignment: 'center',
+                dataField: 'processCode',
+                caption: lang.PROCESS_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'processDesc',
+                caption: lang.PROCESS_DESC
+            }, 
+            {
                 alignment: 'center',
                 dataField: 'processSpec',
                 caption: lang.PROCESS_SPECIFICATION

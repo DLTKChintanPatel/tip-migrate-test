@@ -145,6 +145,11 @@ class ViewMonthlyResultsService {
             },
             {
                 alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+            },
+            {
+                alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPPLIER_NAME,
             },
@@ -174,7 +179,16 @@ class ViewMonthlyResultsService {
 
     getSupplierGridColumns(lang) {
         let columns = [
-
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+            },
             {
                 alignment: 'center',
                 dataField: 'ratingYear',
@@ -449,16 +463,6 @@ class ViewMonthlyResultsService {
                 alignment: 'center',
                 dataField: 'qmiOverall',
                 caption: lang.QUALITATIVE_RATING,
-            },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER,
             },
             {
                 alignment: 'center',

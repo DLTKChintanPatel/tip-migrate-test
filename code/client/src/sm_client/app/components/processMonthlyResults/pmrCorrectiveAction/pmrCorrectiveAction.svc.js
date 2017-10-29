@@ -13,18 +13,6 @@ class PmrCorrectiveActionService
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
-                    dataField: 'caNumber',
-                    caption: lang.CA_NUMBER
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
-                    dataField: 'caSummary',
-                    caption: lang.SUMMARY
-                }, {
-                    allowEditing: false,
-                    cssClass: 'readonly',
-                    alignment: 'center',
                     dataField: 'supplier',
                     caption: lang.SUPPLIER
                 }, {
@@ -33,6 +21,19 @@ class PmrCorrectiveActionService
                     alignment: 'center',
                     dataField: 'siteCode',
                     caption: lang.SITE_CODE
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'caNumber',
+                    caption: lang.CA_NUMBER
+                }, {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'caSummary',
+                    caption: lang.SUMMARY
                 }, {
                     allowEditing: false,
                     cssClass: 'readonly',

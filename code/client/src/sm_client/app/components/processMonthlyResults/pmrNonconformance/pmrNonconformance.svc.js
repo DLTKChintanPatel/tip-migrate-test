@@ -32,6 +32,20 @@ class PmrNonconformanceService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
+            {
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
                 dataField: 'typeSrClass',
                 caption: lang.RATING_TYPE
             }, {

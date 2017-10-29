@@ -230,8 +230,19 @@ class CaIdentificationController extends CorrectiveActionController {
                 isReadOnly: false,
                 dataSourceName: "caRecord",
                 bindValue: "caSupplier",
-                dropdownselection: "supplierList"
-            },   
+                dropdownselection: "supplierList",
+                ngChangeEventName:"updateSiteCode"
+            },
+            {
+                id: "caSiteCode",
+                elementType: "dropdown",
+                displayLabelID: "SITE_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caSiteCode",
+                dropdownselection: "siteCodeList"
+            },      
         ];
         this.quantityView = [
             {
@@ -430,6 +441,15 @@ class CaIdentificationController extends CorrectiveActionController {
         }else if(this.caRecord){
             this.caRecord.releaseNum = null;
         }
+    }
+
+    updateSiteCode(){
+        this.caRecord.siteCodeList = [];
+        this.caSupplier =  this.lookUpUIElementById["caSupplier"].dataSource.caSupplier;
+        for (var i in this.userData.supplierSiteCodeMap[this.caSupplier]) {
+            this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[this.caSupplier][i]);
+          }
+
     }
 
     lookUpPart() {
