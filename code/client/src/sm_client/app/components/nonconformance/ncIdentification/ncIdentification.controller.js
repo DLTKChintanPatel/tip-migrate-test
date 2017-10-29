@@ -194,8 +194,8 @@ class NcIdentificationController extends NonconformanceController {
                                 loginId:this.userData.loginId,
                                 businessUnit:this.userData.businessUnit,
                                 ncsn: data.nonconformance.ncsn,
-                                siteCode: this.userData.restrictSupplierSite,
-                                supplierNumber: this.userData.restrictSupplier,
+                                siteCode: this.ncRecord.siteCode,
+                                supplierNumber: this.ncRecord.ncSupplier,
                                 securityGroups: this.userData.securityGroups
                             }
                             this.ncIdentificationService.getNcRecord(reqParams).
@@ -827,7 +827,8 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupplier",
-                dropdownselection: "supplierList"
+                dropdownselection: "supplierList",
+                ngChangeEventName:"updateSiteCode"
             },
             {
                 id: "releaseNum",
@@ -842,6 +843,16 @@ class NcIdentificationController extends NonconformanceController {
                 ngChangeEventName: "dataModified",
             },
             {
+                id: "siteCode",
+                elementType: "dropdown",
+                displayLabelID: "SITE_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "ncRecord",
+                bindValue: "siteCode",
+                dropdownselection: "siteCodeList"
+            },
+            {
                 id: "ncSupPn",
                 elementType: "input",
                 displayLabelID: "SUPPLIER_PART_NUMBER",
@@ -851,16 +862,6 @@ class NcIdentificationController extends NonconformanceController {
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupPn",
                 ngChangeEventName: "dataModified",
-            },
-            {
-                id: "siteCode",
-                elementType: "input",
-                displayLabelID: "SITE_CODE",
-                isVisible: true,
-                drawRedBorder: false,
-                isReadOnly: true,
-                dataSourceName: "ncRecord",
-                bindValue: "siteCode",
             },
             {
                 id: "mfgPartNumber",
@@ -1323,6 +1324,15 @@ class NcIdentificationController extends NonconformanceController {
                 this.traceByLotGridData[i].lotCode = this.defaultLotCode;
             }
         }
+    }
+
+    updateSiteCode(){
+        this.ncRecord.siteCodeList = [];
+        this.ncSupplier =  this.lookUpUIElementById["ncSupplier"].dataSource.ncSupplier;
+        for (var i in this.userData.supplierSiteCodeMap[this.ncSupplier]) {
+            this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[this.ncSupplier][i]);
+          }
+
     }
 
     cleanup(eventType) {  
