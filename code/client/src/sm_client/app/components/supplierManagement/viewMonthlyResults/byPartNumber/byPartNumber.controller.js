@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class ByPartNumberController extends ViewMonthlyResultsController{
     constructor(byPartNumberService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
@@ -12,6 +13,7 @@ class ByPartNumberController extends ViewMonthlyResultsController{
         this.vari = this.dataService.returnLanguage(); 
  
         this.gridContainer = "byPartNumberGridView";
+        this.viewMonthByPartGenericName = this.enums.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -22,7 +24,7 @@ class ByPartNumberController extends ViewMonthlyResultsController{
             });
         }
         this.gridcanedit = false;   
- 
+        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
 
         this.displayMonth = '';
         this.displayYear = '';
@@ -51,6 +53,8 @@ class ByPartNumberController extends ViewMonthlyResultsController{
                 this.displayPartNumber = e.selectedRowsData[0].partNumber; 
             } 
         }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.viewMonthByPartGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.viewMonthByPartGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
     }
 

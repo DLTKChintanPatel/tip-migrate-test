@@ -1084,6 +1084,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.mslLevel = "";
                         this.ncRecord.ncBuyer = "";
                         angular.element('#warningMess').modal('show');
+                        // $("#releaseNum").focus();
                     } else {
                         this.isSaveDisable = false;
                         this.ncRecord.ncPn = data.partNumber;
@@ -1100,7 +1101,7 @@ class NcIdentificationController extends NonconformanceController {
         else{
             this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
             angular.element('#warningMess').modal('show');
-            // $("#ncPo").focus();
+            // $("#releaseNum").focus();
         }
     }
 

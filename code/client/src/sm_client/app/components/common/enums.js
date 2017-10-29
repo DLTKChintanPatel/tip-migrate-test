@@ -38,6 +38,23 @@ class Enums {
         this.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME = 'smpartcert';
         this.SUPPLIER_MASTER_DOCUMENTS_GENERIC_NAME = 'smdocuments';
         this.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME = 'smsubtiers';
+
+        this.SUPPLIER_BID_CALCULATOR_GENERIC_NAME = 'supplierbidcalc';
+        // PMR ProcessMonthlyResults
+        this.SUPPLIER_PMR_DELIVERY_GENERIC_NAME = 'suppmrdelivery';
+        this.SUPPLIER_PMR_QUALITY_GENERIC_NAME = 'suppmrquality';
+        this.SUPPLIER_PMR_PODELIVERY_GENERIC_NAME = 'suppmrpodelivery';
+        this.SUPPLIER_PMR_CORRECTIVE_GENERIC_NAME = 'suppmrcorrect';
+        this.SUPPLIER_PMR_NONCOMFORMANCE_GENERIC_NAME = 'suppmnnc';
+
+        this.SUPPLIER_PURCHASE_GRID_GENERIC_NAME = 'suppurchasegrid';
+        this.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME = 'suppurchaseclause';
+        this.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME = 'suppurchasereceipts';
+
+        this.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME = 'supviewmonthlist';
+        this.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME = 'supviewmonthbysupplier';
+        this.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart';
+        this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
     }
 }
 
