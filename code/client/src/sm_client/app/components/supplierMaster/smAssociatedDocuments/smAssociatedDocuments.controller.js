@@ -8,10 +8,11 @@ import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $uibModal) {
+    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $uibModal, restService) {
         super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $uibModal);
         
         this.location =  $location;
+        this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
@@ -363,9 +364,8 @@ this.vendorRel = this.dataService.addGDmVendorRel(associatedDocumentsRequestDTO)
 
       downloadFile(data) {
         //let service = this.getService();
-        
-        var url = "http://localhost:8080/TipQAWeb/" + "downloadDMDocument";
-                    
+        this.API_BASE_URL = this.restService.getUrl();            
+        var url = this.API_BASE_URL + 'downloadDMDocument';
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
