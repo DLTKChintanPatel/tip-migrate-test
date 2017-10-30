@@ -175,14 +175,12 @@ public class CorrectiveActionDAO extends BaseDAO {
 
              Session session = sessionFactory.getCurrentSession();
              SQLQuery query = session.createSQLQuery(sql.toString());
-        	 query.setParameter("caSupplier", supplier);
              query.setParameterList("caSupplier", suppliers);
              query.setParameterList("caTypes", caTypes);
              query.setParameter("businessUnit", businessUnit);
              //query.setParameterList("caTypes", caTypes);// need to update 
 
              List<Object[]> queryResponse = query.list();
-        	 List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
 
              for (Object item[] : queryResponse) {
                  CAListResultDTO ca = new CAListResultDTO();
