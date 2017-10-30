@@ -157,7 +157,7 @@ public class UserService {
 
         GSetup gSetup = gSetupDAO.getGSetup();
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
-        List<String> supplierList = new ArrayList<>();
+        Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
         
         if (acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
