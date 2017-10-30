@@ -3105,8 +3105,39 @@ attachmentbar .noMargin {
     }
   }
 
-  .disable-cursor {
-    cursor: not-allowed !important;
+}
+
+.fa-plus-circle:before{
+  content:"\f055"
+}
+
+rotate-45deg {
+  float: right;
+  position: relative;
+  /* top: -8px; */
+  font-size: 20px;
+  color: grey;
+  -ms-transform: rotate(45deg); /* IE 9 */
+  -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+  transform: rotate(45deg);
+}
+
+.disable-cursor {
+  cursor: not-allowed !important;
+}
+
+.fa-times:before{
+  content:"\f00d"
+}
+
+a.remove-chart-control {
+  float: right;
+  position: relative;
+  right: 2px;
+  top: 5px;
+  icon {
+    color: grey;
+    font-size: 20px;
   }
 }
 
@@ -3116,6 +3147,12 @@ attachmentbar .noMargin {
   }
   button[disabled] {
     cursor: not-allowed;
+  }
+}
+
+#AddChartModal {
+  .offset-top {
+    margin-top: 15px;
   }
 }
 

@@ -908,6 +908,18 @@ class DataService {
         return this.doPut('sfs/getWorkOrderSerialsAndStatus', request);
     }
 
+    getDashboardPreferences(params) {
+        return this.doPut('sqm/getSQMDashboardPreferences', params);
+    }
+
+    getDataForDashboardQuery(params) {
+        return this.doPut('/sqm/getDataForDashboardQuery', params);
+    }
+
+    updateDashboardPrefs(params) {
+        return this.doPut('sqm/updateSQMDashboardPreferences', params);
+    }
+
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
     copyAttachments(attachmentCopyRequestDTO) {
         return this.doPut('copyAttachments', attachmentCopyRequestDTO);

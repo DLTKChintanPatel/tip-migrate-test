@@ -30,7 +30,7 @@
                                     </a> -->
                                     <select ng-model="vm.currentQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.queryId as query.queryName for query in vm.savedQueries"></select>
                                     <input type="checkbox" class="mark-as-default-checkbox" ng-disabled="vm.isDefaultQueryLoaded" ng-model="vm.markAsDefault" id="defaultQueryInQueryBuilder" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }"/>
-                                    <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ 'TBD-Mark as default' || vm.vari[0].MARK_AS_DEFAULT }} </label>
+                                    <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ vm.vari[0].MARK_AS_DEFAULT }} </label>
                                 </span>
                             </h4>
                             
