@@ -240,7 +240,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
-                bindValue: "caSiteCode",
+                bindValue: "siteCode",
                 dropdownselection: "siteCodeList"
             },      
         ];
@@ -433,6 +433,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.supplierList.push(this.userData.suppliers[i]);
             }
         }
+
+        this.updateSiteCode();
     }
 
     updateReleaseNum() {
@@ -445,9 +447,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updateSiteCode(){
         this.caRecord.siteCodeList = [];
-        this.caSupplier =  this.lookUpUIElementById["caSupplier"].dataSource.caSupplier;
-        for (var i in this.userData.supplierSiteCodeMap[this.caSupplier]) {
-            this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[this.caSupplier][i]);
+        let caSupplier =  this.caRecord.caSupplier;
+        for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
+            this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
           }
 
     }
@@ -500,7 +502,6 @@ class CaIdentificationController extends CorrectiveActionController {
     saveData(cleanup) {
         if(this.validateRequiredField()){
             this.caRecord.caSupplier = this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier;
-            this.caRecord.siteCode = this.caRecord.casn? this.caRecord.siteCode : this.userData.restrictSupplierSite;
             this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
             this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
             this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
@@ -600,6 +601,9 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
             isValid = isValid ? false : isValid;
         }
+        if(this.lookUpUIElementById["caSiteCode"].isRequired && !this.caRecord.caSiteCode){
+            isValid = isValid ? false : isValid;
+        }
         if(this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo){
             isValid = isValid ? false : isValid;
         }
@@ -638,6 +642,11 @@ class CaIdentificationController extends CorrectiveActionController {
         this.lookUpUIElementById["caPo"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
         this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
         this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+        this.lookUpUIElementById["caSupplier"].isRequired = true;
+        if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
+            this.lookUpUIElementById["siteCode"].isRequired =  true;
+        }
+        
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -720,6 +729,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caLn"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then PO line is not needed
             this.lookUpUIElementById["releaseNum"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then release number is not needed
         }
+        this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
     }
 
 

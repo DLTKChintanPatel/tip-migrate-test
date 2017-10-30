@@ -562,6 +562,10 @@ class ncDiscrepancyController extends NonconformanceController {
     drawAsterisks() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType && this.ncRecord){
+
+            if(ncType.pnValidate == "V"){
+                this.lookUpUIElementById["dispPn"].isRequired = true;
+            }
             this.lookUpUIElementById["ncDesc"].isRequired = false;
             if(ncType.mustEnterNonconformDesc == "P"){
                 this.lookUpUIElementById["ncDesc"].isRequired = true;
@@ -866,7 +870,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.warningMessage = this.vari[0].DEFECT_LOC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
-            }   
+            }
+            if(this.lookUpUIElementById["dispPn"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].dispPn)){
+                this.lookUpUIElementById["defectLocation"].drawRedBorder = true;
+                this.warningMessage = this.vari[0].PART_NUMBER + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
             if( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn)){
                 if(!this.userClikedOkayForNcDescWarning.includes(i)){
                     this.lookUpUIElementById["ncDesc"].drawRedBorder = true;
@@ -911,10 +921,42 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    saveDataWhenNavigateLatters() {
+        if(this.ncRecord.ncsn){
+            let ncLineList = angular.copy(this.ncDiscrepancyData.nclines);
+            for(let i=0; i < ncLineList.length; i++){
+                ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
+            }
+            let params = {
+                ncLineList: ncLineList,
+                ncsn:   this.ncRecord.ncsn,
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId
+            }
+            return this.ncDiscrepancyService.saveNcDiscrepancy(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.ncDiscrepancyData.nclines = data.ncLineList;
+                        this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
+                        // this.updateViews();
+                    }
+                });
+        }
+    }
+
     saveData(cleanup) {
         if(this.ncRecord.ncsn){
             let ncLineList = angular.copy(this.ncDiscrepancyData.nclines);
-            for(var i=0; i < ncLineList.length; i++){
+            for(let i=0; i < ncLineList.length; i++){
                 ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
             }
             let params = {
@@ -1076,7 +1118,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.scope.currentNumber <= 0) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigateLatters().then(data => {
             this.scope.currentNumber--;
             this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
             this.getAllocatedBasedOnLetter();
@@ -1089,7 +1131,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigateLatters().then(data => {
             this.scope.currentNumber++;
             this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
             this.getAllocatedBasedOnLetter();
@@ -1102,7 +1144,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.scope.currentNumber <= 0) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigateLatters().then(data => {
             this.scope.currentNumber = 0;
             this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
             this.getAllocatedBasedOnLetter();
@@ -1115,7 +1157,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter(this.scope.letterHighest)) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveDataWhenNavigateLatters().then(data => {
             this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
             this.ncLineItem = this.getNCLine(this.scope.letterHighest);
             this.getAllocatedBasedOnLetter();

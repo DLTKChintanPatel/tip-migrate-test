@@ -45,6 +45,9 @@ class NcListController extends NonconformanceController {
         gridConfig['editing'] = {
             mode: 'row'
         }
+        gridConfig['export'] = {
+            enabled: true
+        }
         gridConfig['paging'] = {
             pageSize: 10
         }
