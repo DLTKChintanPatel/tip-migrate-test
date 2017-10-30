@@ -155,7 +155,7 @@ class SmStatusUpdateController extends SupplierMasterController {
             businessUnit : this.userData.businessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
-            defaultBusinessUnitSiteCode : this.userData.defaultSiteCode
+            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
         this.smStatusUpdateService.loadSupplierStatus(request)
             .then(data => {

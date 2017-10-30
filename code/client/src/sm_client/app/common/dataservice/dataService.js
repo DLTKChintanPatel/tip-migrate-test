@@ -1592,8 +1592,8 @@ class DataService {
         return this.doPut('sm/validatePart', params, hideLoadPanel);
     }
 
-    getSrSetupByName(params, hideLoadPanel){
-        return this.doPut('configuration/suppliercategory/byName', params, hideLoadPanel);
+    getPnCertParams(params, hideLoadPanel){
+        return this.doPut('sm/supplierPartCertifications/params', params, hideLoadPanel);
     }
 
     getPartNumberList(params){
