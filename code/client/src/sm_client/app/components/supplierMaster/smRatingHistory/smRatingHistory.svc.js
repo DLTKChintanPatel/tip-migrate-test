@@ -21,6 +21,11 @@ class smRatingHistoryService {
          let columns = [
             {
                 alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
             },

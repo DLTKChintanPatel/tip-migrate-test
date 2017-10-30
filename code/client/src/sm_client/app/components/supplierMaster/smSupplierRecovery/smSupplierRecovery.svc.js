@@ -43,6 +43,11 @@ class smSupplierRecoveryService {
                 alignment: 'center',
                 dataField: 'supplierNumber',
                 caption: lang.CA_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
             }, 
             {
                 alignment: 'center',
