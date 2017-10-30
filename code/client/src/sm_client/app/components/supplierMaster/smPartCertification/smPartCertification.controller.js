@@ -238,7 +238,7 @@ class SmListController extends SupplierMasterController {
             $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.loginId = this.userData.loginId;
-            e.data.supplierNumber = this.suppliermasterSelectedRow.supplierNumber;
+            e.data.supplierNumber = this.suppliermasterSelectedRow.supplier;
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.data.skipLotApproved = 'F';
             e.data.changeDate = this.dateToFrmtDate(new Date());
@@ -388,11 +388,13 @@ class SmListController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     angular.element('#warningMess').modal('show');
-                    if (data.messageType == 'INFO'){
+                    if (data.messageType == 'INFO' && data.refreshGrid){
                         this.smPartCertificationGridData = data.pnCertifications;
                     }
                 }else{
-                    this.smPartCertificationGridData = data.pnCertifications;
+                    if(data.refreshGrid){
+                        this.smPartCertificationGridData = data.pnCertifications;
+                    }
                 }
         });
     }
@@ -644,11 +646,11 @@ class SmListController extends SupplierMasterController {
     findPartNumber(){
         openTab(event, 'findPartQueryResult')
         let request = {
-            partNumber: this.partNumberToFind,
-            partGroup: this.partGroupToFind,
-            commodityCode: this.commodityCodeToFind,
-            routeCode: this.routeCodeToFind,
-            altMfgPart: this.altMfgPartToFind,
+            partNumber: this.partNumberToFind? angular.uppercase(this.partNumberToFind) : null,
+            partGroup: this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
+            commodityCode: this.commodityCodeToFind ? angular.uppercase(this.commodityCodeToFind) : null,
+            routeCode: this.routeCodeToFind ? angular.uppercase(this.routeCodeToFind) : null,
+            altMfgPart: this.altMfgPartToFind ? angular.uppercase(this.altMfgPartToFind) : null,
             businessUnit: this.userData.businessUnit
         }
         this.partListGridContainer = 'partListGridContainer';
@@ -685,7 +687,7 @@ class SmListController extends SupplierMasterController {
             partDescription: rowData.partDesc,
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId,
-            supplierNumber: this.suppliermasterSelectedRow.supplierNumber,
+            supplierNumber: this.suppliermasterSelectedRow.supplier,
             siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             skipLotApproved: 'F',
             changeDate: this.dateToFrmtDate(new Date()),
