@@ -10,24 +10,25 @@ class SmListController extends SupplierMasterController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.supplierMasterDomain = suppliermasterdomain;
+        this.domain = suppliermasterdomain;
         this.smPartCertificationService = smPartCertificationService;
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
         this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
+
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
         this.gridCanEdit = true;
-        this.srSetup= {};
+        this.isSkipLotEnabled = false;
+        this.pnCertParams= {};
+        this.smPartCertificationGridData = [];  
+        this.getPnCertParams(this.suppliermasterSelectedRow);
         if (this.vari) {
-            this.loadSrSetup(this.suppliermasterSelectedRow);
-            // this.smPartCertificationGridConfig = this.getPartCertGridConfig(this.vari, this.srSetup);
+            this.smPartCertificationGridConfig = this.getPartCertGridConfig(this.vari);
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
-                self.loadSrSetup(self.suppliermasterSelectedRow);
                 self.vari = self.dataService.returnLanguage();
-                // self.smPartCertificationGridConfig = self.getPartCertGridConfig(self.vari, this.srSetup);
+                self.smPartCertificationGridConfig = self.getPartCertGridConfig(self.vari);
             });
         }
         
@@ -81,7 +82,7 @@ class SmListController extends SupplierMasterController {
     getPartCertGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smPartCertificationService.getListGridColumns(this.vari[0], this.srSetup);
+        gridConfig['columns'] = this.smPartCertificationService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
             mode: 'cell'
         }
@@ -129,6 +130,10 @@ class SmListController extends SupplierMasterController {
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             this.gridInstance = getGridInstance(this.smPartCertificationGridContainer);
+            e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
+            if(!this.isSkipLotEnabled){
+                e.component.columnOption("skipLotApproved", "showInColumnChooser", !this.isSkipLotEnabled);
+            }
             var keys = this.gridInstance.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
@@ -233,10 +238,8 @@ class SmListController extends SupplierMasterController {
             $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.loginId = this.userData.loginId;
-            e.data.supplierNumber = '5037';
-            e.data.siteCode = "3M MAIN";
-            // e.data.supplierNumber = this.suppliermasterSelectedRow.supplierNumber;
-            // e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
+            e.data.supplierNumber = this.suppliermasterSelectedRow.supplier;
+            e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.data.skipLotApproved = 'F';
             e.data.changeDate = this.dateToFrmtDate(new Date());
             e.data.certificationFlag = 'F';
@@ -307,7 +310,7 @@ class SmListController extends SupplierMasterController {
             this.savePartCertification(true);        
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName);                                                    
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
     }
@@ -335,19 +338,17 @@ class SmListController extends SupplierMasterController {
     */
     loadSupplierCertification() {
         if(!this.suppliermasterSelectedRow){
-            // return;
+            return;
         }
         let params = {
             loginId : this.userData.loginId,
-            // supplierNumber : this.suppliermasterSelectedRow.supplier,
-            // siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,
-            supplierNumber : '5037',
-            siteCode: "3M MAIN",
+            supplierNumber : this.suppliermasterSelectedRow.supplier,
+            siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             businessUnit : this.userData.businessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
-            manageBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
+            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
+            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
-        this.smPartCertificationGridData = {};
         this.smPartCertificationService.getSMPartCertificationData(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -365,11 +366,16 @@ class SmListController extends SupplierMasterController {
         let request = {
             loginId : this.userData.loginId,
             businessUnit: this.userData.businessUnit,
-            // supplierNumber: this.suppliermasterSelectedRow.supplier, 
-            // siteCode: this.suppliermasterSelectedRow.siteCode, 
-            supplierNumber : '5037',
-            siteCode: "3M MAIN",
-            partCertifications: this.smPartCertificationGridData
+            supplierNumber: this.suppliermasterSelectedRow.supplier, 
+            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
+            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode,
+            partCertifications: this.smPartCertificationGridData,
+            useInSkipLot : this.pnCertParams.useInSkipLot,
+            skipLotUseSupplier: this.pnCertParams.skipLotUseSupplier,
+            skipFrequency: this.pnCertParams.skipFrequency,
+            qualLotsReq: this.pnCertParams.qualLotsReq,
+            overrideDays: this.pnCertParams.overrideDays
         }
         return this.smPartCertificationService.savePartCertification(request, hideLoadPanel)
             .then(data => {
@@ -382,11 +388,13 @@ class SmListController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     angular.element('#warningMess').modal('show');
-                    if (data.messageType == 'INFO'){
+                    if (data.messageType == 'INFO' && data.refreshGrid){
                         this.smPartCertificationGridData = data.pnCertifications;
                     }
                 }else{
-                    this.smPartCertificationGridData = data.pnCertifications;
+                    if(data.refreshGrid){
+                        this.smPartCertificationGridData = data.pnCertifications;
+                    }
                 }
         });
     }
@@ -450,18 +458,30 @@ class SmListController extends SupplierMasterController {
         }
     }
 
-    loadSrSetup(suppliermasterSelectedRow){
-        // let srCategory = suppliermasterSelectedRow.srCategory;
-        let srCategory = "DEFAULT";
-        this.smPartCertificationService.getSrSetupByName(srCategory)
+    getPnCertParams(suppliermasterSelectedRow){
+        if(!suppliermasterSelectedRow){
+            return;
+        }
+        let request = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            supplierCategory: suppliermasterSelectedRow.srCategory,
+            loginId : this.userData.loginId,
+            supplierNumber : suppliermasterSelectedRow.supplier,
+            siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            businessUnit : this.userData.businessUnit,
+            masterBusinessUnit : this.userData.masterBusinessUnit,
+            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
+            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
+        }
+        this.smPartCertificationService.getPnCertParams(request)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });
                 } else {
-                    this.srSetup = data.supplierCategory;
-                    this.smPartCertificationGridConfig = this.getPartCertGridConfig(this.vari, this.srSetup);
-                    getGridInstance(this.smPartCertificationGridContainer).refresh();
+                    this.pnCertParams = data;
+                    this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T')? true : false;
                 }
             });
     }
@@ -626,11 +646,11 @@ class SmListController extends SupplierMasterController {
     findPartNumber(){
         openTab(event, 'findPartQueryResult')
         let request = {
-            partNumber: this.partNumberToFind,
-            partGroup: this.partGroupToFind,
-            commodityCode: this.commodityCodeToFind,
-            routeCode: this.routeCodeToFind,
-            altMfgPart: this.altMfgPartToFind,
+            partNumber: this.partNumberToFind? angular.uppercase(this.partNumberToFind) : null,
+            partGroup: this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
+            commodityCode: this.commodityCodeToFind ? angular.uppercase(this.commodityCodeToFind) : null,
+            routeCode: this.routeCodeToFind ? angular.uppercase(this.routeCodeToFind) : null,
+            altMfgPart: this.altMfgPartToFind ? angular.uppercase(this.altMfgPartToFind) : null,
             businessUnit: this.userData.businessUnit
         }
         this.partListGridContainer = 'partListGridContainer';
@@ -667,10 +687,8 @@ class SmListController extends SupplierMasterController {
             partDescription: rowData.partDesc,
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId,
-            supplierNumber: '5037',
-            siteCode: "3M MAIN",
-            //supplierNumber: this.suppliermasterSelectedRow.supplierNumber;
-            // siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
+            supplierNumber: this.suppliermasterSelectedRow.supplier,
+            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             skipLotApproved: 'F',
             changeDate: this.dateToFrmtDate(new Date()),
             certificationFlag: this.selectedCertFlag.value? this.selectedCertFlag.value : 'F',

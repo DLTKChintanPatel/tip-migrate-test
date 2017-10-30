@@ -13,7 +13,6 @@ class BidCalculatorController extends ComponentController{
         this.activate();   
         this.userData = this.dataService.getUser().getUserData();    
         this.vari = this.dataService.returnLanguage();  
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         if (!this.vari){
             this.initLanguage($timeout);
         }
@@ -104,7 +103,7 @@ class BidCalculatorController extends ComponentController{
             e.cancel;
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierBidsGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierBidsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierBidsGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;   
     }

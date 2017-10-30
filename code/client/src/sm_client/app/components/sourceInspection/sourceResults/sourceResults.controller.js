@@ -16,7 +16,6 @@ class SourceResultsController extends SourceInspectionController {
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
         this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
-        this.qyeryButton = (this.userData.restrictSupplier == null? true:false);
 
     //    CKEDITOR.inline( 'instructionsMemo' );
 
@@ -2415,7 +2414,7 @@ class SourceResultsController extends SourceInspectionController {
         }
         gridConfig['paging'] = { pageSize: 5 }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceResultsGridContainer, this.sourceResultsGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceResultsGridContainer, this.sourceResultsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceResultsGridContainer, this.sourceResultsGenericName, this.gridConfigList, this.vari[0]);        
 
         return gridConfig;
     }

@@ -25,7 +25,6 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
             });
         }
         this.gridcanedit = false;  
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false); 
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -72,7 +71,7 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
             }
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierViewMonthListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierViewMonthListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierViewMonthListGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
     }
 

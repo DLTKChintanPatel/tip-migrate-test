@@ -10,7 +10,6 @@ const REST = new WeakMap();
 class WoListController extends ComponentController {
     constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
         super('woList', dataService, $state, $q, $scope);
-
         this.woListService = WoListService;
         this.domain = domain;
         this.$localStorage = $localStorage;
@@ -388,15 +387,16 @@ class WoListController extends ComponentController {
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         // this.frcPasswordChange = this.dataService.getUser().getUserData().lastPasswordChangeDate;
-        let lastPasswordChangeDate = this.dataService.getUser().getUserData().lastPasswordChangeDate;
+        this.userData = this.dataService.getUser().getUserData();
+        let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
-        frcPasswordChg = this.dataService.getUser().getUserData().setupObj.frcPasswordChg;
+        frcPasswordChg = this.userData.setupObj.frcPasswordChg;
         this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
 
-        console.log("LogedIn UserId",this.dataService.getUser().getUserData().loginId);
-        let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
+        console.log("LogedIn UserId",this.userData.loginId);
+        let hasLangObj = this.userData.hasLangObj;
         if(!hasLangObj){
-            let loginIdObj ={loginId:this.dataService.getUser().getUserData().loginId};
+            let loginIdObj ={loginId:this.userData.loginId};
             REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
                 console.log("PREFERED LANGUAGE",result.data);
                     // console.log("LDATA",JSON.parse(resultLang.data.ldata));
@@ -422,7 +422,7 @@ class WoListController extends ComponentController {
                         REST.get(this).setLanguage(this.language);
                         //alert("usersvc",this.language);
                         console.log("usersvc",this.language);
-                        this.dataService.getUser().getUserData().hasLangObj = true;
+                        this.userData.hasLangObj = true;
                         this.setLanguage();
                         $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
                     });
@@ -460,11 +460,11 @@ class WoListController extends ComponentController {
                     warehouse: "",
                     serialNumber: "",
                     workOrderStatus:"",
-                    projectAccess: self.dataService.getUser().getUserData().projectAccess,
-                    activateProjAccs: self.dataService.getUser().getUserData().businessUnitObj.activateProjAccs,
-                    sigNumOfPrjCh: self.dataService.getUser().getUserData().businessUnitObj.sigNumOfPrjCh,
-                    inclNullProjects: self.dataService.getUser().getUserData().businessUnitObj.inclNullProjects,
-                    loginId: self.dataService.getUser().getUserData().loginId,
+                    projectAccess: self.userData.projectAccess,
+                    activateProjAccs: self.userData.businessUnitObj.activateProjAccs,
+                    sigNumOfPrjCh: self.userData.businessUnitObj.sigNumOfPrjCh,
+                    inclNullProjects: self.userData.businessUnitObj.inclNullProjects,
+                    loginId: self.userData.loginId,
                     resultData: args
                 };
             self.result = args;
@@ -596,11 +596,11 @@ class WoListController extends ComponentController {
                     warehouse: this.warehouseData? this.warehouseData.toUpperCase() : this.warehouseData,
                     serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
                     workOrderStatus: this.workOrderStatusData.code,
-                    projectAccess: this.dataService.getUser().getUserData().projectAccess,
-                    activateProjAccs: this.dataService.getUser().getUserData().businessUnitObj.activateProjAccs,
-                    sigNumOfPrjCh: this.dataService.getUser().getUserData().businessUnitObj.sigNumOfPrjCh,
-                    inclNullProjects: this.dataService.getUser().getUserData().businessUnitObj.inclNullProjects,
-                    loginId: this.dataService.getUser().getUserData().loginId
+                    projectAccess: this.userData.projectAccess,
+                    activateProjAccs: this.userData.businessUnitObj.activateProjAccs,
+                    sigNumOfPrjCh: this.userData.businessUnitObj.sigNumOfPrjCh,
+                    inclNullProjects: this.userData.businessUnitObj.inclNullProjects,
+                    loginId: this.userData.loginId
                 };
             
                 if(this.dateReleaseData){
@@ -902,7 +902,277 @@ class WoListController extends ComponentController {
 
     //  this.mruData = this.dataService.getMRU().workorder
     //     console.log("WOLIST CONTROLELR.............",this.mruData);
+        this.addChart = {};
+        this.addChartTypes = [
+            {
+                label: 'Line Chart',
+                value: 'line'
+            },
+            {
+                label: 'Bar Chart',
+                value: 'bar'
+            },
+            {
+                label: 'Candle Chart',
+                value: 'candle'
+            },
+            {
+                label: 'Bubble Chart',
+                value: 'bubble'
+            }
+        ];
+        
+        // TODO - Enable this code
+        this.fetchDashboardPreferences();
+        /* 
+        var dummyDashboardQueries = [
+            {
+                id: "q1",
+                title: "My 1st Query",
+                description: "Desc - 1st Query",
+                recommendedChartType: "bar",
+                sql: "select * from table",
+            },
+            {
+                id: "q2",
+                title: "My 2nd Query",
+                description: "Desc - 2nd Query",
+                recommendedChartType: "line",
+                sql: "select count(*) from table",
+            },
+            {
+                id: "q3",
+                title: "My 3rd Query",
+                description: "Desc - 3rd Query",
+                recommendedChartType: "candle",
+                sql: "select something from table",
+            },
+            {
+                id: "q4",
+                title: "My 4th Query",
+                description: "Desc - 4th Query",
+                recommendedChartType: "bubble",
+                sql: "select bubble from table",
+            }
+        ]; */
+
+        // TODO - replace dummyDashboardQueries with userData.listOfDashboardQueries
+        this.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
+
+        /* var dummyDashboardPref = [
+            {
+                queryId: 'q1',
+                // order: 3,
+                title: 'Chart 1',
+                chartType: 'bar'
+            },
+            {
+                queryId: 'q2',
+                // order: 1,
+                title: 'Chart 2',
+                chartType: 'line'
+            },
+            {
+                queryId: 'q3',
+                // order: 4,
+                title: 'Chart 3',
+                chartType: 'bubble'
+            },
+            {
+                queryId: 'q4',
+                // order: 2,
+                title: 'Chart 4',
+                chartType: 'candle'
+            }
+        ]; */
+        // this.assignDashboardPrefs(JSON.stringify(dummyDashboardPref));
+
+        $scope.$on('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', this.openAddChartModal.bind(this));
+    }
+
+    openAddChartModal(event, query) {
+        if (this.isChartAlreadyAddedToDashboard(query)) {
+            angular.element('#DuplicateChartModal').modal('show');
+            return;
+        }
+        this.addChart = {
+            title: query.title,
+            description: query.description,
+            id: query.id,
+            chartType: query.recommendedChartType
+        };
+        angular.element('#AddChartModal').modal('show');
+    }
+
+    isChartAlreadyAddedToDashboard(query) {
+        var isItemPresent = this.dashboardLayout.filter(item => {
+            return item.queryId === query.id
+        });
+        return isItemPresent && isItemPresent.length ? true : false;
+    }
+
+    addNewChart() {
+        this.dashboardLayout.push({
+            queryId: this.addChart.id,
+            // order: this.dashboardLayout.length + 1,
+            title: this.addChart.title,
+            chartType: this.addChart.chartType
+        });
+        this.saveNewLayoutPreference();
+        this.queryDataForChart();
+        // This timeout is added so that with the change in Angular model - this.dashboardLayout, 
+        // the view needs to update, which happens after the current function execution finishes. 
+        // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it. 
+        setTimeout(this.scrollToChart.bind(this), 10);
+    }
+
+    saveNewLayoutPreference() {
+        if (!this.isUserAllowedToUpdateDashboardPrefs()) {
+            return;
+        }
+        var dashboardLayout = this.dashboardLayout.map(item => {
+            return {
+                chartType: item.chartType,
+                queryId: item.queryId,
+                title: item.title
+            };
+        });
+        var params = {
+            userType: this.getCurrentView(),
+            prefDetails: JSON.stringify(dashboardLayout)
+        };
+        // TODO: save dashboard pref
+        this
+            .woListService
+            .updateDashboardPrefs(params)
+            .then(data => {
+                $log.info('Dashboard pref saved successfully');
+            });
+    }
+
+    isUserAllowedToUpdateDashboardPrefs() {
+        return this.userData.isWebAdmin ? true : false;
+    }
+
+    queryDataForChart() {
+    }
+
+    scrollToChart() {
+        var $ele = $('.dashboard-chart-' + this.dashboardLayout.length);
+        var $sourceEl = $('.inner-scroll.target-scroll');
+        $sourceEl.animate({
+             scrollTop: $ele.offset().top + $sourceEl.scrollTop()
+        }, 400);
+    }
+
+    isAddChartModalSubmitBtnDisabled() {
+        return !!this.addChart.title && !!this.addChart.chartType ? false : true;
+    }
+
+    normalizeSQMDashboardQueries(sqmdashboardQueries) {
+        var dashboardQueries = [];
+        try {
+            if (sqmdashboardQueries && sqmdashboardQueries.length) {
+                dashboardQueries = sqmdashboardQueries.map(item => {
+                    return JSON.parse(item.queryDetails);
+                });
+            }
+        } catch (e) {
+            // do nothing.. this is added because JSON.parse() can throw exception if the data is inappropriate
+        }
+        return dashboardQueries;
+    }
     
+
+    fetchDashboardPreferences() {
+        var userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
+
+        if (this.userData.isWebAdmin) {
+            userType = "WEB_ADMIN";
+        }
+
+        this
+            .woListService
+            .getDashboardPreferences({
+                userType: userType
+            })
+            .then(this.initDashboardView.bind(this));
+    }
+
+    initDashboardView(dashboardPrefs) {
+        this.assignDashboardPrefs(dashboardPrefs);
+        this.renderDashboard();
+    }
+
+    assignDashboardPrefs(dashboardPrefs) {
+        try {
+            this.allAvailableDashboardLayouts = dashboardPrefs.map(thizPref => {
+                var pref = {};
+                pref.userType = thizPref.userType;
+                pref.prefDetails = JSON.parse(thizPref.prefDetails);
+                return pref;
+            });
+        } catch (e) {
+            // do nothing. catching JSON parse error.
+        }
+
+        var currentDashboardLayout = this.allAvailableDashboardLayouts[0];
+        // For a user who is a web admin, there will be 2 records, 1 referring to the INTERNAL user and other for SUPPLIER.
+        // Currently, the logic to filter that is based on the VERSION property, which is 1 for INTERNAL & 2 for SUPPLIER. 
+        if (this.allAvailableDashboardLayouts.length > 1) {
+            var currentView = this.getCurrentView();
+            currentDashboardLayout = this.allAvailableDashboardLayouts.filter(item => {
+                return item.userType === currentView;
+            })[0];
+        }
+        
+        this.dashboardLayout = currentDashboardLayout.prefDetails;
+    }
+
+    getCurrentView() {
+        return 'INTERNAL';
+    }
+
+    renderDashboard() {
+        var self = this;
+        // /sqm/getQueryDataForDashboardQuery
+        this.dashboardLayout.forEach(item => {
+            if (item.queryId === "TON") {
+                self.getDataForDashboardQuery(item);
+            }
+        });
+    }
+
+    getDataForDashboardQuery(queryDetails) {
+        var params = {
+            queryId: queryDetails.queryId
+        };
+        return;
+        this
+            .woListService
+            .getDataForDashboardQuery(params)
+            .then(this.refreshChart.bind(this, queryDetails));
+    }
+
+    refreshChart(queryDetails, data) {
+    }
+
+    openRemoveChartModal(index) {
+        this.currChartToBeRemoved = index;
+        angular.element('#DeleteChartFromDashboardModal').modal('show');
+    }
+
+    removeChartFromDashboard() {
+        if (!this.canRemoveChart()) {
+            return;
+        }
+        this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
+        this.currChartToBeRemoved = null;
+        this.saveNewLayoutPreference();
+    }
+
+    canRemoveChart() {
+        return this.dashboardLayout.length > 1 ? true : false;
     }
 
     updateFlag(){

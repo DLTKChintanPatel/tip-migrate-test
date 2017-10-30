@@ -28,7 +28,6 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.showRatingHistoryDetailView = false;
         this.activate();
         this.initUISortingOptions();
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
     }
 
     activate() {
@@ -97,7 +96,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         }
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.gridConfigList, this.vari[0]);
         
         return gridConfig;
     }

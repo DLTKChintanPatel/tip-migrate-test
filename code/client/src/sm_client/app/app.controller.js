@@ -9,7 +9,7 @@ const REST = new WeakMap();  //TODO: rename this to dataservice, like in the oth
 
 class AppController extends ComponentController {
 
-    constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout, $element) {
+    constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout, $element, $rootScope) {
 
         $('#dropdownAnchor').dropdown();
         super('', dataService, $state, $q, $scope)
@@ -74,6 +74,8 @@ class AppController extends ComponentController {
             if(typeof(this.dataService.getUser()) == 'object'){
                 //variable exists, do what you want
                 this.userData = this.dataService.getUser().getUserData();
+                // TODO - replace dummyDashboardQueries with userData.listOfDashboardQueries
+                this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 $scope.$apply();
             }
             else{
@@ -83,6 +85,10 @@ class AppController extends ComponentController {
 
         }
         this.waitForUserData();
+        // TODO - Enable this code
+        // this.fetchAllDashboardQueries();
+
+
         // this.waitForUserData = () =>{
         //     if((!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))){
 
@@ -99,6 +105,51 @@ class AppController extends ComponentController {
             displayProp: 'language',
             idProp: 'langLocale'
         };
+
+        this.normalizeSQMDashboardQueries = (sqmdashboardQueries) => {
+            var dashboardQueries = [];
+            try {
+                if (sqmdashboardQueries && sqmdashboardQueries.length) {
+                    dashboardQueries = sqmdashboardQueries.map(item => {
+                        return JSON.parse(item.queryDetails);
+                    });
+                }
+            } catch (e) {
+                // do nothing.. this is added because JSON.parse() can throw exception if the data is inappropriate
+            }
+            return dashboardQueries;
+        };
+
+        /* var dummyDashboardQueries = [
+            {
+                id: "q1",
+                title: "My 1st Query",
+                description: "Desc - 1st Query",
+                recommendedChartType: "bar",
+                sql: "select * from table",
+            },
+            {
+                id: "q2",
+                title: "My 2nd Query",
+                description: "Desc - 2nd Query",
+                recommendedChartType: "line",
+                sql: "select count(*) from table",
+            },
+            {
+                id: "q3",
+                title: "My 3rd Query",
+                description: "Desc - 3rd Query",
+                recommendedChartType: "candle",
+                sql: "select something from table",
+            },
+            {
+                id: "q4",
+                title: "My 4th Query",
+                description: "Desc - 4th Query",
+                recommendedChartType: "bubble",
+                sql: "select bubble from table",
+            }
+        ]; */
 
         this.setInitialData = () =>{
             this.MRUData = this.dataService.getMRU().workorder;
@@ -698,6 +749,10 @@ class AppController extends ComponentController {
             this.cleanup();  //Remove listeners. 
             window.location.replace("home.html");
         }
+
+        this.openAddChartModal = (data) => {
+            $rootScope.$broadcast('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data);
+        };
         // this.BUImage;
         // dataService.getUser().getUserData().then(result => {
         //     this.a = result.data;

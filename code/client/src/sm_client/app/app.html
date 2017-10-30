@@ -194,12 +194,26 @@
                         </div>
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
                     </li>
-                    <li class="start nav-item">
+                    <!-- <li class="start nav-item">
                         <a ui-sref="app.wolist">
                         <i class="fa fa-dashboard"></i>
                         <span class="title">Dashboard</span>
                     </a>
-                    </li>
+                    </li> -->
+                    <li class="start nav-item">
+                        <a ui-sref="app.wolist" class="nav-link nav-toggle">
+                            <i class="fa fa-dashboard"></i>
+                            <span class="title">Dashboard</span>
+                            <span class="arrow "></span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li class="nav-item" ng-repeat="query in vm.userData.listOfDashboardQueries">
+                                <a ng-click="vm.openAddChartModal(query);">
+                                    <span class="title" title="{{ query.description }}"> {{ query.title }} </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li> 
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
                         <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
                         <i class="fa fa-search-plus"></i>
@@ -291,7 +305,7 @@
         </div>
         <!-- END SIDEBAR -->
         <!-- BEGIN CONTENT -->
-        <div class="inner-scroll">
+        <div class="inner-scroll target-scroll">
             <div class="page-break page-content-wrapper">
                 <div class="page-content gray">
                     <!-- BEGIN ACTUAL CONTENT -->
