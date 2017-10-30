@@ -42,6 +42,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -312,6 +313,18 @@ public class UserService {
         Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
+        /*Iterator menuAccessEntrySetIter = menuAccessMap.entrySet().iterator();
+        while(menuAccessEntrySetIter.hasNext()) {
+            Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
+            MenuItemDTO menuItem = menuAccessEntry.getValue();
+            if(menuItem.getAccessType().equals("N")) {
+                System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            }
+            if(menuAccessEntry.getKey().startsWith("SR")) {
+               System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            }
+
+        }*/
         // ---------------------------------------
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
