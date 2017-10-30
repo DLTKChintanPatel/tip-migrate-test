@@ -20,13 +20,12 @@ class AuditListService {
             {
                 alignment: 'center',
                 dataField: 'supplier',
-                caption: lang.SUPPLIER,
+                caption: lang.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption: lang.SITE_CODE,
-                visible: false,
+                caption: lang.SITE_CODE
             },
             {
                 alignment: 'center',

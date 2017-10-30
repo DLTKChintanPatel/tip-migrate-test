@@ -1,4 +1,4 @@
-<div class="row">
+<!-- <div class="row">
     <div class="col-md-3">
        <div class="widget widget-chart white-bg padding-0 blue-border-top">
            <div class="widget-title">
@@ -65,8 +65,41 @@
            </div>
        </div>
    </div>
-</div>
-<div class="row">
+</div> -->
+
+<!-- <div class="container"> -->
+    
+        <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
+            <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
+                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.dashboardLayout.length > 1">
+                    <icon class="fa fa-times"></icon>
+                </a>
+                <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.chartType">
+                    <div ng-switch-when="bar" id="bar" dx-chart="{{vm.barChartOptions}}"></div>
+                    <div ng-switch-when="line" id="pie" dx-chart="{{vm.chartOptions}}"></div>
+                    <div ng-switch-when="bubble" id="bubbleChart" dx-chart="{{vm.bubbleChartOptions}}"></div>
+                    <div ng-switch-when="candle" id="zoomedChart" dx-chart="{{vm.zoomChartOptions}}"></div>
+                </div>
+            </div>
+        <!-- </div> -->
+    <!-- </div> -->
+<!-- </div> -->
+
+<!-- <div class="row">
+    <div class="col-md-6">
+        <div class="widget widget-chart white-bg padding-0 red-border-top">        
+                <div id="bar" dx-chart="{{vm.barChartOptions}}"></div>        
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="widget widget-chart white-bg padding-0 red-border-top">        
+                <div id="pie" dx-pie-chart="{{vm.chartOptions}}"></div>        
+        </div>
+    </div>
+</div> -->
+
+<!-- <div class="row">
         
         <div class="col-md-6">
                 <div class="widget widget-chart white-bg padding-0 red-border-top">        
@@ -96,4 +129,71 @@
                 </div>
         </div>
     
+</div> -->
+<div class="modal" id="AddChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ 'TBD - Add chart to dashboard' || vm.vari[0].ADD_CHART_TITLE }}</h5>
+            </div>
+            <div class="modal-body">
+                <!-- <div class="padding-sevenpx"> -->
+                        {{ 'Please fill in the below details and hit Add Chart button' || vm.vari[0].ADD_CHART_DESC }}
+                <!-- </div> -->
+                <form class="form-horizontal offset-top">
+                    <div class="form-group">
+                        <label for="addChartModalChartTitle" class="col-sm-3 control-label">Title</label>
+                        <div class="col-sm-9">
+                            <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addChartModalChartType" class="col-sm-3 control-label">Chart Type</label>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.addChart.chartType" class="form-control" ng-options="type.value as type.label for type in vm.addChartTypes"></select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ 'TBD - Add Chart' || vm.vari[0].ADD_CHART_BTN_TEXT }}</button>
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+            </div>
+        </div>
+    </div>
 </div>
+<div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ 'TBD - Remove Chart' || vm.vari[0].REMOVE_CHART_TITLE }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ 'TBD - Are you sure you want to remove this chart from the dashboard?' || vm.vari[0].REMOVE_CHART_DESC }}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.removeChartFromDashboard();">{{ 'TBD - Remove Chart' || vm.vari[0].REMOVE_CHART}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ 'TBD - Information' || vm.vari[0].INFORMATION }}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="padding-sevenpx">
+                            {{ 'TBD - Chart already added to dashboard' || vm.vari[0].DUPLICATE_CHART_ON_DASHBOARD }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{ vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>

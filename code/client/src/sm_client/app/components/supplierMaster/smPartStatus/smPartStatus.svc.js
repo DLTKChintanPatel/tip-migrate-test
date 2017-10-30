@@ -39,6 +39,18 @@ class smPartStatusService {
 
     getListGridColumns(lang){
          let columns = [
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
             {            
                 alignment: 'center',
                 dataField: 'partNumber',

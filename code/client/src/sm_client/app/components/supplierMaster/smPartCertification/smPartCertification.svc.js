@@ -26,18 +26,26 @@ class smPartCertificationService {
         return this.dataService.validatePartAndMfgPart(request, hideLoadPanel).then(result => result.data);
     }
 
-    getSrSetupByName(srCategory, hideLoadPanel){
-        let request = {
-            loginId: this.userData.srCategory,
-            businessUnit: this.userData.businessUnit,
-            supplierCategory: srCategory
-        }
-        return this.dataService.getSrSetupByName(request, hideLoadPanel).then(result => result.data);
+    getPnCertParams(request, hideLoadPanel){
+        
+        return this.dataService.getPnCertParams(request, hideLoadPanel).then(result => result.data);
     }
 
-    getListGridColumns(lang, srSetup) {
+    getListGridColumns(lang) {
         let self = this;
         let columns = [
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'supplierNumber',
+                caption: lang.SUPPLIER
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
@@ -106,7 +114,6 @@ class smPartCertificationService {
                 dataField: 'skipLotApproved',
                 caption: lang.SKIP_LOT_APPROVED,
                 dataType: 'boolean',
-                visible: srSetup.useInSkipLot == 'T'? true : false,
                 calculateCellValue: function (data) {
                     let cellvalue = (data.skipLotApproved == 'T' || data.skipLotApproved == true)? true: false;
                     return cellvalue;

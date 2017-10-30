@@ -16,10 +16,10 @@ class sourceListService {
         return this.dataService.getSIList(request).then(result => result.data);
     }
 
-    getSiConfigData(){
+    getSiConfigData(params){
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            "supplier": userData.restrictSupplier,
+            "supplier": params.supplier,
             "businessUnit": userData.businessUnit,
             "securityGroups": userData.securityGroups
         }
@@ -34,7 +34,7 @@ class sourceListService {
             "masterBusinessUnit": userData.masterBusinessUnit,
             "poNumber": requestData.poNumber,
             "poLine": requestData.poLineNumber,
-            "siteCode": userData.restrictSupplierSite,
+            "siteCode": requestData.siteCode,
             "reqPoLineNumSi": requestData.reqPoLineNumSi
         }
         return this.dataService.getSIRecord(request).then(result => result.data);
@@ -45,7 +45,7 @@ class sourceListService {
         let request = {
             "supplier": params.supplier,
             "businessUnit": userData.businessUnit,
-            "siteCode": userData.restrictSupplierSite,
+            "siteCode": params.siteCode,
             "whoModified":userData.loginId,
             "inspOrigin":"S",
             "poNumber": params.poNumber,
