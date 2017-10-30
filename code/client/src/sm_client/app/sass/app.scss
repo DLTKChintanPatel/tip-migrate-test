@@ -2584,7 +2584,8 @@ $screen-md-min: 992px !default;
   margin: 10px 0 20px 0;
   position: fixed;
   bottom: 3%;
-  right: 3%
+  right: 3%;
+  z-index: 100;
 }
 
 //tipqaUi.html
