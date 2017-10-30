@@ -26,7 +26,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smRecord = {};
         var thisScope = $scope;
         this.$uibModal = $uibModal;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
             
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -144,7 +143,7 @@ getListGridConfig(){
             )
     }
     gridConfig['stateStoring'] = initGridStateStoring(this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName);
-    gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);    
+    gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0]);    
     return gridConfig;   
 }
 

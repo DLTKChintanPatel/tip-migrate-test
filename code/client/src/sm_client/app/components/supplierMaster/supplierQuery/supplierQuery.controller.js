@@ -13,7 +13,6 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridConfig = null;
         this.supplierQueryService = supplierQueryService;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
-        this.qyeryButton = this.internalUser;
         this.smListGridContainer = 'smListGridContainer';
         this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
@@ -236,7 +235,7 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('onInitNewRow', e);            
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;   
     }
 

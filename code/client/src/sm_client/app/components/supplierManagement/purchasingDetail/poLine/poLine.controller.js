@@ -28,7 +28,6 @@ class PoLineController extends PurchasingDetailController{
 
         this.gridContainer = 'gridContainer';
         this.purchasePOLineGenericName = this.enums.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         this.poLineService.getPurchaseLineClauseList().then(data => {
             $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList.length);
             this.gridConfig = this.listGridConfig();
@@ -181,7 +180,7 @@ class PoLineController extends PurchasingDetailController{
         }
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchasePOLineGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchasePOLineGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
     }
 

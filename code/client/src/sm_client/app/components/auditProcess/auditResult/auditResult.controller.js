@@ -15,7 +15,6 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         var self = this;
-        this.qyeryButton = (this.userData.restrictSupplier == null? true:false);
         if (this.vari) {
             this.activate(self);
         } else {
@@ -222,7 +221,7 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['paging'] = { pageSize: 8 }
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
-        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
 
     }
 

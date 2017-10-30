@@ -14,12 +14,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig = null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
-        this.internalUser = (this.userData.restrictSupplier == null? true:false);
-        if(this.internalUser){
-            this.qyeryButton = true;
-        }else{
-            this.qyeryButton = false;
-        }
+        this.qyeryButton = (this.userData.restrictSupplier == null? true:false);
         var self = this;
         this.parent = AuditProcessController;
         if (this.vari) {
