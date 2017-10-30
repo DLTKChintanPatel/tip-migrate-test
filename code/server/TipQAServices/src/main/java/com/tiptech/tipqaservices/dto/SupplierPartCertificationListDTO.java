@@ -12,7 +12,12 @@ import java.util.List;
 
 public class SupplierPartCertificationListDTO extends BaseSupplierRequestDTO{
     
-   private List<SupplierPartCertificationDTO> partCertifications;
+    private List<SupplierPartCertificationDTO> partCertifications;
+    private String useInSkipLot;
+    private String skipLotUseSupplier; 
+    private Long skipFrequency;
+    private Long qualLotsReq;
+    private Long overrideDays;
 
     public List<SupplierPartCertificationDTO> getPartCertifications() {
         return partCertifications;
@@ -20,6 +25,46 @@ public class SupplierPartCertificationListDTO extends BaseSupplierRequestDTO{
 
     public void setPartCertifications(List<SupplierPartCertificationDTO> partCertifications) {
         this.partCertifications = partCertifications;
+    }
+
+    public String getUseInSkipLot() {
+        return useInSkipLot;
+    }
+
+    public void setUseInSkipLot(String useInSkipLot) {
+        this.useInSkipLot = useInSkipLot;
+    }
+
+    public String getSkipLotUseSupplier() {
+        return skipLotUseSupplier;
+    }
+
+    public void setSkipLotUseSupplier(String skipLotUseSupplier) {
+        this.skipLotUseSupplier = skipLotUseSupplier;
+    }
+
+    public Long getSkipFrequency() {
+        return skipFrequency;
+    }
+
+    public void setSkipFrequency(Long skipFrequency) {
+        this.skipFrequency = skipFrequency;
+    }
+
+    public Long getQualLotsReq() {
+        return qualLotsReq;
+    }
+
+    public void setQualLotsReq(Long qualLotsReq) {
+        this.qualLotsReq = qualLotsReq;
+    }
+
+    public Long getOverrideDays() {
+        return overrideDays;
+    }
+
+    public void setOverrideDays(Long overrideDays) {
+        this.overrideDays = overrideDays;
     }
    
 }

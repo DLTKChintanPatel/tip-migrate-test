@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -28,6 +30,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -565,7 +568,7 @@ public class ItemDAO extends BaseDAO {
     public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, long releaseNum, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER ");
+        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER, GI.TRACE_BY_HEAT_CODE, GI.TRACE_BY_DATE_CODE, GI.TRACE_BY_LOT_CODE, GI.TRACE_BY_SERIAL_NUMBER ");
         sql.append("FROM RI_PO_LINE_ITEM RI, G_ITEM_MASTER GI ");
         sql.append("WHERE RI.PART_NUMBER = GI.PART_NUMBER ");
         sql.append("AND RI.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
@@ -596,6 +599,10 @@ public class ItemDAO extends BaseDAO {
             response.setPartRevision((String)queryResult[7]);
             response.setMslLevel((String)queryResult[8]);
             response.setPartBuyer((queryResult[9] != null)? (String)queryResult[9]: null);
+            response.setTraceByHeatCode((String)queryResult[10]);
+            response.setTraceByDateCode((String)queryResult[11]);
+            response.setTraceByLotCode((String)queryResult[12]);
+            response.setTraceBySerialNumber((String)queryResult[13]);
         }
         return response;
       }
@@ -684,4 +691,40 @@ public class ItemDAO extends BaseDAO {
         return gItemMasters;
     }
     
+    public List<RiMaster> getRiMaster(String partNumber, String supplier, String businessUnit, String SiteCode, boolean manageSupplierBySiteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiMaster.class);
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(manageSupplierBySiteCode){
+            cr.add(Restrictions.eq("siteCode", SiteCode));
+        }
+        List<RiMaster> response = cr.list();
+        return response;
+    }
+    
+    public void updateRiMaster(RiMaster riMaster) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            RiSkipLotHist riSkipLotHist = new RiSkipLotHist();
+            BeanUtils.copyProperties(riMaster, riSkipLotHist);
+            riSkipLotHist.setWhoModified(riMaster.getSkipWhoMod());
+            riSkipLotHist.setDateModified(riMaster.getSkipDateMod());
+            riSkipLotHist.setRevision(riMaster.getSkipRev());
+            session.saveOrUpdate(riMaster);
+            session.save(riSkipLotHist);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
 }

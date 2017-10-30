@@ -568,10 +568,10 @@ public class SupplierMasterDAO {
         Long VERSION = isDefault ? 1L : 0L;
         
         
-        
+        Session session = sessionFactory.getCurrentSession();
         // If this record is default query, update the version for all the other queries to 0
         if (isDefault) {
-            Session session = sessionFactory.getCurrentSession();
+//            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GUserSettings.class);
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("module", MODULE));
@@ -598,12 +598,12 @@ public class SupplierMasterDAO {
                 query.setParameter("genericName", GENERIC_NAME);
                 query.setParameter("specificName", SPECIFIC_NAME);
                 query.executeUpdate();
-                session.close();
+//                session.close();
             } else {
-                session.close();
+//                session.close();
             }
         }
-        Session session = sessionFactory.getCurrentSession();
+//        Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
