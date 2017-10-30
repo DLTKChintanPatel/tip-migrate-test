@@ -680,7 +680,7 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["ncBuyer"].isVisible = ncType.buyerValidate === 'D'? false : true;
             this.lookUpUIElementById["ncSupplier"].isReadOnly = ncType.lockSupplierFld === 'T'? true : false;
             // this.lookUpUIElementById["ncSupplier"].isVisible = ncType.buyerValidate === 'D'? false : true;
-            this.lookUpUIElementById["customerNumber"].isReadOnly = ncType.lockCustomerNumber == 'T'? true : false;
+            // this.lookUpUIElementById["customerNumber"].isReadOnly = ncType.lockCustomerNumber == 'T'? true : false;
             this.lookUpUIElementById["customerNumber"].isVisible = ncType.customerNumberValidate == 'D'? false : true;
             this.lookUpUIElementById["ncReferenceDoc"].isVisible = ncType.refDocValidate == 'D'? false : true;
             this.lookUpUIElementById["ncDrawNum"].isVisible = ncType.drawingNumValidate == 'D'? false : true;
