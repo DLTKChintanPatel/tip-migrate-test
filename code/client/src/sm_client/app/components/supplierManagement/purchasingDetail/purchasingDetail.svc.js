@@ -288,6 +288,16 @@ class PurchasingDetailService {
         let columns = [
             {
                 alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+            },
+            {
+                alignment: 'center',
                 dataField: 'receiverNumber',
                 caption: lang.RECEIVE_NUMBER,
             },
@@ -347,6 +357,16 @@ class PurchasingDetailService {
 
     getGridViewGridColumns(lang) {
         let columns = [
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE,
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -409,18 +429,8 @@ class PurchasingDetailService {
             },
             {
                 alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER,
-            },
-            {
-                alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME,
-            },
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE,
             },
             {
                 alignment: 'center',

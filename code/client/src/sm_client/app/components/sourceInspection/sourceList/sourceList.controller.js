@@ -31,6 +31,7 @@ class SourceListController extends SourceInspectionController {
         this.poLineNumber = null;
         this.siPoPartNumber = null;
         this.supplier =  null;
+        this.siteCode = null;
         this.siPoPartRevision = null;
         this.inspQty = null;
         this.internalContact = null;
@@ -139,8 +140,10 @@ class SourceListController extends SourceInspectionController {
     }
 
     createSI(){
-
-        this.siConfigData = this.sourceListService.getSiConfigData()
+        let params = {
+            supplier: this.supplier
+        }
+        this.siConfigData = this.sourceListService.getSiConfigData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
@@ -189,7 +192,8 @@ class SourceListController extends SourceInspectionController {
             this.siConfigData = this.domain.getSiConfig();
             this.poLineReq = this.siConfigData.reqPoLineNumSi;
             let requestData = {
-            supplier: this.supplier,    
+            supplier: this.supplier,
+            siteCode: this.siteCode,    
             poNumber: angular.uppercase(this.poNumber),
             poLineNumber: this.poLineNumber,
             reqPoLineNumSi: this.poLineReq
@@ -267,6 +271,7 @@ class SourceListController extends SourceInspectionController {
         } else{
          let params = {
             supplier: this.supplier,
+            siteCode: this.siteCode,
             poNumber: angular.uppercase(this.poNumber),
             lineNumber: this.poLineNumber,
             partNumber: this.siPoPartNumber,
