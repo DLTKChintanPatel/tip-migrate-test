@@ -58,6 +58,7 @@ public class CaCreateOrUpdateRequestDTO {
     private String caPartCriticality;
     private String caType;
     private String caSupplier;
+    private String siteCode;
     private String caRev;
     private String caWhoResp;
     
@@ -563,4 +564,12 @@ public class CaCreateOrUpdateRequestDTO {
         this.attachGrpFlw = attachGrpFlw;
     }
 
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+  
 }

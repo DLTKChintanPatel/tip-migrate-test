@@ -165,7 +165,6 @@ public class CorrectiveActionDAO extends BaseDAO {
          List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
          if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
              StringBuilder sql = new StringBuilder(512);
-
              sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, CORRECT.CA_SUPPLIER \n"
                      + " FROM  CORRECT CORRECT \n"
                      + " WHERE (CORRECT.CA_TYPE IN (:caTypes))\n"
@@ -176,12 +175,14 @@ public class CorrectiveActionDAO extends BaseDAO {
 
              Session session = sessionFactory.getCurrentSession();
              SQLQuery query = session.createSQLQuery(sql.toString());
+        	 query.setParameter("caSupplier", supplier);
              query.setParameterList("caSupplier", suppliers);
              query.setParameterList("caTypes", caTypes);
              query.setParameter("businessUnit", businessUnit);
              //query.setParameterList("caTypes", caTypes);// need to update 
 
              List<Object[]> queryResponse = query.list();
+        	 List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
 
              for (Object item[] : queryResponse) {
                  CAListResultDTO ca = new CAListResultDTO();
