@@ -33,7 +33,6 @@ class SmPartStatusController extends SupplierMasterController {
         this.smDomainData = {};
         this.smDomainData.smLine = {};
         this.gridCanEdit = true;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
 
         this.checkPrerequisites();
 
@@ -196,7 +195,7 @@ class SmPartStatusController extends SupplierMasterController {
             )
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;
     }
 

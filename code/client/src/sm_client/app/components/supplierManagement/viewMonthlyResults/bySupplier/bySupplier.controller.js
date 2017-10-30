@@ -24,7 +24,6 @@ class BySupplierController extends ViewMonthlyResultsController{
             });
         }
         this.gridcanedit = false;   
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
 
         this.displayMonth = '';
         this.displayYear = '';
@@ -52,7 +51,7 @@ class BySupplierController extends ViewMonthlyResultsController{
             } 
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.viewMonthBySupGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.viewMonthBySupGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.viewMonthBySupGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
     }
 

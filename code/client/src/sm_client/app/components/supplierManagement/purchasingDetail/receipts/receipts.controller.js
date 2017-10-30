@@ -26,8 +26,6 @@ class ReceiptsController extends PurchasingDetailController{
             });
         }
         this.gridcanedit = false;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
-
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });                             
@@ -43,7 +41,7 @@ class ReceiptsController extends PurchasingDetailController{
         }
         
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseReceiptsGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseReceiptsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseReceiptsGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
     }
 

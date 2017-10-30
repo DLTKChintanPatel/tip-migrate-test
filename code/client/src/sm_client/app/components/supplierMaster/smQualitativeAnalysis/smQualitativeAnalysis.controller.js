@@ -14,7 +14,6 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.smQAService = smQAService;
         this.smQAContainer = 'smQAContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -138,7 +137,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0]);    
 
         return gridConfig;
         

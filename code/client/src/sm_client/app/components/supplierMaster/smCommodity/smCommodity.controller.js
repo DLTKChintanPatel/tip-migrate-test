@@ -22,7 +22,6 @@ class SmCommodityController extends SupplierMasterController {
         this.smDomainData.smLine =  {};
         this.gridCanEdit = true;
         this.isSmCommodityViewOnly = false;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
     
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -169,7 +168,7 @@ activate() {
             )
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smCommodityGridContainer, this.smCommodityGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;   
     }
 

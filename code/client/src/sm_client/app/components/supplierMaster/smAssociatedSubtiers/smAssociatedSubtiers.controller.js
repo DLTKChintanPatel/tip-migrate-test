@@ -21,7 +21,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
         this.gridCanEdit = false;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
     
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -113,7 +112,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             }       
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.gridConfigList, this.vari[0]);
         
        return gridConfig;   
     }

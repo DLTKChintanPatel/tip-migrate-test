@@ -8,10 +8,11 @@ import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $uibModal) {
+    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $uibModal, restService) {
         super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $uibModal);
         
         this.location =  $location;
+        this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
@@ -25,7 +26,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smRecord = {};
         var thisScope = $scope;
         this.$uibModal = $uibModal;
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
             
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -143,7 +143,7 @@ getListGridConfig(){
             )
     }
     gridConfig['stateStoring'] = initGridStateStoring(this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName);
-    gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);    
+    gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0]);    
     return gridConfig;   
 }
 
@@ -363,9 +363,8 @@ this.vendorRel = this.dataService.addGDmVendorRel(associatedDocumentsRequestDTO)
 
       downloadFile(data) {
         //let service = this.getService();
-        
-        var url = "http://localhost:8080/TipQAWeb/" + "downloadDMDocument";
-                    
+        this.API_BASE_URL = this.restService.getUrl();            
+        var url = this.API_BASE_URL + 'downloadDMDocument';
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
