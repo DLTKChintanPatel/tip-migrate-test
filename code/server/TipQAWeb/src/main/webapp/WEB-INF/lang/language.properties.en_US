@@ -1283,7 +1283,7 @@ SAVE_QUERY_MODAL_TITLE = Save Query
 SAVE_QUERY_MODAL_DESC = Name this query and save it for quick access from the top dropdown
 DELETE_QUERY_MODAL_TITLE = Delete Query
 DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
-
+MARK_AS_DEFAULT = Mark as default
 
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution

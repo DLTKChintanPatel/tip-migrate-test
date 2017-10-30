@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
@@ -40,6 +41,15 @@ public class UserLoginResponseDTO extends BaseDTO {
     private long loginSessionID;
     private String deptResp;
     private List<GridConfigAccessDTO> secGrpToGridConfig;
+    private List<SQMDashboardQueryDTO> SQMDashboardQueries;
+
+    public List<SQMDashboardQueryDTO> getSQMDashboardQueries() {
+        return SQMDashboardQueries;
+    }
+
+    public void setsQMDashboardQueries(List<SQMDashboardQueryDTO> SQMDashboardQueries) {
+        this.SQMDashboardQueries = SQMDashboardQueries;
+    }
     
     public UserLoginResponseDTO() {
         setIsAuthenticated(false);
