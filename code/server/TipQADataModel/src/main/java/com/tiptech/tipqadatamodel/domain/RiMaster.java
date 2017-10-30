@@ -28,28 +28,9 @@ public class RiMaster  implements java.io.Serializable {
      private String useAsFirstRcpt;
      private Date firstDate;
      private String forceFOnNextR;
-     private String useAsAutoSamp;
-     private String currLevel;
-     private String prevLevel;
-     private String changeDirection;
-     private String changeId;
      private Date changeDate;
-     private String changeSource;
-     private String changeReason;
-     private Long currAutoLvlRev;
      private String RStatus;
      private String businessUnit;
-     private String useAsZ14Samp;
-     private String z14CurrLevel;
-     private String z14PrevLevel;
-     private String z14ChngDirect;
-     private String z14ChngId;
-     private Date z14ChngDate;
-     private String z14ChngSource;
-     private String z14ChngReason;
-     private Long z14CurrLvlRev;
-     private String z14Discontinue;
-     private Date z14ChngEvent;
      private String skipWhoMod;
      private Date skipDateMod;
      private Long skipRev;
@@ -62,78 +43,7 @@ public class RiMaster  implements java.io.Serializable {
      private String siteCode;
 
     public RiMaster() {
-    }
-
-	
-    public RiMaster(long riMasterPk, String partNumber, String partRevision, String supplier, String manufacturer, String useAsSkipLot, String useAsFirstRcpt, String forceFOnNextR, String useAsAutoSamp, String RStatus, String businessUnit, String useAsZ14Samp, String z14Discontinue, String allowSkipLotTmpl, String partFamily, String siteCode) {
-        this.riMasterPk = riMasterPk;
-        this.partNumber = partNumber;
-        this.partRevision = partRevision;
-        this.supplier = supplier;
-        this.manufacturer = manufacturer;
-        this.useAsSkipLot = useAsSkipLot;
-        this.useAsFirstRcpt = useAsFirstRcpt;
-        this.forceFOnNextR = forceFOnNextR;
-        this.useAsAutoSamp = useAsAutoSamp;
-        this.RStatus = RStatus;
-        this.businessUnit = businessUnit;
-        this.useAsZ14Samp = useAsZ14Samp;
-        this.z14Discontinue = z14Discontinue;
-        this.allowSkipLotTmpl = allowSkipLotTmpl;
-        this.partFamily = partFamily;
-        this.siteCode = siteCode;
-    }
-    public RiMaster(long riMasterPk, String partNumber, String partRevision, String supplier, String manufacturer, String useAsSkipLot, Long lotsSkipped, Long skipFrequency, Date lastSkipDate, Long lastSkipSn, Date lastInspection, Long overrideDays, Long qualLotsReq, Long qualLotsCompl, Long qualDays, String useAsFirstRcpt, Date firstDate, String forceFOnNextR, String useAsAutoSamp, String currLevel, String prevLevel, String changeDirection, String changeId, Date changeDate, String changeSource, String changeReason, Long currAutoLvlRev, String RStatus, String businessUnit, String useAsZ14Samp, String z14CurrLevel, String z14PrevLevel, String z14ChngDirect, String z14ChngId, Date z14ChngDate, String z14ChngSource, String z14ChngReason, Long z14CurrLvlRev, String z14Discontinue, Date z14ChngEvent, String skipWhoMod, Date skipDateMod, Long skipRev, String frstRcptWhoMod, Date frstRcptDateMod, Long frstRcptRev, String allowSkipLotTmpl, String skipChngReason, String partFamily, String siteCode) {
-       this.riMasterPk = riMasterPk;
-       this.partNumber = partNumber;
-       this.partRevision = partRevision;
-       this.supplier = supplier;
-       this.manufacturer = manufacturer;
-       this.useAsSkipLot = useAsSkipLot;
-       this.lotsSkipped = lotsSkipped;
-       this.skipFrequency = skipFrequency;
-       this.lastSkipDate = lastSkipDate;
-       this.lastSkipSn = lastSkipSn;
-       this.lastInspection = lastInspection;
-       this.overrideDays = overrideDays;
-       this.qualLotsReq = qualLotsReq;
-       this.qualLotsCompl = qualLotsCompl;
-       this.qualDays = qualDays;
-       this.useAsFirstRcpt = useAsFirstRcpt;
-       this.firstDate = firstDate;
-       this.forceFOnNextR = forceFOnNextR;
-       this.useAsAutoSamp = useAsAutoSamp;
-       this.currLevel = currLevel;
-       this.prevLevel = prevLevel;
-       this.changeDirection = changeDirection;
-       this.changeId = changeId;
-       this.changeDate = changeDate;
-       this.changeSource = changeSource;
-       this.changeReason = changeReason;
-       this.currAutoLvlRev = currAutoLvlRev;
-       this.RStatus = RStatus;
-       this.businessUnit = businessUnit;
-       this.useAsZ14Samp = useAsZ14Samp;
-       this.z14CurrLevel = z14CurrLevel;
-       this.z14PrevLevel = z14PrevLevel;
-       this.z14ChngDirect = z14ChngDirect;
-       this.z14ChngId = z14ChngId;
-       this.z14ChngDate = z14ChngDate;
-       this.z14ChngSource = z14ChngSource;
-       this.z14ChngReason = z14ChngReason;
-       this.z14CurrLvlRev = z14CurrLvlRev;
-       this.z14Discontinue = z14Discontinue;
-       this.z14ChngEvent = z14ChngEvent;
-       this.skipWhoMod = skipWhoMod;
-       this.skipDateMod = skipDateMod;
-       this.skipRev = skipRev;
-       this.frstRcptWhoMod = frstRcptWhoMod;
-       this.frstRcptDateMod = frstRcptDateMod;
-       this.frstRcptRev = frstRcptRev;
-       this.allowSkipLotTmpl = allowSkipLotTmpl;
-       this.skipChngReason = skipChngReason;
-       this.partFamily = partFamily;
-       this.siteCode = siteCode;
+        super();
     }
    
     public long getRiMasterPk() {
@@ -262,41 +172,7 @@ public class RiMaster  implements java.io.Serializable {
     public void setForceFOnNextR(String forceFOnNextR) {
         this.forceFOnNextR = forceFOnNextR;
     }
-    public String getUseAsAutoSamp() {
-        return this.useAsAutoSamp;
-    }
-    
-    public void setUseAsAutoSamp(String useAsAutoSamp) {
-        this.useAsAutoSamp = useAsAutoSamp;
-    }
-    public String getCurrLevel() {
-        return this.currLevel;
-    }
-    
-    public void setCurrLevel(String currLevel) {
-        this.currLevel = currLevel;
-    }
-    public String getPrevLevel() {
-        return this.prevLevel;
-    }
-    
-    public void setPrevLevel(String prevLevel) {
-        this.prevLevel = prevLevel;
-    }
-    public String getChangeDirection() {
-        return this.changeDirection;
-    }
-    
-    public void setChangeDirection(String changeDirection) {
-        this.changeDirection = changeDirection;
-    }
-    public String getChangeId() {
-        return this.changeId;
-    }
-    
-    public void setChangeId(String changeId) {
-        this.changeId = changeId;
-    }
+
     public Date getChangeDate() {
         return this.changeDate;
     }
@@ -304,27 +180,8 @@ public class RiMaster  implements java.io.Serializable {
     public void setChangeDate(Date changeDate) {
         this.changeDate = changeDate;
     }
-    public String getChangeSource() {
-        return this.changeSource;
-    }
     
-    public void setChangeSource(String changeSource) {
-        this.changeSource = changeSource;
-    }
-    public String getChangeReason() {
-        return this.changeReason;
-    }
     
-    public void setChangeReason(String changeReason) {
-        this.changeReason = changeReason;
-    }
-    public Long getCurrAutoLvlRev() {
-        return this.currAutoLvlRev;
-    }
-    
-    public void setCurrAutoLvlRev(Long currAutoLvlRev) {
-        this.currAutoLvlRev = currAutoLvlRev;
-    }
     public String getRStatus() {
         return this.RStatus;
     }
@@ -339,83 +196,7 @@ public class RiMaster  implements java.io.Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    public String getUseAsZ14Samp() {
-        return this.useAsZ14Samp;
-    }
-    
-    public void setUseAsZ14Samp(String useAsZ14Samp) {
-        this.useAsZ14Samp = useAsZ14Samp;
-    }
-    public String getZ14CurrLevel() {
-        return this.z14CurrLevel;
-    }
-    
-    public void setZ14CurrLevel(String z14CurrLevel) {
-        this.z14CurrLevel = z14CurrLevel;
-    }
-    public String getZ14PrevLevel() {
-        return this.z14PrevLevel;
-    }
-    
-    public void setZ14PrevLevel(String z14PrevLevel) {
-        this.z14PrevLevel = z14PrevLevel;
-    }
-    public String getZ14ChngDirect() {
-        return this.z14ChngDirect;
-    }
-    
-    public void setZ14ChngDirect(String z14ChngDirect) {
-        this.z14ChngDirect = z14ChngDirect;
-    }
-    public String getZ14ChngId() {
-        return this.z14ChngId;
-    }
-    
-    public void setZ14ChngId(String z14ChngId) {
-        this.z14ChngId = z14ChngId;
-    }
-    public Date getZ14ChngDate() {
-        return this.z14ChngDate;
-    }
-    
-    public void setZ14ChngDate(Date z14ChngDate) {
-        this.z14ChngDate = z14ChngDate;
-    }
-    public String getZ14ChngSource() {
-        return this.z14ChngSource;
-    }
-    
-    public void setZ14ChngSource(String z14ChngSource) {
-        this.z14ChngSource = z14ChngSource;
-    }
-    public String getZ14ChngReason() {
-        return this.z14ChngReason;
-    }
-    
-    public void setZ14ChngReason(String z14ChngReason) {
-        this.z14ChngReason = z14ChngReason;
-    }
-    public Long getZ14CurrLvlRev() {
-        return this.z14CurrLvlRev;
-    }
-    
-    public void setZ14CurrLvlRev(Long z14CurrLvlRev) {
-        this.z14CurrLvlRev = z14CurrLvlRev;
-    }
-    public String getZ14Discontinue() {
-        return this.z14Discontinue;
-    }
-    
-    public void setZ14Discontinue(String z14Discontinue) {
-        this.z14Discontinue = z14Discontinue;
-    }
-    public Date getZ14ChngEvent() {
-        return this.z14ChngEvent;
-    }
-    
-    public void setZ14ChngEvent(Date z14ChngEvent) {
-        this.z14ChngEvent = z14ChngEvent;
-    }
+
     public String getSkipWhoMod() {
         return this.skipWhoMod;
     }

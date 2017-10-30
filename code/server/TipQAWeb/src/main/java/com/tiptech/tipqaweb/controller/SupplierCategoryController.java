@@ -62,20 +62,6 @@ public class SupplierCategoryController {
         }
         return response;
     }
-
-    @RequestMapping(value = "/configuration/suppliercategory/byName", method = RequestMethod.PUT)
-    public SrCategoryResponseDTO getSupplierCategory(@RequestBody SrCategoryRequestDTO request){
-        SrCategoryResponseDTO response;
-        try {
-            response = supplierCategoryService.getCategoryByName(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new SrCategoryResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
     
     @RequestMapping(value = "/configuration/suppliercategory/getduplicatecategory", method = RequestMethod.PUT)
     public DuplicateSrCategoryResponseDTO checkForDuplicateSrCategory(@RequestBody SrCategoryRequestDTO request){

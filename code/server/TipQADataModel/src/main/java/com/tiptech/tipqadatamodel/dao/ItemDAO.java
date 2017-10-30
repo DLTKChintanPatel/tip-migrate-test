@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -28,6 +30,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -684,4 +687,40 @@ public class ItemDAO extends BaseDAO {
         return gItemMasters;
     }
     
+    public List<RiMaster> getRiMaster(String partNumber, String supplier, String businessUnit, String SiteCode, boolean manageSupplierBySiteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiMaster.class);
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(manageSupplierBySiteCode){
+            cr.add(Restrictions.eq("siteCode", SiteCode));
+        }
+        List<RiMaster> response = cr.list();
+        return response;
+    }
+    
+    public void updateRiMaster(RiMaster riMaster) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            RiSkipLotHist riSkipLotHist = new RiSkipLotHist();
+            BeanUtils.copyProperties(riMaster, riSkipLotHist);
+            riSkipLotHist.setWhoModified(riMaster.getSkipWhoMod());
+            riSkipLotHist.setDateModified(riMaster.getSkipDateMod());
+            riSkipLotHist.setRevision(riMaster.getSkipRev());
+            session.saveOrUpdate(riMaster);
+            session.save(riSkipLotHist);
+            tx.commit();
+            session.close();
+        } catch (IllegalArgumentException e) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        }
+    }
 }

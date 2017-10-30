@@ -1203,6 +1203,7 @@ PART_NOT_FOUND_IN_DATABASE = Entered part number does not exist in database.
 MFG_PART_NOT_FOUND_IN_DATABASE = Entered Part Number and Mfg Part Number combination is not valid.
 CLEAR_EXISTING_CERT_CODE = Clear Existing Cert Rev Code
 INSERT_MULTIPLE = Insert Multiple
+DUPLICATE_PART_CERTIFICATION = Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination. 
 
 #smPartStatus.html
 PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
