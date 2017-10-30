@@ -132,6 +132,9 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return;
             }
+            if(this.ncRecord.ncPo){
+                this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+            }
             this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
             this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
             this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
@@ -815,6 +818,7 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncPo",
+                cssClass: 'uppercase',
                 ngChangeEventName: "dataModified",
             },   
             {
@@ -1052,6 +1056,8 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.supplierList.push(this.userData.suppliers[i]);
             }
         }
+
+        this.updateSiteCode();
     }
 
     /** Convert string date into javascript object */
@@ -1082,7 +1088,7 @@ class NcIdentificationController extends NonconformanceController {
             let params = {
                 supplierNum: this.userData.restrictSupplier,
                 businessUnit: this.userData.businessUnit,
-                poNumber: this.ncRecord.ncPo,
+                poNumber: (this.ncRecord.ncPo).toUpperCase(),
                 poLine: this.ncRecord.ncLn,
                 releaseNum: this.ncRecord.releaseNum
             }
@@ -1353,9 +1359,9 @@ class NcIdentificationController extends NonconformanceController {
 
     updateSiteCode(){
         this.ncRecord.siteCodeList = [];
-        this.ncSupplier =  this.lookUpUIElementById["ncSupplier"].dataSource.ncSupplier;
-        for (var i in this.userData.supplierSiteCodeMap[this.ncSupplier]) {
-            this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[this.ncSupplier][i]);
+        let ncSupplier =  this.ncRecord.ncSupplier;
+        for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
+            this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
           }
 
     }
