@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class SmListController extends SupplierMasterController {
     constructor(smPartCertificationService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -708,6 +708,24 @@ class SmListController extends SupplierMasterController {
         if(!isAlreadyExist){
             this.smPartCertificationGridData.push(newRow);            
         }
+    }
+
+    clickDelete(){
+        $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
+        let rowKeys = this.gridInstance.getSelectedRowKeys();
+
+        let self = this;
+        angular.forEach(rowKeys, (row, key) => {
+            $log.info('clickDelete row', row);
+            let rIndex = gridGetRowIndexByKey(self.smPartCertificationGridContainer, row);
+            gridDeleteRow(self.smPartCertificationGridContainer, rIndex);
+        });
+
+       // this.savePartCertification(true);
+    }
+
+    clickCancel(){
+        // Don't know what this is canceling.
     }
 
     clickPrevious() {
