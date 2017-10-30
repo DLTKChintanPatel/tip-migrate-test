@@ -73,6 +73,22 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
     var toolbar = [
         {
             location: "after",
+            widget: "dxSelectBox",
+            options: {
+                width: 200,
+                items: configList,
+                displayExpr: "text",
+                valueExpr: "value",
+                // value: "config1",
+                onInitialized: function (e) {
+                    pageScope.onInitializedGridConfigList(gridContainer, genericConfigName, configList, e.component);
+                },
+                onValueChanged: function (e) {
+                    pageScope.onValueChangedGridConfig(gridContainer, dataGrid, e.value);
+                }
+            }
+        }, {
+            location: "after",
             widget: "dxButton",
             options: {
                 hint: lang.SAVE_GRID_CONFIG,
@@ -91,22 +107,6 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
                     pageScope.onGridConfigDeleteClick(gridContainer);
                 }
             }
-        }, {
-            location: "after",
-            widget: "dxSelectBox",
-            options: {
-                width: 200,
-                items: configList,
-                displayExpr: "text",
-                valueExpr: "value",
-                // value: "config1",
-                onInitialized: function (e) {
-                    pageScope.onInitializedGridConfigList(gridContainer, genericConfigName, configList, e.component);
-                },
-                onValueChanged: function (e) {
-                    pageScope.onValueChangedGridConfig(gridContainer, dataGrid, e.value);
-                }
-            }
         }
     ]
     if (qyeryButton) {
@@ -115,8 +115,8 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
                 location: "after",
                 widget: "dxButton",
                 options: {
-                    hint: lang.QUERY_GRID_CONFIG,
-                    icon: "preferences",
+                    hint: lang.QUERY_SUPPLIER_MASTER,
+                    icon: "search",
                     onClick: function (e) {
                         pageScope.$state.go('app.suppliermaster.supplierquery');
                     }

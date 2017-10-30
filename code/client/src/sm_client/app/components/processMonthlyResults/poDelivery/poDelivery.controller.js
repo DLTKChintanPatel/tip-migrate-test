@@ -39,7 +39,6 @@ class PODeliveryController extends ProcessMonthlyResultsController {
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         this.activate(self);
-        this.qyeryButton =(this.userData.restrictSupplier == null? true:false);
         
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;
@@ -65,7 +64,7 @@ class PODeliveryController extends ProcessMonthlyResultsController {
             $log.info('onContentReady', e);         
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.poDeliveryGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.poDeliveryGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.poDeliveryGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
     }
     listGridConfigEarlyLate(){
