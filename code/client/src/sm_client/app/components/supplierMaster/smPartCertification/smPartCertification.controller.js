@@ -709,6 +709,38 @@ class SmListController extends SupplierMasterController {
             this.smPartCertificationGridData.push(newRow);            
         }
     }
+
+    clickPrevious() {
+        $log.info('clickPrevious');
+        if (this.selectedRowIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.selectedRowIndex - 1);
+    }
+
+    clickNext() {
+        $log.info('clickNext');
+        if (this.selectedRowIndex < 0 || this.selectedRowIndex >= (this.smPartCertificationGridData.length - 1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.selectedRowIndex + 1);
+    }
+
+    clickFirst() {
+        $log.info('clickFirst');
+        if (this.selectedRowIndex <= 0) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(0);
+    }
+
+    clickLast() {
+        $log.info('clickLast');
+        if (this.selectedRowIndex < 0 || this.selectedRowIndex == (this.smPartCertificationGridData.length - 1)) {
+            return;
+        }
+        this.gridInstance.selectRowsByIndexes(this.smPartCertificationGridData.length - 1);
+    }
 }
 
 export default SmListController;
