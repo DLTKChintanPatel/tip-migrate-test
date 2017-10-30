@@ -14,6 +14,7 @@ import java.util.List;
 public class SrPnCertListDTO extends BaseDTO{
     
     private List<SupplierPartCertificationDTO> pnCertifications;
+    private boolean refreshGrid;
 
     public List<SupplierPartCertificationDTO> getPnCertifications() {
         return pnCertifications;
@@ -21,6 +22,14 @@ public class SrPnCertListDTO extends BaseDTO{
 
     public void setPnCertifications(List<SupplierPartCertificationDTO> pnCertifications) {
         this.pnCertifications = pnCertifications;
+    }
+
+    public boolean isRefreshGrid() {
+        return refreshGrid;
+    }
+
+    public void setRefreshGrid(boolean refreshGrid) {
+        this.refreshGrid = refreshGrid;
     }
     
 }

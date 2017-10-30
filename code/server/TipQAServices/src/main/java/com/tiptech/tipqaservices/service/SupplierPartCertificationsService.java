@@ -180,6 +180,7 @@ public class SupplierPartCertificationsService {
                         this.updateRiMaster(srPnCert, req);
                     }
                 }
+                response.setRefreshGrid(true);
             }
         }
         responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
@@ -239,11 +240,15 @@ public class SupplierPartCertificationsService {
         SrPnCertParamsResponseDTO response = new SrPnCertParamsResponseDTO();
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         GVendorSurvey gVendorSurvey = gVendorSurveyDao.getGVendorSurvey(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit(), request.isManageSupplierBySiteCode());
-        response.setUseInSkipLot(srSetup.getUseInSkipLot());
-        response.setQualLotsReq(srSetup.getQualLotsReq());
-        response.setSkipFrequency(srSetup.getSkipFrequency());
-        response.setOverrideDays(srSetup.getOverrideDays());
-        response.setSkipLotUseSupplier(gVendorSurvey.getSkipLotUseSupplier());
+        if(srSetup != null){
+            response.setUseInSkipLot(srSetup.getUseInSkipLot());
+            response.setQualLotsReq(srSetup.getQualLotsReq());
+            response.setSkipFrequency(srSetup.getSkipFrequency());
+            response.setOverrideDays(srSetup.getOverrideDays());
+        }
+        if(gVendorSurvey != null){
+            response.setSkipLotUseSupplier(gVendorSurvey.getSkipLotUseSupplier());
+        }
         return response;
     }
 }
