@@ -568,7 +568,7 @@ public class ItemDAO extends BaseDAO {
     public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, long releaseNum, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER ");
+        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER, GI.TRACE_BY_HEAT_CODE, GI.TRACE_BY_DATE_CODE, GI.TRACE_BY_LOT_CODE, GI.TRACE_BY_SERIAL_NUMBER ");
         sql.append("FROM RI_PO_LINE_ITEM RI, G_ITEM_MASTER GI ");
         sql.append("WHERE RI.PART_NUMBER = GI.PART_NUMBER ");
         sql.append("AND RI.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
@@ -599,6 +599,10 @@ public class ItemDAO extends BaseDAO {
             response.setPartRevision((String)queryResult[7]);
             response.setMslLevel((String)queryResult[8]);
             response.setPartBuyer((queryResult[9] != null)? (String)queryResult[9]: null);
+            response.setTraceByHeatCode((String)queryResult[10]);
+            response.setTraceByDateCode((String)queryResult[11]);
+            response.setTraceByLotCode((String)queryResult[12]);
+            response.setTraceBySerialNumber((String)queryResult[13]);
         }
         return response;
       }
