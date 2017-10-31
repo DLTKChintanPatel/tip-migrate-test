@@ -1057,7 +1057,7 @@ SM_REPORT_SETUP = Report Setup
 SM_PROCESS = Process
 SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
-SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
+SM_QUALITATIVE_ANALYSIS = QIC
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
