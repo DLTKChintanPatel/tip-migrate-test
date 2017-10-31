@@ -254,7 +254,7 @@ public class UserDAO extends BaseDAO {
         return gUserSettings;
     }
     
-    public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
+    /*public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
         String MODULE = "WEB";
         String SETTING_TYPE = "7";
         String GENERIC_NAME = "sqmdashboard";
@@ -271,7 +271,6 @@ public class UserDAO extends BaseDAO {
         
         GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
         
-//        Clob clob = new Clob(gUserSettings.getLData());
         Clob clob = gUserSettings.getLData();
         List results = null;
         try {
@@ -282,7 +281,6 @@ public class UserDAO extends BaseDAO {
             SQLQuery query = session.createSQLQuery(queryJSON.getSql());
             
             query.setParameter("login", "presup");
-            //query.setParameter("BU", "'ORA'");
             query.setParameter("Supplier", "9");
             results = query.list();
         } catch (Exception ex) {
@@ -291,5 +289,5 @@ public class UserDAO extends BaseDAO {
             System.out.print(ex.getStackTrace());
         }
         return results;
-    }
+    }*/
 }

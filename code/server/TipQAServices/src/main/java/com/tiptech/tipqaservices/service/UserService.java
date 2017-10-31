@@ -68,7 +68,7 @@ import org.springframework.util.StringUtils;
 public class UserService {
     private Map<String, String> businessUnitToParent;
     
-    private List<SQMDashboardQuery> allQueriesJSON;
+    // private List<SQMDashboardQuery> allQueriesJSON;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -381,7 +381,7 @@ public class UserService {
                 
         List<GUserSettings> allQueries = userDAO.getAllSQMDashboardQueries();
         List<SQMDashboardQueryDTO> response = new ArrayList<>();
-        List<SQMDashboardQuery> allQueriesJSON = new ArrayList<>();
+        // List<SQMDashboardQuery> allQueriesJSON = new ArrayList<>();
         response = allQueries.stream().map(query -> {
             SQMDashboardQueryDTO res = new SQMDashboardQueryDTO();
             try {
@@ -389,27 +389,27 @@ public class UserService {
                 String queryDetails = clob.getSubString(1, (int) clob.length());
                 res.setQueryDetails(queryDetails);
                 
-                ObjectMapper mapper = new ObjectMapper();
+                /* ObjectMapper mapper = new ObjectMapper();
                 SQMDashboardQuery queryJSON = mapper.readValue(queryDetails, SQMDashboardQuery.class);
-                allQueriesJSON.add(queryJSON);
+                allQueriesJSON.add(queryJSON);*/
                 return res;
             } catch (Exception ex) {}
             return res;
         }).collect(Collectors.toList());
-        setAllQueriesJSON(allQueriesJSON);
+        // setAllQueriesJSON(allQueriesJSON);
         
         userLoginResponseDTO.setsQMDashboardQueries(response);
                 
         return userLoginResponseDTO;
     }
     
-    public void setAllQueriesJSON(List<SQMDashboardQuery> allQueriesJSON) {
+    /*public void setAllQueriesJSON(List<SQMDashboardQuery> allQueriesJSON) {
         this.allQueriesJSON = allQueriesJSON;
-    }
+    }*/
     /**
     public List<SQMDashboardQuery> getAllQueriesJSON() {
         return this.allQueriesJSON;
-    }
+    }*/
     
     /**
      * Method that updates the passed UserInfo object reference with the values
@@ -858,28 +858,8 @@ public class UserService {
         return response;
     }
     
-    public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
+    /*public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
         return userDAO.getDataForDashboardQuery(reqDTO);
-//        List<GUserSettings> sqmDashboardPrefs = userDAO.getSQMDashboardPrefs(userType);
-//        
-//        Long versionForInternalUser = 1L;
-//        
-//        List<SQMDashboardPrefsDTO> response = new ArrayList<>();
-//        response = sqmDashboardPrefs.stream().map(pref -> {
-//            SQMDashboardPrefsDTO res = new SQMDashboardPrefsDTO();
-//            try {
-//                Clob clob = pref.getLData();
-//                res.setPrefDetails(clob.getSubString(1, (int) clob.length()));
-//                if (versionForInternalUser.equals(pref.getVersion())) {
-//                    res.setUserType("INTERNAL");
-//                } else {
-//                    res.setUserType("SUPPLIER");
-//                }
-//                return res;
-//            } catch (SQLException ex) {}
-//            return res;
-//        }).collect(Collectors.toList());
-//        return response;
-    }
+    }*/
     
 }

@@ -500,8 +500,8 @@ public class LoginController {
         return userService.updateSQMDashboardPrefs(userType, prefDetails);
     }
     
-    @RequestMapping(value = "/sqm/getDataForDashboardQuery", method = RequestMethod.PUT)
+    /*@RequestMapping(value = "/sqm/getDataForDashboardQuery", method = RequestMethod.PUT)
     public List getDataForDashboardQuery(@RequestBody SQMDashboardQueryGetDataDTO reqDTO){
         return userService.getDataForDashboardQuery(reqDTO);
-    }
+    }*/
 }
