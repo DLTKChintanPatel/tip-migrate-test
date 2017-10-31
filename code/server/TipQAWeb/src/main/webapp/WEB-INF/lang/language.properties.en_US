@@ -14,6 +14,7 @@ PUBLIC = Public
 SECURITY_GROUPS = Security Groups
 SAVE_GRID_CONFIG = Save Grid Config
 QUERY_GRID_CONFIG = Query Grid Config
+QUERY_SUPPLIER_MASTER = Supplier Master Query
 DELETE_GRID_CONFIG = Delete Grid Config
 CONFIG_OVERRIDE_WARN = Do you want to override?
 CAN_NOT_CHANGE_WARN = You can not modify this public grid configuration.
@@ -1447,3 +1448,14 @@ QUALITY_ACTIVITY = Quality Activity
 #Part Number Find Form
 FIND_PART_NUMBER = Find Part Number
 ALT_MFG_PART_NUMBER = Alternate Manufacturer Part Number
+
+#Dashboard
+ADD_CHART_TITLE = Add chart to dashboard
+ADD_CHART_DESC = Please fill in the below details and hit Add Chart button
+ADD_CHART_TYPE = Chart Type
+ADD_CHART_BTN_TEXT = Add Chart
+REMOVE_CHART_TITLE = Remove Chart
+REMOVE_CHART_DESC = Are you sure you want to remove this chart from the dashboard?
+REMOVE_CHART = Remove Chart
+INFORMATION = Information
+DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard

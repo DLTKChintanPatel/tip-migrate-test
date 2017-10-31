@@ -196,17 +196,17 @@ public class NonconformanceListDAO extends BaseDAO{
         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && ncTypes != null) {
             
             StringBuilder sql = new StringBuilder(512);
+            sql.append(" SELECT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT,")
+                    .append(" NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER")
+                    .append(" FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON (NONCONFORM.NCSN=NCLINE_D.NCSN) ")
+                    .append(" AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT)")
+                    .append(" LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) ")
+                    .append(" AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) ")
+                    .append(" WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )")
+                    .append(" and  (NONCONFORM.NC_TYPE IN (:ncTypes))")
+                    .append(" and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))")
+                    .append(" order by NONCONFORM.ncsn");
 
-            sql.append("Select SITE_CODE, NCNUMBER, NC_TYPE, NC_STATUS, NC_PN, NC_DATE_CREAT, NC_DATE_CLS, NC_SUMMARY, NC_PO, NC_LN, NCSN, NC_TYPE_REV, NC_WHO_RESP, RELEASE_NUM, NC_SUPPLIER From (SELECT DISTINCT NONCONFORM.* \n"
-                    + " FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON  (NONCONFORM.NCSN=NCLINE_D.NCSN) \n"
-                    + " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT) \n"
-                    + " LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) \n"
-                    + " AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) \n"
-                    + " WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )\n"
-                    + " and  (NONCONFORM.NC_TYPE IN (:ncTypes))\n"
-                    + " and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))\n"
-                    + " order by NONCONFORM.ncsn\n"
-                    + ") Where ROWNUM <=  9999");
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
