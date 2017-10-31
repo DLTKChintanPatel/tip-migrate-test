@@ -13,6 +13,7 @@ class SourceInspectionDomain {
         this.siConfig = {};
         this.siInitData = {};
         this.siCritData = {};
+        this.siRecord = {};
         
     }
      /* MUST BE JSON/OBJECT */
@@ -231,6 +232,14 @@ class SourceInspectionDomain {
 
     getResultData(){
         return this.siCritData;
+    }
+
+    setSIRecord(param){
+        this.siRecord = param;
+    }
+
+    getSIRecord(){
+        return this.siRecord;
     }
 
     static factory () {
