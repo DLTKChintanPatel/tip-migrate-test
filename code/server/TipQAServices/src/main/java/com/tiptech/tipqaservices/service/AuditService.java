@@ -353,16 +353,9 @@ public class AuditService {
             amRecordAndDesc.setWhoModified((String) temp[33]);
             amRecordAndDesc.setDateModified((Date) temp[34]);
             amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : null);
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : null);
-                amRecordAndDesc.setIsTextRevised((String) temp[37]);
-                amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
-            } else {
-                //MSSQL db has different column order than oracle db
-                amRecordAndDesc.setAuditPerformedBy((String) temp[36]);
-                amRecordAndDesc.setRevision((temp[37] != null) ? ((BigDecimal) temp[37]).longValueExact() : null);
-                amRecordAndDesc.setIsTextRevised((String) temp[38]);
-            }
+            amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : null);
+            amRecordAndDesc.setIsTextRevised((String) temp[37]);
+            amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
             amRecordAndDesc.setProgramCode((String) temp[39]);
             amRecordAndDesc.setCustomerNumber((String) temp[40]);
             amRecordAndDesc.setSiteCode((String) temp[41]);
