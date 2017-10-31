@@ -4,12 +4,11 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SrConfigurationHist" optimistic-lock="version" table="SR_CONFIGURATION_HIST">
     <comment>Supplier Rating Module Configuration Parameters.</comment>
-    <id name="srConfigurationHistPk" type="long">
-      <column name="SR_CONFIGURATION_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
-            <param name="sequence">SR_CONFIGURATION_HIST_SEQ</param>
-        </generator>
-    </id>
+        <composite-id>
+        <key-property name="businessUnit"/>
+        <key-property name="srCategory"/>
+        <key-property name="srCategoryRev"/>
+    </composite-id>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true"></column>
     </property>
@@ -24,9 +23,6 @@
     </property>
     <property name="dfltIntQualContactApprvlGroup" type="string">
       <column length="10" name="DFLT_INT_QUAL_CONTACT_APPRVL_GROUP"></column>
-    </property>
-    <property name="srConfigurationPk" type="java.lang.Long">
-      <column name="SR_CONFIGURATION_PK" precision="10" scale="0"/>
     </property>
   </class>
 </hibernate-mapping>
