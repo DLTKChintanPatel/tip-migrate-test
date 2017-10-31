@@ -562,6 +562,10 @@ class ncDiscrepancyController extends NonconformanceController {
     drawAsterisks() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType && this.ncRecord){
+
+            if(ncType.pnValidate == "V"){
+                this.lookUpUIElementById["dispPn"].isRequired = true;
+            }
             this.lookUpUIElementById["ncDesc"].isRequired = false;
             if(ncType.mustEnterNonconformDesc == "P"){
                 this.lookUpUIElementById["ncDesc"].isRequired = true;
@@ -866,7 +870,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.warningMessage = this.vari[0].DEFECT_LOC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
-            }   
+            }
+            if(this.lookUpUIElementById["dispPn"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].dispPn)){
+                this.lookUpUIElementById["defectLocation"].drawRedBorder = true;
+                this.warningMessage = this.vari[0].PART_NUMBER + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
             if( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn)){
                 if(!this.userClikedOkayForNcDescWarning.includes(i)){
                     this.lookUpUIElementById["ncDesc"].drawRedBorder = true;

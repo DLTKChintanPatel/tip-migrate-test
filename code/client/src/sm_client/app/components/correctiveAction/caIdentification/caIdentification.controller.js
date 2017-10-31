@@ -433,6 +433,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.caRecord.supplierList.push(this.userData.suppliers[i]);
             }
         }
+
+        this.updateSiteCode();
     }
 
     updateReleaseNum() {

@@ -1,8 +1,29 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMListParentId" class="white-bk">
-        <div class="row">    
-     	    <div class="col-sm-12">
-                <button class="btn btn-default" title="{{vm.vari[0].INSERT}}" ng-attr-title="{{vm.vari[0].INSERT}}" ng-click="vm.insertRow()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].INSERT}}</div></button>                    
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-6">
+                    <button class="btn btn-default" ng-click="vm.clickFirst()">
+                                <span class="glyphicon glyphicon-step-backward "></span>  </button>
+                    <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                                <span class="glyphicon glyphicon-backward "></span>
+                            </button>
+                    <button class="btn btn-default" ng-click="vm.clickNext()">
+                                <span class="glyphicon glyphicon-forward "></span>
+                            </button>
+                    <button class="btn btn-default" ng-click="vm.clickLast()">
+                                <span class="glyphicon glyphicon-step-forward "></span>
+                            </button>
+                    <button class="btn btn-default" ng-click="vm.vm.insertRow()">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            </button>
+                    <button class="btn btn-default" ng-click="vm.clickDelete()">
+                                <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                    <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="true"> 
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                </div>
                 <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
                     <input type="checkbox" id="multipleSelection" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection">
@@ -11,29 +32,22 @@
             </div>
         </div>
         </br>
-        <tipgrid 
-            gridcontainer="vm.smPartCertificationGridContainer" 
-            gridconfig="vm.smPartCertificationGridConfig" 
-            results="vm.smPartCertificationGridData" 
-            gridcanedit="vm.gridCanEdit"
-            stategenericname= "vm.smPartCertificationGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smPartCertificationGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
+        <tipgrid gridcontainer="vm.smPartCertificationGridContainer" gridconfig="vm.smPartCertificationGridConfig" results="vm.smPartCertificationGridData"
+            gridcanedit="vm.gridCanEdit" stategenericname="vm.smPartCertificationGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.smPartCertificationGridContainer]"
+            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
         </tipgrid>
         <div style="clear: both;"></div>
         <div class="row">
             <div class="col-sm-12">
-                    {{vm.vari[0].COMMENTS}}
+                {{vm.vari[0].COMMENTS}}
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
                 <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentText" ng-disabled="vm.isSmPartCertiViewOnly"></textarea>
-                <attachmentbar class="dropup" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmPartCertiViewOnly"></attachmentbar>                    
+                <attachmentbar class="dropup" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"
+                    ng-disabled="vm.isSmPartCertiViewOnly"></attachmentbar>
             </div>
         </div>
     </div>
@@ -77,7 +91,7 @@
                         <label for="routeCode">{{vm.vari[0].CERT_REV_CODE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="input-sm" ng-model="vm.certRevCode"/>
+                        <input type="text" class="input-sm" ng-model="vm.certRevCode" />
                     </div>
                 </div>
                 <div class="row">
@@ -85,12 +99,13 @@
                         <label for="routeCode">{{vm.vari[0].CLEAR_EXISTING_CERT_CODE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="checkbox" class="input-sm" ng-model="vm.clearExistingCertRev"/>
+                        <input type="checkbox" class="input-sm" ng-model="vm.clearExistingCertRev" />
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.isMassInsert && !vm.selectedHostOrganization" ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.isMassInsert && !vm.selectedHostOrganization"
+                    ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
                 <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
             </div>
         </div>
@@ -117,10 +132,10 @@
                         </a>
                     </li>
                 </ul>
-                <div id="findPartQuery" class="tabcontent white-bk" style="display: block;"> 
+                <div id="findPartQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR }}</button>         
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR }}</button>
                             <button type="button" class="btn btn-primary" ng-click="vm.findPartNumber()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
@@ -130,7 +145,7 @@
                             <label for="routeCode">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind" />
                         </div>
                     </div>
                     <div class="row">
@@ -138,7 +153,7 @@
                             <label for="routeCode">{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind" />
                         </div>
                     </div>
                     <div class="row">
@@ -146,7 +161,7 @@
                             <label for="routeCode">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind" />
                         </div>
                     </div>
                     <div class="row">
@@ -154,7 +169,7 @@
                             <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind" />
                         </div>
                     </div>
                     <div class="row">
@@ -162,21 +177,18 @@
                             <label for="routeCode">{{vm.vari[0].ALT_MFG_PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.altMfgPartToFind"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.altMfgPartToFind" />
                         </div>
                     </div>
                 </div>
-                <div id="findPartQueryResult" class="tabcontent white-bk"> 
+                <div id="findPartQueryResult" class="tabcontent white-bk">
                     <div class="row">
                         <div class="col-sm-12">
-                            <tipgrid 
-                                gridcontainer="vm.partListGridContainer" 
-                                gridconfig="vm.partListGridConfig" 
-                                results="vm.partListGridData">
+                            <tipgrid gridcontainer="vm.partListGridContainer" gridconfig="vm.partListGridConfig" results="vm.partListGridData">
                             </tipgrid>
                         </div>
                     </div>
-                </div>  
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.massUpdatePopup(true)" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
@@ -185,4 +197,3 @@
         </div>
     </div>
 </div>
-
