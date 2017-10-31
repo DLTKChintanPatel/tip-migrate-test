@@ -77,7 +77,7 @@ public class SupplierMasterDAO {
         
         String isoSQL = "YYYY-MM-DD HH24:MI:SS";
         StringBuilder sql = new StringBuilder(8192);
-        sql.append("SELECT G_VENDOR.V_NUMBER, \n");     //  0              
+        sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
         sql.append("G_VENDOR.V_NAME, \n");              //  1
         sql.append("G_VENDOR.V_STATUS, \n");            //  2
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -203,11 +203,12 @@ public class SupplierMasterDAO {
             sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
             sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         }
-        sql.append("WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
+        sql.append(" WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
+        sql.append(" AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n");
         sql.append("    AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
 
-        if(parentBU != null){
+        if(parentBU != null && parentBU.length() > 0){
             sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
         } else {
             sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
