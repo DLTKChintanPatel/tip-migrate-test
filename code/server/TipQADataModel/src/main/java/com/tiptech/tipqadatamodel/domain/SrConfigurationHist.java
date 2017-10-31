@@ -7,9 +7,6 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class SrConfigurationHist  implements java.io.Serializable {
 
-
-     private long srConfigurationHistPk;
-     private long srConfigurationPk;
      private String businessUnit;
      private String srCategory;
      private long srCategoryRev;
@@ -17,40 +14,10 @@ public class SrConfigurationHist  implements java.io.Serializable {
      private String dfltIntQualContactLoginId;
      
     public SrConfigurationHist() {
+        super();
     }
 
 	
-     public SrConfigurationHist(long srConfigurationHistPk, String businessUnit,  String srCategory, Long srCategoryRev) {
-       this.srConfigurationPk = srConfigurationHistPk;
-       this.businessUnit = businessUnit;
-       this.srCategory = srCategory;
-       this.srCategoryRev = srCategoryRev;
-    }
-    public SrConfigurationHist(long srConfigurationHistPk, long srConfigurationPk, String businessUnit, String srCategory, Long srCategoryRev, String dfltIntQualContactApprvlGroup, String dfltIntQualContactLoginId ){
-       this.srConfigurationHistPk = srConfigurationHistPk;
-       this.srConfigurationPk = srConfigurationPk;
-       this.businessUnit = businessUnit;
-       this.srCategory = srCategory;
-       this.srCategoryRev = srCategoryRev;
-       this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
-       this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
-       }
-   
-    public long getSrConfigurationHistPk() {
-        return this.srConfigurationHistPk;
-    }
-    
-    public void setSrConfigurationHistPk(long srConfigurationHistPk) {
-        this.srConfigurationHistPk = srConfigurationHistPk;
-    }
-    
-    public long getSrConfigurationPk() {
-        return this.srConfigurationPk;
-    }
-    
-    public void setSrConfigurationPk(long srConfigurationPk) {
-        this.srConfigurationPk = srConfigurationPk;
-    }
     public String getDfltIntQualContactApprvlGroup() {
         return this.dfltIntQualContactApprvlGroup;
     }
