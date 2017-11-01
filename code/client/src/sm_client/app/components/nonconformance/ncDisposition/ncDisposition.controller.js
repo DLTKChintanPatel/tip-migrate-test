@@ -436,7 +436,7 @@ class ncDispositionController extends NonconformanceController {
         }
 
         this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
-        if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T'){
+        if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
             this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
         }
         else{
@@ -470,13 +470,15 @@ class ncDispositionController extends NonconformanceController {
 
     openTaskPlanning() {
         $log.info('openTaskPlanning');
-        let params = {
-            currentLetter: this.ncLineItem.ncLetter,
-            fromState: this.$state.current.name,
-            recordIsViewOnly: this.isNcViewOnly,
-            lineNumber: this.ncLineItem.lineNumber
-        }
-        this.$state.go('app.nonconformance.nctaskplan', params);
+        this.saveData().then(data =>{
+            let params = {
+                currentLetter: this.ncLineItem.ncLetter,
+                fromState: this.$state.current.name,
+                recordIsViewOnly: this.isNcViewOnly,
+                lineNumber: this.ncLineItem.lineNumber
+            }
+            this.$state.go('app.nonconformance.nctaskplan', params);
+        });
     }
 
     process(){

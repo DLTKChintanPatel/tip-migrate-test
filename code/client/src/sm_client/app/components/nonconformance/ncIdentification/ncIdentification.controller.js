@@ -235,6 +235,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord = this.ncIdentificationData.ncRecord = angular.copy(this.ncRecordOrig);
         this.isNcUpdating = false
         this.updateViews();
+        this.$state.go('app.nonconformance.nclist');
     }
 
     isNullOrEmpty(field){

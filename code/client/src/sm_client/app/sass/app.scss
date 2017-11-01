@@ -2940,7 +2940,7 @@ attachmentbar .noMargin {
 .Header-drawable-wrapper .nav-tabs>li.active>a,
 .Header-drawable-wrapper .nav-tabs>li.active>a:focus,
 .Header-drawable-wrapper .nav-tabs>li.active>a:hover {
-  border-bottom: 4px solid #4B77BE;
+  border-bottom: 1px solid #4B77BE;
   border-left: none;
   border-top: none;
   border-right: none;
@@ -3111,7 +3111,12 @@ attachmentbar .noMargin {
 .fa-plus-circle:before{
   content:"\f055"
 }
-
+.fa-dollar:before,.fa-usd:before{
+  content:"\f155"
+}
+.fa-bookmark:before{
+  content:"\f02e"
+}
 rotate-45deg {
   float: right;
   position: relative;
