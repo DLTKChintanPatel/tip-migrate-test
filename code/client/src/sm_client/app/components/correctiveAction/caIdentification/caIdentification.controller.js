@@ -427,14 +427,16 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     populateCodes(){
-        this.caRecord.supplierList = [];
-        if(this.userData.suppliers){
-            for(var i=0; i < this.userData.suppliers.length; i++){
-                this.caRecord.supplierList.push(this.userData.suppliers[i]);
+        if(this.caRecord) {
+            this.caRecord.supplierList = [];
+            if(this.userData.suppliers){
+                for(var i=0; i < this.userData.suppliers.length; i++){
+                    this.caRecord.supplierList.push(this.userData.suppliers[i]);
+                }
             }
-        }
 
-        this.updateSiteCode();
+            this.updateSiteCode();
+        }
     }
 
     updateReleaseNum() {
@@ -446,12 +448,13 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     updateSiteCode(){
-        this.caRecord.siteCodeList = [];
-        let caSupplier =  this.caRecord.caSupplier;
-        for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
-            this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
-          }
-
+        if(this.caRecord) {
+            this.caRecord.siteCodeList = [];
+            let caSupplier =  this.caRecord.caSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
+                this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
+            }
+        }
     }
 
     lookUpPart() {
@@ -495,7 +498,9 @@ class CaIdentificationController extends CorrectiveActionController {
         $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
-        this.caRecordOrig = angular.copy(this.caRecord);
+        if(this.caRecord) {
+            this.caRecordOrig = angular.copy(this.caRecord);
+        }
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
 
@@ -557,6 +562,7 @@ class CaIdentificationController extends CorrectiveActionController {
     clickCancel() {
         this.caRecord = this.caIdentificationData.caResults = angular.copy(this.caRecordOrig);
         this.updateViews();
+        this.$state.go('app.correctiveaction.calist');
     }
 
     /**Set scrren in view only mode */
@@ -643,7 +649,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
         this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
         this.lookUpUIElementById["caSupplier"].isRequired = true;
-        if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
+        if(this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
             this.lookUpUIElementById["siteCode"].isRequired =  true;
         }
         
@@ -651,10 +657,12 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate(){
-        this.caRecord.dateIdentified = this.caRecord.dateIdentified? this.frmtDateToDate(this.caRecord.dateIdentified) : null;
-        this.caRecord.caDateReq = this.caRecord.caDateReq ? this.frmtDateToDate(this.caRecord.caDateReq) : null;
-        this.caRecord.dateResponseReceived = this.caRecord.dateResponseReceived ? this.frmtDateToDate(this.caRecord.dateResponseReceived) : null;
-        this.caRecord.caExtension = this.caRecord.caExtension ? this.frmtDateToDate(this.caRecord.caExtension) : null;
+        if(this.caRecord) {
+            this.caRecord.dateIdentified = this.caRecord.dateIdentified? this.frmtDateToDate(this.caRecord.dateIdentified) : null;
+            this.caRecord.caDateReq = this.caRecord.caDateReq ? this.frmtDateToDate(this.caRecord.caDateReq) : null;
+            this.caRecord.dateResponseReceived = this.caRecord.dateResponseReceived ? this.frmtDateToDate(this.caRecord.dateResponseReceived) : null;
+            this.caRecord.caExtension = this.caRecord.caExtension ? this.frmtDateToDate(this.caRecord.caExtension) : null;
+        }
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -729,7 +737,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caLn"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then PO line is not needed
             this.lookUpUIElementById["releaseNum"].isVisible = caType.poNumberValidate === 'D'? false : true; //If PO number is disabled then release number is not needed
         }
-        this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
+        if (this.lookUpUIElementById["siteCode"]) {
+            this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
+        }
     }
 
 
@@ -793,8 +803,11 @@ class CaIdentificationController extends CorrectiveActionController {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
-            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
-                super.unlockCa(this.caRecord.casn);
+            if (
+                (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) 
+                && this.caRecord && this.caRecord.casn) {
+
+                    super.unlockCa(this.caRecord.casn);
             }
             doLogout = false;
         }

@@ -537,7 +537,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             else{
                 this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = ncType.activateTaskPlanningDis
-                if(ncPwdAdmin.allowEditTaskPlanReq == 'F'){
+                if(ncPwdAdmin.allowEditTaskPlanReq == 'F' || this.isNcViewOnly == true){
                     this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
                 }
             }
