@@ -2877,6 +2877,12 @@ attachmentbar .noMargin {
 .fa-plus-circle:before {
   content: "\f055"; }
 
+.fa-dollar:before, .fa-usd:before {
+  content: "\f155"; }
+
+.fa-bookmark:before {
+  content: "\f02e"; }
+
 rotate-45deg {
   float: right;
   position: relative;
