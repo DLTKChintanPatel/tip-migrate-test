@@ -195,7 +195,7 @@ License: You must have a valid license purchased only from themeforest(the above
 					  username = $("#loginid").val().toLowerCase();
 					  password = $("#pwd").val();
 				   var request;
-				   request = $.ajax('http://localhost:8080/TipQAWeb/sm/login', {
+				   request = $.ajax('/TipQAWeb/sm/login', {
 						method: 'PUT',
 						contentType: 'application/json',
 						xhrFields: {
