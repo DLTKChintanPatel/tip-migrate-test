@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -30,14 +31,18 @@ public class SupplierRecoveryDAO {
             List<String> documentTypeList, String businessUnit, String masterBusinessUnit){
         List<SupplierRecoveryDetails> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT CASN, CANUMBER, BUSINESS_UNIT, SUPPLIER, SITE_CODE, REFERENCE_DOCUMENT, DATE_ADDED, DOCUMENT_TYPE, DESCRIPTION, ENTERED_BY, LABOR_HOURS, LABOR_RATE, LABOR_COST, OTHER_COST, MATERIAL_COST, TOTAL_COST, RECOVERY_STATUS, PROCESSED_BY, DATE_PROCESSED, ITEM_MTSN, ITEM_ATTACHMENT_GRP, RECOVERED_AMOUNT, \n" +
-                    "       (SELECT FIRSTNAME || ' ' || LASTNAME\n" +
-                    "          FROM AC_IDS\n" +
-                    "         WHERE (CA_SUPREC_POP_DETAIL.ENTERED_BY = AC_IDS.LOGINID))\n" +
-                    "           AS ENTERED_BY_FULLNAME\n" +
-                    "  FROM CA_SUPREC_POP_DETAIL\n" +
-                    " WHERE (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))\n");
-        
+        sql.append("SELECT CASN, CANUMBER, BUSINESS_UNIT, SUPPLIER, SITE_CODE, REFERENCE_DOCUMENT, DATE_ADDED, DOCUMENT_TYPE, DESCRIPTION, ENTERED_BY, LABOR_HOURS, LABOR_RATE, LABOR_COST, OTHER_COST, MATERIAL_COST, TOTAL_COST, RECOVERY_STATUS, PROCESSED_BY, DATE_PROCESSED, ITEM_MTSN, ITEM_ATTACHMENT_GRP, RECOVERED_AMOUNT, \n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("       (SELECT FIRSTNAME || ' ' || LASTNAME\n");
+        } else {
+            sql.append("       (SELECT FIRSTNAME + ' ' + LASTNAME\n");
+        }
+        sql.append("          FROM AC_IDS\n"
+                + "         WHERE (CA_SUPREC_POP_DETAIL.ENTERED_BY = AC_IDS.LOGINID))\n"
+                + "           AS ENTERED_BY_FULLNAME\n"
+                + "  FROM CA_SUPREC_POP_DETAIL\n"
+                + " WHERE (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))\n");
+
         if(supplierNumberList != null && supplierNumberList.size() > 0){
             if (supplierNumberList.size() > 1) {
                 sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER IN (:supplierNumber))\n");

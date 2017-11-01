@@ -16,31 +16,10 @@ public class SrConfiguration  implements java.io.Serializable {
      private String dfltIntQualContactLoginId;
      
     public SrConfiguration() {
+        super();
     }
 
-	
-     public SrConfiguration(long srConfigurationPk, String businessUnit,  String srCategory, Long srCategoryRev) {
-       this.srConfigurationPk = srConfigurationPk;
-       this.businessUnit = businessUnit;
-       this.srCategory = srCategory;
-       this.srCategoryRev = srCategoryRev;
-    }
-    public SrConfiguration(long srConfigurationPk, String businessUnit, String srCategory, Long srCategoryRev, String dfltIntQualContactApprvlGroup, String dfltIntQualContactLoginId ){
-       this.srConfigurationPk = srConfigurationPk;
-       this.businessUnit = businessUnit;
-       this.srCategory = srCategory;
-       this.srCategoryRev = srCategoryRev;
-       this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
-       this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
-       }
-   
-    public long getSrConfigurationPk() {
-        return this.srConfigurationPk;
-    }
-    
-    public void setSrConfigurationPk(long srConfigurationPk) {
-        this.srConfigurationPk = srConfigurationPk;
-    }
+
     public String getDfltIntQualContactApprvlGroup() {
         return this.dfltIntQualContactApprvlGroup;
     }
