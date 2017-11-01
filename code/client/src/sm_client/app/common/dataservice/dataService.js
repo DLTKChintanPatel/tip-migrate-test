@@ -1523,8 +1523,7 @@ class DataService {
     }
     
     getSurveyRecord(params){
-        return thi
-        s.doPut('/sm/getSurveyRecord',params);
+        return this.doPut('/sm/getSurveyRecord',params);
     }
 
     saveSurveyRecord(params){
