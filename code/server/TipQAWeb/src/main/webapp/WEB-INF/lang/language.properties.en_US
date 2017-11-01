@@ -922,6 +922,7 @@ PLEASE_ENTER_CORRECT_INFO = Please enter correct PO Line Number, PO Number and R
 REFERENCE_DOC = Reference Document
 SAVE_IDENTIFICATION_FIRST = Please save the data on Identification screen.
 DISPOSITION_CODE = Disposition Code
+ENDING_SERIAL_NUMBER = Ending Serial Number
 
 
 #SRProcessMonthlyResults
