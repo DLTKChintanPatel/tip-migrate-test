@@ -805,7 +805,7 @@ getSupplierSubtiers(){
     generalTransform(){
         this.smRecord.vnumber = this.smRecord.supplier;
         this.smRecord.vname = this.smRecord.supplierName;
-        this.smRecord.vstatus = this.smRecord.supplierStatus;
+        this.smRecord.vstatus = this.smRecord.vstatus;
         this.smRecord.mrp_Status = this.smRecord.mrp_Status;
         this.smRecord.parentVNumber = this.smRecord.parentSupplierID;
         //this.smRecord.vlastRec = this.smLineItem.lastReceipt;
@@ -836,7 +836,7 @@ getSupplierSubtiers(){
                     //this.smRecord = {};
                     this.smRecord.supplier = data.data.vnumber;
                     this.smRecord.supplierName = data.data.vname;
-                    this.smRecord.mrp_Status = data.data.vstatus;
+                    this.smRecord.mrp_Status = data.data.mrp_Status;
                     this.smRecord.parentSupplierID = data.data.parentVNumber;
                     //this.smLineItem.lastReceipt = data.data.vLastRec;
                     this.smRecord.poYearToDate = data.data.poYrToDateAmt;

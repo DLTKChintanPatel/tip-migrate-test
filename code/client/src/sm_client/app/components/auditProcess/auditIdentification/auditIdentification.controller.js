@@ -15,7 +15,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditIdentificationService = auditIdentificationService;
         this.userData = this.dataService.getUser().getUserData();
         this.params = this.domain.getAuditIdentificationParams();
-        this.isAuditReadOnly = this.params.isAuditViewOnly? true : false;
+        this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         this.lookUp = {};
 
 		//Check if fromState is Ui configuration state, if it is, load data without data

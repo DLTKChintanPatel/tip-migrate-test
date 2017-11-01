@@ -318,34 +318,38 @@ class AuditResultController extends AuditProcessController {
     }
 
     saveCriteriaRow(modifiedData, rowData, key) {
-        let params = {
-            amsn: rowData.amsn,
-            critSn: rowData.critSn,
-            critCode: rowData.critCode,
-            critType: rowData.critType,
-            passFailCode: modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
-            operationStatus: modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
-            caRequired: rowData.caRequired,
-            resultMtsn: rowData.resultMtsn,
-            resultMemoText: this.resultText == this.uiDataSource.resultText ? '' : this.uiDataSource.resultText,
-            resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
-            businessUnit: rowData.businessUnit
-        }
-        if (modifiedData.caRequired != undefined) {
-            if (modifiedData.caRequired == true) {
-                params.caRequired = 'T';
-            } else {
-                params.caRequired = 'F';
+        let result = true;
+        if (!this.isAuditReadOnly) {
+            let params = {
+                amsn: rowData.amsn,
+                critSn: rowData.critSn,
+                critCode: rowData.critCode,
+                critType: rowData.critType,
+                passFailCode: modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
+                operationStatus: modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
+                caRequired: rowData.caRequired,
+                resultMtsn: rowData.resultMtsn,
+                resultMemoText: this.resultText == this.uiDataSource.resultText ? '' : this.uiDataSource.resultText,
+                resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
+                businessUnit: rowData.businessUnit
             }
-        } else {
-            if (rowData.caRequired == true || rowData.caRequired == 'T') {
-                params.caRequired = 'T'
+            if (modifiedData.caRequired != undefined) {
+                if (modifiedData.caRequired == true) {
+                    params.caRequired = 'T';
+                } else {
+                    params.caRequired = 'F';
+                }
             } else {
-                params.caRequired = 'F';
+                if (rowData.caRequired == true || rowData.caRequired == 'T') {
+                    params.caRequired = 'T'
+                } else {
+                    params.caRequired = 'F';
+                }
             }
-        }
 
-        return this.validateRowSave(modifiedData, rowData, key);
+            result = this.validateRowSave(modifiedData, rowData, key);
+        }
+        return result;
     }
     validateRowSave(modifiedData, rowData, key){
         let contin = false;

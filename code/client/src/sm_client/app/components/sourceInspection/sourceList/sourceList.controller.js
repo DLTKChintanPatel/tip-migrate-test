@@ -85,8 +85,6 @@ class SourceListController extends SourceInspectionController {
                     }
                 }
             });
-
-            this.navToIpInspectionDetail(e.data, false);
            
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -289,8 +287,9 @@ class SourceListController extends SourceInspectionController {
                 }else {
                     if(data.isSuccess){
                         angular.element('#siCreate').modal('hide');
-                        this.loadSIListGrid();
+                        this.domain.setSIRecord(data);
                         this.clearModelFields();
+                        this.identificationOnCreate();
                     }
                 }
                 $log.info('SI CREATE RESULTS: ', this.successCreate);
@@ -298,21 +297,33 @@ class SourceListController extends SourceInspectionController {
         }       
     }
 
-    navToIpInspectionDetail(data, autoNavigated) {
-        this.results = data;
-        if (!this.onHold){
-            let parms = {};
-            if (angular.isObject(data)) {
-                parms = this.setQueryParms(data);
-            } else {
-
-                parms = this.setQueryParms(this.results.availableSerials);
-                parms['serials'] = this.results.availableSerials;
-            }        
-            $log.info('navToSiInspectionDetail');
-            parms.autoNavigated = autoNavigated;   //SI Detail the navigation state
-            this.$state.go('app.sourceinspection.sourceresults', { data: parms, fromState: 'app.sourceinspection.sourcelist', readOnly: false });
+    identificationOnCreate(){
+        let siRecord =  this.domain.getSIRecord();
+        let reqParams = {
+            risn: siRecord.risn,
+            supplier: siRecord.supplier,
+            lotQty: siRecord.lotQty,
+            poNumber: angular.uppercase(siRecord.poNumber),
+            poLine: siRecord.lineNumber,
+            partNumber: siRecord.partNumber,
+            manufacturer: siRecord.manufacturer,
+            inspStatus: siRecord.inspStatus,
         }
+        let defer = this.getSiIdentification(reqParams);
+        defer.then(data => {
+            $log.info('Received Selected Row Data: ', data);
+            if (data.message) {                    
+                this.$state.go('error', { data: data.message }); 
+            }else{
+                if(data){
+                    this.domain.setDomainData(data);
+                    this.siResultData = data;
+                    this.domain.setResultData(this.siResultData);
+                    this.navigateToIdentificationTab(siRecord);
+                }
+            }
+        });
+
     }
 
     setQueryParms(data) {
@@ -355,13 +366,11 @@ class SourceListController extends SourceInspectionController {
         }
     }
 
-navigateToIdentificationTab(rowData) {
+    navigateToIdentificationTab(rowData) {
         var params = {auditDTO: rowData, fromState: this.fromState};
         $log.info('navigateToAuditIdentification', params);
-        //self.domain.setAuditIdetificationParams(rowData);
-        //super.setHeaderInfo(rowData.auditType, rowData.auditStatus, rowData.amSn, this.dataService.getUser().getUserData().businessUnit);
+        super.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
-        //this.$state.go('app.auditprocess.auditidentification', params);
     }
 
     navigateToIdentification(params) {

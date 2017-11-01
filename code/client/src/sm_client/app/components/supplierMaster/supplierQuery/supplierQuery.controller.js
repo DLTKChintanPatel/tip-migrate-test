@@ -32,11 +32,6 @@ class SupplierQueryController extends SupplierMasterController {
             this.vari = this.dataService.returnLanguage();
         });       
         
-       // this.domain.query = " AND (G_VENDOR.V_NUMBER is null)";
-
-        this.domain.query = this.getDefaultQuery();
-        this.domain.setQuery(this.domain.query);
-
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
         this.parent = SupplierMasterController;
@@ -67,7 +62,6 @@ class SupplierQueryController extends SupplierMasterController {
         this.isQueryBuilderExpanded = false;
         // this.populateCodes();
         this.bindDataToScreen();        
-
 
         //if (this.domain.getQuery()){
             this.loadSupplierList(this.domain.getQuery());
@@ -431,7 +425,10 @@ class SupplierQueryController extends SupplierMasterController {
                 } 
             }
             this.drawAsterisks();
-            this.applyMenuItemAccess();
+            this.applyMenuItemAccess();  
+            this.domain.query = this.getDefaultQuery();
+            this.domain.setQuery(this.domain.query);
+
         });
       
     }  
@@ -451,12 +448,25 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     applyQuery(){
+        let query = '';
          if(this.validateQueryBuilderRequiredFields()){
-            let query = this.queryBuilder();
+            query = this.queryBuilder();
+            query = this.defaultSavedQuery(query);
+            }
             this.loadSupplierList(query);        
         }
-            
-     }
+
+    defaultSavedQuery(query){
+
+        let subString = query.slice(5,22);
+        if(subString == "G_VENDOR.V_NUMBER"){
+            let arrStr = query.split(/[%%]/);
+            let suppliers = arrStr[1].split(",");
+            var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
+            query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+        }
+        return query;
+    }
 
      openSaveQueryModal() {
          let isValid = false;
@@ -931,26 +941,27 @@ populateCodes() {
     this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: "- MRP Status -", template:"col = 'U'"}); 
     this.smSupplierInformationLineItem.supplierInformationList = [];
     this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name:'Supplier Name', group: "- Supplier Information -",column: 'G_VENDOR.V_NAME'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name:'Supplier Type', group: "- Supplier Information -",column: 'G_VENDOR.V_TYPE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name:'SR Category', group: "- Supplier Information -",column: 'G_VENDOR.SR_CATEGORY'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name:'Parent Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name:'Sub-tier Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name:'Supplier Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name:'Supplier Number', group: "- Supplier Information -",column: 'G_VENDOR.V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name:'Supplier Type', group: "- Supplier Information -",column: 'G_VENDOR.V_TYPE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name:'SR Category', group: "- Supplier Information -",column: 'G_VENDOR.SR_CATEGORY'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name:'Parent Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name:'Sub-tier Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'Supplier Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
         
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Commodity Code', group: "- Relation Information -",column: 'G_COMM_CODE.COMM_REF_NUM'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'Zip', group: "- Relation Information -",column: 'G_VENDOR_SITES.ZIP'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'G_COMM_CODE.COMM_REF_NUM'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name:'Zip', group: "- Relation Information -",column: 'G_VENDOR_SITES.ZIP'});
 
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name:'Part Number', group: "- Part Information -",column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name:'DUNS Number', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name:'Cage Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name:'SITE Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.SITE_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name:'Host Id', group: "- Supplier Information -",column: 'G_VENDOR_SITES.HOST_SITE_ID'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name:'Capability Code', group: "- Relation Information -",column: 'SR_P_CODES.STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name:'Part Number', group: "- Part Information -",column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name:'DUNS Number', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Cage Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name:'SITE Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.SITE_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name:'Host Id', group: "- Supplier Information -",column: 'G_VENDOR_SITES.HOST_SITE_ID'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:20,name:'Capability Code', group: "- Relation Information -",column: 'SR_P_CODES.STATUS'});
     
 
     this.smDataLabels.smSupplierName = "Supplier Name";
@@ -1165,7 +1176,7 @@ newQuery() {
        $log.info('newQuery:counter: ', this.counter);
     }
 
-queryBuilder() {
+    queryBuilder() {
         if(this.validateQueryBuilderRequiredFields())
            return this.builderQuery();       
     }
@@ -1231,11 +1242,12 @@ getDefaultQuery(){
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
     if(result == ""){
-        defQyery = "AND (G_VENDOR.V_NUMBER IS NOT NULL)";
+        defQyery = this.builderQuery();
+        defQyery = defaultSavedQuery(defQyery);
     }else{
-        defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
-    }
+        defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";   
 
+    }
     return defQyery;
     
 }
