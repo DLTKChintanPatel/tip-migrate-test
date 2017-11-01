@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.domain;
 public class SrConfiguration  implements java.io.Serializable {
 
 
-     private long srConfigurationPk;
      private String businessUnit;
      private String srCategory;
      private long srCategoryRev;
