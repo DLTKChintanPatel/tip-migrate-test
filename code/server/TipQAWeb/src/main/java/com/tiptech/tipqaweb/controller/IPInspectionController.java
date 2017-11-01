@@ -142,7 +142,9 @@ public class IPInspectionController {
     
     @RequestMapping(value = "/IPInspection/cleanup", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveInspectionRowRequestDTO req, HttpServletRequest request){
+        logger.debug("ipInspectionCleanup");
         try {
+            logger.debug("try logout");
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(req.getLoginId());
             userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
@@ -155,6 +157,7 @@ public class IPInspectionController {
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         try {
+            logger.debug("try saveInspectionRow");
             inspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
