@@ -62,9 +62,6 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);           
         }
@@ -95,16 +92,31 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-           // e.component.element().find(".dx-datagrid-header-panel").hide();
-            
-            //e.component.pageSize(5);
-            var pageIndex = e.component.pageIndex() + 1;
-            var pageSize = e.component.pageSize();
-            var selectedRowKeys = e.component.getSelectedRowKeys();
-            if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
+            var dataGrid = getGridInstance(this.sourceListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
-            }         
-        }
+                this.siRowData = e.component.getSelectedRowsData(0)[0];
+                if(this.siRowData){
+                    let defer = this.getSiIdentification(this.siRowData);
+                    defer.then(data => {
+                        $log.info('Received Selected Row Data: ', data);
+                        if (data.message) {                    
+                            this.$state.go('error', { data: data.message }); 
+                        }else{
+                            if(data){
+                                this.domain.setDomainData(data);
+                                this.siResultData = data;
+                                this.domain.setResultData(this.siResultData);
+                                super.setHeaderInfo(this.siResultData.riRecord);
+                                this.loadSIListGrid();
+                            }
+                        }
+                    });
+                }
+            }   
+        } 
+
         gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
         // if(this.internalUser){
