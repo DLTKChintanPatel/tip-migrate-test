@@ -207,12 +207,13 @@ class SupplierQueryController extends SupplierMasterController {
                 if(this.smRowData){
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
+                    this.domain.currentSupplierNumber = this.smRowData.supplier;
                 }
             }         
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
-       }
+        }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.smRowData = e.data;
@@ -428,6 +429,7 @@ class SupplierQueryController extends SupplierMasterController {
             this.applyMenuItemAccess();  
             this.domain.query = this.getDefaultQuery();
             this.domain.setQuery(this.domain.query);
+            this.loadSupplierList(this.domain.query);
 
         });
       

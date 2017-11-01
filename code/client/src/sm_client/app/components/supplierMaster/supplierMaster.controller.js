@@ -165,7 +165,7 @@ class SupplierMasterController extends ComponentController{
                 //$("#headerRevisedBy").text(smRecord.whoModified);
                 $("#headerBusinessUnit").text(smRecord.businessUnit);
                 $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
-                $("#headerSupplierCode").text(this.vari[0].SITE_CODE + '       ' + smRecord.siteCode );
+                $("#headerSupplierCode").text(smRecord.siteCode);
                 $("#headerSupplierName").text(smRecord.supplierName);
             }
         
