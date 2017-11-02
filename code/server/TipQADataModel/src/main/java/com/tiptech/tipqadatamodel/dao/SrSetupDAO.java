@@ -154,6 +154,13 @@ public class SrSetupDAO extends BaseDAO{
             SrConfigurationHist srConfigurationHist = new SrConfigurationHist();
             BeanUtils.copyProperties(supplierCategory, srSetupHist, PropertyHelper.getNullPropertyNames(supplierCategory)); 
             SrConfiguration srConfiguration = this.getSrConfiguration(supplierCategory);
+            
+            //!!!TODO Remove code - Temporary block for TUG
+            /** TEMP STARTS */
+            if(srConfiguration.getDfltIntQualContactApprvlGroup() == null) {
+                srConfiguration.setDfltIntQualContactApprvlGroup("");
+            }
+            /** TEMP ENDS   */
             BeanUtils.copyProperties(srConfiguration, srConfigurationHist); 
             session.saveOrUpdate(srConfiguration);
             session.saveOrUpdate(supplierCategory); 
