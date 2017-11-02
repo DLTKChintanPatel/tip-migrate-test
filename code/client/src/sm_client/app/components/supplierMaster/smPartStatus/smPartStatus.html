@@ -20,7 +20,7 @@
                 <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmPartStatusViewOnly"> 
+                <button class="btn btn-default" ng-click="vm.createSM()" ng-disabled="vm.isSmPartStatusViewOnly"> 
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -42,7 +42,6 @@
            <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isSmPartStatusViewOnly">{{vm.vari[0].SAVE}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processMassUpdate()" ng-disabled="vm.isSmPartStatusViewOnly">{{vm.vari[0].MASS_UPDATE}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()" ng-disabled="vm.isSmPartStatusViewOnly">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

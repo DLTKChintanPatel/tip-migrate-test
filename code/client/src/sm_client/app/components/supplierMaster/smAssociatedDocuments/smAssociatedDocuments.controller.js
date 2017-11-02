@@ -129,6 +129,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
             this.validateDmsn(e.data.dmsn);
         }
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+
+        }
 
         gridConfig['rowUpdating'] = (e) => {
             $.each(e, function (index, col) {
@@ -219,9 +223,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             gridDeleteRow(self.smAssociatedDocumentsGridContainer, rIndex);
         });
 
-    }
-    clickCancel(){
-        // Don't know what to cancel.
     }
 
     clickAdd() {

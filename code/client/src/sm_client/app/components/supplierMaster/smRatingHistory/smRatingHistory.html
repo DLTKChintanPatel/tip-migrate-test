@@ -184,16 +184,16 @@
                         <div id="collapseBlended" class="panel-collapse collapse">
                             <div class="panel-body">
                                 <div class="row">
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsIndividualView" ng-model="vm.individualView">
+                                    <div class="tipitem col-md-12" ui-sortable="vm.sortableOptionsIndividualView" ng-model="vm.individualView">
                                         <div>
                                             <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.individualView">
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-3" ng-repeat="element in vm.individualView">
                                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                         </div>
                                         <div style="clear: both;"></div>
                                     </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRatingOverallView" ng-model="vm.ratingOverall">
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingOverallView" ng-model="vm.ratingOverall">
                                         <div>
                                             <label>{{vm.vari[0].BLENDED_RATING}}</label>
                                         </div>
@@ -201,7 +201,7 @@
                                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                         </div>
                                     </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRatingDeliveryView" ng-model="vm.ratingDelivery">
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingDeliveryView" ng-model="vm.ratingDelivery">
                                         <div>
                                             <label></label>
                                         </div>
@@ -209,7 +209,7 @@
                                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                         </div>
                                     </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRatingQualityView" ng-model="vm.ratingQuality">
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingQualityView" ng-model="vm.ratingQuality">
                                         <div>
                                             <label></label>
                                         </div>

@@ -59,8 +59,7 @@ class SmPartStatusController extends SupplierMasterController {
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit'
+            'editing.allowDeleting': 'vm.gridcanedit'
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
@@ -323,10 +322,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     clickAdd() {
         $log.info('clickAdd');
-
         this.gridInstance.addRow(this.smPartStatusGridContainer);
-        //this.smPartStatusGridConfig.gridAddRow(this.smPartStatusGridContainer);
-
     }
 
     clickPrevious() {

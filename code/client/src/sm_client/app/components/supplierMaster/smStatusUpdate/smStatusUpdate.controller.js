@@ -51,8 +51,7 @@ class SmStatusUpdateController extends SupplierMasterController {
         }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit'
+            'editing.allowUpdating': 'vm.gridcanedit'
         }
         gridConfig['customizeColumns'] = (columns) =>  {
                 $.each(columns, function (index, col) {
