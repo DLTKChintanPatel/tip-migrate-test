@@ -3,11 +3,11 @@
         <!-- <tipadminuidrawer sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
         <div>
             <div class="row">
-                <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                <div class="tipitem col-md-10" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                     <div>
                         <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>
                     </div>
-                    <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.criticalView">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>

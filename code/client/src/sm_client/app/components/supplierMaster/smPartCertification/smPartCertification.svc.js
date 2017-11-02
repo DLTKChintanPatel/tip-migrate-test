@@ -37,12 +37,6 @@ class smPartCertificationService {
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'supplierNumber',
-                caption: lang.SUPPLIER
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
             },

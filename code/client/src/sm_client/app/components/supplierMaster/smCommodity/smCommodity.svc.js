@@ -42,12 +42,6 @@ class smCommodityService {
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
             },
