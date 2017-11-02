@@ -10,15 +10,15 @@
     </ul>
 </div>
 <h4 class="page-title">
-    <div>
-        <i class="fa fa-truck"></i> {{vm.vari[0].SUPPLIER}} :  <div class="fixed-length blue-text" id="headerSupplierMaster" style="width: 118px; display: inline-block;"></div> 
-
-        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+    <div class="page-title">
+        <i class="fa fa-truck"></i>
+        {{vm.vari[0].SUPPLIER}} : <span  class="fixed-length blue-text" id="headerSupplierMaster" style="width: 150px; display: inline-block;"></span>
+        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>  
         <button class="btn btn-default btn-xs" title="First Supplier" ng-click="vm.moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn btn-default btn-xs" title="Previous Supplier" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
         <button class="btn btn-default btn-xs" title="Next Supplier" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
         <button class="btn btn-default btn-xs" title="Last Supplier" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <div class="fixed-length blue-text"  style="width: 200px; display: inline-block;">{{vm.vari[0].SITE_CODE}}:{{vm.domain.currentSiteCode}}</div>
+        {{vm.vari[0].SITE_CODE}} : <span class="fixed-length blue-text"  style="width: 120px; display: inline-block;">{{vm.domain.currentSiteCode}}</span> 
         <button class="btn btn-default btn-xs" title="First Site Code" ng-click="vm.moveToFirstSiteCode()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn btn-default btn-xs" title="Previous Site Code" ng-click="vm.moveToPrevSiteCode()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
         <button class="btn btn-default btn-xs" title="Next Site Code" ng-click="vm.moveToNextSiteCode()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
