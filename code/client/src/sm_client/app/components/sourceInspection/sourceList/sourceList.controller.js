@@ -38,6 +38,7 @@ class SourceListController extends SourceInspectionController {
         this.Gmanufacturer = [];
         this.InspQtyError = false;
         this.results = null;
+        this.siListGridData = [];
         if(this.domain.getSIAuth()){
             this.siUserAuth = this.domain.getSIAuth();
         }
@@ -103,8 +104,8 @@ class SourceListController extends SourceInspectionController {
                         $log.info('Received Selected Row Data: ', data);
                         if (data.message) {                    
                             this.$state.go('error', { data: data.message }); 
-                        }else{
-                            if(data){
+                        } else {
+                            if (data) {
                                 this.domain.setDomainData(data);
                                 this.siResultData = data;
                                 this.domain.setResultData(this.siResultData);
@@ -127,7 +128,7 @@ class SourceListController extends SourceInspectionController {
 
 
     loadSIListGrid() {
-        this.siListGridData = this.sourceListService.getSIListData()
+        this.sourceListService.getSIListData()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
