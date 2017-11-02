@@ -575,26 +575,29 @@ class CaTaskPlanController extends CorrectiveActionController {
         cleanup(eventType) {  
             $log.info("cleanup eventType =" + eventType);
             var doLogout = true;
-            if (eventType === "stateChange") {
-                super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
-                // this.saveData();            
-                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
-                    super.unlockCa(this.caRecord.casn);
-                }
-                doLogout = false;
-            }
-            if (eventType === "unloadHandler") {
-                if (this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc) {
-                    this.capaAttachSettings.viewingDoc = false;
-                    this.followUpAttachSettings.viewingDoc = false;
-                    doLogout = false;
-                }
-                else {
+            switch(eventType) {
+                case "stateChange":
                     super.cleanup();
-                    this.saveTaskPlans(true, true);
-                }
-                
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();            
+                    if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                        super.unlockCa(this.caRecord.casn);
+                    }
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    if (this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc) {
+                        this.capaAttachSettings.viewingDoc = false;
+                        this.followUpAttachSettings.viewingDoc = false;
+                        doLogout = true;
+                    }
+                    else {
+                        super.cleanup();
+                        this.saveTaskPlans(true, true);
+                        doLogout = false;
+                    }
+                    break;
             }
             return doLogout;
         }  

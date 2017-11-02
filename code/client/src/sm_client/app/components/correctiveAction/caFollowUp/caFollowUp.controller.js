@@ -745,26 +745,29 @@ class CaFollowUpController extends CorrectiveActionController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // this.saveData();            
-            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
-                super.unlockCa(this.caRecord.casn);
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler") {
-            if (this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
-                this.followupAttachSettings.viewingDoc = false;
-                this.effectivenessAttachSettings.viewingDoc = false;
-                doLogout = false;
-            }
-            else {
+        switch(eventType) {
+            case "stateChange":
                 super.cleanup();
-                this.saveData(true);
-            }
-            
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();            
+                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                    super.unlockCa(this.caRecord.casn);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                if (this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
+                    this.followupAttachSettings.viewingDoc = false;
+                    this.effectivenessAttachSettings.viewingDoc = false;
+                    doLogout = true;
+                }
+                else {
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
+                }
+                break;
         }
         return doLogout;
     }  
