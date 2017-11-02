@@ -127,6 +127,29 @@ public class NonconformanceController {
         return response;
     }    
     
+    @RequestMapping(value = "/Nonconformances/unlockLogout", method = RequestMethod.PUT)
+    public @ResponseBody NonconformanceDTO unlockLogout(@RequestBody NonconformanceDTO aRequest, HttpServletRequest request) {
+        NonconformanceDTO response = new NonconformanceDTO(); 
+        try {
+            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }         
+        try {
+            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }         
+        return response;
+    }
+    
     @RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     public @ResponseBody NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
         try {
