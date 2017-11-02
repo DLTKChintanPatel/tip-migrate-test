@@ -55,6 +55,8 @@ public class GWorkDaysDAO {
      }
  
     public long getNoOfWorkDays(Date startDate, Date endDate, String businessUnit){
+       if (startDate == null || endDate == null)
+            return 0L;
 
         Date sDate = DateUtils.truncate(startDate);
         Date eDate = DateUtils.truncate(endDate);
