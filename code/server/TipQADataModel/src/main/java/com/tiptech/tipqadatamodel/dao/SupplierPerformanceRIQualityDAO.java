@@ -69,9 +69,8 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("       AND (N.BUSINESS_UNIT = R.BUSINESS_UNIT)");
         sql.append("       AND (N.MOD_LINK_FROM = 'RI')");
         sql.append("     GROUP BY N.NCSN) as DEFECT_QTY ");
-        sql.append("FROM RI_RECORD R, RI_PO_LINE_ITEM P, G_ITEM_MASTER I ");
-        sql.append("WHERE (P.PO_NUMBER = R.PO_NUMBER) AND (P.PO_LINE = R.LINE_NUMBER) AND (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
-        sql.append("  AND (I.PART_NUMBER = R.PART_NUMBER) AND (I.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("FROM RI_RECORD R, G_ITEM_MASTER I ");
+        sql.append("WHERE (I.PART_NUMBER = R.PART_NUMBER) AND (I.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
         sql.append("  AND (R.R_STATUS = 'A') ");
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
 
@@ -101,9 +100,13 @@ public class SupplierPerformanceRIQualityDAO {
         sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
 
-        if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-            sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
+        //Replaced Purchase Types w/ Exclude Part Buyers
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            sql.append(" AND (R.PART_BUYER <> :PART_BUYER OR R.PART_BUYER IS NULL) ");
         }
+        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
+        //    sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
+        //}
 
         sql.append("ORDER BY R.RECEIVER_NUM, R.SITE_CODE, R.PART_NUMBER, R.DATE_REC, R.DATE_COMPLETED ");
         
@@ -126,12 +129,15 @@ public class SupplierPerformanceRIQualityDAO {
             query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
-        if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-            List<String> pTypes = Pattern.compile(";")
-                                        .splitAsStream(srSetup.getPoPurchaseTypes())
-                                        .collect(Collectors.toList());
-            query.setParameterList("PURCHASE_TYPES", pTypes);
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            query.setParameter("PART_BUYER", srSetup.getExcludeReceiversWithBuyer());
         }
+        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
+        //    List<String> pTypes = Pattern.compile(";")
+        //                                .splitAsStream(srSetup.getPoPurchaseTypes())
+        //                                .collect(Collectors.toList());
+        //    query.setParameterList("PURCHASE_TYPES", pTypes);
+        //}
 
         List<Object[]> qryResponse = query.list();
 

@@ -10,14 +10,19 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
+import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryGetDataDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
@@ -479,4 +484,24 @@ public class LoginController {
         }
         return resp;
     }
+    
+    @RequestMapping(value = "/sqm/getSQMDashboardPreferences", method = RequestMethod.PUT)
+    public List<SQMDashboardPrefsDTO> getSQMDashboardPreferences(@RequestBody SQMDashboardPrefsRequestDTO reqDTO){
+        String userType = reqDTO.getUserType();
+        
+        return userService.getSQMDashboardPrefs(userType);
+    }
+    
+    @RequestMapping(value = "/sqm/updateSQMDashboardPreferences", method = RequestMethod.PUT)
+    public UserSavedQueryResponseDTO updateSQMDashboardPreferences(@RequestBody SQMDashboardPrefsDTO reqDTO){
+        String userType = reqDTO.getUserType();
+        String prefDetails = reqDTO.getPrefDetails();
+        
+        return userService.updateSQMDashboardPrefs(userType, prefDetails);
+    }
+    
+    /*@RequestMapping(value = "/sqm/getDataForDashboardQuery", method = RequestMethod.PUT)
+    public List getDataForDashboardQuery(@RequestBody SQMDashboardQueryGetDataDTO reqDTO){
+        return userService.getDataForDashboardQuery(reqDTO);
+    }*/
 }

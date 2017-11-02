@@ -5,11 +5,17 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPncert;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPartCertificationDTO;
@@ -20,11 +26,15 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
+import com.tiptech.tipqaservices.dto.SrPnCertParamsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierPartCertificationListDTO;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +66,15 @@ public class SupplierPartCertificationsService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private SrSetupDAO srSetupDao;
+    
+    @Autowired
+    private GVendorSurveyDAO gVendorSurveyDao;
+    
+    @Autowired
+    private ItemDAO itemDao;
     
     public List<SupplierPartCertificationsResponseDTO> getPartCertifications(PortalRequestDTO aRequest) {
         List<SrPnCert> results = partCertificationsDAO.getPartCertifications(aRequest.getSupplier(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), aRequest.getActivateSupplierBySiteCode());       
@@ -121,6 +140,7 @@ public class SupplierPartCertificationsService {
         for(SupplierPartCertificationDTO partCertification: pnCertDto){
             boolean isNew = !partCertification.isIsExistInDb();
             boolean canSave = false;
+            boolean updateRiMaster = false;
             SrPnCert srPnCert = new SrPnCert();
             
             this.updatePnCertComments(partCertification);
@@ -128,6 +148,7 @@ public class SupplierPartCertificationsService {
                 srPnCert = new SrPnCert();
                 BeanUtils.copyProperties(partCertification, srPnCert);
                 canSave = true;
+                updateRiMaster = true;
             }else{
                 SupplierPartCertificationDTO pnCertDtoOriginal = pnCertificationFromDb.get(partCertification.getListIndex());
                 SrPnCert originalSrPnCert = new SrPnCert();
@@ -137,6 +158,10 @@ public class SupplierPartCertificationsService {
                 String[] excludedProperties = {"srPnCertPk", "changeDate", "loginId"};
                 canSave = (PropertyHelper.isModified(originalSrPnCert, srPnCert, false, excludedProperties) || 
                         (partCertification.isCommentTextChanged())); 
+                if(!originalSrPnCert.getSkipLotApproved().equals(srPnCert.getSkipLotApproved())){
+                    //update RI_MASTER on skip lot value change
+                    updateRiMaster = true;
+                }
             }
             //Validate part number and manufacture part(pnly if it is exist)
             ResultAndMessage validation = validationService.validatePartAndMfgPart(srPnCert.getPartNumber(), srPnCert.getMfgPartNumber(), srPnCert.getBusinessUnit());
@@ -151,12 +176,35 @@ public class SupplierPartCertificationsService {
                 boolean success = partCertificationsDAO.updatePartCertification(srPnCert);
                 if(success){
                     this.updateGHostVendorProcess(partCertification, req);
+                    if(req.getUseInSkipLot().equalsIgnoreCase("T") && req.getSkipLotUseSupplier().equalsIgnoreCase("T")){
+                        this.updateRiMaster(srPnCert, req);
+                    }
                 }
+                response.setRefreshGrid(true);
             }
         }
         responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
         response.setPnCertifications(responseList);
         return response;
+    }
+     
+    private void updateRiMaster(SrPnCert srPnCert, SupplierPartCertificationListDTO request) throws Exception {
+        List<RiMaster> riMasterRecords= itemDao.getRiMaster(srPnCert.getPartNumber(), srPnCert.getSupplierNumber(), srPnCert.getBusinessUnit(), srPnCert.getSiteCode(), request.isManageSupplierBySiteCode());
+        String useAsSkipLot = srPnCert.getSkipLotApproved();
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if(!riMasterRecords.isEmpty()){
+            for(RiMaster riMaster : riMasterRecords){
+                riMaster.setUseAsSkipLot(useAsSkipLot);
+                Long newRev = (riMaster.getSkipRev() != null)? (riMaster.getSkipRev() + 1) : (0 + 1);
+                riMaster.setSkipRev(newRev);
+                riMaster.setSkipDateMod(currentDate);
+                riMaster.setSkipWhoMod("system");
+                riMaster.setSkipFrequency(request.getSkipFrequency());
+                riMaster.setQualLotsReq(request.getQualLotsReq());
+                riMaster.setOverrideDays(request.getOverrideDays());
+                itemDao.updateRiMaster(riMaster);
+            }
+        }
     }
      
     private void updateGHostVendorProcess(SupplierPartCertificationDTO srPnCert, SupplierPartCertificationListDTO request) throws SQLException{                        
@@ -186,5 +234,21 @@ public class SupplierPartCertificationsService {
         if(pnCert.isCommentTextChanged()){
             pnCert.setPnCertMtsn(memoService.saveMemo("G", pnCert.getBusinessUnit(), pnCert.getCommentText(), pnCert.getPnCertMtsn()));  
         }
+    }
+    
+    public SrPnCertParamsResponseDTO getPnCertParams(SrCategoryRequestDTO request){
+        SrPnCertParamsResponseDTO response = new SrPnCertParamsResponseDTO();
+        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
+        GVendorSurvey gVendorSurvey = gVendorSurveyDao.getGVendorSurvey(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit(), request.isManageSupplierBySiteCode());
+        if(srSetup != null){
+            response.setUseInSkipLot(srSetup.getUseInSkipLot());
+            response.setQualLotsReq(srSetup.getQualLotsReq());
+            response.setSkipFrequency(srSetup.getSkipFrequency());
+            response.setOverrideDays(srSetup.getOverrideDays());
+        }
+        if(gVendorSurvey != null){
+            response.setSkipLotUseSupplier(gVendorSurvey.getSkipLotUseSupplier());
+        }
+        return response;
     }
 }

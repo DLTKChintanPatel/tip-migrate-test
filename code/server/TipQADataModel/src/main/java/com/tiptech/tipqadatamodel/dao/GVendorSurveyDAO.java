@@ -59,6 +59,19 @@ public class GVendorSurveyDAO {
            return (GVendorSurvey)surveyList.get(0);
     }
     
+    public GVendorSurvey getGVendorSurvey(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(GVendorSurvey.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("supplier", supplier));
+       if(manageSupplierBySiteCode){
+            cr.add(Restrictions.eq("siteCode", siteCode));
+       }
+       GVendorSurvey surveyList = (GVendorSurvey) cr.uniqueResult();
+       
+       return surveyList;
+    }
+    
     public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
         Transaction tx = null;
         Session session = sessionFactory.openSession();

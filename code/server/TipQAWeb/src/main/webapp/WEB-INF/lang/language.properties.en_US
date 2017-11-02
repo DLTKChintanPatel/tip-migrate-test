@@ -14,6 +14,7 @@ PUBLIC = Public
 SECURITY_GROUPS = Security Groups
 SAVE_GRID_CONFIG = Save Grid Config
 QUERY_GRID_CONFIG = Query Grid Config
+QUERY_SUPPLIER_MASTER = Supplier Master Query
 DELETE_GRID_CONFIG = Delete Grid Config
 CONFIG_OVERRIDE_WARN = Do you want to override?
 CAN_NOT_CHANGE_WARN = You can not modify this public grid configuration.
@@ -871,7 +872,7 @@ LOT_DATE_HEAT_TRACE = Lot, Date and Heat Code Traceable
 NO_TRACE = No Traceable
 DEFECT_QTY = Defect Quantity
 PREDISPOSITION = Predisposition
-REFERENCE_NUMBER = Reference Number
+REFERENCE_NUMBER = Reference Designator
 CANUMBER = CA Number
 NC_DESC = NonConformance Description
 INVALID_PART_NUM = Invalid Part Number. Please enter valid Part Number.
@@ -921,6 +922,7 @@ PLEASE_ENTER_CORRECT_INFO = Please enter correct PO Line Number, PO Number and R
 REFERENCE_DOC = Reference Document
 SAVE_IDENTIFICATION_FIRST = Please save the data on Identification screen.
 DISPOSITION_CODE = Disposition Code
+ENDING_SERIAL_NUMBER = Ending Serial Number
 
 
 #SRProcessMonthlyResults
@@ -1056,7 +1058,7 @@ SM_REPORT_SETUP = Report Setup
 SM_PROCESS = Process
 SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
-SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
+SM_QUALITATIVE_ANALYSIS = QIC
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
@@ -1203,6 +1205,7 @@ PART_NOT_FOUND_IN_DATABASE = Entered part number does not exist in database.
 MFG_PART_NOT_FOUND_IN_DATABASE = Entered Part Number and Mfg Part Number combination is not valid.
 CLEAR_EXISTING_CERT_CODE = Clear Existing Cert Rev Code
 INSERT_MULTIPLE = Insert Multiple
+DUPLICATE_PART_CERTIFICATION = Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination. 
 
 #smPartStatus.html
 PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
@@ -1283,7 +1286,7 @@ SAVE_QUERY_MODAL_TITLE = Save Query
 SAVE_QUERY_MODAL_DESC = Name this query and save it for quick access from the top dropdown
 DELETE_QUERY_MODAL_TITLE = Delete Query
 DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
-
+MARK_AS_DEFAULT = Mark as default
 
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution
@@ -1446,3 +1449,14 @@ QUALITY_ACTIVITY = Quality Activity
 #Part Number Find Form
 FIND_PART_NUMBER = Find Part Number
 ALT_MFG_PART_NUMBER = Alternate Manufacturer Part Number
+
+#Dashboard
+ADD_CHART_TITLE = Add chart to dashboard
+ADD_CHART_DESC = Please fill in the below details and hit Add Chart button
+ADD_CHART_TYPE = Chart Type
+ADD_CHART_BTN_TEXT = Add Chart
+REMOVE_CHART_TITLE = Remove Chart
+REMOVE_CHART_DESC = Are you sure you want to remove this chart from the dashboard?
+REMOVE_CHART = Remove Chart
+INFORMATION = Information
+DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard

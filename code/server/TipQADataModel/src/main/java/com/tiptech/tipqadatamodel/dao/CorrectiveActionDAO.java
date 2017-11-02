@@ -165,7 +165,6 @@ public class CorrectiveActionDAO extends BaseDAO {
          List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
          if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
              StringBuilder sql = new StringBuilder(512);
-
              sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, CORRECT.CA_SUPPLIER \n"
                      + " FROM  CORRECT CORRECT \n"
                      + " WHERE (CORRECT.CA_TYPE IN (:caTypes))\n"
@@ -218,6 +217,15 @@ public class CorrectiveActionDAO extends BaseDAO {
        Criteria ca = session.createCriteria(Correct.class);
        ca.add(Restrictions.eq("businessUnit", businessUnit));
        ca.add(Restrictions.eq("casn", casn));
+       Correct caRecords = (Correct) ca.uniqueResult();
+       return caRecords;
+    }
+    
+    public Correct getCaRecordByCaNumber(String businessUnit,String canumber){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(Correct.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("canumber", canumber));
        Correct caRecords = (Correct) ca.uniqueResult();
        return caRecords;
     }

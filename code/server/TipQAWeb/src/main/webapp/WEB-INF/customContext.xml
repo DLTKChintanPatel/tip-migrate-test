@@ -314,6 +314,8 @@
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
         <security:intercept-url pattern="/sqm/home.html" access="permitAll"/>
         <security:intercept-url pattern="/sqm/login.html" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/login1.html" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/clock_assets/**" access="permitAll"/>
         <security:intercept-url pattern="/sqm/scripts/**" access="permitAll"/>
         <security:intercept-url pattern="/sqm/images/**" access="permitAll"/>
         <security:intercept-url pattern="/sqm/styles/**" access="permitAll"/>
@@ -326,6 +328,8 @@
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
+<!--        <security:intercept-url pattern="/nc/cleanup" access="permitAll"/>
+        <security:intercept-url pattern="/Nonconformances/Unlock" access="permitAll"/>-->
         <security:intercept-url pattern="/**" access="isAuthenticated()"/>
         <security:custom-filter ref="loginFilter" position="FORM_LOGIN_FILTER"/>
         <security:custom-filter before="FIRST" ref="metadataGeneratorFilter"/>

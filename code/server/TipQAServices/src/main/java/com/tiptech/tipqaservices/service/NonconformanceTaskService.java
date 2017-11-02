@@ -336,7 +336,7 @@ public class NonconformanceTaskService {
         //Set last escalation id on assignedTo field change
         if(((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())) || (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit(), request.getLoginId(), ncRecord);
-            if(ncTypeHist.getSendTaskEmailAssigned().equals("T") && ((ncTypeHist.getStatusForTaskEmail().equals("P") && !ncRecord.getNcStatus().equals("WCL") && !ncRecord.getNcStatus().equals("WA")) || (ncTypeHist.getStatusForTaskEmail().equals("W") && !ncRecord.getNcStatus().equals("WCL")))){
+            if(ncTypeHist.getSendTaskEmailAssigned().equals("T") && ((ncTypeHist.getStatusForTaskEmail().equals("P") && !ncRecord.getNcStatus().equals("WCL") && !ncRecord.getNcStatus().equals("WA")) || (ncTypeHist.getStatusForTaskEmail().equals("W") && ncRecord.getNcStatus().equals("WCL")))){
                 createNcTaskPlanEmail(ncRecord, ncTaskPlanDTO);
             }
         }

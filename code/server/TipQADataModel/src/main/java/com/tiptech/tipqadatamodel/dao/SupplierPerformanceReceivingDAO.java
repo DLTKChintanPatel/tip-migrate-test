@@ -206,7 +206,7 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  R.QTY_REJECTED,");
         sql.append("  R.LOT_QTY,");
         sql.append("  S.LOT_QTY as SR_LOT_QTY ");
-        sql.append("FROM RI_RECORD R, SR_RECEIVER S, RI_PO_LINE_ITEM P ");
+        sql.append("FROM RI_RECORD R, SR_RECEIVER S ");
         sql.append("WHERE (S.RECEIVER_NUM = R.RECEIVER_NUM) ");
         sql.append("  AND (S.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
         sql.append("  AND (R.R_STATUS = 'A') ");
@@ -214,7 +214,7 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  AND (R.INSP_ORIGIN = 'R') ");  //Only (R)eceiving inpections; no (S)ource or (I)nternal
         sql.append("  AND (R.REINSPECT = 'F') ");
         sql.append("  AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
-        sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) AND (P.RELEASE_NUM = R.RELEASE_NUM) AND (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        //sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) AND (P.RELEASE_NUM = R.RELEASE_NUM) AND (P.PO_LINE = R.LINE_NUMBER) and (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
 
         //To support Multiple Master BU, we MUST limit results to either the current
         //  LBU when ran from there, or if in the MBU we must find records in itself 
@@ -235,9 +235,13 @@ public class SupplierPerformanceReceivingDAO {
         sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
 
-        if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-            sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
+        //Replaced Purchase Types w/ Exclude Part Buyers
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            sql.append(" AND (R.PART_BUYER <> :PART_BUYER OR R.PART_BUYER IS NULL) ");
         }
+        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
+        //    sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
+        //}
 
         if ("F".equals(srSetup.getNullDateOntime())) {  //ignore receivers with blank dates
             if (srSetup.getUseRecDateMRP().equals("T")) {
@@ -272,12 +276,15 @@ public class SupplierPerformanceReceivingDAO {
             query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
-        if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-            List<String> pTypes = Pattern.compile(";")
-                                        .splitAsStream(srSetup.getPoPurchaseTypes())
-                                        .collect(Collectors.toList());
-            query.setParameterList("PURCHASE_TYPES", pTypes);
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            query.setParameter("PART_BUYER", srSetup.getExcludeReceiversWithBuyer());
         }
+        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
+        //    List<String> pTypes = Pattern.compile(";")
+        //                                .splitAsStream(srSetup.getPoPurchaseTypes())
+        //                                .collect(Collectors.toList());
+        //    query.setParameterList("PURCHASE_TYPES", pTypes);
+        //}
 
         List<Object[]> qryResponse = query.list();
 

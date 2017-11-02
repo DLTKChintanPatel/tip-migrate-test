@@ -4,29 +4,22 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SrConfigurationHist" optimistic-lock="version" table="SR_CONFIGURATION_HIST">
     <comment>Supplier Rating Module Configuration Parameters.</comment>
-    <id name="srConfigurationHistPk" type="long">
-      <column name="SR_CONFIGURATION_HIST_PK" precision="10" scale="0"/>
-        <generator class="native">
-            <param name="sequence">SR_CONFIGURATION_HIST_SEQ</param>
-        </generator>
-    </id>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true"></column>
-    </property>
-    <property name="srCategory" type="string">
-      <column length="30" name="SR_CATEGORY" not-null="true"></column>
-    </property>
-    <property name="srCategoryRev" type="long">
-      <column name="SR_CATEGORY_REV" not-null="true" precision="10" scale="0"></column>
-    </property>
+    <composite-id>
+        <key-property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true" />
+        </key-property>
+        <key-property name="srCategory" type="string">
+            <column name="SR_CATEGORY" length="30" not-null="true" />
+        </key-property>
+        <key-property name="srCategoryRev" type="java.lang.Long">
+            <column name="SR_CATEGORY_REV" precision="10" scale="0" not-null="true" />
+        </key-property>
+    </composite-id>
     <property name="dfltIntQualContactLoginId" type="string">
-      <column length="8" name="DFLT_INT_QUAL_CONTACT_LOGINID"></column>
+      <column length="8" name="DFLT_INT_QLTY_CNTCT_LOGINID"></column>
     </property>
     <property name="dfltIntQualContactApprvlGroup" type="string">
-      <column length="10" name="DFLT_INT_QUAL_CONTACT_APPRVL_GROUP"></column>
-    </property>
-    <property name="srConfigurationPk" type="java.lang.Long">
-      <column name="SR_CONFIGURATION_PK" precision="10" scale="0"/>
+      <column length="10" name="DFLT_INT_QLTY_CNTCT_APPR_GRP"></column>
     </property>
   </class>
 </hibernate-mapping>

@@ -96,51 +96,10 @@
         <comment>Reactivate First Receipt Checking.</comment>
       </column>
     </property>
-    <property name="useAsAutoSamp" type="string">
-      <column length="1" name="USE_AS_AUTO_SAMP" not-null="true">
-        <comment>Record used in Automatic Sampling: If checked (true), this record will be used in Automatic Sampling</comment>
-      </column>
-    </property>
-    <property name="currLevel" type="string">
-      <column length="4" name="CURR_LEVEL">
-        <comment>Current Level of Sampling precision.</comment>
-      </column>
-    </property>
-    <property name="prevLevel" type="string">
-      <column length="4" name="PREV_LEVEL">
-        <comment>Previous Level of Sampling precision.</comment>
-      </column>
-    </property>
-    <property name="changeDirection" type="string">
-      <column length="1" name="CHANGE_DIRECTION">
-        <comment>Change Direction: Changes direction of future Sampling efforts from low to high precision or vice-versa: Choices are:T = TightenedR = Reduced</comment>
-      </column>
-    </property>
-    <property name="changeId" type="string">
-      <column length="8" name="CHANGE_ID">
-        <comment>Change Identification: The Login ID of the person who made the revision.</comment>
-      </column>
-    </property>
     <property name="changeDate" type="timestamp">
       <column length="7" name="CHANGE_DATE">
         <comment>Date Revised (IP&gt;Admin&gt;Auto Sampling&gt;Adjustment Level and RI&gt;Admin&gt;General&gt;Master Relationship&gt;Auto Sampling): Date the current level
                 is changed via the Auto Sampling Background Process or manually updating the Auto Sampling record.</comment>
-      </column>
-    </property>
-    <property name="changeSource" type="string">
-      <column length="1" name="CHANGE_SOURCE">
-        <comment>Change Source: Source of Data indicating need for change of sampling procedure. Choices are:I = Good Inspections (In IP Module ONLY)N = NonconformanceR =
-                Good Receipts (In RI Module ONLY)U = Unchanged</comment>
-      </column>
-    </property>
-    <property name="changeReason" type="string">
-      <column length="21" name="CHANGE_REASON">
-        <comment>The reason the automatic sampling parameters for the specified combination was changed.</comment>
-      </column>
-    </property>
-    <property name="currAutoLvlRev" type="java.lang.Long">
-      <column name="CURR_AUTO_LVL_REV" precision="10" scale="0">
-        <comment>Current Level Revision: Field entry for revision of Current Inspection Level.</comment>
       </column>
     </property>
     <property name="RStatus" type="string">
@@ -151,59 +110,6 @@
         <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
                 system.</comment>
       </column>
-    </property>
-    <property name="useAsZ14Samp" type="string">
-      <column length="1" name="USE_AS_Z14_SAMP" not-null="true"/>
-    </property>
-    <property name="z14CurrLevel" type="string">
-      <column length="4" name="Z14_CURR_LEVEL">
-        <comment>Current Level of Z1.4 Sampling precision. Choices areZ14R = Reduced SamplingZ14N = Normal SamplingZ14T = Tightened Sampling</comment>
-      </column>
-    </property>
-    <property name="z14PrevLevel" type="string">
-      <column length="4" name="Z14_PREV_LEVEL">
-        <comment>Previous Level of Sampling precision.</comment>
-      </column>
-    </property>
-    <property name="z14ChngDirect" type="string">
-      <column length="1" name="Z14_CHNG_DIRECT">
-        <comment>Z1.4 Change Direction: Changes direction of future Z1.4 Sampling efforts from low to high precision or vice-versa: Choices are:T = TightenedR =
-                Reduced</comment>
-      </column>
-    </property>
-    <property name="z14ChngId" type="string">
-      <column length="8" name="Z14_CHNG_ID">
-        <comment>Change Identification: The Login ID of the person who made the revision.</comment>
-      </column>
-    </property>
-    <property name="z14ChngDate" type="timestamp">
-      <column length="7" name="Z14_CHNG_DATE">
-        <comment>Z1.4 Change Event Date: The date that a change event occured. A chage event occurs when the sampling level is changed by the Cron.</comment>
-      </column>
-    </property>
-    <property name="z14ChngSource" type="string">
-      <column length="1" name="Z14_CHNG_SOURCE">
-        <comment>Change Source: Source of Data indicating need for change of sampling procedure. Choices are:I = Good Inspections (In IP Module ONLY)N = NonconformanceR =
-                Good Receipts (In RI Module ONLY)U = Unchanged</comment>
-      </column>
-    </property>
-    <property name="z14ChngReason" type="string">
-      <column length="21" name="Z14_CHNG_REASON">
-        <comment>Reason Changed: Reason for change of Z1.4 Sampling procedure indicated by Z1.4 Sampling routine.</comment>
-      </column>
-    </property>
-    <property name="z14CurrLvlRev" type="java.lang.Long">
-      <column name="Z14_CURR_LVL_REV" precision="10" scale="0">
-        <comment>Current Level Revision: Field entry for revision of Current Inspection Level.</comment>
-      </column>
-    </property>
-    <property name="z14Discontinue" type="string">
-      <column length="1" name="Z14_DISCONTINUE" not-null="true">
-        <comment>Discontinue Z1.4 Sampling: When checked (true), Z1.4 Sampling will discontinue on this record's relation.</comment>
-      </column>
-    </property>
-    <property name="z14ChngEvent" type="timestamp">
-      <column length="7" name="Z14_CHNG_EVENT"/>
     </property>
     <property name="skipWhoMod" type="string">
       <column length="8" name="SKIP_WHO_MOD"/>

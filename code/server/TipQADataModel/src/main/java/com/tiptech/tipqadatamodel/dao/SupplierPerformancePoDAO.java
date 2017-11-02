@@ -279,9 +279,13 @@ public class SupplierPerformancePoDAO {
         sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
 
-        if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-            sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
+        //Replaced Purchase Types w/ Exclude Part Buyers
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            sql.append(" AND (R.PART_BUYER <> :PART_BUYER OR R.PART_BUYER IS NULL) ");
         }
+        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
+        //    sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
+        //}
 
         if ("F".equals(srSetup.getNullDateOntime())) {  //ignore receivers with blank dates
             sql.append(String.format(" AND (%s IS NOT NULL) ", dueDateField));
@@ -311,12 +315,15 @@ public class SupplierPerformancePoDAO {
             query.setParameter("COMM_REF_NUM", spSupplierSearch.getCommodity());
         }
         
-        if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-            List<String> pTypes = Pattern.compile(";")
-                                        .splitAsStream(srSetup.getPoPurchaseTypes())
-                                        .collect(Collectors.toList());
-            query.setParameterList("PURCHASE_TYPES", pTypes);
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            query.setParameter("PART_BUYER", srSetup.getExcludeReceiversWithBuyer());
         }
+        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
+        //    List<String> pTypes = Pattern.compile(";")
+        //                                .splitAsStream(srSetup.getPoPurchaseTypes())
+        //                                .collect(Collectors.toList());
+        //    query.setParameterList("PURCHASE_TYPES", pTypes);
+        //}
         query.setParameter("PO_PERIOD", isPriorOutstanding ? "P" : "C");
 
         List<Object[]> qryResponse = query.list();

@@ -77,15 +77,15 @@ public class SupplierMasterDAO {
         
         String isoSQL = "YYYY-MM-DD HH24:MI:SS";
         StringBuilder sql = new StringBuilder(8192);
-        sql.append("SELECT G_VENDOR.V_NUMBER, \n");     //  0              
+        sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
         sql.append("G_VENDOR.V_NAME, \n");              //  1
         sql.append("G_VENDOR.V_STATUS, \n");            //  2
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.V_LAST_REC, '");   //  3
             sql.append(isoSQL); // 3
-            sql.append("'), \n"); //3
+            sql.append("') AS V_LAST_REC, \n"); //3
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR.V_LAST_REC, 20), \n"); //  3
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.V_LAST_REC, 20) AS V_LAST_REC, \n"); //  3
         }      
         sql.append("G_VENDOR.V_BUSS_CODE, \n");         //  4
         sql.append("G_VENDOR.V_LABOR_TYPE, \n");        //  5
@@ -106,9 +106,9 @@ public class SupplierMasterDAO {
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.DOCK_DATE, '");    // 20
             sql.append(isoSQL); // 20
-            sql.append("'), \n"); // 20
+            sql.append("') AS DOCK_DATE, \n"); // 20
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR.DOCK_DATE, 20), \n"); // 20
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.DOCK_DATE, 20) AS DOCK_DATE, \n"); // 20
         }
         sql.append("G_VENDOR.R_STATUS, \n");            // 21
         sql.append("G_VENDOR.RATEMONTH, \n");           // 22
@@ -134,16 +134,16 @@ public class SupplierMasterDAO {
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.HOST_LAST_IMPORT_DATE, '");//42
             sql.append(isoSQL); // 42
-            sql.append("'), \n"); //42
+            sql.append("') AS LAST_IMPORT_DATE, \n"); //42
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR.HOST_LAST_IMPORT_DATE, 20), \n");
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.HOST_LAST_IMPORT_DATE, 20) AS LAST_IMPORT_DATE, \n");
         }
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.DATE_LAST_LOGIN, '");// 43
             sql.append(isoSQL); // 43
-            sql.append("'), \n"); //43
+            sql.append("') AS LAST_LOGIN_DATE, \n"); //43
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR.DATE_LAST_LOGIN, 20), \n");
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR.DATE_LAST_LOGIN, 20) AS LAST_LOGIN_DATE, \n");
         }
         sql.append("G_VENDOR.TOOL_MFG_ONLY, \n");       // 44
         sql.append("G_VENDOR.G_VENDOR_PK, \n");         // 45
@@ -162,16 +162,16 @@ public class SupplierMasterDAO {
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR_SURVEY.SURVEY_LAST, '");  // 58
             sql.append(isoSQL); // 58
-            sql.append("'), \n"); // 58
+            sql.append("') AS SURVEY_LAST, \n"); // 58
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_LAST, 20), \n");
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_LAST, 20) AS SURVEY_LAST, \n");
         }
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, '");  // 59
             sql.append(isoSQL); // 59
-            sql.append("'), \n"); // 59
+            sql.append("') AS SURVEY_NEXT, \n"); // 59
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_NEXT, 20), \n");
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_NEXT, 20) AS SURVEY_NEXT, \n");
         }
         sql.append("G_VENDOR_SURVEY.SURVEY_TYPE, \n");  // 60
         sql.append("G_VENDOR_SURVEY.APP_CLASS, \n");    // 61
@@ -180,9 +180,9 @@ public class SupplierMasterDAO {
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '"); //64
             sql.append(isoSQL); // 64
-            sql.append("'), \n"); //64
+            sql.append("') AS S_FOLLOW_DUE, \n"); //64
         } else {
-            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.S_FOLLOW_DUE, 20), \n");
+            sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.S_FOLLOW_DUE, 20) AS S_FOLLOW_DUE, \n");
         }
         sql.append("G_VENDOR_SITES.SITE_CODE \n");      // 65
         sql.append("FROM G_VENDOR \n");
@@ -203,11 +203,12 @@ public class SupplierMasterDAO {
             sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
             sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         }
-        sql.append("WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
+        sql.append(" WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
+        sql.append(" AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n");
         sql.append("    AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
 
-        if(parentBU != null){
+        if(parentBU != null && parentBU.length() > 0){
             sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
         } else {
             sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
@@ -568,10 +569,10 @@ public class SupplierMasterDAO {
         Long VERSION = isDefault ? 1L : 0L;
         
         
-        
+        Session session = sessionFactory.getCurrentSession();
         // If this record is default query, update the version for all the other queries to 0
         if (isDefault) {
-            Session session = sessionFactory.getCurrentSession();
+//            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(GUserSettings.class);
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("module", MODULE));
@@ -598,12 +599,12 @@ public class SupplierMasterDAO {
                 query.setParameter("genericName", GENERIC_NAME);
                 query.setParameter("specificName", SPECIFIC_NAME);
                 query.executeUpdate();
-                session.close();
+//                session.close();
             } else {
-                session.close();
+//                session.close();
             }
         }
-        Session session = sessionFactory.getCurrentSession();
+//        Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));

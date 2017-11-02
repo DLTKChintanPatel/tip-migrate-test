@@ -105,7 +105,7 @@ public class SupplierPartCertificationDTO {
     }
 
     public Long getPnCertMtsn() {
-        return pnCertMtsn;
+        return pnCertMtsn==null? 0 : pnCertMtsn;
     }
 
     public void setPnCertMtsn(Long pnCertMtsn) {

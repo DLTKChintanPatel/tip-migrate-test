@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -75,7 +76,10 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.PartValidateRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
+import com.tiptech.tipqaservices.dto.SrPnCertParamsResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -92,6 +96,7 @@ import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
+import com.tiptech.tipqaservices.service.SupplierCategoryService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import static com.tiptech.tipqaweb.controller.AttachmentController.logger;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
@@ -136,6 +141,9 @@ public class SupplierMasterController {
     
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private SupplierCategoryService supplierCategoryService;
     
     public SupplierMasterController(){
     }
@@ -649,6 +657,20 @@ public class SupplierMasterController {
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/sm/supplierPartCertifications/params", method = RequestMethod.PUT)
+    public SrPnCertParamsResponseDTO getPnCertParams(@RequestBody SrCategoryRequestDTO request){
+        SrPnCertParamsResponseDTO response;
+        try {
+            response = partCertificationsService.getPnCertParams(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SrPnCertParamsResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
     
     @RequestMapping(value = "/sm/dmDocumentList", method = RequestMethod.PUT)

@@ -135,7 +135,8 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
                 "          SR_P_CODES.R_STATUS = 'A' AND \n" +
                 "          SR_P_CODES.BUSINESS_UNIT = :BUSINESS_UNIT AND \n" +
                 "          SUPPLIER_NUMBER = :SUPPLIER AND \n" +
-                "          SITE_CODE = :SUPPLIER_SITE");
+                "          SITE_CODE = :SUPPLIER_SITE \n" +
+                "          ORDER BY SR_P_CODES.SR_P_CODES_PK DESC");
        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

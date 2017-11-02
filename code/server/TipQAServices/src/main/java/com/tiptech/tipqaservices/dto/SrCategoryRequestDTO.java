@@ -7,26 +7,9 @@
 package com.tiptech.tipqaservices.dto;
 
 
-public class SrCategoryRequestDTO {
-    private String loginId;
-    private String businessUnit;
+public class SrCategoryRequestDTO extends BaseSupplierRequestDTO{
+
     private String supplierCategory;
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
 
     public String getSupplierCategory() {
         return supplierCategory;

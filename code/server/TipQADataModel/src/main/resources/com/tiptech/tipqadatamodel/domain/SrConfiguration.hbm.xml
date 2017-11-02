@@ -3,37 +3,24 @@
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SrConfiguration" optimistic-lock="version" table="SR_CONFIGURATION">
-    <comment>Supplier Rating Module Configuration Parameters.</comment>
-    <id name="srConfigurationPk" type="long">
-      <column name="SR_CONFIGURATION_PK" precision="10" scale="0"/>
-        <generator class="native">
-            <param name="sequence">SR_CONFIGURATION_SEQ</param>
-        </generator>
-    </id>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </property>
-    <property name="srCategory" type="string">
-      <column length="30" name="SR_CATEGORY" not-null="true">
-        <comment>Supplier Rating Category Type: Essentially this is a Supplier type. This is used to divide up the modules Setup Parameters into different supplier
-                types.</comment>
-      </column>
-    </property>
-    <property name="srCategoryRev" type="java.lang.Long">
-      <column name="SR_CATEGORY_REV" not-null="true" precision="10" scale="0">
-        <comment>Supplier Rating Category Revision: This field is a numerical revision of the Supplier Rating Category.</comment>
-      </column>
-    </property>
+        <composite-id>
+        <key-property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true" />
+        </key-property>
+        <key-property name="srCategory" type="string">
+            <column name="SR_CATEGORY" length="30" not-null="true" />
+        </key-property>
+        <key-property name="srCategoryRev" type="java.lang.Long">
+            <column name="SR_CATEGORY_REV" precision="10" scale="0" not-null="true" />
+        </key-property>
+    </composite-id>
     <property name="dfltIntQualContactLoginId" type="string">
-      <column length="8" name="DFLT_INT_QUAL_CONTACT_LOGINID">
+      <column length="8" name="DFLT_INT_QLTY_CNTCT_LOGINID">
         <comment>Login ID: Login ID is a unique identification designated as the default Internal Quality Contact login id.</comment>
       </column>
     </property>
     <property name="dfltIntQualContactApprvlGroup" type="string">
-      <column length="10" name="DFLT_INT_QUAL_CONTACT_APPRVL_GROUP">
+      <column length="10" name="DFLT_INT_QLTY_CNTCT_APPR_GRP">
         <comment>Approval Group: This field is a email mail collection use to alert interested parties in configuration changes to  an SR</comment>
       </column>
     </property>

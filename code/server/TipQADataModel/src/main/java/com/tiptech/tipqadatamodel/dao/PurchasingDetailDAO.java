@@ -25,6 +25,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -38,6 +40,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class PurchasingDetailDAO extends BaseDAO {
 
+    final static Logger logger = LogManager.getLogger(PurchasingDetailDAO.class);
+    
     public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
@@ -231,6 +235,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append("and RIS.DATE_MRP_NEEDED = :dateMrpNeeded ");
         }
 
+        logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", request.getBusinessUnit());

@@ -311,7 +311,7 @@ public class SupplierMasterService {
                 }
                 // Insert/update record into CORRECT/history table.
                 if(canSave){
-                    isSuccess = gVendorDAO.updateSmRecord(smRecord);
+                    isSuccess = gVendorDAO.updateSmRecord(smRecord);//
                     if(isSuccess){
                         response.setSmRecord(smRecord);
                     }
@@ -348,7 +348,7 @@ public class SupplierMasterService {
     
     
     
-    
+   
     private void initializeOrUpdateSM(SmCreateOrUpdateRequestDTO req, GVendor smRecord){
         
             if("T".equalsIgnoreCase(req.getIsSmCreating())){
@@ -1182,14 +1182,15 @@ public class SupplierMasterService {
     }
     
     public GVendorResultDTO getGVendor(GVendorRequestDTO req){
-        
+ 
         GVendorResultDTO response = new GVendorResultDTO();
-        GVendor gVendor= null;
-        gVendor  = gVendorDAO.getGVendor(req.getVnumber(),
-                                         req.getBusinessUnit());
-        String[] excludedProperties_ = {};
-        BeanUtils.copyProperties(gVendor, response, excludedProperties_);
-        
+        if (req.getVnumber() != null && req.getBusinessUnit() != null) {
+            GVendor gVendor = null;
+            gVendor = gVendorDAO.getGVendor(req.getVnumber(),
+                    req.getBusinessUnit());
+            String[] excludedProperties_ = {};
+            BeanUtils.copyProperties(gVendor, response, excludedProperties_);
+        }
         return response;
     }
     

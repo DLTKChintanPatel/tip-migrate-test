@@ -19,6 +19,10 @@ public class PartNumberResponseDTO extends BaseDTO{
     private String partRevision;
     private String mslLevel;
     private String partBuyer;
+    private String traceBySerialNumber;
+    private String traceByLotCode;
+    private String traceByHeatCode;
+    private String traceByDateCode;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -99,5 +103,39 @@ public class PartNumberResponseDTO extends BaseDTO{
     public void setPartBuyer(String partBuyer) {
         this.partBuyer = partBuyer;
     }
+
+    public String getTraceBySerialNumber() {
+        return traceBySerialNumber;
+    }
+
+    public void setTraceBySerialNumber(String traceBySerialNumber) {
+        this.traceBySerialNumber = traceBySerialNumber;
+    }
+
+    public String getTraceByLotCode() {
+        return traceByLotCode;
+    }
+
+    public void setTraceByLotCode(String traceByLotCode) {
+        this.traceByLotCode = traceByLotCode;
+    }
+
+    public String getTraceByHeatCode() {
+        return traceByHeatCode;
+    }
+
+    public void setTraceByHeatCode(String traceByHeatCode) {
+        this.traceByHeatCode = traceByHeatCode;
+    }
+
+    public String getTraceByDateCode() {
+        return traceByDateCode;
+    }
+
+    public void setTraceByDateCode(String traceByDateCode) {
+        this.traceByDateCode = traceByDateCode;
+    }
+    
+    
     
 }

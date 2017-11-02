@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -14,11 +15,16 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQuery;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryGetDataDTO;
+import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -28,7 +34,6 @@ import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
-import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
@@ -38,15 +43,18 @@ import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import static java.util.Objects.isNull;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,6 +67,8 @@ import org.springframework.util.StringUtils;
 @Scope("singleton")
 public class UserService {
     private Map<String, String> businessUnitToParent;
+    
+    // private List<SQMDashboardQuery> allQueriesJSON;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -147,18 +157,29 @@ public class UserService {
 
         GSetup gSetup = gSetupDAO.getGSetup();
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+        Set<String> supplierList = new HashSet<>();
+        Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
         
-        for(AcIdSupplierRel defaultSupplier : acIdSupplierRel) {
-            if(defaultSupplier.getIsDefault().equals("T")) {
-                defaultAcIdSupplierRel = defaultSupplier;
+        if (acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
+            Set<String> siteCodeSet;
+            String supplierNumber;
+            for (AcIdSupplierRel supplierRel : acIdSupplierRel) {
+                supplierNumber = supplierRel.getSupplierNumber();
+                supplierList.add(supplierNumber);
+                if(supplierRel.getIsDefault().equals("T")) {
+                    defaultAcIdSupplierRel = supplierRel;
+                }
+                if (supplierRel.getSiteCode() != null) {
+                    if (siteCodesBySupplierNum.containsKey(supplierNumber)) {
+                        siteCodeSet = siteCodesBySupplierNum.get(supplierNumber);
+                    } else {
+                        siteCodeSet = new HashSet<>();
+                        siteCodesBySupplierNum.put(supplierNumber, siteCodeSet);
+                    }
+                    siteCodeSet.add(supplierRel.getSiteCode());
+                }
             }
         }
-        
-        List<String> supplierList =  new ArrayList<>();
-        for (int i = 0; i < acIdSupplierRel.size(); i++) {
-            supplierList.add((acIdSupplierRel.get(i).getSupplierNumber()));
-        }
-        userLoginResponseDTO.setSuppliers(supplierList);
  
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
             //ToDo: validate for password when we implement in web
@@ -202,7 +223,8 @@ public class UserService {
                 }   
             }
         }
-      
+        userLoginResponseDTO.setSuppliers(supplierList);
+        userLoginResponseDTO.setSupplierSiteCodeMap(siteCodesBySupplierNum);
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
@@ -312,6 +334,18 @@ public class UserService {
         Map menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
         userLoginResponseDTO.setMenuAccessMap(menuAccessMap);
 
+        /*Iterator menuAccessEntrySetIter = menuAccessMap.entrySet().iterator();
+        while(menuAccessEntrySetIter.hasNext()) {
+            Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
+            MenuItemDTO menuItem = menuAccessEntry.getValue();
+            if(menuItem.getAccessType().equals("N")) {
+                System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            }
+            if(menuAccessEntry.getKey().startsWith("SR")) {
+               System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            }
+
+        }*/
         // ---------------------------------------
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
@@ -345,8 +379,37 @@ public class UserService {
         List<GridConfigAccessDTO> secGrpToGridConfig = securityDAO.getGridConfigPermission(loginId, gBusinessUnit.getBusinessUnit());
         userLoginResponseDTO.setSecGrpToGridConfig(secGrpToGridConfig);
                 
+        List<GUserSettings> allQueries = userDAO.getAllSQMDashboardQueries();
+        List<SQMDashboardQueryDTO> response = new ArrayList<>();
+        // List<SQMDashboardQuery> allQueriesJSON = new ArrayList<>();
+        response = allQueries.stream().map(query -> {
+            SQMDashboardQueryDTO res = new SQMDashboardQueryDTO();
+            try {
+                Clob clob = query.getLData();
+                String queryDetails = clob.getSubString(1, (int) clob.length());
+                res.setQueryDetails(queryDetails);
+                
+                /* ObjectMapper mapper = new ObjectMapper();
+                SQMDashboardQuery queryJSON = mapper.readValue(queryDetails, SQMDashboardQuery.class);
+                allQueriesJSON.add(queryJSON);*/
+                return res;
+            } catch (Exception ex) {}
+            return res;
+        }).collect(Collectors.toList());
+        // setAllQueriesJSON(allQueriesJSON);
+        
+        userLoginResponseDTO.setsQMDashboardQueries(response);
+                
         return userLoginResponseDTO;
     }
+    
+    /*public void setAllQueriesJSON(List<SQMDashboardQuery> allQueriesJSON) {
+        this.allQueriesJSON = allQueriesJSON;
+    }*/
+    /**
+    public List<SQMDashboardQuery> getAllQueriesJSON() {
+        return this.allQueriesJSON;
+    }*/
     
     /**
      * Method that updates the passed UserInfo object reference with the values
@@ -763,5 +826,40 @@ public class UserService {
         }
         return result;
     }
+    
+    public List<SQMDashboardPrefsDTO> getSQMDashboardPrefs(String userType) {
+        List<GUserSettings> sqmDashboardPrefs = userDAO.getSQMDashboardPrefs(userType);
+        
+        Long versionForInternalUser = 1L;
+        
+        List<SQMDashboardPrefsDTO> response = new ArrayList<>();
+        response = sqmDashboardPrefs.stream().map(pref -> {
+            SQMDashboardPrefsDTO res = new SQMDashboardPrefsDTO();
+            try {
+                Clob clob = pref.getLData();
+                res.setPrefDetails(clob.getSubString(1, (int) clob.length()));
+                if (versionForInternalUser.equals(pref.getVersion())) {
+                    res.setUserType("INTERNAL");
+                } else {
+                    res.setUserType("SUPPLIER");
+                }
+                return res;
+            } catch (SQLException ex) {}
+            return res;
+        }).collect(Collectors.toList());
+        return response;
+    }
+
+    public UserSavedQueryResponseDTO updateSQMDashboardPrefs(String userType, String prefDetails) {
+        GUserSettings userSettings = userDAO.updateSQMDashboardPrefs(userType, prefDetails);
+        
+        UserSavedQueryResponseDTO response = new UserSavedQueryResponseDTO();
+        response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
+        return response;
+    }
+    
+    /*public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
+        return userDAO.getDataForDashboardQuery(reqDTO);
+    }*/
     
 }

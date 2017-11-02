@@ -1,14 +1,23 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQuery;
+import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryGetDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -161,4 +170,124 @@ public class UserDAO extends BaseDAO {
         return result > 0;
          
     }
+    
+    public List<GUserSettings> getAllSQMDashboardQueries () {
+        String MODULE = "WEB";
+        String SETTING_TYPE = "7";
+        String GENERIC_NAME = "sqmdashboard";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        
+        List l = cr.list();
+        List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
+        
+        return gUserSettings;
+    }
+    
+    public List<GUserSettings> getSQMDashboardPrefs (String userType) {
+        String MODULE = "WEB";
+        String SETTING_TYPE = "7";
+        String GENERIC_NAME = "sqmdashboardsettings";
+        String SPECIFIC_NAME = "USER_PREFERENCES";
+        String SDATA = "DashboardPrefs";
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("SData", SDATA));
+        
+        if (userType.equals("INTERNAL")) {
+            cr.add(Restrictions.eq("version", 1L));
+        } else if (userType.equals("SUPPLIER")) {
+            cr.add(Restrictions.eq("version", 2L));
+        }
+        List l = cr.list();
+        List<GUserSettings> gUserSettings = (List<GUserSettings>)l;
+        
+        return gUserSettings;
+    }
+
+    public GUserSettings updateSQMDashboardPrefs(String userType, String prefDetails) {
+        String MODULE = "WEB";
+        String SETTING_TYPE = "7";
+        String GENERIC_NAME = "sqmdashboardsettings";
+        String SPECIFIC_NAME = "USER_PREFERENCES";
+        String SDATA = "DashboardPrefs";
+        Long VERSION = 1L;
+        
+        if (userType.equals("SUPPLIER")) {
+            VERSION = 2L;
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("SData", SDATA));
+        cr.add(Restrictions.eq("version", VERSION));
+        
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        
+        if (gUserSettings != null) {
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("UPDATE G_USER_SETTINGS ");
+            sql.append("SET L_DATA = :ldata ");
+            sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+            
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
+            query.setParameter("ldata", prefDetails);
+            query.executeUpdate();
+        }
+        return gUserSettings;
+    }
+    
+    /*public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
+        String MODULE = "WEB";
+        String SETTING_TYPE = "7";
+        String GENERIC_NAME = "sqmdashboard";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String SDATA = reqDTO.getQueryId();
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("SData", SDATA));
+        
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        
+        Clob clob = gUserSettings.getLData();
+        List results = null;
+        try {
+            String queryDetails = clob.getSubString(1, (int) clob.length());
+            
+            ObjectMapper mapper = new ObjectMapper();
+            SQMDashboardQuery queryJSON = mapper.readValue(queryDetails, SQMDashboardQuery.class);
+            SQLQuery query = session.createSQLQuery(queryJSON.getSql());
+            
+            query.setParameter("login", "presup");
+            query.setParameter("Supplier", "9");
+            results = query.list();
+        } catch (Exception ex) {
+            //TODO
+            System.out.print(ex.getMessage());
+            System.out.print(ex.getStackTrace());
+        }
+        return results;
+    }*/
 }
