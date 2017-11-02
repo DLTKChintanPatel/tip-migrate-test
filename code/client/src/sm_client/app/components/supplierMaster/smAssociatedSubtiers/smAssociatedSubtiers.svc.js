@@ -39,11 +39,6 @@ class smAssociatedSubtiersService {
 
     getListGridColumns(lang){
          let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'supplierNumber',
-                caption: lang.SM_SUPPLIER
-            }, 
             {
                 alignment: 'center',
                 dataField: 'supplierName',

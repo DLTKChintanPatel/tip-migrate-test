@@ -3253,4 +3253,9 @@ a.remove-chart-control {
 .text-orange{color:orange;}
 .text-violet{color:#7B0099;}
 
+.fixed-length {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+
 

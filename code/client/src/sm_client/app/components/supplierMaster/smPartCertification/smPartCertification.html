@@ -2,7 +2,7 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <div class="col-sm-6">
+                <div class="col-sm-5">
                     <button class="btn btn-default" ng-click="vm.clickFirst()">
                                 <span class="glyphicon glyphicon-step-backward "></span>  </button>
                     <button class="btn btn-default" ng-click="vm.clickPrevious()">
@@ -19,9 +19,6 @@
                             </button>
                     <button class="btn btn-default" ng-click="vm.clickDelete()">
                                 <span class="glyphicon glyphicon-minus"></span>
-                            </button>
-                    <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="true"> 
-                                <span class="glyphicon glyphicon-remove"></span>
                             </button>
                 </div>
                 <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
