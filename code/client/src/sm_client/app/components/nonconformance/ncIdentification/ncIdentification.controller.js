@@ -1342,7 +1342,6 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     defaultAll(){
-        alert("Peeep")
         if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
             for(let i=0;i<this.traceByLotGridData.length;i++){
                 this.traceByLotGridData[i].dateCode = this.defaultDateCode;
