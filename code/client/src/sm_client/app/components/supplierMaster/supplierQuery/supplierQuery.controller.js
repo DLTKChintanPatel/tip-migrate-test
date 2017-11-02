@@ -58,6 +58,7 @@ class SupplierQueryController extends SupplierMasterController {
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
         this.tracker = angular.copy(this.originalTracker);
         this.activate();
+        this.loadGVendor(); 
         this.initUISortingOptions();
         this.isQueryBuilderExpanded = false;
         // this.populateCodes();
@@ -67,6 +68,12 @@ class SupplierQueryController extends SupplierMasterController {
             this.loadSupplierList(this.domain.getQuery());
         //} 
         this.getUserSavedQueries();
+        
+        let self = this;
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+                self.loadGVendor();    
+           });  
     }
 
     getUserSavedQueries() {
@@ -207,6 +214,7 @@ class SupplierQueryController extends SupplierMasterController {
                 if(this.smRowData){
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
+                    super.getSupplierSites();
                     this.domain.currentSupplierNumber = this.smRowData.supplier;
                 }
             }         
@@ -446,6 +454,8 @@ class SupplierQueryController extends SupplierMasterController {
     activate() {
         super.activate();
         this.loadSMListGrid();
+        this.smRecord = {};
+        this.smLineItem = {};
         // this.populateCodes();
     }
 
@@ -1029,6 +1039,38 @@ populateCodes() {
 
        
 }
+
+loadGVendor(){
+    let gVendorRequestDto = {
+        vnumber: this.domain.currentSupplierNumber,
+        businessUnit: this.userData.businessUnit
+    };
+    this.dataService.getGVendor(gVendorRequestDto)
+            .then(data => {
+                this.smRecord.supplier = data.data.vnumber;
+                this.smRecord.supplierName = data.data.vname;
+                this.smRecord.mrp_Status = data.data.mrp_Status;
+                this.smRecord.parentSupplierID = data.data.parentVNumber;
+                this.smRecord.poYearToDate = data.data.poYrToDateAmt;
+                this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
+                this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
+                this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
+                this.smRecord.attachmentGrp = data.data.attachmentGrp;
+                this.smLineItem.vtype = data.data.vtype;
+                this.smRecord.supplierMtsn = data.data.supplierMtsn;
+                this.smRecord.appliesToFracas = data.data.appliesToFracas;
+                this.smRecord.fromHost = data.data.fromHost;
+                this.smRecord.vstatus = data.data.vstatus;
+                this.smRecord.rstatus = data.data.rstatus;
+                this.smRecord.supplierStatus = data.data.supplierStatus;
+                this.smRecord.businessUnit = data.data.businessUnit;
+                this.smRecord.dateLastLogin = data.data.dateLastLogin;
+                this.smRecord.lastReceipt = data.data.VLastRec;
+
+                super.setHeaderInfo(this.smRecord);
+            });
+  }
+
 
 onOperationChange(bindValue,id) {
         let menu = this.lookUpUIElementById[id];
