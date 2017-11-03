@@ -44,7 +44,6 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
@@ -401,7 +400,7 @@ public class SourceInspectionService {
 
         // load existing ri criteria
         response.setLotQty(request.getLotQty());
-        List<RiResult> riResultList = riResultDAO.getRiResultList(request.getBusinessUnit(), request.getRisn());
+        List<RiSrcResult> riResultList = riResultDAO.getRiResultList(request.getBusinessUnit(), request.getRisn());
         response.setRisn(request.getRisn());
         List<SourceInspectionCriteriaDTO> siCriteriaDTOList = transformIpResults(riResultList, riSetup, response);
         response.setSiCriteriaDTO(siCriteriaDTOList);
@@ -409,19 +408,19 @@ public class SourceInspectionService {
         return response;
     }
     
-    private List<SourceInspectionCriteriaDTO> transformIpResults(List<RiResult> riResultList, RiSetup riSetup, SiIdentificationResponseDTO response) throws Exception {
+    private List<SourceInspectionCriteriaDTO> transformIpResults(List<RiSrcResult> riResultList, RiSetup riSetup, SiIdentificationResponseDTO response) throws Exception {
         List<SourceInspectionCriteriaDTO> sourceInspectionCriteriaDTOList = new ArrayList();
         Long lotQty = Long.valueOf(response.getLotQty());
        // IpSetup ipSetup = inspectionResponseDTO.getIpSetup();
         
-        for (RiResult riResult : riResultList) {
+        for (RiSrcResult riResult : riResultList) {
             SourceInspectionCriteriaDTO sourceInspectionCriteriaDTO = new SourceInspectionCriteriaDTO();
             CriteriaIntfc riCriteria = null;
             RiCommCritIntfc riCommCrit = null;
 
             BeanUtils.copyProperties(riResult, sourceInspectionCriteriaDTO);
 
-            sourceInspectionCriteriaDTO.setPk(riResult.getRiResultPk());
+            sourceInspectionCriteriaDTO.setPk(riResult.getRiSrcResultPk());
             sourceInspectionCriteriaDTO.setLoginID(riResult.getLoginId());
             sourceInspectionCriteriaDTO.setCritSn(riResult.getCritSn());
 
@@ -529,8 +528,8 @@ public class SourceInspectionService {
         // Add measurements
         List<RiNumResult> riNumResultList = null;
         if (riResultList.size() > 0) {
-            RiResult firstRiResult = riResultList.get(0);
-            riNumResultList = inspectionDAO.getRiNumResultByRISN(firstRiResult.getRisn(), firstRiResult.getBusinessUnit());
+            RiSrcResult firstRiResult = riResultList.get(0);
+            riNumResultList = inspectionDAO.getRiNumResultByRISN(firstRiResult.getSrcsn(), firstRiResult.getBusinessUnit());
         }
         long rowOrder = 1;
         List<SourceInspectionCriteriaDTO> criteriaAndMeasurementCombinedList = new ArrayList();
@@ -854,9 +853,9 @@ public class SourceInspectionService {
         List<SourceInspectionCriteriaDTO> critList = new ArrayList();
 
         for (SourceInspectionCriteriaDTO dto : siInitiateResponseDTO.getSiCriteriaDTO()) {
-            RiResult riResult = new RiResult();
+            RiSrcResult riResult = new RiSrcResult();
             riResult = DTOHelper.riCriteriaToRiResult(riResult, dto);
-            riResult.setRisn(siRecord.getRisn());
+            riResult.setSrcsn(siRecord.getRisn());
             riResult.setRevision(1);
             riResult.setLoginId(dto.getWhoModified());
             riResult.setRevisionDate(null);
@@ -1549,7 +1548,7 @@ public class SourceInspectionService {
 
         if (saveInspectionRowRequestDTO.isIsCriteriaRowSaving()) {
             for (SiInspectionSaveCritDTO inspectionSaveCritDTO : saveInspectionRowRequestDTO.getRiCrit()) {
-                RiResult riResult = new RiResult();
+                RiSrcResult riResult = new RiSrcResult();
                 if (!inspectionSaveCritDTO.isIsNewCriteriaRow()) {
                     riResult = inspectionDAO.getRiResult(inspectionSaveCritDTO.getBusinessUnit(), siRecord.getRisn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritSn(), inspectionSaveCritDTO.getCritType());
                 }
@@ -1587,7 +1586,7 @@ public class SourceInspectionService {
 
                 riResult.setBlankInstMtsn(inspectionSaveCritDTO.getBlankInstructionsMTSN() == null ? 0 : inspectionSaveCritDTO.getBlankInstructionsMTSN());
                 riResult.setCritSn(inspectionSaveCritDTO.getCritSn());
-                riResult.setRisn(saveInspectionRowRequestDTO.getRisn());
+                riResult.setSrcsn(saveInspectionRowRequestDTO.getRisn());
                 riResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 riResult.setRevision(riResult.getRevision() + 1L);
                 riResult.setIntCritType("N");
@@ -1597,7 +1596,7 @@ public class SourceInspectionService {
                 inspectionDAO.saveRiResult(riResult);
 
                 if (inspectionSaveCritDTO.isIsSuppressedCriteriaClearing()) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
-                    List<RiNumResult> riNumResultList = inspectionDAO.getRiNumResultByCrit(riResult.getRisn(), riResult.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType());
+                    List<RiNumResult> riNumResultList = inspectionDAO.getRiNumResultByCrit(riResult.getSrcsn(), riResult.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType());
                     for (RiNumResult ipr : riNumResultList) {
                         ipr.setAttribute(inspectionSaveCritDTO.getAttribute());
                         ipr.setMeasure(inspectionSaveCritDTO.getMeasure());
