@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.dao.RiSrcResultDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -162,9 +161,6 @@ public class SourceInspectionService {
     
     @Autowired
     private RiSerialsDAO riSerialsDAO;
-    
-    @Autowired
-    private RiSrcResultDAO riSrcResultDAO;
     
     @Autowired
     private RiReceiverClauseDAO riReceiverClauseDAO;
@@ -823,21 +819,6 @@ public class SourceInspectionService {
 
         }
             
-        // Save all criteria codes
-        for (SourceInspectionCriteriaDTO siCriteriaDTO : siInitiateResponseDTO.getSiCriteriaDTO()) {
-            RiSrcResult riSrcResult = new RiSrcResult();
-            riSrcResult.setSrcsn(siInitiateResponseDTO.getRiRecord().getRisn());
-            riSrcResult.setCritCode(siCriteriaDTO.getCritCode());
-            org.springframework.beans.BeanUtils.copyProperties(siCriteriaDTO, riSrcResult);
-            //riSrcResult.setCritRev(); //TODO Need to update
-            riSrcResult.setPassQty(BigDecimal.ZERO); //TODO need to update
-            riSrcResult.setBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
-            riSrcResult.setOriginatingBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
-            riSrcResult.setIntCritType("N");
-            riSrcResult.setFaiComplete("F");
-            riSrcResultDAO.saveSiCritResults(riSrcResult);
-        }
-        
         //Save Serials numbers 
         for (String serial : siInitiateRequestDTO.getSerials()) {
             RiSerial riSerial = new RiSerial();
@@ -851,7 +832,8 @@ public class SourceInspectionService {
         }
         
         List<SourceInspectionCriteriaDTO> critList = new ArrayList();
-
+        
+        // Save all criteria codes
         for (SourceInspectionCriteriaDTO dto : siInitiateResponseDTO.getSiCriteriaDTO()) {
             RiSrcResult riResult = new RiSrcResult();
             riResult = DTOHelper.riCriteriaToRiResult(riResult, dto);
