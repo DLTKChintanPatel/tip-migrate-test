@@ -726,24 +726,11 @@ class AppController extends ComponentController {
         //     this.setURL('app.wolist');  
         // }
         this.logout = () =>{
-            let loginId = this.dataService.getUser().getUserData().loginId;
-            let businessUnit = this.dataService.getUser().getUserData().businessUnit;
-            dataService.logout(loginId, businessUnit, false).then(result => {
-                    dataService.springLogout().then(result2 => {
-                        window.location.replace("login.html");
-                    });
-            });     
-            
-            // dataService.springLogout().then(result => {
-            //     REST.get(this).setMRUToDb().then(mruData1 => {
-            //         let asd = mruData1.data;
-            //         //REST.get(this).setMRU(this.mruTempData);
-            //         console.log("MRU SETTTT........",asd);
-            //     });
-            //     console.log('Loging out',result.data);
-            //     window.location.replace("login.html");
-            // });     
+            $log.info("app.controller logout");
+            this.$scope.$parent.$broadcast("tip:logout", "logout");
+            console.log("app.controller logout invoked");        
         }
+        
         this.goHome = () =>{  //Called from session timeout logout modal dialog. 
             $log.info('Redirect to home.html.');
             this.cleanup();  //Remove listeners. 

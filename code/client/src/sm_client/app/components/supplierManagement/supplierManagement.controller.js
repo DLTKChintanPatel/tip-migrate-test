@@ -14,7 +14,22 @@ class SupplierManagementController extends ComponentController{
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });          
+        });   
+        
+        $scope.$on('tip:logout', (event) => {
+            $log.info("suppliermanagement tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
                           
     }
 }

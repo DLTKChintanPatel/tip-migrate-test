@@ -799,21 +799,25 @@ class CaIdentificationController extends CorrectiveActionController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // this.saveData();            
-            if (
-                (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) 
-                && this.caRecord && this.caRecord.casn) {
+        switch(eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();            
+                if (
+                    (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) 
+                    && this.caRecord && this.caRecord.casn) {
 
-                    super.unlockCa(this.caRecord.casn);
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler") {
-            super.cleanup();
-            this.saveData(true);
+                        super.unlockCa(this.caRecord.casn);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
+                break;
         }
         return doLogout;
     }  

@@ -1120,7 +1120,7 @@ class DataService {
 
     unlockAudit(params, cleanup){
         if (cleanup) {
-            return this.doSyncPut('audit/unlock', params);
+            return this.doSyncPut('audit/unlockLogout', params);
         } else {
             return this.doPut('audit/unlock', params);
         }

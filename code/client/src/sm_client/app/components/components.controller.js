@@ -281,20 +281,30 @@ class ComponentController {
 
     removeOrAddListeners(add) {
 
-        removeEventListener("message", this.messageHandler);
-        removeEventListener("beforeunload", this.beforeunloadHandler);
-        //removeEventListener("unload", this.unloadHandler);
-
+        if ( window.addEventListener ) {
+            $log.info("removeOrAddListeners remove: " + "window");
+            window.removeEventListener("message", this.messageHandler, false);
+            window.removeEventListener("beforeunload", this.beforeunloadHandler, false);
+            window.removeEventListener("unload", this.unloadHandler, false);
+        } else {
+            $log.info("removeOrAddListeners remove: " + "no window");
+            detachEvent("onmessage", this.messageHandler);
+            detachEvent("onunload", this.unloadHandler);
+            detachEvent("onbeforeunload", this.beforeunloadHandler);
+        }
+        
         if (add) {
             if (window.addEventListener) {
+                $log.info("removeOrAddListeners add: " + "window");
                 window.addEventListener("message", this.messageHandler, false);
                 window.addEventListener("beforeunload", this.beforeunloadHandler, false);
-                //window.addEventListener("unload", this.unloadHandler, false);  //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
+                window.addEventListener("unload", this.unloadHandler, false);  //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
             }
             else {
+                $log.info("removeOrAddListeners add: " + "no window");
                 attachEvent("onmessage", this.messageHandler);
+                attachEvent("onunload", this.unloadHandler);
                 attachEvent("onbeforeunload", this.beforeunloadHandler);
-                //attachEvent("onunload", this.unloadHandler);
             }
         }
     }
@@ -311,11 +321,19 @@ class ComponentController {
 
     }
 
-    logout(sync) {
-        $log.info("Logout");
+    springlogout() {
+        this.dataService.springLogout().then(result2 => {
+            window.location.replace("login.html");
+        });
+    }
+
+    logout(dologout) {
+        $log.info("Component Logout");
         let user = this.getUser();
-        this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), sync);
-        //this.dataService.springLogout(sync);
+        if ( dologout ) {
+            this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
+        }   
+        this.springlogout();
     }
 
     cleanup(eventType) {

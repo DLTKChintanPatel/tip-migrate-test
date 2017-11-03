@@ -42,6 +42,21 @@ class ProcessMonthlyResultsController extends ComponentController {
             this.vari = this.dataService.returnLanguage();
         });
 
+        $scope.$on('tip:logout', (event) => {
+            $log.info("processMonthly tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+
         this.setToFromDates();
     }
 
