@@ -1460,3 +1460,5 @@ REMOVE_CHART_DESC = Are you sure you want to remove this chart from the dashboar
 REMOVE_CHART = Remove Chart
 INFORMATION = Information
 DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard
+QIC_CODE = QIC Code
+QIC_WEIGHT = QIC Weight
