@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.dao.RiSrcResultDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -162,9 +161,6 @@ public class SourceInspectionService {
     
     @Autowired
     private RiSerialsDAO riSerialsDAO;
-    
-    @Autowired
-    private RiSrcResultDAO riSrcResultDAO;
     
     @Autowired
     private RiReceiverClauseDAO riReceiverClauseDAO;
