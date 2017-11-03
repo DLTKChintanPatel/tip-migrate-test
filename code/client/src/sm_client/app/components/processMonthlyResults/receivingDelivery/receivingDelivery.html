@@ -20,13 +20,17 @@
             </div>
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="col-sm-12">
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-4 col-sm-12">
                     <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
                     <input type="text" size="4" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays">
                 </div>
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-4 col-sm-12">
                     <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
                     <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays">
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <label for="">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
+                    <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr">
                 </div>
                 <div class="col-sm-12">&nbsp;</div>
                 <div class="col-md-6 col-sm-12">
@@ -95,21 +99,17 @@
                             <input type="text" size="4" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate">
                         </div>
                         <div class="col-sm-12">
-                            <div class="col-sm-1"></div>
+                            <div class="col-sm-4"></div>
                             <div class="col-sm-5"><label for="">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                             <div class="col-sm-3">
                                 <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result">
                             </div>
-                            <div class="col-sm-1"></div>
+                            
                         </div>
                         <div class="col-sm-12">&nbsp;</div>
                     </div>
                 </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="col-sm-12">
-                        <label for="">{{vm.vari[0].ACTIVITY}}</label>
-                        <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr">
-                    </div>
+                <div class="col-md-6 col-sm-12">         
                     <div class="col-md-5 col-sm-12">
                         <div class="col-sm-12">
                             <div class="radio">

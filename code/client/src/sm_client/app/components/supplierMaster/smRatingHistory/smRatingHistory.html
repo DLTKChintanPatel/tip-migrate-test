@@ -1,20 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_ratingHistory">
     <div id="SMRatingHistoryParentId" class="white-bk" ng-show="!vm.showRatingHistoryDetailView">
         <div class="row">
-            <div class="col-sm-7">
-                <button class="btn btn-default" ng-click="vm.clickFirst()" ng-disabled="vm.isSmRatingViewOnly">
-                    <span class="glyphicon glyphicon-step-backward "></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickPrevious()"  ng-disabled="vm.isSmRatingViewOnly">
-                    <span class="glyphicon glyphicon-backward "></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickNext()"  ng-disabled="vm.isSmRatingViewOnly">
-                    <span class="glyphicon glyphicon-forward "></span>
-                </button>
-                <button class="btn btn-default" ng-click="vm.clickLast()"  ng-disabled="vm.isSmRatingViewOnly">
-                    <span class="glyphicon glyphicon-step-forward "></span>
-                </button>
-            </div>
         </div>
         <tipgrid 
             gridcontainer="vm.smRatingHistoryGridContainer" 

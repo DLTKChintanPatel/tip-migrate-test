@@ -2,13 +2,13 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SmRatingHistoryController extends SupplierMasterController {
     constructor(smRatingHistoryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
         super('smRatingHistory', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
 
-        this.location =  $location;
+        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.supplierMasterDomain = suppliermasterdomain;
         this.smRatingHistoryService = smRatingHistoryService;
@@ -19,9 +19,9 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.isSmRatingViewOnly = false;
         this.gridCanEdit = true;
-        if(this.domain.getSmRatingHistory().length > 0){
+        if (this.domain.getSmRatingHistory().length > 0) {
             this.smRatingHistoryGridData = this.domain.getSmRatingHistory();
-        }else{
+        } else {
             // this.loadSMListGrid();
             this.loadRatingHistoryGrid();
         }
@@ -29,14 +29,14 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.activate();
         this.initUISortingOptions();
         var self = this;
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+        $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
-            self.loadRatingHistoryGrid();    
-        });  
-           
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
-            self.loadRatingHistoryGrid();    
-        }); 
+            self.loadRatingHistoryGrid();
+        });
+
+        $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+            self.loadRatingHistoryGrid();
+        });
     }
 
     activate() {
@@ -46,13 +46,13 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.applyMenuItemAccess();
     }
 
-  getRatingHistoryGridConfig(){
+    getRatingHistoryGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.vari[0]);
-        gridConfig['editing'] =  {
+        gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
@@ -67,7 +67,7 @@ class SmRatingHistoryController extends SupplierMasterController {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.smRatingHistoryGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.currentRating = e.component.getSelectedRowsData(0)[0];
                 // if(this.smRowData){
@@ -106,7 +106,7 @@ class SmRatingHistoryController extends SupplierMasterController {
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.gridConfigList, this.vari[0]);
-        
+
         return gridConfig;
     }
 
@@ -123,7 +123,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });
-                }else{
+                } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;
                     this.domain.setSmRatingHistory(this.smRatingHistoryGridData);
@@ -149,8 +149,8 @@ class SmRatingHistoryController extends SupplierMasterController {
     //     this.navigateToIdentification(params);
     // }
 
-     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-     initUISortingOptions() {
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMRatingHistoryDetailParentId .tipitem',
             'ui-floating': true,
@@ -467,146 +467,146 @@ class SmRatingHistoryController extends SupplierMasterController {
         ];
 
         this.ratingOverall = [
-             {
+            {
 
-                 id: "overall1Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_1_MONTH",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall1Month",
-             },
-             {
-                 id: "overall3Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_3_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall3Month",
-             },
-             {
-                 id: "overall6Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_6_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall6Month",
-             },
-             {
-                 id: "overall12Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_12_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall12Month",
-             }
+                id: "overall1Month",
+                elementType: "input",
+                displayLabelID: "OVERALL_1_MONTH",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "overall1Month",
+            },
+            {
+                id: "overall3Month",
+                elementType: "input",
+                displayLabelID: "OVERALL_3_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "overall3Month",
+            },
+            {
+                id: "overall6Month",
+                elementType: "input",
+                displayLabelID: "OVERALL_6_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "overall6Month",
+            },
+            {
+                id: "overall12Month",
+                elementType: "input",
+                displayLabelID: "OVERALL_12_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "overall12Month",
+            }
         ];
 
         this.ratingDelivery = [
-             {
-                 id: "delivery1Month",
-                 elementType: "input",
-                 displayLabelID: "DELIVERY_1_MONTH",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "delivery1Month",
-             },
-             {
-                 id: "delivery3Month",
-                 elementType: "input",
-                 displayLabelID: "DELIVERY_3_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "delivery3Month",
-             },
-             {
-                 id: "delivery6Month",
-                 elementType: "input",
-                 displayLabelID: "DELIVERY_6_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "delivery6Month",
-             },
-             {
-                 id: "delivery12Month",
-                 elementType: "input",
-                 displayLabelID: "DELIVERY_12_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "delivery12Month",
-             }
+            {
+                id: "delivery1Month",
+                elementType: "input",
+                displayLabelID: "DELIVERY_1_MONTH",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "delivery1Month",
+            },
+            {
+                id: "delivery3Month",
+                elementType: "input",
+                displayLabelID: "DELIVERY_3_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "delivery3Month",
+            },
+            {
+                id: "delivery6Month",
+                elementType: "input",
+                displayLabelID: "DELIVERY_6_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "delivery6Month",
+            },
+            {
+                id: "delivery12Month",
+                elementType: "input",
+                displayLabelID: "DELIVERY_12_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "delivery12Month",
+            }
         ];
 
         this.ratingQuality = [
-             {
-                 id: "quality1Month",
-                 elementType: "input",
-                 displayLabelID: "QUALITY_1_MONTH",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "quality1Month",
-             },
-             {
-                 id: "quality3Month",
-                 elementType: "input",
-                 displayLabelID: "QUALITY_3_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "quality3Month",
-             },
-              {
-                 id: "quality6Month",
-                 elementType: "input",
-                 displayLabelID: "QUALITY_6_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "quality6Month",
-             },
-              {
-                 id: "quality12Month",
-                 elementType: "input",
-                 displayLabelID: "QUALITY_12_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "quality12Month",
-             }
-         ];
+            {
+                id: "quality1Month",
+                elementType: "input",
+                displayLabelID: "QUALITY_1_MONTH",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "quality1Month",
+            },
+            {
+                id: "quality3Month",
+                elementType: "input",
+                displayLabelID: "QUALITY_3_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "quality3Month",
+            },
+            {
+                id: "quality6Month",
+                elementType: "input",
+                displayLabelID: "QUALITY_6_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "quality6Month",
+            },
+            {
+                id: "quality12Month",
+                elementType: "input",
+                displayLabelID: "QUALITY_12_MONTH_AVG",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "currentRating",
+                bindValue: "quality12Month",
+            }
+        ];
 
         this.riDeliveryPieces = [
             {
@@ -1043,7 +1043,7 @@ class SmRatingHistoryController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }

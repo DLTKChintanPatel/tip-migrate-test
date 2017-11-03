@@ -2026,6 +2026,9 @@ page-footer .page-footer-inner {
 .fa-file-o:before {
   content: "\f016"; }
 
+.fa-truck:before {
+  content: "\f0d1"; }
+
 /* Page sidebar */
 .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover,
 .page-sidebar {

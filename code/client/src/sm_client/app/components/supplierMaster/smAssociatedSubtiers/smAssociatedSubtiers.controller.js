@@ -284,39 +284,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtSave = false;
         this.subtCancel = false;
     }
-    
-    clickPrevious() {
-        $log.info('clickPrevious');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
-    }
-    
-    clickNext() {
-        $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.smAssociatedSubtiersGridData.length-1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
-        
-    }
-    
-    clickFirst() {
-        $log.info('clickFirst');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(0);     
-    }
-
-    clickLast() {
-        $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.smAssociatedSubtiersGridData.length-1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.smAssociatedSubtiersGridData.length-1);     
-    }
 
     setDomainData(result){
         this.smRecords = result;

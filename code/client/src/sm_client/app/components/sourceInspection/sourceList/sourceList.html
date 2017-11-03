@@ -33,7 +33,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
-                                    <label>{{vm.vari[0].SUPPLIER}}</label>
+                                    <label>{{vm.vari[0].SUPPLIER}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">
                                     <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers"></select>  
@@ -53,7 +53,7 @@
                             </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
-                                    <label>{{vm.vari[0].PO_NUMBER}}</label>
+                                    <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">    
                                     <input type="text"  ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
@@ -62,7 +62,7 @@
                             </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
-                                    <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                    <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">    
                                     <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
@@ -92,7 +92,7 @@
                             </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
-                                    <label>{{vm.vari[0].INSPQTY}}</label>
+                                    <label>{{vm.vari[0].INSPQTY}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">    
                                     <input type="number" class="form-control"  ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
