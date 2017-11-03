@@ -69,10 +69,8 @@ public class SupplierRatingAgentService {
 //                        "\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbRange\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"DEFAULT\",\"SRCategory_CommRef\":\"DEFAULT\",\n" +
 //                        "\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"Warnings\"}}";
 
-        FutureTask<SupplierPerformanceResponseDTO> task = null;
-        List<Callable<SupplierPerformanceResponseDTO>> callables = new ArrayList<>();
-        Map<FutureTask<SupplierPerformanceResponseDTO>, Callable<SupplierPerformanceResponseDTO>> map = new HashMap<>();
-    
+        List<Future<SupplierPerformanceResponseDTO>> futures = new ArrayList<Future<SupplierPerformanceResponseDTO>>(10);
+        
         SupplierMonthlyResultOptions supplierMonthlyResultOptions = getSuppliersRatingConfig(data);        
         processOverrides( supplierMonthlyResultOptions, data);
           
@@ -97,14 +95,18 @@ public class SupplierRatingAgentService {
                     month = String.format("%02d", DateUtils.getMonthFromDate(nextDate));
                     data.setRatingMonth(month);
                     data.setRatingYear(year);
-                    
-                    supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
+                    supplierRatingCallable.setSupplierPerformanceRequestDTO(new SupplierPerformanceRequestDTO(
+                                                                            data.getAgentType(), 
+                                                                            data.getBusinessUnit(), 
+                                                                            data.getSupplier(), 
+                                                                            data.getPartNumber(), 
+                                                                            data.getCommodityCode(), 
+                                                                            month, 
+                                                                            year, 
+                                                                            data.getDebugMode(), 
+                                                                            data.getSiteCode()));
                     callable = supplierRatingCallable;
-                    task = new FutureTask (callable);
-                    callables.add(callable);
-                    map.put(task, callable);
-                    
-                    executor.submit(task);                    
+                    futures.add(executor.submit(callable));                    
                 }
             
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns)) ||
@@ -118,28 +120,36 @@ public class SupplierRatingAgentService {
 
                 supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
                 callable = supplierRatingCallable;
-                task = new FutureTask (callable);
-                executor.submit(task);
+                    
+                futures.add(executor.submit(callable));                    
+                                    
                 
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.SPECIFIC.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))||
                       ("S".equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))){
                 
                 supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
                 callable = supplierRatingCallable;
-                task = new FutureTask (callable);
-                executor.submit(task);
-            
+                    
+                futures.add(executor.submit(callable));                    
+                
             } else {
                 String errorMessage = "Invalid MONTH TYPE" + supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns;
                 logger.error(errorMessage);
                 throw new Exception(errorMessage);
             }
 
-            try{                
-                SupplierPerformanceResponseDTO result = task.get();
-                System.out.println(result);
-                System.out.println(data + " tasks submited");
-                //return result;
+            try{    
+                
+                for(Future<SupplierPerformanceResponseDTO> future : futures){
+                  SupplierPerformanceResponseDTO result = future.get();
+                  logger.info(result);
+                }
+//               executor.shutdown();
+//                if(executor.awaitTermination(10, TimeUnit.SECONDS)) {
+//                  System.out.println("tasks completed");
+//                }else{
+//                  System.out.println("Executor is shutdown now");
+//                }
             } catch( Exception ex ){
                 SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
                 response.setMessage("Service failed due to unexpected exception.");
@@ -158,10 +168,15 @@ public class SupplierRatingAgentService {
 //                        "\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbRange\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"DEFAULT\",\"SRCategory_CommRef\":\"DEFAULT\",\n" +
 //                        "\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"Warnings\"}}";
 
-        FutureTask<SupplierPerformanceResponseDTO> task = null;
-        List<Callable<SupplierPerformanceResponseDTO>> callables = new ArrayList<>();
+        List<Future<SupplierPerformanceResponseDTO>> futures = new ArrayList<Future<SupplierPerformanceResponseDTO>>(10);
         
-        SupplierMonthlyResultOptions supplierMonthlyResultOptions = getSuppliersRatingConfig(data);        
+        SupplierMonthlyResultOptions supplierMonthlyResultOptions = getSuppliersRatingConfig(data);
+        
+        String scheduleInterval = (StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.scheduleInterval)?"1":supplierMonthlyResultOptions.supplierMonthlyResultConfig.scheduleInterval);
+        int interval = Integer.parseInt(scheduleInterval);
+        String scheduleType = (StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.scheduleType)?"MINUTES":supplierMonthlyResultOptions.supplierMonthlyResultConfig.scheduleType);
+        TimeUnit type = this.convertScheduleType(scheduleType);
+        
         processOverrides( supplierMonthlyResultOptions, data);
         supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns = "R";
             String year = null;
@@ -184,13 +199,20 @@ public class SupplierRatingAgentService {
                     month = String.format("%02d", DateUtils.getMonthFromDate(nextDate));
                     data.setRatingMonth(month);
                     data.setRatingYear(year);
-                    
-                    supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
-                    callable = supplierRatingCallable;
-                    
-                    Future<SupplierPerformanceResponseDTO> scheduledTask = executor.schedule(callable, 2, TimeUnit.MINUTES);
-                    callables.add(callable);
-                    scheduledMap.put(scheduledTask, callable);
+                    logger.info(data);
+                    //supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
+                    supplierRatingCallable.setSupplierPerformanceRequestDTO(new SupplierPerformanceRequestDTO(
+                                                                            data.getAgentType(), 
+                                                                            data.getBusinessUnit(), 
+                                                                            data.getSupplier(), 
+                                                                            data.getPartNumber(), 
+                                                                            data.getCommodityCode(), 
+                                                                            month, 
+                                                                            year, 
+                                                                            data.getDebugMode(), 
+                                                                            data.getSiteCode()));
+                    callable = supplierRatingCallable;            
+                    executor.schedule(callable, interval, type);
                 }
             
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns)) ||
@@ -204,17 +226,15 @@ public class SupplierRatingAgentService {
 
                 supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
                 callable = supplierRatingCallable;
-                task = new FutureTask (callable);
-                executor.submit(task);
+                executor.schedule(callable, interval, type);
                 
             } else if ((SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.SPECIFIC.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))||
                       ("S".equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns))){
                 
                 supplierRatingCallable.setSupplierPerformanceRequestDTO(data);
                 callable = supplierRatingCallable;
-                task = new FutureTask (callable);
-                executor.submit(task);
-            
+                executor.schedule(callable, interval, type);
+                
             } else {
                 String errorMessage = "Invalid MONTH TYPE" + supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns;
                 logger.error(errorMessage);
@@ -222,11 +242,18 @@ public class SupplierRatingAgentService {
             }
             
             try{
-                
-                SupplierPerformanceResponseDTO result = task.get();
-                System.out.println(result);
-                System.out.println(data + " tasks submited");
-                //return result;
+                              
+//                for(Future<SupplierPerformanceResponseDTO> future : futures){
+//                  SupplierPerformanceResponseDTO result = future.get();
+//                  logger.info(result);
+//                }
+//                executor.shutdown();
+//                if(executor.awaitTermination(10, TimeUnit.SECONDS)) {
+//                  System.out.println("tasks completed");
+//                }else{
+//                  System.out.println("Executor is shutdown now");
+//                }
+
             } catch( Exception ex ){
                 SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
                 response.setMessage("Service failed due to unexpected exception.");
@@ -258,11 +285,11 @@ private void processOverrides( SupplierMonthlyResultOptions supplierMonthlyResul
             if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode))
                 request.setSiteCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode);
             
-            request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.includeChildSuppliers);
+            //request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.includeChildSuppliers);
             if ("ALL".equalsIgnoreCase(supplierMonthlyResultOptions.supplierMonthlyResultConfig.ratingType)){
                 request.setRatingByCommodityCode(Boolean.TRUE);
                 request.setRatingByPartNumber(Boolean.TRUE);
-                request.setRatingBySupplier(Boolean.FALSE);
+                request.setRatingBySupplier(Boolean.TRUE);
             }
     }
 
@@ -287,4 +314,17 @@ private void processOverrides( SupplierMonthlyResultOptions supplierMonthlyResul
         }
         return supplierMonthlyResultOptions;
     }
+ 
+    private TimeUnit convertScheduleType( String scheduleType ) {
+    
+        if ("MINUTES".equalsIgnoreCase(scheduleType))
+            return TimeUnit.MINUTES;
+        else if ("HOURS".equalsIgnoreCase(scheduleType))
+            return TimeUnit.HOURS;
+        else if ("DAYS".equalsIgnoreCase(scheduleType))
+            return TimeUnit.DAYS;
+        else
+            return TimeUnit.MINUTES;
+    }
+ 
 }

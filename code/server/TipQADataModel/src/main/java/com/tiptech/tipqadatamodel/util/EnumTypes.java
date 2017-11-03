@@ -132,4 +132,13 @@ public final class EnumTypes {
         COMMODITY,
         ALL
     };
+
+    public static enum SUPPLIER_PERFORMANCE_SCHEDULE_TYPE {
+        MINUTES,
+        HOURS,
+        DAYS        
+    };
+    
+
+
 }

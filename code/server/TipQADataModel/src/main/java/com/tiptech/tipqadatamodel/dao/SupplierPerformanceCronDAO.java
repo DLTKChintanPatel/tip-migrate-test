@@ -45,7 +45,7 @@ public class SupplierPerformanceCronDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
-        query.setParameter("AGENT_TYPE", "SRMNTHRSLT");
+        query.setParameter("AGENT_TYPE", request.getAgentType());
 
         Clob queryResult = (Clob)query.uniqueResult();
         

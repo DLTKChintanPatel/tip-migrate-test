@@ -31,6 +31,25 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
     private String srCategoryPartNumber;  /* cron */
     private String srCategoryCommodity;  /* cron */
     private Boolean debugMode;
+    private String businessUnit;
+    private String agentType;
+
+  
+    public SupplierPerformanceRequestDTO() {
+    }
+
+    
+    public SupplierPerformanceRequestDTO(String agentType, String businessUnit, String supplier, String partNumber, String commodityCode, String ratingMonth, String ratingYear, Boolean debugMode, String siteCode) {
+        this.agentType = agentType;
+        this.businessUnit = businessUnit;
+        this.supplier = supplier;
+        this.partNumber = partNumber;
+        this.commodityCode = commodityCode;
+        this.ratingMonth = ratingMonth;
+        this.ratingYear = ratingYear;
+        this.debugMode = debugMode;
+        this.siteCode = siteCode;
+    }
 
     public Boolean getRatingBySupplier() {
         return ratingBySupplier;
@@ -172,8 +191,30 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         return debugMode;
     }
 
+    
     public void setDebugMode(Boolean debugMode) {
         this.debugMode = debugMode;
+    }
+
+        public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    public String getAgentType() {
+        return agentType;
+    }
+
+    public void setAgentType(String agentType) {
+        this.agentType = agentType;
+    }
+
+    @Override
+    public String toString() {
+        return "SupplierPerformanceRequestDTO{" + "supplier=" + supplier + ", partNumber=" + partNumber + ", commodityCode=" + commodityCode + ", ratingMonth=" + ratingMonth + ", ratingYear=" + ratingYear + ", ratingEndMonth=" + ratingEndMonth + ", ratingEndYear=" + ratingEndYear + ", monthType=" + monthType + ", siteCode=" + siteCode + '}';
     }
 
  
