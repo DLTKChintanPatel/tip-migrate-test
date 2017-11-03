@@ -24,7 +24,7 @@ class sourceIdentificationService {
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
             //beginningSN
             //endingSN
-            "serials":  ["AK2001","AK2002"] //TODO Need to update
+            "serials":  ["AK2001"] //TODO Need to update
             
         }
         return this.dataService.getInitiatedCritData(request).then(result => result.data);
