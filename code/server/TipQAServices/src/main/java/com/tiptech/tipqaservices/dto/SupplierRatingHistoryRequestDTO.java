@@ -12,6 +12,7 @@ public class SupplierRatingHistoryRequestDTO {
     private String supplier;
     private String businessUnit;
     private String masterBusinessUnit;
+    private String siteCode;
 
     public String getSupplier() {
         return supplier;
@@ -36,5 +37,15 @@ public class SupplierRatingHistoryRequestDTO {
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
     }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+    
+    
 
 }

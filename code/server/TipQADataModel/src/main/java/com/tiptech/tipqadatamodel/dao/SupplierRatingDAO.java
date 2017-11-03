@@ -190,7 +190,7 @@ public class SupplierRatingDAO {
             List<String> businessUnitMBUList) {
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS ");
+        sql.append("SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS, S.SITE_CODE ");
         sql.append("FROM G_VENDOR V, G_VENDOR_REPORT_SETUP R, G_VENDOR_SURVEY S ");
         sql.append("WHERE (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
         sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");

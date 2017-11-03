@@ -46,4 +46,27 @@ public class UtilDAO extends BaseDAO {
 
         }
     }
+    
+    public Date getDBCurrentDateForCountdown() {
+        String tsString = null;
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            
+            sql.append("SELECT CONVERT(VARCHAR(19), GETDATE(), 20)");
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            logger.debug("SQL query is : " + sql.toString());
+
+            tsString = (String) query.uniqueResult();
+            logger.debug("SQL query result is : " + tsString);
+
+        } catch (Throwable th) {
+            th.printStackTrace();
+        } finally {
+            Timestamp ts = Timestamp.valueOf(tsString);
+            Date currentDate = new Date(ts.getTime());
+            return currentDate;
+
+        }
+    }
 }
