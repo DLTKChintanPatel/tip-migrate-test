@@ -23,11 +23,20 @@ class SmRatingHistoryController extends SupplierMasterController {
             this.smRatingHistoryGridData = this.domain.getSmRatingHistory();
         }else{
             // this.loadSMListGrid();
-            this.loadRatingHistoryGrid(this.suppliermasterSelectedRow);
+            this.loadRatingHistoryGrid();
         }
         this.showRatingHistoryDetailView = false;
         this.activate();
         this.initUISortingOptions();
+        var self = this;
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            self.loadRatingHistoryGrid();    
+        });  
+           
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            self.loadRatingHistoryGrid();    
+        }); 
     }
 
     activate() {
@@ -101,8 +110,14 @@ class SmRatingHistoryController extends SupplierMasterController {
         return gridConfig;
     }
 
-    loadRatingHistoryGrid(params) {
+    loadRatingHistoryGrid() {
         $log.info('loadRatingHistoryGrid');
+        let params = {
+            supplier: this.domain.currentSupplierNumber,
+            siteCode: this.domain.getCurrentSiteCode(),
+            businessUnit: this.userData.businessUnit,
+            securityGroups: this.userData.securityGroups
+        }
         this.smRatingHistoryGridData = this.smRatingHistoryService.getSMRatingHistoryData(params)
             .then(data => {
                 $log.info('Received: ', data);

@@ -6,24 +6,13 @@ class smRatingHistoryService {
         this.dataService = dataService;
     }
 
-    getSMRatingHistoryData(data) {
-        $log.info('getSMRatingHistoryData');
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            supplier: data.supplier,
-            businessUnit: data.businessUnit,
-            securityGroups: userData.securityGroups
-        }
+    getSMRatingHistoryData(request) {
+        // $log.info('getSMRatingHistoryData');
         return this.dataService.getSMRatingHistory(request).then(result => result.data);
     }
 
     getListGridColumns(lang){
          let columns = [
-            {
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
             {
                 alignment: 'center',
                 dataField: 'ratingYear',
