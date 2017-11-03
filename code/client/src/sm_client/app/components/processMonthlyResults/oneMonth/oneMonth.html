@@ -3,7 +3,8 @@
         <div class="white-bk row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-12">&nbsp;</div>
-                <div class="col-sm-12">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-9">
                     <label for="">{{vm.vari[0].BLENDED_RATING}}</label>
                 </div>
                 <div class="col-sm-12">
@@ -224,15 +225,15 @@
                     <div class="col-sm-12">
                         <label for="">{{vm.vari[0].CURRENT_MONTHLY_ACTIVITY}}</label>
                     </div>
-                    <div class="col-sm-7"><label for="poActivity" style="float:right">{{vm.vari[0].PO_ACTIVITY}}</label></div>
+                    <div class="col-sm-7"><label for="poActivity" style="float:right">{{vm.vari[0].PURCHASING_ACTIVITY}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="4" class="form-control input-sm" id="poActivity" readonly ng-model="vm.domain.poDelivery.activeAbbr">
                     </div>
-                    <div class="col-sm-7"><label for="deliveryActivity" style="float:right">{{vm.vari[0].RI_ACTIVITY}}</label></div>
+                    <div class="col-sm-7"><label for="deliveryActivity" style="float:right">{{vm.vari[0].RECEIVING_ACTIVITY}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="4" class="form-control input-sm" id="deliveryActivity" readonly ng-model="vm.domain.riDelivery.activeAbbr">
                     </div>
-                    <div class="col-sm-7"><label for="ncActivity" style="float:right">{{vm.vari[0].NC_ACTIVITY}}</label></div>
+                    <div class="col-sm-7"><label for="ncActivity" style="float:right">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="4" class="form-control input-sm" id="ncActivity" readonly ng-model="vm.domain.ncRate.activeAbbr">
                     </div>
