@@ -58,26 +58,32 @@ class AuditIdentificationController extends AuditProcessController {
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "messageHandler") {
-            super.cleanup();
-        }
-        if (eventType === "stateChange") {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            if (super.getGoingToState() != "app.auditprocess.auditresult") {
-                this.unlockAudit();
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler") {
-            if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
-                this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                doLogout = false;
-            }
-            else {
+        switch(eventType) {
+            case "messageHandler":
                 super.cleanup();
-                this.unlockAudit(true);
-            }
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (super.getGoingToState() != "app.auditprocess.auditresult") {
+                    this.unlockAudit();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
+                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                    doLogout = true;
+                }
+                else {
+                    super.cleanup();
+                    this.unlockAudit(true);
+                    doLogout = false;
+                }
+                break;
+
         }
         return doLogout;
     }

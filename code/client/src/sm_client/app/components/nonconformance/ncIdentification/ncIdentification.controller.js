@@ -1369,19 +1369,25 @@ class NcIdentificationController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange" && this.ncRecord) {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // this.saveData();            
-            if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn);
+        if (this.ncRecord) {
+            switch(eventType) {
+                case "stateChange":
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();            
+                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
+                        super.unlockNc(this.ncRecord.ncsn);
+                    }
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    this.saveNcDataToDb(true);
+                    doLogout = false;
+                    break;
             }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler" && this.ncRecord ) {
-            $log.info("unloadHandler");
-            super.cleanup();
-            this.saveNcDataToDb(true);
         }
         return doLogout;
     }

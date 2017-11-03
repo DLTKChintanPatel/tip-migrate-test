@@ -1708,24 +1708,30 @@ class ncDispositionController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange" && this.ncRecord) {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // this.saveData();            
-            if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
-                super.unlockNc(this.ncRecord.ncsn);
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler" && this.ncRecord) {
-            if (this.dispositionAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
-                this.causeAttachSettings.viewingDoc = false;
-                this.standardDispoAttachSettings.viewingDoc = false;
-                doLogout = false;
-            }
-            else {
-                super.cleanup();
-                this.saveData(true);
+        if (this.ncRecord) {
+            switch(eventType) {
+                case "stateChange":
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();            
+                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
+                        super.unlockNc(this.ncRecord.ncsn);
+                    }
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    if (this.dispositionAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
+                        this.causeAttachSettings.viewingDoc = false;
+                        this.standardDispoAttachSettings.viewingDoc = false;
+                        doLogout = true;
+                    }
+                    else {
+                        super.cleanup();
+                        this.saveData(true);
+                        doLogout = false;
+                    }
+                    break;
             }
         }
         return doLogout;

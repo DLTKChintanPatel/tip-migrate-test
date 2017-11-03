@@ -663,26 +663,30 @@ class AuditResultController extends AuditProcessController {
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
-            if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
-                this.saveAudit();
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler") {
-            if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
-                this.resultAttachSettings.viewingDoc = false;
-                this.instructionAttachSettings.viewingDoc = false;
-                this.auditorsRemarksAttachSettings.viewingDoc = false;
-                doLogout = false;
-            }
-            else {
+        switch(eventType) {
+            case "stateChange":
                 super.cleanup();
-                this.saveAudit(true);
-            }
+                $log.info("goingtostate=", super.getGoingToState());
+                // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
+                if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
+                    this.saveAudit();
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
+                    this.resultAttachSettings.viewingDoc = false;
+                    this.instructionAttachSettings.viewingDoc = false;
+                    this.auditorsRemarksAttachSettings.viewingDoc = false;
+                    doLogout = true;
+                }
+                else {
+                    super.cleanup();
+                    this.saveAudit(true);
+                    doLogout = false;
+                }
+                break;
 
         }
         return doLogout;

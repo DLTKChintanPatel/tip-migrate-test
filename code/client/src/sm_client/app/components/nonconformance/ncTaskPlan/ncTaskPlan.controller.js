@@ -1228,26 +1228,29 @@ class NcTaskPlanController extends NonconformanceController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // this.saveData();            
-            if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
-                super.unlockNc(this.ncRecord.casn);
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler") {
-            if (this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc) {
-                this.dispoTaskInsAttachSettings.viewingDoc = false;
-                this.resultsAttachSettings.viewingDoc = false;
-                doLogout = false;
-            }
-            else {
+        switch (eventType) {
+            case "stateChange":
                 super.cleanup();
-                this.saveTaskPlans(true, true);
-            }
-            
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();            
+                if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+                    super.unlockNc(this.ncRecord.casn);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                if (this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc) {
+                    this.dispoTaskInsAttachSettings.viewingDoc = false;
+                    this.resultsAttachSettings.viewingDoc = false;
+                    doLogout = true;
+                }
+                else {
+                    super.cleanup();
+                    this.saveTaskPlans(true, true);
+                    doLogout = false;
+                }
+                break;
         }
         return doLogout;
     }  
