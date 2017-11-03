@@ -69,6 +69,7 @@ public class SupplierRatingService {
         }
         monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
+        monthlyResultRequest.setSiteCode(request.getSiteCode());
 
         List<SupplierRating> ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest);
 

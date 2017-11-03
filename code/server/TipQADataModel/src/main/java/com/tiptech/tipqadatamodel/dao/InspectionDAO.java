@@ -23,8 +23,8 @@ import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
-import com.tiptech.tipqadatamodel.domain.RiResult;
-import com.tiptech.tipqadatamodel.domain.RiResultAudit;
+import com.tiptech.tipqadatamodel.domain.RiSrcResult;
+import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
@@ -207,14 +207,14 @@ public class InspectionDAO extends BaseDAO {
         }
     }
     
-    public void saveRiResult(RiResult riResult) throws Exception {
+    public void saveRiResult(RiSrcResult riResult) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            RiResultAudit riResultAudit = new RiResultAudit();
+            RiSrcResultAudit riResultAudit = new RiSrcResultAudit();
             BeanUtils.copyProperties(riResultAudit, riResult);
             session.saveOrUpdate(riResult);
             session.save(riResultAudit);
@@ -274,16 +274,16 @@ public class InspectionDAO extends BaseDAO {
         return ipResult;
     }
     
-    public RiResult getRiResult(String businessUnit, long risn, String critCode, long critSn, String critType) {
+    public RiSrcResult getRiResult(String businessUnit, long risn, String critCode, long critSn, String critType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiResult.class);
+        Criteria cr = session.createCriteria(RiSrcResult.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("risn", risn));
+        cr.add(Restrictions.eq("srcsn", risn));
         cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critSn", critSn));
         cr.add(Restrictions.eq("critType", critType));
         
-        RiResult riResult = (RiResult) cr.uniqueResult();
+        RiSrcResult riResult = (RiSrcResult) cr.uniqueResult();
         return riResult;
     }
 

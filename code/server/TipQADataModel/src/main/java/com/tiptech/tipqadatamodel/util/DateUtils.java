@@ -82,6 +82,11 @@ public class DateUtils {
         Date currentDBDate = utilDAO.getDBCurrentDate();
         return currentDBDate;
     }
+    
+    public Date getCurrentDBDateForCountdown() throws SQLException {
+        Date currentDBDate = utilDAO.getDBCurrentDateForCountdown();
+        return currentDBDate;
+    }
 
     public java.sql.Date getCurrentSQLDate() throws SQLException {
         java.sql.Date currentDBDate = new java.sql.Date(utilDAO.getDBCurrentDate().getTime());
