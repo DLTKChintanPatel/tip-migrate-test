@@ -17,6 +17,7 @@ public class SupplierMonthlyResult {
     private String mrpStatus;
     private String parentSupplierId;
     private String surveyApprovalClass;
+    private String siteCode;
 
 
     public SupplierMonthlyResult(Object[] queryResult) {
@@ -25,6 +26,7 @@ public class SupplierMonthlyResult {
         this.mrpStatus = (String)queryResult[2];
         this.parentSupplierId = (String)queryResult[3];
         this.surveyApprovalClass = (String)queryResult[4];
+        this.siteCode = (String)queryResult[5];
     }
     
     
@@ -67,5 +69,14 @@ public class SupplierMonthlyResult {
     public void setSurveyApprovalClass(String surveyApprovalClass) {
         this.surveyApprovalClass = surveyApprovalClass;
     }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+    
     
 }
