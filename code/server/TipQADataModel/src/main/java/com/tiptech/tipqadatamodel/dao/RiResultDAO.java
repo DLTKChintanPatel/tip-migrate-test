@@ -1,7 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.RiResult;
-import com.tiptech.tipqadatamodel.domain.RiResultAudit;
+import com.tiptech.tipqadatamodel.domain.RiSrcResult;
+import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -19,14 +19,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class RiResultDAO extends BaseDAO {
     
-     public void saveRiResult(RiResult riResult) throws Exception {
+     public void saveRiResult(RiSrcResult riResult) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            RiResultAudit riResultAudit = new RiResultAudit();
+            RiSrcResultAudit riResultAudit = new RiSrcResultAudit();
             BeanUtils.copyProperties(riResult, riResultAudit);
             session.saveOrUpdate(riResult);
             session.save(riResultAudit);
@@ -42,12 +42,12 @@ public class RiResultDAO extends BaseDAO {
         }
     }
      
-    public List<RiResult> getRiResultList(String businessUnit, long risn) {
+    public List<RiSrcResult> getRiResultList(String businessUnit, long risn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiResult.class);
-        cr.add(Restrictions.eq("risn", risn));
+        Criteria cr = session.createCriteria(RiSrcResult.class);
+        cr.add(Restrictions.eq("srcsn", risn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<RiResult> riResultList = cr.list();
+        List<RiSrcResult> riResultList = cr.list();
         return riResultList;
 
     }
