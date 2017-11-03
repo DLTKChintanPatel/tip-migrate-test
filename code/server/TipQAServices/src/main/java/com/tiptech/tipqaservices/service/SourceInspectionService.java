@@ -823,21 +823,6 @@ public class SourceInspectionService {
 
         }
             
-        // Save all criteria codes
-        for (SourceInspectionCriteriaDTO siCriteriaDTO : siInitiateResponseDTO.getSiCriteriaDTO()) {
-            RiSrcResult riSrcResult = new RiSrcResult();
-            riSrcResult.setSrcsn(siInitiateResponseDTO.getRiRecord().getRisn());
-            riSrcResult.setCritCode(siCriteriaDTO.getCritCode());
-            org.springframework.beans.BeanUtils.copyProperties(siCriteriaDTO, riSrcResult);
-            //riSrcResult.setCritRev(); //TODO Need to update
-            riSrcResult.setPassQty(BigDecimal.ZERO); //TODO need to update
-            riSrcResult.setBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
-            riSrcResult.setOriginatingBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
-            riSrcResult.setIntCritType("N");
-            riSrcResult.setFaiComplete("F");
-            riSrcResultDAO.saveSiCritResults(riSrcResult);
-        }
-        
         //Save Serials numbers 
         for (String serial : siInitiateRequestDTO.getSerials()) {
             RiSerial riSerial = new RiSerial();
@@ -851,7 +836,8 @@ public class SourceInspectionService {
         }
         
         List<SourceInspectionCriteriaDTO> critList = new ArrayList();
-
+        
+        // Save all criteria codes
         for (SourceInspectionCriteriaDTO dto : siInitiateResponseDTO.getSiCriteriaDTO()) {
             RiSrcResult riResult = new RiSrcResult();
             riResult = DTOHelper.riCriteriaToRiResult(riResult, dto);
