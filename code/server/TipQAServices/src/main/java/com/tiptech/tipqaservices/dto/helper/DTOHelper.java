@@ -2,6 +2,7 @@ package com.tiptech.tipqaservices.dto.helper;
 
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.RiResult;
+import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import java.math.BigDecimal;
@@ -42,7 +43,7 @@ public class DTOHelper {
     
     
       // this is used to work-around a BeanUtils bug.
-    public static RiResult riCriteriaToRiResult(RiResult riResult, SourceInspectionCriteriaDTO riCriteria) {
+    public static RiSrcResult riCriteriaToRiResult(RiSrcResult riResult, SourceInspectionCriteriaDTO riCriteria) {
         riCriteria.setAql(riCriteria.getAql() == null? BigDecimal.ZERO : riCriteria.getAql());
         riResult.setAql(riCriteria.getAql());
         riResult.setBusinessUnit(riCriteria.getBusinessUnit());

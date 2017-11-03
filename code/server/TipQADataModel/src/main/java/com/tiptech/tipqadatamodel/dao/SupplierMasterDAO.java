@@ -349,7 +349,7 @@ public class SupplierMasterDAO {
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append( 
-                "SELECT G_VENDOR_SITES.* \n" +
+                "SELECT DISTINCT G_VENDOR_SITES.* \n" +
                     "FROM G_VENDOR \n" +
                     "Left JOIN G_VENDOR_SITES ON \n" +
                     "    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
@@ -366,6 +366,7 @@ public class SupplierMasterDAO {
                     "WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n" +
                         "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
                         "AND G_VENDOR.V_NUMBER = :VNumber \n" +
+                        "AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n"+
                         "AND G_VENDOR_SITES.SITE_CODE = :siteCode \n" +
                         "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n" + 
                         " AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
