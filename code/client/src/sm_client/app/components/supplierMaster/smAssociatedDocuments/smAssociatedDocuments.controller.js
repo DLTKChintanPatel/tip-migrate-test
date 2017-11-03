@@ -3,7 +3,7 @@ import $log from 'hlog';
 import 'angular-ui';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys,gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
@@ -52,8 +52,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding': 'vm.gridcanedit'
+            'editing.allowDeleting': false
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
@@ -230,39 +229,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         //this.setupAttachBars(this.resultAttachSettings);
         //this.shadowGrid = this.smAssociatedDocumentsGridData;
         this.gridInstance.addRow(this.smAssociatedDocumentsGridContainer);
-    }
-
-    clickPrevious() {
-        $log.info('clickPrevious');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
-    }
-
-    clickNext() {
-        $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.smAssociatedDocumentsGridData.length - 1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
-
-    }
-
-    clickFirst() {
-        $log.info('clickFirst');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(0);
-    }
-
-    clickLast() {
-        $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.smAssociatedDocumentsGridData.length - 1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.smAssociatedDocumentsGridData.length - 1);
     }
 
     setDomainData(result) {

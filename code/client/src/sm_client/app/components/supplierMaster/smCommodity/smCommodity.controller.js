@@ -262,39 +262,6 @@ activate() {
         this.shadowGrid = this.smCommodityGridData;
         this.gridInstance.addRow(this.smCommodityGridContainer);
     }
-    
-    clickPrevious() {
-        $log.info('clickPrevious');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
-    }
-    
-    clickNext() {
-        $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.smCommodityGridData.length-1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
-        
-    }
-    
-    clickFirst() {
-        $log.info('clickFirst');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(0);     
-    }
-
-    clickLast() {
-        $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.smCommodityGridData.length-1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.smCommodityGridData.length-1);     
-    }
 
     setDomainData(result){
         this.smRecords = result;

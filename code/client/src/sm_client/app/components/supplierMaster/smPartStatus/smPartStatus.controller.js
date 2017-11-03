@@ -268,8 +268,6 @@ class SmPartStatusController extends SupplierMasterController {
             });
     }
 
-
-
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
             businessUnit: this.userData.businessUnit,
@@ -323,39 +321,6 @@ class SmPartStatusController extends SupplierMasterController {
     clickAdd() {
         $log.info('clickAdd');
         this.gridInstance.addRow(this.smPartStatusGridContainer);
-    }
-
-    clickPrevious() {
-        $log.info('clickPrevious');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(--this.currentIndex);
-    }
-
-    clickNext() {
-        $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.smPartStatusGridData.length - 1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(++this.currentIndex);
-
-    }
-
-    clickFirst() {
-        $log.info('clickFirst');
-        if (this.currentIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(0);
-    }
-
-    clickLast() {
-        $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.smPartStatusGridData.length - 1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.smPartStatusGridData.length - 1);
     }
 
     setDomainData(result) {

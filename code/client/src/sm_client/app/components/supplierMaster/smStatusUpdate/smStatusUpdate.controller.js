@@ -226,38 +226,6 @@ class SmStatusUpdateController extends SupplierMasterController {
         return rows[0];
     }
 
-    clickPrevious() {
-        $log.info('clickPrevious');
-        if (this.selectedRowIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.selectedRowIndex-1);
-    }
-
-    clickNext() {
-        $log.info('clickNext');
-        if (this.selectedRowIndex < 0 || this.selectedRowIndex >= (this.smSupplierStatusGridData.length-1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.selectedRowIndex + 1);
-    }
-
-    clickFirst() {
-        $log.info('clickFirst');
-        if (this.selectedRowIndex <= 0) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(0);     
-    }
-
-    clickLast() {
-        $log.info('clickLast');
-        if (this.selectedRowIndex < 0 || this.selectedRowIndex == (this.smSupplierStatusGridData.length-1)) {
-            return;
-        }
-        this.gridInstance.selectRowsByIndexes(this.smSupplierStatusGridData.length-1);     
-    }
-
     dateToFrmtDate(dateObj) {
         if(dateObj){
             let date = new Date(dateObj);
