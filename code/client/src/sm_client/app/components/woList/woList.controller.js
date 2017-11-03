@@ -148,6 +148,20 @@ class WoListController extends ComponentController {
                 {status: self.vari[0].REL_AND_WIP, code: "Both"}
             ];
         });
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("woList tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         
          $(document).delegate('#workListQuery', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;

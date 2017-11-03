@@ -17,7 +17,22 @@ class AuditProcessController extends ComponentController{
         let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
-        });          
+        });
+        
+        $scope.$on('tip:logout', (event) => {
+            $log.info("auditprocess tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         $log.info("this.vari", this.vari);            
     }
     //Set the header information using jQuery. 

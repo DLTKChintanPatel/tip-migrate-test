@@ -1181,29 +1181,32 @@ class caDiscrepancyController extends CorrectiveActionController {
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        if (eventType === "stateChange") {
-            super.cleanup();
-            $log.info("goingtostate=", super.getGoingToState());
-            // this.saveData();            
-            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
-                super.unlockCa(this.caRecord.casn);
-            }
-            doLogout = false;
-        }
-        if (eventType === "unloadHandler") {
-            if (this.discrepancyAttachSettings.viewingDoc || this.eraAttachSettings.viewingDoc || this.containmentAttachSettings.viewingDoc || this.riskAssessmentAttachSettings.viewingDoc || this.standardTextAttachSettings.viewingDoc) {
-                this.discrepancyAttachSettings.viewingDoc = false;
-                this.eraAttachSettings.viewingDoc = false;
-                this.containmentAttachSettings.viewingDoc = false;
-                this.riskAssessmentAttachSettings.viewingDoc = false;
-                this.standardTextAttachSettings.viewingDoc = false;
-                doLogout = false;
-            }
-            else {
+        switch(eventType) {
+            case "stateChange":
                 super.cleanup();
-                this.saveData(true);
-            }
-            
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();            
+                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                    super.unlockCa(this.caRecord.casn);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                if (this.discrepancyAttachSettings.viewingDoc || this.eraAttachSettings.viewingDoc || this.containmentAttachSettings.viewingDoc || this.riskAssessmentAttachSettings.viewingDoc || this.standardTextAttachSettings.viewingDoc) {
+                    this.discrepancyAttachSettings.viewingDoc = false;
+                    this.eraAttachSettings.viewingDoc = false;
+                    this.containmentAttachSettings.viewingDoc = false;
+                    this.riskAssessmentAttachSettings.viewingDoc = false;
+                    this.standardTextAttachSettings.viewingDoc = false;
+                    doLogout = true;
+                }
+                else {
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
+                }
+                break;
         }
         return doLogout;
     }  

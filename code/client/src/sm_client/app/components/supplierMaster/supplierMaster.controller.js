@@ -17,7 +17,22 @@ class SupplierMasterController extends ComponentController{
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });  
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("suppliermaster tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.getSupplierSites();
         this.moveToFirstSiteCode = () => {
             $log.info('clickFirst');
@@ -117,7 +132,7 @@ class SupplierMasterController extends ComponentController{
         this.domain.setCurrentSupplier(this.deep[index]);  
         this.scope.$broadcast('SUPPLIER_CHANGED');
         this.domain.setSupplierList(this.deep);
-            
+        this.setHeaderInfo(this.deep[index]);
         this.getCurrentSupplierSites(this.deep[index].supplier)
         this.selectSiteCodeByIndex(0, element);
     
@@ -198,28 +213,37 @@ class SupplierMasterController extends ComponentController{
     getCurrentIndex() {
         this.currentSiteCode = this.domain.getCurrentSiteCode();
         this.siteCodes = this.domain.getSiteCodeList();
-        return this.siteCodes.indexOf(this.currentSiteCode);
+        if(this.siteCodes && this.siteCodes.length > 0){
+            return this.siteCodes.indexOf(this.currentSiteCode)
+        }
+        return 0;
     }
 
     selectSiteCodeByIndex(index, element) {
-        this.domain.setCurrentSiteCode(this.domain.siteCodes[index]);
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index]? this.domain.siteCodes[index] : null);
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
     getCurrentSupplierSites(supplier){
-                let params = {
-                    supplierNumber: supplier,
-                    businessUnit: this.userData.businessUnit,
-                    loginId: this.userData.loginId,
+        let params = {
+            supplierNumber: supplier,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+        }
+        this.dataService.getSupplierSites(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
+                    this.domain.setSiteCodeList(data.data.siteCodeList);
+                    this.domain.setCurrentSiteCode(data.data.siteCodeList[0]); 
+                    this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                        
                 }
-                this.dataService.getSupplierSites(params)
-                    .then(data => {
-                        $log.info('Received: ', data);
-                        this.domain.setSiteCodeList(data.data.siteCodeList);
-                        if(data.data.siteCodeList.length > 0){
-                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);                        
-                        }
-                    });
+                else{
+                    this.domain.setSiteCodeList([])
+                    this.domain.setCurrentSiteCode(null)
+                    this.domain.currentSiteCode = "";
+                }
+            });
     }
 
 
@@ -236,9 +260,15 @@ class SupplierMasterController extends ComponentController{
                 this.dataService.getSupplierSites(params)
                     .then(data => {
                         $log.info('Received: ', data);
-                        this.domain.setSiteCodeList(data.data.siteCodeList);
-                        if(data.data.siteCodeList.length > 0){
-                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);                        
+                        if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
+                            this.domain.setSiteCodeList(data.data.siteCodeList);
+                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
+                            this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                    
+                        }
+                        else{
+                            this.domain.setSiteCodeList([])
+                            this.domain.setCurrentSiteCode(null)
+                            this.domain.currentSiteCode = "";
                         }
                     });
             }
