@@ -14,10 +14,10 @@
         <i class="glyphicon glyphicon-envelope"></i> {{vm.vari[0].LETTER_DISTRIBUTION}}
     </div>
     <div class="col-sm-3">
-        <button class="btn" title="Send" ng-click="vm.send()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-print noMargin"></i></button>
-        <button class="btn" title="Preview" ng-click="vm.preview()"  ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-file noMargin"></i></button>
-        <button class="btn" title="Download" ng-click="vm.download()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-        <button class="btn" title="Clear" ng-click="vm.clear()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-erase noMargin"></i></button>
+        <!-- <button class="btn" title="Send" ng-click="vm.send()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-print noMargin"></i></button>
+        <button class="btn" title="Preview" ng-click="vm.preview()"  ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-file noMargin"></i></button> -->
+        <button class="btn" title="Download" ng-click="vm.downloadFile()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <!-- <button class="btn" title="Clear" ng-click="vm.clear()" ng-disabled="vm.isLetterDisViewOnly"><i class="glyphicon glyphicon-erase noMargin"></i></button> -->
     </div>
 </h4>
 <div>
