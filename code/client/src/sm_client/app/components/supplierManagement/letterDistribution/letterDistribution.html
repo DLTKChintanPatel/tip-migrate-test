@@ -21,7 +21,7 @@
     </div>
 </h4>
 <div>
-    <div class="row" id='Rating_Month_Year_Selection'>
+    <div class="col-sm-12" id='Rating_Month_Year_Selection'>
         <div class="col-sm-6">
             <div class="col-sm-4">
                 <label>{{vm.vari[0].RATING_MONTH}}</label>
@@ -101,10 +101,10 @@
             </div>
         </div>
     </div>
-    <div class="row" id='Midlde_Secion_with_MRP_STATUS'>
+    <div class="col-sm-12" id='Midlde_Secion_with_MRP_STATUS'>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+                <label for="supplier" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-5">
                 <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly">
@@ -112,7 +112,7 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
+                <label for="supplierType" style="float:right">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
             </div>
             <div class="col-sm-5">
                 <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -120,7 +120,7 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="destGroup">{{vm.vari[0].DESTINATION_GROUP}}</label>
+                <label for="destGroup" style="float:right">{{vm.vari[0].DESTINATION_GROUP}}</label>
             </div>
             <div class="col-sm-1">
                 <input type="text" class="form-control input-sm" id="destGroup" placeholder="" ng-model="vm.destGroup"  ng-disabled="vm.isLetterDisViewOnly">
@@ -128,7 +128,7 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="mrpStatus">{{vm.vari[0].SM_MRP_STATUS}}</label>
+                <label for="mrpStatus" style="float:right">{{vm.vari[0].SM_MRP_STATUS}}</label>
             </div>
             <div class="col-sm-1">
                 <select type="text" class="form-control input-sm" id='mrpStatus' ng-model="vm.mrpStatus" ng-options="temp for temp in vm.mrpStatusList"  ng-disabled="vm.isLetterDisViewOnly"></select>
@@ -136,14 +136,15 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
-                <label for="srCategory">{{vm.vari[0].SM_SR_CATEGORY}}</label>
+                <label for="srCategory" style="float:right">{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
             <div class="col-sm-7">
                 <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList"  ng-disabled="vm.isLetterDisViewOnly"></select>
             </div>
         </div>
     </div>
-    <div class="row" id='Quality_Delivery_Overall_FILTERS'>
+    <div class="col-sm-12" id='Quality_Delivery_Overall_FILTERS'>
+            <div class="col-sm-12">&nbsp;</div>
         <div class="col-sm-12  text-center">
             <div class="col-sm-12">
                 {{vm.vari[0].END_YEAR_MONTH_PER_THESH}}
@@ -240,6 +241,5 @@
                 <input type="text" class="form-control input-sm" id="overallTwelveMonth" placeholder="" ng-model="vm.overallTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly">
             </div>
         </div>
-        <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
     </div>
 </div>

@@ -21,11 +21,15 @@
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="col-sm-12">
                 <div class="col-sm-12">&nbsp;</div>
+                <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
+                <div class="col-sm-7">
+                    <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.ncRate.activeAbbr">
+                </div>
                 <div class="col-sm-12">
-                    <div class="col-sm-2"></div>
-                    <div class="col-sm-10"><label>{{vm.vari[0].NONCONFORMANCE}}</label></div>
-                    <div class="col-md-4 col-sm-12">
-                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES_RATED}}</label></div>
+                     <div class="col-md-4 col-sm-12">
+                        <div class="col-sm-2"></div>
+                        <div class="col-sm-10"><label>{{vm.vari[0].NONCONFORMANCE}}</label></div>
+                           <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES_RATED}}</label></div>
                         <div class="col-sm-5">
                             <input type="text" size="4" class="form-control input-sm" id="piecesRated" readonly ng-model="vm.domain.ncRate.ncPcsEval">
                         </div>
@@ -43,10 +47,6 @@
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
-                        <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].ACTIVITY}}</label></div>
-                        <div class="col-sm-5">
-                            <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.ncRate.activeAbbr">
-                        </div>
                         <div class="col-sm-5"></div>
                         <div class="col-sm-7"><label>{{vm.vari[0].Weight}}</label></div>
                         <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES}}</label></div>
