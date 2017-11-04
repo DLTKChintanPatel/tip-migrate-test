@@ -125,7 +125,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     generateLetterList(){
-        if(this.domain.getIsStateFromNcUIConfig() == false){
+        if(this.domain.getIsStateFromNcUIConfig() == false && this.ncRecord){
             this.letterList = [];
             let i=0;
             let letter;

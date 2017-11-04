@@ -594,6 +594,7 @@ class SupplierQueryController extends SupplierMasterController {
                         // this.smListGridData[i].supplierType = 'F';
                     }
                     this.domain.setSupplierList(this.smListGridData);
+                    this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
                 }
                 $log.info('RESULTS: ', this.smListGridData);
             });

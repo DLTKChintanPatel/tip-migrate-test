@@ -243,7 +243,7 @@ class ncClosureController extends NonconformanceController {
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen() {
-        if(this.domain.getIsStateFromNcUIConfig() == false){
+        if(this.domain.getIsStateFromNcUIConfig() == false && this.ncRecord){
             if(this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T'){
                 this.loadSerialAssignGridWithData();
             }

@@ -38,10 +38,15 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-            if(self.suppliermasterSelectedRow){
+            // if(self.suppliermasterSelectedRow){
                     self.loadQAData(); 
-            }
+            // }
         }); 
+
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            self.loadQAData();
+        }); 
+
         this.activate();
         
         
@@ -67,10 +72,10 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             this.siteCode = this.userData.businessUnitObj.defaultSiteCode
         }
         let params = {
-            supplierNumber : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.supplier : null,
+            supplierNumber : this.domain.currentSupplierNumber,
             siteCode : this.siteCode,            
             businessUnit : this.userData.businessUnit,
-            srCategory : this.suppliermasterSelectedRow ? this.suppliermasterSelectedRow.srCategory : null
+            srCategory : this.domain.getCurrentSupplier().srCategory
         }
         this.smQAService.getQualitativeAnanlysisData(params).then(data => {
             $log.info('getQualitativeAnanlysisData', data);

@@ -1,109 +1,143 @@
-<div>
-    <div class="row">
-        <div class="row" id='Midlde_Secion_with_MRP_STATUS'>
+<div class="white-bk" id="vmrQuery" style="padding:20px 35px">
+        <div class="row" >
             <div class="col-sm-12">&nbsp;</div>
-            <div class="col-sm-6">
-            </div>
-            <div class="col-sm-6" ng-hide="!vm.userCanEdit">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
-                <button type="submit" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.getQueryData()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-            <div class="col-sm-8">
+           <div class="row" id="vmrQueryFields">
                 <div class="col-sm-6">
-                    <label for="supplierSearch">{{vm.vari[0].SUPPLIER}}</label>
+                    <div class="row">
+                        <div class="col-sm-offset-4 col-sm-6" ng-hide="!vm.userCanEdit">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
+                            <button type="submit" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.getQueryData()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].OK }}</div></button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="supplierSearch">{{vm.vari[0].SUPPLIER}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplier">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="supplierNameSeach">{{vm.vari[0].SUPPLIER_NAME}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="supplierNameSeach" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierName">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="supplierType" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierType">
+                        </div>        
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="srCatagory">{{vm.vari[0].SR_CATEGORY}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="srCatagory" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierCategory">
+                        </div>  
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="city">{{vm.vari[0].CITY}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="city" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.city">
+                        </div> 
+                    </div>
+                
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="state">{{vm.vari[0].STATE}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="state" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.state">
+                        </div>  
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="printGroup">{{vm.vari[0].PRINT_GROUP}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="printGroup" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.printGroup">
+                        </div>   
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="ratingMonth">{{vm.vari[0].RATE_MONTH}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="number" class="form-control input-sm" id="ratingMonth" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth">
+                        </div>  
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="ratingYear">{{vm.vari[0].RATE_YEAR}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="number" class="form-control input-sm" id="ratingYear" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear">
+                        </div>  
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="riActivity">{{vm.vari[0].RI_ACTIVITY}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <select type="text" class="form-control input-sm" id="riActivity" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.riActivity">
+                                    <option value='R'>{{vm.vari[0].RECEIVER_ACTIVITY}}</option>
+                                    <option value='N'>{{vm.vari[0].NO_ACTIVITY}}</option>
+                                    <option value='Q'>{{vm.vari[0].QUALITY_ACTIVITY}}</option>
+                                </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="partentSupplierid">{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="partentSupplierid" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.partentSupplierid">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="surveyApprovalClass">{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <input type="text" class="form-control input-sm" id="surveyApprovalClass" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.surveyApprovalClass">
+                        </div>  
+                    </div>
                 </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplier">
-                </div>
-                <div class="col-sm-6">
-                    <label for="supplierNameSeach">{{vm.vari[0].SUPPLIER_NAME}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="supplierNameSeach" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierName">
-                </div>
-                <div class="col-sm-6">
-                    <label for="supplierType">{{vm.vari[0].SUPPLEIR_TYPE}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="supplierType" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierType">
-                </div>
-                <div class="col-sm-6">
-                    <label for="srCatagory">{{vm.vari[0].SR_CATEGORY}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="srCatagory" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierCategory">
-                </div>
-                <div class="col-sm-6">
-                    <label for="city">{{vm.vari[0].CITY}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="city" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.city">
-                </div>
-                <div class="col-sm-6">
-                    <label for="state">{{vm.vari[0].STATE}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="state" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.state">
-                </div>
-                <div class="col-sm-6">
-                    <label for="printGroup">{{vm.vari[0].PRINT_GROUP}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="printGroup" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.printGroup">
-                </div>
-                <div class="col-sm-6">
-                    <label for="ratingMonth">{{vm.vari[0].RATE_MONTH}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="number" class="form-control input-sm" id="ratingMonth" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth">
-                </div>
-                <div class="col-sm-6">
-                    <label for="ratingYear">{{vm.vari[0].RATE_YEAR}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="number" class="form-control input-sm" id="ratingYear" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear">
-                </div>
-                <div class="col-sm-6">
-                    <label for="riActivity">{{vm.vari[0].RI_ACTIVITY}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="riActivity" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.riActivity">
-                            <option value='R'>{{vm.vari[0].RECEIVER_ACTIVITY}}</option>
-                            <option value='N'>{{vm.vari[0].NO_ACTIVITY}}</option>
-                            <option value='Q'>{{vm.vari[0].QUALITY_ACTIVITY}}</option>
-                        </select>
-                </div>
-                <div class="col-sm-6">
-                    <label for="partentSupplierid">{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="partentSupplierid" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.partentSupplierid">
-                </div>
-                <div class="col-sm-6">
-                    <label for="surveyApprovalClass">{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
-                </div>
-                <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="surveyApprovalClass" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.surveyApprovalClass">
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="col-sm-12">&nbsp;</div>
-                <div class="col-sm-12">
-                    <label for="sorting">{{vm.vari[0].ORDER_BY}}</label>
-                </div>
-                <div class="col-sm-12">
-                    <label class="radio-inline">
-                        <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplier" value="S" checked="checked" > 
-                        {{vm.vari[0].SUPPLIER}}
-                    </label>
-                </div>
-                <div class="col-sm-12">
-                    <label class="radio-inline">
-                        <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplierName" value="N"> 
-                        {{vm.vari[0].SUPPLIER_NAME}}
-                    </label>
+                <div class="col-sm-4">
+                    <div class="col-sm-12">
+                        <label for="sorting">{{vm.vari[0].ORDER_BY}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="radio-inline">
+                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplier" value="S" checked="checked" > 
+                            {{vm.vari[0].SUPPLIER}}
+                        </label>
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="radio-inline">
+                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplierName" value="N"> 
+                            {{vm.vari[0].SUPPLIER_NAME}}
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 </div>
