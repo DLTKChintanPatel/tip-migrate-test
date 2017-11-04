@@ -63,7 +63,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("and RI.R_STATUS = :rStatus ");
 
         if (!allowProprietary) {
-            sql.append("and GIM.PROPRIETARY = 'F' ");
+            sql.append("and (GIM.PROPRIETARY = 'F' or GIM.PROPRIETARY IS NULL) ");
         }
 
         if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
