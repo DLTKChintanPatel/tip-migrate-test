@@ -85,7 +85,9 @@ class AuditListController extends AuditProcessController {
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
-                self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
+                if(e.component.getSelectedRowsData(0)[0]){
+                    self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
+                }
             }
         }
         this.gridConfig['selectedRowKeys'] = [1];

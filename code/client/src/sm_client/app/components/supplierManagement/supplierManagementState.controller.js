@@ -12,7 +12,7 @@ class SuppplierMasterStateController extends SupplierManagementController{
         this.activate();
     }   
     activate() {      
-        super.activate();        
+        // super.activate();        
     }    
 }
 

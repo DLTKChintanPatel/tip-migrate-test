@@ -4,19 +4,19 @@ import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
 class LetterDistributionController extends SupplierManagementController{
-    constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('letterDistribution', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.restService = restService;
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   
         this.parent = SupplierManagementController;
         this.letterDistributionService = letterDistributionService;   
         this.vari = this.dataService.returnLanguage();  
-        this.activate();
+
         this.letterSetupTypeList = [];
         this.supplierTypeList = [];
         this.srCategoryList = [];
         this.mrpStatusList = ['', 'A', 'U', 'D']
-    
         this.clear();
         
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -25,11 +25,6 @@ class LetterDistributionController extends SupplierManagementController{
          
         this.getSetupData();    
         this.applyMenuItemAccess();
-    }
-
-    activate() {
-        super.activate();
-        this.userData = this.dataService.getUser().getUserData();
     }
 
 
@@ -86,18 +81,17 @@ class LetterDistributionController extends SupplierManagementController{
         );
     }
 
-    preview(){
-        this.sendRequestForReport()
-        .then(
-            //TODO
-        );
-    }
-
-    download(){
-        this.sendRequestForReport()
-        .then(
-            //TODO
-        );
+    downloadFile(newWindow){
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + 'SupplierPerformance/getMonthlyReport';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+        document.body.appendChild(form);
+        form.submit();
+        document.body.removeChild(form);
+        return;
     }
 
     clear(){
