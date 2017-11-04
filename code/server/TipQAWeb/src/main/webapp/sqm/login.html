@@ -195,7 +195,7 @@ License: You must have a valid license purchased only from themeforest(the above
 					  username = $("#loginid").val().toLowerCase();
 					  password = $("#pwd").val();
 				   var request;
-				   request = $.ajax('/TipQAWeb/sm/login', {
+				   request = $.ajax('/TipQAWebSQM/sm/login', {
 						method: 'PUT',
 						contentType: 'application/json',
 						xhrFields: {
@@ -246,7 +246,7 @@ License: You must have a valid license purchased only from themeforest(the above
 		
 		$(function(){
 			var request;
-				request = $.ajax('/TipQAWeb/countdowntimer/getCountdownInfo', {
+				request = $.ajax('/TipQAWebSQM/countdowntimer/getCountdownInfo', {
 					method: 'PUT',
 					contentType: 'application/json',
 					// xhrFields: {
@@ -280,7 +280,7 @@ License: You must have a valid license purchased only from themeforest(the above
 		var x= setInterval(function(){
 			//var countdown_ = 0 //1510066800   - ((new Date().getTime())/1000);
 			var request;
-				request = $.ajax('/TipQAWeb/countdowntimer/getCountdownInfo', {
+				request = $.ajax('/TipQAWebSQM/countdowntimer/getCountdownInfo', {
 					method: 'PUT',
 					contentType: 'application/json',
 					// xhrFields: {
