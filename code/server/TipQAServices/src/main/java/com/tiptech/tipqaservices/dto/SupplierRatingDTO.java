@@ -1,6 +1,5 @@
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 
@@ -15,6 +14,7 @@ public class SupplierRatingDTO extends BaseDTO {
     private String siteCode;
     private long ratingMonth;
     private long ratingYear;
+    private String monthYear; //If ratingMonth = 1 and ratingYear = 2016 then monthYear = Jan-2016
 
     /* Ri Quality */
     private BigDecimal piecesAccept;
@@ -100,6 +100,23 @@ public class SupplierRatingDTO extends BaseDTO {
     private String poActivity;
     private String ncActivity;
 
+    public SupplierRatingDTO() {
+    }
+
+    public SupplierRatingDTO(String monthYear, BigDecimal piecesPercentAccept, BigDecimal qtyPercentOnTime, BigDecimal quality1Month, BigDecimal quality3Month, BigDecimal quality6Month, BigDecimal quality12Month, BigDecimal delivery1Month, BigDecimal delivery3Month, BigDecimal delivery6Month, BigDecimal delivery12Month) {
+        this.monthYear = monthYear;
+        this.piecesPercentAccept = piecesPercentAccept;
+        this.qtyPercentOnTime = qtyPercentOnTime;
+        this.quality1Month = quality1Month;
+        this.quality3Month = quality3Month;
+        this.quality6Month = quality6Month;
+        this.quality12Month = quality12Month;
+        this.delivery1Month = delivery1Month;
+        this.delivery3Month = delivery3Month;
+        this.delivery6Month = delivery6Month;
+        this.delivery12Month = delivery12Month;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -634,6 +651,14 @@ public class SupplierRatingDTO extends BaseDTO {
 
     public void setLotPercentOnTime(BigDecimal lotPercentOnTime) {
         this.lotPercentOnTime = lotPercentOnTime;
+    }
+
+    public String getMonthYear() {
+        return monthYear;
+    }
+
+    public void setMonthYear(String monthYear) {
+        this.monthYear = monthYear;
     }
 
 }
