@@ -147,6 +147,7 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
+            this.gridInstance = e.component;
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
                      e.component.selectRowsByIndexes(0);
@@ -185,22 +186,23 @@ class AuditResultController extends AuditProcessController {
             $log.info('onEditingStart', e);
             //e.component.selectRows(e.key, false);
             //e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
-            self.warningMessage = "";
-            let rowData = e.data;
-            if (rowData.amResult.skillLevel) {
-                if (rowData.amResult.skillLevel != "") {
+            if(this.gridInstance){
+                let rowData = e.data;
+                this.hasRequiredSkill = true;
+                if (rowData.amResult.skillLevel) {
                     var hasSkill = this.auditCriteriaAndDetails.employeeSkills.some(skill => {
                         return skill.skillLevel === rowData.amResult.skillLevel;
                     })
                     if (!hasSkill) {
                         self.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
                         angular.element('#warningMess').modal('show');
-                       // var dataGrid = getGridInstance(this.gridContainer);
+                        // var dataGrid = getGridInstance(this.gridContainer);
+                        this.hasRequiredSkill = false;
                         e.cancel = true;
                     }
                 }
+                self.isFirstLoad = false
             }
-            self.isFirstLoad = false
         }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
@@ -319,7 +321,8 @@ class AuditResultController extends AuditProcessController {
 
     saveCriteriaRow(modifiedData, rowData, key) {
         let result = true;
-        if (!this.isAuditReadOnly) {
+        //If user do not have required skill to pass/fail criteria then allow row change without saving
+        if (!this.isAuditReadOnly && this.hasRequiredSkill) {
             let params = {
                 amsn: rowData.amsn,
                 critSn: rowData.critSn,
@@ -358,8 +361,8 @@ class AuditResultController extends AuditProcessController {
                 doSave();
                 contin = true;
             } else {
-                this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;
-                angular.element('#warningMess').modal('show');
+                this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;    
+                angular.element('#warningMess').modal('show');      
                 let gridInstance = getGridInstance(this.gridContainer);
                 gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(key)]);
             }
