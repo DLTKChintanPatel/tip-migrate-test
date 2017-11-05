@@ -3,7 +3,7 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData } from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
@@ -162,15 +162,19 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             let cont = true;
+            let dataGrid = e.component;
             if (this.selRowData && this.selRowKey) {
-                cont = this.saveCriteriaRow(this.selRowData.amResult, this.selRowData.amResult, this.selRowKey);
-            }
-            if (cont){
-                this.selRowKey = e.selectedRowKeys[0];
-                this.selRowData = e.selectedRowsData[0];
-                this.updateCriteriaSection(e.selectedRowsData[0]);
-                e.component.editRow(e.component.getRowIndexByKey(e.selectedRowKeys[0]));
-                //e.component.editRow(e.component.getRowIndexByKey(e.selectedRowKeys[0]));    
+                let deferred = gridSaveEditData(this.gridContainer);
+                deferred.done(function (result) {
+                    cont = self.saveCriteriaRow(self.selRowData.amResult, self.selRowData.amResult, self.selRowKey);
+                    if (cont){
+                        self.changeRow(e.selectedRowKeys[0], dataGrid);
+                    }
+                });    
+            }else{
+                if (cont){
+                    this.changeRow(e.selectedRowKeys[0], dataGrid);
+                }
             }
         }
         this.gridConfig['onRowClick'] = (e) => {
@@ -182,6 +186,12 @@ class AuditResultController extends AuditProcessController {
                 this.resultAttachSettings.isViewOnly = false;
             }*/
         }
+
+        this.gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            e.component.selectRows(e.key, false);
+        }
+
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             //e.component.selectRows(e.key, false);
@@ -225,6 +235,13 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
 
+    }
+
+    changeRow(rowData, gridInstance){
+        this.selRowKey = rowData;
+        this.selRowData = rowData;
+        this.updateCriteriaSection(rowData);
+        gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
     }
 
     defaultUiFields() {
@@ -349,16 +366,16 @@ class AuditResultController extends AuditProcessController {
                     params.caRequired = 'F';
                 }
             }
-
-            result = this.validateRowSave(modifiedData, rowData, key);
+            this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
+            result = this.validateRowSave(modifiedData, rowData, key, params);
         }
         return result;
     }
-    validateRowSave(modifiedData, rowData, key){
+    validateRowSave(modifiedData, rowData, key, rowDataToSave){
         let contin = false;
         if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
-            if (rowData.passFailCode) {
-                doSave();
+            if (rowData.pfCode) {
+                this.doSave(rowDataToSave);
                 contin = true;
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;    
@@ -368,8 +385,8 @@ class AuditResultController extends AuditProcessController {
             }
         }
         else if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'M') {
-            if (rowData.passFailCode) {
-                doSave();
+            if (rowData.pfCode) {
+                this.doSave(rowDataToSave);
                 contin = true;
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED_CONTINUE;
@@ -379,13 +396,14 @@ class AuditResultController extends AuditProcessController {
             }
         }
         else { //If 'N';
-            doSave();
+            this.doSave(rowDataToSave);
             contine = true;
         }
         return contin;
     }
-    doSave() {
-        this.auditResultService.saveCriteriaRow(params)
+
+    doSave(rowDataToSave) {
+        this.auditResultService.saveCriteriaRow(rowDataToSave)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -756,6 +774,7 @@ class AuditResultController extends AuditProcessController {
             loginId: this.userData.loginId,
             businessUnit: params.businessUnit,
             auditTypeCode: params.auditType,
+            auditTypeRev: params.auditTypeRev,
             lockRecord: !this.isRecordViewOnly
         }
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
