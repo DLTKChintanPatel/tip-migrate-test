@@ -68,11 +68,11 @@ class AuditListController extends AuditProcessController {
             $log.info('onRowClick');
             this.navigateBasedOnStatus(e.data, this.fromState);
         }       
-        this.gridConfig['onInitialized'] = (e) =>{
+        /*this.gridConfig['onInitialized'] = (e) =>{
             if(self.domain.getAuditListState() != ""){
                 e.component.state(self.domain.getAuditListState());
             }
-        }
+        }*/
         this.gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);
@@ -91,9 +91,9 @@ class AuditListController extends AuditProcessController {
             }
         }
         this.gridConfig['selectedRowKeys'] = [1];
-        this.gridConfig['onDisposing'] = (e) =>{
+        /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
-        }   
+        }*/   
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);                                                    
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
   

@@ -474,6 +474,10 @@ class SupplierQueryController extends SupplierMasterController {
         if(subString == "G_VENDOR.V_NUMBER"){
             let arrStr = query.split(/[%%]/);
             let suppliers = arrStr[1].split(",");
+            if (this.internalUser) {
+                console.log("Setting suppliers for the internal user.");
+                this.userData.suppliers = suppliers;
+            }
             var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
             query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
         }
@@ -1288,7 +1292,7 @@ getDefaultQuery(){
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
     if(result == ""){
         defQyery = this.builderQuery();
-        defQyery = defaultSavedQuery(defQyery);
+        defQyery = this.defaultSavedQuery(defQyery);
     }else{
         defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";   
 
@@ -1405,6 +1409,7 @@ setScreenViewOnly() {
 }    
 
 parametizeString(str0,str1,str2){
+    console.log("str0,str1,str2" + str0 +", "+str1+", "+str2);
     //$log.info(string_parameterize("tableName.columnName","(col is null or col = '')"));
     return str2.split(str0).join(str1);
 }
