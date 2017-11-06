@@ -1237,18 +1237,18 @@ class ncClosureController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc) {
                         this.clsAttachSettings.viewingDoc = false;
                         this.standardClosureAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
-                        doLogout = false;
-                    }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }

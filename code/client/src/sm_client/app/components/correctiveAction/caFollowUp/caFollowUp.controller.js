@@ -757,18 +757,18 @@ class CaFollowUpController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
                     this.followupAttachSettings.viewingDoc = false;
                     this.effectivenessAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveData(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
                 break;
         }
         return doLogout;

@@ -1720,18 +1720,18 @@ class ncDispositionController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.dispositionAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
                         this.causeAttachSettings.viewingDoc = false;
                         this.standardDispoAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
                         doLogout = false;
                     }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }

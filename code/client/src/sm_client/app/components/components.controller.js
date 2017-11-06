@@ -61,10 +61,11 @@ class ComponentController {
         };
 
         this.beforeunloadHandler = () => {
-            $log.info("CAPTURED unload via beforeUnload event.")
-            if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
-                this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            }
+            $log.info("CAPTURED beforeUnload event.")
+            this.cleanup("tip:download");
+            // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
+            //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            // }
         }
 
     }
@@ -338,7 +339,13 @@ class ComponentController {
 
     cleanup(eventType) {
         $log.info("Component CleanUp");
-        this.removeOrAddListeners(false);
+        switch(eventType) {
+            case "tip:download":
+                break;
+            default:
+                this.removeOrAddListeners(false);
+                break;
+        }
         return true;
     }
 

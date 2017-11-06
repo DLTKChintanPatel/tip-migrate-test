@@ -1191,21 +1191,21 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.discrepancyAttachSettings.viewingDoc || this.eraAttachSettings.viewingDoc || this.containmentAttachSettings.viewingDoc || this.riskAssessmentAttachSettings.viewingDoc || this.standardTextAttachSettings.viewingDoc) {
                     this.discrepancyAttachSettings.viewingDoc = false;
                     this.eraAttachSettings.viewingDoc = false;
                     this.containmentAttachSettings.viewingDoc = false;
                     this.riskAssessmentAttachSettings.viewingDoc = false;
                     this.standardTextAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveData(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
                 break;
         }
         return doLogout;

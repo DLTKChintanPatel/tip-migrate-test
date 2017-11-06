@@ -812,6 +812,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
+            case "tip:download":
+                doLogout = false;
+                break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();

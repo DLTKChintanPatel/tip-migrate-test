@@ -397,7 +397,7 @@ class AuditResultController extends AuditProcessController {
         }
         else { //If 'N';
             this.doSave(rowDataToSave);
-            contine = true;
+            contin = true;
         }
         return contin;
     }
@@ -694,19 +694,19 @@ class AuditResultController extends AuditProcessController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
                     this.resultAttachSettings.viewingDoc = false;
                     this.instructionAttachSettings.viewingDoc = false;
                     this.auditorsRemarksAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveAudit(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveAudit(true);
+                doLogout = false;
                 break;
 
         }

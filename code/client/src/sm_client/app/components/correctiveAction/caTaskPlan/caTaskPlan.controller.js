@@ -585,18 +585,18 @@ class CaTaskPlanController extends CorrectiveActionController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc) {
                         this.capaAttachSettings.viewingDoc = false;
                         this.followUpAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    else {
-                        super.cleanup();
-                        this.saveTaskPlans(true, true);
                         doLogout = false;
                     }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveTaskPlans(true, true);
+                    doLogout = false;
                     break;
             }
             return doLogout;
