@@ -71,17 +71,17 @@ class AuditIdentificationController extends AuditProcessController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.unlockAudit(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockAudit(true);
+                doLogout = false;
                 break;
 
         }

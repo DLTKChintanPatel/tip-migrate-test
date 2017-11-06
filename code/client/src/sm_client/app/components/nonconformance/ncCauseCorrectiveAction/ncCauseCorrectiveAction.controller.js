@@ -848,18 +848,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout": 
+                case "tip:download":
                     if (this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc) {
                         this.causeAttachSettings.viewingDoc = false;
                         this.correctiveActionAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
                         doLogout = false;
                     }
+                    break;
+                case "unloadHandler":
+                case "tip:logout": 
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }

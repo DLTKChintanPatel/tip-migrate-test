@@ -1965,18 +1965,18 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
                         this.discrepancyAttachSettings.viewingDoc = false;
                         this.standardDispoAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
-                        doLogout = false;
-                    }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }
