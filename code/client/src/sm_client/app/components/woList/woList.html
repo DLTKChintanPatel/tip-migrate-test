@@ -78,7 +78,7 @@
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
             <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
-                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.dashboardLayout.length > 1">
+                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.dashboardLayout.length > 1 && vm.userData.isWebAdmin">
                     <icon class="fa fa-times"></icon>
                 </a>
                 <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
