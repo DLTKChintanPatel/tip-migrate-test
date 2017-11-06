@@ -239,47 +239,39 @@ public class AuditDAO {
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && auditTypes != null) {
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"
-                    + "         G_VENDOR.V_NAME,\n"
-                    + "         G_CUSTOMER.CUSTOMER_NAME,\n"
-                    + "         G_CONTRACT.CONTRACT,\n"
-                    + "         G_CONTRACT.PRIORITY_RATING,\n");
+            sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n");
+            sql.append("         G_VENDOR.V_NAME,\n");
+            sql.append("         G_CUSTOMER.CUSTOMER_NAME,\n");
+            sql.append("         G_CONTRACT.CONTRACT,\n");
+            sql.append("         G_CONTRACT.PRIORITY_RATING,\n");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  AC_IDS1.FIRSTNAME || ' ' || AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n"
-                        + "         AC_IDS2.FIRSTNAME || ' ' || AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n"
-                        + "         AC_IDS3.FIRSTNAME || ' ' || AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n"
-                        + "         AC_IDS4.FIRSTNAME || ' ' || AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
+                sql.append("  AC_IDS1.FIRSTNAME || ' ' || AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n");
+                sql.append("         AC_IDS2.FIRSTNAME || ' ' || AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n");
+                sql.append("         AC_IDS3.FIRSTNAME || ' ' || AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n");
+                sql.append("         AC_IDS4.FIRSTNAME || ' ' || AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
             } else {
-                sql.append("  AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n"
-                        + "         AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n"
-                        + "         AC_IDS3.FIRSTNAME + ' ' + AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n"
-                        + "         AC_IDS4.FIRSTNAME + ' ' + AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
+                sql.append("  AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n");
+                sql.append("         AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n");
+                sql.append("         AC_IDS3.FIRSTNAME + ' ' + AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n");
+                sql.append("         AC_IDS4.FIRSTNAME + ' ' + AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
             }
-            sql.append("    FROM AM_RECORD\n"
-                    + "         LEFT JOIN G_VENDOR\n"
-                    + "             ON     (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n"
-                    + "                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n"
-                    + "         LEFT JOIN G_CUSTOMER\n"
-                    + "             ON     (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n"
-                    + "                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n"
-                    + "         LEFT JOIN G_CONTRACT\n"
-                    + "             ON     (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n"
-                    + "                AND (G_CONTRACT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n"
-                    + "         LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n"
-                    + "         LEFT JOIN AC_IDS AC_IDS2\n"
-                    + "             ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n"
-                    + "         LEFT JOIN AC_IDS AC_IDS3\n"
-                    + "             ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n"
-                    + "         LEFT JOIN AC_IDS AC_IDS4 ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n"
-                    + "   WHERE\n"
-                    + "        ((AM_RECORD.AUDIT_STATUS = 'W')\n"
-                    + "              OR (AM_RECORD.AUDIT_STATUS = 'S')\n"
-                    + "              OR (AM_RECORD.AUDIT_STATUS = 'C'))\n"
-                    + "         AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n"
-                    + "         AND (AM_RECORD.SUPPLIER IN (:supplier)) \n"
-                    + "         AND AM_RECORD.R_STATUS = 'A'\n"
-                    + "         AND (AUDIT_TYPE IN (:auditTypes))\n"
-                    + "ORDER BY AM_RECORD.AUDIT_TYPE");
+            sql.append("FROM AM_RECORD\n");
+            sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
+            sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+            sql.append("LEFT JOIN G_CUSTOMER ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n");
+            sql.append("                AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+            sql.append("LEFT JOIN G_CONTRACT ON (AM_RECORD.PROJECT = G_CONTRACT.PROJECT)\n");
+            sql.append("                AND (G_CONTRACT.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (AM_RECORD.AUDIT_PERFORMED_BY = AC_IDS2.LOGINID)\n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS3 ON (AM_RECORD.TO_BE_AUDITED = AC_IDS3.LOGINID)\n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS4 ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n");
+            sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
+            sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
+            sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
+            sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
+            sql.append("AND (AUDIT_TYPE IN (:auditTypes))\n");
+            sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
             Session session = sessionFactory.getCurrentSession();
             System.out.println(sql.toString());
             SQLQuery query = session.createSQLQuery(sql.toString());
