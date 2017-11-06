@@ -122,7 +122,7 @@ CONFIRM_SKIPLOT_PROCESSING = Do you want all current Supplier - Part Number comb
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
-NONCONFORMANCE = Nonconformance
+NONCONFORMANCE = Non-Conformance
 TRACEABLE_CONFIGURATION = Traceable Configuration
 VIEW_ALL_OPERATIONS = View All Operations
 VIEW_CURRENT_OPERATIONS = View Current Operations
@@ -905,7 +905,7 @@ DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = Defect Qty must be greater than or equal
 ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code traceability
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
-NCNUMBER = NC Number
+NCNUMBER = Non-Conformance Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
 ASSIGN_LOT_TRACEBILLITY = Lot Traceability assignment is required
 SUBTIER_SUPPLIER = Sub-tier Supplier
