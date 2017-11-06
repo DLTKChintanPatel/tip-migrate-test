@@ -30,15 +30,11 @@ public class CountDownTimerService {
     public CountDownTimerResponseDTO getCountdownInfo(BaseDTO req) throws ParseException, SQLException{
         CountDownTimerResponseDTO response = new CountDownTimerResponseDTO();
         Date dt1 = dateUtils.getCurrentDBDateForCountdown();
-        String datestring = "2017/11/08 07:50:00";
+        String datestring = "2017/11/08 7:00:00";
         SimpleDateFormat format = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
         Date dt2 = format.parse(datestring);
         
         long diff = dt2.getTime() - dt1.getTime();
-        Long diffSeconds = diff / 1000 % 60;
-        long diffMinutes = diff / (60 * 1000) % 60;
-        long diffHours = diff / (60 * 60 * 1000);
-        int diffInDays = (int) ((dt2.getTime() - dt1.getTime()) / (1000 * 60 * 60 * 24));
         response.setDiffernceBetweenDates(diff);
         response.setCurrentDate(dt1);
         response.setFutureDate(dt2);

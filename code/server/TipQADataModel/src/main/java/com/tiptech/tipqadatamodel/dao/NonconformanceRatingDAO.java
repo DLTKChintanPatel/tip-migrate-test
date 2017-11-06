@@ -318,7 +318,7 @@ public class NonconformanceRatingDAO {
         switch (calcType) {
             case PART_NUMBER:
                 if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
-                    query.setParameter("PART_NUMBER", request.getPartNumber());
+                    query.setParameter("partNumber", request.getPartNumber());
                 }
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (request.getSrCategoryPartNumber().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_PN", request.getSrCategoryPartNumber());
