@@ -32,8 +32,9 @@
                     <label for="">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
                     <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr">
                 </div>
+                <hr class="sqm-hr">
                 <div class="col-sm-12">&nbsp;</div>
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-7 col-sm-12">
                     <div class="col-sm-12"><label>{{vm.vari[0].DELIVERY}}</label></div>
                     <div class="col-sm-12">
                         <div class="col-md-2 col-sm-4"></div>
@@ -52,14 +53,14 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].RECEIVED}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label  style="float:right">{{vm.vari[0].RECEIVED}}</label></div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="receivePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyTotal">
                         </div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="receivedLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyTotal">
                         </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].ON_TIME}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].ON_TIME}}</label></div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="onTimePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultOnTime">
                         </div>
@@ -68,14 +69,14 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].EARLY}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label style="float:right">{{vm.vari[0].EARLY}}</label></div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="earlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyEarly">
                         </div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="earlyLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyEarly">
                         </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].EARLY}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].EARLY}}</label></div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="percentEarlyPieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultEarly">
                         </div>
@@ -84,14 +85,14 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-md-2 col-sm-4"><label for="">{{vm.vari[0].LATE}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label style="float:right">{{vm.vari[0].LATE}}</label></div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="latePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.qtyLate">
                         </div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="lateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.qtyLate">
                         </div>
-                        <div class="col-md-2 col-sm-4"><label for="" style="float:right">&nbsp;% {{vm.vari[0].LATE}}</label></div>
+                        <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vm.vari[0].LATE}}</label></div>
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="percentLatePieces" readonly ng-model="vm.domain.riDelivery.deliveryPieces.resultLate">
                         </div>
@@ -99,9 +100,9 @@
                             <input type="text" size="4" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate">
                         </div>
                         <div class="col-sm-12">
-                            <div class="col-sm-4"></div>
-                            <div class="col-sm-5"><label for="">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
-                            <div class="col-sm-3">
+                            <div class="col-sm-5"></div>
+                            <div class="col-sm-5"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                            <div class="col-sm-2">
                                 <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result">
                             </div>
                             
@@ -109,7 +110,7 @@
                         <div class="col-sm-12">&nbsp;</div>
                     </div>
                 </div>
-                <div class="col-md-6 col-sm-12">         
+                <div class="col-md-5 col-sm-12">         
                     <div class="col-md-5 col-sm-12">
                         <div class="col-sm-12">
                             <div class="radio">

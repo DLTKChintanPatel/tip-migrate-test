@@ -2764,7 +2764,6 @@ attachmentbar .noMargin {
 .Header-drawable-wrapper .nav-tabs > li.active > a:hover {
   border-bottom: 1px solid #4B77BE;
   border-left: none;
-  border-top: none;
   border-right: none; }
 
 .Header-drawable-wrapper .nav-tabs > li > a {
@@ -3019,3 +3018,8 @@ a.remove-chart-control {
 
 .text-violet {
   color: #7B0099; }
+
+.fixed-length {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }

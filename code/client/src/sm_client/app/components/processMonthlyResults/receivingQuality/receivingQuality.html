@@ -21,8 +21,9 @@
             </div>
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="col-sm-12">
-
-                <div class="col-sm-12">
+                <div class="col-sm-12">&nbsp;</div>
+                
+                <div class="col-md-7 col-sm-12">
                     <div class="col-sm-12">
                         <label>
                             <input type="checkbox" id="bqrDate" disabled ng-checked='vm.domain.spSettings.qualUsesDateRec = "T"'>
@@ -34,8 +35,7 @@
                         <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riQuality.activeAbbr">
                     </div>
                 </div>
-                <div class="col-md-8 col-sm-12">
-                    <div class="col-sm-12">&nbsp;</div>
+                <div class="col-md-5 col-sm-12">
                     <div class="col-sm-12">
                         <div class="col-sm-4"></div>
                         <div class="col-sm-4">
@@ -46,7 +46,7 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-sm-4"><label for="">{{vm.vari[0].ACCEPTED}}</label></div>
+                        <div class="col-sm-4"><label style="float:right">{{vm.vari[0].ACCEPTED}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="accetedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyAccepted">
                         </div>
@@ -55,7 +55,7 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-sm-4"><label for="">{{vm.vari[0].REJECTED}}</label></div>
+                        <div class="col-sm-4"><label style="float:right">{{vm.vari[0].REJECTED}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="rejectedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyRejected">
                         </div>
@@ -64,18 +64,17 @@
                         </div>
                     </div>
                     <div class="col-sm-12">
-                        <div class="col-sm-4"><label for="">% {{vm.vari[0].ACCEPTED}}</label></div>
+                        <div class="col-sm-4"><label  style="float:right">% {{vm.vari[0].ACCEPTED}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="percentAcceptedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.result">
                         </div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result">
                         </div>
-                        <div class="col-sm-4"><label for="">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                        <div class="col-sm-8"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result">
                         </div>
-                        <div class="col-sm-4"></div>
                     </div>
                     <div class="col-sm-12">&nbsp;</div>
                 </div>
