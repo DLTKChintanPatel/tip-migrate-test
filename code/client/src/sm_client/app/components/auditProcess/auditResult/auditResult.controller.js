@@ -704,17 +704,9 @@ class AuditResultController extends AuditProcessController {
                 break;
             case "unloadHandler":
             case "tip:logout":
-                if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
-                    this.resultAttachSettings.viewingDoc = false;
-                    this.instructionAttachSettings.viewingDoc = false;
-                    this.auditorsRemarksAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveAudit(true);
-                    doLogout = false;
-                }
+                super.cleanup();
+                this.saveAudit(true);
+                doLogout = false;
                 break;
 
         }
