@@ -397,7 +397,7 @@ class AuditResultController extends AuditProcessController {
         }
         else { //If 'N';
             this.doSave(rowDataToSave);
-            contine = true;
+            contin = true;
         }
         return contin;
     }
@@ -693,6 +693,14 @@ class AuditResultController extends AuditProcessController {
                     this.saveAudit();
                 }
                 doLogout = false;
+                break;
+            case "tip:download":
+                if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
+                    this.resultAttachSettings.viewingDoc = false;
+                    this.instructionAttachSettings.viewingDoc = false;
+                    this.auditorsRemarksAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":

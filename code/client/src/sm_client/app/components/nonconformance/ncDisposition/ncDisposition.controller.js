@@ -256,12 +256,23 @@ class ncDispositionController extends NonconformanceController {
                 drawRedBorder: false
             },
             {
+                id: "subtierSupplier",
+                elementType: "dropdown",
+                displayLabelID: "SUBTIER_SUPPLIER",
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "ncLineItem",
+                bindValue: "subtierSupplier",
+                width:'col-xs-6 col-sm-3 col-md-3',
+                dropdownselection: "subtierSupplierList"
+            },
+            {
                 id: "disposition",
                 elementType: "dropdownInputCombo",
                 displayLabelID: "DISPOSITION_CODE",
                 isVisible: true,
                 isReadOnly: false,
-                width:'col-xs-6 col-sm-3 col-md-3',
+                width:'col-xs-12 col-sm-6 col-md-6',
                 dataSourceName: "ncLineItem",
                 dropdownselection: "dispositions",
                 bindValue: "disposition",
@@ -275,14 +286,25 @@ class ncDispositionController extends NonconformanceController {
                 displayLabelID: "CAUSE_CODE",
                 isVisible: true,
                 isReadOnly: false,
-                width:'col-xs-6 col-sm-3 col-md-3',
+                width:'col-xs-12 col-sm-6 col-md-6',
                 dataSourceName: "ncLineItem",
                 dropdownselection: "ncCauseCodes",
                 bindValue: "causeCode",
                 inputBindValue: "causeCodeDescription",
                 ngChangeEventName: "updateCauseCodeDescription",
                 drawRedBorder: false
-            },
+            },    
+            {
+                id: "detailTaskPlanReq",
+                elementType: "checkbox",
+                displayLabelID: "TASK_PLAN_REQUIRED",
+                isVisible: true,
+                isReadOnly: false,
+                width:'col-xs-12 col-sm-12 col-md-12',
+                dataSourceName: "ncLineItem",
+                ngChangeEventName: "enableDisableTaskPlanButton",
+                bindValue: "detailTaskPlanReq",
+            }, 
             {
                 id: "dispPn",
                 elementType: "input",
@@ -313,28 +335,7 @@ class ncDispositionController extends NonconformanceController {
                 dataSourceName: "ncLineItem",
                 cssClass: 'uppercase',
                 bindValue: "referenceDesignator",
-            },    
-            {
-                id: "subtierSupplier",
-                elementType: "dropdown",
-                displayLabelID: "SUBTIER_SUPPLIER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "ncLineItem",
-                bindValue: "subtierSupplier",
-                width:'col-xs-6 col-sm-3 col-md-3',
-                dropdownselection: "subtierSupplierList"
-            },
-            {
-                id: "detailTaskPlanReq",
-                elementType: "checkbox",
-                displayLabelID: "TASK_PLAN_REQUIRED",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "ncLineItem",
-                ngChangeEventName: "enableDisableTaskPlanButton",
-                bindValue: "detailTaskPlanReq",
-            },    
+            },   
         ];
 
         this.standardView = [            
@@ -1719,18 +1720,18 @@ class ncDispositionController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.dispositionAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
                         this.causeAttachSettings.viewingDoc = false;
                         this.standardDispoAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
                         doLogout = false;
                     }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }

@@ -1380,6 +1380,9 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
+                case "tip:download":
+                    doLogout = false;
+                    break;
                 case "unloadHandler":
                 case "tip:logout":
                     $log.info("unloadHandler");
