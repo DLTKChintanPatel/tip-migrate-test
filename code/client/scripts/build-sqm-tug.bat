@@ -54,9 +54,9 @@ del .\product\temp.js
 REM Copy artifacts to java project and build.
 copy /Y product\app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
 copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
-copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\login1.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+REM copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+REM copy /Y product\login1.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+REM copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
 
 cd "..\source\scripts\buildscripts"
 call build.bat
