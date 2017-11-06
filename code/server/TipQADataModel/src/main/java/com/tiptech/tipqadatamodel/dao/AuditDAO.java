@@ -331,29 +331,32 @@ public class AuditDAO {
         
     }
     
-    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(String critCode, List<String> businessUnits, String critType) {
+    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, List<String> businessUnits, Long critRev, String critType) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT CRIT_DESC, \n"
-                + " R_STATUS, \n"
-                + " INST_MTSN, \n"
-                + " ATTACHMENT_GRP, \n"
-                + " MIN_SCORE, \n"
-                + " MAX_SCORE, \n"
-                + " WEIGHT, \n"
-                + " PASS_FAIL_REQUIRED \n");
-                if(!critType.equals("Specific")){ 
-                    sql.append("FROM AM_COMM_CRIT \n");
-                }  
-                else{ 
-                    sql.append("FROM AM_CRITERIA \n");
-                }
-                sql.append(" WHERE     (CRIT_CODE = :critCode) \n"
-                + " AND (BUSINESS_UNIT IN (:businessUnits)) \n"
-                + " AND (R_STATUS = 'A') ");
+        sql.append("SELECT CRIT_DESC, \n");
+        sql.append(" R_STATUS, \n");
+        sql.append(" INST_MTSN, \n");
+        sql.append(" ATTACHMENT_GRP, \n");
+        sql.append(" MIN_SCORE, \n");
+        sql.append(" MAX_SCORE, \n");
+        sql.append(" WEIGHT, \n");
+        sql.append(" PASS_FAIL_REQUIRED \n");
+        if(!critType.equals("Specific")){ 
+            sql.append("FROM AM_COMM_CRIT \n");
+        }  
+        else{ 
+            sql.append("FROM AM_CRITERIA \n");
+        }
+        sql.append(" WHERE     (CRIT_SN = :critSn) \n");
+        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) \n");
+        sql.append(" AND (CRIT_REV = :critRev) \n");
+        sql.append(" AND (R_STATUS = 'A') ");
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("critCode", critCode);
+        query.setParameter("critSn", critSn);
         query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("critRev", critRev);
         CommonCriteriaQueryResponseDTO  response =  new CommonCriteriaQueryResponseDTO();
         Object[]  temp = (Object[]) query.uniqueResult();
         if(temp != null) {
