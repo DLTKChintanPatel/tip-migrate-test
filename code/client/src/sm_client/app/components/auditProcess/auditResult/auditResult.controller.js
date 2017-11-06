@@ -397,7 +397,7 @@ class AuditResultController extends AuditProcessController {
         }
         else { //If 'N';
             this.doSave(rowDataToSave);
-            contine = true;
+            contin = true;
         }
         return contin;
     }
