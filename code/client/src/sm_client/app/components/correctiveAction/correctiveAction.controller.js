@@ -20,21 +20,8 @@ class CorrectiveActionController extends ComponentController{
             self.vari = self.dataService.returnLanguage();
         });
         
-        $scope.$on('tip:logout', (event) => {
-            $log.info("correctiveAction tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-
     }
+    
     //Set the header information using jQuery. 
     setHeaderInfo(caRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
         $("#headerRevision").text(caRecord.revision);
