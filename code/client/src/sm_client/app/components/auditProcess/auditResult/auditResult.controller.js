@@ -277,7 +277,7 @@ class AuditResultController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "uiDataSource",
-                bindValue: "critRev"
+                bindValue: "revision"
             }, {
                 id: 4,
                 elementType: "input",
@@ -349,24 +349,12 @@ class AuditResultController extends AuditProcessController {
                 operationStatus: modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
                 caRequired: rowData.caRequired,
                 resultMtsn: rowData.resultMtsn,
-                resultMemoText: this.resultText == this.uiDataSource.resultText ? '' : this.uiDataSource.resultText,
+                resultMemoText: this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
                 resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
                 businessUnit: rowData.businessUnit
             }
-            if (modifiedData.caRequired != undefined) {
-                if (modifiedData.caRequired == true) {
-                    params.caRequired = 'T';
-                } else {
-                    params.caRequired = 'F';
-                }
-            } else {
-                if (rowData.caRequired == true || rowData.caRequired == 'T') {
-                    params.caRequired = 'T'
-                } else {
-                    params.caRequired = 'F';
-                }
-            }
             this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
+            this.updatedRow = key;
             result = this.validateRowSave(modifiedData, rowData, key, params);
         }
         return result;
@@ -375,7 +363,7 @@ class AuditResultController extends AuditProcessController {
         let contin = false;
         if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
             if (rowData.pfCode) {
-                this.doSave(rowDataToSave);
+                this.doSave(rowDataToSave, key, true);
                 contin = true;
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;    
@@ -386,7 +374,7 @@ class AuditResultController extends AuditProcessController {
         }
         else if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'M') {
             if (rowData.pfCode) {
-                this.doSave(rowDataToSave);
+                this.doSave(rowDataToSave, key, true);
                 contin = true;
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED_CONTINUE;
@@ -396,21 +384,25 @@ class AuditResultController extends AuditProcessController {
             }
         }
         else { //If 'N';
-            this.doSave(rowDataToSave);
+            this.doSave(rowDataToSave, key, true);
             contin = true;
         }
         return contin;
     }
 
-    doSave(rowDataToSave) {
-        this.auditResultService.saveCriteriaRow(rowDataToSave)
+    doSave(rowDataToSave, key, hideLoadPanel) {
+        this.auditResultService.saveCriteriaRow(rowDataToSave , hideLoadPanel)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.resultText = this.uiDataSource.resultText;
-                    this.uiDataSource.attachmentUpdated = false;
+                    if(data.isSuccess){
+                        angular.merge(key.amResult, data.amResult);
+                        key.amResult.isTextRevised = 'F';
+                        this.resultText = this.uiDataSource.resultText;
+                        this.uiDataSource.attachmentUpdated = false;
+                    }
                 }
             });
     }
@@ -607,7 +599,7 @@ class AuditResultController extends AuditProcessController {
     }
 
     updateCriteriaSection(rowData) {
-        this.uiDataSource.critRev = rowData.amResult.critRev;
+        this.uiDataSource.revision = rowData.amResult.revision;
         this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
         this.uiDataSource.instMtsn = rowData.instMtsn;
         this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;

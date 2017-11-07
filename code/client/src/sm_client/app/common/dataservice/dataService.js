@@ -1098,8 +1098,8 @@ class DataService {
         return this.doPut('audit/memotext', params);
     }
 
-    saveAuditCriteriaRow(params){
-        return this.doPut('audit/updateCriteria', params);
+    saveAuditCriteriaRow(params, hideLoadPanel){
+        return this.doPut('audit/updateCriteria', params, hideLoadPanel);
     }
     
     saveAuditRecord(params, cleanup){
