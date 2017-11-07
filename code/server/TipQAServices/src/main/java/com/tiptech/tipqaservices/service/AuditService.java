@@ -426,11 +426,13 @@ public class AuditService {
         long resultMtsn = 0;
     
         AmResult amResult = this.getAmResultRecord(request);
-
-        if(!StringHelper.isNullorEmpty(request.getResultMemoText())){
+        AmResult originalAmResult = new AmResult(amResult);
+        if(request.getResultMemoText() != null){
             resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
             amResult.setResultMtsn(resultMtsn);
             amResult.setIsTextRevised("T");
+        }else{
+            amResult.setIsTextRevised("F");
         };
         if(request.getResultAttachmentGrp() != 0){
            amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
@@ -443,12 +445,19 @@ public class AuditService {
         amResult.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         amResult.setRevisionDate(currentDBDate);
-        Boolean isSuccess = auditDAO.updateAmResult(amResult);
-        response.setIsSuccess(isSuccess); 
-        if(isSuccess){
-            transactionManagementService = transactionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+        String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
+        boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
+                    ("T".equalsIgnoreCase(amResult.getIsTextRevised())));
+        if(canSave){
+            Boolean isSuccess = auditDAO.updateAmResult(amResult);
+            response.setIsSuccess(isSuccess); 
+            if(isSuccess){
+                response.setAmResult(amResult);
+                transactionManagementService = transactionManagementService.getInstance();
+                Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+            }
         }
+
         return response;
     }
     
