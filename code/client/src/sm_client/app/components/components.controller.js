@@ -47,8 +47,11 @@ class ComponentController {
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
                 $log.info("CAPTURED iframe_close.");
-                this.cleanup("messageHandler");
-                this.logout(false);
+                if (this.cleanup("unloadHandler")) {
+                    this.logout(true);
+                } else {
+                    this.logout(false);
+                }              
             }
         };
 

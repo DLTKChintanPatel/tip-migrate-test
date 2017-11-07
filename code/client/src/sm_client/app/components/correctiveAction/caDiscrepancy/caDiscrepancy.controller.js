@@ -23,6 +23,21 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caDiscrepancy tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+
         this.activate();
     }
     

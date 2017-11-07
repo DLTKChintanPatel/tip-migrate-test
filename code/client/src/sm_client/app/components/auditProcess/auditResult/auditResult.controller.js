@@ -106,6 +106,20 @@ class AuditResultController extends AuditProcessController {
         }
         this.selRowKey = null;
         this.selRowData = null;
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("auditresult tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     setAttachmentBars() {
@@ -690,7 +704,15 @@ class AuditResultController extends AuditProcessController {
                 $log.info("goingtostate=", super.getGoingToState());
                 // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
                 if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
-                    this.saveAudit();
+                    this.saveAudit(false);
+                } 
+                switch (super.getGoingToState()) {
+                    case "app.auditprocess.auditidentification":
+                    case "app.auditprocess.offlineAudit":
+                        break;
+                    default:
+                        this.unlockAudit();
+                        break;
                 }
                 doLogout = false;
                 break;

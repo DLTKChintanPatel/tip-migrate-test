@@ -13,6 +13,20 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caFollowUpService = caFollowUpService;
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caFollowUp tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();

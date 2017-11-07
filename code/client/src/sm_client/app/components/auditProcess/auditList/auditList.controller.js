@@ -30,6 +30,20 @@ class AuditListController extends AuditProcessController {
         } else {
             this.loadAuditList();
         }
+        $scope.$on('tip:logout', (event) => {
+            $log.info("auditList tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
     }
     navigateBasedOnStatus(rowData) {
         this.domain.setSelectedListRow(rowData);
