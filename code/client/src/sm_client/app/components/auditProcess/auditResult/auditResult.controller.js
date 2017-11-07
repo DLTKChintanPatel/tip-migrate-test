@@ -1056,7 +1056,7 @@ class AuditResultController extends AuditProcessController {
             var store = tx.objectStore("offlineAudit");
 
             var addName = store.add(params.amSn, params.amSn);
-
+            $log.info('storedbNames - params: ', params);
             //downloadlink
             addName.onsuccess = function () {
                 var pathname = window.location.pathname; // Returns path only
@@ -1070,7 +1070,7 @@ class AuditResultController extends AuditProcessController {
 
                 hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
                 hiddenElement.target = '_blank';
-                hiddenElement.download = 'offlineaudit.URL';
+                hiddenElement.download = 'offlineaudit_' + params.amSn + '.URL';
                 hiddenElement.click();
             }
 
