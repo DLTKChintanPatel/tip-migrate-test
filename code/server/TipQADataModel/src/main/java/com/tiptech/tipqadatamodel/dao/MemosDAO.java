@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmMemoHist;
 import com.tiptech.tipqadatamodel.domain.AmMemoText;
 import com.tiptech.tipqadatamodel.domain.CaMemoText;
 import com.tiptech.tipqadatamodel.domain.GMemoHist;
@@ -50,6 +51,7 @@ public class MemosDAO extends BaseDAO {
         memoTextTableMap.put("SN_MEMO_TEXT", SnMemoText.class);
         memoTextTableMap.put("SN_MEMO_HIST", SnMemoHist.class);
         memoTextTableMap.put("AM_MEMO_TEXT", AmMemoText.class);
+        memoTextTableMap.put("AM_MEMO_HIST", AmMemoHist.class);
         memoTextTableMap.put("SR_MEMO_TEXT", SrMemoText.class);
         memoTextTableMap.put("CA_MEMO_TEXT", CaMemoText.class);
         memoTextTableMap.put("RI_MEMO_TEXT", RiMemoText.class);
@@ -76,8 +78,7 @@ public class MemosDAO extends BaseDAO {
         tableName.append(moduleType);
         if (useHistory) {
             tableName.append("_MEMO_HIST");
-        } else {
-        if (!useHistory) {
+        } else if (!useHistory) {
             tableName.append("_MEMO_TEXT");
         }
 
@@ -85,9 +86,9 @@ public class MemosDAO extends BaseDAO {
         sql.append(tableName.toString());
         sql.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sql.append("   and (mtsn = :MTSN)");
-        sql.append("   and (r_status = :RStatus)");
+        if (!useHistory) {
+            sql.append("   and (r_status = :RStatus)");
         }
-
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.addEntity((Class) memoTextTableMap.get(tableName.toString()));

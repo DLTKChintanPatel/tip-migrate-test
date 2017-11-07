@@ -166,6 +166,9 @@ public class AuditService {
         MemoResponseDTO memoResponse = new MemoResponseDTO();
         if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
             memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
+            if(memoResponse.getMtsn() == 0){
+                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
+            }
             memoResponse.setText(memoResponse.getText());
         }
         return memoResponse;

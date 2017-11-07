@@ -349,8 +349,7 @@ public class AuditDAO {
         }
         sql.append(" WHERE     (CRIT_SN = :critSn) \n");
         sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) \n");
-        sql.append(" AND (CRIT_REV = :critRev) \n");
-        sql.append(" AND (R_STATUS = 'A') ");
+        sql.append(" AND (CRIT_REV = :critRev) ");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
