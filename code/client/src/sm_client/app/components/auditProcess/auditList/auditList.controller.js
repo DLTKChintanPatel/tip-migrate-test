@@ -2,19 +2,19 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
-        
+
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
-        this.qyeryButton = (this.userData.restrictSupplier == null? true:false);
+        this.qyeryButton = (this.userData.restrictSupplier == null ? true : false);
         var self = this;
         this.parent = AuditProcessController;
         if (this.vari) {
@@ -25,9 +25,9 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
-        if(this.domain.getAuditList().length > 0){
+        if (this.domain.getAuditList().length > 0) {
             this.auditListGridData = this.domain.getAuditList();
-        }else{
+        } else {
             this.loadAuditList();
         }
         $scope.$on('tip:logout', (event) => {
@@ -46,6 +46,7 @@ class AuditListController extends AuditProcessController {
 
     }
     navigateBasedOnStatus(rowData) {
+        this.domain.setSelectedListRow(rowData);
         var status = rowData.auditStatus.toLowerCase();
         switch (status) {
             case 'w':
@@ -63,58 +64,61 @@ class AuditListController extends AuditProcessController {
         }
     }
     navigateToIdentificationTab(rowData) {
-        var params = {auditDTO: rowData, fromState: this.fromState};
+        var params = { auditDTO: rowData, fromState: this.fromState };
         $log.info('navigateToAuditIdentification', params);
         //self.domain.setAuditIdetificationParams(rowData);
         super.setHeaderInfo(rowData.auditType, rowData.auditStatus, rowData.amSn, this.dataService.getUser().getUserData().businessUnit);
         this.navigateToIdentification(params);
         //this.$state.go('app.auditprocess.auditidentification', params);
     }
-    
+
 
     activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-       
+
         this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(self.vari[0]);
         this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
             this.navigateBasedOnStatus(e.data, this.fromState);
-        }       
+        }
         /*this.gridConfig['onInitialized'] = (e) =>{
             if(self.domain.getAuditListState() != ""){
                 e.component.state(self.domain.getAuditListState());
             }
         }*/
-        this.gridConfig['onContentReady'] = (e) => {    
+        this.gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);
 
-          //  let filter =  dataGrid.getCombinedFilter();
-         //   $log.info('filter', filter);
-         //   filter = ['auditStatus', '<>', 'C'];
-          //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
+            //  let filter =  dataGrid.getCombinedFilter();
+            //   $log.info('filter', filter);
+            //   filter = ['auditStatus', '<>', 'C'];
+            //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
 
+            var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0 && lastSelectedRow == null){
                 e.component.selectRowsByIndexes(0);
-                if(e.component.getSelectedRowsData(0)[0]){
+                if (e.component.getSelectedRowsData(0)[0]) {
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
                 }
+            } else if (lastSelectedRow){
+                e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
             }
         }
         this.gridConfig['selectedRowKeys'] = [1];
         /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
-        }*/   
-        this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);                                                    
+        }*/
+        this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-  
-       // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
 
-       // var dataGrid = getGridInstance(this.gridContainer);
-       
+        // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
+
+        // var dataGrid = getGridInstance(this.gridContainer);
+
     }
 
     loadAuditList() {
@@ -122,10 +126,10 @@ class AuditListController extends AuditProcessController {
             .then(data => {
                 $log.info('loadAuditList Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    this.$state.go('error', { data: data.message });
                 }
                 this.auditListGridData = data.auditResponseDTO;
-                if(this.auditListGridData){
+                if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
