@@ -28,6 +28,7 @@ import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -198,10 +199,13 @@ public class SupplierMasterDAO {
         sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
         sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
-        if ( queryRequest.contains("SR_P_CODES") ) {
-            sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
-            sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
-            sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
+        {
+            if ( queryRequest.contains("SR_P_CODES") ) {
+                sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
+                sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
+                sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+            }
         }
         sql.append(" WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
         sql.append(" AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n");
@@ -215,8 +219,9 @@ public class SupplierMasterDAO {
         }
         
         //Must Start with and 
-        if(queryRequest != null){
-           sql.append(queryRequest);
+        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
+        {
+           sql.append(queryRequest);         
         }
         logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
         Session session = sessionFactory.getCurrentSession();

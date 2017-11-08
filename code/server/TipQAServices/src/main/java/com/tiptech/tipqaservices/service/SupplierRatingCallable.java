@@ -38,13 +38,8 @@ public class SupplierRatingCallable implements Callable<SupplierPerformanceRespo
     public SupplierPerformanceResponseDTO call() throws Exception {
         
         /** Call any services to perform the task **/
-        
-        System.out.println(Thread.currentThread().getName()+" (Start) message = "+message);  
         SupplierPerformanceResponseDTO supplierPerformanceResponseDTO = new SupplierPerformanceResponseDTO(); 
-        
     	supplierPerformanceResponseDTO = supplierPerformanceCronService.calculateSupplierRating(this.getSupplierPerformanceRequestDTO());
-    
-         System.out.println(Thread.currentThread().getName()+" (End)");//prints thread name  
         return supplierPerformanceResponseDTO;
     }
     
