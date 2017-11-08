@@ -16,7 +16,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.smProcessCapabilityGridGenericName = this.enums.PROCESS_CAPABILITY_GRID_GENERIC_NAME;
         this.processCodesSelectGridContainer = this.enums.PROCESS_CODES_SELECT_GRID_CONTAINER;
         this.processCodesSelectGridGenericName = this.enums.PROCESS_CODES_SELECT_GRID_GENERIC_NAME;
-
+        this.smProcessCapabilityGridData = [];
+        
         if (this.vari) {
             this.smProcessCapabilityGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -137,7 +138,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
     }
 
     loadProcessCapabilities(params) {
-        this.smProcessCapabilityGridData = [];
         this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
