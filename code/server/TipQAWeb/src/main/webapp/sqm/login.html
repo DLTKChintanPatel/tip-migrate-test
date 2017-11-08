@@ -259,18 +259,20 @@ License: You must have a valid license purchased only from themeforest(the above
 				.then(
 						function success(result) {
 							console.log('Response FLIP',result)
-							FlipClock.Lang.Custom = { days:'Days', hours:'Hours', minutes:'Minutes', seconds:'Seconds' };
-							var opts = {
-								clockFace: 'DailyCounter',
-								countdown: true,
-								language: 'Custom'
-							};  
 							var curr = new Date(result.currentDate)
 							var futu = new Date(result.futureDate)
 
 							var countdown =(new Date(result.futureDate).getTime()/1000) - (new Date(result.currentDate).getTime()/1000);
 							countdown = Math.max(1, countdown);
-							$('.clock-builder-output').FlipClock(countdown, opts);
+							if(countdown > 1){
+								FlipClock.Lang.Custom = { days:'Days', hours:'Hours', minutes:'Minutes', seconds:'Seconds' };
+								var opts = {
+									clockFace: 'DailyCounter',
+									countdown: true,
+									language: 'Custom'
+								};  
+								$('.clock-builder-output').FlipClock(countdown, opts);
+							}
 						} , 
 						function failed(result) {
 							console.log('Response Error',result);

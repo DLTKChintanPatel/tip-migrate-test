@@ -18,12 +18,13 @@ import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
-import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.SupplierMonthlyResultService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceCronService;
+import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
@@ -31,6 +32,11 @@ import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -56,6 +62,9 @@ public class SupplierPerformanceController {
 
     @Autowired
     SupplierMonthlyResultService supplierMonthlyResultService;
+    
+    @Autowired
+    SupplierPerformanceReportService supplierPerformanceReportService;
 
     @Autowired
     SupplierRatingAgentService supplierRatingAgentService;
@@ -240,5 +249,33 @@ public class SupplierPerformanceController {
             return response;
         }
     }
+    
+    @RequestMapping(value="/SupplierPerformance/getMonthlyReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadReport() {
+        try {
+
+            ReportResponseDTO attachment = supplierPerformanceReportService.gererateSupplierPerformanceReport();
+            
+            byte[] contents = attachment.getAttachment();
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+    
     
 }

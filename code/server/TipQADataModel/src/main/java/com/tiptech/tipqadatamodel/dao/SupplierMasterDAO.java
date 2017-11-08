@@ -372,6 +372,8 @@ public class SupplierMasterDAO {
                         "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
                         "AND G_VENDOR.V_NUMBER = :VNumber \n" +
                         "AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n"+
+                        "AND SR_STAT_CHANGE.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n" +
+                        "AND SR_STAT_CHANGE.C_DATETIME = (SELECT MAX(C_DATETIME) FROM SR_STAT_CHANGE WHERE BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND V_NUMBER = G_VENDOR.V_NUMBER AND SITE_CODE = G_VENDOR_SITES.SITE_CODE) \n"+
                         "AND G_VENDOR_SITES.SITE_CODE = :siteCode \n" +
                         "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n" + 
                         " AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       

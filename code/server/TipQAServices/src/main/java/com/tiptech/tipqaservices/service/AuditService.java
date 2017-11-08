@@ -93,7 +93,7 @@ public class AuditService {
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
-    TransactionManagementService transectionManagementService;
+    TransactionManagementService transactionManagementService;
     
     @Autowired
     private UserInfo userInfo;
@@ -166,6 +166,9 @@ public class AuditService {
         MemoResponseDTO memoResponse = new MemoResponseDTO();
         if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
             memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
+            if(memoResponse.getMtsn() == 0){
+                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
+            }
             memoResponse.setText(memoResponse.getText());
         }
         return memoResponse;
@@ -403,8 +406,8 @@ public class AuditService {
         return amResultList;
     }
     
-    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(String critCode, List<String> businessUnits, String critType){
-        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critCode, businessUnits, critType);
+    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(long critSn, List<String> businessUnits, Long critRev, String critType){
+        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critSn, businessUnits, critRev, critType);
         return amResultList;
     }
      
@@ -443,8 +446,8 @@ public class AuditService {
         Boolean isSuccess = auditDAO.updateAmResult(amResult);
         response.setIsSuccess(isSuccess); 
         if(isSuccess){
-            transectionManagementService = transectionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+            transactionManagementService = transactionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
         }
         return response;
     }
@@ -464,7 +467,7 @@ public class AuditService {
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
             
-            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritCode(), businessUnits, amResult.getCritType());
+            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), businessUnits, amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
             
             if(!amResult.getCritType().equals("Specific")){
@@ -545,8 +548,8 @@ public class AuditService {
         isSuccess = auditDAO.updateAmRecord(amRecord);
         
         if(isSuccess){
-            transectionManagementService = transectionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
+            transactionManagementService = transactionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
         }
         response.setIsSuccess(isSuccess);
         return response;
@@ -568,8 +571,8 @@ public class AuditService {
             isSuccess = true;
         }
         if(isSuccess){
-            transectionManagementService = transectionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
+            transactionManagementService = transactionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
         }
         
         //Setting up response to True by hardcoding until legacy issue completes
