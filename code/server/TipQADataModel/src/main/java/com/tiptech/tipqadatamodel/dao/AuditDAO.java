@@ -361,8 +361,8 @@ public class AuditDAO {
         if(temp != null) {
             response.setCritDesc((String)temp[0]);
             response.setrStatus((String)temp[1]);
-            response.setInstMtsn((temp[2] != null)?((BigDecimal)temp[2]).longValueExact() : null);
-            response.setAttachmentGrp((temp[3] != null)?((BigDecimal)temp[3]).longValueExact() : null);
+            response.setInstMtsn((temp[2] != null)?((BigDecimal)temp[2]).longValueExact() : 0);
+            response.setAttachmentGrp((temp[3] != null)?((BigDecimal)temp[3]).longValueExact() : 0);
             response.setMinScore((BigDecimal)temp[4]);
             response.setMaxScore((BigDecimal)temp[5]);
             response.setWeight((BigDecimal)temp[6]);

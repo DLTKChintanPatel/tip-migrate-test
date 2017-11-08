@@ -590,7 +590,7 @@ public class ItemDAO extends BaseDAO {
         if(queryResult != null){
             response = new PartNumberResponseDTO();
             response.setPoNumber((String)queryResult[0]);
-            response.setPoLine((queryResult[1] != null)?((BigDecimal)queryResult[1]).longValueExact() : null);
+            response.setPoLine((queryResult[1] != null)?((BigDecimal)queryResult[1]).longValueExact() : 0);
             response.setBusinessUnit((String)queryResult[2]); 
             response.setPartNumber((String)queryResult[3]);
             response.setMfgPartNumber((String)queryResult[4]);

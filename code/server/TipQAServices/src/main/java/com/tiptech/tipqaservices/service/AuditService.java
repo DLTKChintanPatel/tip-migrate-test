@@ -345,7 +345,7 @@ public class AuditService {
             amRecordAndDesc.setTotalFailed((temp[22] != null) ? ((BigDecimal) temp[22]).longValueExact() : null);
             amRecordAndDesc.setPcntPassed((BigDecimal) temp[23]);
             amRecordAndDesc.setAssignedTo((String) temp[24]);
-            amRecordAndDesc.setAttachmentGrp((temp[25] != null) ? ((BigDecimal) temp[25]).longValueExact() : null);
+            amRecordAndDesc.setAttachmentGrp((temp[25] != null) ? ((BigDecimal) temp[25]).longValueExact() : 0);
             amRecordAndDesc.setToBeAudited((String) temp[26]);
             amRecordAndDesc.setAssigneeNotified((String) temp[27]);
             amRecordAndDesc.setAuditedNotified((String) temp[28]);
@@ -355,8 +355,8 @@ public class AuditService {
             amRecordAndDesc.setStartedBy((String) temp[32]);
             amRecordAndDesc.setWhoModified((String) temp[33]);
             amRecordAndDesc.setDateModified((Date) temp[34]);
-            amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : null);
-            amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : null);
+            amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : 0);
+            amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : 0);
             amRecordAndDesc.setIsTextRevised((String) temp[37]);
             amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
             amRecordAndDesc.setProgramCode((String) temp[39]);

@@ -97,7 +97,7 @@ public class CaTaskPlanDAO extends BaseDAO{
             task.setCorrectCode((String)item[3]);
             task.setCorrectLongDesc((String)item[4]);
             task.setTaskPlanMTSN((BigDecimal)item[5]);
-            task.setAttachGRPTaskPlan((item[6] != null)?((BigDecimal)item[6]).longValueExact() : null);
+            task.setAttachGRPTaskPlan((item[6] != null)?((BigDecimal)item[6]).longValueExact() : 0);
             task.setWhoModified((String)item[7]);
             task.setDateModified((Date)item[8]);
             task.setTaskSequence((BigDecimal)item[9]);
