@@ -23,6 +23,21 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caDiscrepancy tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+
         this.activate();
     }
     
@@ -1191,21 +1206,21 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.discrepancyAttachSettings.viewingDoc || this.eraAttachSettings.viewingDoc || this.containmentAttachSettings.viewingDoc || this.riskAssessmentAttachSettings.viewingDoc || this.standardTextAttachSettings.viewingDoc) {
                     this.discrepancyAttachSettings.viewingDoc = false;
                     this.eraAttachSettings.viewingDoc = false;
                     this.containmentAttachSettings.viewingDoc = false;
                     this.riskAssessmentAttachSettings.viewingDoc = false;
                     this.standardTextAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveData(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
                 break;
         }
         return doLogout;

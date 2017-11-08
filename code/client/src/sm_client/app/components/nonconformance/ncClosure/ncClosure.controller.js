@@ -31,6 +31,19 @@ class ncClosureController extends NonconformanceController {
         this.isProcessVisible = true;
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         this.activate()
     }
 
@@ -1237,18 +1250,18 @@ class ncClosureController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc) {
                         this.clsAttachSettings.viewingDoc = false;
                         this.standardClosureAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
-                        doLogout = false;
-                    }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }

@@ -1238,18 +1238,18 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.dispoTaskInsAttachSettings.viewingDoc || this.resultsAttachSettings.viewingDoc) {
                     this.dispoTaskInsAttachSettings.viewingDoc = false;
                     this.resultsAttachSettings.viewingDoc = false;
                     doLogout = true;
                 }
-                else {
-                    super.cleanup();
-                    this.saveTaskPlans(true, true);
-                    doLogout = false;
-                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveTaskPlans(true, true);
+                doLogout = false;
                 break;
         }
         return doLogout;

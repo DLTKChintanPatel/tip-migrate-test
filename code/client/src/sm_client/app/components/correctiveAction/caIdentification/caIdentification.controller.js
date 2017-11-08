@@ -13,6 +13,20 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caIdentificationService = caIdentificationService;
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caIdent tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -810,6 +824,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
                         super.unlockCa(this.caRecord.casn);
                 }
+                doLogout = false;
+                break;
+            case "tip:download":
                 doLogout = false;
                 break;
             case "unloadHandler":

@@ -24,6 +24,19 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.scope.letterHighest = 'A';
         this.isNcViewOnly = false; 
         this.isFromNcUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncCauseCorrective tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         this.activate();
     }
     
@@ -848,18 +861,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout": 
+                case "tip:download":
                     if (this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc) {
                         this.causeAttachSettings.viewingDoc = false;
                         this.correctiveActionAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
                         doLogout = false;
                     }
+                    break;
+                case "unloadHandler":
+                case "tip:logout": 
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }

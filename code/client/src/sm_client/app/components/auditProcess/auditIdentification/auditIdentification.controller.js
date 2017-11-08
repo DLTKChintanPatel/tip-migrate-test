@@ -35,6 +35,19 @@ class AuditIdentificationController extends AuditProcessController {
             });
         }
 
+        $scope.$on('tip:logout', (event) => {
+            $log.info("auditident tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     activate(self) {
@@ -55,6 +68,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.setPartGroupListGridAndData(self.vari);
         this.setPartNumberListGridAndData(self.vari);
     }
+
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -71,17 +85,17 @@ class AuditIdentificationController extends AuditProcessController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.unlockAudit(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockAudit(true);
+                doLogout = false;
                 break;
 
         }
@@ -661,7 +675,8 @@ class AuditIdentificationController extends AuditProcessController {
             "businessUnit": this.userData.businessUnit,
             "loginId": this.userData.loginId,
             "amSn": this.amsn
-        }
+        };
+        $log.info('params: ' + params);
         this.dataService.unlockAudit(params, cleanup);
     }
 }

@@ -13,6 +13,20 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caFollowUpService = caFollowUpService;
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caFollowUp tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();
@@ -449,7 +463,9 @@ class CaFollowUpController extends CorrectiveActionController {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if(this.isFromCaUIConfig == false){
-            if(!this.restrictSupplier.restrictSupplier){
+            // This was pointing to a non existent field, causing an exception.  
+            // Changed it to userData.restrictSupplier from restrictSupplier.restrictSupplier
+            if(!this.userData.restrictSupplier){
                 if(!this.userData.menuAccessMap.CAfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Followup Tab";
                     this.$state.go('error', { data: this.warningMessage });
@@ -568,7 +584,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }
@@ -755,18 +771,18 @@ class CaFollowUpController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
                     this.followupAttachSettings.viewingDoc = false;
                     this.effectivenessAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveData(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
                 break;
         }
         return doLogout;

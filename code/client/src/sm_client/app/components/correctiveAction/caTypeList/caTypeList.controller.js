@@ -14,6 +14,20 @@ class CaTypeListController extends CorrectiveActionController {
         this.userData = this.dataService.getUser().getUserData();
         this.caTypeListService = caTypeListService;
         this.fromState = $stateParams.fromState;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caTypeList tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.getCaTypeList();
     }
 

@@ -106,6 +106,20 @@ class AuditResultController extends AuditProcessController {
         }
         this.selRowKey = null;
         this.selRowData = null;
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("auditresult tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     setAttachmentBars() {
@@ -397,7 +411,7 @@ class AuditResultController extends AuditProcessController {
         }
         else { //If 'N';
             this.doSave(rowDataToSave);
-            contine = true;
+            contin = true;
         }
         return contin;
     }
@@ -690,23 +704,31 @@ class AuditResultController extends AuditProcessController {
                 $log.info("goingtostate=", super.getGoingToState());
                 // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
                 if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
-                    this.saveAudit();
+                    this.saveAudit(false);
+                } 
+                switch (super.getGoingToState()) {
+                    case "app.auditprocess.auditidentification":
+                    case "app.auditprocess.offlineAudit":
+                        break;
+                    default:
+                        this.unlockAudit();
+                        break;
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
                     this.resultAttachSettings.viewingDoc = false;
                     this.instructionAttachSettings.viewingDoc = false;
                     this.auditorsRemarksAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveAudit(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveAudit(true);
+                doLogout = false;
                 break;
 
         }
@@ -1056,7 +1078,7 @@ class AuditResultController extends AuditProcessController {
             var store = tx.objectStore("offlineAudit");
 
             var addName = store.add(params.amSn, params.amSn);
-
+            $log.info('storedbNames - params: ', params);
             //downloadlink
             addName.onsuccess = function () {
                 var pathname = window.location.pathname; // Returns path only
@@ -1070,7 +1092,7 @@ class AuditResultController extends AuditProcessController {
 
                 hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
                 hiddenElement.target = '_blank';
-                hiddenElement.download = 'offlineaudit.URL';
+                hiddenElement.download = 'offlineaudit_' + params.amSn + '.URL';
                 hiddenElement.click();
             }
 

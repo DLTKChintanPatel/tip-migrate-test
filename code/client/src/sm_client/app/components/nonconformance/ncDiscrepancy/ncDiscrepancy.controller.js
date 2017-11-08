@@ -32,7 +32,19 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isFromNcUIConfig = false;
         this.userClikedOkayForNcDescWarning =[]
         this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
-
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncDiscrepancy tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
 
         if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
             this.activate();
@@ -1965,18 +1977,18 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
                         this.discrepancyAttachSettings.viewingDoc = false;
                         this.standardDispoAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
-                    else {
-                        super.cleanup();
-                        this.saveData(true);
-                        doLogout = false;
-                    }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveData(true);
+                    doLogout = false;
                     break;
             }
         }
