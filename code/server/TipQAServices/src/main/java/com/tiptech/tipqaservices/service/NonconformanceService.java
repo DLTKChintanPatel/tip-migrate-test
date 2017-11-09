@@ -1861,9 +1861,6 @@ public class NonconformanceService {
                 ncResponse.setRecordAlreadyLocked(false);
             }
         }
-        else if(aRequest.isIsNcViewOnly()){
-            ncResponse.setRecordAlreadyLocked(true);
-        }
 
         return ncResponse;
     }
