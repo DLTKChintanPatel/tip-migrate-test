@@ -25,11 +25,9 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
-        if (this.domain.getAuditList().length > 0) {
-            this.auditListGridData = this.domain.getAuditList();
-        } else {
-            this.loadAuditList();
-        }
+        
+        this.loadAuditList();
+        
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
             this.removeOrAddListeners(false);
@@ -92,10 +90,10 @@ class AuditListController extends AuditProcessController {
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);
 
-            //  let filter =  dataGrid.getCombinedFilter();
-            //   $log.info('filter', filter);
-            //   filter = ['auditStatus', '<>', 'C'];
-            //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
+          //  let filter =  dataGrid.getCombinedFilter();
+         //   $log.info('filter', filter);
+         //   filter = ['auditStatus', '<>', 'C'];
+          //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
 
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
@@ -115,9 +113,9 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
 
-        // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
+       // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
 
-        // var dataGrid = getGridInstance(this.gridContainer);
+       // var dataGrid = getGridInstance(this.gridContainer);
 
     }
 

@@ -64,7 +64,7 @@ class SmCurrentRatingController extends SupplierMasterController {
     }
 
 
-    assingViewDataSources(criticalView, ratingSummary, adminDrawerView) {
+    assignViewDataSources(criticalView, ratingSummary, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(ratingSummary)
         this.assignUILayoutDataSources(adminDrawerView);
@@ -311,7 +311,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }else{
                     this.currentRating = data;
-                    this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView); 
+                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView); 
                 }
             });
     }

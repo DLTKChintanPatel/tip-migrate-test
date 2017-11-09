@@ -9,7 +9,7 @@ class SupplierMasterDomain {
          this.smRecords = {};
          this.smPwadmin = {};
          this.supplierList = [];
-         this.query = {};
+         this.query = "";
          this.siteCodes = null;
          this.currentSiteCode = null;
          this.smRatingHistory = {};
