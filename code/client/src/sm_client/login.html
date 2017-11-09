@@ -43,7 +43,6 @@ License: You must have a valid license purchased only from themeforest(the above
         <link href="./assets/layouts/layout/css/layout.min.css" rel="stylesheet" type="text/css" />
         <link href="./assets/layouts/layout/css/themes/darkblue.min.css" rel="stylesheet" type="text/css" id="style_color" />
         <link href="./assets/layouts/layout/css/custom.min.css" rel="stylesheet" type="text/css" />
-		<link type="text/css" rel="stylesheet" href="clock_assets/flipclock.css" />
         <!-- END THEME STYLES -->
         <!-- START LOGIN STYLES -->
         <link href="./assets/login/css/style.css" rel="stylesheet" type="text/css" />
@@ -243,71 +242,6 @@ License: You must have a valid license purchased only from themeforest(the above
 					);
 				}
 			});
-		
-		$(function(){
-			var request;
-				request = $.ajax('http://localhost:8080/TipQAWeb/countdowntimer/getCountdownInfo', {
-					method: 'PUT',
-					contentType: 'application/json',
-					// xhrFields: {
-					// 	withCredentials: true
-					// },
-					data: JSON.stringify({
-						message: ""
-					})
-				})
-				.then(
-						function success(result) {
-							console.log('Response FLIP',result)
-							var curr = new Date(result.currentDate)
-							var futu = new Date(result.futureDate)
-
-							var countdown =(new Date(result.futureDate).getTime()/1000) - (new Date(result.currentDate).getTime()/1000);
-							countdown = Math.max(1, countdown);
-							if(countdown > 1){
-								FlipClock.Lang.Custom = { days:'Days', hours:'Hours', minutes:'Minutes', seconds:'Seconds' };
-								var opts = {
-									clockFace: 'DailyCounter',
-									countdown: true,
-									language: 'Custom'
-								};  
-								
-								$('.clock-builder-output').FlipClock(countdown, opts);
-							}
-
-						} , 
-						function failed(result) {
-							console.log('Response Error',result);
-						}
-					);
-			});
-		var x= setInterval(function(){
-			//var countdown_ = 0 //1510066800   - ((new Date().getTime())/1000);
-			var request;
-				request = $.ajax('http://localhost:8080/TipQAWeb/countdowntimer/getCountdownInfo', {
-					method: 'PUT',
-					contentType: 'application/json',
-					// xhrFields: {
-					// 	withCredentials: true
-					// },
-					data: JSON.stringify({
-						message: ""
-					})
-				})
-				.then(
-					function success(result) {
-						console.log('Response ',result)
-						if(result.differnceBetweenDates < 1){
-							clearInterval(x)
-							$("#countdownClockDiv").css("display","none");
-						}
-
-					} , function failed(result) {
-						console.log('Response Error',result);
-					}
-				);
-			
-			},1000);
 		</script>
         <!-- END APP LEVEL JQUERY SCRIPTS -->
         <!-- END JAVASCRIPTS -->
