@@ -165,15 +165,12 @@
 <div class="modal" id="OKCancelWarn" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_CA_TYPE}}</h5>
-            </div>
             <div class="modal-body">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.doSave(vm.rowDataToSave, vm.updatedRow)">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clickNo()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickYes()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>

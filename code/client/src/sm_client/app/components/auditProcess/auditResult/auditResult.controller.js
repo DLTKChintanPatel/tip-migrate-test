@@ -230,7 +230,7 @@ class AuditResultController extends AuditProcessController {
         }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
-            this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
+            //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
             self.isFirstLoad = false
         }
         this.gridConfig['onRowPrepared'] = (e) => {
@@ -381,7 +381,7 @@ class AuditResultController extends AuditProcessController {
                 contin = true;
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;    
-                angular.element('#warningMess').modal('show');      
+                angular.element('#warningMess').modal('show');     
                 let gridInstance = getGridInstance(this.gridContainer);
                 gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(key)]);
             }
@@ -393,8 +393,6 @@ class AuditResultController extends AuditProcessController {
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED_CONTINUE;
                 angular.element('#OKCancelWarn').modal('show');
-                let gridInstance = getGridInstance(this.gridContainer);
-                gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(key)]);
             }
         }
         else { //If 'N';
@@ -402,6 +400,17 @@ class AuditResultController extends AuditProcessController {
             contin = true;
         }
         return contin;
+    }
+
+    clickNo(){
+        let gridInstance = getGridInstance(this.gridContainer);
+        gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(this.updatedRow)]);
+    }
+
+    clickYes() {
+        this.doSave(this.rowDataToSave, this.updatedRow);
+        let gridInstance = getGridInstance(this.gridContainer);
+        this.changeRow(gridGetSelectedRowKeys(this.gridContainer)[0], gridInstance);
     }
 
     doSave(rowDataToSave, key, hideLoadPanel) {
@@ -480,6 +489,29 @@ class AuditResultController extends AuditProcessController {
         this.saveAudit();
     }
     saveAudit(cleanup) {
+        //Save grid row
+        let selectedRows = gridGetSelectedRowKeys(this.gridContainer);
+        if(selectedRows.length > 0){
+            let rowData = selectedRows[0];
+            if(rowData){
+                let params = {
+                    amsn: rowData.amResult.amsn,
+                    critSn: rowData.amResult.critSn,
+                    critCode: rowData.amResult.critCode,
+                    critType: rowData.amResult.critType,
+                    passFailCode: rowData.amResult.pfCode,
+                    operationStatus: rowData.amResult.operationStatus,
+                    caRequired: rowData.amResult.caRequired,
+                    resultMtsn: rowData.amResult.resultMtsn,
+                    resultMemoText: this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
+                    resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
+                    businessUnit: rowData.amResult.businessUnit
+                }
+                this.doSave(params, rowData, true)            
+            }
+        }
+        
+        //Save Auditor's remarks
         let params = {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
