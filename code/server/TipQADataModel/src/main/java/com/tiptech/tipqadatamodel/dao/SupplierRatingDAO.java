@@ -38,18 +38,22 @@ public class SupplierRatingDAO {
 
         String targetTable;
         String targetPkField;
+        String ratingType;
         switch (calcType) {
             case PART_NUMBER:
                 targetTable = "SR_VENDOR_RATE_PN";
                 targetPkField = "SR_VENDOR_RATE_PN_PK";
+                ratingType = "P";
                 break;
             case COMMODITY:
                 targetTable = "SR_VENDOR_RATE_CC";
                 targetPkField = "SR_VENDOR_RATE_CC_PK";
+                ratingType = "C";
                 break;
             default :   //SUPPLIER
                 targetTable = "SR_VENDOR_RATE";
                 targetPkField = "SR_VENDOR_RATE_PK";
+                ratingType = "S";
                 break;
         }
 
@@ -140,27 +144,31 @@ public class SupplierRatingDAO {
                 sql.append(" null as COMM_REF ");
                 break;
         }
-
-        sql.append(String.format("FROM %s VR ", targetTable));
-        sql.append(String.format(" left outer join SR_VENDOR_RATE_ACTIVITY VRA on (VRA.RATE_FK = %s) ", targetPkField));
-        sql.append(String.format(" left outer join SR_VENDOR_RATE_QM VRM on (VRM.RATE_FK = %s) ", targetPkField));
-
-        sql.append(" WHERE ");
-        sql.append(" (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        sql.append("  AND (VR.V_NUMBER = :SUPPLIER) ");
+        sql.append("\n");
+        sql.append(String.format("FROM %s VR \n", targetTable));
+        sql.append(String.format("LEFT OUTER JOIN SR_VENDOR_RATE_ACTIVITY VRA ON (VRA.RATE_FK = %s) \n", targetPkField));
+        sql.append(String.format("       AND (VRA.RATING_TYPE = '%s') \n", ratingType));
+        sql.append(String.format("LEFT OUTER JOIN SR_VENDOR_RATE_QM VRM ON (VRM.RATE_FK = %s) \n", targetPkField));
+        sql.append(String.format("       AND (VRM.RATING_TYPE = '%s') \n", ratingType));
+        
+        sql.append("WHERE (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sql.append("AND (VR.V_NUMBER = :SUPPLIER) ");
 
 
         if (request.getSiteCode()!=null) { // Only exclude site_code from select if null, empty means it's a rollup value
-            sql.append("  AND (VR.SITE_CODE = :SITE_CODE) ");
+            sql.append("AND (VR.SITE_CODE = :SITE_CODE) ");
         }
 
         if (!StringHelper.isNullorEmpty(request.getRatingMonth())) {
-            sql.append("  AND (VR.R_MNT = :RATE_MNT) ");
+            sql.append("AND (VR.R_MNT = :RATE_MNT) ");
         }
         if (!StringHelper.isNullorEmpty(request.getRatingYear())) {
-            sql.append("  AND (VR.R_YR = :RATE_YR) ");
+            sql.append("AND (VR.R_YR = :RATE_YR) ");
         }
+        sql.append("\n");
         sql.append("ORDER BY VR.R_YR DESC, VR.R_MNT DESC");
+        
+        logger.debug("getSupplierRating: \n" + sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

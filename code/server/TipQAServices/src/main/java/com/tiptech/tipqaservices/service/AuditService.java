@@ -166,6 +166,9 @@ public class AuditService {
         MemoResponseDTO memoResponse = new MemoResponseDTO();
         if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
             memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
+            if(memoResponse.getMtsn() == 0){
+                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
+            }
             memoResponse.setText(memoResponse.getText());
         }
         return memoResponse;
@@ -403,8 +406,8 @@ public class AuditService {
         return amResultList;
     }
     
-    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(String critCode, List<String> businessUnits, String critType){
-        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critCode, businessUnits, critType);
+    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(long critSn, List<String> businessUnits, Long critRev, String critType){
+        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critSn, businessUnits, critRev, critType);
         return amResultList;
     }
      
@@ -464,7 +467,7 @@ public class AuditService {
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
             
-            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritCode(), businessUnits, amResult.getCritType());
+            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), businessUnits, amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
             
             if(!amResult.getCritType().equals("Specific")){
