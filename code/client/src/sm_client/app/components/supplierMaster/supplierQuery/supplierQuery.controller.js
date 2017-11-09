@@ -282,7 +282,7 @@ class SupplierQueryController extends SupplierMasterController {
                     // this.caPwadmin = data.caPwadmin;
                     // this.domain.setCaPwadmin(this.caPwadmin);
                         // this.domain.setCAList(this.smListGridData);
-                        this.domain.setDomainData(this.smListGridData);  
+                        this.domain.setDomainData(this.smListGridData);                        
                         this.loadUILayout();   
                         this.tracker = angular.copy(this.originalTracker);                        
                     }
@@ -467,7 +467,7 @@ class SupplierQueryController extends SupplierMasterController {
             query = this.queryBuilder();
             query = this.defaultSavedQuery(query);
             }
-            this.loadSupplierList(query); 
+            this.loadSupplierList(query);        
             this.domain.setQuery(query);   
             //this.loadSMListGrid();       
         }
@@ -603,18 +603,25 @@ class SupplierQueryController extends SupplierMasterController {
                         // this.smListGridData[i].srCategory = 'F';
                         // this.smListGridData[i].supplierType = 'F';
                     }
-                    //this.loadUILayout();    
                     this.domain.setSupplierList(this.smListGridData);
                     if (this.smListGridData.length){
-                        this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
+                    this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
                     } else {
                         this.domain.setCurrentSupplier('UNKNOWN'); 
+
                     }
+                if (this.internalUser) {
+                    let suppliers = [];
+                    for(var i=0; i < this.smListGridData.length; i++){
+                        let supp = this.smListGridData[i].supplier;
+                        suppliers.push(supp);
+                    }
+                    console.log("Setting suppliers for the internal user.");
+                    this.userData.suppliers = suppliers;
                 }
-                $log.info('RESULTS: ', this.smListGridData);
+            }                $log.info('RESULTS: ', this.smListGridData);
             });
-        
-        //this.loadUILayout();    
+ 
         this.domain.setDomainData(this.smListGridData); 
         this.domain.setQuery(query);   
         this.sortableOptionsSMDrawer = {
