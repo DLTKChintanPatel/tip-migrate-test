@@ -768,8 +768,20 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
-        return response;
-        
-        
+        return response; 
     }  
+    
+    @RequestMapping(value = "/nc/createNcForViaCreateForm", method = RequestMethod.PUT)
+    public @ResponseBody NcCreateAndUpdateRequestDTO createNcForViaCreateForm(@RequestBody NcCreateAndUpdateRequestDTO req){
+        NcCreateAndUpdateRequestDTO response = null;
+        try {
+            response = nonconformanceService.createNcForViaCreateForm(req);
+        } catch (Exception e) {
+            response = new NcCreateAndUpdateRequestDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
 }
