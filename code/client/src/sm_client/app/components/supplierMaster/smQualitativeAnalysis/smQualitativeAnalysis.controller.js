@@ -43,9 +43,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             // }
         }); 
 
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
-            self.loadQAData();
-        }); 
+        // $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+        //     self.loadQAData();
+        // }); 
 
         this.activate();
         

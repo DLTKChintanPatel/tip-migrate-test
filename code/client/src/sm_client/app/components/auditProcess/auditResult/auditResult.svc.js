@@ -19,8 +19,8 @@ class AuditResultService
     return this.dataService.getAuditIdentificationData(request).then(result => result.data);
   }
 
-  saveCriteriaRow(request) {
-    return this.dataService.saveAuditCriteriaRow(request).then(result => result.data);
+  saveCriteriaRow(request, hideLoadPanel) {
+    return this.dataService.saveAuditCriteriaRow(request, hideLoadPanel).then(result => result.data);
   }
   
   saveAuditRecord(request) {
@@ -107,6 +107,10 @@ class AuditResultService
                     calculateCellValue: function (data) {
                         let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true)? true: false;
                         return cellvalue;
+                    },
+                    setCellValue: function (rowData, value) {
+                        var newValue = (value == true ? 'T' : 'F') ;
+                        this.defaultSetCellValue(rowData, newValue);
                     },
                     width: '10%'
                 }, {                

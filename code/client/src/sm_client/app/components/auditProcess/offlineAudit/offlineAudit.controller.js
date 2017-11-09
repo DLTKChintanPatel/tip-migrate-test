@@ -9,13 +9,58 @@ class OfflineAuditController extends AuditProcessController {
         this.isRecordViewOnly = false;
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
-
+        this.amsn = this.domain.getAuditIdentificationParams().amSn;
+        $log.info("amsn: " + this.amsn);    
+        
+        $scope.$on('tip:logout', (event) => {
+            $log.info("auditoffline tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     activate(){
         super.activate();
         this.saveHTML();
    
+    }
+
+    cleanup(eventType) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                switch (super.getGoingToState()) {
+                    case "app.auditprocess.auditidentification":
+                    case "app.auditprocess.offlineAudit":
+                        break;
+                    default:
+                        this.unlockAudit();
+                        break;
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockAudit(true);
+                doLogout = true;
+                break;
+
+        }
+        return doLogout;
     }
 
 
@@ -156,134 +201,135 @@ class OfflineAuditController extends AuditProcessController {
                                         angular.element('#warningMess').modal('show');
                                     }
                                 });
-                  }
-
                 }
+
             }
-            
         }
+        
+    }
     
-       checkRevision(amsn){
+    checkRevision(amsn){
 
-                var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-                window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
-                window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
-                
-                var _this = this;
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+        
+        var _this = this;
 
-                var open = indexedDB.open(amsn,1);
+        var open = indexedDB.open(amsn,1);
 
-                open.onsuccess = function(e){
+        open.onsuccess = function(e){
 
-                    var db = e.target.result;
-                    var tx = db.transaction(amsn, "readwrite");
-                    var store = tx.objectStore(amsn);
+            var db = e.target.result;
+            var tx = db.transaction(amsn, "readwrite");
+            var store = tx.objectStore(amsn);
 
-                    var getIdentification = store.get("identification");
+            var getIdentification = store.get("identification");
 
-                    getIdentification.onsuccess = function(){
+            getIdentification.onsuccess = function(){
 
-                        let request = {
-                            amSn: getIdentification.result.amRecord.amsn,
-                            auditTypeRev: getIdentification.result.amRecord.auditTypeRev,
-                            loginId: _this.userData.loginId,
-                            businessUnit: getIdentification.result.amRecord.businessUnit,
-                            auditTypeCode: getIdentification.result.amRecord.auditType,
-                            lockRecord: false
-                        }
-                        if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
-                        _this.offlineAuditService.getAuditIdentificationData(request)
-                            .then(data => {
-                                $log.info('Received: ', data);
-                                if (data.message && data.messageType == 'ERROR') {
-                                    _this.$state.go('error', { data: data.message });
-                                }   
-                                else {
-                                    if(data.amRecord.revision <= getIdentification.result.amRecord.revision)
-                                    {
-                                        _this.saveCriteriaRows(amsn);
-                                        _this.saveRecord(amsn);
-                                       
-                                    }
-                                    else
-                                    {
-                                        if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
-                                            _this.appendResultText(amsn);
-                                            _this.$state.go("app.auditprocess.auditlist");
-                                        } else {
-                                            //do nothing
-                                        }
-                                    }
-                                }
-                            });
-                        }
-
-                    }
-            }
-       }
-
-
-       appendResultText(amsn){
-
-            var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-                window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
-                window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
-                
-                var _this = this;
-
-                var open = indexedDB.open(amsn,1);
-
-                open.onsuccess = function(e){
-
-                    var db = e.target.result;
-                    var tx = db.transaction(amsn, "readwrite");
-                    var store = tx.objectStore(amsn);
-
-                    var getCriteria = store.get("criteria");
-
-                    getCriteria.onsuccess = function(){
-                        var q = 0;
-                         for (var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
+                let request = {
+                    amSn: getIdentification.result.amRecord.amsn,
+                    auditTypeRev: getIdentification.result.amRecord.auditTypeRev,
+                    loginId: _this.userData.loginId,
+                    businessUnit: getIdentification.result.amRecord.businessUnit,
+                    auditTypeCode: getIdentification.result.amRecord.auditType,
+                    lockRecord: false
+                }
+                if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
+                _this.offlineAuditService.getAuditIdentificationData(request)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        if (data.message && data.messageType == 'ERROR') {
+                            _this.$state.go('error', { data: data.message });
+                        }   
+                        else {
+                            if(data.amRecord.revision <= getIdentification.result.amRecord.revision)
+                            {
+                                _this.saveCriteriaRows(amsn);
+                                _this.saveRecord(amsn);
                                 
-                                //get updated Memo
-                                let resultMemoReqDto = {
-                                    mtsn: getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
-                                    businessUnit: getCriteria.result.auditRecord.businessUnit
-                                };
-                                if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-                                    _this.offlineAuditService.getMemoText(resultMemoReqDto)
-                                        .then(data => {
-                                        var appendedMemo = data.text;
-                                        var timestamp = "<" + _this.userData.loginId +"> on " + Date();
-                                        appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
-                                        
-                                        var data = getCriteria.result;
-                                        data.criteriaDetailsResponseListDTO[q].memo.resultText = appendedMemo;
-
-                                         var tx2 = db.transaction(amsn, "readwrite");
-                                         var store2 = tx2.objectStore(amsn);
-
-                                         var updateResultText = store2.put(data,"criteria");
-                                         
-                                         if(q == (getCriteria.result.criteriaDetailsResponseListDTO.length)-1){
-                                            _this.saveCriteriaRows(amsn);
-                                            _this.saveRecord(amsn);
-                                         }
-                                         q++
-                                        });
+                            }
+                            else
+                            {
+                                if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
+                                    _this.appendResultText(amsn);
+                                    _this.$state.go("app.auditprocess.auditlist");
+                                } else {
+                                    //do nothing
                                 }
-                            
+                            }
+                        }
+                    });
+                }
 
-                      
+            }
+        }
+    }
+
+
+    appendResultText(amsn){
+
+        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+                window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+                window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+                
+        var _this = this;
+
+        var open = indexedDB.open(amsn,1);
+
+        open.onsuccess = function(e){
+
+            var db = e.target.result;
+            var tx = db.transaction(amsn, "readwrite");
+            var store = tx.objectStore(amsn);
+
+            var getCriteria = store.get("criteria");
+
+            getCriteria.onsuccess = function(){
+                var q = 0;
+                for (var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
+                    
+                    //get updated Memo
+                    let resultMemoReqDto = {
+                        mtsn: getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
+                        businessUnit: getCriteria.result.auditRecord.businessUnit
+                    };
+                    if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
+                        _this.offlineAuditService.getMemoText(resultMemoReqDto)
+                            .then(data => {
+                            var appendedMemo = data.text;
+                            var timestamp = "<" + _this.userData.loginId +"> on " + Date();
+                            appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
+                            
+                            var data = getCriteria.result;
+                            data.criteriaDetailsResponseListDTO[q].memo.resultText = appendedMemo;
+
+                                var tx2 = db.transaction(amsn, "readwrite");
+                                var store2 = tx2.objectStore(amsn);
+
+                                var updateResultText = store2.put(data,"criteria");
+                                
+                                if(q == (getCriteria.result.criteriaDetailsResponseListDTO.length)-1){
+                                _this.saveCriteriaRows(amsn);
+                                _this.saveRecord(amsn);
+                                }
+                                q++
+                            });
                     }
                 }
-                }
+            }
+        }            
+    }
 
-                        
-       }
-       
-    
-   
+    unlockAudit(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "amSn": this.amsn
+        }
+        this.dataService.unlockAudit(params, cleanup);
+    }
 
 }
 

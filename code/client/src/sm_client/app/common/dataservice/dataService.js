@@ -211,7 +211,6 @@ class DataService {
         const queryJson = angular.toJson(queryData);
         $log.info('DataService::doSyncPut Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
-
         $.ajax({
             type: 'PUT',
             async: false,
@@ -1098,8 +1097,8 @@ class DataService {
         return this.doPut('audit/memotext', params);
     }
 
-    saveAuditCriteriaRow(params){
-        return this.doPut('audit/updateCriteria', params);
+    saveAuditCriteriaRow(params, hideLoadPanel){
+        return this.doPut('audit/updateCriteria', params, hideLoadPanel);
     }
     
     saveAuditRecord(params, cleanup){
@@ -1446,6 +1445,11 @@ class DataService {
 
     getApprovalData(params){
         return this.doPut('nc/getLoginidListForApprovalGroup', params);
+    }
+
+    // DEMO FOR CREE
+    createNcFromCreateNcForm(params){
+        return this.doPut('nc/createNcForViaCreateForm', params);
     }
 
      //Source Inspection 

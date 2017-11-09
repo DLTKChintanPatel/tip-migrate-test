@@ -24,6 +24,19 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.scope.letterHighest = 'A';
         this.isNcViewOnly = false; 
         this.isFromNcUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncCauseCorrective tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         this.activate();
     }
     

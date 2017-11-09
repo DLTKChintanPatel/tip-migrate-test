@@ -29,6 +29,19 @@ class NcListController extends NonconformanceController {
                 self.ncListGridConfig = self.listGetGridConfig();                
             });
         }
+        $scope.$on('tip:logout', (event) => {
+            $log.info("nclist tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);
@@ -106,7 +119,7 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
-        }  
+        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.ncListGridContainer, this.ncListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.ncListGridContainer, this.ncListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);  
         // gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
@@ -174,6 +187,9 @@ class NcListController extends NonconformanceController {
     }
 
     getNc(rowData) {
+        if(!rowData.isNcViewOnly){
+            rowData.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != rowData.ncWhoResp))? true : false;
+        }
         return this.ncListService.getNcData(rowData);
     }
 

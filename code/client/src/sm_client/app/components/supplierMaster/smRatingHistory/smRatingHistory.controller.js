@@ -19,12 +19,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.isSmRatingViewOnly = false;
         this.gridCanEdit = true;
-        if (this.domain.getSmRatingHistory().length > 0) {
-            this.smRatingHistoryGridData = this.domain.getSmRatingHistory();
-        } else {
-            // this.loadSMListGrid();
-            this.loadRatingHistoryGrid();
-        }
+        this.loadRatingHistoryGrid();
         this.showRatingHistoryDetailView = false;
         this.activate();
         this.initUISortingOptions();
@@ -69,39 +64,15 @@ class SmRatingHistoryController extends SupplierMasterController {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.currentRating = e.component.getSelectedRowsData(0)[0];
-                // if(this.smRowData){
-                //     let defer = this.getSM(this.smRowData);
-                //     defer.then(data => {
-                //         if (!data.message) {
-                //             this.domain.setDomainData(data);
-                //             let rowData = data.smResults;
-                //             super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-                //         }
-                //     });
-                // }
             }
         }
 
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-        }
-
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.currentRating = e.data;
-            // let defer = this.getSM(e.data);
-            // defer.then(data => {
-            //     $log.info('Received Selected Row Data: ', data);
-            //     if (data.message) {
-            //         this.$state.go('error', { data: data.message });
-            //     }else{
-            //         if(data){
-            //             this.domain.setDomainData(data);
-            //             this.navigateToIdentificationTab(data.smResults);
-            //         }
-            //     }
-            // });
+            if(e.currentSelectedRowKeys.length > 0){
+                this.currentRating = e.currentSelectedRowKeys[0];
+                this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
+            }
         }
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName);
@@ -126,7 +97,6 @@ class SmRatingHistoryController extends SupplierMasterController {
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;
-                    this.domain.setSmRatingHistory(this.smRatingHistoryGridData);
                     // this.domain.setSmPwadmin(this.smPwadmin);
                     // this.domain.setCAList(this.caListGridData);
                 }
@@ -281,20 +251,20 @@ class SmRatingHistoryController extends SupplierMasterController {
 
     assignViewDataSources(historyHeader, individualView, ratingOverall, ratingDelivery, ratingQuality, riDeliveryPieces, riDeliveryLots, riQualityPieces, riQualityLots, ncRating, caRating, poRatingQty, poRatingPct, adminDrawerView) {
         $log.info('assignViewDataSources');
-        this.assignUILayoutDataSources(historyHeader);
-        this.assignUILayoutDataSources(individualView);
-        this.assignUILayoutDataSources(ratingOverall);
-        this.assignUILayoutDataSources(ratingDelivery);
-        this.assignUILayoutDataSources(ratingQuality);
-        this.assignUILayoutDataSources(riDeliveryPieces);
-        this.assignUILayoutDataSources(riDeliveryLots);
-        this.assignUILayoutDataSources(riQualityPieces);
-        this.assignUILayoutDataSources(riQualityLots);
-        this.assignUILayoutDataSources(ncRating);
-        this.assignUILayoutDataSources(caRating);
-        this.assignUILayoutDataSources(poRatingQty);
-        this.assignUILayoutDataSources(poRatingPct);
-        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(historyHeader);    // non-collapsed
+        this.assignUILayoutDataSources(individualView);   // Blended - Rating Last Calculated
+        this.assignUILayoutDataSources(ratingOverall);    // Blended - Overall column
+        this.assignUILayoutDataSources(ratingDelivery);   // Blended - Delivery column
+        this.assignUILayoutDataSources(ratingQuality);    // Blended - Quality column
+        this.assignUILayoutDataSources(riDeliveryPieces); // Receiving?
+        this.assignUILayoutDataSources(riDeliveryLots);   // Receiving?
+        this.assignUILayoutDataSources(riQualityPieces);  // Receiving?
+        this.assignUILayoutDataSources(riQualityLots);    // Receiving?
+        this.assignUILayoutDataSources(ncRating);         // NC/CA?
+        this.assignUILayoutDataSources(caRating);         // NC/CA?
+        this.assignUILayoutDataSources(poRatingQty);      // PO?
+        this.assignUILayoutDataSources(poRatingPct);      // PO?
+        this.assignUILayoutDataSources(adminDrawerView);  // empty
     }
 
     loadUILayout() {

@@ -31,6 +31,19 @@ class ncClosureController extends NonconformanceController {
         this.isProcessVisible = true;
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         this.activate()
     }
 

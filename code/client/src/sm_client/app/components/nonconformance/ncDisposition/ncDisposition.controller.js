@@ -34,6 +34,19 @@ class ncDispositionController extends NonconformanceController {
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncDisposition tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         if(this.ncRecord && this.ncRecord.ncStatus=='WA'){
             this.warningMessage = this.vari[0].NC_AT_WA
             angular.element('#warningMess').modal('show');

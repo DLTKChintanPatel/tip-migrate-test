@@ -24,6 +24,19 @@ class NcIdentificationController extends NonconformanceController {
         this.activate();
         this.initUISortingOptions();
         this.loadNcIdentificationData();
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncIdent tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
     
      activate() {
@@ -897,6 +910,26 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "mfgPartNumber",
+            },
+            {
+                id: "ncFactoryCode",
+                elementType: "input",
+                displayLabelID: "FACTORY_CODE",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: true,
+                dataSourceName: "ncRecord",
+                bindValue: "ncFactoryCode",
+            },
+            {
+                id: "processCode",
+                elementType: "input",
+                displayLabelID: "PROCESS_CODE",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: true,
+                dataSourceName: "ncRecord",
+                bindValue: "processCode",
             }
             
 
