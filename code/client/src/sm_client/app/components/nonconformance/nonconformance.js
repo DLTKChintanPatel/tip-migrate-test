@@ -15,7 +15,7 @@ import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 import ncDisposition from './ncDisposition/ncDisposition';
 import ncTypeList from './ncTypeList/ncTypeList';
-/// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
+import ncCreateForm from './ncCreateForm/ncCreateForm';
 /// import auditResult from './auditResult/auditResult';
 import nonconformanceDomain from './nonconformance.domain';
 import 'angular-ui-sortable';
@@ -30,7 +30,8 @@ let nonconformance = angular.module('app.nonconformance', [
      ncTaskPlan.name,
      ncDisposition.name,
      ncClosure.name,
-     ncTypeList.name
+     ncTypeList.name,
+     ncCreateForm.name
     //  caDiscrepancy.name,
     //  caFollowUp.name
 ])

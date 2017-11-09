@@ -46,7 +46,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.bindCounter = 1;
         this.isSmSupplierQueryViewOnly = false; 
         this.gridCanEdit = true;
-        this.originalTracker = [ 0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+        this.originalTracker = [ 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
                          0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -65,7 +65,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.bindDataToScreen();        
 
         //if (this.domain.getQuery()){
-            this.loadSupplierList(this.domain.getQuery());
+        //    this.loadSupplierList(this.domain.getQuery());
         //} 
         this.getUserSavedQueries();
         
@@ -283,6 +283,8 @@ class SupplierQueryController extends SupplierMasterController {
                     // this.domain.setCaPwadmin(this.caPwadmin);
                         // this.domain.setCAList(this.smListGridData);
                         this.domain.setDomainData(this.smListGridData);                        
+                        this.loadUILayout();   
+                        this.tracker = angular.copy(this.originalTracker);                        
                     }
                 });
          }
@@ -466,10 +468,13 @@ class SupplierQueryController extends SupplierMasterController {
             query = this.defaultSavedQuery(query);
             }
             this.loadSupplierList(query);        
+            this.domain.setQuery(query);   
+            //this.loadSMListGrid();       
         }
 
     defaultSavedQuery(query){
 
+        if(query) {
         let subString = query.slice(5,22);
         if(subString == "G_VENDOR.V_NUMBER"){
             let arrStr = query.split(/[%%]/);
@@ -480,6 +485,7 @@ class SupplierQueryController extends SupplierMasterController {
             }
             var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
             query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+        }
         }
         return query;
     }
@@ -598,20 +604,24 @@ class SupplierQueryController extends SupplierMasterController {
                         // this.smListGridData[i].supplierType = 'F';
                     }
                     this.domain.setSupplierList(this.smListGridData);
+                    if (this.smListGridData.length){
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
-                    if (this.internalUser) {
-                        let suppliers = [];
-                        for(var i=0; i < this.smListGridData.length; i++){
-                            let supp = this.smListGridData[i].supplier;
-                            suppliers.push(supp);
-                        }
-                        console.log("Setting suppliers for the internal user.");
-                        this.userData.suppliers = suppliers;
+                    } else {
+                        this.domain.setCurrentSupplier('UNKNOWN'); 
+
                     }
+                if (this.internalUser) {
+                    let suppliers = [];
+                    for(var i=0; i < this.smListGridData.length; i++){
+                        let supp = this.smListGridData[i].supplier;
+                        suppliers.push(supp);
+                    }
+                    console.log("Setting suppliers for the internal user.");
+                    this.userData.suppliers = suppliers;
                 }
-                $log.info('RESULTS: ', this.smListGridData);
+            }                $log.info('RESULTS: ', this.smListGridData);
             });
-            
+ 
         this.domain.setDomainData(this.smListGridData); 
         this.domain.setQuery(query);   
         this.sortableOptionsSMDrawer = {
@@ -650,8 +660,8 @@ class SupplierQueryController extends SupplierMasterController {
                 }).join(', ');
             }
         }
-      
-    }
+        this.tracker = angular.copy(this.originalTracker);
+}
 
     defaultUiFields() {
         this.adminDrawerView = [
@@ -1087,6 +1097,7 @@ loadGVendor(){
 
 
 onOperationChange(bindValue,id) {
+        this.tracker[id] = 1;
         let menu = this.lookUpUIElementById[id];
        
         if (( menu.dataSource[menu.bindValue] == 3 ) ||
@@ -1107,17 +1118,19 @@ onOperationChange(bindValue,id) {
 
 
 onColumnChange(bindValue,id) {
-        var text = [1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19];
+        this.tracker[id] = 1;
+        var text = [1,2,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19];
         var numeric = [];
         var dates = [];
-        var mrpStatus = [7];
+        var mrpStatus = [8];
         let columnname = this.lookUpUIElementById[id];
         $log.info("columnname: " + columnname);
 
-        if ( columnname.dataSource[columnname.bindValue] == 3 ){
+        if ( columnname.dataSource[columnname.bindValue] == 4 ){
            this.lookUpUIElementById[id+2].elementType = "QBinput";
            this.lookUpUIElementById[id+2].isReadOnly = true;
            this.lookUpUIElementById[id+1].dropdownselection = "src";
+           this.lookUpUIElementById[id+2].bindValue = "";
            return;
         }       
         let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
@@ -1146,7 +1159,8 @@ onColumnChange(bindValue,id) {
         if ( a != -1){
            this.lookUpUIElementById[id+2].elementType = "QBinput";
            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
-           this.lookUpUIElementById[id+2].isReadOnly = false;
+           this.lookUpUIElementById[id+2].isReadOnly = true;
+           this.lookUpUIElementById[id+2].bindValue = "";
            return;
         }
         
@@ -1241,8 +1255,7 @@ newQuery() {
 
 builderQuery() {
         let start = this.getFirstAvailable(0);
-        
-        if ( start == 0 ) return null;
+        if ( start == 0 ) return " AND  G_VENDOR.V_NUMBER  IN ('')";
 
         let columnSource = this.lookUpUIElementById[start];
         start++;

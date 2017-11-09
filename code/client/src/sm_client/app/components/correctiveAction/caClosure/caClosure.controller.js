@@ -20,6 +20,21 @@ class CaClosureController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+
         this.activate();
     }
     
@@ -506,17 +521,17 @@ class CaClosureController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.closureAttachSettings.viewingDoc) {
                     this.closureAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveData(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
                 break;
         }
         return doLogout;

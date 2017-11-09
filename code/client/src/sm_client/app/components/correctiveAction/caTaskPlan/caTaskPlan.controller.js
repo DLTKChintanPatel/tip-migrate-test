@@ -18,6 +18,20 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caTaskPlan tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
     }
     
@@ -585,18 +599,18 @@ class CaTaskPlanController extends CorrectiveActionController {
                     }
                     doLogout = false;
                     break;
-                case "unloadHandler":
-                case "tip:logout":
+                case "tip:download":
                     if (this.capaAttachSettings.viewingDoc || this.followUpAttachSettings.viewingDoc) {
                         this.capaAttachSettings.viewingDoc = false;
                         this.followUpAttachSettings.viewingDoc = false;
-                        doLogout = true;
-                    }
-                    else {
-                        super.cleanup();
-                        this.saveTaskPlans(true, true);
                         doLogout = false;
                     }
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    super.cleanup();
+                    this.saveTaskPlans(true, true);
+                    doLogout = false;
                     break;
             }
             return doLogout;

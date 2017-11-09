@@ -22,6 +22,20 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caCause tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
     }
     
@@ -951,19 +965,19 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "tip:download":
                 if (this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc || this.preventiveActionAttachSettings.viewingDoc) {
                     this.causeAttachSettings.viewingDoc = false;
                     this.correctiveActionAttachSettings.viewingDoc = false;
                     this.preventiveActionAttachSettings.viewingDoc = false;
-                    doLogout = true;
-                }
-                else {
-                    super.cleanup();
-                    this.saveData(true);
                     doLogout = false;
                 }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.saveData(true);
+                doLogout = false;
                 break;
         }
         return doLogout;

@@ -24,6 +24,19 @@ class NcIdentificationController extends NonconformanceController {
         this.activate();
         this.initUISortingOptions();
         this.loadNcIdentificationData();
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncIdent tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
     
      activate() {
@@ -1378,6 +1391,9 @@ class NcIdentificationController extends NonconformanceController {
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
                         super.unlockNc(this.ncRecord.ncsn);
                     }
+                    doLogout = false;
+                    break;
+                case "tip:download":
                     doLogout = false;
                     break;
                 case "unloadHandler":

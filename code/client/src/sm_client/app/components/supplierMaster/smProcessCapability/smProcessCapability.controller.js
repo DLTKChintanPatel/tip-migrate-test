@@ -32,9 +32,14 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.activate();
 
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
-        if (this.suppliermasterSelectedRow) {
-            this.loadProcessCapabilities(this.suppliermasterSelectedRow);
-        }
+
+        this.loadProcessCapabilities();
+
+        let self = this;                
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            self.loadProcessCapabilities();    
+        }); 
 
     }
 
@@ -136,8 +141,14 @@ class SmProcessCapabilityController extends SupplierMasterController {
         return gridConfig;
     }
 
-    loadProcessCapabilities(params) {
+    loadProcessCapabilities() {
         this.smProcessCapabilityGridData = [];
+        let params = {
+            supplierNumber: this.domain.currentSupplierNumber,
+            siteCode: this.domain.getCurrentSiteCode(),
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId
+        }
         this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);

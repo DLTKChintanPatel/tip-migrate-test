@@ -10,6 +10,7 @@ class AuditProcessDomain {
         this.auditTypeListGridState = "";
         this.auditIdentificationTabParams = "";
         this.auditResultsTabParams = "";
+        this.selectedListRow = null;
     }
 
     dumpToLog(){
@@ -19,6 +20,12 @@ class AuditProcessDomain {
         });
         */
         $log.info('apDomain ',AP.get(this));
+    }
+    getSelectedListRow(){
+        return this.selectedListRow;
+    }
+    setSelectedListRow(selectedListRow){
+        this.selectedListRow = selectedListRow;
     }
 
     setAuditList(auditList) {

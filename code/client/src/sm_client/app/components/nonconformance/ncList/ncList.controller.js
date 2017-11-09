@@ -29,6 +29,19 @@ class NcListController extends NonconformanceController {
                 self.ncListGridConfig = self.listGetGridConfig();                
             });
         }
+        $scope.$on('tip:logout', (event) => {
+            $log.info("nclist tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);

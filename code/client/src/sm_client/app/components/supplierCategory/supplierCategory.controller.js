@@ -2,93 +2,46 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
 
 class SupplierCategoryController extends ComponentController {
-    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope) {
+    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout) {
         super('supplierCategory', dataService, $state, $q, $scope);
 
-        $("#list").css("display","block");
-        $("#listTab").addClass(" active").css("height","40px");
+        $("#list").css("display", "block");
+        $("#listTab").addClass(" active").css("height", "40px");
         $log.info('Suppier category Constructor for[', name, ']');
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
         /*Based on menu item access set following flag*/
-        if(!this.userData.menuAccessMap.SRfrmSrSetup468){
+        if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
-            this.isSrSetupReadOnly =  true;
+            this.isSrSetupReadOnly = true;
             this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { data: this.warningMessage });
-        } else if(this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E"){
+        } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
-            this.isSrSetupReadOnly =  false;
-        } else if(this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V"){
+            this.isSrSetupReadOnly = false;
+        } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
-            this.isSrSetupReadOnly =  true;
+            this.isSrSetupReadOnly = true;
         }
 
-        this.vari = this.dataService.returnLanguage();        
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
         this.supplierCategoryService = supplierCategoryService;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
-        this.activeOrCalenderMonths = {
-            "A":this.vari[0].ACTIVE,
-            "C":this.vari[0].CALENDER,
-        };
-        this.certValue = {
-            "S":this.vari[0].SUPPLIER_MASTER,
-            "P":this.vari[0].PART_NUMBER,
-            "B":this.vari[0].BOTH
-        };
-        this.RateMethod = {
-            "Window": this.vari[0].WINDOW,
-             "Scale": this.vari[0].SCALE
-            };
-        this.partNumberValidations = ["L", "V"];
-        this.capabilityValidations = ["O","L","V"];
-        this.supplierTypeValidations = ["O","L","V","N"];
-        this.commodityCodeValidations = ["O","L","V","N"];
-        this.ratingOptions = {
-            "O3": this.vari[0].OVERALL_3_MONTH,
-            "O6": this.vari[0].OVERALL_6_MONTH,
-            "O03":this.vari[0].OVERALL_3_MONTH,
-            "O06":this.vari[0].OVERALL_6_MONTH,
-            "O12":this.vari[0].OVERALL_12_MONTH,
-            "Q03":this.vari[0].QUALITY_3_MONTH,
-            "Q6": this.vari[0].QUALITY_6_MONTH,
-            "Q12":this.vari[0].QUALITY_12_MONTH,
-            "D03":this.vari[0].DELIVERY_3_MONTH,
-            "D06":this.vari[0].DELIVERY_6_MONTH,
-            "D12":this.vari[0].DELIVERY_12_MONTH
-        }
-        this.SkipLotRatingOptions = {
-            "O03":this.vari[0].OVERALL_3_MONTH,
-            "O06":this.vari[0].OVERALL_6_MONTH ,
-            "O12":this.vari[0].OVERALL_12_MONTH,
-            "Q03":this.vari[0].QUALITY_3_MONTH,
-            "Q06":this.vari[0].QUALITY_6_MONTH,
-            "Q12":this.vari[0].QUALITY_12_MONTH,
-            "D03":this.vari[0].DELIVERY_3_MONTH,
-            "D06":this.vari[0].DELIVERY_6_MONTH,
-            "D12":this.vari[0].DELIVERY_12_MONTH
-        } 
 
-        this.alertUseRateOptions = {
-            "O01":this.vari[0].OVERALL_1_MONTH,
-            "O03":this.vari[0].OVERALL_3_MONTH,
-            "O06":this.vari[0].OVERALL_6_MONTH,
-            "O12":this.vari[0].OVERALL_12_MONTH,
-            "Q01":this.vari[0].QUALITY_1_MONTH,
-            "Q03":this.vari[0].QUALITY_3_MONTH,
-            "Q06":this.vari[0].QUALITY_6_MONTH,
-            "Q12":this.vari[0].QUALITY_12_MONTH,
-            "D01":this.vari[0].DELIVERY_1_MONTH,
-            "D03":this.vari[0].DELIVERY_3_MONTH,
-            "D06":this.vari[0].DELIVERY_6_MONTH,
-            "D12":this.vari[0].DELIVERY_12_MONTH
-        }
+        this.partNumberValidations = ["L", "V"];
+        this.capabilityValidations = ["O", "L", "V"];
+        this.supplierTypeValidations = ["O", "L", "V", "N"];
+        this.commodityCodeValidations = ["O", "L", "V", "N"];
+
         this.ncScaleGridContainer = 'ncScaleGridContainer';
         this.categoryListGridContainer = 'categoryListGridContainer';
         this.recDeliveryGridContainer = 'recDeliveryGridContainer';
@@ -96,14 +49,14 @@ class SupplierCategoryController extends ComponentController {
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
 
-        
+
         this.recDeliveryGridCanEdit = this.gridCanEdit;
         this.poScaleGridCanEdit = this.gridCanEdit;
         this.historyGridCanEdit = false;
         this.categoryListgridCanEdit = this.gridCanEdit;
         this.qicWeightsGridCanEdit = this.gridCanEdit;
         this.ncScaleGridCanEdit = this.gridCanEdit;
-        
+
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
             var rowOptions = options.validator.element().parent().data('options');
@@ -166,21 +119,13 @@ class SupplierCategoryController extends ComponentController {
             else { return true; }
         }
 
-        //Need to pass this variable to access scope in customizeColumns property
-        this.ncScaleGridConfig = this.ncGetGridConfig(this);
-        this.categoryListGridConfig = this.listGetGridConfig();
-        this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig(this);
-        this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig(this);
-        this.historyGridConfig = this.getHistoryGridConfig();
-        this.qicWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
-
         this.srCategorySpecificData = {};
         // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
         this.isRecScaleUpdating = false;
-        this.isNcScaleUpdating =  false;
-        this.isPoScaleUpdating =  false;
+        this.isNcScaleUpdating = false;
+        this.isPoScaleUpdating = false;
         this.isQicWeightsUpdating = false;
         this.isCommentsUpdating = false;
         this.loadListGrid();
@@ -196,7 +141,7 @@ class SupplierCategoryController extends ComponentController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-        
+
         this.historyAttachSettings = {
             isViewOnly: true,
             moduleType: "SR",
@@ -210,26 +155,102 @@ class SupplierCategoryController extends ComponentController {
         };
         this.setAttachmentBars();
         this.bindTabEventsToFields();
-	}
-                                
+        if (this.vari) {
+            this.setLanguageAfterInit();
+            //Need to pass this variable to access scope in customizeColumns property
+            this.ncScaleGridConfig = this.ncGetGridConfig(this);
+            this.categoryListGridConfig = this.listGetGridConfig();
+            this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig(this);
+            this.poDeliveryGridConfig = this.getPoScaleFactorsGridConfig(this);
+            this.historyGridConfig = this.getHistoryGridConfig();
+            this.qicWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
+
+        } else {
+            let self = this;
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                self.setLanguageAfterInit();
+                self.ncScaleGridConfig = self.ncGetGridConfig(self);
+                self.categoryListGridConfig = self.listGetGridConfig();
+                self.recDeliveryScaleGridConfig = self.getReceivingScaleFactorsGridConfig(self);
+                self.poDeliveryGridConfig = self.getPoScaleFactorsGridConfig(self);
+                self.historyGridConfig = self.getHistoryGridConfig();
+                self.qicWeightsGridConfig = self.getQualitativeScaleFactorsGridConfig(self); //Need to pass this variable to access scope in customizeColumns property
+            });
+        }
+    }
+
+    setLanguageAfterInit() {
+        this.activeOrCalenderMonths = {
+            "A": this.vari[0].ACTIVE,
+            "C": this.vari[0].CALENDER,
+        };
+        this.certValue = {
+            "S": this.vari[0].SUPPLIER_MASTER,
+            "P": this.vari[0].PART_NUMBER,
+            "B": this.vari[0].BOTH
+        };
+        this.RateMethod = {
+            "Window": this.vari[0].WINDOW,
+            "Scale": this.vari[0].SCALE
+        };
+        this.ratingOptions = {
+            "O03": this.vari[0].OVERALL_3_MONTH,
+            "O06": this.vari[0].OVERALL_6_MONTH,
+            "O12": this.vari[0].OVERALL_12_MONTH,
+            "Q03": this.vari[0].QUALITY_3_MONTH,
+            "Q06": this.vari[0].QUALITY_6_MONTH,
+            "Q12": this.vari[0].QUALITY_12_MONTH,
+            "D03": this.vari[0].DELIVERY_3_MONTH,
+            "D06": this.vari[0].DELIVERY_6_MONTH,
+            "D12": this.vari[0].DELIVERY_12_MONTH
+        }
+        this.SkipLotRatingOptions = {
+            "O03": this.vari[0].OVERALL_3_MONTH,
+            "O06": this.vari[0].OVERALL_6_MONTH,
+            "O12": this.vari[0].OVERALL_12_MONTH,
+            "Q03": this.vari[0].QUALITY_3_MONTH,
+            "Q06": this.vari[0].QUALITY_6_MONTH,
+            "Q12": this.vari[0].QUALITY_12_MONTH,
+            "D03": this.vari[0].DELIVERY_3_MONTH,
+            "D06": this.vari[0].DELIVERY_6_MONTH,
+            "D12": this.vari[0].DELIVERY_12_MONTH
+        }
+
+        this.alertUseRateOptions = {
+            "O01": this.vari[0].OVERALL_1_MONTH,
+            "O03": this.vari[0].OVERALL_3_MONTH,
+            "O06": this.vari[0].OVERALL_6_MONTH,
+            "O12": this.vari[0].OVERALL_12_MONTH,
+            "Q01": this.vari[0].QUALITY_1_MONTH,
+            "Q03": this.vari[0].QUALITY_3_MONTH,
+            "Q06": this.vari[0].QUALITY_6_MONTH,
+            "Q12": this.vari[0].QUALITY_12_MONTH,
+            "D01": this.vari[0].DELIVERY_1_MONTH,
+            "D03": this.vari[0].DELIVERY_3_MONTH,
+            "D06": this.vari[0].DELIVERY_6_MONTH,
+            "D12": this.vari[0].DELIVERY_12_MONTH
+        }
+    }
+
     setAttachmentBars() {
         this.setupAttachBars(this.historyAttachSettings);
         this.setupAttachBars(this.commentAttachSettings);
     }
 
-    ncGetGridConfig(scope){
+    ncGetGridConfig(scope) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], scope.checkForDupInNcScale);
-        gridConfig['editing'] =  {
+        gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
-        gridConfig['customizeColumns'] = (columns) =>  {
+        gridConfig['customizeColumns'] = (columns) => {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'ncDisposition') {
                     col.lookup = {
@@ -241,13 +262,13 @@ class SupplierCategoryController extends ComponentController {
             });
         }
         gridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart',e);
+            $log.info('onEditingStart', e);
             e.component.columnOption("ncDisposition", "allowEditing", false);
         }
         gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             this.isNcScaleUpdating = true;
-        } 
+        }
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
             e.component.columnOption("ncDisposition", "allowEditing", true);
@@ -257,33 +278,33 @@ class SupplierCategoryController extends ComponentController {
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.isNcScaleUpdating = true;
-            this.ncScaleData.length == 0? this.ncScaleData.push(e.data) : this.ncScaleData;
+            this.ncScaleData.length == 0 ? this.ncScaleData.push(e.data) : this.ncScaleData;
         }
-        return gridConfig;   
+        return gridConfig;
     }
 
-    listGetGridConfig(){
+    listGetGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.supplierCategoryService.getListGridColumns(this.vari[0]);
-        gridConfig['editing'] =  {
+        gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             this.historyGridData = [];
             dataGrid.refresh();
-            if(this.categoryListGridData && e.selectedRowsData[0]){
+            if (this.categoryListGridData && e.selectedRowsData[0]) {
                 this.getSrCategoryData(e.selectedRowsData[0]);
             }
         }
@@ -303,56 +324,56 @@ class SupplierCategoryController extends ComponentController {
             this.emptyCategoryInfo();
             openTab(event, 'general')
         }
-        return gridConfig;   
+        return gridConfig;
     }
 
-    loadListGrid(){
+    loadListGrid() {
         let userData = this.dataService.getUser().getUserData();
         let params = {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit
-        } 
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit
+        }
         this.supplierCategoryService.getSupplierCategoryListData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    this.$state.go('error', { data: data.message });
                 }
-                this.categoryListGridData = data.srCategoryList;             
+                this.categoryListGridData = data.srCategoryList;
                 $log.info('RESULTS: ', this.categoryListGridData);
-                if(this.categoryListGridData){
+                if (this.categoryListGridData) {
                     this.getSrCategoryData(this.categoryListGridData[0]);
                 }
             });
     }
 
-    getSrCategoryData(categoryInfo){
-            this.isCategoryCreating = false;
-            this.isCategoryUpdating = false;
-            let params ={
-                loginId :this.userData.loginId,
-                businessUnit:this.userData.businessUnit,
-                supplierCategory: categoryInfo.srCategory
+    getSrCategoryData(categoryInfo) {
+        this.isCategoryCreating = false;
+        this.isCategoryUpdating = false;
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            supplierCategory: categoryInfo.srCategory
+        }
+
+        this.supplierCategoryService.getSrCategoryData(params).then(data => {
+            $log.info('getSrCategoryData: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });
+            }
+            else {
+                this.srCategorySpecificData = data;
+                $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
+                this.updateCategoryInfo();
             }
 
-            this.supplierCategoryService.getSrCategoryData(params).then(data =>{
-                $log.info('getSrCategoryData: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }
-                else{
-                    this.srCategorySpecificData = data;             
-                    $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
-					this.updateCategoryInfo();
-                }
-
-            });
+        });
     }
 
 
-    updateCategoryInfo(){
+    updateCategoryInfo() {
         // generalTab
-        this.srCategory =  this.srCategorySpecificData.supplierCategory.srCategory;
+        this.srCategory = this.srCategorySpecificData.supplierCategory.srCategory;
         this.srCategoryDescription = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
         this.calcActiveOrCal = this.srCategorySpecificData.supplierCategory.calcActiveOrCal;
         this.dormantInactiveMonths = this.srCategorySpecificData.supplierCategory.dormantInactiveMonths;
@@ -379,7 +400,7 @@ class SupplierCategoryController extends ComponentController {
         this.srCategoryDefaultContactApprovalGroup = this.srCategorySpecificData.dfltIntQualContactApprvlGroup;
 
         //History 
-        this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;  
+        this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;
 
         // caTab
         this.caPoints = this.srCategorySpecificData.supplierCategory.caPoints;
@@ -403,7 +424,7 @@ class SupplierCategoryController extends ComponentController {
         this.nullDateOntime = this.srCategorySpecificData.supplierCategory.nullDateOntime;
 
         //Nonconformance
-        this.ncScaleData = this.srCategorySpecificData.ncScale;  
+        this.ncScaleData = this.srCategorySpecificData.ncScale;
         this.ncWeightPieces = this.srCategorySpecificData.supplierCategory.ncWeightPieces;
         this.ncWeightLots = this.srCategorySpecificData.supplierCategory.ncWeightLots;
         this.useNcScales = this.srCategorySpecificData.supplierCategory.useNcScales;
@@ -420,11 +441,11 @@ class SupplierCategoryController extends ComponentController {
         this.poLineDeliveryWeight = this.srCategorySpecificData.supplierCategory.poLineDeliveryWeight;
         this.qualitativeAnalysisWeight = this.srCategorySpecificData.supplierCategory.qualitativeAnalysisWeight;
         this.qriQual = this.srCategorySpecificData.supplierCategory.qriQual;
-        this.finalNcRatingWeight =  this.srCategorySpecificData.supplierCategory.finalNcRatingWeight;
+        this.finalNcRatingWeight = this.srCategorySpecificData.supplierCategory.finalNcRatingWeight;
         this.qca = this.srCategorySpecificData.supplierCategory.qca;
         this.dpmoWeight = this.srCategorySpecificData.supplierCategory.dpmoWeight;
         this.rriDel = this.srCategorySpecificData.supplierCategory.rriDel;
-        this.poLineDeliveryWeightOverall =  this.srCategorySpecificData.supplierCategory.poLineDeliveryWeightOverall;
+        this.poLineDeliveryWeightOverall = this.srCategorySpecificData.supplierCategory.poLineDeliveryWeightOverall;
         this.qualitativeAnalysisWeightOverall = this.srCategorySpecificData.supplierCategory.qualitativeAnalysisWeightOverall;
         this.rriQual = this.srCategorySpecificData.supplierCategory.rriQual;
         this.finalNcRatingWeightOverall = this.srCategorySpecificData.supplierCategory.finalNcRatingWeightOverall;
@@ -446,7 +467,7 @@ class SupplierCategoryController extends ComponentController {
         this.gblDlvrPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblDlvrPrfmTrgt;
         this.gblQltyPrfmTrgt = this.srCategorySpecificData.supplierCategory.gblQltyPrfmTrgt;
 
-	    //PO
+        //PO
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
@@ -465,15 +486,15 @@ class SupplierCategoryController extends ComponentController {
         this.qualitativeTotal(this.qicWeightsData);
     }
 
-    emptyCategoryInfo(){
+    emptyCategoryInfo() {
         // grids
-        this.historyGridData =[];
-        this.qicWeightsData=[];
+        this.historyGridData = [];
+        this.qicWeightsData = [];
         this.poDeliveryScaleData = [];
         this.ncScaleData = [];
         this.recDeliveryScaleData = [];
         // generalTab
-        this.srCategory =  "";
+        this.srCategory = "";
         this.srCategoryDescription = "";
         this.calcActiveOrCal = "";
         this.dormantInactiveMonths = "";
@@ -502,7 +523,7 @@ class SupplierCategoryController extends ComponentController {
         this.includeLateTasks = "F";
 
         //Receiving
-        
+
         this.winOrScaleDel = "";
         this.recPurchaseTypes = "";
         this.riWeightPieces = "";
@@ -531,14 +552,14 @@ class SupplierCategoryController extends ComponentController {
         this.poLineDeliveryWeight = "";
         this.qualitativeAnalysisWeight = "";
         this.qriQual = "";
-        this.finalNcRatingWeight =  "";
+        this.finalNcRatingWeight = "";
         this.qca = "";
         this.dpmoWeight = "";
         this.rriDel = "";
-        this.poLineDeliveryWeightOverall =  "";
+        this.poLineDeliveryWeightOverall = "";
         this.qualitativeAnalysisWeightOverall = "";
         this.rriQual = "";
-        this.finalNcRatingWeightOverall ="";
+        this.finalNcRatingWeightOverall = "";
         this.rca = "";
         this.dpmoWeightOverall = "";
 
@@ -554,10 +575,10 @@ class SupplierCategoryController extends ComponentController {
         this.ratingAlertUser = "";
         this.alertRatingPercnt = "";
         this.alertUseRate = "";
-        this.gblDlvrPrfmTrgt ="";
+        this.gblDlvrPrfmTrgt = "";
         this.gblQltyPrfmTrgt = "";
 
-	    //PO
+        //PO
         this.poRateMethod = "";
         this.poPurchaseTypes = "";
         this.poDelivPieces = "";
@@ -572,20 +593,20 @@ class SupplierCategoryController extends ComponentController {
         this.setDefaultValues();
     }
 
-    getReceivingScaleFactorsGridConfig(scope){
+    getReceivingScaleFactorsGridConfig(scope) {
         let receivingGridConfig = new GridController().getGridDefaultConfig();
         receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0], scope.checkForDupInRecScale);
-        receivingGridConfig['editing'] =  {
+        receivingGridConfig['editing'] = {
             mode: 'row'
         }
-        receivingGridConfig['bindingOptions'] =  {
+        receivingGridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
         receivingGridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart',e);
+            $log.info('onEditingStart', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", false);
         }
         receivingGridConfig['onRowUpdated'] = (e) => {
@@ -601,26 +622,26 @@ class SupplierCategoryController extends ComponentController {
         receivingGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.isRecScaleUpdating = true;
-            this.recDeliveryScaleData.length == 0? this.recDeliveryScaleData.push(e.data) : this.recDeliveryScaleData;
+            this.recDeliveryScaleData.length == 0 ? this.recDeliveryScaleData.push(e.data) : this.recDeliveryScaleData;
         }
 
-        return receivingGridConfig;   
+        return receivingGridConfig;
     }
 
-    getPoScaleFactorsGridConfig(scope){
+    getPoScaleFactorsGridConfig(scope) {
         let poGridConfig = new GridController().getGridDefaultConfig();
         poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0], scope.checkForDupInPoScale);
-        poGridConfig['editing'] =  {
+        poGridConfig['editing'] = {
             mode: 'row'
         }
-        poGridConfig['bindingOptions'] =  {
+        poGridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
         poGridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart',e);
+            $log.info('onEditingStart', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", false);
         }
         poGridConfig['onRowUpdated'] = (e) => {
@@ -635,44 +656,44 @@ class SupplierCategoryController extends ComponentController {
         }
         poGridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            this.poDeliveryScaleData.length == 0? this.poDeliveryScaleData.push(e.data) : this.poDeliveryScaleData;
+            this.poDeliveryScaleData.length == 0 ? this.poDeliveryScaleData.push(e.data) : this.poDeliveryScaleData;
         }
         poGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             this.isPoScaleUpdating = true;
         }
 
-        return poGridConfig;   
+        return poGridConfig;
     }
 
-    getHistoryGridConfig(){
+    getHistoryGridConfig() {
         let historyGridConfig = new GridController().getGridDefaultConfig();
         historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
-        historyGridConfig['editing'] =  {
+        historyGridConfig['editing'] = {
             mode: 'row'
         }
-        historyGridConfig['bindingOptions'] =  {
+        historyGridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
-        historyGridConfig['onContentReady'] = (e) => {    
+        historyGridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.historyGridContainer);
-            if(dataGrid){
+            if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
-                if(keys.length == 0){
+                if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.historyAttachSettings.attachmentGrp = rowData.attachmentGrp;
                         this.getHistoryComments(rowData);
                     }
                 }
             }
         }
-        historyGridConfig['onSelectionChanged'] = (e) => {    
+        historyGridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
         }
         historyGridConfig['onRowClick'] = (e) => {
@@ -681,13 +702,13 @@ class SupplierCategoryController extends ComponentController {
             this.getHistoryComments(e.data);
         }
 
-        return historyGridConfig;   
-    }    
+        return historyGridConfig;
+    }
 
     saveCommentAttachments(attachmentGrp) {
         this.commentAttachSettings.attachmentGrp = attachmentGrp;
     }
-    
+
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
@@ -705,25 +726,25 @@ class SupplierCategoryController extends ComponentController {
                     $log.info('historyCommentsDataResult: ', this.historyCommentsData);
                 });
         }
-        else{
-            this.historyCommentsData= "";
+        else {
+            this.historyCommentsData = "";
         }
     }
 
-    getQualitativeScaleFactorsGridConfig(scope){
+    getQualitativeScaleFactorsGridConfig(scope) {
         var self = scope;
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
         qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0], scope.checkForDupInQicWeights);
-        qualitativeGridConfig['editing'] =  {
+        qualitativeGridConfig['editing'] = {
             mode: 'row'
         }
-        qualitativeGridConfig['bindingOptions'] =  {
+        qualitativeGridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit', 
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit',
         }
-        qualitativeGridConfig['customizeColumns'] = (columns) =>  {
+        qualitativeGridConfig['customizeColumns'] = (columns) => {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'qicCode') {
                     col.lookup = {
@@ -735,7 +756,7 @@ class SupplierCategoryController extends ComponentController {
             });
         }
         qualitativeGridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart',e);
+            $log.info('onEditingStart', e);
             e.component.columnOption("qicCode", "allowEditing", false);
         }
         qualitativeGridConfig['onRowUpdated'] = (e) => {
@@ -743,7 +764,7 @@ class SupplierCategoryController extends ComponentController {
             self.qualitativeTotal(self.qicWeightsData);
             this.isQicWeightsUpdating = true;
         }
-         qualitativeGridConfig['onRowRemoved'] = (e) => {
+        qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
             self.qualitativeTotal(self.qicWeightsData);
         }
@@ -755,170 +776,170 @@ class SupplierCategoryController extends ComponentController {
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
-            this.qicWeightsData.length == 0? this.qicWeightsData.push(e.data) : this.qicWeightsData;
+            this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
             self.qualitativeTotal(self.qicWeightsData);
             this.isQicWeightsUpdating = true;
         }
 
-        return qualitativeGridConfig;   
+        return qualitativeGridConfig;
     }
 
-  
 
-    parseFloat(val){
-        return isNaN(parseFloat(val)) ? 0: parseFloat(val);
+
+    parseFloat(val) {
+        return isNaN(parseFloat(val)) ? 0 : parseFloat(val);
     }
     //this method is use for making total of Qualitative Grid data.
-    qualitativeTotal(data){
-         var total = 0;
-             if(data.length > 0){
-                for(var i=0; i < data.length; i++){
-                    total += data[i].qicWeight;
-                    this.qiTotal = total;
-				}    
-             }else{
-                this.qiTotal = ""; 
-             }
-	}
+    qualitativeTotal(data) {
+        var total = 0;
+        if (data.length > 0) {
+            for (var i = 0; i < data.length; i++) {
+                total += data[i].qicWeight;
+                this.qiTotal = total;
+            }
+        } else {
+            this.qiTotal = "";
+        }
+    }
 
-    deleteSrCategory(row, defer){
+    deleteSrCategory(row, defer) {
         let params = {
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit,
-            srCategory : row.srCategory,
-            isCategoryDeleting : true
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            srCategory: row.srCategory,
+            isCategoryDeleting: true
         }
         this.supplierCategoryService.deleteSrCategory(params).then(data => {
-                $log.info('Received: ', data);
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
-                    } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    // angular.element('#warningMess').modal('show');
-                    defer.reject(this.warningMessage);
+            $log.info('Received: ', data);
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
                 } else {
-                    defer.resolve();
+                    this.warningMessage = this.vari[0][message];
                 }
+                // angular.element('#warningMess').modal('show');
+                defer.reject(this.warningMessage);
+            } else {
+                defer.resolve();
+            }
         });;
     }
 
-    donotUpdatePnCert(){
+    donotUpdatePnCert() {
         this.updatePnCert = false;
         this.saveSrCategory();
     }
 
-    validateAndSaveSrCategory(){
-        if(this.useInSkipLot == "T" && (this.useInSkipLotOriginal == "F" || !this.useInSkipLotOriginal)){
+    validateAndSaveSrCategory() {
+        if (this.useInSkipLot == "T" && (this.useInSkipLotOriginal == "F" || !this.useInSkipLotOriginal)) {
             this.updatePnCert = true;
             this.updatePnCertWarning = this.vari[0].CONFIRM_SKIPLOT_PROCESSING;
             angular.element('#updatePnCertWarning').modal('show');
-        }else{
+        } else {
             this.saveSrCategory();
         }
     }
 
-    saveSrCategory(){
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated? true : this.isCategoryUpdating;
-        this.isCategoryUpdating = this.isCategoryCreating? false : this.isCategoryUpdating;
+    saveSrCategory() {
+        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated ? true : this.isCategoryUpdating;
+        this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
         let params = {
-            businessUnit:       this.userData.businessUnit,
-            loginId:            this.userData.loginId,
-            srCategoryRev:      this.srCategoryRevision,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            srCategoryRev: this.srCategoryRevision,
             isCategoryCreating: this.isCategoryCreating,
             isCategoryUpdating: this.isCategoryUpdating,
             isCategoryDeleting: this.isCategoryDeleting,
             isRecScaleUpdating: this.isRecScaleUpdating,
-            isNcScaleUpdating:  this.isNcScaleUpdating,
-            isPoScaleUpdating:  this.isPoScaleUpdating,
+            isNcScaleUpdating: this.isNcScaleUpdating,
+            isPoScaleUpdating: this.isPoScaleUpdating,
             isQicWeightsUpdating: this.isQicWeightsUpdating,
-            isCommentsUpdating: this.commentOriginal != this.comment? true : false,
-            srCategory:         angular.uppercase(this.srCategory),
-            srCategoryDesc:     this.srCategoryDescription,
-            calcActiveOrCal:    this.calcActiveOrCal,
+            isCommentsUpdating: this.commentOriginal != this.comment ? true : false,
+            srCategory: angular.uppercase(this.srCategory),
+            srCategoryDesc: this.srCategoryDescription,
+            calcActiveOrCal: this.calcActiveOrCal,
             dormantInactiveMonths: this.dormantInactiveMonths,
-            srCertFromSmPn:     this.srCertFromSmPn,
-            certCreditAmount:   this.certCreditAmount,
-            certCreditPercnt:   this.certCreditPercnt,
-            bidcalcUseRate:     this.bidcalcUseRate,
-            useInSkipLot:       this.useInSkipLot,
-            updatePnCert:       this.updatePnCert,
+            srCertFromSmPn: this.srCertFromSmPn,
+            certCreditAmount: this.certCreditAmount,
+            certCreditPercnt: this.certCreditPercnt,
+            bidcalcUseRate: this.bidcalcUseRate,
+            useInSkipLot: this.useInSkipLot,
+            updatePnCert: this.updatePnCert,
             setResetCategoryForSkipLot: this.setResetCategoryForSkipLot,
-            setOrResetFlag:     this.setOrResetFlag,
+            setOrResetFlag: this.setOrResetFlag,
             skipLotRequiredRating: this.skipLotRequiredRating,
-            skipLotUseRating:   this.skipLotUseRating,
-            skipFrequency:      this.skipFrequency,
-            qualLotsReq:        this.qualLotsReq,
-            overrideDays:       this.overrideDays,
+            skipLotUseRating: this.skipLotUseRating,
+            skipFrequency: this.skipFrequency,
+            qualLotsReq: this.qualLotsReq,
+            overrideDays: this.overrideDays,
             lowRatingDisableSkipLot: this.lowRatingDisableSkipLot,
             lowRatingResetQualLots: this.lowRatingResetQualLots,
-            caPoints:           this.caPoints,
-            caLatePoints:       this.caLatePoints,
-            caLateFlwPnts:      this.caLateFlwPnts,
-            includeLateTasks:   this.includeLateTasks,
-            winOrScaleDel:      this.winOrScaleDel,
-            recPurchaseTypes:   this.recPurchaseTypes,
-            earlyShipDays:      this.earlyShipDays,
-            lateShipDays:       this.lateShipDays,
+            caPoints: this.caPoints,
+            caLatePoints: this.caLatePoints,
+            caLateFlwPnts: this.caLateFlwPnts,
+            includeLateTasks: this.includeLateTasks,
+            winOrScaleDel: this.winOrScaleDel,
+            recPurchaseTypes: this.recPurchaseTypes,
+            earlyShipDays: this.earlyShipDays,
+            lateShipDays: this.lateShipDays,
             useRecDateScheduled: this.useRecDateScheduled,
             useRecDatePromised: this.useRecDatePromised,
-            useRecDateMRP:      this.useRecDateMRP,
-            nullDateOntime:     this.nullDateOntime,    
-            recDeliveryScale:   this.recDeliveryScaleData,
-            poDelScale:         this.poDeliveryScaleData,
-            qicWeights:         this.qicWeightsData,
-            riWeightLots:       this.riWeightLots,
-            riWeightPieces:     this.riWeightPieces,
-            riDelivPieces:      this.riDelivPieces,
-            riDelivLots:        this.riDelivLots,
-            ncScale:            this.ncScaleData,
-            useNcScales:        this.useNcScales,
-            ncWeightPieces:     this.ncWeightPieces,
-            ncWeightLots:       this.ncWeightLots,
+            useRecDateMRP: this.useRecDateMRP,
+            nullDateOntime: this.nullDateOntime,
+            recDeliveryScale: this.recDeliveryScaleData,
+            poDelScale: this.poDeliveryScaleData,
+            qicWeights: this.qicWeightsData,
+            riWeightLots: this.riWeightLots,
+            riWeightPieces: this.riWeightPieces,
+            riDelivPieces: this.riDelivPieces,
+            riDelivLots: this.riDelivLots,
+            ncScale: this.ncScaleData,
+            useNcScales: this.useNcScales,
+            ncWeightPieces: this.ncWeightPieces,
+            ncWeightLots: this.ncWeightLots,
             receivingDeliveryWeight: this.receivingDeliveryWeight,
             poLineDeliveryWeight: this.poLineDeliveryWeight,
             qualitativeAnalysisWeight: this.qualitativeAnalysisWeight,
             finalNcRatingWeight: this.finalNcRatingWeight,
-            dpmoWeight:         this.dpmoWeight,
+            dpmoWeight: this.dpmoWeight,
             poLineDeliveryWeightOverall: this.poLineDeliveryWeightOverall,
             qualitativeAnalysisWeightOverall: this.qualitativeAnalysisWeightOverall,
             finalNcRatingWeightOverall: this.finalNcRatingWeightOverall,
-            dpmoWeightOverall:  this.dpmoWeightOverall,
-            pnValidate:         this.pnValidate,
+            dpmoWeightOverall: this.dpmoWeightOverall,
+            pnValidate: this.pnValidate,
             capabilityValidate: this.capabilityValidate,
             vendorTypeValidate: this.vendorTypeValidate,
-            commodityValidate:  this.commodityValidate,
+            commodityValidate: this.commodityValidate,
             partStatusEffectiveFrom: this.partStatusEffectiveFrom,
             partStatusEffectiveTo: this.partStatusEffectiveTo,
-            ratingAlertUser:    this.ratingAlertUser,
-            alertUseRate:       this.alertUseRate,
-            alertRatingPercnt:  this.alertRatingPercnt,
-            gblDlvrPrfmTrgt:    this.gblDlvrPrfmTrgt,
-            gblQltyPrfmTrgt:    this.gblQltyPrfmTrgt,
-            poRateMethod:       this.poRateMethod,
-            poPurchaseTypes:    this.poPurchaseTypes,
-            poEarlyShipDays:    this.poEarlyShipDays,
-            poLateShipDays:     this.poLateShipDays,
+            ratingAlertUser: this.ratingAlertUser,
+            alertUseRate: this.alertUseRate,
+            alertRatingPercnt: this.alertRatingPercnt,
+            gblDlvrPrfmTrgt: this.gblDlvrPrfmTrgt,
+            gblQltyPrfmTrgt: this.gblQltyPrfmTrgt,
+            poRateMethod: this.poRateMethod,
+            poPurchaseTypes: this.poPurchaseTypes,
+            poEarlyShipDays: this.poEarlyShipDays,
+            poLateShipDays: this.poLateShipDays,
             usePoDateScheduled: this.usePoDateScheduled,
-            usePoDatePromised:  this.usePoDatePromised,
-            usePoDateMRP:       this.usePoDateMRP,
-            poNullDateOntime:   this.poNullDateOntime,
-            poDelivPieces:      this.poDelivPieces,
-            poDelivLots:        this.poDelivLots,
-            commentsMtsn:       this.commentsMtsn,
-            commentsText:       this.comment,
-            attachmentGrp:      this.commentAttachSettings.attachmentGrp,
-            rriDel:             this.rriDel,
-            qca:                this.qca,
-            qriQual:            this.qriQual,
-            rca:                this.rca,
-            rriQual:            this.rriQual,
-            dfltIntQualContactApprvlGroup:   this.srCategoryDefaultContactLogin,
-            dfltIntQualContactLoginId:    this.srCategoryDefaultContactApprovalGroup
+            usePoDatePromised: this.usePoDatePromised,
+            usePoDateMRP: this.usePoDateMRP,
+            poNullDateOntime: this.poNullDateOntime,
+            poDelivPieces: this.poDelivPieces,
+            poDelivLots: this.poDelivLots,
+            commentsMtsn: this.commentsMtsn,
+            commentsText: this.comment,
+            attachmentGrp: this.commentAttachSettings.attachmentGrp,
+            rriDel: this.rriDel,
+            qca: this.qca,
+            qriQual: this.qriQual,
+            rca: this.rca,
+            rriQual: this.rriQual,
+            dfltIntQualContactApprvlGroup: this.srCategoryDefaultContactLogin,
+            dfltIntQualContactLoginId: this.srCategoryDefaultContactApprovalGroup
         }
-        
+
         let isValidSrCategory = this.validateSrcategorySetup();
         if (!isValidSrCategory) {
             angular.element('#warningMess').modal('show');
@@ -948,10 +969,10 @@ class SupplierCategoryController extends ComponentController {
 
     validateSrcategorySetup() {
         this.warningMessage = "";
-        let riTotal =  parseInt(this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots));
-        let riQualityTotal =  parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
-        let ncTotal =  parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
-        let poTotal =  parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
+        let riTotal = parseInt(this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots));
+        let riQualityTotal = parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
+        let ncTotal = parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
+        let poTotal = parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
 
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
@@ -960,14 +981,14 @@ class SupplierCategoryController extends ComponentController {
             else if ((this.skipLotRequiredRating > 100 || this.skipLotRequiredRating < 0) || (!this.skipLotRequiredRating)) {
                 this.warningMessage = this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE;
             }
-            else if (!this.skipLotUseRating){
+            else if (!this.skipLotUseRating) {
                 this.warningMessage = this.vari[0].GENERAL_SKIP_LOT_RATING_WARNING_MESSAGE;
             }
             else if (this.skipFrequency <= 0 || !this.skipFrequency) {
                 this.warningMessage = this.vari[0].GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE;
             }
         }
-        else if (this.srCategory == ""){
+        else if (this.srCategory == "") {
             this.warningMessage = this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE;
         }
         else if (riTotal !== 100) {
@@ -995,19 +1016,19 @@ class SupplierCategoryController extends ComponentController {
             this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
         }
 
-        if(this.warningMessage == ""){
+        if (this.warningMessage == "") {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
     piecesLotsTotal(pieces, lots) {
-            let total =  pieces + lots;
+        let total = pieces + lots;
         return total;
     }
-        
-    bindTabEventsToFields(){
+
+    bindTabEventsToFields() {
         $('#generalSrCategory').on('keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
@@ -1017,18 +1038,18 @@ class SupplierCategoryController extends ComponentController {
                     businessUnit: this.userData.businessUnit,
                     supplierCategory: angular.uppercase(this.srCategory)
                 }
-                this.supplierCategoryService.checkForDupplicateCategory(params).then(data =>{
+                this.supplierCategoryService.checkForDupplicateCategory(params).then(data => {
                     $log.info('checkForDupplicateCategory: ', data);
                     this.dupplicateCategoryResponse = {};
-                    this.dupplicateCategoryResponse =  data;
-                    if(this.dupplicateCategoryResponse.isActiveCategoryExist){
+                    this.dupplicateCategoryResponse = data;
+                    if (this.dupplicateCategoryResponse.isActiveCategoryExist) {
                         this.warningMessage = this.vari[0][data.message]
-                        angular.element('#warningMess').modal('show');  
+                        angular.element('#warningMess').modal('show');
                     }
-                    else if(this.dupplicateCategoryResponse.isInActiveCategoryExist){
+                    else if (this.dupplicateCategoryResponse.isInActiveCategoryExist) {
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message]
-                        angular.element('#dupplicateCategotyModal').modal('show'); 
-                    }       
+                        angular.element('#dupplicateCategotyModal').modal('show');
+                    }
                     // else{
                     //     this.setDefaultValues();
                     // }       
@@ -1037,7 +1058,7 @@ class SupplierCategoryController extends ComponentController {
         });
     }
 
-    loadCategoryInfo(){
+    loadCategoryInfo() {
         // this.isCategoryCreating = true;
         this.srCategorySpecificData.supplierCategory = this.dupplicateCategoryResponse.supplierCategory;
         this.srCategorySpecificData.srCategoryComment = this.dupplicateCategoryResponse.srCategoryComment;
@@ -1049,17 +1070,17 @@ class SupplierCategoryController extends ComponentController {
         this.srCategorySpecificData.supplierCategoryHist = [];
         this.updateCategoryInfo();
     }
-        
-    setDefaultValues(){
+
+    setDefaultValues() {
         this.srCertFromSmPn = "B";
         this.calcActiveOrCal = "A";
         this.dormantInactiveMonths = 24;
         this.caPoints = 5;
-        this.winOrScaleDel ="Window";
+        this.winOrScaleDel = "Window";
         this.earlyShipDays = 999;
         this.lateShipDays = 3;
         this.useRecDatePromised = "T";
-        this.nullDateOntime ="T";
+        this.nullDateOntime = "T";
         this.riWeightPieces = 100;
         this.riDelivPieces = 100;
         this.ncWeightPieces = 100;
@@ -1089,40 +1110,40 @@ class SupplierCategoryController extends ComponentController {
         this.poNullDateOntime = "T";
         this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
-}
-    onDefaultContactLoginChange(){
+    }
+    onDefaultContactLoginChange() {
         this.isSrCategroyUpdated = true;
         this.isSrCategoryDefaultLoginUpdated = true;
     }
-    onApprovalGroupChange(){
+    onApprovalGroupChange() {
         this.isSrCategroyUpdated = true;
         this.isSrCategoryDefaultApprovalGroupUpdated = true;
     }
-    updateField(toValue){
+    updateField(toValue) {
         this.isSrCategroyUpdated = true;
     }
-    openListTab(){
+    openListTab() {
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating) ? true : this.isSrCategroyUpdated;
-        if(this.isSrCategroyUpdated){
+        if (this.isSrCategroyUpdated) {
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
-        }else{
+        } else {
             openTab(event, 'list');
         }
     }
-    donotUpdateSrCat(){
-         openTab(event, 'list');
-         this.isSrCategroyUpdated = false;
-         this.isRecScaleUpdating = false;
-         this.isNcScaleUpdating = false;
-         this.isPoScaleUpdating = false;
-         this.isQicWeightsUpdating = false;
+    donotUpdateSrCat() {
+        openTab(event, 'list');
+        this.isSrCategroyUpdated = false;
+        this.isRecScaleUpdating = false;
+        this.isNcScaleUpdating = false;
+        this.isPoScaleUpdating = false;
+        this.isQicWeightsUpdating = false;
     }
 
-    acceptSkiplotWarning(){
+    acceptSkiplotWarning() {
         angular.element('#skiplotWarningMess').modal('hide');
-        this.$state.go('app.suppliercategory',{}, { reload: 'app.suppliercategory' }); 
+        this.$state.go('app.suppliercategory', {}, { reload: 'app.suppliercategory' });
     }
 
 }
