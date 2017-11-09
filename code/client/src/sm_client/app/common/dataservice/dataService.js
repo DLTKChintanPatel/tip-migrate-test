@@ -1448,6 +1448,11 @@ class DataService {
         return this.doPut('nc/getLoginidListForApprovalGroup', params);
     }
 
+    // DEMO FOR CREE
+    createNcFromCreateNcForm(params){
+        return this.doPut('nc/createNcForViaCreateForm', params);
+    }
+
      //Source Inspection 
     getSIList(params){
         return this.doPut('Si/list', params);
