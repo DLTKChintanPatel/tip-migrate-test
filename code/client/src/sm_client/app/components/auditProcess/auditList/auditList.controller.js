@@ -25,11 +25,8 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
-        if(this.domain.getAuditList().length > 0){
-            this.auditListGridData = this.domain.getAuditList();
-        }else{
-            this.loadAuditList();
-        }
+        this.loadAuditList();
+
     }
     navigateBasedOnStatus(rowData) {
         var status = rowData.auditStatus.toLowerCase();

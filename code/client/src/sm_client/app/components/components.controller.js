@@ -67,6 +67,10 @@ class ComponentController {
             }
         }
 
+        if(this.name != "" && this.name != "suppliermaster"){
+            this.getUserSavedQuery();
+        }      
+
     }
 
     initLanguage($timeout) {
@@ -581,6 +585,62 @@ class ComponentController {
         //Get the grid config from map
         gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
+  
+    getUserSavedQuery() {
+        let param = {loginId: this.dataService.getUser().getUserData().loginId };    
+        this
+            .dataService
+            .getUserSavedQueries(param)
+            .then(this.configureSavedQueryData.bind(this));
+    }
+
+    configureSavedQueryData(data) {
+        let savedQueries = data.data.savedQueries;
+        let self = this;
+        
+        if (savedQueries && savedQueries.length) {
+            
+        let suppliers = [];
+            let supplier;
+            for (let i = 0; i < savedQueries.length; i++) {
+                let thizQuery = savedQueries[i];
+                if(thizQuery.isDefault){
+                    try {
+                        let queryDetails = JSON.parse(thizQuery.queryDetails);
+                        for(let j = 0; j < queryDetails.queryCondition.length; j++){
+                            let criteriaValue = queryDetails.queryCondition[j].criteriaValue;
+                            supplier = criteriaValue.split(",");
+                            suppliers.push(supplier); 
+                       }
+                                   
+                    }catch (e) {
+                        // do nothing. this catch block is added so that the app doesnt break.
+                    }
+                    this.internalUser = (this.userData.restrictSupplier==null? true:false);
+                    if (this.internalUser && this.userData.suppliers.length == 0) {
+                        console.log("Setting suppliers for the internal user.");
+                        let result = this.removeDuplicates(suppliers);
+                        this.userData.suppliers = result.slice();
+                    }
+                }
+            }
+          
+        }
+    }
+
+    removeDuplicates(supp) {
+        var x,
+        out=[],
+        obj={};
+       
+        for (x=0; x< supp.length; x++) {
+          obj[supp[x]]=0;
+        }
+        for (x in obj) {
+          out.push(x);
+        }
+        return out;
+      }
 
     saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
         angular.element('#' + gridContainer + 'Config').modal('hide');
