@@ -25,9 +25,9 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
+        
         this.loadAuditList();
-
-    }
+        
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
             this.removeOrAddListeners(false);

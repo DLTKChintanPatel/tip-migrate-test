@@ -610,16 +610,17 @@ class SupplierQueryController extends SupplierMasterController {
                         this.domain.setCurrentSupplier('UNKNOWN'); 
 
                     }
-                if (this.internalUser) {
-                    let suppliers = [];
-                    for(var i=0; i < this.smListGridData.length; i++){
-                        let supp = this.smListGridData[i].supplier;
-                        suppliers.push(supp);
+                    if (this.internalUser) {
+                        let suppliers = [];
+                        for(var i=0; i < this.smListGridData.length; i++){
+                            let supp = this.smListGridData[i].supplier;
+                            suppliers.push(supp);
+                        }
+                        console.log("Setting suppliers for the internal user.");
+                        this.userData.suppliers = suppliers;
                     }
-                    console.log("Setting suppliers for the internal user.");
-                    this.userData.suppliers = suppliers;
-                }
-            }                $log.info('RESULTS: ', this.smListGridData);
+                } 
+                $log.info('RESULTS: ', this.smListGridData);
             });
  
         this.domain.setDomainData(this.smListGridData); 
