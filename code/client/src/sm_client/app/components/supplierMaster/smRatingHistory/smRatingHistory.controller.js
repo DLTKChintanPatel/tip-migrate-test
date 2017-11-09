@@ -281,20 +281,20 @@ class SmRatingHistoryController extends SupplierMasterController {
 
     assignViewDataSources(historyHeader, individualView, ratingOverall, ratingDelivery, ratingQuality, riDeliveryPieces, riDeliveryLots, riQualityPieces, riQualityLots, ncRating, caRating, poRatingQty, poRatingPct, adminDrawerView) {
         $log.info('assignViewDataSources');
-        this.assignUILayoutDataSources(historyHeader);
-        this.assignUILayoutDataSources(individualView);
-        this.assignUILayoutDataSources(ratingOverall);
-        this.assignUILayoutDataSources(ratingDelivery);
-        this.assignUILayoutDataSources(ratingQuality);
-        this.assignUILayoutDataSources(riDeliveryPieces);
-        this.assignUILayoutDataSources(riDeliveryLots);
-        this.assignUILayoutDataSources(riQualityPieces);
-        this.assignUILayoutDataSources(riQualityLots);
-        this.assignUILayoutDataSources(ncRating);
-        this.assignUILayoutDataSources(caRating);
-        this.assignUILayoutDataSources(poRatingQty);
-        this.assignUILayoutDataSources(poRatingPct);
-        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(historyHeader);    // non-collapsed
+        this.assignUILayoutDataSources(individualView);   // Blended - Rating Last Calculated
+        this.assignUILayoutDataSources(ratingOverall);    // Blended - Overall column
+        this.assignUILayoutDataSources(ratingDelivery);   // Blended - Delivery column
+        this.assignUILayoutDataSources(ratingQuality);    // Blended - Quality column
+        this.assignUILayoutDataSources(riDeliveryPieces); // Receiving?
+        this.assignUILayoutDataSources(riDeliveryLots);   // Receiving?
+        this.assignUILayoutDataSources(riQualityPieces);  // Receiving?
+        this.assignUILayoutDataSources(riQualityLots);    // Receiving?
+        this.assignUILayoutDataSources(ncRating);         // NC/CA?
+        this.assignUILayoutDataSources(caRating);         // NC/CA?
+        this.assignUILayoutDataSources(poRatingQty);      // PO?
+        this.assignUILayoutDataSources(poRatingPct);      // PO?
+        this.assignUILayoutDataSources(adminDrawerView);  // empty
     }
 
     loadUILayout() {
