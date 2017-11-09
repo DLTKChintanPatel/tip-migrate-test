@@ -130,11 +130,13 @@ class SupplierMasterController extends ComponentController{
 
         this.deep = this.deepCopy(this.domain.supplierList);
         this.domain.setCurrentSupplier(this.deep[index]);  
-        this.scope.$broadcast('SUPPLIER_CHANGED');
         this.domain.setSupplierList(this.deep);
         this.setHeaderInfo(this.deep[index]);
-        this.getCurrentSupplierSites(this.deep[index].supplier)
-        this.selectSiteCodeByIndex(0, element);
+        this.getCurrentSupplierSites(this.deep[index].supplier).then(data => {
+            this.selectSiteCodeByIndex(0, element);
+        })
+        
+        // this.scope.$broadcast('SUPPLIER_CHANGED');
     
     }
 
@@ -230,7 +232,7 @@ class SupplierMasterController extends ComponentController{
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId,
         }
-        this.dataService.getSupplierSites(params)
+        return this.dataService.getSupplierSites(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
