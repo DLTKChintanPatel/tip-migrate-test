@@ -23,6 +23,19 @@ class CaListController extends CorrectiveActionController {
         this.gridConfigName = "";
         this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.caTypeListConfigGenericName = 'catypelist';
+        $scope.$on('tip:logout', (event) => {
+            $log.info("caList tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
 
         if (this.vari){
         //    $log.info("this.vari", this.vari );
