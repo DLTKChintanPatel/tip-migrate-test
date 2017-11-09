@@ -910,6 +910,26 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "mfgPartNumber",
+            },
+            {
+                id: "ncFactoryCode",
+                elementType: "input",
+                displayLabelID: "FACTORY_CODE",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: true,
+                dataSourceName: "ncRecord",
+                bindValue: "ncFactoryCode",
+            },
+            {
+                id: "processCode",
+                elementType: "input",
+                displayLabelID: "PROCESS_CODE",
+                isVisible: true,
+                drawRedBorder: false,
+                isReadOnly: true,
+                dataSourceName: "ncRecord",
+                bindValue: "processCode",
             }
             
 
