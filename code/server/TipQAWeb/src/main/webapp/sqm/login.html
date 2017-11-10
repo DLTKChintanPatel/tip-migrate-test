@@ -43,7 +43,6 @@ License: You must have a valid license purchased only from themeforest(the above
         <link href="./assets/layouts/layout/css/layout.min.css" rel="stylesheet" type="text/css" />
         <link href="./assets/layouts/layout/css/themes/darkblue.min.css" rel="stylesheet" type="text/css" id="style_color" />
         <link href="./assets/layouts/layout/css/custom.min.css" rel="stylesheet" type="text/css" />
-		<link type="text/css" rel="stylesheet" href="clock_assets/flipclock.css" />
         <!-- END THEME STYLES -->
         <!-- START LOGIN STYLES -->
         <link href="./assets/login/css/style.css" rel="stylesheet" type="text/css" />
@@ -51,22 +50,6 @@ License: You must have a valid license purchased only from themeforest(the above
 	
 		<link rel="shortcut icon" href="favicon.ico" /> 
 		<link rel="manifest" href="manifest.json">
-		<style>
-			body .flip-clock-wrapper ul li a div div.inn, body .flip-clock-small-wrapper ul li a div div.inn { color: #CCCCCC; background-color: #333333; } body .flip-clock-dot, body .flip-clock-small-wrapper .flip-clock-dot { background: #323434; } body .flip-clock-wrapper .flip-clock-meridium a, body .flip-clock-small-wrapper .flip-clock-meridium a { color: #323434; }
-			#countdownClockDiv{
-				z-index:100;
-				position:absolute;
-				width:100%;
-				height:100%;
-				background-color: #BDBDBD;
-				opacity:0.9;
-			}
-			.clock-builder-output{
-				position: relative;
-				top: 42%;
-				left: calc(42% - 174px);
-			}
-		</style>
 	</head>
     <!-- END HEAD -->
     <!-- BEGIN BODY -->
@@ -90,9 +73,6 @@ License: You must have a valid license purchased only from themeforest(the above
         <!-- END PAGE SPINNER -->
         <!--div class="clearfix"> </div-->
         <!-- BEGIN CONTAINER -->
-		<div id="countdownClockDiv" class="container" style="">
-			<div class="clock-builder-output" ></div>
-		</div>
 		<div id="loginForm" class="login-container">
 			<div class="login-wrapper text-center">
 				<img src="./assets/login/images/login-logo.png" alt="logo">
@@ -243,69 +223,6 @@ License: You must have a valid license purchased only from themeforest(the above
 					);
 				}
 			});
-		
-		$(function(){
-			var request;
-				request = $.ajax('/TipQAWebSQM/countdowntimer/getCountdownInfo', {
-					method: 'PUT',
-					contentType: 'application/json',
-					// xhrFields: {
-					// 	withCredentials: true
-					// },
-					data: JSON.stringify({
-						message: ""
-					})
-				})
-				.then(
-						function success(result) {
-							console.log('Response FLIP',result)
-							var curr = new Date(result.currentDate)
-							var futu = new Date(result.futureDate)
-
-							var countdown =(new Date(result.futureDate).getTime()/1000) - (new Date(result.currentDate).getTime()/1000);
-							countdown = Math.max(1, countdown);
-							if(countdown > 1){
-								FlipClock.Lang.Custom = { days:'Days', hours:'Hours', minutes:'Minutes', seconds:'Seconds' };
-								var opts = {
-									clockFace: 'DailyCounter',
-									countdown: true,
-									language: 'Custom'
-								};  
-								$('.clock-builder-output').FlipClock(countdown, opts);
-							}
-						} , 
-						function failed(result) {
-							console.log('Response Error',result);
-						}
-					);
-			});
-		var x= setInterval(function(){
-			//var countdown_ = 0 //1510066800   - ((new Date().getTime())/1000);
-			var request;
-				request = $.ajax('/TipQAWebSQM/countdowntimer/getCountdownInfo', {
-					method: 'PUT',
-					contentType: 'application/json',
-					// xhrFields: {
-					// 	withCredentials: true
-					// },
-					data: JSON.stringify({
-						message: ""
-					})
-				})
-				.then(
-					function success(result) {
-						console.log('Response ',result)
-						if(result.differnceBetweenDates < 1){
-							clearInterval(x)
-							$("#countdownClockDiv").css("display","none");
-						}
-
-					} , function failed(result) {
-						console.log('Response Error',result);
-					}
-				);
-			
-			},1000);
 		</script>
         <!-- END APP LEVEL JQUERY SCRIPTS -->
         <!-- END JAVASCRIPTS -->
