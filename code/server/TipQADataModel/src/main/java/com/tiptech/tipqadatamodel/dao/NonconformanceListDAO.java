@@ -198,15 +198,11 @@ public class NonconformanceListDAO extends BaseDAO{
             StringBuilder sql = new StringBuilder(512);
             sql.append(" SELECT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT,")
                     .append(" NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER")
-                    .append(" FROM NONCONFORM NONCONFORM LEFT JOIN NCLINE_D NCLINE_D ON (NONCONFORM.NCSN=NCLINE_D.NCSN) ")
-                    .append(" AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_D.BUSINESS_UNIT)")
-                    .append(" LEFT JOIN NCLINE_C NCLINE_C ON  (NONCONFORM.NCSN=NCLINE_C.NCSN) ")
-                    .append(" AND  (NONCONFORM.BUSINESS_UNIT=NCLINE_C.BUSINESS_UNIT) ")
+                    .append(" FROM NONCONFORM NONCONFORM ")
                     .append(" WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )")
                     .append(" and  (NONCONFORM.NC_TYPE IN (:ncTypes))")
                     .append(" and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))")
                     .append(" order by NONCONFORM.ncsn");
-
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());

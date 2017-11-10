@@ -85,6 +85,36 @@ public class AmResult  implements java.io.Serializable {
        this.origBusinessUnit = origBusinessUnit;
        this.instAttachmentGrp = instAttachmentGrp;
     }
+    
+    /** Copy contructor **/
+    public AmResult(AmResult amResult){
+       this.amResultPk = amResult.getAmResultPk();
+       this.amsn = amResult.getAmsn();
+       this.critSn = amResult.getCritSn();
+       this.critCode = amResult.getCritCode();
+       this.critRev = amResult.getCritRev();
+       this.whoModified = amResult.getWhoModified();
+       this.critType = amResult.getCritType();
+       this.revisionDate = amResult.getRevisionDate();
+       this.skillLevel = amResult.getSkillLevel();
+       this.resultMtsn = amResult.getResultMtsn();
+       this.pfCode = amResult.getPfCode();
+       this.score = amResult.getScore();
+       this.caRequired = amResult.getCaRequired();
+       this.caNumber = amResult.getCaNumber();
+       this.critCodeOrder = amResult.getCritCodeOrder();
+       this.critGroupOrder = amResult.getCritGroupOrder();
+       this.operationStatus = amResult.getOperationStatus();
+       this.businessUnit = amResult.getBusinessUnit();
+       this.revision = amResult.getRevision();
+       this.isTextRevised = amResult.getIsTextRevised();
+       this.resultAttachmentGrp = amResult.getResultAttachmentGrp();
+       this.blankCritDesc = amResult.getBlankCritDesc();
+       this.blankInstMtsn = amResult.getBlankInstMtsn();
+       this.origBusinessUnit = amResult.getOrigBusinessUnit();
+       this.instAttachmentGrp = amResult.getInstAttachmentGrp();
+    }
+            
    
     public long getAmResultPk() {
         return this.amResultPk;
