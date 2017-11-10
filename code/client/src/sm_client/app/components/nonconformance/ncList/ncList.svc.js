@@ -34,7 +34,8 @@ class ncListService {
             ncnumber: data.ncNumber,
             securityGroups: userData.securityGroups,
             siteCode: userData.restrictSupplierSite,
-            supplierNumber: userData.restrictSupplier
+            supplierNumber: userData.restrictSupplier,
+            isNcViewOnly: data.isNcViewOnly
         }
         return this.dataService.getNcRecord(request).then(result => result.data);
     }

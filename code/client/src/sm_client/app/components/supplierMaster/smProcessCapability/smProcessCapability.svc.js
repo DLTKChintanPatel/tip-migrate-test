@@ -6,14 +6,14 @@ class smProcessCapabilityService {
         this.dataService = dataService;
     }
 
-    loadProcessCapabilities(params) {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            loginId: userData.loginId,
-            businessUnit: userData.businessUnit,
-            supplierNumber: params.supplier,            
-            siteCode: params.siteCode
-        }
+    loadProcessCapabilities(request) {
+        // let userData = this.dataService.getUser().getUserData();
+        // let request = {
+        //     loginId: userData.loginId,
+        //     businessUnit: userData.businessUnit,
+        //     supplierNumber: params.supplier,            
+        //     siteCode: params.siteCode
+        // }
         return this.dataService.getProcessCapabilities(request).then(result => result.data);
     }
 
@@ -35,13 +35,13 @@ class smProcessCapabilityService {
 
     getListGridColumns(lang){
          let columns = [
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
+            // {
+            //     allowEditing: false,
+            //     cssClass: 'readonly',
+            //     alignment: 'center',
+            //     dataField: 'siteCode',
+            //     caption: lang.SITE_CODE
+            // },
             {            
                 allowEditing: false,
                 cssClass: 'readonly',            

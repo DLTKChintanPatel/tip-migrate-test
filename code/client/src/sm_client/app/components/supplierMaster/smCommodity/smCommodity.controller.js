@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow  } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
@@ -317,6 +317,19 @@ activate() {
             
         }   
                 
+    }
+
+    clickDelete(){
+        $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
+        let rowKeys = this.gridInstance.getSelectedRowKeys();
+
+        let self = this;
+        angular.forEach(rowKeys, (row, key) => {
+            $log.info('clickDelete row', row);
+            let rIndex = gridGetRowIndexByKey(self.smCommodityGridContainer, row);
+            gridDeleteRow(self.smCommodityGridContainer, rIndex);
+        });
+
     }
 
     checkPrerequisites() {

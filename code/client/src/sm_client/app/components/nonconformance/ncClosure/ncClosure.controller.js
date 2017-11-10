@@ -822,7 +822,7 @@ class ncClosureController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let ncType = this.ncData.ncTypeObject.typeCode;
+        let ncType = this.ncType.typeCode;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
         let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);

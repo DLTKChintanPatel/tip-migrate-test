@@ -19,7 +19,7 @@
                 </button>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.generalView">

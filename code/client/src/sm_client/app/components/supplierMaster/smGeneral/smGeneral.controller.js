@@ -220,7 +220,7 @@ class SmGeneralController extends SupplierMasterController {
                 displayLabelID: "SM_SUBTIER_TYPE",
                 isVisible: true,
                 isReadOnly: false,
-                isRequired: false,
+                isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smLineItem",
                 bindValue: "subtierType",
@@ -244,7 +244,7 @@ class SmGeneralController extends SupplierMasterController {
                 displayLabelID: "SM_SR_CATEGORY",
                 isVisible: true,
                 isReadOnly: false,
-                isRequired: false,
+                isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smLineItem",
                 bindValue: "srCategory",
@@ -497,6 +497,14 @@ class SmGeneralController extends SupplierMasterController {
         if(this.lookUpUIElementById["supplierName"].isRequired && !this.smRecord.supplierName){
             isValid = isValid ? false : isValid;
         }
+
+        if(this.lookUpUIElementById["subtierType"].isRequired && !this.smRecord.supplierName){
+            isValid = false;
+        }
+
+        if(this.lookUpUIElementById["srCategory"].isRequired && !this.smRecord.supplierName){
+            isValid = false;
+        }
         
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
@@ -513,6 +521,16 @@ class SmGeneralController extends SupplierMasterController {
         }else{
             this.lookUpUIElementById["supplier"].drawRedBorder = false;
         }
+        if(this.lookUpUIElementById["subtierType"].isRequired && !this.smRecord.smSupplier){
+            this.lookUpUIElementById["subtierType"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["subtierType"].drawRedBorder = false;
+        }
+        if(this.lookUpUIElementById["srCategory"].isRequired && !this.smRecord.smSupplier){
+            this.lookUpUIElementById["srCategory"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["srCategory"].drawRedBorder = false;
+        }
     }
 
     /**Draw red borders around required fields. */
@@ -523,6 +541,8 @@ class SmGeneralController extends SupplierMasterController {
     /**Draw red asterisk after field label */
     drawAsterisks() {
             this.lookUpUIElementById["supplier"].isRequired = true;
+            this.lookUpUIElementById["subtierType"].isRequired = true;
+            this.lookUpUIElementById["srCategory"].isRequired = true;
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -864,9 +884,9 @@ getSupplierSubtiers(){
                     this.loadMemoText();
                     super.setHeaderInfo(this.smRecord);
                 });
-      }
+    }
 
-      clickAdd() {
+    clickAdd() {
         $log.info('clickAdd');
         this.clearFields();
         this.smRecord.isSmUpdating = "F";

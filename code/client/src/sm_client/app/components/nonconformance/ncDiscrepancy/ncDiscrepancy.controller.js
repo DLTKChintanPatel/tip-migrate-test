@@ -1453,7 +1453,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.generalView = uiLayoutObj.generalView;
                     }
                     if(uiLayoutObj.standardView) {
-                        this.responseActionView = uiLayoutObj.responseActionView;
+                        this.standardView = uiLayoutObj.standardView;
                     }
                     if(uiLayoutObj.NCDrawerView) {
                         this.NCDrawerView = uiLayoutObj.NCDrawerView;
@@ -1552,7 +1552,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let standardView = this.getViewWithoutDataSources(this.standardView);
         let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
 
-        let uiLayout = {generalView: generalView, standardView: standardView, CADrawerView: CADrawerView};
+        let uiLayout = {generalView: generalView, standardView: standardView, NCDrawerView: NCDrawerView};
         let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
         
         let params = {

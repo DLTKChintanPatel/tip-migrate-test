@@ -1204,7 +1204,7 @@ class ncDispositionController extends NonconformanceController {
                         this.generalView = uiLayoutObj.generalView;
                     }
                     if(uiLayoutObj.standardView) {
-                        this.responseActionView = uiLayoutObj.responseActionView;
+                        this.standardView = uiLayoutObj.standardView;
                     }
                     if(uiLayoutObj.NCDrawerView) {
                         this.NCDrawerView = uiLayoutObj.NCDrawerView;
