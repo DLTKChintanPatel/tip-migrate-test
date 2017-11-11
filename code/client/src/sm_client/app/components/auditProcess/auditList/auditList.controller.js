@@ -16,6 +16,7 @@ class AuditListController extends AuditProcessController {
         this.fromState = $stateParams.fromState;
         this.qyeryButton = (this.userData.restrictSupplier == null ? true : false);
         var self = this;
+        this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
         if (this.vari) {
             this.activate(self);
@@ -65,7 +66,7 @@ class AuditListController extends AuditProcessController {
         var params = { auditDTO: rowData, fromState: this.fromState };
         $log.info('navigateToAuditIdentification', params);
         //self.domain.setAuditIdetificationParams(rowData);
-        super.setHeaderInfo(rowData.auditType, rowData.auditStatus, rowData.amSn, this.dataService.getUser().getUserData().businessUnit);
+        this.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
         //this.$state.go('app.auditprocess.auditidentification', params);
     }
@@ -101,11 +102,13 @@ class AuditListController extends AuditProcessController {
                 e.component.selectRowsByIndexes(0);
                 if (e.component.getSelectedRowsData(0)[0]) {
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
+                    self.setHeaderInfo(e.component.getSelectedRowsData(0)[0]);
                 }
             } else if (lastSelectedRow){
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
+                self.setHeaderInfo(lastSelectedRow);
             }
-        }
+        }   
         this.gridConfig['selectedRowKeys'] = [1];
         /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
@@ -132,6 +135,15 @@ class AuditListController extends AuditProcessController {
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+    }
+
+    setHeaderInfo(rowData){
+        this.parentScope.sequenceNumber = rowData.amSn;
+        this.parentScope.auditType = rowData.auditType;
+        this.parentScope.auditStatus = rowData.auditStatus;
+        this.parentScope.businessUnit = rowData.businessUnit;
+        this.parentScope.assignedTo = rowData.assignedTo;
+        this.parentScope.dateAuditDue = rowData.scheduledDate;
     }
 }
 
