@@ -826,7 +826,7 @@ class AuditResultController extends AuditProcessController {
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditResultService.getCriteria(request)
                 .then(data => {
-                    $log.info('Received: ', data);
+                    $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.$state.go('error', { data: data.message });
                     } else if (data.message && data.messageType == 'INFO') {
@@ -927,7 +927,7 @@ class AuditResultController extends AuditProcessController {
         if (request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditResultService.getAuditIdentificationData(request)
                 .then(data => {
-                    $log.info('Received: ', data);
+                    $log.info('Ident Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.$state.go('error', { data: data.message });
                     } else if (data.message && data.messageType == 'INFO') {
@@ -954,6 +954,7 @@ class AuditResultController extends AuditProcessController {
         if (!window.indexedDB) {
             window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
         }
+        $log.info("criteria: " + criteria);
 
         var open = indexedDB.open(criteria.auditRecord.amsn, 1);
 
@@ -1076,6 +1077,7 @@ class AuditResultController extends AuditProcessController {
 
 
                 var addMemo = store.put(data, "criteria");
+                $log.info("revised criteria: " + data);
             }
 
         }
