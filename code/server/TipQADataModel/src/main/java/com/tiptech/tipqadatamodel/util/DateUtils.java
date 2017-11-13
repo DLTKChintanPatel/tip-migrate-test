@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.util;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import java.sql.SQLException;
 import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Objects;
@@ -31,7 +33,8 @@ public class DateUtils {
 
     //mob 02/25/2016: Added method getDateHour which returns the Date upto the hour.
     //mob 08/05/2017 SQM: Added methods getFirstDateOfMonth and getLastDateOfMonth.
-    
+    public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
+         
     public Date getDateTime() {
         Calendar cal = Calendar.getInstance();
         Date result = cal.getTime();
@@ -80,6 +83,11 @@ public class DateUtils {
     
     public Date getCurrentDBDate() throws SQLException {
         Date currentDBDate = utilDAO.getDBCurrentDate();
+        return currentDBDate;
+    }
+    
+    public Date getCurrentDBDateForCountdown() throws SQLException {
+        Date currentDBDate = utilDAO.getDBCurrentDateForCountdown();
         return currentDBDate;
     }
 
@@ -172,6 +180,25 @@ public class DateUtils {
             result++;  //month 0 based; e.g. 0 for jan, 1 for feb and so on.
         }
         return result;
+    }
+    
+    public static Date getPreviousMonthYear(Date date) {
+        Date previousMonth = addOrSubtractMonths(date, -1);
+        return previousMonth;
+    }
+    
+    public static Date getDateFromISOString(String iso) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        Date date;
+        date = null;
+        try {               
+            if ( ! StringHelper.isNullorEmpty(iso) ) {
+                date = sdf.parse(iso);
+            }
+        } catch (ParseException e) {
+            date = null;
+        }
+        return date;
     }
 
 }

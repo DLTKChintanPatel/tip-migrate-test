@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
-import com.tiptech.tipqadatamodel.dao.RiSrcResultDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -44,7 +43,6 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
@@ -165,9 +163,6 @@ public class SourceInspectionService {
     private RiSerialsDAO riSerialsDAO;
     
     @Autowired
-    private RiSrcResultDAO riSrcResultDAO;
-    
-    @Autowired
     private RiReceiverClauseDAO riReceiverClauseDAO;
     
     @Autowired
@@ -256,8 +251,11 @@ public class SourceInspectionService {
         siRecord.setOrigLotQty(BigDecimal.ZERO);
         
         isSuccess = riRecordDAO.createSIRecord(siRecord);
+        if(isSuccess){
+            BeanUtils.copyProperties(siRecord, response);
+        }
         response.setIsSuccess(isSuccess);
-                                
+        
         emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW", 
           siRecord.getWhoModified(),siRecord.getBusinessUnit() ,siRecord.getPartNumber() , null, 
           null, siRecord.getRisn(), 0, null,  siRecord.getDueDate(), 
@@ -398,7 +396,7 @@ public class SourceInspectionService {
 
         // load existing ri criteria
         response.setLotQty(request.getLotQty());
-        List<RiResult> riResultList = riResultDAO.getRiResultList(request.getBusinessUnit(), request.getRisn());
+        List<RiSrcResult> riResultList = riResultDAO.getRiResultList(request.getBusinessUnit(), request.getRisn());
         response.setRisn(request.getRisn());
         List<SourceInspectionCriteriaDTO> siCriteriaDTOList = transformIpResults(riResultList, riSetup, response);
         response.setSiCriteriaDTO(siCriteriaDTOList);
@@ -406,19 +404,19 @@ public class SourceInspectionService {
         return response;
     }
     
-    private List<SourceInspectionCriteriaDTO> transformIpResults(List<RiResult> riResultList, RiSetup riSetup, SiIdentificationResponseDTO response) throws Exception {
+    private List<SourceInspectionCriteriaDTO> transformIpResults(List<RiSrcResult> riResultList, RiSetup riSetup, SiIdentificationResponseDTO response) throws Exception {
         List<SourceInspectionCriteriaDTO> sourceInspectionCriteriaDTOList = new ArrayList();
         Long lotQty = Long.valueOf(response.getLotQty());
        // IpSetup ipSetup = inspectionResponseDTO.getIpSetup();
         
-        for (RiResult riResult : riResultList) {
+        for (RiSrcResult riResult : riResultList) {
             SourceInspectionCriteriaDTO sourceInspectionCriteriaDTO = new SourceInspectionCriteriaDTO();
             CriteriaIntfc riCriteria = null;
             RiCommCritIntfc riCommCrit = null;
 
             BeanUtils.copyProperties(riResult, sourceInspectionCriteriaDTO);
 
-            sourceInspectionCriteriaDTO.setPk(riResult.getRiResultPk());
+            sourceInspectionCriteriaDTO.setPk(riResult.getRiSrcResultPk());
             sourceInspectionCriteriaDTO.setLoginID(riResult.getLoginId());
             sourceInspectionCriteriaDTO.setCritSn(riResult.getCritSn());
 
@@ -526,8 +524,8 @@ public class SourceInspectionService {
         // Add measurements
         List<RiNumResult> riNumResultList = null;
         if (riResultList.size() > 0) {
-            RiResult firstRiResult = riResultList.get(0);
-            riNumResultList = inspectionDAO.getRiNumResultByRISN(firstRiResult.getRisn(), firstRiResult.getBusinessUnit());
+            RiSrcResult firstRiResult = riResultList.get(0);
+            riNumResultList = inspectionDAO.getRiNumResultByRISN(firstRiResult.getSrcsn(), firstRiResult.getBusinessUnit());
         }
         long rowOrder = 1;
         List<SourceInspectionCriteriaDTO> criteriaAndMeasurementCombinedList = new ArrayList();
@@ -821,21 +819,6 @@ public class SourceInspectionService {
 
         }
             
-        // Save all criteria codes
-        for (SourceInspectionCriteriaDTO siCriteriaDTO : siInitiateResponseDTO.getSiCriteriaDTO()) {
-            RiSrcResult riSrcResult = new RiSrcResult();
-            riSrcResult.setSrcsn(siInitiateResponseDTO.getRiRecord().getRisn());
-            riSrcResult.setCritCode(siCriteriaDTO.getCritCode());
-            org.springframework.beans.BeanUtils.copyProperties(siCriteriaDTO, riSrcResult);
-            //riSrcResult.setCritRev(); //TODO Need to update
-            riSrcResult.setPassQty(BigDecimal.ZERO); //TODO need to update
-            riSrcResult.setBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
-            riSrcResult.setOriginatingBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
-            riSrcResult.setIntCritType("N");
-            riSrcResult.setFaiComplete("F");
-            riSrcResultDAO.saveSiCritResults(riSrcResult);
-        }
-        
         //Save Serials numbers 
         for (String serial : siInitiateRequestDTO.getSerials()) {
             RiSerial riSerial = new RiSerial();
@@ -849,11 +832,12 @@ public class SourceInspectionService {
         }
         
         List<SourceInspectionCriteriaDTO> critList = new ArrayList();
-
+        
+        // Save all criteria codes
         for (SourceInspectionCriteriaDTO dto : siInitiateResponseDTO.getSiCriteriaDTO()) {
-            RiResult riResult = new RiResult();
+            RiSrcResult riResult = new RiSrcResult();
             riResult = DTOHelper.riCriteriaToRiResult(riResult, dto);
-            riResult.setRisn(siRecord.getRisn());
+            riResult.setSrcsn(siRecord.getRisn());
             riResult.setRevision(1);
             riResult.setLoginId(dto.getWhoModified());
             riResult.setRevisionDate(null);
@@ -1546,7 +1530,7 @@ public class SourceInspectionService {
 
         if (saveInspectionRowRequestDTO.isIsCriteriaRowSaving()) {
             for (SiInspectionSaveCritDTO inspectionSaveCritDTO : saveInspectionRowRequestDTO.getRiCrit()) {
-                RiResult riResult = new RiResult();
+                RiSrcResult riResult = new RiSrcResult();
                 if (!inspectionSaveCritDTO.isIsNewCriteriaRow()) {
                     riResult = inspectionDAO.getRiResult(inspectionSaveCritDTO.getBusinessUnit(), siRecord.getRisn(), inspectionSaveCritDTO.getCritCode(), inspectionSaveCritDTO.getCritSn(), inspectionSaveCritDTO.getCritType());
                 }
@@ -1584,7 +1568,7 @@ public class SourceInspectionService {
 
                 riResult.setBlankInstMtsn(inspectionSaveCritDTO.getBlankInstructionsMTSN() == null ? 0 : inspectionSaveCritDTO.getBlankInstructionsMTSN());
                 riResult.setCritSn(inspectionSaveCritDTO.getCritSn());
-                riResult.setRisn(saveInspectionRowRequestDTO.getRisn());
+                riResult.setSrcsn(saveInspectionRowRequestDTO.getRisn());
                 riResult.setBusinessUnit(saveInspectionRowRequestDTO.getBusinessUnit());
                 riResult.setRevision(riResult.getRevision() + 1L);
                 riResult.setIntCritType("N");
@@ -1594,7 +1578,7 @@ public class SourceInspectionService {
                 inspectionDAO.saveRiResult(riResult);
 
                 if (inspectionSaveCritDTO.isIsSuppressedCriteriaClearing()) {  //JPC 5/3/16 ID#32409 clear all measurement rows for this suppressed criteria
-                    List<RiNumResult> riNumResultList = inspectionDAO.getRiNumResultByCrit(riResult.getRisn(), riResult.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType());
+                    List<RiNumResult> riNumResultList = inspectionDAO.getRiNumResultByCrit(riResult.getSrcsn(), riResult.getBusinessUnit(), riResult.getCritCode(), riResult.getCritSn(), riResult.getCritType());
                     for (RiNumResult ipr : riNumResultList) {
                         ipr.setAttribute(inspectionSaveCritDTO.getAttribute());
                         ipr.setMeasure(inspectionSaveCritDTO.getMeasure());

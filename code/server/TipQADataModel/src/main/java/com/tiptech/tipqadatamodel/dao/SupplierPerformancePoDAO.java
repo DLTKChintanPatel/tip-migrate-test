@@ -124,6 +124,8 @@ public class SupplierPerformancePoDAO {
                 }
                 break;
         }
+                
+        sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
         sql.append(sqlCommon); 
         sqlChildSupplier.append(sqlCommon);
         

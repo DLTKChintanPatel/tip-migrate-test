@@ -146,6 +146,21 @@ public class SupplierCommunicationService {
             long closeMtsn = memoService.saveMemo("SR", letterSetup.getBusinessUnit(), memoText.getCloseText(), letterSetup.getCloseMtsn());
             letterSetup.setCloseMtsn(closeMtsn);
         }
+        letterSetup.setShowMonthlyRange((request.getLetterSetup().getShowMonthlyRange() == null) ? "": request.getLetterSetup().getShowMonthlyRange());
+        letterSetup.setShowNewCa((request.getLetterSetup().getShowNewCa() == null) ? "": request.getLetterSetup().getShowNewCa());
+        letterSetup.setShowLateResponse((request.getLetterSetup().getShowLateResponse() == null) ? "": request.getLetterSetup().getShowLateResponse());
+        letterSetup.setShowRFinalnc((request.getLetterSetup().getShowRFinalnc() == null) ? "": request.getLetterSetup().getShowRFinalnc());
+        letterSetup.setShowPFinalnc((request.getLetterSetup().getShowPFinalnc() == null) ? "": request.getLetterSetup().getShowPFinalnc());
+        letterSetup.setShowDelivery((request.getLetterSetup().getShowDelivery() == null) ? "": request.getLetterSetup().getShowDelivery());
+        letterSetup.setShowQuality((request.getLetterSetup().getShowQuality() == null) ? "": request.getLetterSetup().getShowQuality());
+        letterSetup.setShowQ1month((request.getLetterSetup().getShowQ1month() == null) ? "": request.getLetterSetup().getShowQ1month());
+        letterSetup.setShowO1month((request.getLetterSetup().getShowO1month() == null) ? "": request.getLetterSetup().getShowO1month());
+        letterSetup.setMonthCaHist((request.getLetterSetup().getMonthCaHist() == null) ? "": request.getLetterSetup().getMonthCaHist());
+        letterSetup.setMonthsNcHist((request.getLetterSetup().getMonthsNcHist() == null) ? "": request.getLetterSetup().getMonthsNcHist());
+        letterSetup.setMonthsDeliveryHist((request.getLetterSetup().getMonthsDeliveryHist() == null) ? "": request.getLetterSetup().getMonthsDeliveryHist());
+        letterSetup.setMonthsChartHist((request.getLetterSetup().getMonthsChartHist() == null) ? "": request.getLetterSetup().getMonthsChartHist());
+        letterSetup.setMonthsBlendedHist((request.getLetterSetup().getMonthsBlendedHist() == null) ? "": request.getLetterSetup().getMonthsBlendedHist());
+        
         letterSetup.setRevisedBy(request.getLoginId());
         letterSetup.setRevisionDate(dateUtils.getCurrentDBDate());
         response = supplierCommunicationDao.saveLetterSetup(letterSetup, request.getLetterSetupQm(), request.getDatabaseType());

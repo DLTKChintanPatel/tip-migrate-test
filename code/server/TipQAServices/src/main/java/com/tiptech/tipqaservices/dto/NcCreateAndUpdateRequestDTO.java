@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -22,6 +23,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
     private boolean isSerialized;
     private boolean isLotControlled;
     private Nonconform nonconformance;
+    private List<Ncline> ncLineList;
     private List<TraceableElementDTO> serialMaster;
 
     public boolean isIsNcCreating() {
@@ -70,6 +72,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
 
     public void setNonconformance(Nonconform nonconformance) {
         this.nonconformance = nonconformance;
+    }
+
+    public List<Ncline> getNcLineList() {
+        return ncLineList;
+    }
+
+    public void setNcLineList(List<Ncline> ncLineList) {
+        this.ncLineList = ncLineList;
     }
 
     public List<TraceableElementDTO> getSerialMaster() {

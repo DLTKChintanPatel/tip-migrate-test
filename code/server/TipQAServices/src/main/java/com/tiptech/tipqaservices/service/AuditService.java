@@ -93,7 +93,7 @@ public class AuditService {
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
-    TransactionManagementService transectionManagementService;
+    TransactionManagementService transactionManagementService;
     
     @Autowired
     private UserInfo userInfo;
@@ -166,6 +166,9 @@ public class AuditService {
         MemoResponseDTO memoResponse = new MemoResponseDTO();
         if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
             memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
+            if(memoResponse.getMtsn() == 0){
+                memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
+            }
             memoResponse.setText(memoResponse.getText());
         }
         return memoResponse;
@@ -342,7 +345,7 @@ public class AuditService {
             amRecordAndDesc.setTotalFailed((temp[22] != null) ? ((BigDecimal) temp[22]).longValueExact() : null);
             amRecordAndDesc.setPcntPassed((BigDecimal) temp[23]);
             amRecordAndDesc.setAssignedTo((String) temp[24]);
-            amRecordAndDesc.setAttachmentGrp((temp[25] != null) ? ((BigDecimal) temp[25]).longValueExact() : null);
+            amRecordAndDesc.setAttachmentGrp((temp[25] != null) ? ((BigDecimal) temp[25]).longValueExact() : 0);
             amRecordAndDesc.setToBeAudited((String) temp[26]);
             amRecordAndDesc.setAssigneeNotified((String) temp[27]);
             amRecordAndDesc.setAuditedNotified((String) temp[28]);
@@ -352,17 +355,10 @@ public class AuditService {
             amRecordAndDesc.setStartedBy((String) temp[32]);
             amRecordAndDesc.setWhoModified((String) temp[33]);
             amRecordAndDesc.setDateModified((Date) temp[34]);
-            amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : null);
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : null);
-                amRecordAndDesc.setIsTextRevised((String) temp[37]);
-                amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
-            } else {
-                //MSSQL db has different column order than oracle db
-                amRecordAndDesc.setAuditPerformedBy((String) temp[36]);
-                amRecordAndDesc.setRevision((temp[37] != null) ? ((BigDecimal) temp[37]).longValueExact() : null);
-                amRecordAndDesc.setIsTextRevised((String) temp[38]);
-            }
+            amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : 0);
+            amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : 0);
+            amRecordAndDesc.setIsTextRevised((String) temp[37]);
+            amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
             amRecordAndDesc.setProgramCode((String) temp[39]);
             amRecordAndDesc.setCustomerNumber((String) temp[40]);
             amRecordAndDesc.setSiteCode((String) temp[41]);
@@ -410,8 +406,8 @@ public class AuditService {
         return amResultList;
     }
     
-    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(String critCode, List<String> businessUnits, String critType){
-        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critCode, businessUnits, critType);
+    private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(long critSn, List<String> businessUnits, Long critRev, String critType){
+        CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critSn, businessUnits, critRev, critType);
         return amResultList;
     }
      
@@ -430,11 +426,13 @@ public class AuditService {
         long resultMtsn = 0;
     
         AmResult amResult = this.getAmResultRecord(request);
-
-        if(!StringHelper.isNullorEmpty(request.getResultMemoText())){
+        AmResult originalAmResult = new AmResult(amResult);
+        if(request.getResultMemoText() != null){
             resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
             amResult.setResultMtsn(resultMtsn);
             amResult.setIsTextRevised("T");
+        }else{
+            amResult.setIsTextRevised("F");
         };
         if(request.getResultAttachmentGrp() != 0){
            amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
@@ -447,12 +445,19 @@ public class AuditService {
         amResult.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         amResult.setRevisionDate(currentDBDate);
-        Boolean isSuccess = auditDAO.updateAmResult(amResult);
-        response.setIsSuccess(isSuccess); 
-        if(isSuccess){
-            transectionManagementService = transectionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+        String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
+        boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
+                    ("T".equalsIgnoreCase(amResult.getIsTextRevised())));
+        if(canSave){
+            Boolean isSuccess = auditDAO.updateAmResult(amResult);
+            response.setIsSuccess(isSuccess); 
+            if(isSuccess){
+                response.setAmResult(amResult);
+                transactionManagementService = transactionManagementService.getInstance();
+                Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+            }
         }
+
         return response;
     }
     
@@ -471,7 +476,7 @@ public class AuditService {
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
             
-            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritCode(), businessUnits, amResult.getCritType());
+            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), businessUnits, amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
             
             if(!amResult.getCritType().equals("Specific")){
@@ -552,8 +557,8 @@ public class AuditService {
         isSuccess = auditDAO.updateAmRecord(amRecord);
         
         if(isSuccess){
-            transectionManagementService = transectionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
+            transactionManagementService = transactionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
         }
         response.setIsSuccess(isSuccess);
         return response;
@@ -575,8 +580,8 @@ public class AuditService {
             isSuccess = true;
         }
         if(isSuccess){
-            transectionManagementService = transectionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transectionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
+            transactionManagementService = transactionManagementService.getInstance();
+            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
         }
         
         //Setting up response to True by hardcoding until legacy issue completes

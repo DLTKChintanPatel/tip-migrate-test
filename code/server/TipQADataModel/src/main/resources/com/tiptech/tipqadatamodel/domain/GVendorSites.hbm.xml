@@ -240,10 +240,10 @@
       <column length="1" name="CODE_USED_FOR_UID" not-null="true"/>
     </property>
    <property name="dfltIntQualContactApprvlGroup" type="string">
-      <column length="10" name="DFLT_INT_QUAL_CONTACT_APPRVL_GROUP"/>
+      <column length="10" name="DFLT_INT_QLTY_CNTCT_APPR_GRP"/>
     </property>
    <property name="dfltIntQualContactLoginId" type="string">
-      <column length="8" name="DFLT_INT_QUAL_CONTACT_LOGINID"/>
+      <column length="8" name="DFLT_INT_QLTY_CNTCT_LOGINID"/>
     </property>
   </class>
 </hibernate-mapping>
