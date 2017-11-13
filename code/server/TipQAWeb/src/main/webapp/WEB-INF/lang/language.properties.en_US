@@ -6,6 +6,24 @@ SAVE_CONFIGURATION = Save Configuration
 ENTER_REQUIRED_FIELDS = Please enter all required fields.
 CANCEL = Cancel
 INSERT = Insert
+SEQUENCE = Sequence
+
+#Workflow status
+#AM/SI
+S = Started
+W = Waiting
+C = Completed
+#CA/NC
+NEW = New
+WCA = Waiting Corrective Action
+WA = Waiting Approval
+WFL = Waiting Follow Up
+WCL = Waiting Close
+CLS = Closed
+VD = Void
+SPR = Supervisor Review
+WPD = Waiting Predisposition
+WD = Waiting Disposition
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -33,6 +51,8 @@ AUDIT_TYPE = Audit Type
 AUDIT_STATUS = Status
 SEQUENCE_NUMBER = Sequence Number
 UI_CONFIG = UI Configuration
+STARTED = Started
+
 
 #auditTypeList.html
 TYPE_REV = Type Revision
