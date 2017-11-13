@@ -11,14 +11,20 @@
 </div>
 
 <h4 class="page-title">
-        <span class="page-title"><i class="glyphicon glyphicon-edit"></i></span>
-    {{vm.vari[0].AUDIT_MANAGEMENT}}
-    <span id="headerAuditType" class="blue-text"></span>
+    <span class="page-title"><i class="glyphicon glyphicon-edit"></i></span>
+    <div class="fixed-length hidden-xs" style="display: inline-block;">{{vm.vari[0].SEQUENCE_NUMBER}} : &nbsp;</div><div class="fixed-length blue-text" style="max-width: 8em; display: inline-block;">{{vm.sequenceNumber}}</div>  
+    <div class="fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="fixed-length hidden-xs" style="display: inline-block;">{{vm.vari[0].AUDIT_STATUS}} : &nbsp;</div><div class="fixed-length blue-text" style="max-width: 1em; display: inline-block;">{{vm.auditStatus}}</div>  
+    <div class="fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="fixed-length hidden-xs" style="display: inline-block;">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div><div class="fixed-length blue-text" style="max-width: 8em; display: inline-block;">{{vm.assignedTo}}</div>  
     <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
     <div class="header-menu detail-wrapper collapse">
-        <p>{{vm.vari[0].AUDIT_STATUS}} <span id="headerStatus" class="blue-text"></span></p>
-        <p>{{vm.vari[0].SEQUENCE_NUMBER}} <span id="headerSequence" class="blue-text"></span></p>
-        <p>{{vm.vari[0].BUSINESS_UNIT}} <span id="headerBusinessUnit" class="blue-text"></span></p>
+        <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.sequenceNumber}}</span></p>
+        <p>{{vm.vari[0].AUDIT_STATUS}}: <span class="blue-text">{{vm.auditStatus}}</span></p>
+        <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.assignedTo}}</span></p>
+        <p>{{vm.vari[0].AUDIT_TYPE}}: <span class="blue-text">{{vm.auditType}}</span></p>
+        <p>{{vm.vari[0].DATE_AUDIT_DUE}}: <span class="blue-text">{{vm.dateAuditDue}}</span></p>
+        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
     </div>
 </h4>
 <div class="audit-process-wrapper">

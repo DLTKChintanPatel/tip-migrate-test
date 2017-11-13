@@ -71,7 +71,7 @@ class ComponentController {
             // }
         }
 
-        if(this.name != "" && this.name != "suppliermaster"){
+        if(this.name != "" && this.name != "suppliermaster" && this.name != "ncCreateForm"){
             this.getUserSavedQuery();
         }      
 
