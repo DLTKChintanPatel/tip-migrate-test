@@ -13,6 +13,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caIdentificationService = caIdentificationService;
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        this.parentScope = $scope.$parent.$parent.vm;
         $scope.$on('tip:logout', (event) => {
             $log.info("caIdent tip:logout");
             this.removeOrAddListeners(false);
@@ -554,7 +555,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                        super.setHeaderInfo(this.caRecord);
+                        super.setHeaderInfo(this.caRecord, this.parentScope);
                         this.caIdentificationData.caProcessCodes = data.caProcessCodes;
                         this.caIdentificationData.caDefectLocation = data.caDefectLocation;
                         this.caIdentificationData.caCode = data.caCode;
@@ -606,7 +607,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 if( !this.userData.menuAccessMap.CAfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
@@ -726,7 +727,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 
             }

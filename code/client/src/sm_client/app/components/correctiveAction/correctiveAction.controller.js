@@ -23,17 +23,30 @@ class CorrectiveActionController extends ComponentController{
     }
     
     //Set the header information using jQuery. 
-    setHeaderInfo(caRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-        $("#headerRevision").text(caRecord.revision);
-        $("#headerStatus").text(caRecord.caStatus);
-        $("#headerRevisedBy").text(caRecord.whoModified);
-        $("#headerDateRevised").text(caRecord.dateModified);
-        $("#headerAssignedTo").text(caRecord.caWhoResp);
-        $("#headerSupplierNumber").text(caRecord.caSupplier);
-        $("#headerSiteCode").text(caRecord.siteCode);
-        $("#headerBusinessUnit").text(caRecord.businessUnit);
-        $("#headerGeneratedFrom").text(caRecord.modLinkFrom? caRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(caRecord.modLinkSn));
-        $("#headerCaNumber").text(caRecord.canumber);
+    // setHeaderInfo(caRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+    //     $("#headerRevision").text(caRecord.revision);
+    //     $("#headerStatus").text(caRecord.caStatus);
+    //     $("#headerRevisedBy").text(caRecord.whoModified);
+    //     $("#headerDateRevised").text(caRecord.dateModified);
+    //     $("#headerAssignedTo").text(caRecord.caWhoResp);
+    //     $("#headerSupplierNumber").text(caRecord.caSupplier);
+    //     $("#headerSiteCode").text(caRecord.siteCode);
+    //     $("#headerBusinessUnit").text(caRecord.businessUnit);
+    //     $("#headerGeneratedFrom").text(caRecord.modLinkFrom? caRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(caRecord.modLinkSn));
+    //     $("#headerCaNumber").text(caRecord.canumber);
+    // }
+
+    setHeaderInfo(rowData, thisScope){
+        thisScope.revision = rowData.revision;
+        thisScope.caStatus = rowData.caStatus;
+        thisScope.whoModified = rowData.whoModified;
+        thisScope.dateModified = rowData.dateModified;
+        thisScope.caWhoResp = rowData.caWhoResp;
+        thisScope.caSupplier = rowData.caSupplier;
+        thisScope.siteCode = rowData.siteCode;
+        thisScope.businessUnit = rowData.businessUnit
+        thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom : '' + ' ' + this.getPaddedSn(rowData.modLinkSn);
+        thisScope.canumber = rowData.canumber;
     }
 
     getPaddedSn(casn) {
