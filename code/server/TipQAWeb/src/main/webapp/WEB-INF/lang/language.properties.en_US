@@ -1462,3 +1462,8 @@ INFORMATION = Information
 DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard
 QIC_CODE = QIC Code
 QIC_WEIGHT = QIC Weight
+
+##Warning Error Text
+# CA
+YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
+ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
