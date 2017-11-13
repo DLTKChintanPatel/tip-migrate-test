@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,6 +23,8 @@ public class SupplierListResultDTO {
     String supplierStatus;
     String MRP_Status;
     String parentSupplierID;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     Date lastReceipt;
     String BusinessCode;
     String laborType;
@@ -37,6 +43,8 @@ public class SupplierListResultDTO {
     BigDecimal perGoal;
     BigDecimal numericGoal;
     String supplierType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     Date dateReceivedOnDock;
     BigDecimal lastMonthRated;
     BigDecimal lastYearRated;
@@ -47,12 +55,18 @@ public class SupplierListResultDTO {
     String qualityContactPhone;
     String qualityContactEmail;
     String supplierLimitedToToolManufacturing;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     Date dateLastSurveyed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     Date dateSurveyDue;
     String surveyType;
     String surveyApprovedClass;
     String surveyRequired;
     String surveyBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     Date dateFollowupDue;
     String ratingLetterContactFirstName;
     String ratingLetterContactLastName;
@@ -60,6 +74,8 @@ public class SupplierListResultDTO {
     String businessUnit;
     String SrCategory;
     String subtierType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     Date dateSupplierLastLoggedIn;
     BigDecimal paymentYearToDate;
     Long supplierMtsn;
