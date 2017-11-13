@@ -915,15 +915,15 @@ class caDiscrepancyController extends CorrectiveActionController {
         if(this.isFromCaUIConfig == false){
             if(this.userData.restrictSupplier){
                 if( !this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.warningMessage = this.vari[0].YOU_ARE_NOT_AUTHORIZED_CA;
                     this.$state.go('error', { data: this.warningMessage });
                 } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
-            else if(!this.userData.restrictSupplier){PSfrmCaProcess1
+            else if(!this.userData.restrictSupplier){//PSfrmCaProcess1
                 if( !this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.warningMessage = this.vari[0].YOU_ARE_NOT_AUTHORIZED_CA;
                     this.$state.go('error', { data: this.warningMessage });
                 } else if(this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
@@ -974,6 +974,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId
         }
+        $log.info("processToWCA:params", params);
         this.processCa(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -1074,7 +1075,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
             if(result.message){
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMess').modal('show');
             }
         });
