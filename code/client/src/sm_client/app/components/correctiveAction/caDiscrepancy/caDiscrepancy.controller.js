@@ -15,6 +15,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.standardTextGridContainer = 'standardTextGridContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -921,7 +922,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.setScreenViewOnly();
                 }
             }
-            else if(!this.userData.restrictSupplier){PSfrmCaProcess1
+            else if(!this.userData.restrictSupplier){
                 if( !this.userData.menuAccessMap.CAfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
                     this.$state.go('error', { data: this.warningMessage });
@@ -987,7 +988,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.caIdentificationData.caResults = data.caRecord;
                     this.caIdentificationData.calineCaCo = data.calineCaCo;
-                    super.setHeaderInfo(data.caRecord);
+                    super.setHeaderInfo(data.caRecord, this.parentScope);
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
                 }    
         }); 
@@ -1042,7 +1043,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }

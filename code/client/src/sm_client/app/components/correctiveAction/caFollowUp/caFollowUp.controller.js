@@ -13,6 +13,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caFollowUpService = caFollowUpService;
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        this.parentScope = $scope.$parent.$parent.vm;
         $scope.$on('tip:logout', (event) => {
             $log.info("caFollowUp tip:logout");
             this.removeOrAddListeners(false);
@@ -432,7 +433,7 @@ class CaFollowUpController extends CorrectiveActionController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.caRecord = this.caDomainData.caResults = angular.copy(data.caRecord);
-                        super.setHeaderInfo(this.caRecord);
+                        super.setHeaderInfo(this.caRecord, this.parentScope);
                         this.updateViews();
                         // this.eraseRedBorders();
                         // this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);            
@@ -641,7 +642,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 } else {
                     this.caDomainData.caResults = data.caRecord;
                     this.caDomainData.caClosure = data.calineCls;
-                    super.setHeaderInfo(this.caDomainData.caResults);
+                    super.setHeaderInfo(this.caDomainData.caResults, this.parentScope);
                     this.$state.go('app.correctiveaction.caclosure', {});
                 }    
         }); 

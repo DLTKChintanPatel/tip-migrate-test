@@ -14,6 +14,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
+        this.parentScope = $scope.$parent.$parent.vm;
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -835,7 +836,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 } else {
                     this.caIdentificationData.caResults = data.caRecord;
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
-                    super.setHeaderInfo(this.caIdentificationData.caResults);
+                    super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
                 }    
         }); 
     }
@@ -898,7 +899,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }
