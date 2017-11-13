@@ -17,7 +17,7 @@ class SmDocumentsController extends SupplierMasterController {
 
     }
     
-     activate() {
+    activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
